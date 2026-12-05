@@ -83,6 +83,8 @@ Andrew D. Droll，2026 年 11 月 29 日版本。作者披露 AI 系统参与数
 
 **四分区覆盖。** 取 `x₀=X`、`xᵢ₊₁=xᵢ+⌊xᵢ/4⌋`。四个半开区间 `[xᵢ,xᵢ₊₁)` 连同终点 `{x₄}` 覆盖 `[X,2X]`。对 `X≥10`，迭代 `xᵢ₊₁≥5xᵢ/4−3/4` 得 `x₄≥(625X−1107)/256≥2X`。`X=4,…,9` 时，直接算得 `x₄=8,10,12,15,18,20`。各尺度 `xᵢ≤(5/4)^i X`，因此同一局部计数界可用于全部四个区间，且仅放大常数。 [四分区到倍增区间](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieveClosing.lean#L190-L243)
 
+**零点证明的第二尺度。** 固定 `3<R<4`。对两条误差函数 `E,E'`，输入是 `|E(v)|,|E'(v)| ≤ t·exp(v)`，以及加权矩 `∫₀∞ v^k exp(−3v) E(v) dv` 和 `E'` 的对应矩绝对值均至多 `k!·t/R^k`。取 `k=⌈t²/9⌉`。若 `E(u)−X E'(u)>exp(−t)` 对 `u∈[t,t²]` 恒成立，则在被积函数 `v^k exp(−3v)(E(v)−X E'(v)−exp(−t))` 上加入 `v^k exp(7t−Rv)` 和 `v^k exp(2t−t²−v)`，分别控制区间左、右端之外的负部。两段控制只用 `0≤X≤exp(t)` 和 `t(1+X)+1≤exp(2t)`。以 `k!·exp(−t)/3^(k+1)` 为单位，两项补偿的积分上界分别为 `exp(8t)(3/R)^(k+1)` 和 `exp(3t−t²)3^(k+1)`，误差矩的上界为 `3 exp(3t)(3/R)^k`。三项对 `X` 一致趋于零，与补偿后的被积函数非负矛盾。作者将此窗口用于 `t=10^6 log x`，结合主不等式和厚点比例下界得到单边素数误差估计。这里独立核查的是矩界到选点的推导。矩界的解析输入、上游主不等式及零点判据的其他依赖仍待完成重放。 [矩估计与窗口引理](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/vendor/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L38-L99) · [第二尺度应用](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/vendor/grh-compact/src/New/Main.lean#L147-L167)
+
 - `quantifiers_uniformity` · CAVEAT。计数转换要求 `C` 对 `Y` 一致。桥接先固定分支的共同参数，再统一各分支误差。分支估计及调制估计待复核。
 - `log_and_boundary_terms` · CAVEAT。取整和小尺度已核。主解析估计中的对数损失尚待独立复核。
 - `sign_and_parity` · CAVEAT。偶数过滤与有序对计数已对读。已从单纯形输入复算质量区间，再用区间和样本重算各区块端点、样本峰值与末端余量，并独立核查分区覆盖所需的几何数据。解析桥接仍待独立复核。

@@ -88,7 +88,7 @@ a formalization of the paper's whole Proposition 3.
 Equation (5.1) is on printed page 255 of the cited paper and is an input to
 the proof of Proposition 3.
 
-Proposition 3 is on printed page 229. It remains unformalized. With
+Proposition 3 is on printed page 229. With
 
 ```text
 Bₐ(θ,c,N) = Σ_{N<m,n≤2N} bₘ conjugate(bₙ) Sₐₐ(m,n;c)
@@ -107,6 +107,7 @@ third for every positive `ε`,
 where the last estimate assumes `θ < 2` and `c < N`. For the moduli
 `c = γ q / gcd(w,q/w)` in `CuspParameters`, (1.26) is proved for the
 actual cusp stabilizer double cosets in the normalization of DI (2.3).
+Estimates (1.25) and (1.27) remain open in Lean.
 `DICuspKloostermanKit` records the finite residue sum and phase convention
 used to obtain this bound, with the admissible residue classes represented
 explicitly. It constructs both residues of (2.16)

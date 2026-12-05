@@ -13,6 +13,8 @@ import GoldbachCircleToolkit.MixedLargeSieveKit
 import GoldbachCircleToolkit.DIHybridLargeSieveKit
 import GoldbachCircleToolkit.DIProposition3Kit
 import GoldbachCircleToolkit.DICuspKloostermanKit
+import GoldbachCircleToolkit.DICuspScalingKit
+import GoldbachCircleToolkit.DICuspDoubleCosetKit
 import GoldbachCircleToolkit.DIMellinSeparationKit
 import GoldbachCircleToolkit.DIMellinSchwartzKit
 import GoldbachCircleToolkit.DIDyadicCutoffKit
@@ -40,6 +42,16 @@ theorem besselJRealityModuleDemo (n : ℤ) (x : ℝ) :
 theorem modifiedBesselKValueDemo {ν x : ℝ} (hx : 0 < x) :
     0 < GoldbachCircleToolkit.BesselK.value ν x :=
   GoldbachCircleToolkit.BesselK.value_pos_of_pos hx
+
+/-- The DI cusp scaling matrix has determinant one. -/
+theorem diCuspScalingDemo (P : DICuspKloosterman.CuspParameters) :
+    P.cuspScaling.det = 1 :=
+  P.cuspScaling_det
+
+/-- The stabilizer-coset sum agrees with the geometric sum. -/
+theorem diCuspDoubleCosetDemo (P : DICuspKloosterman.CuspParameters) (m n : ℤ) :
+    P.stabilizerKloosterman m n = P.geometricKloosterman m n :=
+  P.stabilizerKloosterman_eq_geometric m n
 
 /-- Differentiation of the integral-defined `K` is justified on positive arguments. -/
 theorem modifiedBesselKDerivativeDemo {ν x : ℝ} (hx : 0 < x) :

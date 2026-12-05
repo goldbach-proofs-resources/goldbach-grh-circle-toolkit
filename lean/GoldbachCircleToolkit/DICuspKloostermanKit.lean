@@ -574,6 +574,50 @@ theorem deltaAdmissible_modEq (P : CuspParameters) {δ δ' : ℕ}
   · rintro ⟨hcop, hlinear, hcong⟩
     exact ⟨hcop₁.mpr hcop, hcop₂.mpr hlinear, hcongruence.mpr hcong⟩
 
+/-- View the finite admissible parameters as residue classes modulo the
+Kloosterman modulus. The range restriction in `deltaSet` makes this embedding
+injective. -/
+noncomputable def admissibleResidues (P : CuspParameters) : Finset (ZMod P.modulusC) := by
+  classical
+  exact P.deltaSet.image fun δ : ℕ => (δ : ZMod P.modulusC)
+
+theorem mem_admissibleResidues_iff (P : CuspParameters) [NeZero P.modulusC]
+    (r : ZMod P.modulusC) :
+    r ∈ P.admissibleResidues ↔ P.deltaAdmissible r.val := by
+  classical
+  unfold admissibleResidues
+  constructor
+  · intro hr
+    obtain ⟨δ, hδ, hδr⟩ := Finset.mem_image.mp hr
+    have hcast : (δ : ZMod P.modulusC) = (r.val : ZMod P.modulusC) :=
+      hδr.trans (ZMod.natCast_zmod_val r).symm
+    have hδ_mod : Nat.ModEq P.modulusC δ r.val :=
+      (ZMod.natCast_eq_natCast_iff _ _ _).mp hcast
+    have hδ_range : δ < P.modulusC ∧ P.deltaAdmissible δ := by
+      simpa only [deltaSet, Finset.mem_filter, Finset.mem_range] using hδ
+    have hδ_admissible := hδ_range.2
+    exact (P.deltaAdmissible_modEq hδ_mod).mp hδ_admissible
+  · intro hr
+    have hr_lt : r.val < P.modulusC := r.val_lt
+    have hmem : r.val ∈ P.deltaSet := by
+      simpa only [deltaSet, Finset.mem_filter, Finset.mem_range] using
+        (show r.val < P.modulusC ∧ P.deltaAdmissible r.val from ⟨hr_lt, hr⟩)
+    apply Finset.mem_image.mpr
+    refine ⟨r.val, hmem, ?_⟩
+    exact ZMod.natCast_zmod_val r
+
+theorem admissibleResidues_card (P : CuspParameters) :
+    P.admissibleResidues.card = P.deltaSet.card := by
+  classical
+  unfold admissibleResidues
+  apply Finset.card_image_iff.mpr
+  intro δ hδ δ' hδ' hcast
+  have hδ_lt := Finset.mem_range.mp (P.deltaSet_subset_range hδ)
+  have hδ'_lt := Finset.mem_range.mp (P.deltaSet_subset_range hδ')
+  have hmod : Nat.ModEq P.modulusC δ δ' :=
+    (ZMod.natCast_eq_natCast_iff _ _ _).mp hcast
+  exact hmod.eq_of_lt_of_lt hδ_lt hδ'_lt
+
 /-- The common factor of `γ` and `u` can be cancelled from the last condition
 in (2.15) because it is coprime to the cusp width. -/
 theorem normalized_deltaAdmissible_modEq (P : CuspParameters) (δ : ℕ)

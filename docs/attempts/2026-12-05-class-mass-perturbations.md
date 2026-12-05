@@ -2,7 +2,7 @@
 
 The construction applies to positive weights on an arbitrary support of integer frequencies, with an arbitrary partition of bounded size. It produces one vector of positive, boundedly perturbed weights, with all class totals preserved exactly, that gives many large values on a prescribed frequency gate. The [core Lean module](../../lean/GoldbachCircleToolkit/ClassMassPerturbations.lean) verifies the simultaneous class correction and an exact class-preserving exchange for complex tests.
 
-The [general Lean theorem](class-mass-perturbations/ClassMassObstruction.lean) takes the upper matrix Chernoff inequality as the explicit parameter `MatrixChernoffUpper`. Its conclusion is eventual in (n), with one perturbation bound for every eligible partition. The [prime half-layer theorem](class-mass-perturbations/ClassMassPrimeObstruction.lean) uses the same matrix input, constructs the actual binary gate, and takes the logarithmically weighted prime support and the exact half-layer threshold. It allows any measurable exclusion family of total measure (o(n^{-1/6})).
+The [general Lean theorem](class-mass-perturbations/ClassMassObstruction.lean) takes the upper matrix Chernoff inequality as the explicit parameter `MatrixChernoffUpper`. Its conclusion holds for all sufficiently large \(n\), with one perturbation bound for every eligible partition. The [prime half-layer theorem](class-mass-perturbations/ClassMassPrimeObstruction.lean) uses the same matrix input, constructs the binary gate, and takes the logarithmically weighted prime support and the exact half-layer threshold. It allows any measurable exclusion family of total measure \(o(n^{-1/6})\).
 
 ## Theorem
 

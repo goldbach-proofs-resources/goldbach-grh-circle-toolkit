@@ -1,3 +1,3 @@
-# A Fourier large-value obstruction with prescribed class totals
-
-[Written proof, binary example and verification scope](../class-mass-perturbations/README.md).
+| 日期 | 主题 | 状态 | 记录 |
+| :--- | :--- | :--- | :--- |
+| 2026-12-05 | 保持各类总权的 Fourier 大值反例 | 书面反例，有限部件可复验 | [正文章节](../2026-12-05-class-mass-perturbations.md) |

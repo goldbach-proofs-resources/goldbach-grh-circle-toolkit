@@ -48,6 +48,48 @@ theorem abs_centeredClip_le {ι : Type*} (s : Finset ι) (w z : ι → ℝ)
   rcases clip_mem (z := z i) hB with ⟨hil, hiu⟩
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
+/-- Clip the relative perturbation, then center it within each class. A radius below
+one half gives positive perturbed weights and simultaneously preserves all class sums. -/
+theorem exists_centeredClip_weights {ι κ : Type*} [DecidableEq κ]
+    (s : Finset ι) (cls : ι → κ) (w z : ι → ℝ)
+    {B : ℝ} (hB : 0 ≤ B) (hsmall : 2 * B < 1) (hw : ∀ i ∈ s, 0 < w i) :
+    ∃ a : ι → ℝ,
+      (∀ i ∈ s, 0 < a i) ∧ (∀ i ∈ s, |a i - w i| ≤ 2 * B * w i) ∧
+      (∀ c, (∑ i ∈ s.filter (fun i => cls i = c), a i) =
+        ∑ i ∈ s.filter (fun i => cls i = c), w i) := by
+  let fiber (c : κ) := s.filter (fun i => cls i = c)
+  let a (i : ι) := w i * (1 + (clip B (z i) - clippedMean (fiber (cls i)) w z B))
+  have hmass (c : κ) (hc : (fiber c).Nonempty) : 0 < ∑ i ∈ fiber c, w i :=
+    sum_pos (fun i hi => hw i (mem_filter.mp hi).1) hc
+  have hbound (i : ι) (hi : i ∈ s) :
+      |clip B (z i) - clippedMean (fiber (cls i)) w z B| ≤ 2 * B :=
+    abs_centeredClip_le (fiber (cls i)) w z hB
+      (fun j hj => (hw j (mem_filter.mp hj).1).le)
+      (hmass (cls i) ⟨i, mem_filter.mpr ⟨hi, rfl⟩⟩) i
+  refine ⟨a, ?_, ?_, ?_⟩
+  · intro i hi
+    have h := (abs_le.mp (hbound i hi)).1
+    exact mul_pos (hw i hi) (by linarith)
+  · intro i hi
+    have he :
+        a i - w i = w i * (clip B (z i) - clippedMean (fiber (cls i)) w z B) := by
+      dsimp [a]
+      ring
+    rw [he, abs_mul, abs_of_pos (hw i hi), mul_comm (2 * B)]
+    exact mul_le_mul_of_nonneg_left (hbound i hi) (hw i hi).le
+  · intro c
+    change (∑ i ∈ fiber c, a i) = ∑ i ∈ fiber c, w i
+    by_cases hc : (fiber c).Nonempty
+    · calc
+        _ = ∑ i ∈ fiber c, (w i + w i * (clip B (z i) - clippedMean (fiber c) w z B)) := by
+          apply sum_congr rfl
+          intro i hi
+          have he := (mem_filter.mp hi).2
+          simp only [a, he, mul_add, mul_one]
+        _ = _ := by
+          rw [sum_add_distrib, sum_centeredClip_eq_zero _ _ _ _ (hmass c hc), add_zero]
+    · simp [Finset.not_nonempty_iff_eq_empty.mp hc]
+
 /-- If a response distinguishes two positions of one class, the class totals and positive
 support allow arbitrarily small perturbations in either direction of that response.
 The same perturbation formula works for every real or complex test. -/

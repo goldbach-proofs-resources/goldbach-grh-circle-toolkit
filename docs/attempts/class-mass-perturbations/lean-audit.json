@@ -1,0 +1,51 @@
+{
+  "ClassMassAsymptotics": [
+    "ClassMassAsymptotics.tendsto_dimension_mul_chernoff_envelope"
+  ],
+  "ClassMassBinaryGate": [
+    "ClassMassBinaryGate.mass_numerator_sum",
+    "ClassMassBinaryGate.moment_numerator_bounds",
+    "ClassMassBinaryGate.entropy_gt",
+    "ClassMassBinaryGate.sum_probability",
+    "ClassMassBinaryGate.polynomial_expectation_bounds",
+    "ClassMassBinaryGate.cosine_expectation_bounds",
+    "ClassMassBinaryGate.midpoint_expectation_bounds",
+    "ClassMassBinaryGate.midpointCosine_eq_of_switchDigits_eq",
+    "ClassMassBinaryGate.cosine_sub_midpoint_le"
+  ],
+  "ClassMassFourierPlanting": [
+    "ClassMassFourierPlanting.spectrum_cosine_modulation",
+    "ClassMassFourierPlanting.spectrum_signed_planting",
+    "ClassMassFourierPlanting.spectrum_at_planted_center",
+    "ClassMassFourierPlanting.norm_spectrum_sub_origin_le",
+    "ClassMassFourierPlanting.sampling_bound_common_shift"
+  ],
+  "ClassMassPeakAssembly": [
+    "ClassMassPeakAssembly.exists_avoiding_bad_events",
+    "ClassMassPeakAssembly.sum_window_energy_le_of_common_offset",
+    "ClassMassPeakAssembly.measure_band_of_window_energy",
+    "ClassMassPeakAssembly.main_peak_modulus",
+    "ClassMassPeakAssembly.sampling_bound_mul_phase",
+    "ClassMassPeakAssembly.target_lt_half_nominal_mass",
+    "ClassMassPeakAssembly.correction_energy_eq",
+    "ClassMassPeakAssembly.correction_energy_le"
+  ],
+  "ClassMassRandomSigns": [
+    "GoldbachCircleToolkit.ClassMassRandomSigns.integral_clip_error_sq_le",
+    "GoldbachCircleToolkit.ClassMassRandomSigns.signed_sum_hasSubgaussianMGF",
+    "GoldbachCircleToolkit.ClassMassRandomSigns.integral_weighted_clip_error_sq_le",
+    "GoldbachCircleToolkit.ClassMassRandomSigns.integral_weighted_signed_clip_error_sq_le",
+    "GoldbachCircleToolkit.ClassMassRandomSigns.integral_signed_sum_add_sq",
+    "GoldbachCircleToolkit.ClassMassRandomSigns.integral_signed_sum_add_norm_sq"
+  ],
+  "ClassMassSampling": [
+    "ClassMassSampling.samplingOperator_nonneg",
+    "ClassMassSampling.norm_samplingOperator",
+    "ClassMassSampling.rank_samplingOperator",
+    "ClassMassSampling.samplingOperator_le_one",
+    "ClassMassSampling.integral_unit_samplingRow",
+    "ClassMassSampling.integral_gate_samplingRow_le",
+    "ClassMassSampling.setAverage_samplingOperator_bounds",
+    "ClassMassSampling.norm_sum_samplingExpectation_le"
+  ]
+}

@@ -7,6 +7,7 @@
   "symbols": [
     "GoldbachCircleToolkit.ClassMassPerturbations.sum_centeredClip_eq_zero",
     "GoldbachCircleToolkit.ClassMassPerturbations.abs_centeredClip_le",
+    "GoldbachCircleToolkit.ClassMassPerturbations.exists_centeredClip_weights",
     "GoldbachCircleToolkit.ClassMassPerturbations.exists_exchange"
   ],
   "references": [

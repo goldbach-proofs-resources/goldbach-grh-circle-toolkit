@@ -47,13 +47,23 @@ Andrew D. Droll，2026 年 11 月 29 日版本。作者披露 AI 系统参与数
 
   这项重放覆盖 §3 的独立计数工具。`Goldbach.Unconditional.DoubleSieve` 两个主定理入口的构建、公理报告与独立新内核重放仍待完成。
 
+- 2026-12-06 用 Python 标准库 `fractions.Fraction` 重算 `29/225` 证书的最终扣减。按源码对区间 `I,J` 取 `U(I,J) = max(a*b for a in endpoints(I) for b in endpoints(J))`。左槽为末端槽，峰值取 `6`，所以使用 `r4.high` 计算末端扣减。代入固定提交里的 `d1`–`d4`、`r1`–`r4` 及 `u4`，得到精确等式：
+
+  ```text
+  d1.low − U(r1,d2) − U(r2,d3) − U(r3,d4) − 6·u4·r4.high − 1/10^12
+  = 23195005217329561118692999615427532526220862146050379
+    / 2000000000000000000000000000000000000000000000000000000000
+  ```
+
+  该值约为 `0.0000115975`，严格为正，等于 `compact225.margin`。此检查以源码中的区间端点、粗均值上界和峰值为输入。端点是否包住实际均值、峰值界是否成立以及解析桥接仍待独立复核。 [区间和扣减顺序](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6Data225.lean#L56-L107) · [末端扣减公式](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6FiniteNet.lean#L100-L117) · [固定裕量](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6Data225Tables.lean#L135-L142)
+
 ## 纸笔核查记录
 
 **独立计数推导。** `X ≤ 4` 时计数为零，因为 4 有表示 `2+2`。`X ≥ 5` 时取 `Y = ⌊(X+1)/2⌋`，则 `3 ≤ Y < X`、`X ≤ 2Y`，且 `Y−1 ≤ (X−1)/2`。按 `n ≤ Y` 与 `n > Y` 划分，同一谓词在两个区间中分别给出上界 `E(Y)` 与 `E_dyad(Y)`。强归纳时用较强目标 `E(X) ≤ D(X−1)^θ`，得到 `E(X) ≤ D(Y−1)^θ + C Y^θ ≤ (D·2^(−θ)+C)(X−1)^θ = D(X−1)^θ`。闭区间交于 `Y` 只会让计数上界多计一次。最小递归输入 `X=5` 时得到合规尺度 `Y=3`。`θ>0` 确保几何常数有限。
 
 - `quantifiers_uniformity` · CAVEAT。计数转换要求 `C` 对 `Y` 一致，已核；双筛统一参数和调制估计待复核。
 - `log_and_boundary_terms` · CAVEAT。取整和小尺度已核；主解析估计中的对数损失尚待独立复核。
-- `sign_and_parity` · CAVEAT。偶数过滤与有序对计数已对读；有限表的全部符号裕量尚待独立重放。
+- `sign_and_parity` · CAVEAT。偶数过滤与有序对计数已对读。已按公布的区间端点精确重算末端余量，区间端点证明和峰值界仍待独立复核。
 - `effectiveness_clarity` · PASS。转换相对于输入常数显式，主定理不给数值常数。
 - `circularity_hidden_assumptions` · CAVEAT。两个已识别的外部输入见 §3–4；主证依赖闭包尚待独立重放。
 - `scaling_edge_cases` · PASS。此结论限计数转换及其整数取整。

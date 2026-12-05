@@ -17,7 +17,7 @@ description: >-
 ## 0. 快速流程
 
 ```text
-1. python -B scripts/precheck.py FILE.lean                                   # 秒级静态扫描，不启动 Lean
+1. python -B scripts/precheck.py FILE.lean [--fast-track] [--json]           # 秒级静态扫描（支持单文件或 #8181 目录），不启动 Lean
 2. python -B scripts/mem_gate.py FILE.lean --threads 16 --cap-gib 16         # 整文件、内存墙实编
 3. python -B scripts/mem_gate.py FILE.lean --threads 1  --cap-gib 16         # 低并发/单线程回退时长验证（可选）
 ```
@@ -88,6 +88,6 @@ description: >-
 
 ## 3. 脚本清单
 
-- `scripts/precheck.py`：静态扫描最致命的常见内存/栈大坑（`exponentiation.threshold`、闭常量大移位/大幂、`Elab.async false`、重 `PLift`、`reduce; rfl`、无栅栏的批量 `decide +kernel`、裸文件级 `maxHeartbeats`、超大 `maxRecDepth`、巨型 hex 字面量）。
+- `scripts/precheck.py`：静态扫描最致命的常见内存/栈与编译退化大坑（精确剥离嵌套注释与字符串/原始字符串字面量后检测：`exponentiation.threshold`、闭常量大移位/大幂/幂塔、`Elab.async false`、重 `PLift`、`reduce; rfl`、无栅栏的批量 `decide +kernel`、裸文件级 `maxHeartbeats` / 超大局部 `maxHeartbeats` / 超大 `maxRecDepth`、巨型 hex 与 >4300 位十进制字面量、阻碍 `Elab.async` 并发的超长单体证明 `monolithic-proof`、全量 `Mathlib` 下的批量无界 `simp`/`aesop` `broad-mathlib-simp`、以及可选 `--fast-track` 拦截的 GRH 闭包导入 `grh-import`）。
 - `scripts/mem_gate.py` + `scripts/lean_gate.py`：Windows Job Object 内存墙实编，输出 `wall / PeakPWS / PeakCommit / axioms`，按上限与时限返回退出码。
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Declaration-level dead-code pruner for single-file Lean deliveries.
 
-Desk submissions are one file of at most 2 MiB. Inlining toolkit kits or vendored
+Each submitted Lean file is capped at 2 MiB (1 file for single-file submissions, or up
+to 64 files / 8 MiB total in a goldbach-proofs#8181 `prove` folder submission). Inlining
+toolkit kits or vendored
 community code usually drags in many declarations the target theorem never uses, and
 people trim them by hand. This tool does it mechanically:
 

@@ -47,5 +47,75 @@
     "ClassMassSampling.integral_gate_samplingRow_le",
     "ClassMassSampling.setAverage_samplingOperator_bounds",
     "ClassMassSampling.norm_sum_samplingExpectation_le"
+  ],
+  "ClassMassBudgetScales": [
+    "ClassMassBudgetScales.budgets_eventually"
+  ],
+  "ClassMassExperiment": [
+    "ClassMassExperiment.isProbabilityMeasure_jointLaw",
+    "ClassMassExperiment.iIndepFun_joint_center",
+    "ClassMassExperiment.iIndepFun_sign",
+    "ClassMassExperiment.integral_joint_center_eq_setAverage",
+    "ClassMassExperiment.integral_unit_spectrum_affine",
+    "ClassMassExperiment.spectrum_modulation_sub_peak_eq_rawNoise",
+    "ClassMassExperiment.integral_joint_rawNoise_sq_eq",
+    "ClassMassExperiment.integrable_rawNoiseMeanSq",
+    "ClassMassExperiment.integral_rawNoiseMeanSq_le_weight_cap"
+  ],
+  "ClassMassGateGeometry": [
+    "ClassMassGateGeometry.map_real_gateLaw",
+    "ClassMassGateGeometry.measurePreserving_short_window",
+    "ClassMassGateGeometry.retained_pairwiseDisjoint",
+    "ClassMassGateGeometry.measure_insufficient_retained_le",
+    "ClassMassGateGeometry.measure_excess_window_loss_le"
+  ],
+  "ClassMassGatePacking": [
+    "ClassMassGatePacking.exists_packed_gate",
+    "ClassMassGatePacking.gate_disagreement_le",
+    "ClassMassGatePacking.circular_gate_failure_le",
+    "ClassMassGatePacking.gate_mass_scale",
+    "ClassMassGatePacking.gate_offset_scale"
+  ],
+  "ClassMassGoodBlocks": [
+    "ClassMassGoodBlocks.exists_goodBlocks"
+  ],
+  "ClassMassProjectionBudget": [
+    "ClassMassProjectionBudget.setAverage_classMean_cos_sq_le",
+    "ClassMassProjectionBudget.integral_projectedEnergy_le",
+    "ClassMassProjectionBudget.integrable_centeredClipped_error",
+    "ClassMassProjectionBudget.integral_correctionEnergy_fibers_le"
+  ],
+  "ClassMassSamplingBridge": [
+    "ClassMassSampling.sum_samplingRow_sq_le_of_norm",
+    "ClassMassSampling.sum_weighted_fourier_sq_le_of_norm",
+    "ClassMassSampling.measurableSet_samplingOperator_norm_tail",
+    "ClassMassSampling.matrix_chernoff_envelope_le"
+  ],
+  "ClassMassConditional": [
+    "ClassMassConditional.exists_avoiding_event_with_small_errors",
+    "ClassMassConditional.sampling_tail_of_matrixChernoff",
+    "ClassMassConditional.correctedWeights_spec",
+    "ClassMassConditional.sum_windowEnergy_le_of_sampling_cap",
+    "ClassMassConditional.perturbedBand_of_joint_budgets"
+  ],
+  "ClassMassWindowAssembly": [
+    "ClassMassConditional.windowBudgets_of_realization"
+  ],
+  "ClassMassWindowBridge": [
+    "ClassMassWindowBridge.integral_closedBall_eq_integral_offset",
+    "ClassMassWindowBridge.sum_window_integrals_le_of_common_offset"
+  ],
+  "ClassMassObstruction": [
+    "ClassMassConditional.perturbedBand_finite_of_matrixChernoff",
+    "ClassMassConditional.classMassObstruction_of_matrixChernoff"
+  ],
+  "ClassMassPrimeScales": [
+    "ClassMassPrimeScales.eventually_halfLayerAmplitude_bounds",
+    "ClassMassPrimeScales.eventually_binary_gate_of_good_blocks",
+    "ClassMassPrimeScales.tendsto_primeMass_div"
+  ],
+  "ClassMassPrimeObstruction": [
+    "ClassMassPrimeObstruction.exists_binary_gate_family",
+    "ClassMassPrimeObstruction.primeHalfLayer_of_matrixChernoff"
   ]
 }

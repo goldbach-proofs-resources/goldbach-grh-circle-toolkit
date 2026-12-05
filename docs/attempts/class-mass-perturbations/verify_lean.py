@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 TOOLKIT_LEAN = HERE.parents[2] / "lean"
-TOOLKIT_IMPORTS = ("FareySobolevKit", "ContinuousParsevalTrigKit")
+TOOLKIT_IMPORTS = ("FareySobolevKit", "ContinuousParsevalTrigKit", "ClassMassPerturbations")
 LEAN_VERSION = "4.36.0"
 LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 MATHLIB_COMMIT = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

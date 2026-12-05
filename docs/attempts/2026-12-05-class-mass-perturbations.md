@@ -1,6 +1,8 @@
 # A Fourier large-value obstruction with prescribed class totals
 
-The construction applies to positive weights on an arbitrary support of integer frequencies, with an arbitrary partition of bounded size. It produces one vector of positive, boundedly perturbed weights, with all class totals preserved exactly, that gives many large values on a prescribed frequency gate. The [core Lean module](../../lean/GoldbachCircleToolkit/ClassMassPerturbations.lean) verifies the simultaneous class correction and an exact class-preserving exchange for complex tests. The full asymptotic statement is an unrefereed written proof. Its machine-checked components are listed below.
+The construction applies to positive weights on an arbitrary support of integer frequencies, with an arbitrary partition of bounded size. It produces one vector of positive, boundedly perturbed weights, with all class totals preserved exactly, that gives many large values on a prescribed frequency gate. The [core Lean module](../../lean/GoldbachCircleToolkit/ClassMassPerturbations.lean) verifies the simultaneous class correction and an exact class-preserving exchange for complex tests.
+
+The [general Lean theorem](class-mass-perturbations/ClassMassObstruction.lean) takes the upper matrix Chernoff inequality as the explicit parameter `MatrixChernoffUpper`. Its conclusion is eventual in (n), with one perturbation bound for every eligible partition. The [prime half-layer theorem](class-mass-perturbations/ClassMassPrimeObstruction.lean) uses the same matrix input, constructs the actual binary gate, and takes the logarithmically weighted prime support and the exact half-layer threshold. It allows any measurable exclusion family of total measure (o(n^{-1/6})).
 
 ## Theorem
 
@@ -93,6 +95,10 @@ The research Lean files check the following parts of the construction.
 | [Peak assembly](class-mass-perturbations/ClassMassPeakAssembly.lean) | Classwise Pythagoras, the integrated common-offset bound, selection by a union bound, the main peak near its center and the lower bound on window measure given the stated loss and error budgets. |
 | [Scalar asymptotics](class-mass-perturbations/ClassMassAsymptotics.lean) | The scalar power envelope tends to zero when the threshold times the polynomial decay exponent exceeds one. |
 | [Binary gate](class-mass-perturbations/ClassMassBinaryGate.lean) | The finite prefix weights, entropy inequality, cosine expectation and uniform control within each dyadic cell. |
+| [Joint experiment](class-mass-perturbations/ClassMassExperiment.lean) and [correction budget](class-mass-perturbations/ClassMassProjectionBudget.lean) | Independent center and sign laws, shifted Parseval, integrated raw noise and the full class projection and clipping error. |
+| [Geometry](class-mass-perturbations/ClassMassGateGeometry.lean) and [sampling bridge](class-mass-perturbations/ClassMassSamplingBridge.lean) | Collision and gate loss probabilities, disjoint retained arcs, and uniform sampling for the repaired coefficients. |
+| [Long good blocks](class-mass-perturbations/ClassMassGoodBlocks.lean) and [gate packing](class-mass-perturbations/ClassMassGatePacking.lean) | Chebyshev and entropy extraction, concatenation, measure and uniform translation stability. |
+| [Uniform budgets](class-mass-perturbations/ClassMassBudgetScales.lean) and [prime scales](class-mass-perturbations/ClassMassPrimeScales.lean) | Uniform choices of the planting and clipping parameters, exact half-layer scale and the prime mass asymptotic. |
 
 Run the following from the toolkit checkout, with the pinned Lean 4.36.0 project and its Mathlib cache available.
 
@@ -101,4 +107,4 @@ python docs/attempts/class-mass-perturbations/check_binary_gate.py
 python docs/attempts/class-mass-perturbations/verify_lean.py --project PATH_TO_GOLDBACH_PROOFS_LEAN
 ```
 
-The research verifier compiles the modules and audits the declarations listed in its manifest. The ordinary toolkit verifier covers the core module and its example. The matrix Chernoff inequality itself, the simultaneous event budgets in the joint experiment, the passage to the asymptotic hypotheses, and the long-block construction of the binary gate remain parts of the unrefereed written proof.
+The research verifier compiles the modules and audits the declarations listed in its manifest, including both end-to-end theorems. The ordinary toolkit verifier covers the core module and its example. The matrix Chernoff inequality itself is the explicit external input to the two end-to-end theorems. [Tropp, Matrix Chernoff, Corollary 5.2](https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf)

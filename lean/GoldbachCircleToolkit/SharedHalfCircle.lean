@@ -9,6 +9,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+import Mathlib.GroupTheory.Coset.Basic
+import Mathlib.GroupTheory.Coset.Card
 
 /-! Finite half-circle collision counts and common weighted refinements. -/
 
@@ -390,5 +393,278 @@ theorem exists_shared_cut {B R : Type*} {I : R → Type*}
   intro r hr i hi
   exact (hkeep r hr i hi).trans
     (HalfCircleCollision.collisionAverage_le_five_ninths _ (horder r hr i hi))
+
+namespace FiniteGroupCut
+
+/-- Two phases lie in the same half-open semicircle after translation by the cut. -/
+def sameHalf {N : ℕ} (cut left right : ZMod (2 * N)) : Prop :=
+  (left - cut).val < N ↔ (right - cut).val < N
+
+instance {N : ℕ} (cut left right : ZMod (2 * N)) : Decidable (sameHalf cut left right) :=
+  inferInstanceAs (Decidable (_ ↔ _))
+
+private theorem subgroup_mesh {M : ℕ} [NeZero M] (H : AddSubgroup (ZMod M)) :
+    ∃ k : ℕ, 0 < k ∧ 0 < Nat.card H ∧ k * Nat.card H = M ∧
+      ∃ e : H ≃ Fin (Nat.card H), ∀ x : H, (x : ZMod M).val = k * (e x).val := by
+  classical
+  let d := Nat.card H
+  have hd : 0 < d := Nat.card_pos
+  have hdvd : d ∣ M := by simpa [d, Nat.card_zmod] using H.card_addSubgroup_dvd_card
+  obtain ⟨k, hk⟩ := hdvd
+  have hk' : 0 < k := by
+    by_contra! h
+    exact NeZero.ne M (by simpa [Nat.eq_zero_of_le_zero h] using hk)
+  have hval (x : H) : k ∣ (x : ZMod M).val := by
+    have hz : d • (x : ZMod M) = 0 := by
+      simpa only [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero] using
+        congrArg (fun y : H => (y : ZMod M)) (card_nsmul_eq_zero' (x := x))
+    have hc : ((d * (x : ZMod M).val : ℕ) : ZMod M) = 0 := by
+      rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, hz]
+    have hm := (ZMod.natCast_eq_zero_iff _ _).mp hc
+    exact Nat.dvd_of_mul_dvd_mul_left hd
+      (Eq.mp (congrArg (fun m => m ∣ d * (x : ZMod M).val) hk) hm)
+  let f (x : H) : Fin d :=
+    ⟨(x : ZMod M).val / k, (Nat.div_lt_iff_lt_mul hk').mpr (hk ▸ ZMod.val_lt _)⟩
+  have hf (x : H) : (x : ZMod M).val = k * (f x).val :=
+    (Nat.mul_div_cancel' (hval x)).symm
+  have hinj : Function.Injective f := by
+    intro x y heq
+    exact Subtype.ext (ZMod.val_injective M (by rw [hf x, hf y, heq]))
+  let : Fintype H := Fintype.ofFinite H
+  have hbij : Function.Bijective f := (Fintype.bijective_iff_injective_and_card f).2
+    ⟨hinj, by rw [Fintype.card_fin]; exact Nat.card_eq_fintype_card.symm⟩
+  exact ⟨k, hk', hd, (mul_comm k d).trans hk.symm, Equiv.ofBijective f hbij, hf⟩
+
+private theorem sum_surjective_phase {G H : Type*} [AddGroup G] [AddGroup H]
+    [Fintype G] [Fintype H] (f : G →+ H) (hf : Function.Surjective f) (F : H → ℝ) :
+    ∑ x : G, F (f x) = (Nat.card f.ker : ℝ) * ∑ y : H, F y := by
+  classical
+  change (∑ x : G, (F ∘ f) x) = _
+  rw [← Fintype.sum_fiberwise f (F ∘ f), mul_sum]
+  refine sum_congr rfl fun y _ => ?_
+  have hc : Fintype.card {x // f x = y} = Nat.card f.ker := by
+    rw [← Nat.card_eq_fintype_card]
+    exact Nat.card_congr (f.fiberEquivKerOfSurjective hf y)
+  calc
+    ∑ x : {x // f x = y}, (F ∘ f) x =
+        ∑ _x : {x // f x = y}, F y := by
+      exact sum_congr rfl fun x _ => congrArg F x.property
+    _ = _ := by simp [hc, nsmul_eq_mul]
+
+private theorem mesh_probability (N d k j : ℕ) (hk : 0 < k) (hm : k * d = 2 * N)
+    (hj : j < d) :
+    (HalfCircleCollision.halfCircleCount N (k * j) : ℝ) / ((2 * N : ℕ) : ℝ) =
+      1 - 2 * ((min j (d - j) : ℕ) : ℝ) / d := by
+  have hs : k * j < 2 * N := hm ▸ (Nat.mul_lt_mul_left hk).2 hj
+  have hmin : min (k * j) (2 * N - k * j) = k * min j (d - j) := by
+    rw [← hm, ← Nat.mul_sub_left_distrib, Nat.mul_min_mul_left]
+  have hbound : 2 * min (k * j) (2 * N - k * j) ≤ 2 * N := by
+    have hl := min_le_left (k * j) (2 * N - k * j)
+    have hr := min_le_right (k * j) (2 * N - k * j)
+    omega
+  have hkR : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
+  have hdR : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  rw [HalfCircleCollision.halfCircleCount_eq _ _ hs, Nat.cast_sub hbound, hmin, ← hm]
+  push_cast
+  field_simp
+
+private theorem sum_cut_by_shift {N : ℕ} [NeZero (2 * N)] (a b : ZMod (2 * N)) :
+    (∑ c : ZMod (2 * N), if sameHalf c a b then (1 : ℝ) else 0) =
+      (HalfCircleCollision.halfCircleCount N (b - a).val : ℝ) := by
+  classical
+  let count (r : ℕ) : ℝ := if r < N ↔ (r + (b - a).val) % (2 * N) < N then 1 else 0
+  have htranslate :
+      (∑ c : ZMod (2 * N), if sameHalf c a b then (1 : ℝ) else 0) =
+        ∑ r : ZMod (2 * N), count r.val := by
+    apply Fintype.sum_equiv (Equiv.subLeft a)
+    intro c
+    have hb : b - c = (a - c) + (b - a) := by abel
+    have hval : (b - c).val = ((a - c).val + (b - a).val) % (2 * N) :=
+      (congrArg ZMod.val hb).trans (ZMod.val_add _ _)
+    simp only [count, sameHalf, Equiv.subLeft_apply, hval]
+  rw [htranslate]
+  calc
+    (∑ r : ZMod (2 * N), count r.val) = ∑ r : Fin (2 * N), count r.val := by
+      symm
+      exact Fintype.sum_equiv (ZMod.finEquiv _).toEquiv _ _ fun r => by
+        cases N
+        · exact (NeZero.ne (2 * 0 : ℕ) rfl).elim
+        · rfl
+    _ = _ := by
+      rw [Fin.sum_univ_eq_sum_range]
+      rw [HalfCircleCollision.halfCircleCount, card_eq_sum_ones]
+      simp only [count, Nat.cast_sum, sum_filter, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+
+/-- A uniform group element and an independent uniform cut give precisely the
+half-circle collision average associated with the image of the relative phase. -/
+theorem pair_collision_density {G : Type*} [AddGroup G] [Fintype G]
+    {N : ℕ} [NeZero (2 * N)] (left right : G →+ ZMod (2 * N)) :
+    ((univ.filter fun c : G × ZMod (2 * N) => sameHalf c.2 (left c.1) (right c.1)).card : ℝ) /
+      Fintype.card (G × ZMod (2 * N)) =
+      HalfCircleCollision.collisionAverage (Nat.card (right - left).range) := by
+  classical
+  let phase := right - left
+  let d := Nat.card phase.range
+  let : Fintype phase.range := Fintype.ofFinite phase.range
+  let count (x : phase.range) : ℝ := HalfCircleCollision.halfCircleCount N (x : ZMod (2 * N)).val
+  obtain ⟨k, hk, hd, hm, e, he⟩ := subgroup_mesh phase.range
+  have hsum : (∑ x : phase.range, count x) =
+      ∑ j : Fin d, (HalfCircleCollision.halfCircleCount N (k * j.val) : ℝ) := by
+    exact Fintype.sum_equiv e _ _ fun x => by dsimp [count]; rw [he x]
+  have hcard :
+      ((univ.filter fun c : G × ZMod (2 * N) => sameHalf c.2 (left c.1) (right c.1)).card : ℝ) =
+        (Nat.card phase.rangeRestrict.ker : ℝ) * ∑ x : phase.range, count x := by
+    calc
+      _ = ∑ c : G × ZMod (2 * N), if sameHalf c.2 (left c.1) (right c.1) then (1 : ℝ) else 0 := by
+        rw [card_eq_sum_ones]
+        simp only [Nat.cast_sum, sum_filter, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+      _ = ∑ x : G, count (phase.rangeRestrict x) := by
+        rw [Fintype.sum_prod_type]
+        exact sum_congr rfl fun x _ => sum_cut_by_shift (left x) (right x)
+      _ = _ := sum_surjective_phase _ phase.rangeRestrict_surjective count
+  have hcardG : (Fintype.card G : ℝ) = (Nat.card phase.rangeRestrict.ker : ℝ) * (d : ℝ) := by
+    simpa [d, Nat.card_eq_fintype_card, nsmul_eq_mul] using
+      sum_surjective_phase _ phase.rangeRestrict_surjective (fun _ => (1 : ℝ))
+  have hker : (Nat.card phase.rangeRestrict.ker : ℝ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+  have hmesh : (((2 * N : ℕ) : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
+  have hdR : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
+  calc
+    _ = ((∑ j : Fin d, (HalfCircleCollision.halfCircleCount N (k * j.val) : ℝ)) /
+        ((2 * N : ℕ) : ℝ)) / (d : ℝ) := by
+      rw [hcard, hsum, Fintype.card_prod, ZMod.card, Nat.cast_mul, hcardG]
+      field_simp
+    _ = _ := by
+      rw [sum_div]
+      change (∑ j : Fin d, (HalfCircleCollision.halfCircleCount N (k * j.val) : ℝ) /
+          ((2 * N : ℕ) : ℝ)) / (d : ℝ) = HalfCircleCollision.collisionAverage d
+      rw [Fin.sum_univ_eq_sum_range
+        (fun j : ℕ => (HalfCircleCollision.halfCircleCount N (k * j) : ℝ) / ((2 * N : ℕ) : ℝ)) d,
+        HalfCircleCollision.collisionAverage]
+      congr 1
+      exact sum_congr rfl fun j hj => mesh_probability N d k j hk hm (mem_range.mp hj)
+
+private theorem relative_order_ge_two {G : Type*} [AddGroup G] {M : ℕ}
+    [NeZero M] {left right : G →+ ZMod M} (hne : left ≠ right) :
+    2 ≤ Nat.card (right - left).range := by
+  classical
+  let phase := right - left
+  have hn : phase ≠ 0 := sub_ne_zero.mpr hne.symm
+  obtain ⟨x, hx⟩ : ∃ x : G, phase x ≠ 0 := by
+    by_contra! h
+    exact hn (DFunLike.ext _ _ h)
+  let : Nontrivial phase.range :=
+    ⟨⟨phase.rangeRestrict x, 0, fun h => hx (congrArg Subtype.val h)⟩⟩
+  exact Finite.one_lt_card (α := phase.range)
+
+/-- One group element and one cut refine all rows on the common modular phase
+grid. The phase maps may vary from pair to pair. -/
+theorem exists_modular_cut {G R : Type*} [AddGroup G] [Fintype G] {I : R → Type*}
+    {N : ℕ} [NeZero (2 * N)] (rows : Finset R) (pairs : (r : R) → Finset (I r))
+    (w : (r : R) → I r → ℝ)
+    (left right : (r : R) → I r → G →+ ZMod (2 * N))
+    (hw : ∀ r ∈ rows, ∀ i ∈ pairs r, 0 ≤ w r i)
+    (hne : ∀ r ∈ rows, ∀ i ∈ pairs r, left r i ≠ right r i) :
+    ∃ c : G × ZMod (2 * N),
+      (∑ r ∈ rows, ∑ i ∈ (pairs r).filter
+        (fun i => sameHalf c.2 (left r i c.1) (right r i c.1)), w r i) ≤
+        (5 / 9 : ℝ) * ∑ r ∈ rows, ∑ i ∈ pairs r, w r i := by
+  classical
+  let C := G × ZMod (2 * N)
+  let kept (c : C) (r : R) (i : I r) := sameHalf c.2 (left r i c.1) (right r i c.1)
+  let order (r : R) (i : I r) := Nat.card (right r i - left r i).range
+  have hC : 0 < (Fintype.card C : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
+  let μ (_ : C) : ℝ := 1 / Fintype.card C
+  obtain ⟨c, -, -, hc⟩ := exists_shared_cut univ rows pairs μ w kept order
+      (fun _ _ => div_nonneg zero_le_one hC.le) (by simp [μ, nsmul_eq_mul, hC.ne'])
+      hw (fun r hr i hi => relative_order_ge_two (hne r hr i hi)) (fun r _ i _ => by
+        simp only [μ, sum_const, nsmul_eq_mul, mul_one_div]
+        exact (pair_collision_density (left r i) (right r i)).le)
+  exact ⟨c, hc⟩
+
+private noncomputable def circleRootChart (M : ℕ) [NeZero M] :
+    ZMod M ≃+ Additive (rootsOfUnity M Circle) :=
+  AddEquiv.ofBijective (ZMod.rootsOfUnityAddChar M).toAddMonoidHom
+    (bijective_rootsOfUnityAddChar M)
+
+private noncomputable def characterRoots {G : Type*} [Group G] {M : ℕ}
+    (hM : Monoid.exponent G ∣ M) (χ : G →* Circle) : G →* rootsOfUnity M Circle :=
+  χ.toHomUnits.codRestrict _ fun g => by
+    apply (mem_rootsOfUnity' M _).2
+    change χ g ^ M = 1
+    obtain ⟨k, rfl⟩ := hM
+    rw [← map_pow, pow_mul, Monoid.pow_exponent_eq_one, one_pow, map_one]
+
+/-- The exact phase of a finite-order character, in turns of size `1 / M`. -/
+noncomputable def characterPhase {G : Type*} [Group G] {M : ℕ} [NeZero M]
+    (hM : Monoid.exponent G ∣ M) (χ : G →* Circle) : Additive G →+ ZMod M :=
+  (circleRootChart M).symm.toAddMonoidHom.comp (characterRoots hM χ).toAdditive
+
+/-- The modular phase recovers the original character on the unit circle. -/
+theorem toCircle_characterPhase {G : Type*} [Group G] {M : ℕ} [NeZero M]
+    (hM : Monoid.exponent G ∣ M) (χ : G →* Circle) (g : G) :
+    ZMod.toCircle (characterPhase hM χ (Additive.ofMul g)) = χ g := by
+  exact congrArg (fun y : Additive (rootsOfUnity M Circle) => (y.toMul.val : Circle))
+    ((circleRootChart M).apply_symm_apply ((characterRoots hM χ).toAdditive (Additive.ofMul g)))
+
+/-- Subtracting the modular cut rotates a character by the inverse cut phase. -/
+theorem toCircle_characterPhase_sub {G : Type*} [Group G] {M : ℕ} [NeZero M]
+    (hM : Monoid.exponent G ∣ M) (χ : G →* Circle) (g : G) (cut : ZMod M) :
+    ZMod.toCircle (characterPhase hM χ (Additive.ofMul g) - cut) =
+      χ g / ZMod.toCircle cut := by
+  rw [AddChar.map_sub_eq_div, toCircle_characterPhase]
+
+/-- Distinct finite-order characters have distinct exact modular phase maps. -/
+theorem characterPhase_injective {G : Type*} [Group G] {M : ℕ} [NeZero M]
+    (hM : Monoid.exponent G ∣ M) : Function.Injective (characterPhase hM) := by
+  intro χ ψ h
+  ext g
+  rw [← toCircle_characterPhase hM χ g, ← toCircle_characterPhase hM ψ g, h]
+
+/-- One evaluation and one uniform-grid semicircle cut leave at most `5/9`
+of the original combined mass of the pairs of distinct characters. -/
+theorem exists_character_cut {G R : Type*} [Group G] [Fintype G] {I : R → Type*}
+    {N : ℕ} [NeZero (2 * N)] (hN : Monoid.exponent G ∣ 2 * N)
+    (rows : Finset R) (pairs : (r : R) → Finset (I r))
+    (w : (r : R) → I r → ℝ) (left right : (r : R) → I r → G →* Circle)
+    (hw : ∀ r ∈ rows, ∀ i ∈ pairs r, 0 ≤ w r i)
+    (hne : ∀ r ∈ rows, ∀ i ∈ pairs r, left r i ≠ right r i) :
+    ∃ c : G × ZMod (2 * N),
+      (∑ r ∈ rows, ∑ i ∈ (pairs r).filter (fun i =>
+        sameHalf c.2 (characterPhase hN (left r i) (Additive.ofMul c.1))
+          (characterPhase hN (right r i) (Additive.ofMul c.1))), w r i) ≤
+        (5 / 9 : ℝ) * ∑ r ∈ rows, ∑ i ∈ pairs r, w r i := by
+  obtain ⟨⟨g, cut⟩, h⟩ := exists_modular_cut rows pairs w
+    (fun r i => characterPhase hN (left r i)) (fun r i => characterPhase hN (right r i)) hw
+    (fun r hr i hi => (characterPhase_injective hN).ne (hne r hr i hi))
+  exact ⟨(g.toMul, cut), h⟩
+
+/-- Rows can use different character groups when each row is reached by a
+surjective homomorphism from the common evaluation group. -/
+theorem exists_pulledBack_character_cut {G R : Type*} [Group G] [Fintype G]
+    {H I : R → Type*} [∀ r, Group (H r)] {N : ℕ} [NeZero (2 * N)]
+    (hN : Monoid.exponent G ∣ 2 * N)
+    (rows : Finset R) (pairs : (r : R) → Finset (I r))
+    (projection : (r : R) → G →* H r)
+    (hsurj : ∀ r ∈ rows, Function.Surjective (projection r))
+    (w : (r : R) → I r → ℝ) (left right : (r : R) → I r → H r →* Circle)
+    (hw : ∀ r ∈ rows, ∀ i ∈ pairs r, 0 ≤ w r i)
+    (hne : ∀ r ∈ rows, ∀ i ∈ pairs r, left r i ≠ right r i) :
+    ∃ c : G × ZMod (2 * N),
+      (∑ r ∈ rows, ∑ i ∈ (pairs r).filter (fun i =>
+        sameHalf c.2
+          (characterPhase hN ((left r i).comp (projection r)) (Additive.ofMul c.1))
+          (characterPhase hN ((right r i).comp (projection r)) (Additive.ofMul c.1))), w r i) ≤
+        (5 / 9 : ℝ) * ∑ r ∈ rows, ∑ i ∈ pairs r, w r i := by
+  apply exists_character_cut hN rows pairs w
+    (fun r i => (left r i).comp (projection r)) (fun r i => (right r i).comp (projection r)) hw
+  intro r hr i hi he
+  apply hne r hr i hi
+  apply MonoidHom.ext
+  intro y
+  obtain ⟨x, rfl⟩ := hsurj r hr y
+  exact DFunLike.congr_fun he x
+
+end FiniteGroupCut
 
 end GoldbachCircleToolkit.SharedHalfCircle

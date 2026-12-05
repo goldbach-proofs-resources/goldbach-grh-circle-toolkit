@@ -2,14 +2,21 @@
   "id": "SharedHalfCircle",
   "kind": "lean",
   "stage": "assemble",
-  "summary": "Count exact half-circle collisions and refine weighted rows by a common cut.",
+  "summary": "Count exact half-circle collisions and find a common cut for weighted pairs of finite-group characters.",
   "path": "lean/GoldbachCircleToolkit/SharedHalfCircle.lean",
   "symbols": [
     "GoldbachCircleToolkit.SharedHalfCircle.HalfCircleCollision.collisionAverage_even",
     "GoldbachCircleToolkit.SharedHalfCircle.HalfCircleCollision.collisionAverage_odd",
+    "GoldbachCircleToolkit.SharedHalfCircle.HalfCircleCollision.collisionAverage_le_five_ninths",
     "GoldbachCircleToolkit.SharedHalfCircle.HalfCircleCollision.gridCollisions_card_le",
+    "GoldbachCircleToolkit.SharedHalfCircle.FiniteGroupCut.pair_collision_density",
+    "GoldbachCircleToolkit.SharedHalfCircle.FiniteGroupCut.exists_modular_cut",
+    "GoldbachCircleToolkit.SharedHalfCircle.FiniteGroupCut.toCircle_characterPhase_sub",
+    "GoldbachCircleToolkit.SharedHalfCircle.FiniteGroupCut.exists_character_cut",
+    "GoldbachCircleToolkit.SharedHalfCircle.FiniteGroupCut.exists_pulledBack_character_cut",
     "GoldbachCircleToolkit.SharedHalfCircle.SignedBucketBound.gap_eq_sum_offDiagonal",
     "GoldbachCircleToolkit.SharedHalfCircle.TableCollisionBudget.exists_positive_choice_rows_le",
+    "GoldbachCircleToolkit.SharedHalfCircle.TableCollisionBudget.exists_uniform_choice_le",
     "GoldbachCircleToolkit.SharedHalfCircle.exists_shared_cut"
   ],
   "references": [
@@ -28,6 +35,9 @@
     "Mathlib.Tactic.Positivity",
     "Mathlib.Tactic.Ring",
     "Mathlib.Data.Fintype.BigOperators",
-    "Mathlib.Analysis.Complex.Basic"
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+    "Mathlib.GroupTheory.Coset.Basic",
+    "Mathlib.GroupTheory.Coset.Card"
   ]
 }

@@ -39,6 +39,7 @@
     "cuspKloostermanSum_eq_mul_local",
     "CuspParameters.localCuspConditions_iff_unit_inverse",
     "localCuspSum_eq_kloostermanSum_of_coprime_w",
+    "localCuspSum_eq_kloostermanSum_of_coprime_modulusOne",
     "cuspKloostermanSum_norm_le_modulusC",
     "norm_bilinearForm_le_modulus_card_mul_energy",
     "cuspProposition3B",

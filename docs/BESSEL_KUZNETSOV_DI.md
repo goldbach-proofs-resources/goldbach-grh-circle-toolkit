@@ -122,6 +122,9 @@ sum over coprime factors of `c`, with the corresponding CRT twists on the
 frequencies. `localCuspSum_eq_kloostermanSum_of_coprime_w` identifies a
 local factor with an ordinary complete Kloosterman sum when its modulus
 divides the first determinant modulus and is coprime to the cusp denominator.
+`localCuspSum_eq_kloostermanSum_of_coprime_modulusOne` handles divisors of the
+second determinant modulus coprime to the first. Translating the two residue
+coordinates gives a complete sum times an explicit unit-modulus phase.
 The Weil-type bound of Lemma 2.6 remains open.
 For the first Proposition 3 estimate, the positive
 gcd-kernel summation step is now proved in `DIHybridLargeSieveKit`: a divisor

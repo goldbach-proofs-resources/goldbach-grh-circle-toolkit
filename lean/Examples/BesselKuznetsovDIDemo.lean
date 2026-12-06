@@ -61,6 +61,14 @@ theorem diCuspLocalFactorDemo (P : DICuspKloosterman.CuspParameters)
     DICuspKloosterman.localCuspSum P d m n = kloostermanSum n m :=
   DICuspKloosterman.localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw m n
 
+/-- A factor from the second determinant modulus has the norm of the complete sum. -/
+theorem diCuspSecondLocalNormDemo (P : DICuspKloosterman.CuspParameters)
+    {d : ℕ} [NeZero d] (hd : d ∣ P.modulusTwo) (hOne : P.modulusOne.Coprime d)
+    (m n : ZMod d) :
+    ‖DICuspKloosterman.localCuspSum P d m n‖ = ‖kloostermanSum n m‖ := by
+  rw [DICuspKloosterman.localCuspSum_eq_kloostermanSum_of_coprime_modulusOne P hd hOne,
+    norm_mul, norm_stdAddChar, one_mul]
+
 /-- Differentiation of the integral-defined `K` is justified on positive arguments. -/
 theorem modifiedBesselKDerivativeDemo {ν x : ℝ} (hx : 0 < x) :
     HasDerivAt (GoldbachCircleToolkit.BesselK.value ν)

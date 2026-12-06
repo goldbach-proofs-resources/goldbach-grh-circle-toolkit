@@ -39,6 +39,8 @@ Andrew D. Droll，2026 年 11 月 29 日版本。作者披露 AI 系统参与数
 
 - 2026-12-06 对照上游 `lsernau/grh-lean` 固定提交 `72fead102f663d5c7a407964a13dc0cf9d977207` 的 Git 文件对象。上游 794 个 Lean 源文件中有 737 个与发布版逐字节相同，包括 `Statements.lean`、`Main.lean` 和 `New/Main.lean`。其余 57 个有改动，发布版另加一个 `Compat433.lean`。在独立副本中反向应用发布版附带的补丁后，全部 794 个文件对象均与上游精确匹配。零点定理的独立新内核重放仍在等待其依赖构建。 [上游源码树](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src) · [发布版补丁](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/vendor/grh-compact/backport-v4.33.1.diff)
 
+- 2026-12-06 已从源码编译 `New.Endgame.OneSidedCriterion` 及其项目内依赖，共 19 个模块。用官方 Lean 4.33.1 分别运行 `#print axioms`，`entireL_ne_zero_of_primeError_le`、`IsPolar.eventually_moment_le` 和 `IsPolar.exists_window_sub_mul_le` 均只依赖 `[propext, Classical.choice, Quot.sound]`。用发布版 `scripts/ReplayRoots.lean` 在空内核环境重放三条声明的合并闭包，共 75,244 个声明，退出码为 0。三条分别对应由单边素数余项界推出零点排除、柯西矩界、第二尺度选点。`LFunction_eq_zero_re` 和两个 `29/225` 主定理的独立重放仍待完成。 [三条声明](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/vendor/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L23-L99) · [重放入口](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/scripts/ReplayRoots.lean#L37-L52)
+
 - 2026-12-06 已独立完成计数转换引理的 Lean 复核。源码构建 `Goldbach.Defs` 和 `Goldbach.ClassicalForm` 成功。使用官方 Lean 4.33.1、同一 Mathlib 缓存及上述独立构建产物运行 `#print axioms Goldbach.classical_bound_of_dyadic_bound`，退出码 0，报告 `[propext, Classical.choice, Quot.sound]`。随后执行 `lean --run scripts/ReplayRoots.lean Goldbach.ClassicalForm Goldbach.classical_bound_of_dyadic_bound`，退出码 0，完整输出如下。
 
   ```text

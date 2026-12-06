@@ -248,6 +248,58 @@ class LitIndexTest(unittest.TestCase):
             self.assertEqual(stats["watch_for_updates_total"], 1)
             self.assertIn("arxiv", stats["watermarks"])
 
+    def test_per_wave_watermark_shards_latest_timestamp_wins(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _build_fixture(root)
+            # Newer shard whose filename sorts BEFORE an older shard
+            _write_json(
+                root / "docs/literature/state/watermarks.d/2026-12-04-wave3.json",
+                {
+                    "schema_version": 1,
+                    "batch_id": "2026-12-04-wave3",
+                    "sources": {
+                        "arxiv": "2026-12-04T09:30:00Z",
+                        "github": "2026-12-04T08:50:00Z",
+                    },
+                },
+            )
+            _write_json(
+                root / "docs/literature/state/watermarks.d/z-older-wave2.json",
+                {
+                    "schema_version": 1,
+                    "batch_id": "z-older-wave2",
+                    "sources": {
+                        "arxiv": "2026-12-04T08:15:00Z",
+                        "github": "2026-12-04T11:00:00+02:00",  # 09:00:00Z > 08:50:00Z
+                    },
+                },
+            )
+            rc, out, _ = self._run_cli(["--root", str(root), "--stats"])
+            self.assertEqual(rc, 0)
+            wms = json.loads(out)["watermarks"]
+            self.assertEqual(wms["arxiv"], "2026-12-04T09:30:00Z")
+            self.assertEqual(wms["github"], "2026-12-04T11:00:00+02:00")
+
+    def test_board_groups_red_yellow_gray_black_and_includes_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _build_fixture(root)
+            rc, out, err = self._run_cli(["--root", str(root), "--board"])
+            self.assertEqual(rc, 0, err)
+            self.assertIn("Summary: RED=1 | YELLOW=1 | GRAY=0 | BLACK=1 | TOTAL=3", out)
+            self.assertIn("## [RED] VERIFIED_SOUND (Trusted Baseline) (1)", out)
+            self.assertIn("`alpha-1975-sieve`", out)
+            self.assertIn("## [YELLOW] VERIFIED_WITH_CAVEATS / PARTIAL_TOOL_ONLY (Use with Care) (1)", out)
+            self.assertIn("`beta-2026-preprint`", out)
+            self.assertIn("## [BLACK] QUARANTINED_ERRONEOUS (Rejected / Do Not Cite) (1)", out)
+            self.assertIn("`gamma-2026-bogus`", out)
+
+            # Filters compose with --board
+            rc, out, err = self._run_cli(["--root", str(root), "--board", "--track", "classic"])
+            self.assertEqual(rc, 0, err)
+            self.assertIn("Summary: RED=1 | YELLOW=0 | GRAY=0 | BLACK=0 | TOTAL=1", out)
+
 
 if __name__ == "__main__":
     unittest.main()

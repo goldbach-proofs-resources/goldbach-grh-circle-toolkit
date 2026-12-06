@@ -123,6 +123,7 @@ SKIP_WALK_DIRS = {".git", "__pycache__", ".lake", ".pytest_cache", ".mypy_cache"
 
 LEAN_TOKEN_RE = re.compile(
     r"[A-Za-z_α-ωΑ-Ω][\w'₀-₉]*"
+    r"|\d+(?:\.\d+)?"
     r"|[ℕℤℚℝℂ]"
     r"|≤|≥|≠|↔|→|↦|∑'|∏'|∑|∏|∫|‖|∣|∈|∉|⊆|⊂|∩|∪|∧|∨|¬"
     r"|[+\-*/^=<>]"
@@ -134,7 +135,7 @@ LEAN_STOPWORDS = {
 }
 
 BINDER_GROUP_RE = re.compile(r"[({\[⦃]\s*([^:()\[\]{}⦃⦄]+?)\s*:\s*([^()\[\]{}⦃⦄]+?)[)}\]⦄]")
-FORALL_VARS_RE = re.compile(r"(?:∀|∃)\s+([A-Za-z_][\w'₀-₉]*(?:\s+[A-Za-z_][\w'₀-₉]*)*)\s*(?:[:,])")
+FORALL_VARS_RE = re.compile(r"(?:∀|∃)\s+([A-Za-z_α-ωΑ-Ω][\w'₀-₉]*(?:\s+[A-Za-z_α-ωΑ-Ω][\w'₀-₉]*)*)\s*(?:[:,])")
 
 
 def _load_module_from(path: Path, mod_name: str) -> Any:
@@ -628,29 +629,32 @@ def run_gate3_governance_and_tests(
 # ---------------------------------------------------------------------------
 
 def alpha_canonical_type(stmt: str, lemma_mod: Any) -> str:
-    """Alpha-normalize bound variable names (`v0, v1, ...`) in a Lean theorem statement
-    so renaming `(N d : ℕ)` to `(M q : ℕ)` yields the exact same canonical signature.
+    """Alpha-normalize bound variable names (`_v0, _v1, ...`) in a Lean theorem statement
+    while preserving numeric literals and bound-variable types, so renaming `(N d : ℕ)`
+    to `(M q : ℕ)` yields the exact same canonical signature, whereas `(n : ℕ)` vs `(n : ℤ)`
+    and distinct constants (`5 / 4` vs `3 / 2`) remain distinct.
     """
-    norm = stmt
-    for sym, repl in lemma_mod.NOTATION.items():
-        norm = norm.replace(sym, f" {repl} ")
-
     bound_set: set[str] = set()
+    bound_types: dict[str, str] = {}
 
     for m in BINDER_GROUP_RE.finditer(stmt):
         names_part = m.group(1).strip()
+        type_part_raw = m.group(2).strip()
         if any(ch in names_part for ch in "≤≥=<>+-*/^‖∑∏∫()"):
             continue
+        is_prop_binder = any(ch in type_part_raw for ch in "≤≥=<>≠↔∧∨¬∣∈∉⊆⊂")
         for cand in names_part.split():
-            if re.fullmatch(r"[A-Za-z_][\w'₀-₉]*", cand) and cand not in lemma_mod.KEYWORDS:
+            if re.fullmatch(r"[A-Za-z_α-ωΑ-Ω][\w'₀-₉]*", cand) and cand not in lemma_mod.KEYWORDS:
                 bound_set.add(cand)
+                if not is_prop_binder and cand not in bound_types:
+                    bound_types[cand] = type_part_raw
 
     for m in FORALL_VARS_RE.finditer(stmt):
         for cand in m.group(1).split():
-            if re.fullmatch(r"[A-Za-z_][\w'₀-₉]*", cand) and cand not in lemma_mod.KEYWORDS:
+            if re.fullmatch(r"[A-Za-z_α-ωΑ-Ω][\w'₀-₉]*", cand) and cand not in lemma_mod.KEYWORDS:
                 bound_set.add(cand)
 
-    # Canonicalize only the mathematical proposition (`type_part`) plus non-trivial binder hypotheses,
+    # Canonicalize the mathematical proposition (`type_part`) plus non-trivial binder hypotheses,
     # numbering bound variables strictly by first-occurrence order inside `combined` so unused
     # hypothesis names `(h : P)` vs arrow `P →` or reordered binder declarations stay invariant!
     concl_idx, premises = lemma_mod.split_statement(stmt)
@@ -669,19 +673,46 @@ def alpha_canonical_type(stmt: str, lemma_mod: Any) -> str:
             canon_tokens.append(var_map[t])
         else:
             canon_tokens.append(t)
-    return " ".join(canon_tokens)
+
+    # Append normalized types for bound data variables that actually appear in `combined`
+    # (alpha-renaming any referenced type variables consistently) so `ℕ` vs `ℤ` / `ℝ` vs `ℂ`
+    # parallel theorems never collide as false-positive duplicates.
+    type_tags: list[str] = []
+    for orig_name, v_name in list(var_map.items()):
+        raw_ty = bound_types.get(orig_name)
+        if not raw_ty:
+            continue
+        ty_norm = raw_ty
+        for sym, repl in lemma_mod.NOTATION.items():
+            ty_norm = ty_norm.replace(sym, f" {repl} ")
+        ty_toks: list[str] = []
+        for tt in LEAN_TOKEN_RE.findall(ty_norm):
+            if tt in bound_set:
+                if tt not in var_map:
+                    var_map[tt] = f"_v{len(var_map)}"
+                ty_toks.append(var_map[tt])
+            else:
+                ty_toks.append(tt)
+        if ty_toks:
+            type_tags.append(f"{v_name}:{' '.join(ty_toks)}")
+
+    prop_sig = " ".join(canon_tokens)
+    if type_tags:
+        return f"{prop_sig} | {' ; '.join(type_tags)}"
+    return prop_sig
 
 
 def jev_feature_counter(canon_sig: str) -> Counter[str]:
     """Extract fast classical JEV features (unigram math identifiers + token 2/3-shingles)."""
+    prop_sig = canon_sig.split(" | ", 1)[0]
     toks = [
-        t for t in canon_sig.split()
+        t for t in prop_sig.split()
         if not t.startswith("_v") and t not in LEAN_STOPWORDS and len(t) > 1
     ]
     feats: Counter[str] = Counter()
     for t in toks:
         feats[f"1:{t}"] += 1
-    all_toks = canon_sig.split()
+    all_toks = prop_sig.split()
     for i in range(len(all_toks) - 1):
         feats[f"2:{all_toks[i]}|{all_toks[i + 1]}"] += 1
     for i in range(len(all_toks) - 2):
@@ -825,6 +856,9 @@ def _load_all_catalog_paths(root: Path) -> set[str]:
             except (OSError, json.JSONDecodeError):
                 pass
     return paths
+
+
+RELATED_WARN_MAX = 5  # per-theorem related-results warnings; the rest are counted, all are in the table
 
 
 def run_gate4_math_quality_and_dedup(
@@ -1117,6 +1151,30 @@ def run_gate4_math_quality_and_dedup(
             "high_similarity_theorems": high_sim_count,
         }
 
+    # 3. Advisory related-results report (never blocks): for each new or changed public
+    #    theorem, the closest existing theorems by concept overlap and statement shape
+    #    (`lemma_index.duplicate_check`); flagged pairs go to G5 for a Lean confirmation.
+    related_report: list[dict[str, Any]] = []
+    related_pairs: list[dict[str, Any]] = []
+    if hasattr(L, "duplicate_check"):
+        try:
+            related_report = L.duplicate_check(base_root, pr_root, [c["path"] for c in changed_kits])
+            related_pairs = L.confirmation_pairs(related_report)
+        except Exception as exc:  # an advisory check must not take the gate down
+            warnings.append(f"[RELATED_CHECK_ERROR] {type(exc).__name__}: {exc}")
+        flagged = sorted((r for r in related_report if r["flagged"]), key=lambda r: -r["hits"][0]["score"])
+        for rec in flagged[:RELATED_WARN_MAX]:
+            top = rec["hits"][0]
+            warnings.append(
+                f"[RELATED_EXISTING:{top['score']:.2f}] {rec['path']}:{rec['line']} `{rec['name']}` "
+                f"may restate `{top['name']}` ({top['module']}:{top['line']}); see the related-results table"
+            )
+        if len(flagged) > RELATED_WARN_MAX:
+            warnings.append(
+                f"[RELATED_EXISTING] {len(flagged) - RELATED_WARN_MAX} more of {len(related_report)} new theorems "
+                "have a close existing theorem; see the related-results table"
+            )
+
     return {
         "gate": "G4_MATH_QUALITY_AND_DEDUP",
         "status": "PASS" if not problems else "FAIL",
@@ -1125,6 +1183,8 @@ def run_gate4_math_quality_and_dedup(
         "warnings": warnings,
         "near_duplicates": near_duplicates,
         "substance_metrics": substance_metrics,
+        "related_report": related_report,
+        "related_pairs": related_pairs,
     }
 
 
@@ -1194,12 +1254,133 @@ def compute_lean_build_plan(
     return plan, targets
 
 
+RELATED_COMPILE_BUDGET_S = 300  # extra base modules compiled for the related-results confirmation
+RELATED_CONFIRM_TIMEOUT_S = 300
+# The confirmation only uses what is left of G5's first 15 minutes (the job times out at 25),
+# and starts only if at least RELATED_MIN_CONFIRM_S of that is left.
+RELATED_GATE5_DEADLINE_S = 900
+RELATED_MIN_CONFIRM_S = 60
+
+
+def _confirm_related_pairs(
+    pairs: list[dict[str, Any]],
+    ordered: list[tuple[str, Path]],
+    lean_root: Path,
+    build_dir: Path,
+    compiled: list[str],
+    lean_exe: str,
+    lean_project: Path,
+    run_env: dict[str, str],
+    deadline: float | None = None,
+) -> dict[str, Any]:
+    """Advisory, never a problem: try to prove each flagged new theorem from its closest
+    existing theorem (`lemma_index.lean_confirmation_source`). The base modules a pair
+    needs that G5 did not compile are compiled first, within RELATED_COMPILE_BUDGET_S.
+    Nothing runs past `deadline` (a `time.perf_counter()` value)."""
+    t0 = time.perf_counter()
+    if deadline is None:
+        deadline = t0 + RELATED_COMPILE_BUDGET_S + RELATED_CONFIRM_TIMEOUT_S
+    if deadline - t0 < RELATED_MIN_CONFIRM_S:
+        return {"status": "SKIPPED", "elapsed_seconds": 0.0, "results": [],
+                "notes": [f"less than {RELATED_MIN_CONFIRM_S}s of the G5 time budget left"]}
+    compile_end = min(t0 + RELATED_COMPILE_BUDGET_S, deadline - RELATED_MIN_CONFIRM_S)
+    L = _load_module_from(SCRIPT_DIR / "lemma_index.py", "_gate5_lemma_index")
+    mod_to_path = dict(ordered)
+    import_re = re.compile(r"^\s*(?:public\s+|meta\s+)*import\s+(GoldbachCircleToolkit(?:\.[A-Za-z0-9_']+)?)\b")
+    deps: dict[str, set[str]] = {}
+    for mod_name, src in ordered:
+        deps[mod_name] = {
+            m.group(1)
+            for line in src.read_text(encoding="utf-8", errors="replace").splitlines()
+            if (m := import_re.match(line)) and m.group(1) in mod_to_path
+        }
+    have = set(compiled)
+    usable: list[dict[str, Any]] = []
+    notes: list[str] = []
+    for pair in pairs:
+        need: set[str] = set()
+        todo = [pair["new_module"], pair["old_module"]]
+        while todo:
+            cur = todo.pop()
+            if cur not in need:
+                need.add(cur)
+                todo.extend(deps.get(cur, ()))
+        if not need <= set(mod_to_path):
+            notes.append(f"{pair['new']}: module not in the compile plan")
+            continue
+        ok = True
+        for mod_name, src in ordered:
+            if mod_name not in need or mod_name in have:
+                continue
+            remaining = compile_end - time.perf_counter()
+            if remaining <= 5:
+                notes.append(f"{pair['new']}: compile budget used up")
+                ok = False
+                break
+            out_olean = build_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
+            out_olean.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                res = subprocess.run(
+                    [lean_exe, "-R", str(lean_root), "-o", str(out_olean), str(src)],
+                    cwd=lean_project, env=run_env, capture_output=True, text=True,
+                    encoding="utf-8", errors="replace", timeout=remaining,
+                )
+            except subprocess.TimeoutExpired:
+                notes.append(f"{pair['new']}: compiling {mod_name} exceeded the budget")
+                ok = False
+                break
+            if res.returncode != 0:
+                notes.append(f"{pair['new']}: {mod_name} did not compile")
+                ok = False
+                break
+            have.add(mod_name)
+        if ok:
+            usable.append(pair)
+    results: list[Any] = []
+    confirm_timeout = min(RELATED_CONFIRM_TIMEOUT_S, deadline - time.perf_counter())
+    if usable and confirm_timeout < 10:
+        notes.append("no time left for the confirmation file")
+        usable = []
+    if usable:
+        src_text, layout = L.lean_confirmation_source(usable)
+        confirm_file = build_dir / "_RelatedConfirm.lean"
+        confirm_file.write_text(src_text, encoding="utf-8", newline="\n")
+        try:
+            out: Any = subprocess.run(
+                [lean_exe, "--json", str(confirm_file)],
+                cwd=lean_project, env=run_env, capture_output=True, text=True,
+                encoding="utf-8", errors="replace", timeout=confirm_timeout,
+            ).stdout
+        except subprocess.TimeoutExpired as exc:
+            # keep what Lean printed before the cut: blocks are only counted with their marker
+            notes.append(f"confirmation file exceeded {round(confirm_timeout)}s; partial output used")
+            out = exc.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", errors="replace")
+        messages = []
+        for line in out.splitlines():
+            try:
+                msg = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(msg, dict):
+                messages.append(msg)
+        results = L.parse_confirmation(messages, layout, len(usable))
+    return {
+        "status": "DONE" if usable else "SKIPPED",
+        "elapsed_seconds": round(time.perf_counter() - t0, 2),
+        "results": [dict(p, result=r) for p, r in zip(usable, results)],
+        "notes": notes,
+    }
+
+
 def run_gate5_lean_kernel_replay(
     pr_root: Path,
     changes: list[dict[str, str]],
     lean_project: Path | None,
     elan_home: Path | None = None,
     strict_warnings: bool = True,
+    related_pairs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     changed_lean_rels = {
         c["path"]
@@ -1330,16 +1511,20 @@ def run_gate5_lean_kernel_replay(
             out_olean = build_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
             out_olean.parent.mkdir(parents=True, exist_ok=True)
             rel_src = "lean/" + src.relative_to(lean_root).as_posix()
-            res = subprocess.run(
-                [lean_exe, "--json", "-R", str(lean_root), "-o", str(out_olean), str(src)],
-                cwd=lean_project,
-                env=run_env,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=900,
-            )
+            try:
+                res = subprocess.run(
+                    [lean_exe, "--json", "-R", str(lean_root), "-o", str(out_olean), str(src)],
+                    cwd=lean_project,
+                    env=run_env,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=900,
+                )
+            except subprocess.TimeoutExpired:
+                problems.append(f"[LEAN_COMPILE_TIMEOUT] {mod_name}: timed out after 900s")
+                break
             diag_warnings: list[str] = []
             diag_errors: list[str] = []
             for line in res.stdout.splitlines():
@@ -1360,7 +1545,8 @@ def run_gate5_lean_kernel_replay(
 
             if res.returncode != 0:
                 detail = "; ".join(diag_errors[:4]) or (res.stderr or res.stdout).strip()[-300:]
-                problems.append(f"[LEAN_COMPILE_FAIL] {mod_name}: {detail}")
+                oom_hint = " (likely OOM / SIGKILL)" if res.returncode in (-9, 137) else ""
+                problems.append(f"[LEAN_COMPILE_FAIL] {mod_name} (exit={res.returncode}{oom_hint}): {detail}")
                 break
 
             if diag_warnings and rel_src in changed_lean_rels:
@@ -1372,74 +1558,114 @@ def run_gate5_lean_kernel_replay(
 
             compiled_mods.append(mod_name)
 
+        # Order PR-direct modules and drop-in demos BEFORE shared legacy monolith `Examples`
+        # so PR modules are always audited and kernel-replayed first.
+        audited_mods = sorted(
+            (m for m in compiled_mods if m in target_mods),
+            key=lambda m: (m == "Examples", m),
+        )
+        replayed_ok: list[str] = []
+
         # Pure-kernel `importModules (trustLevel := 0) (loadExts := false)` + `collectAxioms`
+        # Run per module to bound peak memory and avoid 300s timeouts on multi-module PRs.
         # Candidate elaborators NEVER run during this check!
-        audited_mods = sorted(m for m in compiled_mods if m in target_mods)
         if not problems and audited_mods:
-            mod_literals = ", ".join(f"{{ module := `{m} }}" for m in audited_mods)
-            mod_strings = ", ".join(f'"{m}"' for m in audited_mods)
             inspector = build_dir / "_PureKernelAxiomGate.lean"
-            inspector.write_text(
-                "import Lean\n"
-                "open Lean in\n"
-                "#eval show IO Unit from do\n"
-                f"  let env ← importModules #[{mod_literals}] {{}} (trustLevel := 0) (loadExts := false)\n"
-                '  let allowed : List String := ["propext", "Classical.choice", "Quot.sound"]\n'
-                f"  let targets : List String := [{mod_strings}]\n"
-                "  let mut totalConsts := 0\n"
-                "  for idx in [:env.header.moduleNames.size] do\n"
-                "    let mName := env.header.moduleNames[idx]!.toString\n"
-                "    if targets.contains mName then\n"
-                "      let cNames := env.header.moduleData[idx]!.constNames\n"
-                "      if cNames.isEmpty then\n"
-                '        throw <| IO.userError s!"EMPTY_COMPILED_MODULE:{mName}"\n'
-                "      for name in cNames do\n"
-                '        let (axs, _) ← Core.CoreM.toIO (Lean.collectAxioms name) { fileName := "<gate>", fileMap := default } { env := env }\n'
-                "        let bad := axs.toList.map toString |>.filter (fun a => !allowed.contains a)\n"
-                "        if !bad.isEmpty then\n"
-                '          throw <| IO.userError s!"DISALLOWED_AXIOMS:{mName}:{name}:{bad}"\n'
-                "        totalConsts := totalConsts + 1\n"
-                '  IO.println s!"PURE_KERNEL_VERIFIED_CONSTS={totalConsts}"\n',
-                encoding="utf-8",
-                newline="\n",
-            )
-            a_res = subprocess.run(
-                [lean_exe, str(inspector)],
-                cwd=lean_project,
-                env=run_env,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=300,
-            )
-            if a_res.returncode != 0:
-                tail = (a_res.stderr or a_res.stdout).strip()[-320:]
-                problems.append(f"[PURE_KERNEL_AXIOM_AUDIT_FAIL] {tail}")
-            else:
-                m_cnt = re.search(r"^PURE_KERNEL_VERIFIED_CONSTS=(\d+)\s*$", a_res.stdout, re.M)
-                if not m_cnt:
-                    problems.append("[PURE_KERNEL_AXIOM_AUDIT_FAIL] missing constant count marker")
+            for mod_name in audited_mods:
+                inspector.write_text(
+                    "import Lean\n"
+                    "open Lean in\n"
+                    "#eval show IO Unit from do\n"
+                    f"  let env ← importModules #[{{ module := `{mod_name} }}] {{}} (trustLevel := 0) (loadExts := false)\n"
+                    '  let allowed : List String := ["propext", "Classical.choice", "Quot.sound"]\n'
+                    f'  let target : String := "{mod_name}"\n'
+                    "  let mut totalConsts := 0\n"
+                    "  for idx in [:env.header.moduleNames.size] do\n"
+                    "    let mName := env.header.moduleNames[idx]!.toString\n"
+                    "    if mName == target then\n"
+                    "      let cNames := env.header.moduleData[idx]!.constNames\n"
+                    "      if cNames.isEmpty then\n"
+                    '        throw <| IO.userError s!"EMPTY_COMPILED_MODULE:{mName}"\n'
+                    "      for name in cNames do\n"
+                    '        let (axs, _) ← Core.CoreM.toIO (Lean.collectAxioms name) { fileName := "<gate>", fileMap := default } { env := env }\n'
+                    "        let bad := axs.toList.map toString |>.filter (fun a => !allowed.contains a)\n"
+                    "        if !bad.isEmpty then\n"
+                    '          throw <| IO.userError s!"DISALLOWED_AXIOMS:{mName}:{name}:{bad}"\n'
+                    "        totalConsts := totalConsts + 1\n"
+                    '  IO.println s!"PURE_KERNEL_VERIFIED_CONSTS={totalConsts}"\n',
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                try:
+                    a_res = subprocess.run(
+                        [lean_exe, str(inspector)],
+                        cwd=lean_project,
+                        env=run_env,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        timeout=300,
+                    )
+                except subprocess.TimeoutExpired:
+                    problems.append(f"[PURE_KERNEL_AXIOM_AUDIT_TIMEOUT] {mod_name}: timed out after 300s")
+                    continue
+                if a_res.returncode != 0:
+                    tail = (a_res.stderr or a_res.stdout).strip()[-320:]
+                    oom_hint = " (likely OOM / SIGKILL)" if a_res.returncode in (-9, 137) else ""
+                    problems.append(
+                        f"[PURE_KERNEL_AXIOM_AUDIT_FAIL] {mod_name} (exit={a_res.returncode}{oom_hint}): {tail}"
+                    )
                 else:
-                    total_verified_consts = int(m_cnt.group(1))
+                    m_cnt = re.search(r"^PURE_KERNEL_VERIFIED_CONSTS=(\d+)\s*$", a_res.stdout, re.M)
+                    if not m_cnt:
+                        problems.append(f"[PURE_KERNEL_AXIOM_AUDIT_FAIL] {mod_name}: missing constant count marker")
+                    else:
+                        total_verified_consts += int(m_cnt.group(1))
 
         # Independent `leanchecker -v` fresh C++ kernel replay on every audited module
+        # (PR modules run before legacy `Examples`; do not break early so every PR module gets a receipt).
         if not problems and audited_mods:
             for mod_name in audited_mods:
-                lc_res = subprocess.run(
-                    [leanchecker_exe, "-v", mod_name],
-                    cwd=lean_project,
-                    env=run_env,
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    timeout=600,
-                )
+                try:
+                    lc_res = subprocess.run(
+                        [leanchecker_exe, "-v", mod_name],
+                        cwd=lean_project,
+                        env=run_env,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        timeout=600,
+                    )
+                except subprocess.TimeoutExpired:
+                    problems.append(f"[LEANCHECKER_REPLAY_TIMEOUT] {mod_name}: timed out after 600s")
+                    continue
                 if lc_res.returncode != 0:
                     tail = (lc_res.stderr or lc_res.stdout).strip()[-300:]
-                    problems.append(f"[LEANCHECKER_REPLAY_FAIL] {mod_name}: {tail}")
-                    break
+                    oom_hint = " (likely OOM / SIGKILL)" if lc_res.returncode in (-9, 137) else ""
+                    problems.append(
+                        f"[LEANCHECKER_REPLAY_FAIL] {mod_name} (exit={lc_res.returncode}{oom_hint}): {tail}"
+                    )
+                else:
+                    replayed_ok.append(mod_name)
+
+        # Advisory related-results confirmation (G4 pairs), reusing this build directory.
+        related_confirmation: dict[str, Any] = {"status": "NOT_APPLICABLE", "results": [], "notes": []}
+        if related_pairs and not problems:
+            try:
+                related_confirmation = _confirm_related_pairs(
+                    related_pairs, ordered, lean_root, build_dir, compiled_mods,
+                    lean_exe, lean_project, run_env, deadline=t0 + RELATED_GATE5_DEADLINE_S,
+                )
+            except Exception as exc:  # advisory: never turn into a problem
+                related_confirmation = {"status": "ERROR", "results": [], "notes": [f"{type(exc).__name__}: {exc}"]}
+            for item in related_confirmation["results"]:
+                if item.get("result"):
+                    warnings.append(
+                        f"[LEAN_CONFIRMED_RESTATEMENT] `{item['new']}` follows from `{item['old']}` "
+                        f"by `{item['result']['attempt']}`"
+                    )
 
     elapsed_s = round(time.perf_counter() - t0, 2)
     return {
@@ -1447,10 +1673,11 @@ def run_gate5_lean_kernel_replay(
         "status": "PASS" if not problems else "FAIL",
         "elapsed_seconds": elapsed_s,
         "compiled_modules": compiled_mods,
-        "audited_modules": audited_mods if not problems else [],
+        "audited_modules": replayed_ok,
         "verified_constants": total_verified_consts,
         "problems": problems,
         "warnings": warnings,
+        "related_confirmation": related_confirmation,
     }
 
 
@@ -1546,8 +1773,19 @@ def evaluate_pr_trees(
             "warnings": ["Candidate Lean compilation skipped due to G1_STATIC_SECURITY failure"],
         }
     else:
-        g5 = run_gate5_lean_kernel_replay(pr_root, changes, lean_project=lean_project, elan_home=elan_home)
+        g5 = run_gate5_lean_kernel_replay(
+            pr_root, changes, lean_project=lean_project, elan_home=elan_home,
+            related_pairs=g4.get("related_pairs") or None,
+        )
     g6 = run_gate6_merge_clean(repo_git_dir, base_sha, pr_sha)
+    related_markdown = ""
+    if g4.get("related_report"):
+        lemma_script = base_root / "scripts" / "lemma_index.py"
+        L = _load_module_from(lemma_script if lemma_script.is_file() else SCRIPT_DIR / "lemma_index.py",
+                              "_trusted_lemma_index_render")
+        if hasattr(L, "render_duplicate_markdown"):
+            related_markdown = L.render_duplicate_markdown(
+                g4["related_report"], (g5.get("related_confirmation") or {}).get("results"))
 
     gates = [g1, g2, g3, g4, g5, g6]
     failed_gates = [g["gate"] for g in gates if g["status"] == "FAIL"]
@@ -1602,6 +1840,7 @@ def evaluate_pr_trees(
         "problems": all_problems,
         "warnings": all_warnings,
         "gates": {g["gate"]: g for g in gates},
+        "related_markdown": related_markdown,
     }
 
 
@@ -1666,6 +1905,9 @@ def render_verdict_markdown(report: dict[str, Any]) -> str:
         lines += ["", "### Non-Blocking Warnings & JEV Near-Duplicate Alerts", ""]
         for w in report["warnings"]:
             lines.append(f"- {w}")
+
+    if report.get("related_markdown"):
+        lines += ["", report["related_markdown"].rstrip("\n")]
 
     return "\n".join(lines) + "\n"
 

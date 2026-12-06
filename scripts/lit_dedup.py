@@ -26,17 +26,15 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlparse
+from urllib.parse import parse_qsl, unquote, urlencode, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LIT_REL = Path("docs") / "literature"
 
 _LATEX_CMD_RE = re.compile(r"\\[A-Za-z]+|[{}$^_]")
-_NON_ALNUM_RE = re.compile(r"[^a-z0-9\s]+")
-_ARXIV_PREFIX_RE = re.compile(r"^(?:https?://(?:export\.)?arxiv\.org/(?:abs|pdf|e-print)/|arxiv:)", re.IGNORECASE)
+_ARXIV_PREFIX_RE = re.compile(r"^(?:https?://(?:export\.)?arxiv\.org/(?:abs|pdf|html|e-print)/|arxiv:)", re.IGNORECASE)
 _ARXIV_VER_RE = re.compile(r"(v\d+)(?:\.pdf)?$", re.IGNORECASE)
 _DOI_PREFIX_RE = re.compile(r"^(?:https?://(?:dx\.)?doi\.org/|doi:)", re.IGNORECASE)
-_GH_PREFIX_RE = re.compile(r"^https?://(?:www\.)?github\.com/", re.IGNORECASE)
 
 TITLE_STOPWORDS = frozenset(
     {
@@ -94,7 +92,16 @@ def strip_accents(text: str) -> str:
 def normalize_doi(raw: object) -> str | None:
     if not isinstance(raw, str) or not raw.strip():
         return None
-    cleaned = _DOI_PREFIX_RE.sub("", raw.strip()).strip().rstrip("/").lower()
+    value = raw.strip()
+    if value.lower().startswith(("http://", "https://")):
+        try:
+            parsed = urlparse(value)
+        except ValueError:
+            return None
+        if parsed.hostname not in {"doi.org", "dx.doi.org"}:
+            return None
+        value = unquote(parsed.path).lstrip("/")
+    cleaned = _DOI_PREFIX_RE.sub("", value).strip().rstrip("/").lower()
     return cleaned or None
 
 
@@ -102,7 +109,14 @@ def split_arxiv_id(raw: object) -> tuple[str | None, str | None]:
     """Return ``(versionless_base, version_tag_or_None)`` for an arXiv ID or URL."""
     if not isinstance(raw, str) or not raw.strip():
         return None, None
-    s = _ARXIV_PREFIX_RE.sub("", raw.strip()).strip()
+    s = raw.strip()
+    if s.lower().startswith(("http://", "https://")):
+        try:
+            parsed = urlparse(s)
+        except ValueError:
+            return None, None
+        s = parsed._replace(query="", fragment="").geturl()
+    s = _ARXIV_PREFIX_RE.sub("", s).strip()
     if s.lower().endswith(".pdf"):
         s = s[:-4]
     ver = None
@@ -117,13 +131,25 @@ def split_arxiv_id(raw: object) -> tuple[str | None, str | None]:
 def normalize_github(raw: object) -> str | None:
     if not isinstance(raw, str) or not raw.strip():
         return None
-    s = _GH_PREFIX_RE.sub("", raw.strip()).strip().rstrip("/")
-    if s.endswith(".git"):
-        s = s[:-4]
-    parts = [p for p in s.split("/") if p]
-    if len(parts) >= 2:
-        return f"{parts[0]}/{parts[1]}".lower()
-    return None
+    try:
+        parsed = urlparse(raw.strip())
+    except ValueError:
+        return None
+    if parsed.scheme or parsed.netloc:
+        if parsed.scheme.lower() not in {"", "http", "https"}:
+            return None
+        if parsed.hostname not in {"github.com", "www.github.com"}:
+            return None
+    parts = parsed.path.strip("/").split("/")
+    if len(parts) < 2:
+        return None
+    owner, repo = parts[:2]
+    if repo.lower().endswith(".git"):
+        repo = repo[:-4]
+    if any(p in {"", ".", ".."} or not re.fullmatch(r"[A-Za-z0-9_.-]+", p)
+           for p in (owner, repo)):
+        return None
+    return f"{owner}/{repo}".lower()
 
 
 def normalize_url(raw: object) -> str | None:
@@ -149,7 +175,7 @@ def normalize_title(raw: object) -> str:
         return ""
     s = _LATEX_CMD_RE.sub(" ", raw)
     s = strip_accents(s).casefold()
-    s = _NON_ALNUM_RE.sub(" ", s)
+    s = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in s)
     tokens = [tok for tok in s.split() if tok and tok not in TITLE_STOPWORDS]
     return " ".join(tokens)
 
@@ -161,7 +187,8 @@ def normalize_author_surname(raw: object, translit_map: dict[str, str]) -> str:
     low = s.casefold()
     if low in translit_map:
         return translit_map[low]
-    folded = _NON_ALNUM_RE.sub(" ", strip_accents(low)).strip()
+    folded = "".join(ch if ch.isalnum() or ch.isspace() else " "
+                     for ch in strip_accents(low)).strip()
     if folded in translit_map:
         return translit_map[folded]
     # Handle "Surname, Given" vs "Given Surname"
@@ -173,7 +200,7 @@ def normalize_author_surname(raw: object, translit_map: dict[str, str]) -> str:
     s_low = surname_raw.casefold()
     if s_low in translit_map:
         return translit_map[s_low]
-    s_folded = _NON_ALNUM_RE.sub("", strip_accents(s_low))
+    s_folded = "".join(ch for ch in strip_accents(s_low) if ch.isalnum())
     return translit_map.get(s_folded, s_folded)
 
 
@@ -242,6 +269,17 @@ def extract_canonical_identifiers(record: dict[str, Any]) -> tuple[dict[str, str
             out.setdefault("canonical_url", nu)
             break
     return out, arxiv_ver
+
+
+def _candidate_version(record: dict[str, Any], ext_ids: dict[str, str], arxiv_ver: str | None) -> str:
+    """Use the same revision metadata for comparison and raw-record registration."""
+    return str(
+        record.get("version")
+        or (f"arXiv:{ext_ids['arxiv_base']}{arxiv_ver}"
+            if arxiv_ver and ext_ids.get("arxiv_base") else "")
+        or record.get("pinned_commit")
+        or ""
+    )
 
 
 _PURE_ARXIV_VER_RE = re.compile(r"^(?:arxiv:)?([a-z0-9./-]+?)v(\d+)$", re.IGNORECASE)
@@ -361,7 +399,7 @@ class DedupIndex:
         self._load_all_pools()
 
     def _register(self, record: dict[str, Any], pool: str) -> None:
-        ext_ids, _ = extract_canonical_identifiers(record)
+        ext_ids, arxiv_ver = extract_canonical_identifiers(record)
         authors = record.get("authors") if isinstance(record.get("authors"), list) else []
         first_surname = normalize_author_surname(authors[0], self.translit) if authors else ""
         titles = [str(record.get("title") or "")] + [str(t) for t in (record.get("title_alt") or [])]
@@ -372,7 +410,10 @@ class DedupIndex:
             "year": record.get("year") if isinstance(record.get("year"), int) else None,
             "first_surname": first_surname,
             "norm_titles": norm_titles,
-            "latest_version": str((record.get("lifecycle") or {}).get("latest_version", "")),
+            "latest_version": str(
+                (record.get("lifecycle") or {}).get("latest_version")
+                or _candidate_version(record, ext_ids, arxiv_ver)
+            ),
             "ext_ids": ext_ids,
         }
         self.records.append(entry)
@@ -410,12 +451,7 @@ class DedupIndex:
         for k, v in ext_ids.items():
             hit = self.ext_lookup.get((k, v))
             if hit is not None:
-                cand_ver = str(
-                    cand.get("version")
-                    or (f"arXiv:{ext_ids['arxiv_base']}{arxiv_ver}" if arxiv_ver else "")
-                    or cand.get("pinned_commit")
-                    or ""
-                )
+                cand_ver = _candidate_version(cand, ext_ids, arxiv_ver)
                 decision, reason = _compare_versions(k, v, cand_ver, hit["latest_version"])
                 return {
                     "decision": decision,
@@ -567,11 +603,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: candidates file not found: {args.candidates}", file=sys.stderr)
         return 2
 
-    raw = json.loads(args.candidates.read_text(encoding="utf-8"))
-    items = raw.get("candidates", []) if isinstance(raw, dict) else raw
+    try:
+        raw = json.loads(args.candidates.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot read candidates JSON: {exc}", file=sys.stderr)
+        return 2
+    items = raw.get("candidates") if isinstance(raw, dict) else raw
     if not isinstance(items, list):
         print("ERROR: candidates JSON must be a list or an object with 'candidates' list", file=sys.stderr)
         return 2
+    for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            print(f"ERROR: candidate at index {i} must be an object", file=sys.stderr)
+            return 2
 
     idx = DedupIndex(root)
     new_items: list[dict[str, Any]] = []
@@ -579,8 +623,6 @@ def main(argv: list[str] | None = None) -> int:
     summary_counts: Counter[str] = Counter()
 
     for i, item in enumerate(items):
-        if not isinstance(item, dict):
-            continue
         verdict = idx.classify_candidate(item)
         summary_counts[verdict["decision"]] += 1
         if verdict["decision"] == "NEW_CANDIDATE":

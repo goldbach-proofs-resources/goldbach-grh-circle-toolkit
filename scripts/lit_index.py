@@ -70,6 +70,21 @@ def _parse_iso_date(raw: object) -> dt.date | None:
         return None
 
 
+def _parse_iso_utc(raw: object) -> dt.datetime | None:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = raw.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        parsed = dt.datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(dt.timezone.utc)
+
+
 def filter_entries(
     entries: list[dict[str, Any]],
     *,
@@ -156,6 +171,71 @@ def format_brief(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+BOARD_BUCKETS: tuple[tuple[str, str, set[str]], ...] = (
+    ("RED", "VERIFIED_SOUND (Trusted Baseline)", {"VERIFIED_SOUND"}),
+    (
+        "YELLOW",
+        "VERIFIED_WITH_CAVEATS / PARTIAL_TOOL_ONLY (Use with Care)",
+        {"VERIFIED_WITH_CAVEATS", "PARTIAL_TOOL_ONLY"},
+    ),
+    ("GRAY", "SUPERSEDED (Historical Reference)", {"SUPERSEDED"}),
+    ("BLACK", "QUARANTINED_ERRONEOUS (Rejected / Do Not Cite)", {"QUARANTINED_ERRONEOUS"}),
+)
+
+
+def format_board(rows: list[dict[str, Any]]) -> str:
+    """Render matched entries as a grouped Red / Yellow / Gray / Black Markdown board."""
+    grouped: dict[str, list[dict[str, Any]]] = {tag: [] for tag, _, _ in BOARD_BUCKETS}
+    other: list[dict[str, Any]] = []
+    for row in rows:
+        audit = row.get("audit") if isinstance(row.get("audit"), dict) else {}
+        status = str(audit.get("status", "UNKNOWN"))
+        placed = False
+        for tag, _, statuses in BOARD_BUCKETS:
+            if status in statuses:
+                grouped[tag].append(row)
+                placed = True
+                break
+        if not placed:
+            other.append(row)
+
+    lines: list[str] = [
+        "# Literature Red / Yellow / Gray / Black Board",
+        "",
+        "Summary: "
+        + " | ".join(f"{tag}={len(grouped[tag])}" for tag, _, _ in BOARD_BUCKETS)
+        + f" | TOTAL={len(rows)}",
+    ]
+    for tag, heading, _ in BOARD_BUCKETS:
+        bucket = sorted(
+            grouped[tag],
+            key=lambda r: (-(int(r.get("year") or 0)), str(r.get("id", ""))),
+        )
+        lines.append("")
+        lines.append(f"## [{tag}] {heading} ({len(bucket)})")
+        if not bucket:
+            lines.append("- (none)")
+            continue
+        for row in bucket:
+            audit = row.get("audit") if isinstance(row.get("audit"), dict) else {}
+            status = str(audit.get("status", "UNKNOWN"))
+            if row.get("_pool") == "rejected":
+                reasons = audit.get("rejection_reasons") or []
+                note = str(reasons[0]) if reasons else "Quarantined"
+            else:
+                note = str(row.get("one_line_takeaway") or "")
+            lines.append(
+                f"- `{row.get('id', '')}` ({row.get('year', '')}, {row.get('track', '')}, {status}) — "
+                f"{row.get('title', '')}: {note}"
+            )
+    if other:
+        lines.append("")
+        lines.append(f"## [OTHER] Unclassified ({len(other)})")
+        for row in other:
+            lines.append(f"- `{row.get('id', '')}` — {row.get('title', '')}")
+    return "\n".join(lines)
+
+
 def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
     root = root.resolve()
     accepted = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
@@ -172,14 +252,38 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
             watch_count += 1
 
     watermarks: dict[str, str] = {}
+    wm_parsed: dict[str, dt.datetime | None] = {}
     wm_dir = root / WATERMARKS_DIR_REL
     if wm_dir.is_dir():
         for wm_file in sorted(wm_dir.glob("*.json")):
             try:
                 obj = json.loads(wm_file.read_text(encoding="utf-8"))
-                watermarks[str(obj.get("source", wm_file.stem))] = str(obj.get("last_synced_utc", ""))
             except (OSError, json.JSONDecodeError):
                 continue
+            if not isinstance(obj, dict):
+                continue
+            updates: list[tuple[str, str]] = []
+            if isinstance(obj.get("sources"), dict):
+                for src, ts in obj["sources"].items():
+                    if isinstance(src, str) and src and isinstance(ts, str):
+                        updates.append((src, ts))
+            elif isinstance(obj.get("source"), str) and obj.get("source"):
+                updates.append((str(obj["source"]), str(obj.get("last_synced_utc", ""))))
+            else:
+                updates.append((wm_file.stem, str(obj.get("last_synced_utc", ""))))
+
+            for src, ts in updates:
+                cand_dt = _parse_iso_utc(ts)
+                if src not in watermarks:
+                    watermarks[src] = ts
+                    wm_parsed[src] = cand_dt
+                    continue
+                cur_dt = wm_parsed[src]
+                if cand_dt is not None and (cur_dt is None or cand_dt > cur_dt):
+                    watermarks[src] = ts
+                    wm_parsed[src] = cand_dt
+                elif cand_dt is None and cur_dt is None and ts > watermarks[src]:
+                    watermarks[src] = ts
 
     return {
         "accepted_total": len(accepted),
@@ -188,7 +292,7 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
         "by_track": dict(sorted(by_track.items())),
         "by_audit_status": dict(sorted(by_status.items())),
         "by_domain": dict(sorted(by_domain.items())),
-        "watermarks": watermarks,
+        "watermarks": dict(sorted(watermarks.items())),
     }
 
 
@@ -227,6 +331,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--as-of", default=None, help="reference YYYY-MM-DD date for --stale-days")
     parser.add_argument("--brief", action="store_true", help="compact one-line-per-hit output")
+    parser.add_argument(
+        "--board",
+        action="store_true",
+        help="render grouped Red/Yellow/Gray/Black Markdown board (implies --include-rejected)",
+    )
     parser.add_argument("--stats", action="store_true", help="print live SSOT statistics JSON")
     args = parser.parse_args(argv)
 
@@ -262,13 +371,16 @@ def main(argv: list[str] | None = None) -> int:
 
     as_of_date: dt.date | None = None
     if args.as_of:
-        as_of_date = _parse_iso_date(args.as_of)
-        if as_of_date is None:
+        try:
+            as_of_date = dt.date.fromisoformat(args.as_of)
+            if as_of_date.isoformat() != args.as_of:
+                raise ValueError("expected YYYY-MM-DD")
+        except ValueError:
             print(f"ERROR: invalid --as-of date {args.as_of!r}, expected YYYY-MM-DD", file=sys.stderr)
             return 2
 
     audit_set = {s.strip() for s in args.audit.split(",") if s.strip()} if args.audit else None
-    rows = load_entries(root, include_rejected=args.include_rejected)
+    rows = load_entries(root, include_rejected=(args.include_rejected or args.board))
     matched = filter_entries(
         rows,
         entry_id=args.entry_id,
@@ -285,7 +397,9 @@ def main(argv: list[str] | None = None) -> int:
         stale_days=args.stale_days,
         as_of=as_of_date,
     )
-    if args.brief:
+    if args.board:
+        print(format_board(matched))
+    elif args.brief:
         print(format_brief(matched))
     else:
         print(json.dumps(strip_internal_fields(matched), ensure_ascii=False, indent=2))

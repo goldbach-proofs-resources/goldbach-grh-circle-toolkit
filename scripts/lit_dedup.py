@@ -104,7 +104,10 @@ def split_arxiv_id(raw: object) -> tuple[str | None, str | None]:
         return None, None
     s = raw.strip()
     if s.lower().startswith(("http://", "https://")):
-        parsed = urlparse(s)
+        try:
+            parsed = urlparse(s)
+        except ValueError:
+            return None, None
         s = parsed._replace(query="", fragment="").geturl()
     s = _ARXIV_PREFIX_RE.sub("", s).strip()
     if s.lower().endswith(".pdf"):

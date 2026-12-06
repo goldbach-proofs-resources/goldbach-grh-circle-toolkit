@@ -25,6 +25,9 @@ class ArxivUrlNormalizationTests(unittest.TestCase):
         self.assertEqual(split_arxiv_id("arXiv:hep-th/9901001v3"), ("hep-th/9901001", "v3"))
         self.assertEqual(split_arxiv_id("https://arxiv.org/html/2608.14777#intro"), ("2608.14777", None))
 
+    def test_malformed_url_does_not_raise(self):
+        self.assertEqual(split_arxiv_id("https://[invalid"), (None, None))
+
     def test_html_candidate_matches_an_accepted_plain_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

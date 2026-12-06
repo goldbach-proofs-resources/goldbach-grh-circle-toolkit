@@ -3,6 +3,13 @@ import Mathlib
 /-!
 Finite reflection pairing for large values and real-weight exponential sums.
 Independently written auxiliary counting lemmas; no prime large-value estimate is assumed.
+
+The new counting input is `card_large_eq_two_mul_upper`. The Fourier symmetry
+generalizes `GoldbachCircleToolkit.realWeightedFourierSum_reflect` from
+`CenteredBilinearReflectionKit` to arbitrary finite supports. The energy step is
+the second-moment/Markov argument of
+`GoldbachCircleToolkit.LargeValuesRankinSieve.card_large_le_div_moment` in
+`LargeValuesRankinSieveKit`, combined with that pairing count.
 -/
 
 open scoped BigOperators
@@ -67,7 +74,10 @@ theorem two_le_card_of_mem (p : ℕ) (hp : Odd p) (F : ℕ → ℝ) (V : ℝ)
   have hpos := Finset.card_pos.mpr ⟨a, ha⟩
   omega
 
-/-- Reflection supplies the factor two in the upper-half second-moment estimate. -/
+/-- Pairing supplies the factor two in the second-moment/Markov argument of
+`GoldbachCircleToolkit.LargeValuesRankinSieve.card_large_le_div_moment` at `k = 2`.
+This division-free strict-level-set form permits `V = 0` and arbitrary real `F`;
+only its values on the large-value set need to be nonnegative. -/
 theorem upper_card_energy (p : ℕ) (hp : Odd p) (F : ℕ → ℝ) (V : ℝ) (hV : 0 ≤ V)
     (hsym : ∀ a, 0 < a → a < p → F (p - a) = F a) :
     2 * ((upperLargeResidues p F V).card : ℝ) * V ^ 2 ≤
@@ -91,7 +101,10 @@ theorem upper_card_energy (p : ℕ) (hp : Odd p) (F : ℕ → ℝ) (V : ℝ) (hV
 noncomputable def weightedExpSum (s : Finset ℕ) (w : ℕ → ℝ) (t : ℝ) : ℂ :=
   ∑ m ∈ s, (w m : ℂ) * Complex.exp (((2 * Real.pi * (m : ℝ) * t : ℝ) : ℂ) * Complex.I)
 
-/-- Real coefficients make reflection of a finite exponential sum its complex conjugate. -/
+/-- Arbitrary-finite-support generalization of
+`GoldbachCircleToolkit.realWeightedFourierSum_reflect` in `CenteredBilinearReflectionKit`,
+whose support is `Finset.range (n + 1)`. Real coefficients make reflection its conjugate.
+The phase computation is the identity `GoldbachCircleToolkit.arcReflectPhase_reflect`. -/
 theorem weightedExpSum_reflect (s : Finset ℕ) (w : ℕ → ℝ) (t : ℝ) :
     weightedExpSum s w (1 - t) = star (weightedExpSum s w t) := by
   have hphase (m : ℕ) :

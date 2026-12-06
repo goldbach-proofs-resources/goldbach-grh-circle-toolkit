@@ -74,6 +74,10 @@ Andrew D. Droll，2026 年 11 月 29 日版本。作者披露 AI 系统参与数
 
 ## 纸笔核查记录
 
+**点态比较。** 固定证书的修正张量在有序类型对 `(x,y)` 上等于 `D1(x)·1_prime(y) − R1(x)·D2(y) − D3(x)·R2(y) − R3(x)·D4(y) − 6·R4(y)`，其中 `R1` 至 `R4` 是四次交替更新后的残差。对非双素数对，若 `y` 为复合型，初始张量和右残差均为零。若 `y` 为素数型，`x` 为复合型，初始张量 `D1(x)` 由 `max(0,D1(x))` 控制。对每次右槽扣减，若此前 `T ≤ L·R`，则 `T−L·D ≤ L·(R−D) ≤ L·max(0,R−D)`，因为左残差 `L ≥ 0`。左槽的推导交换两侧，末端由 `R3 ≤ 6` 和 `R4 ≥ 0` 得到修正后不大于零。
+
+用网格、系数表及公开样本再次计算四组分数、残差和张量。以 `20,000,000²` 为公分母检查 1,153 个复合类型样本与一个素数原子组成的所有有序类型对。除双素数对外，1,331,715 个值均不大于零，其中 451,601 个值等于零，双素数对的值等于 `1`。这个计算覆盖样本值，分区内延拓和墙面修正见下文。 [残差定义与末端扣减](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6Defs.lean#L42-L86) · [比较引理](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6Compare.lean#L14-L103) · [固定表顺序与峰值](https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach/DoubleSieve6Data225Tables.lean#L135-L142)
+
 **独立计数推导。** `X ≤ 4` 时计数为零，因为 4 有表示 `2+2`。`X ≥ 5` 时取 `Y = ⌊(X+1)/2⌋`，则 `3 ≤ Y < X`、`X ≤ 2Y`，且 `Y−1 ≤ (X−1)/2`。按 `n ≤ Y` 与 `n > Y` 划分，同一谓词在两个区间中分别给出上界 `E(Y)` 与 `E_dyad(Y)`。强归纳时用较强目标 `E(X) ≤ D(X−1)^θ`，得到 `E(X) ≤ D(Y−1)^θ + C Y^θ ≤ (D·2^(−θ)+C)(X−1)^θ = D(X−1)^θ`。闭区间交于 `Y` 只会让计数上界多计一次。最小递归输入 `X=5` 时得到合规尺度 `Y=3`。`θ>0` 确保几何常数有限。
 
 

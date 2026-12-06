@@ -1,0 +1,21 @@
+{
+  "id": "GaussianCubicMomentsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Absolutely integrable complex Gaussian polynomial moments, an all-orders integration-by-parts recurrence, and the explicit cubic-plus-quarter transform for an arbitrary complex linear parameter.",
+  "path": "lean/GoldbachCircleToolkit/GaussianCubicMomentsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GaussianCubicMoments.gaussian",
+    "GoldbachCircleToolkit.GaussianCubicMoments.integrable_moment",
+    "GoldbachCircleToolkit.GaussianCubicMoments.gaussian_deriv",
+    "GoldbachCircleToolkit.GaussianCubicMoments.moment_recurrence",
+    "GoldbachCircleToolkit.GaussianCubicMoments.moment_three_plus_quarter"
+  ],
+  "references": [
+    "docs/attribution.d/GaussianCubicMomentsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.GaussianCubicMomentsKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

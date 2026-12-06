@@ -153,7 +153,7 @@ def normalize_title(raw: object) -> str:
         return ""
     s = _LATEX_CMD_RE.sub(" ", raw)
     s = strip_accents(s).casefold()
-    s = _NON_ALNUM_RE.sub(" ", s)
+    s = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in s)
     tokens = [tok for tok in s.split() if tok and tok not in TITLE_STOPWORDS]
     return " ".join(tokens)
 

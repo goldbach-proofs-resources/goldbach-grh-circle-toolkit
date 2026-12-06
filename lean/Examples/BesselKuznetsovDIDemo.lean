@@ -69,6 +69,12 @@ theorem diCuspSecondLocalNormDemo (P : DICuspKloosterman.CuspParameters)
   rw [DICuspKloosterman.localCuspSum_eq_kloostermanSum_of_coprime_modulusOne P hd hOne,
     norm_mul, norm_stdAddChar, one_mul]
 
+/-- A prime dividing the shared cusp modulus yields a local norm bound of two. -/
+theorem diCuspSharedPrimeDemo (P : DICuspKloosterman.CuspParameters)
+    {p : ℕ} [Fact p.Prime] (hp : p ∣ P.gcdWQ) (m n : ZMod p) :
+    ‖DICuspKloosterman.localCuspSum P p m n‖ ≤ 2 :=
+  DICuspKloosterman.norm_localCuspSum_le_two_of_prime_dvd_gcdWQ P hp m n
+
 /-- Differentiation of the integral-defined `K` is justified on positive arguments. -/
 theorem modifiedBesselKDerivativeDemo {ν x : ℝ} (hx : 0 < x) :
     HasDerivAt (GoldbachCircleToolkit.BesselK.value ν)

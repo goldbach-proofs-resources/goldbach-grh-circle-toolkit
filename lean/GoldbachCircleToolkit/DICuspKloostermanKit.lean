@@ -1552,6 +1552,150 @@ theorem localCuspSum_eq_kloostermanSum_of_coprime_modulusOne
     congr 1
     ring
 
+/-- At a divisor of the shared cusp modulus, the two residue coordinates
+are determined by a root of a single monic quadratic. -/
+theorem CuspParameters.localCuspConditions_iff_quadratic_of_dvd_gcdWQ
+    (P : CuspParameters) {d : ℕ} [NeZero d]
+    (hd : d ∣ P.gcdWQ) (δ x : ZMod d) :
+    let g : ZMod d := (P.reducedGamma : ZMod d) * (P.reducedU : ZMod d)⁻¹
+    (P.localDeltaAdmissible d δ.val ∧ P.localAlphaSpec d δ.val x.val) ↔
+      δ * (δ + g) = 1 ∧ x = δ + g := by
+  dsimp only
+  let U : ZMod d := (P.reducedU : ZMod d)
+  let G : ZMod d := (P.reducedGamma : ZMod d)
+  let g : ZMod d := G * U⁻¹
+  have hw : d ∣ P.w := hd.trans (Nat.gcd_dvd_left _ _)
+  have hOne : d ∣ P.modulusOne := (hd.trans (Nat.gcd_dvd_right _ _)).trans (dvd_mul_left _ _)
+  have hTwo : d ∣ P.modulusTwo := by
+    rw [P.modulusTwo_eq_reducedGamma_mul_w]
+    exact hw.trans (dvd_mul_left _ _)
+  have hU : IsUnit U := by
+    simpa only [U, map_intCast] using P.reducedU_isUnit_modulusTwo.map (ZMod.castHom hTwo (ZMod d))
+  have hcg : IsUnit (P.cuspGcd : ZMod d) :=
+    (ZMod.isUnit_iff_coprime _ _).mpr (P.cuspGcd_coprime_w.coprime_dvd_right hw)
+  have hgc : U * g = G := by
+    calc
+      U * g = G * (U * U⁻¹) := by dsimp [g]; ring
+      _ = G := by rw [ZMod.mul_inv_of_unit U hU, mul_one]
+  have hlin : (P.γ : ZMod d) + (P.u : ZMod d) * δ = (P.cuspGcd : ZMod d) * (U * (δ + g)) := by
+    have h := congrArg (fun z : ℤ ↦ (z : ZMod d)) (P.reducedCuspLinear_factorization δ.val)
+    simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, CuspParameters.reducedCuspLinear,
+      ZMod.natCast_zmod_val] at h
+    change (P.γ : ZMod d) + (P.u : ZMod d) * δ = (P.cuspGcd : ZMod d) * (G + U * δ) at h
+    rw [h, ← hgc]
+    ring
+  have huc : (P.u : ZMod d) = (P.cuspGcd : ZMod d) * U := by
+    simpa only [U, Int.cast_mul, Int.cast_natCast] using
+      congrArg (fun z : ℤ ↦ (z : ZMod d)) P.reducedU_factorization
+  have hrel :
+      Int.ModEq (d : ℤ) ((δ.val : ℤ) * (P.γ + P.u * δ.val)) P.u ↔ δ * (δ + g) = 1 := by
+    rw [← ZMod.intCast_eq_intCast_iff]
+    simp only [Int.cast_mul, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val]
+    rw [hlin, huc]
+    calc
+      δ * ((P.cuspGcd : ZMod d) * (U * (δ + g))) = (P.cuspGcd : ZMod d) * U ↔
+          (δ * (δ + g)) * ((P.cuspGcd : ZMod d) * U) = 1 * ((P.cuspGcd : ZMod d) * U) := by
+            rw [one_mul, show δ * ((P.cuspGcd : ZMod d) * (U * (δ + g))) =
+              (δ * (δ + g)) * ((P.cuspGcd : ZMod d) * U) by ring]
+      _ ↔ _ := (hcg.mul hU).mul_left_inj
+  have hfirst : Int.ModEq (d : ℤ) ((δ.val : ℤ) * x.val) 1 ↔ δ * x = 1 := by
+    rw [← ZMod.intCast_eq_intCast_iff]
+    simp only [Int.cast_mul, Int.cast_natCast, Int.cast_one, ZMod.natCast_zmod_val]
+  have hsecond :
+      Int.ModEq (d : ℤ) ((P.reducedU * x.val - P.reducedGamma) *
+        P.reducedCuspLinear δ.val) (P.reducedU ^ 2) ↔
+      (x - g) * (δ + g) = 1 := by
+    rw [← ZMod.intCast_eq_intCast_iff]
+    simp only [Int.cast_mul, Int.cast_sub, Int.cast_add, Int.cast_pow, Int.cast_natCast,
+      CuspParameters.reducedCuspLinear, ZMod.natCast_zmod_val]
+    change (U * x - G) * (G + U * δ) = U ^ 2 ↔ _
+    have hproduct : (U * x - G) * (G + U * δ) = ((x - g) * (δ + g)) * U ^ 2 := by
+      calc
+        _ = (U * x - U * g) * (U * g + U * δ) := by rw [hgc]
+        _ = _ := by ring
+    calc
+      (U * x - G) * (G + U * δ) = U ^ 2 ↔
+          ((x - g) * (δ + g)) * U ^ 2 = 1 * U ^ 2 := by rw [hproduct, one_mul]
+      _ ↔ _ := (hU.pow 2).mul_left_inj
+  rw [CuspParameters.localDeltaAdmissible, CuspParameters.localAlphaSpec, Nat.gcd_eq_right hOne,
+    Nat.gcd_eq_right hw, Nat.gcd_eq_right hd, Nat.gcd_eq_right hTwo, hrel, hfirst, hsecond]
+  constructor
+  · intro ⟨⟨_, _, hr⟩, hδx, _⟩
+    have hu : IsUnit δ := ⟨⟨δ, x, hδx, by rwa [mul_comm]⟩, rfl⟩
+    exact ⟨hr, hu.mul_right_inj.mp (hδx.trans hr.symm)⟩
+  · rintro ⟨hr, rfl⟩
+    have hu : IsUnit δ := ⟨⟨δ, δ + g, hr, by rwa [mul_comm]⟩, rfl⟩
+    have hv : IsUnit (δ + g) := ⟨⟨δ + g, δ, by rwa [mul_comm], hr⟩, rfl⟩
+    refine ⟨⟨?_, ?_, hr⟩, hr, ?_⟩
+    · rw [← ZMod.isUnit_iff_coprime, ZMod.natCast_zmod_val]
+      exact hu
+    · rw [isCoprime_comm, ← ZMod.isUnit_intCast_iff_isCoprime]
+      simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_zmod_val, hlin]
+      exact hcg.mul (hU.mul hv)
+    · change (δ + g - g) * (δ + g) = 1
+      simpa only [add_sub_cancel_right] using hr
+
+/-- This shared local factor is the additive character sum over the roots
+of `δ * (δ + g) = 1`, including the constant phase from the second coordinate. -/
+theorem localCuspSum_eq_quadratic_of_dvd_gcdWQ
+    (P : CuspParameters) {d : ℕ} [NeZero d] (hd : d ∣ P.gcdWQ) (m n : ZMod d) :
+    let g : ZMod d := (P.reducedGamma : ZMod d) * (P.reducedU : ZMod d)⁻¹
+    localCuspSum P d m n = ZMod.stdAddChar (m * g) *
+      ∑ δ ∈ Finset.univ.filter (fun δ : ZMod d ↦ δ * (δ + g) = 1),
+        ZMod.stdAddChar ((m + n) * δ) := by
+  classical
+  dsimp only
+  let g : ZMod d := (P.reducedGamma : ZMod d) * (P.reducedU : ZMod d)⁻¹
+  simp only [localCuspSum, P.localCuspConditions_iff_quadratic_of_dvd_gcdWQ hd,
+    ← Finset.sum_filter, Finset.mul_sum]
+  symm
+  refine Finset.sum_bij (fun δ : ZMod d ↦ fun _ ↦ (δ, δ + g)) ?_ ?_ ?_ ?_
+  · intro δ hδ
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hδ ⊢
+    exact ⟨hδ, rfl⟩
+  · intro a _ b _ hab
+    exact congrArg Prod.fst hab
+  · rintro ⟨δ, x⟩ h
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h
+    exact ⟨δ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.1⟩, Prod.ext rfl h.2.symm⟩
+  · intro δ _
+    change ZMod.stdAddChar (m * g) * ZMod.stdAddChar ((m + n) * δ) =
+      ZMod.stdAddChar (m * (δ + g) + n * δ)
+    rw [← AddChar.map_add_eq_mul]
+    congr 1
+    ring
+
+/-- A prime modulus dividing the shared cusp modulus contributes at most two
+to the absolute value of the local factor. This includes the prime `2`. -/
+theorem norm_localCuspSum_le_two_of_prime_dvd_gcdWQ
+    (P : CuspParameters) {p : ℕ} [Fact p.Prime] (hp : p ∣ P.gcdWQ)
+    (m n : ZMod p) : ‖localCuspSum P p m n‖ ≤ 2 := by
+  classical
+  rw [localCuspSum_eq_quadratic_of_dvd_gcdWQ P hp, norm_mul, norm_stdAddChar, one_mul]
+  let g : ZMod p := (P.reducedGamma : ZMod p) * (P.reducedU : ZMod p)⁻¹
+  let roots := Finset.univ.filter (fun δ : ZMod p ↦ δ * (δ + g) = 1)
+  change ‖∑ δ ∈ roots, ZMod.stdAddChar ((m + n) * δ)‖ ≤ 2
+  have hcard : roots.card ≤ 2 := by
+    rcases roots.eq_empty_or_nonempty with hempty | ⟨r, hr⟩
+    · simp [hempty]
+    · have hroot : r * (r + g) = 1 := (Finset.mem_filter.mp hr).2
+      have hsub : roots ⊆ {r, -r - g} := by
+        intro x hx
+        have hxroot : x * (x + g) = 1 := (Finset.mem_filter.mp hx).2
+        have hprod : (x - r) * (x + r + g) = 0 := by
+          calc
+            _ = x * (x + g) - r * (r + g) := by ring
+            _ = 0 := by rw [hxroot, hroot, sub_self]
+        rcases mul_eq_zero.mp hprod with h | h
+        · exact Finset.mem_insert.mpr (Or.inl (sub_eq_zero.mp h))
+        · have hx' : x = -r - g := by linear_combination h
+          exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr hx'))
+      refine (Finset.card_le_card hsub).trans ?_
+      exact (Finset.card_insert_le _ _).trans (by simp)
+  refine (norm_sum_le _ _).trans ?_
+  simp only [norm_stdAddChar, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact_mod_cast hcard
+
 private theorem prefactor_eq_phase_mul (P : CuspParameters) (m n : ℕ) :
     prefactor P m n =
       phase (1 * (m : ℝ) * (P.gcdWQ : ℝ) / ((P.u * (P.q : ℤ) : ℤ) : ℝ)) *

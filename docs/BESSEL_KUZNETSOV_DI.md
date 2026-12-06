@@ -125,6 +125,9 @@ divides the first determinant modulus and is coprime to the cusp denominator.
 `localCuspSum_eq_kloostermanSum_of_coprime_modulusOne` handles divisors of the
 second determinant modulus coprime to the first. Translating the two residue
 coordinates gives a complete sum times an explicit unit-modulus phase.
+For `d ∣ gcdWQ`, `localCuspSum_eq_quadratic_of_dvd_gcdWQ` expresses the
+sum over a monic quadratic's roots. At a prime divisor of `gcdWQ` this gives
+the bound `2`, including for the prime `2`.
 The Weil-type bound of Lemma 2.6 remains open.
 For the first Proposition 3 estimate, the positive
 gcd-kernel summation step is now proved in `DIHybridLargeSieveKit`: a divisor

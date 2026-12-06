@@ -53,6 +53,14 @@ theorem diCuspDoubleCosetDemo (P : DICuspKloosterman.CuspParameters) (m n : ℤ)
     P.stabilizerKloosterman m n = P.geometricKloosterman m n :=
   P.stabilizerKloosterman_eq_geometric m n
 
+/-- Away from the cusp denominator, an eligible local factor is an ordinary
+complete Kloosterman sum. -/
+theorem diCuspLocalFactorDemo (P : DICuspKloosterman.CuspParameters)
+    {d : ℕ} [NeZero d] (hd : d ∣ P.modulusOne) (hw : P.w.Coprime d)
+    (m n : ZMod d) :
+    DICuspKloosterman.localCuspSum P d m n = kloostermanSum n m :=
+  DICuspKloosterman.localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw m n
+
 /-- Differentiation of the integral-defined `K` is justified on positive arguments. -/
 theorem modifiedBesselKDerivativeDemo {ν x : ℝ} (hx : 0 < x) :
     HasDerivAt (GoldbachCircleToolkit.BesselK.value ν)

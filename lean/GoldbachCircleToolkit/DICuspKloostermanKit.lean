@@ -618,6 +618,87 @@ theorem admissibleResidues_card (P : CuspParameters) :
     (ZMod.natCast_eq_natCast_iff _ _ _).mp hcast
   exact hmod.eq_of_lt_of_lt hδ_lt hδ'_lt
 
+/-- The three conditions of (2.15) restricted to the parts of their moduli
+visible in `d`. -/
+def localDeltaAdmissible (P : CuspParameters) (d δ : ℕ) : Prop :=
+  Nat.Coprime δ (Nat.gcd P.modulusOne d) ∧
+    IsCoprime (P.γ + P.u * δ) (Nat.gcd P.w d : ℤ) ∧
+    Int.ModEq (Nat.gcd P.gcdWQ d : ℤ) ((δ : ℤ) * (P.γ + P.u * δ)) P.u
+
+/-- Each localized condition depends only on the class modulo `d`. -/
+theorem localDeltaAdmissible_modEq (P : CuspParameters) {d δ δ' : ℕ}
+    (h : Nat.ModEq d δ δ') :
+    P.localDeltaAdmissible d δ ↔ P.localDeltaAdmissible d δ' := by
+  have h₁ := h.of_dvd (Nat.gcd_dvd_right P.modulusOne d)
+  have h₂ := Int.natCast_modEq_iff.mpr (h.of_dvd (Nat.gcd_dvd_right P.w d))
+  have h₃ := Int.natCast_modEq_iff.mpr (h.of_dvd (Nat.gcd_dvd_right P.gcdWQ d))
+  have hl₂ := Int.ModEq.add_left (P.γ : ℤ) (h₂.mul_left P.u)
+  have hl₃ := Int.ModEq.add_left (P.γ : ℤ) (h₃.mul_left P.u)
+  have hc₁ := (ZMod.natCast_eq_natCast_iff _ _ _).2 h₁
+  have hc₂ := (ZMod.intCast_eq_intCast_iff _ _ _).2 hl₂
+  have hcop₁ : δ.Coprime (Nat.gcd P.modulusOne d) ↔
+      δ'.Coprime (Nat.gcd P.modulusOne d) := by
+    rw [← ZMod.isUnit_iff_coprime, ← ZMod.isUnit_iff_coprime, hc₁]
+  have hcop₂ : IsCoprime (P.γ + P.u * δ) (Nat.gcd P.w d : ℤ) ↔
+      IsCoprime (P.γ + P.u * δ') (Nat.gcd P.w d : ℤ) := by
+    rw [isCoprime_comm, @isCoprime_comm _ _ (P.γ + P.u * (δ' : ℤ)),
+      ← ZMod.isUnit_intCast_iff_isCoprime, ← ZMod.isUnit_intCast_iff_isCoprime, hc₂]
+  exact and_congr hcop₁ (and_congr hcop₂
+    ⟨fun hδ ↦ (h₃.mul hl₃).symm.trans hδ, fun hδ' ↦ (h₃.mul hl₃).trans hδ'⟩)
+
+/-- At the full modulus, the localized cusp conditions are exactly (2.15). -/
+theorem localDeltaAdmissible_full_iff (P : CuspParameters) (δ : ℕ) :
+    P.localDeltaAdmissible P.modulusC δ ↔ P.deltaAdmissible δ := by
+  have hw : P.w ∣ P.modulusC := by
+    apply dvd_trans _ P.modulusTwo_dvd_modulusC
+    rw [P.modulusTwo_eq_reducedGamma_mul_w]
+    exact dvd_mul_left _ _
+  have hg : P.gcdWQ ∣ P.modulusC :=
+    (Nat.gcd_dvd_left P.w P.qOverW).trans hw
+  have h₁ : Nat.gcd P.modulusOne P.modulusC = P.modulusOne :=
+    Nat.gcd_eq_left P.modulusOne_dvd_modulusC
+  have h₂ : Nat.gcd P.w P.modulusC = P.w := Nat.gcd_eq_left hw
+  have h₃ : Nat.gcd P.gcdWQ P.modulusC = P.gcdWQ := Nat.gcd_eq_left hg
+  unfold localDeltaAdmissible deltaAdmissible
+  rw [h₁, h₂, h₃]
+
+/-- For coprime factors of the full modulus, the three conditions of (2.15)
+are equivalent to the two sets of local conditions. -/
+theorem deltaAdmissible_iff_local (P : CuspParameters) {d e : ℕ}
+    (hde : d.Coprime e) (hc : d * e = P.modulusC) (δ : ℕ) :
+    P.deltaAdmissible δ ↔ P.localDeltaAdmissible d δ ∧ P.localDeltaAdmissible e δ := by
+  have hgcd (a : ℕ) (ha : a ∣ P.modulusC) :
+      Nat.gcd a d * Nat.gcd a e = a := by
+    rw [← hde.gcd_mul, hc, Nat.gcd_eq_left ha]
+  have hw : P.w ∣ P.modulusC := by
+    apply dvd_trans _ P.modulusTwo_dvd_modulusC
+    rw [P.modulusTwo_eq_reducedGamma_mul_w]
+    exact dvd_mul_left _ _
+  have hg : P.gcdWQ ∣ P.modulusC :=
+    (Nat.gcd_dvd_left P.w P.qOverW).trans hw
+  have h₁ := hgcd P.modulusOne P.modulusOne_dvd_modulusC
+  have h₂ := hgcd P.w hw
+  have h₃ := hgcd P.gcdWQ hg
+  have hcg : (Nat.gcd P.gcdWQ d).Coprime (Nat.gcd P.gcdWQ e) :=
+    hde.gcd_both _ _
+  have hmod :
+      Int.ModEq (P.gcdWQ : ℤ) ((δ : ℤ) * (P.γ + P.u * δ)) P.u ↔
+        Int.ModEq (Nat.gcd P.gcdWQ d : ℤ) ((δ : ℤ) * (P.γ + P.u * δ)) P.u ∧
+        Int.ModEq (Nat.gcd P.gcdWQ e : ℤ) ((δ : ℤ) * (P.γ + P.u * δ)) P.u := by
+    rw [Int.modEq_and_modEq_iff_modEq_mul (by simpa using hcg), ← Nat.cast_mul, h₃]
+  unfold deltaAdmissible localDeltaAdmissible
+  have hcop₁ : δ.Coprime P.modulusOne ↔
+      δ.Coprime (Nat.gcd P.modulusOne d) ∧ δ.Coprime (Nat.gcd P.modulusOne e) := by
+    rw [← Nat.coprime_mul_iff_right, h₁]
+  rw [hcop₁, hmod]
+  simp only [Int.isCoprime_iff_nat_coprime, Int.natAbs_natCast]
+  have hcop₂ : ((P.γ : ℤ) + P.u * δ).natAbs.Coprime P.w ↔
+      ((P.γ : ℤ) + P.u * δ).natAbs.Coprime (Nat.gcd P.w d) ∧
+        ((P.γ : ℤ) + P.u * δ).natAbs.Coprime (Nat.gcd P.w e) := by
+    rw [← Nat.coprime_mul_iff_right, h₂]
+  rw [hcop₂]
+  tauto
+
 /-- The common factor of `γ` and `u` can be cancelled from the last condition
 in (2.15) because it is coprime to the cusp width. -/
 theorem normalized_deltaAdmissible_modEq (P : CuspParameters) (δ : ℕ)
@@ -862,6 +943,102 @@ theorem CuspParameters.existsUnique_alpha_of_determinant (P : CuspParameters)
     · simpa only [Int.cast_natCast, CuspParameters.paperSelector] using
         (P.determinant_modEq_iff_residueTwo δ x hδ).mp h₂
 
+/-- The two normalized determinant constraints for the `α₁` coordinate,
+restricted to the parts of `modulusOne` and `modulusTwo` visible in `d`. -/
+def CuspParameters.localAlphaSpec (P : CuspParameters) (d δ x : ℕ) : Prop :=
+  Int.ModEq (Nat.gcd P.modulusOne d : ℤ) ((δ : ℤ) * x) 1 ∧
+    Int.ModEq (Nat.gcd P.modulusTwo d : ℤ)
+      ((P.reducedU * x - P.reducedGamma) * P.reducedCuspLinear δ) (P.reducedU ^ 2)
+
+/-- Both determinant constraints depend only on the two input classes modulo `d`. -/
+theorem CuspParameters.localAlphaSpec_modEq (P : CuspParameters) {d δ δ' x x' : ℕ}
+    (hδ : Nat.ModEq d δ δ') (hx : Nat.ModEq d x x') :
+    P.localAlphaSpec d δ x ↔ P.localAlphaSpec d δ' x' := by
+  have h₁ : Int.ModEq (Nat.gcd P.modulusOne d : ℤ) ((δ : ℤ) * x) ((δ' : ℤ) * x') :=
+    Int.natCast_modEq_iff.mpr ((hδ.mul hx).of_dvd (Nat.gcd_dvd_right _ _))
+  have hδ₂ := Int.natCast_modEq_iff.mpr (hδ.of_dvd (Nat.gcd_dvd_right P.modulusTwo d))
+  have hx₂ := Int.natCast_modEq_iff.mpr (hx.of_dvd (Nat.gcd_dvd_right P.modulusTwo d))
+  have hlinear : Int.ModEq (Nat.gcd P.modulusTwo d : ℤ)
+      (P.reducedCuspLinear δ) (P.reducedCuspLinear δ') :=
+    Int.ModEq.add_left (P.reducedGamma : ℤ) (hδ₂.mul_left P.reducedU)
+  have h₂ := ((hx₂.mul_left P.reducedU).sub_right (P.reducedGamma : ℤ)).mul hlinear
+  exact and_congr ⟨fun h ↦ h₁.symm.trans h, fun h ↦ h₁.trans h⟩
+    ⟨fun h ↦ h₂.symm.trans h, fun h ↦ h₂.trans h⟩
+
+/-- The normalized constraints on `α₁` split over coprime factors of `c`. -/
+theorem CuspParameters.localAlphaSpec_iff_split (P : CuspParameters) {d e : ℕ}
+    (hde : d.Coprime e) (hc : d * e = P.modulusC) (δ x : ℕ) :
+    P.localAlphaSpec P.modulusC δ x ↔
+      P.localAlphaSpec d δ x ∧ P.localAlphaSpec e δ x := by
+  have hsplit (a : ℕ) (z t : ℤ) :
+      Int.ModEq (Nat.gcd a P.modulusC : ℤ) z t ↔
+        Int.ModEq (Nat.gcd a d : ℤ) z t ∧ Int.ModEq (Nat.gcd a e : ℤ) z t := by
+    have hcop := hde.gcd_both a a
+    rw [Int.modEq_and_modEq_iff_modEq_mul (by simpa using hcop),
+      ← Nat.cast_mul, ← hde.gcd_mul, hc]
+  unfold localAlphaSpec
+  rw [hsplit P.modulusOne, hsplit P.modulusTwo]
+  tauto
+
+/-- In the full modulus, the normalized constraints characterize the
+canonical representative from (2.16). -/
+theorem CuspParameters.localAlphaSpec_iff_eq_alpha (P : CuspParameters)
+    (δ x : ℕ) (hδ : P.deltaAdmissible δ) (hx : x < P.modulusC) :
+    P.localAlphaSpec P.modulusC δ x ↔ x = P.paperSelector.alpha P δ := by
+  obtain ⟨a, ha, hu⟩ := P.existsUnique_alpha_of_determinant δ hδ
+  have hcanonical : P.paperSelector.alpha P δ = a := by
+    obtain ⟨h₁, h₂⟩ := P.paperSelector.alpha_spec P δ hδ
+    exact hu _ ⟨P.paperSelector.alpha_lt_modulusC P δ hδ,
+      (P.first_congruence_iff_deltaInverse δ _ hδ).mpr (by simpa using h₁),
+      (P.determinant_modEq_iff_residueTwo δ _ hδ).mpr
+        (by simpa [paperSelector] using h₂)⟩
+  have hfirst : Int.ModEq (P.modulusOne : ℤ) ((δ : ℤ) * x) 1 ↔
+      Int.ModEq (P.u * P.u * (P.modulusOne : ℤ))
+        ((P.u * x) * (P.u * δ)) (P.u * P.u) := by
+    simpa only [show (P.u * x) * (P.u * δ) = (P.u * P.u) * ((δ : ℤ) * x) by ring,
+      mul_one] using (Int.ModEq.mul_left_cancel_iff' (m := (P.modulusOne : ℤ))
+        (a := (δ : ℤ) * x) (b := 1) (mul_ne_zero P.hu P.hu)).symm
+  have hγ : (P.γ : ℤ) = P.cuspGcd * P.reducedGamma := by
+    exact_mod_cast P.gamma_eq_cuspGcd_mul_reducedGamma
+  let g : ℤ := P.cuspGcd
+  have hg : g ≠ 0 := by
+    dsimp [g]
+    exact_mod_cast P.cuspGcd_pos.ne'
+  have hm : (P.cuspGcd : ℤ) * P.γ * P.w = (g * g) * P.modulusTwo := by
+    rw [P.modulusTwo_eq_reducedGamma_mul_w, Nat.cast_mul, hγ]
+    dsimp [g]
+    ring
+  have hleft : (P.u * x - P.γ) * ((P.γ : ℤ) + P.u * δ) =
+      (g * g) * ((P.reducedU * x - P.reducedGamma) * P.reducedCuspLinear δ) := by
+    rw [P.reducedCuspLinear_factorization, P.reducedU_factorization, hγ]
+    dsimp [g]
+    ring
+  have hright : P.u * P.u = (g * g) * P.reducedU ^ 2 := by
+    rw [P.reducedU_factorization]
+    dsimp [g]
+    ring
+  have hsecond : Int.ModEq (P.modulusTwo : ℤ)
+      ((P.reducedU * x - P.reducedGamma) * P.reducedCuspLinear δ) (P.reducedU ^ 2) ↔
+      Int.ModEq ((P.cuspGcd : ℤ) * P.γ * P.w)
+        ((P.u * x - P.γ) * ((P.γ : ℤ) + P.u * δ)) (P.u * P.u) := by
+    rw [hm, hleft, hright, Int.ModEq.mul_left_cancel_iff' (mul_ne_zero hg hg)]
+  unfold localAlphaSpec
+  rw [Nat.gcd_eq_left P.modulusOne_dvd_modulusC, Nat.gcd_eq_left P.modulusTwo_dvd_modulusC,
+    hfirst, hsecond, hcanonical]
+  exact ⟨fun h ↦ hu x ⟨hx, h⟩, fun h ↦ h ▸ ha.2⟩
+
+/-- For representatives in `[0,c)`, belonging to the graph of the cusp
+selector is equivalent to satisfying the conditions in each coprime factor. -/
+theorem CuspParameters.delta_alpha_iff_local (P : CuspParameters)
+    {d e : ℕ} (hde : d.Coprime e) (hc : d * e = P.modulusC) {δ x : ℕ}
+    (hx : x < P.modulusC) :
+    (P.deltaAdmissible δ ∧ x = P.paperSelector.alpha P δ) ↔
+      (P.localDeltaAdmissible d δ ∧ P.localAlphaSpec d δ x) ∧
+        (P.localDeltaAdmissible e δ ∧ P.localAlphaSpec e δ x) := by
+  rw [← and_congr_right (fun hδ ↦ P.localAlphaSpec_iff_eq_alpha δ x hδ hx),
+    P.deltaAdmissible_iff_local hde hc, P.localAlphaSpec_iff_split hde hc]
+  tauto
+
 /-- Distinct admissible delta classes give distinct alpha classes for the
 canonical selector in (2.16). Both coordinates are needed: the first inverse
 alone distinguishes delta classes only modulo `modulusOne`. -/
@@ -1024,6 +1201,252 @@ private theorem summand_eq_stdAddChar (P : CuspParameters) [NeZero P.modulusC]
   unfold summand
   push_cast
   rfl
+
+private theorem stdAddChar_crt {d e : ℕ} [NeZero d] [NeZero e] [NeZero (d * e)]
+    (hde : d.Coprime e) (z : ZMod (d * e)) :
+    ZMod.stdAddChar z =
+      ZMod.stdAddChar ((Nat.gcdB d e : ZMod d) * (ZMod.chineseRemainder hde z).1) *
+      ZMod.stdAddChar ((Nat.gcdA d e : ZMod e) * (ZMod.chineseRemainder hde z).2) := by
+  have hbezout : (d : ℝ) * (Nat.gcdA d e : ℝ) + (e : ℝ) * (Nat.gcdB d e : ℝ) = 1 := by
+    have h := (Nat.gcd_eq_gcd_ab d e).symm
+    rw [hde.gcd_eq_one] at h
+    exact_mod_cast h
+  have hd : (d : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne d
+  have he : (e : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne e
+  have hphase : (z.val : ℝ) / (d * e : ℕ) =
+      (Nat.gcdB d e : ℝ) * z.val / d + (Nat.gcdA d e : ℝ) * z.val / e := by
+    push_cast
+    field_simp
+    calc
+      (z.val : ℝ) = (z.val : ℝ) * 1 := (mul_one _).symm
+      _ = (z.val : ℝ) * ((d : ℝ) * Nat.gcdA d e + (e : ℝ) * Nat.gcdB d e) := by
+        rw [hbezout]
+      _ = _ := by ring
+  have hz : ((z.val : ℤ) : ZMod (d * e)) = z := by simp
+  conv_lhs => rw [← hz, stdAddChar_intCast_eq_phase, Int.cast_natCast, hphase, phase_add]
+  have hcrt : ZMod.chineseRemainder hde z = ((z.val : ZMod d), (z.val : ZMod e)) := by
+    conv_lhs => rw [← ZMod.natCast_zmod_val z, map_natCast]
+    rfl
+  rw [hcrt]
+  have hdcast : (Nat.gcdB d e : ZMod d) * (z.val : ZMod d) =
+      ((Nat.gcdB d e * (z.val : ℤ) : ℤ) : ZMod d) := by push_cast; rfl
+  have hecast : (Nat.gcdA d e : ZMod e) * (z.val : ZMod e) =
+      ((Nat.gcdA d e * (z.val : ℤ) : ℤ) : ZMod e) := by push_cast; rfl
+  rw [hdcast, hecast, stdAddChar_intCast_eq_phase, stdAddChar_intCast_eq_phase]
+  push_cast
+  rfl
+
+/-- The finite local sum from the two determinant constraints at modulus `d`.
+The frequencies are already reduced modulo `d`. -/
+noncomputable def localCuspSum (P : CuspParameters) (d : ℕ) [NeZero d]
+    (m n : ZMod d) : ℂ := by
+  classical
+  exact ∑ r : ZMod d × ZMod d,
+    if P.localDeltaAdmissible d r.1.val ∧ P.localAlphaSpec d r.1.val r.2.val then
+      ZMod.stdAddChar (m * r.2 + n * r.1) else 0
+
+private theorem cuspKloostermanSum_eq_local (P : CuspParameters) [NeZero P.modulusC]
+    (m n : ℕ) :
+    cuspKloostermanSum P P.paperSelector m n = prefactor P m n *
+      localCuspSum P P.modulusC m n := by
+  classical
+  unfold cuspKloostermanSum localCuspSum
+  congr 1
+  rw [Fintype.sum_prod_type]
+  calc
+    _ = ∑ δ ∈ P.deltaSet,
+        ZMod.stdAddChar ((m : ZMod P.modulusC) * (P.paperSelector.alpha P δ : ZMod P.modulusC) +
+          (n : ZMod P.modulusC) * (δ : ZMod P.modulusC)) := by
+      apply Finset.sum_congr rfl
+      intro δ _
+      rw [summand_eq_stdAddChar, AddChar.map_add_eq_mul]
+    _ = ∑ r ∈ P.admissibleResidues,
+        ZMod.stdAddChar ((m : ZMod P.modulusC) *
+          (P.paperSelector.alpha P r.val : ZMod P.modulusC) + (n : ZMod P.modulusC) * r) := by
+      unfold CuspParameters.admissibleResidues
+      rw [Finset.sum_image (P.delta_zmod_injOn)]
+      apply Finset.sum_congr rfl
+      intro δ hδ
+      rw [ZMod.val_natCast_of_lt (Finset.mem_range.mp (P.deltaSet_subset_range hδ))]
+    _ = _ := by
+      have hfilter : P.admissibleResidues =
+          Finset.univ.filter (fun r : ZMod P.modulusC ↦ P.deltaAdmissible r.val) := by
+        ext r
+        simp [P.mem_admissibleResidues_iff]
+      rw [hfilter, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro r _
+      simp only [P.localDeltaAdmissible_full_iff]
+      by_cases hr : P.deltaAdmissible r.val
+      · simp only [hr, true_and, ite_true]
+        let a : ZMod P.modulusC := P.paperSelector.alpha P r.val
+        symm
+        rw [Finset.sum_eq_single a]
+        · have ha : a.val = P.paperSelector.alpha P r.val :=
+            ZMod.val_natCast_of_lt (P.paperSelector.alpha_lt_modulusC P r.val hr)
+          rw [ite_eq_left ((P.localAlphaSpec_iff_eq_alpha r.val a.val hr a.val_lt).mpr ha)]
+        · intro x _ hxa
+          rw [ite_eq_right]
+          intro h
+          apply hxa
+          have he := (P.localAlphaSpec_iff_eq_alpha r.val x.val hr x.val_lt).mp h
+          exact (ZMod.natCast_zmod_val x).symm.trans (congrArg (fun y : ℕ ↦ (y : ZMod P.modulusC)) he)
+        · simp
+      · simp [hr]
+
+/-- For `d * e = c` with coprime factors, the cusp Kloosterman sum factors
+into its two local sums after extracting the unit-norm phase in (2.14).
+The Bézout coefficients `gcdB d e` and `gcdA d e` are the inverses of `e`
+modulo `d` and `d` modulo `e`, respectively. -/
+theorem cuspKloostermanSum_eq_mul_local (P : CuspParameters) {d e : ℕ}
+    [NeZero d] [NeZero e] (hde : d.Coprime e) (hc : d * e = P.modulusC) (m n : ℕ) :
+    cuspKloostermanSum P P.paperSelector m n = prefactor P m n *
+      (localCuspSum P d ((Nat.gcdB d e : ZMod d) * m) ((Nat.gcdB d e : ZMod d) * n) *
+        localCuspSum P e ((Nat.gcdA d e : ZMod e) * m) ((Nat.gcdA d e : ZMod e) * n)) := by
+  classical
+  let : NeZero P.modulusC := ⟨P.modulusC_pos.ne'⟩
+  let : NeZero (d * e) := ⟨mul_ne_zero (NeZero.ne d) (NeZero.ne e)⟩
+  let cr : ZMod P.modulusC ≃+* ZMod d × ZMod e :=
+    (ZMod.ringEquivCongr hc.symm).trans (ZMod.chineseRemainder hde)
+  let crPair : ZMod P.modulusC × ZMod P.modulusC ≃
+      (ZMod d × ZMod d) × (ZMod e × ZMod e) :=
+    (Equiv.prodCongr cr.toEquiv cr.toEquiv).trans (Equiv.prodProdProdComm _ _ _ _)
+  have hcr (z : ZMod P.modulusC) : cr z = ((z.val : ZMod d), (z.val : ZMod e)) := by
+    conv_lhs => rw [← ZMod.natCast_zmod_val z, map_natCast]
+    rfl
+  have hmod₁ (z : ZMod P.modulusC) : Nat.ModEq d z.val (cr z).1.val := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+    rw [ZMod.natCast_zmod_val, hcr]
+  have hmod₂ (z : ZMod P.modulusC) : Nat.ModEq e z.val (cr z).2.val := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+    rw [ZMod.natCast_zmod_val, hcr]
+  have hchar (z : ZMod P.modulusC) : ZMod.stdAddChar z =
+      ZMod.stdAddChar ((Nat.gcdB d e : ZMod d) * (cr z).1) *
+      ZMod.stdAddChar ((Nat.gcdA d e : ZMod e) * (cr z).2) := by
+    have hz := stdAddChar_crt hde (ZMod.ringEquivCongr hc.symm z)
+    change ZMod.stdAddChar (ZMod.ringEquivCongr hc.symm z) = _ at hz
+    have hzchar : ZMod.stdAddChar (ZMod.ringEquivCongr hc.symm z) = ZMod.stdAddChar z := by
+      obtain ⟨a, rfl⟩ : ∃ a : ℕ, (a : ZMod P.modulusC) = z :=
+        ⟨z.val, ZMod.natCast_zmod_val z⟩
+      rw [map_natCast]
+      have hd := stdAddChar_intCast_eq_phase (q := d * e) (a : ℤ)
+      have hc' := stdAddChar_intCast_eq_phase (q := P.modulusC) (a : ℤ)
+      simp only [Int.cast_natCast] at hd hc'
+      rw [hd, hc', hc]
+    exact hzchar.symm.trans hz
+  rw [cuspKloostermanSum_eq_local]
+  congr 1
+  unfold localCuspSum
+  rw [Fintype.sum_mul_sum, ← Fintype.sum_prod_type']
+  apply Fintype.sum_equiv crPair
+  rintro ⟨δ, x⟩
+  change (if P.localDeltaAdmissible P.modulusC δ.val ∧
+      P.localAlphaSpec P.modulusC δ.val x.val then _ else 0) =
+    (if P.localDeltaAdmissible d (cr δ).1.val ∧
+      P.localAlphaSpec d (cr δ).1.val (cr x).1.val then _ else 0) *
+    (if P.localDeltaAdmissible e (cr δ).2.val ∧
+      P.localAlphaSpec e (cr δ).2.val (cr x).2.val then _ else 0)
+  have hlocal : P.localDeltaAdmissible P.modulusC δ.val ∧
+      P.localAlphaSpec P.modulusC δ.val x.val ↔
+    (P.localDeltaAdmissible d (cr δ).1.val ∧ P.localAlphaSpec d (cr δ).1.val (cr x).1.val) ∧
+    (P.localDeltaAdmissible e (cr δ).2.val ∧ P.localAlphaSpec e (cr δ).2.val (cr x).2.val) := by
+    rw [P.localDeltaAdmissible_full_iff, P.deltaAdmissible_iff_local hde hc,
+      P.localAlphaSpec_iff_split hde hc,
+      P.localDeltaAdmissible_modEq (hmod₁ δ), P.localDeltaAdmissible_modEq (hmod₂ δ),
+      P.localAlphaSpec_modEq (hmod₁ δ) (hmod₁ x), P.localAlphaSpec_modEq (hmod₂ δ) (hmod₂ x)]
+    tauto
+  let D := P.localDeltaAdmissible d (cr δ).1.val ∧
+    P.localAlphaSpec d (cr δ).1.val (cr x).1.val
+  let E := P.localDeltaAdmissible e (cr δ).2.val ∧
+    P.localAlphaSpec e (cr δ).2.val (cr x).2.val
+  change (if P.localDeltaAdmissible P.modulusC δ.val ∧
+      P.localAlphaSpec P.modulusC δ.val x.val then _ else 0) =
+    (if D then _ else 0) * (if E then _ else 0)
+  change _ ↔ D ∧ E at hlocal
+  rw [if_congr hlocal rfl rfl]
+  by_cases hd : D
+  · by_cases he : E
+    · rw [ite_eq_left ⟨hd, he⟩, ite_eq_left hd, ite_eq_left he]
+      rw [hchar]
+      have hphase : cr ((m : ZMod P.modulusC) * x + (n : ZMod P.modulusC) * δ) =
+          (m : ZMod d × ZMod e) * cr x + (n : ZMod d × ZMod e) * cr δ := by
+        simp only [map_add, map_mul, map_natCast]
+      rw [hphase]
+      change ZMod.stdAddChar ((Nat.gcdB d e : ZMod d) *
+          ((m : ZMod d) * (cr x).1 + (n : ZMod d) * (cr δ).1)) *
+        ZMod.stdAddChar ((Nat.gcdA d e : ZMod e) *
+          ((m : ZMod e) * (cr x).2 + (n : ZMod e) * (cr δ).2)) =
+        ZMod.stdAddChar ((Nat.gcdB d e : ZMod d) * (m : ZMod d) * (cr x).1 +
+          (Nat.gcdB d e : ZMod d) * (n : ZMod d) * (cr δ).1) *
+          ZMod.stdAddChar ((Nat.gcdA d e : ZMod e) * (m : ZMod e) * (cr x).2 +
+            (Nat.gcdA d e : ZMod e) * (n : ZMod e) * (cr δ).2)
+      simp only [mul_add, mul_assoc]
+    · have h : ¬ (D ∧ E) := fun h ↦ he h.2
+      rw [ite_eq_right h, ite_eq_right he, mul_zero]
+  · have h : ¬ (D ∧ E) := fun h ↦ hd h.1
+    rw [ite_eq_right h, ite_eq_right hd, zero_mul]
+
+/-- If a local modulus divides the first determinant modulus and is coprime
+to the cusp denominator, its allowed pairs are precisely a unit and its inverse. -/
+theorem CuspParameters.localCuspConditions_iff_unit_inverse
+    (P : CuspParameters) {d : ℕ} [NeZero d] (hd : d ∣ P.modulusOne)
+    (hw : P.w.Coprime d) (δ x : ZMod d) :
+    (P.localDeltaAdmissible d δ.val ∧ P.localAlphaSpec d δ.val x.val) ↔
+      δ.val.Coprime d ∧ δ * x = 1 := by
+  have hg : Nat.gcd P.gcdWQ d = 1 :=
+    (hw.coprime_dvd_left (Nat.gcd_dvd_left P.w P.qOverW)).gcd_eq_one
+  have hγ : Nat.gcd P.modulusTwo d ∣ P.reducedGamma := by
+    apply (hw.symm.coprime_dvd_left (Nat.gcd_dvd_right P.modulusTwo d)).dvd_of_dvd_mul_right
+    rw [← P.modulusTwo_eq_reducedGamma_mul_w]
+    exact Nat.gcd_dvd_left _ _
+  have hfirst : Int.ModEq (d : ℤ) ((δ.val : ℤ) * x.val) 1 ↔ δ * x = 1 := by
+    rw [← ZMod.intCast_eq_intCast_iff]
+    simp only [Int.cast_mul, Int.cast_natCast, Int.cast_one, ZMod.natCast_zmod_val]
+  have h₂ (hδx : Int.ModEq (d : ℤ) ((δ.val : ℤ) * x.val) 1) :
+      Int.ModEq (Nat.gcd P.modulusTwo d : ℤ)
+        ((P.reducedU * (x.val : ℤ) - P.reducedGamma) * P.reducedCuspLinear δ.val)
+        (P.reducedU ^ 2) := by
+    have h := hδx.of_dvd (Nat.cast_dvd_cast (Nat.gcd_dvd_right P.modulusTwo d))
+    have hz := Int.modEq_zero_iff_dvd.mpr (Nat.cast_dvd_cast hγ :
+      (Nat.gcd P.modulusTwo d : ℤ) ∣ (P.reducedGamma : ℤ))
+    calc
+      _ ≡ (P.reducedU * (x.val : ℤ) - 0) * (0 + P.reducedU * δ.val)
+          [ZMOD (Nat.gcd P.modulusTwo d : ℤ)] :=
+        (hz.sub_left _).mul (hz.add_right _)
+      _ = P.reducedU ^ 2 * ((δ.val : ℤ) * x.val) := by ring
+      _ ≡ P.reducedU ^ 2 * 1 [ZMOD (Nat.gcd P.modulusTwo d : ℤ)] := h.mul_left _
+      _ = P.reducedU ^ 2 := mul_one _
+  rw [CuspParameters.localDeltaAdmissible, CuspParameters.localAlphaSpec,
+    Nat.gcd_eq_right hd, hw.gcd_eq_one, hg]
+  constructor
+  · rintro ⟨⟨hδ, _, _⟩, hδx, _⟩
+    exact ⟨hδ, hfirst.mp hδx⟩
+  · rintro ⟨hδ, hδx⟩
+    exact ⟨⟨hδ, isCoprime_one_right, Int.modEq_one⟩, hfirst.mpr hδx, h₂ (hfirst.mpr hδx)⟩
+
+/-- The local factor at a divisor of the first determinant modulus that is coprime to
+the cusp denominator is the ordinary complete Kloosterman sum. -/
+theorem localCuspSum_eq_kloostermanSum_of_coprime_w
+    (P : CuspParameters) {d : ℕ} [NeZero d] (hd : d ∣ P.modulusOne)
+    (hw : P.w.Coprime d) (m n : ZMod d) :
+    localCuspSum P d m n = kloostermanSum n m := by
+  classical
+  simp only [localCuspSum, P.localCuspConditions_iff_unit_inverse hd hw,
+    ← Finset.sum_filter, kloostermanSum]
+  symm
+  refine Finset.sum_bij
+    (fun u : (ZMod d)ˣ ↦ fun _ ↦ ((u : ZMod d), (↑(u⁻¹) : ZMod d))) ?_ ?_ ?_ ?_
+  · intro u _
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨ZMod.val_coe_unit_coprime u, u.mul_inv⟩
+  · intro u _ v _ h
+    exact Units.ext (congrArg Prod.fst h)
+  · rintro ⟨δ, x⟩ h
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h
+    let u : (ZMod d)ˣ := ⟨δ, x, h.2, by rw [mul_comm]; exact h.2⟩
+    exact ⟨u, Finset.mem_univ _, rfl⟩
+  · intro u _
+    rw [add_comm]
 
 private theorem prefactor_eq_phase_mul (P : CuspParameters) (m n : ℕ) :
     prefactor P m n =

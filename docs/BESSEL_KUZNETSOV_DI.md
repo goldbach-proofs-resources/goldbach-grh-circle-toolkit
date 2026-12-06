@@ -117,7 +117,12 @@ and proves uniqueness of the representative in `[0,c)`.
 The selector is also injective in its input residue, even after casting its
 output to `ZMod c`. Thus `norm_cuspResiduePairing_le` bounds the sum pairing
 the two cusp coordinates by the geometric mean of their full residue energies,
-with no multiplicity factor. The trivial cardinality estimate is not Lemma 2.6.
+with no multiplicity factor. `cuspKloostermanSum_eq_mul_local` factors the
+sum over coprime factors of `c`, with the corresponding CRT twists on the
+frequencies. `localCuspSum_eq_kloostermanSum_of_coprime_w` identifies a
+local factor with an ordinary complete Kloosterman sum when its modulus
+divides the first determinant modulus and is coprime to the cusp denominator.
+The Weil-type bound of Lemma 2.6 remains open.
 For the first Proposition 3 estimate, the positive
 gcd-kernel summation step is now proved in `DIHybridLargeSieveKit`: a divisor
 decomposition, a row-sum bound on the real dyadic interval, and a symmetric

@@ -65,7 +65,6 @@ def momentNum : ℤ := dyadicSum (fun word => weight word * polyNum word) 12 0
 def momentDen : ℤ := massDen * polyDen
 
 set_option maxRecDepth 2048 in
-set_option maxHeartbeats 0 in
 theorem mass_numerator_sum : ∑ word ∈ range 4096, weight word = massDen := by
   have h : dyadicSum weight 12 0 = ∑ word ∈ range 4096, weight word := by
     simpa using dyadicSum_eq weight 12 0
@@ -73,7 +72,6 @@ theorem mass_numerator_sum : ∑ word ∈ range 4096, weight word = massDen := b
   decide +kernel
 
 set_option maxRecDepth 2048 in
-set_option maxHeartbeats 0 in
 /-- Two rational bounds for the Taylor-polynomial expectation, before adding error. -/
 theorem moment_numerator_bounds :
     503 * momentDen < 1000 * momentNum ∧ 1000 * momentNum < 507 * momentDen := by

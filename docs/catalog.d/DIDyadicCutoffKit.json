@@ -18,7 +18,8 @@
     "mellin_norm_lineOne_dyadicOscillatoryWeight_le",
     "mellin_norm_lineOne_dyadicOscillatoryWeight_le_vdc",
     "exists_dyadicMellin_lineOne_uniform_tail_bound",
-    "exists_dyadicMellin_lineOne_uniform_tail_mass"
+    "exists_dyadicMellin_lineOne_uniform_tail_mass",
+    "norm_oscIntegral_le_ibp_twice"
   ],
   "import": "GoldbachCircleToolkit.DIDyadicCutoffKit",
   "imports": [

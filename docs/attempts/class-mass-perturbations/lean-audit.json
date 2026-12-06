@@ -107,7 +107,8 @@
   ],
   "ClassMassObstruction": [
     "ClassMassConditional.perturbedBand_finite_of_matrixChernoff",
-    "ClassMassConditional.classMassObstruction_of_matrixChernoff"
+    "ClassMassConditional.classMassObstruction_of_matrixChernoff",
+    "ClassMassConditional.classMassObstruction_of_matrixChernoffFactor"
   ],
   "ClassMassPrimeScales": [
     "ClassMassPrimeScales.eventually_halfLayerAmplitude_bounds",
@@ -116,6 +117,23 @@
   ],
   "ClassMassPrimeObstruction": [
     "ClassMassPrimeObstruction.exists_binary_gate_family",
-    "ClassMassPrimeObstruction.primeHalfLayer_of_matrixChernoff"
+    "ClassMassPrimeObstruction.primeHalfLayer_of_matrixChernoff",
+    "ClassMassPrimeObstruction.primeHalfLayer_of_matrixChernoffFactor"
+  ],
+  "ClassMassRealification": [
+    "ClassMassRealification.finrank_real_euclideanSpace",
+    "ClassMassRealification.norm_realify",
+    "ClassMassRealification.realify_one",
+    "ClassMassRealification.posSemidef_realify"
+  ],
+  "ClassMassRealChernoff": [
+    "ClassMassRealChernoff.measureReal_norm_finsetSum_ge_le"
+  ],
+  "ClassMassChernoffTransport": [
+    "ClassMassChernoffTransport.matrixChernoffUpper_factor_two"
+  ],
+  "ClassMassUnconditional": [
+    "ClassMassConditional.classMassObstruction",
+    "ClassMassPrimeObstruction.primeHalfLayer"
   ]
 }

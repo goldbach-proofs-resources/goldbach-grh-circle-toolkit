@@ -10,10 +10,9 @@ namespace ClassMassConditional
 
 noncomputable section
 
-/-- The only proposed external probabilistic input. The dimension is indexed by
-`ι`; the scale `m` is any positive upper bound on the norm of the sum of the
-expectations. The event uses the operator norm, since the sum is positive. -/
-def MatrixChernoffUpper : Prop :=
+/-- Matrix upper-tail interface with dimension prefactor `D * card ι`.
+The scale `m` bounds the norm of the sum of the expectations. -/
+def MatrixChernoffUpperFactor (D : ℝ) : Prop :=
   ∀ {Ω ι J : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     [Fintype ι] [Fintype J],
     ∀ (X : J → Ω → EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι)
@@ -21,7 +20,10 @@ def MatrixChernoffUpper : Prop :=
       (_ : ∀ j, ∀ᵐ ω ∂P, 0 ≤ X j ω ∧ X j ω ≤ 1)
       (m A : ℝ) (_ : 0 < m) (_ : m ≤ A)
       (_ : ‖∑ j, ∫ ω, X j ω ∂P‖ ≤ m),
-      P.real {ω | A ≤ ‖∑ j, X j ω‖} ≤ Fintype.card ι * (Real.exp 1 * m / A) ^ A
+      P.real {ω | A ≤ ‖∑ j, X j ω‖} ≤ (D * Fintype.card ι) * (Real.exp 1 * m / A) ^ A
+
+/-- The matrix upper-tail interface with the original dimension prefactor. -/
+abbrev MatrixChernoffUpper : Prop := MatrixChernoffUpperFactor 1
 
 /-- For finitely many nonnegative errors, fixed integral budgets can be paid
 on the same draw as any other event of sufficiently large probability. -/
@@ -226,14 +228,14 @@ variable {ι J : Type*} [Fintype ι]
 The measurable independent inputs are the centers. -/
 theorem sampling_tail_of_matrixChernoff {Ω ι J : Type} [MeasurableSpace Ω]
     [Fintype ι] [Fintype J]
-    (hChernoff : MatrixChernoffUpper) (P : Measure Ω) [IsProbabilityMeasure P]
+    {D : ℝ} (hChernoff : MatrixChernoffUpperFactor D) (P : Measure Ω) [IsProbabilityMeasure P]
     (freq : ι → ℤ) (ℓ : ι → ℝ) (center : J → Ω → ℝ)
     (hc : ∀ j, Measurable (center j)) (hind : ProbabilityTheory.iIndepFun center P)
     (hℓ : ∀ i, 0 ≤ ℓ i) (hW : 0 < ∑ i, ℓ i)
     {m A : ℝ} (hm : 0 < m) (hA : m ≤ A)
     (hexp : ‖∑ j, ∫ ω, samplingOperator freq ℓ (center j ω) ∂P‖ ≤ m) :
     P.real {ω | A ≤ ‖∑ j, samplingOperator freq ℓ (center j ω)‖} ≤
-      Fintype.card ι * (Real.exp 1 * m / A) ^ A := by
+      (D * Fintype.card ι) * (Real.exp 1 * m / A) ^ A := by
   apply hChernoff P (fun j ω => samplingOperator freq ℓ (center j ω))
     (fun j => (continuous_samplingOperator freq ℓ).measurable.comp (hc j))
     _ _ m A hm hA hexp

@@ -53,9 +53,9 @@ set_option maxHeartbeats 1200000 in
 /-- Finite sampling-to-perturbation theorem. All deterministic and probability
 inputs besides the matrix tail are explicit scalar inequalities. These are
 discharged uniformly in the asymptotic theorem below. -/
-theorem perturbedBand_finite_of_matrixChernoff
+theorem perturbedBand_finite_of_matrixChernoffFactor
     {ι κ : Type} [Fintype ι] [DecidableEq κ]
-    (hChernoff : MatrixChernoffUpper)
+    {D : ℝ} (hChernoff : MatrixChernoffUpperFactor D) (hD : 0 ≤ D)
     (freq : ι → ℤ) (hfreq : Function.Injective freq) (cls : ι → κ)
     (ℓ : ι → ℝ) (hℓ : ∀ i, 0 < ℓ i) (n M : ℕ)
     (hn : 0 < n) (hM : 0 < M) (hf : ∀ i, 1 ≤ freq i ∧ freq i ≤ (n : ℤ))
@@ -69,7 +69,7 @@ theorem perturbedBand_finite_of_matrixChernoff
     (hexcluded : volume (E ∩ G) ≤ ENNReal.ofReal ε * volume G)
     (hηε : 16 * (η + ε) ≤ 1 / 8)
     (hsampling : (M : ℝ) * H / (volume.real G * ∑ i, ℓ i) ≤ A)
-    (hmatrix : (n : ℝ) * (Real.exp 1 *
+    (hmatrix : (D * (n : ℝ)) * (Real.exp 1 *
       ((M : ℝ) * H / (volume.real G * ∑ i, ℓ i)) / A) ^ A ≤ 1 / 4)
     (hcollision : 16 * ((M : ℝ) * (4 * (1 / (1000 * (n : ℝ))) / volume.real G)) ≤ 1 / 8)
     (hnoise : H * (∑ i, ℓ i) / (volume.real G * T ^ 2) +
@@ -150,7 +150,7 @@ theorem perturbedBand_finite_of_matrixChernoff
     have h := sampling_tail_of_matrixChernoff hChernoff P freq ℓ c hc hind
       (fun i => (hℓ i).le) hW hμscale hsampling hexp
     have hd : (Fintype.card ι : ℝ) ≤ n := by exact_mod_cast dim_le_of_freq freq hfreq n hf
-    have htailMul := mul_le_mul_of_nonneg_right hd
+    have htailMul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hd hD)
       (Real.rpow_nonneg (by positivity : 0 ≤ Real.exp 1 * μscale / A) A)
     change P.real {z | A ≤ ‖∑ j, samplingOperator freq ℓ (c j z)‖} ≤ _
     exact h.trans (htailMul.trans hmatrix)
@@ -292,8 +292,8 @@ set_option maxHeartbeats 800000 in
 matrix Chernoff tail beyond the mathematical hypotheses of the paper. The
 constant and the threshold in `n` work for every eligible prescribed
 partition. -/
-theorem classMassObstruction_of_matrixChernoff
-    (hChernoff : MatrixChernoffUpper)
+theorem classMassObstruction_of_matrixChernoffFactor
+    {D : ℝ} (hChernoff : MatrixChernoffUpperFactor D) (hD : 0 ≤ D) (hD₂ : D ≤ 2)
     (I : ℕ → Type) [∀ n, Fintype (I n)]
     (freq : (n : ℕ) → I n → ℤ) (ℓ : (n : ℕ) → I n → ℝ)
     (T : ℕ → ℝ) (G E : ℕ → Set UnitAddCircle) (η εgate : ℕ → ℝ)
@@ -343,11 +343,16 @@ theorem classMassObstruction_of_matrixChernoff
     exact (div_lt_iff₀ hH).mpr (by simpa using hb.clip_lt_half)
   have hbconst : 2 * b * H = 2 * B := by dsimp [b]; field_simp
   rw [← hbconst]
-  refine perturbedBand_finite_of_matrixChernoff hChernoff (freq n) hinj cls (ℓ n)
+  refine perturbedBand_finite_of_matrixChernoffFactor hChernoff hD (freq n) hinj cls (ℓ n)
     (fun i => (hweights i).1) n M hb.n_pos hb.count_pos hf (G n) (E n) hG hE
     hH (fun i => (hweights i).2) hb.T_pos hA (by dsimp [b]; positivity) hclip
     hb.W_pos hb.gate_pos hη hεg hstable hexcluded (by linarith) hb.sampling_le_threshold
-    (hb.chernoff.le.trans (by norm_num)) ?_ ?_ ?_ ?_
+    ?_ ?_ ?_ ?_ ?_
+  · rw [mul_assoc]
+    calc
+      _ ≤ D * (1 / 10000000 : ℝ) := mul_le_mul_of_nonneg_left hb.chernoff.le hD
+      _ ≤ 2 * (1 / 10000000 : ℝ) := mul_le_mul_of_nonneg_right hD₂ (by norm_num)
+      _ ≤ _ := by norm_num
   · have hn' : 0 < (n : ℝ) := by exact_mod_cast hb.n_pos
     have hg' := hb.gate_pos
     have hcoeff : 16 * ((M : ℝ) * (4 * (1 / (1000 * (n : ℝ))) / volume.real (G n))) =
@@ -373,6 +378,15 @@ theorem classMassObstruction_of_matrixChernoff
     have hM' : 0 ≤ (M : ℝ) := Nat.cast_nonneg M
     field_simp
     linarith
+
+/-- The original conditional entry point with the dimension prefactor. -/
+abbrev classMassObstruction_of_matrixChernoff (hChernoff : MatrixChernoffUpper) :=
+  @classMassObstruction_of_matrixChernoffFactor 1 hChernoff (by norm_num) (by norm_num)
+
+/-- The finite band estimate with the dimension prefactor. -/
+abbrev perturbedBand_finite_of_matrixChernoff {ι κ : Type} [Fintype ι] [DecidableEq κ]
+    (hChernoff : MatrixChernoffUpper) :=
+  @perturbedBand_finite_of_matrixChernoffFactor ι κ _ _ 1 hChernoff (by norm_num)
 
 end
 

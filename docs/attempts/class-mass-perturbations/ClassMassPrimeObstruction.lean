@@ -77,7 +77,8 @@ private theorem prime_weight_sum (n : ℕ) : ∑ p : PrimeIndex n, primeWeight n
 
 /-- The general class-mass construction applied to the precise logarithmic prime support and
 binary half-layer. The input exclusion may be any measurable set family of size `o(n⁻¹ᐟ⁶)`. -/
-theorem primeHalfLayer_of_matrixChernoff (hChernoff : MatrixChernoffUpper)
+theorem primeHalfLayer_of_matrixChernoffFactor {D : ℝ}
+    (hChernoff : MatrixChernoffUpperFactor D) (hD : 0 ≤ D) (hD₂ : D ≤ 2)
     (E : ℕ → Set UnitAddCircle) (hE : ∀ᶠ n : ℕ in atTop, MeasurableSet (E n))
     (hEsmall : Tendsto (fun n : ℕ => volume.real (E n) / (n : ℝ) ^ (-(1 / 6 : ℝ)))
       atTop (𝓝 0)) {K ε : ℝ} (hK : 0 < K) (hε : 0 < ε) :
@@ -131,7 +132,7 @@ theorem primeHalfLayer_of_matrixChernoff (hChernoff : MatrixChernoffUpper)
         have hpos : 0 < (n : ℝ) ^ (-(1 / 6 : ℝ)) := by positivity
         field_simp
       _ ≤ εgate n * volume.real (G n) := mul_le_mul_of_nonneg_left hGn.2.1 hε₀
-  obtain ⟨C, hC, hc⟩ := classMassObstruction_of_matrixChernoff hChernoff PrimeIndex
+  obtain ⟨C, hC, hc⟩ := classMassObstruction_of_matrixChernoffFactor hChernoff hD hD₂ PrimeIndex
     primeFrequency primeWeight halfLayerAmplitude G E η εgate
     (α := 1 / 6) (τ := 5 / 4) (w₀ := 1 / 2) (w₁ := 2) (t₀ := 1 / 2) (t₁ := 1)
     hK (by norm_num) (by norm_num) hε
@@ -155,6 +156,10 @@ theorem primeHalfLayer_of_matrixChernoff (hChernoff : MatrixChernoffUpper)
     ring
 
 #print axioms exists_binary_gate_family
+/-- The original conditional prime half-layer entry point. -/
+abbrev primeHalfLayer_of_matrixChernoff (hChernoff : MatrixChernoffUpper) :=
+  @primeHalfLayer_of_matrixChernoffFactor 1 hChernoff (by norm_num) (by norm_num)
+
 #print axioms primeHalfLayer_of_matrixChernoff
 
 end

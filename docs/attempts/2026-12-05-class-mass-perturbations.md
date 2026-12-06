@@ -2,7 +2,7 @@
 
 The construction applies to positive weights on an arbitrary support of integer frequencies, with an arbitrary partition of bounded size. It produces one vector of positive, boundedly perturbed weights, with all class totals preserved exactly, that gives many large values on a prescribed frequency gate. The [core Lean module](../../lean/GoldbachCircleToolkit/ClassMassPerturbations.lean) verifies the simultaneous class correction and an exact class-preserving exchange for complex tests.
 
-The [general Lean theorem](class-mass-perturbations/ClassMassObstruction.lean) takes the upper matrix Chernoff inequality as the explicit parameter `MatrixChernoffUpper`. Its conclusion holds for all sufficiently large \(n\), with one perturbation bound for every eligible partition. The [prime half-layer theorem](class-mass-perturbations/ClassMassPrimeObstruction.lean) uses the same matrix input, constructs the binary gate, and takes the logarithmically weighted prime support and the exact half-layer threshold. It allows any measurable exclusion family of total measure \(o(n^{-1/6})\).
+The [end-to-end Lean theorems](class-mass-perturbations/ClassMassUnconditional.lean) use the proved matrix tail. The general result holds for all sufficiently large \(n\), with one perturbation bound for every eligible partition. The prime half-layer result constructs the binary gate and uses the logarithmically weighted prime support and the exact half-layer threshold. It allows any measurable exclusion family of total measure \(o(n^{-1/6})\).
 
 ## Theorem
 
@@ -99,12 +99,14 @@ The research Lean files check the following parts of the construction.
 | [Geometry](class-mass-perturbations/ClassMassGateGeometry.lean) and [sampling bridge](class-mass-perturbations/ClassMassSamplingBridge.lean) | Collision and gate loss probabilities, disjoint retained arcs, and uniform sampling for the repaired coefficients. |
 | [Long good blocks](class-mass-perturbations/ClassMassGoodBlocks.lean) and [gate packing](class-mass-perturbations/ClassMassGatePacking.lean) | Chebyshev and entropy extraction, concatenation, measure and uniform translation stability. |
 | [Uniform budgets](class-mass-perturbations/ClassMassBudgetScales.lean) and [prime scales](class-mass-perturbations/ClassMassPrimeScales.lean) | Uniform choices of the planting and clipping parameters, exact half-layer scale and the prime mass asymptotic. |
+| [Realification](class-mass-perturbations/ClassMassRealification.lean) and [matrix tail](class-mass-perturbations/ClassMassChernoffTransport.lean) | Transfer the proved real matrix Chernoff bound to the complex sampling operators. The real dimension is twice the complex dimension. This factor of two fits the same asymptotic probability budget. |
 
 Run the following from the toolkit checkout, with the pinned Lean 4.36.0 project and its Mathlib cache available.
 
 ```text
 python docs/attempts/class-mass-perturbations/check_binary_gate.py
-python docs/attempts/class-mass-perturbations/verify_lean.py --project PATH_TO_GOLDBACH_PROOFS_LEAN
+python docs/attempts/class-mass-perturbations/build_paperlib_chernoff.py --project PATH_TO_GOLDBACH_PROOFS_LEAN --output PATH_TO_PAPERLIB_BUILD
+python docs/attempts/class-mass-perturbations/verify_lean.py --project PATH_TO_GOLDBACH_PROOFS_LEAN --paperlib-build PATH_TO_PAPERLIB_BUILD
 ```
 
-The research verifier compiles the modules and audits the declarations listed in its manifest, including both end-to-end theorems. The ordinary toolkit verifier covers the core module and its example. The matrix Chernoff inequality itself is the explicit external input to the two end-to-end theorems. [Tropp, Matrix Chernoff, Corollary 5.2](https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf)
+The build helper retrieves the pinned upstream source closure and compiles it against the same Mathlib revision. The research verifier checks the upstream tail and both end-to-end theorems against the standard axiom allowlist. To build the Mathlib-only conditional components, pass `--conditional-only` to the research verifier in place of `--paperlib-build`. The ordinary toolkit verifier covers the core module and its example. [Source and attribution](../attribution.d/ClassMassPerturbations.md)

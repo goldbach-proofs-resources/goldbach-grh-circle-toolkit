@@ -14,21 +14,31 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 TOOLKIT_LEAN = HERE.parents[2] / "lean"
 TOOLKIT_IMPORTS = ("FareySobolevKit", "ContinuousParsevalTrigKit", "ClassMassPerturbations")
+PAPERLIB_RESEARCH_MODULES = {
+    "ClassMassRealification",
+    "ClassMassRealChernoff",
+    "ClassMassChernoffTransport",
+    "ClassMassUnconditional",
+}
+PAPERLIB_AUDIT = {
+    "PaperLib.Probability.Concentration.MatrixChernoff": ["Matrix.matrix_chernoff_lambdaMax_ge"],
+    "PaperLib.Analysis.Matrix.GoldenThompson": ["Matrix.re_trace_exp_add_le_re_trace_exp_mul_exp"],
+}
 LEAN_VERSION = "4.36.0"
 LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 MATHLIB_COMMIT = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_toolchain_arguments(parser):
     parser.add_argument("--project", required=True, type=Path, help="Lean project with the locked Mathlib cache")
     parser.add_argument("--lake", default="lake", help="path to the locked Lake executable")
-    args = parser.parse_args()
-    project = args.project.resolve()
-    lake = shutil.which(args.lake)
+
+
+def locked_lean_environment(project, lake_argument):
+    lake = shutil.which(lake_argument)
     if lake is None:
-        parser.error("Lake was not found. Pass --lake with its path.")
+        raise SystemExit("Lake was not found. Pass --lake with its path.")
 
     toolchain = (project / "lean-toolchain").read_text(encoding="utf-8").strip()
     if toolchain != f"leanprover/lean4:v{LEAN_VERSION}":
@@ -40,13 +50,15 @@ def main():
         ["git", "-C", str(mathlib_dir), "rev-parse", "HEAD"], encoding="utf-8",
     ).strip()
     if mathlib["rev"] != MATHLIB_COMMIT or revision != MATHLIB_COMMIT:
-        raise SystemExit(f"Expected locked Mathlib {MATHLIB_COMMIT}, found {revision}")
+        raise SystemExit(
+            f"Expected locked Mathlib {MATHLIB_COMMIT}. Manifest: {mathlib['rev']}. Checkout: {revision}."
+        )
 
     env = dict(os.environ, PYTHONUTF8="1")
     env.pop("LEAN_PATH", None)
     probe = "import json, os, shutil; print(json.dumps([shutil.which('lean'), os.environ['LEAN_PATH']]))"
     lean, search = json.loads(subprocess.check_output(
-        [lake, "env", sys.executable, "-c", probe], cwd=project, env=env, encoding="utf-8",
+        [os.path.abspath(lake), "env", sys.executable, "-c", probe], cwd=project, env=env, encoding="utf-8",
     ))
     if lean is None:
         raise SystemExit("Lake did not provide a Lean executable")
@@ -54,13 +66,80 @@ def main():
     if f"version {LEAN_VERSION}," not in version or LEAN_COMMIT not in version:
         raise SystemExit(f"Unexpected Lean executable: {version}")
     print(f"{version}. Mathlib {revision}", flush=True)
+    env["LEAN_PATH"] = search
+    return lean, env
 
+
+def audit_declarations(lean, project, env, probe_file, modules):
+    symbols = [symbol for module_symbols in modules.values() for symbol in module_symbols]
+    probe_file.write_text(
+        "".join(f"import {module}\n" for module in modules)
+        + "".join(f"#print axioms {symbol}\n" for symbol in symbols),
+        encoding="utf-8", newline="\n",
+    )
+    result = subprocess.run(
+        [lean, "-DwarningAsError=true", str(probe_file)],
+        cwd=project, env=env, encoding="utf-8", stdout=subprocess.PIPE,
+    )
+    output = result.stdout
+    print(output, end="", flush=True)
+    result.check_returncode()
+    for symbol in symbols:
+        name = re.escape(f"'{symbol}'")
+        report = re.search(rf"{name} depends on axioms:\s*\[([^\]]*)\]", output)
+        if report is not None and {a.strip() for a in report[1].split(",") if a.strip()} <= ALLOWED:
+            continue
+        if re.search(rf"{name} does not depend on any axioms", output):
+            continue
+        raise SystemExit(f"Unexpected or missing axiom report for {symbol}")
+    return len(symbols)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_toolchain_arguments(parser)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--paperlib-build", type=Path,
+        help="directory with PaperLib and TauCeti oleans, produced by build_paperlib_chernoff.py for the full audit",
+    )
+    mode.add_argument(
+        "--conditional-only", action="store_true",
+        help="audit the Mathlib-only conditional results (the default without --paperlib-build)",
+    )
+    args = parser.parse_args()
+    conditional_only = args.paperlib_build is None
+    project = args.project.resolve()
+    lean, base_env = locked_lean_environment(project, args.lake)
+
+    external_audit = {}
+    if args.paperlib_build is not None:
+        paperlib = args.paperlib_build.resolve()
+        for module in PAPERLIB_AUDIT:
+            relative = Path(*module.split(".")).with_suffix(".olean")
+            if not (paperlib / relative).is_file():
+                parser.error(f"Missing {relative} under {paperlib}. See build_paperlib_chernoff.py --help.")
+        external_audit = PAPERLIB_AUDIT
+        base_env["LEAN_PATH"] += os.pathsep + str(paperlib)
+
+    sources = {path.stem for path in HERE.glob("*.lean")}
     audit = json.loads((HERE / "lean-audit.json").read_text(encoding="utf-8"))
-    if set(audit) != {p.stem for p in HERE.glob("*.lean")}:
-        raise SystemExit("The audit manifest must list every Lean file in this directory")
+    if conditional_only:
+        sources -= PAPERLIB_RESEARCH_MODULES
+        audit = {name: symbols for name, symbols in audit.items() if name not in PAPERLIB_RESEARCH_MODULES}
+    elif not PAPERLIB_RESEARCH_MODULES <= sources:
+        missing = ", ".join(sorted(PAPERLIB_RESEARCH_MODULES - sources))
+        raise SystemExit(f"Missing Lean modules for the full audit: {missing}")
+    if set(audit) != sources:
+        missing = ", ".join(sorted(sources - audit.keys())) or "none"
+        extra = ", ".join(sorted(audit.keys() - sources)) or "none"
+        raise SystemExit(f"The audit manifest must cover the selected Lean files. Missing: {missing}. Extra: {extra}.")
+
     with TemporaryDirectory(prefix="class-mass-lean-") as temporary:
         build = Path(temporary)
-        env["LEAN_PATH"] = str(build) + os.pathsep + search
+        env = dict(base_env, LEAN_PATH=str(build) + os.pathsep + base_env["LEAN_PATH"])
+        if external_audit:
+            audit_declarations(lean, project, env, build / "CheckPaperLibAxioms.lean", external_audit)
         (build / "GoldbachCircleToolkit").mkdir()
         for name in TOOLKIT_IMPORTS:
             relative = Path("GoldbachCircleToolkit") / f"{name}.lean"
@@ -76,26 +155,11 @@ def main():
                 [lean, "-DwarningAsError=true", "-R", str(HERE), "-o", str(build / f"{name}.olean"), str(source)],
                 cwd=project, env=env, check=True,
             )
-        probe_file = build / "CheckAxioms.lean"
-        symbols = [symbol for module_symbols in audit.values() for symbol in module_symbols]
-        probe_file.write_text(
-            "".join(f"import {module}\n" for module in audit)
-            + "".join(f"#print axioms {symbol}\n" for symbol in symbols),
-            encoding="utf-8", newline="\n",
-        )
-        output = subprocess.check_output(
-            [lean, "-DwarningAsError=true", str(probe_file)], cwd=project, env=env, encoding="utf-8",
-        )
-        print(output, end="")
-        for symbol in symbols:
-            name = re.escape(f"'{symbol}'")
-            report = re.search(rf"{name} depends on axioms:\s*\[([^\]]*)\]", output)
-            if report is not None and {a.strip() for a in report[1].split(",") if a.strip()} <= ALLOWED:
-                continue
-            if re.search(rf"{name} does not depend on any axioms", output):
-                continue
-            raise SystemExit(f"Unexpected or missing axiom report for {symbol}")
-    print(f"Verified {len(audit)} modules and audited {len(symbols)} declarations.")
+        count = audit_declarations(lean, project, env, build / "CheckAxioms.lean", audit)
+    if external_audit:
+        count += sum(map(len, external_audit.values()))
+    scope = "conditional" if conditional_only else "full"
+    print(f"Verified {len(audit)} research modules in {scope} mode and audited {count} declarations.")
 
 
 if __name__ == "__main__":

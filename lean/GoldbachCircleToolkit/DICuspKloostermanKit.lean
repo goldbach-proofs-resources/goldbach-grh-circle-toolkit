@@ -1696,6 +1696,96 @@ theorem norm_localCuspSum_le_two_of_prime_dvd_gcdWQ
   simp only [norm_stdAddChar, Finset.sum_const, nsmul_eq_mul, mul_one]
   exact_mod_cast hcard
 
+private theorem primePow_isUnit_of_reduction_ne_zero {p k : ℕ} [Fact p.Prime]
+    [NeZero (p ^ k)] (hk : 0 < k) {a : ZMod (p ^ k)}
+    (ha : ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) a ≠ 0) : IsUnit a := by
+  rw [← ZMod.natCast_zmod_val a, ZMod.isUnit_natCast_iff_not_dvd_pow (Fact.out : p.Prime) hk]
+  intro hdiv
+  apply ha
+  conv_lhs => rw [← ZMod.natCast_zmod_val a]
+  rw [map_natCast, ZMod.natCast_eq_zero_iff]
+  exact hdiv
+
+/-- Reduction of roots of `δ * (δ + g) = 1` from `p ^ k` to `p` is injective
+on the roots whose derivative is nonzero modulo `p`. -/
+theorem quadraticRootReduction_injOn {p k : ℕ} [Fact p.Prime]
+    [NeZero (p ^ k)] (hk : 0 < k) (g : ZMod (p ^ k)) :
+    let F := ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)
+    Set.InjOn F {δ | δ * (δ + g) = 1 ∧ 2 * F δ + F g ≠ 0} := by
+  dsimp only
+  let F := ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)
+  intro x hx y hy hxy
+  change x * (x + g) = 1 ∧ 2 * F x + F g ≠ 0 at hx
+  change y * (y + g) = 1 ∧ 2 * F y + F g ≠ 0 at hy
+  change F x = F y at hxy
+  have hunit : IsUnit (x + y + g) := by
+    apply primePow_isUnit_of_reduction_ne_zero hk
+    change F (x + y + g) ≠ 0
+    simpa only [map_add, ← hxy, two_mul] using hx.2
+  have hf : (x - y) * (x + y + g) = 0 := by
+    calc
+      _ = x * (x + g) - y * (y + g) := by ring
+      _ = 0 := by rw [hx.1, hy.1, sub_self]
+  exact sub_eq_zero.mp (hunit.mul_left_inj.mp (hf.trans (zero_mul _).symm))
+
+/-- A nonzero discriminant modulo `p` bounds the number of roots modulo `p ^ k`
+by two. The argument also covers `p = 2` when the discriminant is nonzero. -/
+theorem card_quadraticRoots_prime_pow_le_two {p k : ℕ} [Fact p.Prime]
+    [NeZero (p ^ k)] (hk : 0 < k) (g : ZMod (p ^ k))
+    (hdisc : (ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) g) ^ 2 + 4 ≠ 0) :
+    (Finset.univ.filter (fun δ : ZMod (p ^ k) ↦ δ * (δ + g) = 1)).card ≤ 2 := by
+  classical
+  let F := ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)
+  let roots := Finset.univ.filter (fun δ : ZMod (p ^ k) ↦ δ * (δ + g) = 1)
+  let reduced := Finset.univ.filter (fun δ : ZMod p ↦ δ * (δ + F g) = 1)
+  have hmap : ∀ {δ : ZMod (p ^ k)}, δ ∈ roots → F δ ∈ reduced := by
+    intro δ hδ
+    have h := congrArg F (Finset.mem_filter.mp hδ).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa only [map_mul, map_add, map_one] using h⟩
+  have hsimple : ∀ {δ : ZMod (p ^ k)}, δ ∈ roots → 2 * F δ + F g ≠ 0 := by
+    intro δ hδ hzero
+    have hroot := (Finset.mem_filter.mp (hmap hδ)).2
+    apply hdisc
+    calc
+      (F g) ^ 2 + 4 = (2 * F δ + F g) ^ 2 - 4 * (F δ * (F δ + F g) - 1) := by ring
+      _ = 0 := by rw [hzero, hroot]; ring
+  refine (Finset.card_le_card_of_injOn F (fun _ hx ↦ hmap hx) ?_).trans ?_
+  · intro x hx y hy hxy
+    apply quadraticRootReduction_injOn hk g
+    · exact ⟨(Finset.mem_filter.mp hx).2, hsimple hx⟩
+    · exact ⟨(Finset.mem_filter.mp hy).2, hsimple hy⟩
+    · exact hxy
+  · rcases reduced.eq_empty_or_nonempty with hempty | ⟨r, hr⟩
+    · simp [hempty]
+    · have hroot := (Finset.mem_filter.mp hr).2
+      have hsub : reduced ⊆ {r, -r - F g} := by
+        intro x hx
+        have hxroot := (Finset.mem_filter.mp hx).2
+        have hprod : (x - r) * (x + r + F g) = 0 := by
+          calc
+            _ = x * (x + F g) - r * (r + F g) := by ring
+            _ = 0 := by rw [hxroot, hroot, sub_self]
+        rcases mul_eq_zero.mp hprod with h | h
+        · exact Finset.mem_insert.mpr (Or.inl (sub_eq_zero.mp h))
+        · have hx' : x = -r - F g := by linear_combination h
+          exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr hx'))
+      exact (Finset.card_le_card hsub).trans ((Finset.card_insert_le _ _).trans (by simp))
+
+/-- At a prime power dividing `gcdWQ`, a nonzero discriminant modulo the
+underlying prime gives the same local norm bound as in the prime case. -/
+theorem norm_localCuspSum_le_two_of_prime_pow_dvd_gcdWQ
+    (P : CuspParameters) {p k : ℕ} [Fact p.Prime] [NeZero (p ^ k)]
+    (hk : 0 < k) (hd : p ^ k ∣ P.gcdWQ) (m n : ZMod (p ^ k))
+    (hdisc : let g : ZMod (p ^ k) :=
+        (P.reducedGamma : ZMod (p ^ k)) * (P.reducedU : ZMod (p ^ k))⁻¹
+      (ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) g) ^ 2 + 4 ≠ 0) :
+    ‖localCuspSum P (p ^ k) m n‖ ≤ 2 := by
+  classical
+  rw [localCuspSum_eq_quadratic_of_dvd_gcdWQ P hd, norm_mul, norm_stdAddChar, one_mul]
+  refine (norm_sum_le _ _).trans ?_
+  simp only [norm_stdAddChar, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact_mod_cast card_quadraticRoots_prime_pow_le_two hk _ hdisc
+
 private theorem prefactor_eq_phase_mul (P : CuspParameters) (m n : ℕ) :
     prefactor P m n =
       phase (1 * (m : ℝ) * (P.gcdWQ : ℝ) / ((P.u * (P.q : ℤ) : ℤ) : ℝ)) *

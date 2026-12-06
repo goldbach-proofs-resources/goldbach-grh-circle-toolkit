@@ -75,6 +75,17 @@ theorem diCuspSharedPrimeDemo (P : DICuspKloosterman.CuspParameters)
     ‖DICuspKloosterman.localCuspSum P p m n‖ ≤ 2 :=
   DICuspKloosterman.norm_localCuspSum_le_two_of_prime_dvd_gcdWQ P hp m n
 
+/-- A nonzero reduced discriminant gives the same local bound at prime powers. -/
+theorem diCuspSharedPrimePowerDemo (P : DICuspKloosterman.CuspParameters)
+    {p k : ℕ} [Fact p.Prime] [NeZero (p ^ k)] (hk : 0 < k)
+    (hd : p ^ k ∣ P.gcdWQ) (m n : ZMod (p ^ k))
+    (hdisc : let g : ZMod (p ^ k) :=
+        (P.reducedGamma : ZMod (p ^ k)) * (P.reducedU : ZMod (p ^ k))⁻¹
+      (ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) g) ^ 2 + 4 ≠ 0) :
+    ‖DICuspKloosterman.localCuspSum P (p ^ k) m n‖ ≤ 2 :=
+  DICuspKloosterman.norm_localCuspSum_le_two_of_prime_pow_dvd_gcdWQ
+    P hk hd m n hdisc
+
 /-- Differentiation of the integral-defined `K` is justified on positive arguments. -/
 theorem modifiedBesselKDerivativeDemo {ν x : ℝ} (hx : 0 < x) :
     HasDerivAt (GoldbachCircleToolkit.BesselK.value ν)

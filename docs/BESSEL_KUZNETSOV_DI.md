@@ -128,6 +128,8 @@ coordinates gives a complete sum times an explicit unit-modulus phase.
 For `d ∣ gcdWQ`, `localCuspSum_eq_quadratic_of_dvd_gcdWQ` expresses the
 sum over a monic quadratic's roots. At a prime divisor of `gcdWQ` this gives
 the bound `2`, including for the prime `2`.
+`norm_localCuspSum_le_two_of_prime_pow_dvd_gcdWQ` extends the bound to prime
+powers dividing `gcdWQ` when the discriminant is nonzero modulo the prime.
 The Weil-type bound of Lemma 2.6 remains open.
 For the first Proposition 3 estimate, the positive
 gcd-kernel summation step is now proved in `DIHybridLargeSieveKit`: a divisor

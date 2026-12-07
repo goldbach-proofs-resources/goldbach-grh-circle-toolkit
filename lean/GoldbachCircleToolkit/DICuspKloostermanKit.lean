@@ -1876,6 +1876,19 @@ theorem norm_localCuspSum_le_two_mul_prime_pow
     hcard.trans (PrimePowerSquareRoots.card_zmod_squareRoots_le (hp.odd_of_ne_two hp2) _)
   exact_mod_cast hbound
 
+/-- At any prime power dividing the shared modulus, the local norm is at most
+`2 * p ^ (k / 2)`. This includes powers of two. -/
+theorem norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ
+    (P : CuspParameters) {p k : ℕ} [Fact p.Prime] [NeZero (p ^ k)]
+    (hd : p ^ k ∣ P.gcdWQ) (m n : ZMod (p ^ k)) :
+    ‖localCuspSum P (p ^ k) m n‖ ≤ 2 * (p : ℝ) ^ (k / 2) := by
+  classical
+  rw [localCuspSum_eq_quadratic_of_dvd_gcdWQ P hd, norm_mul, norm_stdAddChar, one_mul]
+  refine (norm_sum_le _ _).trans ?_
+  simp only [norm_stdAddChar, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact_mod_cast PrimePowerSquareRoots.card_zmod_monic_quadratic_le
+    ((P.reducedGamma : ZMod (p ^ k)) * (P.reducedU : ZMod (p ^ k))⁻¹)
+
 private theorem prefactor_eq_phase_mul (P : CuspParameters) (m n : ℕ) :
     prefactor P m n =
       phase (1 * (m : ℝ) * (P.gcdWQ : ℝ) / ((P.u * (P.q : ℤ) : ℤ) : ℝ)) *

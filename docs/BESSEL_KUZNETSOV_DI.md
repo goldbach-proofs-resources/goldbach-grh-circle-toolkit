@@ -138,6 +138,10 @@ modulo the full prime power `p ^ k`. It uses the exact square-root count
 `2 * p ^ (k / 2)` for every discriminant at odd prime powers dividing
 `gcdWQ`. For a nonzero discriminant with a square root `r`, the underlying
 square-root fiber has exactly `2 * p ^ multiplicity p r.val` elements.
+`norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ` extends the same
+uniform bound to every prime, including `2`. Subtracting the equations for
+two roots limits the roots to two residue classes modulo
+`p ^ ((k + 1) / 2)`.
 The Weil-type bound of Lemma 2.6 remains open.
 For the first Proposition 3 estimate, the positive
 gcd-kernel summation step is now proved in `DIHybridLargeSieveKit`: a divisor

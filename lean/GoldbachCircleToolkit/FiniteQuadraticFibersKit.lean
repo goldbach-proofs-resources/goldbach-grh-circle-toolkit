@@ -557,6 +557,58 @@ theorem root_card_square_eq_zero (p k a : ℕ) (hp : p.Prime)
         exact ⟨fun _ => True.intro, fun _ => (hh _).mpr ⟨q, rfl⟩⟩
     _ = p^(k/2) := by simp [b]
 
+/-- The number of square roots of zero in `ZMod (p ^ k)` is `p ^ (k / 2)`. -/
+theorem card_zmod_squareRoots_zero {p k : ℕ} [NeZero (p ^ k)] (hp : p.Prime) :
+    (Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = 0)).card = p ^ (k / 2) := by
+  classical
+  let N := p ^ k
+  let zroots := Finset.univ.filter (fun x : ZMod N => x ^ 2 = 0)
+  let nroots := (Finset.range N).filter (fun x : ℕ => N ∣ x ^ 2)
+  have hcount : zroots.card = nroots.card := by
+    apply Finset.card_bij (fun x _ => x.val)
+    · intro x hx
+      simp only [nroots, Finset.mem_filter, Finset.mem_range]
+      refine ⟨x.val_lt, ?_⟩
+      have hx' : ((x.val ^ 2 : ℕ) : ZMod N) = 0 := by
+        simpa only [Nat.cast_pow, ZMod.natCast_zmod_val] using (Finset.mem_filter.mp hx).2
+      exact (ZMod.natCast_eq_zero_iff _ _).mp hx'
+    · intro x hx y hy hxy
+      exact ZMod.val_injective N hxy
+    · intro x hx
+      obtain ⟨hxlt, hxdvd⟩ := Finset.mem_filter.mp hx
+      refine ⟨(x : ZMod N), ?_, ?_⟩
+      · simp only [zroots, Finset.mem_filter, Finset.mem_univ, true_and]
+        have hx' : ((x ^ 2 : ℕ) : ZMod N) = 0 :=
+          (ZMod.natCast_eq_zero_iff _ _).mpr hxdvd
+        change (x : ZMod N) ^ 2 = 0
+        rw [← Nat.cast_pow]
+        exact hx'
+      · exact ZMod.val_natCast_of_lt (Finset.mem_range.mp hxlt)
+  have hrootCard : rootCard N 0 = p ^ (k / 2) := by
+    dsimp [N]
+    apply root_card_square_eq_zero p k 0 hp
+    simp
+  have hnat : rootCard N 0 = nroots.card := by
+    dsimp [rootCard, nroots]
+    congr 1
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_range]
+    constructor
+    · rintro ⟨hxlt, hroot⟩
+      refine ⟨hxlt, ?_⟩
+      rcases hroot with ⟨hd, _⟩ | ⟨_, hxle⟩
+      · simpa using hd
+      · have hx2 : x * x = 0 := by
+          simpa only [pow_two] using Nat.eq_zero_of_le_zero hxle
+        have hx : x = 0 := (Nat.mul_eq_zero.mp hx2).elim id id
+        simp [hx]
+    · intro hd
+      refine ⟨hd.1, Or.inl ⟨by simpa using hd.2, Nat.zero_le _⟩⟩
+  calc
+    zroots.card = nroots.card := hcount
+    _ = rootCard N 0 := hnat.symm
+    _ = p ^ (k / 2) := hrootCard
+
 private theorem cancelIntDvd {c u v : ℤ} (hc : c ≠ 0) :
     c*u ∣ c*v ↔ u ∣ v := by
   constructor

@@ -46,6 +46,7 @@
     "quadraticRootReduction_injOn",
     "card_quadraticRoots_prime_pow_le_two",
     "norm_localCuspSum_le_two_of_prime_pow_dvd_gcdWQ",
+    "norm_localCuspSum_le_prime_pow_of_discriminant_zero",
     "cuspKloostermanSum_norm_le_modulusC",
     "norm_bilinearForm_le_modulus_card_mul_energy",
     "cuspProposition3B",
@@ -66,6 +67,7 @@
   "imports": [
     "GoldbachCircleToolkit.DIProposition3Kit",
     "GoldbachCircleToolkit.DIDyadicCutoffKit",
+    "GoldbachCircleToolkit.FiniteQuadraticFibersKit",
     "Mathlib"
   ]
 }

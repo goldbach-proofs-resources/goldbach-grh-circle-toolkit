@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Unit tests for `scripts/build_catalog_index.py` and generated `docs/CATALOG_INDEX.md`."""
+"""Unit tests for `scripts/build_catalog_index.py`."""
 from __future__ import annotations
 
 import contextlib
 import io
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -22,7 +24,15 @@ import check_links as CL  # noqa: E402
 
 
 class BuildCatalogIndexTest(unittest.TestCase):
-    def _build_fixture_repo(self, root: Path) -> None:
+    @staticmethod
+    def _run_main_capture(argv: list[str]) -> tuple[int, str, str]:
+        out_buf = io.StringIO()
+        err_buf = io.StringIO()
+        with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+            rc = BCI.main(argv)
+        return rc, out_buf.getvalue(), err_buf.getvalue()
+
+    def _build_fixture_repo(self, root: Path, *, sentinel: str = "FixtureSentinelPremise77") -> None:
         (root / "lean" / "GoldbachCircleToolkit").mkdir(parents=True)
         (root / "lean" / "TwistedPrimeSumGRH").mkdir(parents=True)
         (root / "scripts").mkdir(parents=True)
@@ -31,14 +41,21 @@ class BuildCatalogIndexTest(unittest.TestCase):
         (root / "docs" / "literature" / "digests").mkdir(parents=True)
         (root / "docs" / "attempts" / "index.d").mkdir(parents=True)
 
-        # Light pure-Mathlib base module (3 lines)
+        # Light pure-Mathlib base module (2 lines)
         (root / "lean" / "GoldbachCircleToolkit" / "LightSieveKit.lean").write_text(
             "import Mathlib\n"
             "theorem light_sieve_bound (n : ℕ) : 0 ≤ n := Nat.zero_le n\n",
             encoding="utf-8",
             newline="\n",
         )
-        # Medium module (300 lines) imported by WrapperKit so WrapperKit inherits Medium/Heavy closure
+        # Finite residue-stage kit (should land in Polynomial/Combinatorics/Finite, NOT Minor Arcs!)
+        (root / "lean" / "GoldbachCircleToolkit" / "ResidueFiberMomentKit.lean").write_text(
+            "import Mathlib\n"
+            "theorem residue_fiber_moment (a : ℕ) : a = a := rfl\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        # Medium Zeta module (300 lines)
         medium_body = "\n".join(
             ["import Mathlib", "import GoldbachCircleToolkit.LightSieveKit"]
             + [f"lemma med_step_{i} (x : ℝ) : 0 ≤ x ^ 2 := sq_nonneg x" for i in range(298)]
@@ -48,7 +65,7 @@ class BuildCatalogIndexTest(unittest.TestCase):
             encoding="utf-8",
             newline="\n",
         )
-        # Heavy module (>800 lines in closure)
+        # Heavy module (>800 lines in catalogued local closure)
         heavy_body = "\n".join(
             ["import Mathlib", "import GoldbachCircleToolkit.ZetaMediumKit"]
             + [f"theorem heavy_step_{i} (n : ℕ) : n ≤ n + 1 := Nat.le_succ n" for i in range(520)]
@@ -72,7 +89,7 @@ class BuildCatalogIndexTest(unittest.TestCase):
             newline="\n",
         )
 
-        # Monolith catalog + drop-in shard with varied raw `stage` strings
+        # Monolith catalog + drop-in shards
         (root / "docs" / "tool_catalog.json").write_text(
             json.dumps(
                 {
@@ -85,6 +102,15 @@ class BuildCatalogIndexTest(unittest.TestCase):
                             "summary": "Lightweight Selberg sieve helper",
                             "path": "lean/GoldbachCircleToolkit/LightSieveKit.lean",
                             "import": "GoldbachCircleToolkit.LightSieveKit",
+                            "imports": ["Mathlib"],
+                        },
+                        {
+                            "id": "ResidueFiberMomentKit",
+                            "kind": "lean",
+                            "stage": "residue",
+                            "summary": "Residue class second-moment identity",
+                            "path": "lean/GoldbachCircleToolkit/ResidueFiberMomentKit.lean",
+                            "import": "GoldbachCircleToolkit.ResidueFiberMomentKit",
                             "imports": ["Mathlib"],
                         },
                         {
@@ -180,53 +206,75 @@ class BuildCatalogIndexTest(unittest.TestCase):
             newline="\n",
         )
 
-        # Dead-end attempt + index.d shard
-        (root / "docs" / "attempts" / "2026-12-05-rtb-sample.md").write_text(
-            "# `L-goldbach-rtb-sample` — 逆元窗测试\n\n"
-            "## 0. 结论\n\n"
-            "1. **负结果 A**：原第二输入 `MainTermPositive` 恒假。\n",
+        # Attempt writeups testing the 3 R2 anti-mislabelling regression cases:
+        # (a) `statement_seems_false = 否` (true but unprovable) listed in legacy README.md
+        (root / "docs" / "attempts" / "README.md").write_text(
+            "| 日期 | 任务 | 状态 | 记录 |\n"
+            "| :--- | :--- | :--- | :--- |\n"
+            "| 2026-12-01 | `L-goldbach-true-unprovable` | 真但不可证，`missing_lemma` 归还 | "
+            "[2026-12-01-true-unprovable.md](./2026-12-01-true-unprovable.md) |\n",
             encoding="utf-8",
             newline="\n",
         )
-        (root / "docs" / "attempts" / "index.d" / "2026-12-05-rtb-sample.md").write_text(
+        (root / "docs" / "attempts" / "2026-12-01-true-unprovable.md").write_text(
+            "# `L-goldbach-true-unprovable` — 窗口质量下界\n\n"
+            "> 处理：`release(statement_seems_false = 否; reason = missing_lemma)`\n\n"
+            "## 0. 结论\n\n1. 命题为真，但强度超出当前工具。\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        # (b) Conditional reduction containing `sentinel`
+        (root / "docs" / "attempts" / "2026-12-03-cond-reduction.md").write_text(
+            "# `L-goldbach-cond-reduction` — 条件归约\n\n"
+            "## 0. 结论\n\n"
+            f"1. 零占位符条件归约已记录，关联标记 `{sentinel}`。\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (root / "docs" / "attempts" / "index.d" / "2026-12-03-cond-reduction.md").write_text(
             "| 日期 | 任务 / 主题 | 状态 | 记录 |\n"
             "| :--- | :--- | :--- | :--- |\n"
-            "| 2026-12-05 | `L-goldbach-rtb-sample` | 负结果 | "
-            "[2026-12-05-rtb-sample.md](../2026-12-05-rtb-sample.md) |\n",
+            "| 2026-12-03 | `L-goldbach-cond-reduction` | 条件归约，`missing_lemma` 已释放 | "
+            "[2026-12-03-cond-reduction.md](../2026-12-03-cond-reduction.md) |\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        # (c) Proth witness excluding one candidate multiplier (`排除`)
+        (root / "docs" / "attempts" / "2026-12-05-candidate-witness.md").write_text(
+            "# 用 Proth 证书排除一个候选数\n\n在 (144,2) 处产生素数从而排除该候选乘数。\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (root / "docs" / "attempts" / "index.d" / "2026-12-05-candidate-witness.md").write_text(
+            "| 日期 | 任务 / 主题 | 状态 | 记录 |\n"
+            "| :--- | :--- | :--- | :--- |\n"
+            "| 2026-12-05 | 候选乘数检验 | 由 (144,2) 处的素数项排除 | "
+            "[2026-12-05-candidate-witness.md](../2026-12-05-candidate-witness.md) |\n",
             encoding="utf-8",
             newline="\n",
         )
 
-    @staticmethod
-    def _run_main_quiet(argv: list[str]) -> int:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            return BCI.main(argv)
-
-    def test_stage_normalization_tiers_closures_and_check_mode_on_fixture(self) -> None:
+    def test_stdout_default_does_not_write_file_and_avoids_mislabelling(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            self._build_fixture_repo(root)
+            self._build_fixture_repo(root, sentinel="UniqueRouteTokenAlpha91")
 
-            # Before generation, --check must fail with exit code 1
-            self.assertEqual(self._run_main_quiet(["--root", str(root), "--check"]), 1)
+            # Default invocation prints Markdown to stdout and leaves no file on disk
+            rc, out_md, err = self._run_main_capture(["--root", str(root)])
+            self.assertEqual(rc, 0, err)
+            self.assertFalse((root / "docs" / "CATALOG_INDEX.md").exists())
 
-            # Generate docs/CATALOG_INDEX.md and verify --check passes with exit code 0
-            self.assertEqual(self._run_main_quiet(["--root", str(root)]), 0)
-            out_md = root / "docs" / "CATALOG_INDEX.md"
-            self.assertTrue(out_md.is_file())
-            self.assertNotIn(b"\r", out_md.read_bytes())
-            self.assertEqual(self._run_main_quiet(["--root", str(root), "--check"]), 0)
+            # Sentinel from fixture data is present; non-fixture hardcoded strings & "formally audited" are absent
+            self.assertIn("UniqueRouteTokenAlpha91", out_md)
+            self.assertNotIn("MainTermPositive", out_md)
+            self.assertNotIn("formally audited", out_md.lower())
+            self.assertNotIn("Refuted Premise / Bad Cut", out_md)
 
-            # Every relative link in generated CATALOG_INDEX.md must pass check_links.py
-            checked, broken = CL.check_file(out_md, root)
-            self.assertGreaterEqual(checked, 6)
-            self.assertEqual(broken, [])
-
-            # Inspect structured metadata
             data = BCI.build_catalog_index_data(root)
-            self.assertEqual(data["counts"]["canonical_categories"], 8)
-            self.assertEqual(data["counts"]["dead_end_attempts"], 1)
-            self.assertEqual(data["counts"]["literature_digests"], 1)
+            by_slug = {a["slug"]: a for a in data["attempt_notes"]}
+            self.assertEqual(by_slug["2026-12-01-true-unprovable"]["reported_status"], "真但不可证，`missing_lemma` 归还")
+            self.assertEqual(by_slug["2026-12-03-cond-reduction"]["reported_status"], "条件归约，`missing_lemma` 已释放")
+            self.assertEqual(by_slug["2026-12-05-candidate-witness"]["reported_status"], "由 (144,2) 处的素数项排除")
 
             lean_by_id = {
                 e["id"]: e
@@ -234,43 +282,47 @@ class BuildCatalogIndexTest(unittest.TestCase):
                 for e in cat["entries"]
                 if e["kind"] == "lean"
             }
-            self.assertEqual(lean_by_id["LightSieveKit"]["axiom_tier"], "Pure-Mathlib")
+            self.assertEqual(lean_by_id["LightSieveKit"]["import_scope"], "Pure-Mathlib (import-prefix)")
             self.assertEqual(lean_by_id["LightSieveKit"]["weight_tier"], "Light (<250L)")
-            self.assertEqual(lean_by_id["LightSieveKit"]["transitive_local_count"], 0)
-            self.assertEqual(lean_by_id["LightSieveKit"]["import_depth"], 0)
             self.assertEqual(lean_by_id["LightSieveKit"]["category"], "sieves_buchstab_primes")
 
-            self.assertEqual(lean_by_id["ZetaMediumKit"]["weight_tier"], "Medium (250-800L)")
-            self.assertEqual(lean_by_id["ZetaMediumKit"]["transitive_local_count"], 1)
-            self.assertEqual(lean_by_id["ZetaMediumKit"]["import_depth"], 1)
+            # `residue`-stage finite/moment kit lands in polynomial_combinatorics_finite, NOT minor arcs
+            self.assertEqual(lean_by_id["ResidueFiberMomentKit"]["category"], "polynomial_combinatorics_finite")
             self.assertEqual(lean_by_id["ZetaMediumKit"]["category"], "zeta_zeros_contours")
-
+            self.assertEqual(lean_by_id["ZetaMediumKit"]["weight_tier"], "Medium (250-800L)")
             self.assertEqual(lean_by_id["PolynomialHeavyKit"]["weight_tier"], "Heavy (>800L)")
             self.assertEqual(lean_by_id["PolynomialHeavyKit"]["transitive_local_count"], 2)
-            self.assertEqual(lean_by_id["PolynomialHeavyKit"]["import_depth"], 2)
-            self.assertEqual(lean_by_id["PolynomialHeavyKit"]["category"], "polynomial_combinatorics_finite")
+            self.assertEqual(lean_by_id["MajorArcBridge"]["import_scope"], "GRH-Conditional (import-prefix)")
 
-            self.assertEqual(lean_by_id["MajorArcBridge"]["axiom_tier"], "GRH-Conditional")
-            self.assertEqual(lean_by_id["MajorArcBridge"]["category"], "major_arcs_dirichlet_l")
+    def test_out_and_check_modes_validate_links_and_detect_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._build_fixture_repo(root)
+            out_md = root / "docs" / "CATALOG_INDEX.md"
 
-            md_text = out_md.read_text(encoding="utf-8")
-            self.assertIn("Known Dead-Ends & Refuted Premises", md_text)
-            self.assertIn("MainTermPositive", md_text)
-            self.assertIn("(../lean/GoldbachCircleToolkit/LightSieveKit.lean)", md_text)
+            self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md), "--check"])[0], 1)
+            self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md)])[0], 0)
+            self.assertTrue(out_md.is_file())
+            self.assertNotIn(b"\r", out_md.read_bytes())
+            self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md), "--check"])[0], 0)
 
-            # Mutating generated index or introducing CRLF causes --check to exit 1
+            checked, broken = CL.check_file(out_md, root)
+            self.assertGreaterEqual(checked, 8)
+            self.assertEqual(broken, [])
+
+            # Drift and CRLF both cause --check to exit 1
             out_md.write_bytes(out_md.read_bytes() + b"\n<!-- drift -->\n")
-            self.assertEqual(self._run_main_quiet(["--root", str(root), "--check"]), 1)
+            self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md), "--check"])[0], 1)
 
-            self._run_main_quiet(["--root", str(root)])
+            self._run_main_capture(["--root", str(root), "--out", str(out_md)])
             out_md.write_bytes(out_md.read_bytes().replace(b"\n", b"\r\n"))
-            self.assertEqual(self._run_main_quiet(["--root", str(root), "--check"]), 1)
+            self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md), "--check"])[0], 1)
 
     def test_json_cli_emits_valid_payload_under_non_utf8_env(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             self._build_fixture_repo(root)
-            env = dict(**{"PYTHONUTF8": "0"}, **{k: v for k, v in subprocess.os.environ.items() if k != "PYTHONUTF8"})
+            env = {**os.environ, "PYTHONUTF8": "0"}
             proc = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "build_catalog_index.py"), "--root", str(root), "--json"],
                 capture_output=True,
@@ -280,30 +332,40 @@ class BuildCatalogIndexTest(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             parsed = json.loads(proc.stdout)
-            self.assertEqual(parsed["schema"], "goldbach_catalog_index.v1")
+            self.assertEqual(parsed["schema"], "goldbach_catalog_index.v2")
             self.assertEqual(len(parsed["categories"]), 8)
 
-    def test_live_repository_catalog_index_has_zero_broken_links_and_8_categories(self) -> None:
+    def test_live_repository_builds_cleanly_without_committed_monolith(self) -> None:
+        # Generated monolith must NOT be committed under docs/CATALOG_INDEX.md
+        self.assertFalse((REPO_ROOT / "docs" / "CATALOG_INDEX.md").exists())
+
         data = BCI.build_catalog_index_data(REPO_ROOT)
         self.assertEqual(data["counts"]["canonical_categories"], 8)
-        self.assertGreaterEqual(data["counts"]["lean_modules"], 115)
-        self.assertGreaterEqual(data["counts"]["pure_mathlib_lean_modules"], 110)
-        self.assertGreaterEqual(data["counts"]["grh_conditional_lean_modules"], 4)
+        self.assertGreaterEqual(data["counts"]["lean_modules"], 150)
         self.assertGreaterEqual(data["counts"]["literature_digests"], 70)
-        self.assertGreaterEqual(data["counts"]["dead_end_attempts"], 15)
+        self.assertGreaterEqual(data["counts"]["attempt_notes"], 15)
 
-        # Deterministic idempotence
-        md_a = BCI.render_catalog_index_markdown(data, REPO_ROOT)
-        md_b = BCI.render_catalog_index_markdown(BCI.build_catalog_index_data(REPO_ROOT), REPO_ROOT)
-        self.assertEqual(md_a, md_b)
-        self.assertIn("MainTermPositive", md_a)
-
-        # Validate every link in rendered Markdown as if placed at docs/CATALOG_INDEX.md
-        cat_idx = REPO_ROOT / "docs" / "CATALOG_INDEX.md"
-        if cat_idx.is_file():
-            checked, broken = CL.check_file(cat_idx, REPO_ROOT)
-            self.assertGreater(checked, 250)
-            self.assertEqual(broken, [], f"Broken links in docs/CATALOG_INDEX.md: {broken}")
+        # Verify links resolve with 0 broken links when rendered relative to REPO_ROOT / "docs"
+        md_docs = BCI.render_catalog_index_markdown(data, REPO_ROOT, base_dir=REPO_ROOT / "docs")
+        self.assertEqual(
+            md_docs,
+            BCI.render_catalog_index_markdown(BCI.build_catalog_index_data(REPO_ROOT), REPO_ROOT, base_dir=REPO_ROOT / "docs"),
+        )
+        md_link_re = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
+        checked_links = 0
+        for lineno, line in enumerate(md_docs.splitlines(), 1):
+            for m in md_link_re.finditer(line):
+                target = m.group(1)
+                if not target or target.startswith(("#", "/")) or target.lower().startswith(("http://", "https://", "mailto:")):
+                    continue
+                local = target.split("#", 1)[0]
+                if local:
+                    checked_links += 1
+                    self.assertTrue(
+                        ((REPO_ROOT / "docs") / local).exists(),
+                        f"Broken relative link at line {lineno}: {target}",
+                    )
+        self.assertGreater(checked_links, 250)
 
 
 if __name__ == "__main__":

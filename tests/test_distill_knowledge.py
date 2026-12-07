@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -186,11 +189,11 @@ class DistillKnowledgeTest(unittest.TestCase):
             self.assertEqual(res_with_cuts["scanned_files"], 3)
             self.assertEqual(res_with_cuts["total_clusters_above_threshold"], 1)
 
-    def test_toolkit_commit_and_repo_commit_fallback(self) -> None:
+    def test_toolkit_commit_and_repo_only_reproducibility_with_and_without_git(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "lean" / "GoldbachCircleToolkit").mkdir(parents=True)
-            (root / "docs" / "rankings").mkdir(parents=True)
+            (root / "docs").mkdir(parents=True)
             (root / "lean" / "GoldbachCircleToolkit" / "MiniKit.lean").write_text(
                 "import Mathlib\ntheorem mini_sq (x : ℝ) : 0 ≤ x ^ 2 := sq_nonneg x\n",
                 encoding="utf-8",
@@ -232,6 +235,7 @@ class DistillKnowledgeTest(unittest.TestCase):
                 }
             ]
 
+            # 1. Explicit snapshot_rankings v2 (`toolkit_commit`) vs v1 (`repo_commit`)
             v2_snap = {
                 "schema_version": 2,
                 "toolkit_commit": "fe0e5ac123",
@@ -240,7 +244,6 @@ class DistillKnowledgeTest(unittest.TestCase):
             }
             d_v2 = DK.build_distillation_index(root, snapshot=v2_snap)
             self.assertEqual(d_v2["repo_commit"], "fe0e5ac123")
-            self.assertEqual(d_v2["toolkit_commit"], "fe0e5ac123")
 
             v1_snap = {
                 "schema_version": 1,
@@ -251,17 +254,59 @@ class DistillKnowledgeTest(unittest.TestCase):
             d_v1 = DK.build_distillation_index(root, snapshot=v1_snap)
             self.assertEqual(d_v1["repo_commit"], "1122334455")
 
-            # Fallback to docs/rankings/latest.json when git / snapshot commit is absent
-            (root / "docs" / "rankings" / "latest.json").write_text(
-                json.dumps({"schema_version": 2, "toolkit_commit": "cached7788"}) + "\n",
-                encoding="utf-8",
-                newline="\n",
-            )
-            d_cached = DK.build_distillation_index(
-                root,
-                snapshot={"schema_version": 2, "toolkit_commit": None, "rankings": base_ranking},
-            )
-            self.assertEqual(d_cached["repo_commit"], "cached7788")
+            # 2. Plain file tree WITHOUT `.git`: both default and include_commit=True succeed cleanly
+            d_no_git_default = DK.build_distillation_index(root)
+            self.assertEqual(d_no_git_default["generation_mode"], "repo_only_reproducible")
+            self.assertIsNone(d_no_git_default["repo_commit"])
+
+            d_no_git_inc = DK.build_distillation_index(root, include_commit=True)
+            self.assertIsNone(d_no_git_inc["repo_commit"])
+
+            # 3. Initialized git repository: default repo_only_reproducible stays commit-invariant,
+            #    while include_commit=True resolves HEAD via snapshot_rankings v2 `toolkit_commit`.
+            git_exe = shutil.which("git")
+            if git_exe is not None:
+                git_env = {
+                    **os.environ,
+                    "GIT_CONFIG_COUNT": "0",
+                    "GIT_AUTHOR_NAME": "Test",
+                    "GIT_AUTHOR_EMAIL": "test@example.com",
+                    "GIT_COMMITTER_NAME": "Test",
+                    "GIT_COMMITTER_EMAIL": "test@example.com",
+                }
+                subprocess.run([git_exe, "-C", str(root), "init"], check=True, capture_output=True, env=git_env)
+                subprocess.run([git_exe, "-C", str(root), "add", "."], check=True, capture_output=True, env=git_env)
+                subprocess.run(
+                    [git_exe, "-C", str(root), "commit", "-m", "initial"],
+                    check=True,
+                    capture_output=True,
+                    env=git_env,
+                )
+                head_short = subprocess.run(
+                    [git_exe, "-C", str(root), "rev-parse", "--short=10", "HEAD"],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    env=git_env,
+                ).stdout.strip()
+
+                d_git_repro_1 = DK.build_distillation_index(root)
+                self.assertEqual(d_git_repro_1["generation_mode"], "repo_only_reproducible")
+                self.assertIsNone(d_git_repro_1["repo_commit"])
+
+                d_git_inc = DK.build_distillation_index(root, include_commit=True)
+                self.assertEqual(d_git_inc["repo_commit"], head_short)
+
+                # Make an unrelated second commit and confirm repo_only_reproducible output is unchanged
+                subprocess.run(
+                    [git_exe, "-C", str(root), "commit", "--allow-empty", "-m", "second"],
+                    check=True,
+                    capture_output=True,
+                    env=git_env,
+                )
+                d_git_repro_2 = DK.build_distillation_index(root)
+                self.assertEqual(d_git_repro_1, d_git_repro_2)
 
     def test_attempts_index_d_enriches_without_double_counting(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -272,9 +317,9 @@ class DistillKnowledgeTest(unittest.TestCase):
             (att / "README.md").write_text("# Attempts\n", encoding="utf-8", newline="\n")
             (idx_d / "README.md").write_text("# Index Shards\n", encoding="utf-8", newline="\n")
 
-            # Case 1: Paired top-level writeup + companion README + index.d shard (must count once!)
+            # Case 1: Paired top-level writeup + dateless companion folder + index.d shard (must count once!)
             paired_md = att / "2026-12-05-paired-attempt.md"
-            paired_dir = att / "2026-12-05-paired-attempt"
+            paired_dir = att / "paired-attempt"
             paired_dir.mkdir()
             (paired_dir / "README.md").write_text(
                 "# Companion files\nSee ../2026-12-05-paired-attempt.md\n",
@@ -287,14 +332,16 @@ class DistillKnowledgeTest(unittest.TestCase):
                 newline="\n",
             )
             paired_md.write_text(
-                "# 条件归约记录\n\n## 0. 结论\n\n1. 原第二输入 `MainTermPositive` 恒假，归约已通过本地检查。\n",
+                "# 条件归约记录\n\n"
+                "> 处理：`release(statement_seems_false = 否; reason = missing_lemma)`\n\n"
+                "## 0. 结论\n\n1. 真但不可证，条件归约已通过本地静态检查。\n",
                 encoding="utf-8",
                 newline="\n",
             )
             (idx_d / "2026-12-05-paired-attempt.md").write_text(
                 "| 日期 | 任务 / 主题 | 状态 | 记录 |\n"
                 "| :--- | :--- | :--- | :--- |\n"
-                "| 2026-12-05 | `L-goldbach-rtb-sample`（复用 `FareySobolevKit`） | 负结果 | "
+                "| 2026-12-05 | `L-goldbach-rtb-sample`（复用 `FareySobolevKit`） | `missing_lemma` 归还 | "
                 "[2026-12-05-paired-attempt.md](../2026-12-05-paired-attempt.md) |\n",
                 encoding="utf-8",
                 newline="\n",
@@ -330,7 +377,7 @@ class DistillKnowledgeTest(unittest.TestCase):
             (idx_d / "2026-12-05-card-only.md").write_text(
                 "| 日期 | 任务 / 主题 | 状态 | 记录 |\n"
                 "| :--- | :--- | :--- | :--- |\n"
-                "| 2026-12-05 | `L-goldbach-card-only`（赤字 0.042） | 负结果（常数倒挂） | "
+                "| 2026-12-05 | `L-goldbach-card-only`（赤字 0.042） | 常数倒挂 | "
                 "[check.py](../2026-12-05-card-only/check.py) |\n",
                 encoding="utf-8",
                 newline="\n",
@@ -359,7 +406,8 @@ class DistillKnowledgeTest(unittest.TestCase):
             self.assertIn("L-goldbach-rtb-sample", c1["task_ids"])
             self.assertIn("FareySobolevKit", c1["referenced_kits"])
             self.assertEqual(c1["sorry_free_decl_count"], 1)
-            self.assertEqual(c1["outcome"], "REFUTED_CONSTANT_DEFICIT")
+            # `statement_seems_false = 否` must NOT be misclassified as REFUTED_CONSTANT_DEFICIT
+            self.assertEqual(c1["outcome"], "HARD_EQUIVALENCE_BARRIER")
 
             c2 = cards["docs/attempts/2026-12-05-subdir-attempt/README.md"]
             self.assertEqual(c2["sorry_free_decl_count"], 1)
@@ -373,7 +421,7 @@ class DistillKnowledgeTest(unittest.TestCase):
     def test_live_repository_distillation_builds_cleanly_without_hardcoded_counts_in_md(self) -> None:
         data = DK.build_distillation_index(REPO_ROOT, upstream_root=None)
         self.assertEqual(data["generation_mode"], "repo_only_reproducible")
-        self.assertIsNotNone(data["repo_commit"])
+        self.assertIsNone(data["repo_commit"])
         self.assertGreaterEqual(data["summary"]["total_lean_modules"], 50)
         self.assertGreaterEqual(data["summary"]["general_lean_l1_modules"], 12)
         self.assertGreaterEqual(data["summary"]["attempt_index_shards_linked"], 5)

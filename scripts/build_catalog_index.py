@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Deterministic Unified Catalog Indexer & Dead-End Ledger Builder (`build_catalog_index.py`).
+"""Deterministic On-Demand Catalog Indexer & Attempt-Notes Summary CLI (`build_catalog_index.py`).
 
-Generates `docs/CATALOG_INDEX.md` (or machine-readable JSON via `--json`) from:
-  1. `docs/tool_catalog.json` + all drop-in shards `docs/catalog.d/*.json`;
+Builds a unified Markdown or JSON navigation view across:
+  1. `docs/tool_catalog.json` + all drop-in shards `docs/catalog.d/*.json`
+     (reusing `scripts/tool_catalog.py`);
   2. `docs/literature/index.d/*.json` (plus legacy `docs/literature/index.json` if present);
-  3. `docs/attempts/index.d/*.md` + `docs/attempts/*.md` + `docs/attempts/<slug>/README.md`;
-  4. On-disk `.lean` module line counts, public symbol declarations, and transitive
-     `GoldbachCircleToolkit.*` / `TwistedPrimeSumGRH.*` import depth & closure weight.
+  3. `docs/attempts/index.d/*.md` + `docs/attempts/*.md` + `docs/attempts/<slug>/README.md`
+     (reusing `scripts/distill_knowledge.py`);
+  4. On-disk `.lean` module line counts, public symbol declarations, import-prefix scope,
+     and catalogued local `GoldbachCircleToolkit.*` / `TwistedPrimeSumGRH.*` closure weight
+     (reusing `scripts/check_tool_catalog.py`).
 
-Normalizes all ad-hoc `stage` variants into 8 Canonical Battlespace Categories and
-surfaces a top-level **Known Dead-Ends & Refuted Premises** ledger so proving agents
-avoid cyber-invisibility, heavy accidental closures, and known false cuts.
+By default, prints Markdown to `stdout` (or JSON with `--json`) so no generated monolith
+needs to be committed to Git. Pass `--out PATH` to write a local Markdown index file, and
+`--check [--out PATH]` to verify an existing local file byte-for-byte.
 
 Usage:
-    python3 scripts/build_catalog_index.py [--root PATH] [--out docs/CATALOG_INDEX.md] [--check] [--json]
+    python3 scripts/build_catalog_index.py [--root PATH] [--out PATH] [--check] [--json]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -27,7 +31,15 @@ from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
-DEFAULT_OUT_REL = Path("docs") / "CATALOG_INDEX.md"
+for _p in (str(REPO_ROOT), str(SCRIPT_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import check_tool_catalog as CTC  # noqa: E402
+import distill_knowledge as DK  # noqa: E402
+import tool_catalog as TC  # noqa: E402
+
+DEFAULT_CHECK_OUT_REL = Path("docs") / "CATALOG_INDEX.md"
 
 # ---------------------------------------------------------------------------
 # 1. Eight Canonical Battlespace Categories & Stage Normalization Table
@@ -71,8 +83,8 @@ CANONICAL_CATEGORIES: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "literature_dead_ends",
-        "Literature Digests & Negative-Result Dead-End Ledger",
-        "文献精要与已证伪死胡同账本",
+        "Literature Digests & Attempt Notes Index",
+        "文献精要与研究尝试记录索引",
     ),
 )
 
@@ -81,7 +93,10 @@ CATEGORY_META: dict[str, tuple[int, str, str]] = {
     slug: (idx + 1, en, zh) for idx, (slug, en, zh) in enumerate(CANONICAL_CATEGORIES)
 }
 
-# Base normalization mapping from every raw catalog `stage` variant to a canonical category slug.
+# Base normalization mapping from raw catalog `stage` strings to canonical category slugs.
+# Note: `residue` defaults to Category 5 (finite residue/congruence/fiber combinatorics),
+# while analytical contour/zeta/circle/dispersion/sieve entries under `residue` are routed
+# via explicit domain overrides and naming rules below.
 STAGE_NORMALIZATION_MAP: dict[str, str] = {
     # Category 1: Major Arcs, Dirichlet L-Functions & Explicit Formulas
     "major-arc": "major_arcs_dirichlet_l",
@@ -101,7 +116,6 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "minor-arcs": "minor_arcs_kuznetsov_expsums",
     "minor_arc": "minor_arcs_kuznetsov_expsums",
     "harmonic": "minor_arcs_kuznetsov_expsums",
-    "residue": "minor_arcs_kuznetsov_expsums",
     "exponential-sums": "minor_arcs_kuznetsov_expsums",
     "kuznetsov": "minor_arcs_kuznetsov_expsums",
     "dispersion": "minor_arcs_kuznetsov_expsums",
@@ -116,6 +130,7 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "polynomial-energy": "polynomial_combinatorics_finite",
     "combinatorics": "polynomial_combinatorics_finite",
     "additive-combinatorics": "polynomial_combinatorics_finite",
+    "residue": "polynomial_combinatorics_finite",
     "finite": "polynomial_combinatorics_finite",
     # Category 6: Explicit Bounds, Certificates & Junk-Value Guards
     "explicit-bounds": "explicit_bounds_certs_guards",
@@ -131,14 +146,14 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "prove": "automation_clis_infra",
     "tooling": "automation_clis_infra",
     "infra": "automation_clis_infra",
-    # Category 8: Literature Digests & Negative-Result Dead-End Ledger
+    # Category 8: Literature Digests & Attempt Notes Index
     "literature": "literature_dead_ends",
+    "research-survey": "literature_dead_ends",
     "dead-ends": "literature_dead_ends",
     "attempts": "literature_dead_ends",
     "barriers": "literature_dead_ends",
 }
 
-# Deterministic ID-level refinements for entries whose historical `stage` predates the 8 categories.
 ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
     # Category 1: Major Arcs, Dirichlet L-Functions & Explicit Formulas
     "TwistedPrimeSumGRH": "major_arcs_dirichlet_l",
@@ -160,13 +175,20 @@ ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
     # Category 2: Zeta Zeros, Pair Correlation & Analytic Contours
     "AnalyticDiskDivisorLogDerivKit": "zeta_zeros_contours",
     "DigammaRealBoundsKit": "zeta_zeros_contours",
+    "DiskTaylorCoeffKit": "zeta_zeros_contours",
     "GoldstonMontgomery1987Kit": "zeta_zeros_contours",
     "HardyLittlewoodPairCorrelationKit": "zeta_zeros_contours",
     "RectangularResidueContourKit": "zeta_zeros_contours",
     # Category 3: Minor Arcs, Bessel/Kuznetsov & Exponential Sums
+    "ArithProgCircleKit": "minor_arcs_kuznetsov_expsums",
+    "CongruenceVarianceCircleKit": "minor_arcs_kuznetsov_expsums",
     "FejerSpectralEnvelopeKit": "minor_arcs_kuznetsov_expsums",
     "FejerSpectralTransferKit": "minor_arcs_kuznetsov_expsums",
+    "FiberGaussCircleKit": "minor_arcs_kuznetsov_expsums",
+    "KloostermanDispersionKit": "minor_arcs_kuznetsov_expsums",
+    "NonresonantNumeratorCountKit": "minor_arcs_kuznetsov_expsums",
     "ReflectedGcdStepKit": "minor_arcs_kuznetsov_expsums",
+    "WeilDispersionKit": "minor_arcs_kuznetsov_expsums",
     # Category 4: Sieves, Buchstab Switching & Prime Counting
     "ApBlockSieveTrimKit": "sieves_buchstab_primes",
     "ArithmeticProgressionLogSumKit": "sieves_buchstab_primes",
@@ -174,6 +196,8 @@ ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
     "DepthConservationKit": "sieves_buchstab_primes",
     "ExplicitChebyshevMertensKit": "sieves_buchstab_primes",
     "PartialSummationKit": "sieves_buchstab_primes",
+    "PrescribedResiduePacketsAC": "sieves_buchstab_primes",
+    "ResidueClassMangoldtKit": "sieves_buchstab_primes",
     "TotientReciprocalTailKit": "sieves_buchstab_primes",
     "WindowCorrectionKit": "sieves_buchstab_primes",
     "MERTENS_PEER_LEARNING": "sieves_buchstab_primes",
@@ -189,18 +213,10 @@ ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
     "FiniteFilterCardKit": "polynomial_combinatorics_finite",
     "FiniteIntervalMatchingKit": "polynomial_combinatorics_finite",
     "FiniteLayerCakeKit": "polynomial_combinatorics_finite",
-    "FiniteQuadraticFibersKit": "polynomial_combinatorics_finite",
     "GeneralQuadraticTripleCollisionKit": "polynomial_combinatorics_finite",
     "GreedyHittingSet": "polynomial_combinatorics_finite",
     "LinearProgramPackingDualityKit": "polynomial_combinatorics_finite",
-    "MixedRadixRepresentationKit": "polynomial_combinatorics_finite",
-    "MonicQuadraticSpacingKit": "polynomial_combinatorics_finite",
-    "PadicOrbitIndexKit": "polynomial_combinatorics_finite",
     "PositiveSpectralExcessKit": "polynomial_combinatorics_finite",
-    "QuarticSquareMod12Kit": "polynomial_combinatorics_finite",
-    "ResidueCapacityMatchingKit": "polynomial_combinatorics_finite",
-    "ResidueCrossMomentKit": "polynomial_combinatorics_finite",
-    "ResidueSecondMomentKit": "polynomial_combinatorics_finite",
     "WeightedCovarianceKit": "polynomial_combinatorics_finite",
     "determinant_residue_fibers": "polynomial_combinatorics_finite",
     # Category 6: Explicit Bounds, Certificates & Junk-Value Guards
@@ -215,7 +231,7 @@ ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
     "JUNK_VALUES": "explicit_bounds_certs_guards",
     "LUCAS_ANCHOR_CERTS_GUIDE": "explicit_bounds_certs_guards",
     "TASK_VERDICT_CHECKLIST": "explicit_bounds_certs_guards",
-    # Category 8: Literature Digests & Negative-Result Dead-End Ledger
+    # Category 8: Literature Digests & Attempt Notes Index
     "FAILED_ROUTE_LESSONS": "literature_dead_ends",
     "LITERATURE_LIBRARY_GUIDE": "literature_dead_ends",
     "PARITY_BARRIERS_AND_2026_ROUTES": "literature_dead_ends",
@@ -245,16 +261,20 @@ def normalize_stage_to_category(stage: str, *, kind: str = "", entry_id: str = "
         return ENTRY_CATEGORY_OVERRIDES[entry_id]
 
     if kind == "lean":
-        if entry_id.startswith(("Zeta", "Montgomery")) or "PairCorrelation" in entry_id or "Contour" in entry_id:
+        if (
+            entry_id.startswith(("Zeta", "Montgomery", "AnalyticDisk", "DiskTaylor"))
+            or "PairCorrelation" in entry_id
+            or "Contour" in entry_id
+        ):
             return "zeta_zeros_contours"
         if entry_id.startswith(("DirichletL", "MajorArc", "TwistedPrimeSum")) or path.startswith("lean/TwistedPrimeSumGRH/"):
             return "major_arcs_dirichlet_l"
+        if entry_id.endswith(("CircleKit", "DispersionKit")):
+            return "minor_arcs_kuznetsov_expsums"
 
     stage_key = stage.strip().lower().replace(" ", "-")
     mapped = STAGE_NORMALIZATION_MAP.get(stage_key)
     if mapped is not None:
-        if kind in ("cli", "document") and mapped == "explicit_bounds_certs_guards":
-            return mapped
         return mapped
 
     if kind in ("cli", "document"):
@@ -263,7 +283,7 @@ def normalize_stage_to_category(stage: str, *, kind: str = "", entry_id: str = "
 
 
 # ---------------------------------------------------------------------------
-# 2. Lean Source Comment/String Stripping, Imports, Symbols & Weight Tiers
+# 2. Public Symbol Scanner & Closure Weight Classification
 # ---------------------------------------------------------------------------
 
 _PUBLIC_DECL_RE = re.compile(
@@ -271,69 +291,6 @@ _PUBLIC_DECL_RE = re.compile(
     r"\b(theorem|lemma|def|abbrev|structure|class)[ \t]+([A-Za-z_][A-Za-z0-9_'.]*)"
 )
 _PRIVATE_RE = re.compile(r"(?m)^[ \t]*(?:@\[[^\]]*\]\s*)*private\b")
-
-
-def strip_lean_comments_and_strings(source: str) -> str:
-    """Blank out Lean 4 block/line comments and string literals while keeping line breaks."""
-    out: list[str] = []
-    i, n = 0, len(source)
-    depth = 0
-    in_string = False
-    while i < n:
-        ch = source[i]
-        nxt = source[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        elif in_string:
-            if ch == "\\" and i + 1 < n:
-                if nxt == "\n":
-                    out.append("\n")
-                i += 2
-            elif ch == '"':
-                in_string = False
-                i += 1
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        else:
-            if ch == "/" and nxt == "-":
-                depth = 1
-                i += 2
-            elif ch == "-" and nxt == "-":
-                while i < n and source[i] != "\n":
-                    i += 1
-            elif ch == '"':
-                in_string = True
-                i += 1
-            else:
-                out.append(ch)
-                i += 1
-    return "".join(out)
-
-
-def parse_lean_imports(cleaned_source: str) -> list[str]:
-    """Return direct imports declared in a stripped Lean header, preserving order."""
-    imports: list[str] = []
-    for line in cleaned_source.splitlines():
-        tokens = line.split()
-        if not tokens:
-            continue
-        if tokens[0] == "prelude":
-            continue
-        if tokens[0] != "import":
-            break
-        imports.extend(tokens[1:])
-    return imports
 
 
 def extract_public_symbols(cleaned_source: str, limit: int = 5) -> list[str]:
@@ -354,49 +311,28 @@ def extract_public_symbols(cleaned_source: str, limit: int = 5) -> list[str]:
     return symbols
 
 
-def classify_weight_tier(closure_lines: int) -> str:
-    """Classify compilation weight tier from total local toolkit closure line count."""
-    if closure_lines < 250:
+def classify_weight_tier(catalogued_closure_lines: int) -> str:
+    """Classify compilation weight tier from total catalogued local toolkit closure line count."""
+    if catalogued_closure_lines < 250:
         return "Light (<250L)"
-    if closure_lines <= 800:
+    if catalogued_closure_lines <= 800:
         return "Medium (250-800L)"
     return "Heavy (>800L)"
 
 
 # ---------------------------------------------------------------------------
-# 3. Sharded Catalog, Literature, and Dead-End Attempt Loaders
+# 3. Literature & Unverified Attempt-Note Loaders
 # ---------------------------------------------------------------------------
 
-REQUIRED_CATALOG_FIELDS = ("id", "kind", "stage", "summary", "path")
 TASK_ID_RE = re.compile(r"\bL-goldbach-[a-z0-9-]+\b")
 MD_REL_LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
-
-
-def load_catalog_entries(root: Path) -> list[dict[str, Any]]:
-    """Load merged entries from `docs/tool_catalog.json` and sorted `docs/catalog.d/*.json`."""
-    entries: list[dict[str, Any]] = []
-    monolith = root / "docs" / "tool_catalog.json"
-    if monolith.is_file():
-        payload = json.loads(monolith.read_text(encoding="utf-8"))
-        if isinstance(payload, dict) and isinstance(payload.get("entries"), list):
-            for item in payload["entries"]:
-                if isinstance(item, dict) and all(isinstance(item.get(k), str) and item.get(k) for k in REQUIRED_CATALOG_FIELDS):
-                    entries.append(dict(item))
-
-    shard_dir = root / "docs" / "catalog.d"
-    if shard_dir.is_dir():
-        for sp in sorted(shard_dir.glob("*.json")):
-            if not sp.is_file():
-                continue
-            try:
-                obj = json.loads(sp.read_text(encoding="utf-8"))
-            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-                continue
-            if not isinstance(obj, dict) or "entries" in obj:
-                continue
-            if all(isinstance(obj.get(k), str) and obj.get(k) for k in REQUIRED_CATALOG_FIELDS):
-                entries.append(dict(obj))
-    return entries
+# Explicit structured frontmatter/metadata tag (if an attempt shard explicitly sets `verdict: ...`).
+_EXPLICIT_VERDICT_FIELD_RE = re.compile(r"(?m)^[ \t]*verdict[ \t]*:[ \t]*([A-Za-z0-9_ /\-]+?)[ \t]*$")
+# Explicit positive `statement_seems_false = true / 是 / yes` only (never matches `= 否` / `= false` / `= no`).
+_EXPLICIT_POSITIVE_SEEMS_FALSE_RE = re.compile(
+    r"\bstatement_seems_false\b[ \t]*[:=][ \t]*(?:true|yes|是|1)\b",
+    re.I,
+)
 
 
 def load_literature_entries(root: Path) -> list[dict[str, Any]]:
@@ -436,92 +372,55 @@ def load_literature_entries(root: Path) -> list[dict[str, Any]]:
     return [by_id[k] for k in sorted(by_id)]
 
 
-def _parse_shard_row(shard_text: str) -> tuple[str, str, str]:
-    """Return `(date_cell, topic_cell, status_cell)` from a `docs/attempts/index.d/*.md` table."""
-    for raw_ln in shard_text.splitlines():
+def _load_legacy_attempts_readme_rows(attempts_dir: Path) -> dict[Path, tuple[str, str, str]]:
+    """Parse legacy `docs/attempts/README.md` table rows into `{resolved_doc_path: (date, topic, status)}`."""
+    readme = attempts_dir / "README.md"
+    if not readme.is_file():
+        return {}
+    rows: dict[Path, tuple[str, str, str]] = {}
+    text = readme.read_text(encoding="utf-8", errors="replace")
+    for raw_ln in text.splitlines():
         ln = raw_ln.strip()
         if not ln.startswith("|") or not ln.endswith("|"):
             continue
         cells = [c.strip() for c in ln.strip("|").split("|")]
-        if len(cells) < 3:
+        if len(cells) < 4:
             continue
         if all(set(c) <= {":", "-", " "} for c in cells if c):
             continue
         if cells[0] in ("日期", "Date", "date"):
             continue
-        return cells[0], cells[1], cells[2]
-    return "", "", ""
+        for m in MD_REL_LINK_RE.finditer(cells[3]):
+            target = m.group(1).split("#", 1)[0].strip()
+            if not target or target.lower().startswith(("http://", "https://", "mailto:")):
+                continue
+            cand = (readme.parent / target).resolve()
+            if cand.is_file():
+                rows[cand] = (cells[0], cells[1], cells[2])
+    return rows
 
 
-def load_dead_end_attempts(root: Path) -> list[dict[str, Any]]:
-    """Discover and summarize all recorded attempts & refuted routes in `docs/attempts/`."""
+def load_attempt_notes(root: Path) -> list[dict[str, Any]]:
+    """Discover and summarize attempt notes in `docs/attempts/` without guessing verdicts from naive keywords.
+
+    Reuses `distill_knowledge.discover_attempt_documents(root)` and reports ONLY:
+      - an explicit structured `verdict:` header field or explicit positive
+        `statement_seems_false = true/是` metadata when present, OR
+      - the verbatim contributor-written `状态` cell from `docs/attempts/index.d/*.md`
+        or `docs/attempts/README.md`, OR
+      - `"Unclassified attempt note (read write-up)"` when no table status is recorded.
+    """
     root = root.resolve()
     attempts_dir = root / "docs" / "attempts"
     if not attempts_dir.is_dir():
         return []
 
-    index_dir = attempts_dir / "index.d"
-    shard_for_doc: dict[Path, Path] = {}
-    extra_docs: list[Path] = []
-
-    if index_dir.is_dir():
-        for shard_md in sorted(index_dir.glob("*.md")):
-            if not shard_md.is_file() or shard_md.name.upper() == "README.MD":
-                continue
-            shard_text = shard_md.read_text(encoding="utf-8", errors="replace")
-            linked_md: Path | None = None
-            for m in MD_REL_LINK_RE.finditer(shard_text):
-                target = m.group(1).split("#", 1)[0].strip()
-                if not target or target.lower().startswith(("http://", "https://", "mailto:")) or target.startswith("/"):
-                    continue
-                cand = (shard_md.parent / target).resolve()
-                try:
-                    cand_rel = cand.relative_to(attempts_dir.resolve())
-                except ValueError:
-                    continue
-                if (
-                    cand.is_file()
-                    and cand.suffix.lower() == ".md"
-                    and cand_rel.parts[0] != "index.d"
-                    and cand != (attempts_dir / "README.md").resolve()
-                ):
-                    linked_md = cand
-                    break
-
-            same_stem = (attempts_dir / f"{shard_md.stem}.md").resolve()
-            sub_readme = (attempts_dir / shard_md.stem / "README.md").resolve()
-            if linked_md is not None:
-                primary = linked_md
-            elif same_stem.is_file():
-                primary = same_stem
-            elif sub_readme.is_file():
-                primary = sub_readme
-            else:
-                primary = shard_md.resolve()
-
-            shard_for_doc[primary] = shard_md.resolve()
-            extra_docs.append(primary)
-
-    candidates: list[Path] = []
-    for md in sorted(attempts_dir.glob("*.md")):
-        if md.is_file() and md.name.upper() != "README.MD":
-            candidates.append(md.resolve())
-    for sub_readme in sorted(attempts_dir.glob("*/README.md")):
-        if not sub_readme.is_file() or sub_readme.parent.name == "index.d":
-            continue
-        if not (attempts_dir / f"{sub_readme.parent.name}.md").is_file():
-            candidates.append(sub_readme.resolve())
-    candidates.extend(extra_docs)
-
-    seen: set[Path] = set()
+    legacy_rows = _load_legacy_attempts_readme_rows(attempts_dir)
     records: list[dict[str, Any]] = []
-    for doc in sorted(candidates, key=lambda p: p.relative_to(root).as_posix()):
-        if doc in seen:
-            continue
-        seen.add(doc)
+
+    for doc, shard_path in DK.discover_attempt_documents(root):
         rel_path = doc.relative_to(root).as_posix()
         text = doc.read_text(encoding="utf-8", errors="replace")
-        shard_path = shard_for_doc.get(doc)
         shard_rel = shard_path.relative_to(root).as_posix() if shard_path is not None else None
         shard_text = (
             shard_path.read_text(encoding="utf-8", errors="replace")
@@ -529,7 +428,30 @@ def load_dead_end_attempts(root: Path) -> list[dict[str, Any]]:
             else (text if doc.parent.name == "index.d" else "")
         )
         combined = f"{text}\n{shard_text}" if shard_text else text
-        date_cell, topic_cell, status_cell = _parse_shard_row(shard_text)
+
+        topic_cell, status_cell = DK._extract_shard_table_fields(shard_text)
+        date_cell = ""
+        if not status_cell and doc in legacy_rows:
+            date_cell, legacy_topic, legacy_status = legacy_rows[doc]
+            topic_cell = topic_cell or legacy_topic
+            status_cell = status_cell or legacy_status
+
+        # strip inline links from status_cell if a 3-column shard combined status + link
+        clean_status = MD_REL_LINK_RE.sub("", status_cell).replace("**", "").strip(" 。.;；—-")
+
+        m_verdict = _EXPLICIT_VERDICT_FIELD_RE.search(combined)
+        if m_verdict:
+            reported_status = m_verdict.group(1).strip()
+            status_source = "explicit_verdict_field"
+        elif _EXPLICIT_POSITIVE_SEEMS_FALSE_RE.search(combined):
+            reported_status = clean_status or "statement_seems_false=true (contributor report)"
+            status_source = "explicit_statement_seems_false_true"
+        elif clean_status:
+            reported_status = clean_status[:120]
+            status_source = "shard_or_index_table"
+        else:
+            reported_status = "Unclassified attempt note (read write-up)"
+            status_source = "unclassified"
 
         slug = doc.parent.name if doc.name.upper() == "README.MD" else doc.stem
         date_prefix = date_cell or (slug[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", slug) else "")
@@ -537,54 +459,29 @@ def load_dead_end_attempts(root: Path) -> list[dict[str, Any]]:
         h1 = next((ln.lstrip("# ").strip() for ln in lines if ln.startswith("#")), topic_cell or slug)
         task_ids = sorted(set(TASK_ID_RE.findall(combined)))
 
-        # Extract explicit negative-result bullets if present, plus conclusion takeaway
-        neg_bullets: list[str] = []
-        for ln in lines:
-            if ln.startswith(("#", ">", "|")):
-                continue
-            if re.search(r"负结果\s*[A-Z0-9：:]|这是一条坏切题|恒假|常数倒挂|不可定理化|常数不可达", ln):
-                cleaned = re.sub(r"^(?:\d+\.|[-*]+)\s*", "", ln).replace("**", "").strip()
-                if len(cleaned) >= 16 and not cleaned.endswith("见") and cleaned != h1.replace("**", "").strip():
-                    neg_bullets.append(cleaned[:180])
-                    if len(neg_bullets) >= 2:
-                        break
-
+        # Extract concise summary sentence from first conclusion bullet or shard topic/status
         takeaway = ""
-        if neg_bullets:
-            takeaway = "; ".join(neg_bullets)[:220]
-        else:
-            in_concl = False
-            for ln in lines:
-                if re.match(r"^#{1,3}\s*(?:0\.?\s*)?(?:核心结论|结论|一句话|Summary|Conclusion)", ln, re.I):
-                    in_concl = True
-                    continue
-                if in_concl and ln.startswith("#"):
+        in_concl = False
+        for ln in lines:
+            if re.match(r"^#{1,3}\s*(?:0\.?\s*)?(?:核心结论|结论|一句话|Summary|Conclusion)", ln, re.I):
+                in_concl = True
+                continue
+            if in_concl and ln.startswith("#"):
+                break
+            if in_concl and re.match(r"^(?:\d+\.|[-*])\s+", ln):
+                cleaned = re.sub(r"^(?:\d+\.|[-*])\s+", "", ln).replace("**", "").strip()
+                if len(cleaned) >= 12:
+                    takeaway = cleaned[:200]
                     break
-                if in_concl and re.match(r"^(?:\d+\.|[-*])\s+", ln):
-                    cleaned = re.sub(r"^(?:\d+\.|[-*])\s+", "", ln).replace("**", "").strip()
-                    if len(cleaned) >= 12:
-                        takeaway = cleaned[:200]
-                        break
-            if not takeaway and topic_cell and status_cell:
-                takeaway = f"{topic_cell.replace('**', '')} — {status_cell.replace('**', '')}"[:200]
-            if not takeaway:
-                takeaway = h1.replace("**", "")[:200]
-
-        if any(w in combined for w in ("恒假", "坏切题", "常数倒挂", "statement_seems_false", "假命题", "排除")):
-            verdict = "Refuted Premise / Bad Cut"
-            priority = 0
-        elif any(w in combined for w in ("不可达", "不可定理化", "赤字", "负结果", "blocked", "证否")):
-            verdict = "Exponent / Constant Deficit"
-            priority = 1
-        elif any(w in combined for w in ("等价完整父题", "超 RH", "真但不可证")):
-            verdict = "Beyond-GRH / Parity Barrier"
-            priority = 2
-        elif any(w in combined for w in ("MiB", "容量测算", "字节成本")):
-            verdict = "Byte / Certificate Capacity"
-            priority = 3
-        else:
-            verdict = "Conditional Reduction / Open Gap"
-            priority = 4
+        if not takeaway:
+            for ln in lines[1:10]:
+                if not ln.startswith((">", "#", "|", "```")) and len(ln) >= 15:
+                    takeaway = ln.replace("**", "")[:200]
+                    break
+        if not takeaway and topic_cell:
+            takeaway = topic_cell.replace("**", "")[:200]
+        if not takeaway:
+            takeaway = h1.replace("**", "")[:200]
 
         records.append(
             {
@@ -594,13 +491,13 @@ def load_dead_end_attempts(root: Path) -> list[dict[str, Any]]:
                 "index_shard": shard_rel,
                 "title": h1,
                 "task_ids": task_ids,
-                "verdict": verdict,
-                "priority": priority,
+                "reported_status": reported_status,
+                "status_source": status_source,
                 "summary": takeaway,
             }
         )
 
-    records.sort(key=lambda r: (int(r["priority"]), str(r["path"])))
+    records.sort(key=lambda r: (str(r["path"]),))
     return records
 
 
@@ -608,13 +505,25 @@ def load_dead_end_attempts(root: Path) -> list[dict[str, Any]]:
 # 4. Full Index Builder & Markdown Renderer
 # ---------------------------------------------------------------------------
 
-def rel_link_from_docs(repo_rel_path: str) -> str:
-    """Convert a repo-relative POSIX path into a valid relative Markdown link from `docs/CATALOG_INDEX.md`."""
+def format_target_link(root: Path, repo_rel_path: str, *, base_dir: Path | None) -> str:
+    """Format a Markdown link target for `repo_rel_path`:
+    - relative to `base_dir` when `base_dir` is inside `root` (passes `check_links.py`),
+    - repo-relative POSIX path when rendered to stdout or outside `root`.
+    """
     rel = PurePosixPath(repo_rel_path.replace("\\", "/"))
-    if rel.parts and rel.parts[0] == "docs":
-        tail = "/".join(rel.parts[1:])
-        return f"./{tail}" if tail else "."
-    return f"../{rel.as_posix()}"
+    if base_dir is None:
+        return rel.as_posix()
+    root_res = root.resolve()
+    base_res = base_dir.resolve()
+    try:
+        base_res.relative_to(root_res)
+    except ValueError:
+        return rel.as_posix()
+    target_abs = (root_res / rel.as_posix()).resolve()
+    computed = Path(os.path.relpath(target_abs, base_res)).as_posix()
+    if not computed.startswith((".", "/")):
+        computed = f"./{computed}"
+    return computed
 
 
 def _escape_md_cell(text: str) -> str:
@@ -624,23 +533,21 @@ def _escape_md_cell(text: str) -> str:
 def build_catalog_index_data(root: Path) -> dict[str, Any]:
     """Deterministically build the unified catalog index structure from `root`."""
     root = root.resolve()
-    raw_entries = load_catalog_entries(root)
+    raw_entries = TC.load_merged_entries(root)
 
-    # First pass: inspect all Lean modules on disk for line counts, direct imports, and public symbols
+    # First pass: inspect catalogued Lean modules on disk using check_tool_catalog helpers
     lean_info_by_mod: dict[str, dict[str, Any]] = {}
     for entry in raw_entries:
         if entry.get("kind") != "lean":
             continue
         rel_path = str(entry["path"]).replace("\\", "/").strip()
         disk_path = root / rel_path
-        mod_import = str(entry.get("import") or "").strip()
-        if not mod_import and rel_path.startswith("lean/") and rel_path.endswith(".lean"):
-            mod_import = ".".join(PurePosixPath(rel_path).with_suffix("").parts[1:])
+        mod_import = str(entry.get("import") or "").strip() or (CTC.module_name_from_path(rel_path) or "")
 
         raw_src = disk_path.read_text(encoding="utf-8", errors="replace") if disk_path.is_file() else ""
-        cleaned = strip_lean_comments_and_strings(raw_src)
+        cleaned = CTC.strip_lean_comments_and_strings(raw_src) if raw_src else ""
         line_count = len(raw_src.splitlines())
-        direct_imports = parse_lean_imports(cleaned) if raw_src else [str(x) for x in (entry.get("imports") or [])]
+        direct_imports = CTC.parse_lean_imports(raw_src) if raw_src else [str(x) for x in (entry.get("imports") or [])]
 
         curated_syms = [str(s) for s in (entry.get("symbols") or []) if isinstance(s, str) and s.strip()]
         scanned_syms = extract_public_symbols(cleaned, limit=5) if cleaned else []
@@ -661,7 +568,7 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
             "symbols": merged_syms,
         }
 
-    # Second pass: compute transitive local kit closure, import depth, closure lines, and axiom tier
+    # Second pass: compute catalogued local kit closure, import depth, and import-prefix scope
     def _is_local_kit(imp: str) -> bool:
         return imp.startswith(("GoldbachCircleToolkit.", "TwistedPrimeSumGRH."))
 
@@ -678,8 +585,9 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
         for imp in info["direct_imports"]:
             if not _is_local_kit(imp) or imp == mod or imp in stack:
                 continue
-            acc.add(imp)
-            acc |= _compute_closure(imp, stack | {mod})
+            if imp in lean_info_by_mod:
+                acc.add(imp)
+                acc |= _compute_closure(imp, stack | {mod})
         closure_cache[mod] = acc
         return acc
 
@@ -700,7 +608,7 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
     for mod, info in lean_info_by_mod.items():
         trans = sorted(_compute_closure(mod))
         depth = _compute_depth(mod)
-        closure_lines = int(info["line_count"]) + sum(
+        catalogued_closure_lines = int(info["line_count"]) + sum(
             int(lean_info_by_mod[dep]["line_count"]) for dep in trans if dep in lean_info_by_mod
         )
         all_imps = list(info["direct_imports"]) + [
@@ -714,14 +622,14 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
             or str(info["path"]).startswith("lean/TwistedPrimeSumGRH/")
             or any(imp.startswith(("TwistedPrimeSumGRH.", "Conjectures.", "Main", "New.", "ResearchSupport.")) for imp in all_imps)
         )
+        scope_label = "GRH-Conditional (import-prefix)" if is_grh else "Pure-Mathlib (import-prefix)"
         info["transitive_local_kits"] = trans
         info["transitive_local_count"] = len(trans)
         info["import_depth"] = depth
-        info["closure_lines"] = closure_lines
-        info["axiom_tier"] = "GRH-Conditional" if is_grh else "Pure-Mathlib"
-        info["weight_tier"] = classify_weight_tier(closure_lines)
+        info["catalogued_closure_lines"] = catalogued_closure_lines
+        info["import_scope"] = scope_label
+        info["weight_tier"] = classify_weight_tier(catalogued_closure_lines)
 
-    # Enrich & categorize all catalog entries
     stage_counts: Counter[str] = Counter()
     stage_to_categories: dict[str, set[str]] = {}
     enriched_entries: list[dict[str, Any]] = []
@@ -743,22 +651,21 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
             "raw_stage": raw_stage,
             "category": cat_slug,
             "path": rel_path,
-            "link_from_docs": rel_link_from_docs(rel_path),
             "exists_on_disk": (root / rel_path).exists(),
             "summary": summary,
         }
         if kind == "lean":
-            mod_import = str(entry.get("import") or "").strip()
-            if not mod_import and rel_path.startswith("lean/") and rel_path.endswith(".lean"):
-                mod_import = ".".join(PurePosixPath(rel_path).with_suffix("").parts[1:])
+            mod_import = str(entry.get("import") or "").strip() or (CTC.module_name_from_path(rel_path) or "")
             l_info = lean_info_by_mod.get(mod_import, {})
+            scope_val = l_info.get("import_scope", "Pure-Mathlib (import-prefix)")
             item.update(
                 {
                     "import": mod_import,
-                    "axiom_tier": l_info.get("axiom_tier", "Pure-Mathlib"),
+                    "import_scope": scope_val,
+                    "axiom_tier": scope_val,
                     "weight_tier": l_info.get("weight_tier", "Light (<250L)"),
                     "line_count": l_info.get("line_count", 0),
-                    "closure_lines": l_info.get("closure_lines", 0),
+                    "catalogued_closure_lines": l_info.get("catalogued_closure_lines", 0),
                     "transitive_local_kits": l_info.get("transitive_local_kits", []),
                     "transitive_local_count": l_info.get("transitive_local_count", 0),
                     "import_depth": l_info.get("import_depth", 0),
@@ -776,7 +683,7 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
     )
 
     literature_rows = load_literature_entries(root)
-    dead_ends = load_dead_end_attempts(root)
+    attempt_notes = load_attempt_notes(root)
 
     categories_payload: list[dict[str, Any]] = []
     for slug, title_en, title_zh in CANONICAL_CATEGORIES:
@@ -797,17 +704,21 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
 
     lean_entries = [e for e in enriched_entries if e["kind"] == "lean"]
     return {
-        "schema": "goldbach_catalog_index.v1",
+        "schema": "goldbach_catalog_index.v2",
         "counts": {
             "total_catalog_entries": len(enriched_entries),
             "lean_modules": len(lean_entries),
-            "pure_mathlib_lean_modules": sum(1 for e in lean_entries if e.get("axiom_tier") == "Pure-Mathlib"),
-            "grh_conditional_lean_modules": sum(1 for e in lean_entries if e.get("axiom_tier") == "GRH-Conditional"),
+            "pure_mathlib_prefix_modules": sum(
+                1 for e in lean_entries if e.get("import_scope") == "Pure-Mathlib (import-prefix)"
+            ),
+            "grh_conditional_prefix_modules": sum(
+                1 for e in lean_entries if e.get("import_scope") == "GRH-Conditional (import-prefix)"
+            ),
             "cli_tools": sum(1 for e in enriched_entries if e["kind"] == "cli"),
             "experiments": sum(1 for e in enriched_entries if e["kind"] == "experiment"),
             "documents": sum(1 for e in enriched_entries if e["kind"] == "document"),
             "literature_digests": len(literature_rows),
-            "dead_end_attempts": len(dead_ends),
+            "attempt_notes": len(attempt_notes),
             "raw_stage_variants": len(stage_counts),
             "canonical_categories": len(CANONICAL_CATEGORIES),
         },
@@ -820,75 +731,85 @@ def build_catalog_index_data(root: Path) -> dict[str, Any]:
             }
             for st in sorted(stage_counts)
         ],
-        "dead_ends": dead_ends,
+        "attempt_notes": attempt_notes,
         "categories": categories_payload,
         "literature": literature_rows,
     }
 
 
-def _link_if_exists(root: Path, label: str, repo_rel_path: str) -> str:
-    if (root / repo_rel_path).exists():
-        return f"[{label}]({rel_link_from_docs(repo_rel_path)})"
+def _link_if_exists(root: Path, label: str, repo_rel_path: str, *, base_dir: Path | None) -> str:
+    if base_dir is not None and (root / repo_rel_path).exists():
+        return f"[{label}]({format_target_link(root, repo_rel_path, base_dir=base_dir)})"
     return label
 
 
-def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
-    """Render `docs/CATALOG_INDEX.md` with verified relative links (`../lean/...`, `./...`)."""
+def render_catalog_index_markdown(
+    data: dict[str, Any],
+    root: Path,
+    *,
+    base_dir: Path | None = None,
+) -> str:
+    """Render the unified battlespace Markdown index.
+
+    When `base_dir` is inside `root` (e.g. `root / "docs"` when `--out docs/CATALOG_INDEX.md`),
+    every link is rendered relative to `base_dir` and verified to exist on disk.
+    When rendered to `stdout` (`base_dir=None`), paths are shown as clean repo-relative POSIX paths.
+    """
     root = root.resolve()
-    c = data["counts"]
     lines: list[str] = [
-        "# Unified Battlespace Catalog Index & Dead-End Ledger (`CATALOG_INDEX.md`)",
+        "# Unified Battlespace Catalog & Attempt-Notes Index",
         "",
-        f"> **Auto-Generated Agent Navigation Index** — built deterministically by {_link_if_exists(root, '`scripts/build_catalog_index.py`', 'scripts/build_catalog_index.py')} (`--check` verified, zero LLM calls).",
-        "> Regenerate after catalog/literature/attempt updates: `python3 scripts/build_catalog_index.py` (verify byte-for-byte freshness with `python3 scripts/build_catalog_index.py --check`).",
-        f"> **Why this file exists**: {_link_if_exists(root, '`README.md`', 'README.md')}, {_link_if_exists(root, '`docs/tool_catalog.json`', 'docs/tool_catalog.json')}, {_link_if_exists(root, '`ATTRIBUTION.md`', 'ATTRIBUTION.md')}, and {_link_if_exists(root, '`lean/Examples.lean`', 'lean/Examples.lean')} are frozen against feature-PR appends to eliminate merge conflicts ({_link_if_exists(root, '`DROPIN_SHARDING.md`', 'docs/tooling/DROPIN_SHARDING.md')}). Grep or read **this file** first so drop-in Lean kits, literature digests, and negative-result dead-ends are never cyber-invisible.",
-        "",
-        "## Quick Telemetry & Agent Pre-Flight Rules",
-        "",
-        f"- **Indexed Arsenal**: `{c['lean_modules']}` Lean 4.36.0 modules (`{c['pure_mathlib_lean_modules']}` `Pure-Mathlib` + `{c['grh_conditional_lean_modules']}` `GRH-Conditional`), `{c['cli_tools']}` CLIs, `{c['experiments']}` exact/numerical experiments, `{c['documents']}` guides/skills, `{c['literature_digests']}` audited literature digests, and `{c['dead_end_attempts']}` recorded attempt/dead-end writeups.",
-        f"- **Stage Normalization**: Normalizes `{c['raw_stage_variants']}` historical `stage` strings across `docs/tool_catalog.json` + `docs/catalog.d/*.json` into **8 Canonical Battlespace Categories**.",
-        f"- **Fast-Track Import Budget Rule**: Check each Lean kit's **Weight Tier** (`Light (<250L)` / `Medium (250-800L)` / `Heavy (>800L)` computed over its full transitive local closure) before importing. Never pull `GRH-Conditional` (`TwistedPrimeSumGRH` / upstream `Main`) or unnecessary `Heavy (>800L)` closures into a 30s Fast-Track pure-Mathlib subgoal; verify `.olean` budgets with {_link_if_exists(root, '`scripts/olean_budget.py`', 'scripts/olean_budget.py')}.",
-        f"- **0-Token Sanity Gate**: Run `python3 scripts/audit_statements.py file <target.lean>` before spending tokens proving a potentially vacuous (`V1`–`V3`) or junk-value (`J1`–`J13`) statement (see {_link_if_exists(root, '`skills/goldbach-toolkit/SKILL.md`', 'skills/goldbach-toolkit/SKILL.md')} and {_link_if_exists(root, '`docs/JUNK_VALUES.md`', 'docs/JUNK_VALUES.md')}).",
+        f"> **On-Demand Agent Navigation View** — generated deterministically by {_link_if_exists(root, '`scripts/build_catalog_index.py`', 'scripts/build_catalog_index.py', base_dir=base_dir)} (zero LLM calls; run locally to `stdout` or `--out <path>`, do **not** commit generated monolith copies to Git).",
+        f"> **Methodological Scope**: **Import Scope** (`Pure-Mathlib (import-prefix)` vs `GRH-Conditional (import-prefix)`) is inferred statically from Lean `import` prefixes (not a kernel `#print axioms` check; run `verify.py` for kernel axiom audits). **Weight Tier** (`Light (<250L)` / `Medium (250-800L)` / `Heavy (>800L)`) sums line counts across **catalogued local** `GoldbachCircleToolkit.*` / `TwistedPrimeSumGRH.*` dependencies.",
+        f"> **Pre-Flight Checks**: Audit statements with `python3 scripts/audit_statements.py --fail-on high file <target.lean>` ({_link_if_exists(root, '`docs/JUNK_VALUES.md`', 'docs/JUNK_VALUES.md', base_dir=base_dir)}) and check `.olean` budgets with {_link_if_exists(root, '`scripts/olean_budget.py`', 'scripts/olean_budget.py', base_dir=base_dir)} (see {_link_if_exists(root, '`skills/goldbach-toolkit/SKILL.md`', 'skills/goldbach-toolkit/SKILL.md', base_dir=base_dir)}).",
         "",
         "## Battlespace Category Directory",
         "",
-        "| # | Canonical Battlespace Category | 中文域界 | Lean Kits | CLIs & Exps | Docs |",
-        "| :---: | :--- | :--- | ---: | ---: | ---: |",
+        "| # | Canonical Battlespace Category | 中文域界 |",
+        "| :---: | :--- | :--- |",
     ]
 
     for cat in data["categories"]:
         idx = cat["index"]
         anchor = f"#cat-{idx}"
-        lines.append(
-            f"| `{idx}` | [{cat['title_en']}]({anchor}) | {cat['title_zh']} | "
-            f"`{cat['lean_count']}` | `{cat['cli_count'] + cat['experiment_count']}` | `{cat['document_count']}` |"
-        )
+        lines.append(f"| `{idx}` | [{cat['title_en']}]({anchor}) | {cat['title_zh']} |")
 
-    # Prominent Top Section: Known Dead-Ends & Refuted Premises
+    # Attempt & Route Notes Index (Unverified contributor summaries — never mislabelled as audited verdicts)
     lines += [
         "",
         "---",
         "",
-        "## Known Dead-Ends & Refuted Premises (Read Before Proving)",
+        "## Attempt & Route Notes Index (Unverified Contributor Notes — Read Write-Ups Before Ruling Out Any Route)",
         "",
-        f"> **STOP & CHECK BEFORE PROVING**: Every row below documents a formally audited false cut, refuted intermediate premise (such as `MainTermPositive` being identically false in `rtb-inverse-window-geometry`), constant/exponent deficit, beyond-GRH equivalence, or single-file byte-capacity wall in {_link_if_exists(root, '`docs/attempts/`', 'docs/attempts/README.md')} and {_link_if_exists(root, '`docs/attempts/index.d/`', 'docs/attempts/index.d/README.md')}.",
+        f"> **Important**: Rows below index contributor notes from {_link_if_exists(root, '`docs/attempts/`', 'docs/attempts/README.md', base_dir=base_dir)} and {_link_if_exists(root, '`docs/attempts/index.d/`', 'docs/attempts/index.d/README.md', base_dir=base_dir)} using their self-reported status cells or explicit metadata (unverified contributor summaries, not kernel-checked verdicts). Always read the linked write-up and check exact hypotheses/constants before ruling out a route.",
         "",
-        "| Obstruction Verdict | Task ID / Topic | Refuted Premise, Deficit & Quantitative Takeaway | Writeup & Shard |",
+        "| Reported Status (Unverified) | Task ID / Topic | Summary Excerpt | Writeup & Shard |",
         "| :--- | :--- | :--- | :--- |",
     ]
 
-    for att in data["dead_ends"]:
+    for att in data["attempt_notes"]:
         task_label = ", ".join(f"`{tid}`" for tid in att["task_ids"][:2])
         if not task_label:
             task_label = _escape_md_cell(att["title"])[:64]
+        status_cell = _escape_md_cell(att["reported_status"])
         summary_cell = _escape_md_cell(att["summary"])
-        doc_link = rel_link_from_docs(att["path"])
-        doc_name = PurePosixPath(att["path"]).parent.name if PurePosixPath(att["path"]).name.upper() == "README.MD" else PurePosixPath(att["path"]).name
-        link_cell = f"[`{doc_name}`]({doc_link})" if (root / att["path"]).exists() else f"`{doc_name}`"
-        if att.get("index_shard") and att["index_shard"] != att["path"] and (root / att["index_shard"]).exists():
-            shard_link = rel_link_from_docs(att["index_shard"])
-            link_cell += f" · [`card`]({shard_link})"
-        lines.append(f"| **`{att['verdict']}`** | {task_label} | {summary_cell} | {link_cell} |")
+        doc_name = (
+            PurePosixPath(att["path"]).parent.name
+            if PurePosixPath(att["path"]).name.upper() == "README.MD"
+            else PurePosixPath(att["path"]).name
+        )
+        if base_dir is not None and (root / att["path"]).exists():
+            doc_link = format_target_link(root, att["path"], base_dir=base_dir)
+            link_cell = f"[`{doc_name}`]({doc_link})"
+        else:
+            link_cell = f"`{att['path']}`"
+        if att.get("index_shard") and att["index_shard"] != att["path"]:
+            if base_dir is not None and (root / att["index_shard"]).exists():
+                shard_link = format_target_link(root, att["index_shard"], base_dir=base_dir)
+                link_cell += f" · [`card`]({shard_link})"
+            else:
+                link_cell += f" · `{att['index_shard']}`"
+        lines.append(f"| `{status_cell}` | {task_label} | {summary_cell} | {link_cell} |")
 
     # Stage Normalization Reference Table
     lines += [
@@ -896,13 +817,13 @@ def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
         "<details>",
         "<summary><strong>Stage String Normalization Table (raw catalog <code>stage</code> → 8 Canonical Categories)</strong></summary>",
         "",
-        "| Raw `stage` | Entries | Default Canonical Category | Routed Categories (with Domain Refinement) |",
-        "| :--- | ---: | :--- | :--- |",
+        "| Raw `stage` | Default Canonical Category | Routed Categories (with Domain Refinement) |",
+        "| :--- | :--- | :--- |",
     ]
     for row in data["stage_normalization"]:
         def_idx, def_en, _ = CATEGORY_META[row["default_category"]]
         routed_str = ", ".join(f"`#{CATEGORY_META[s][0]} {CATEGORY_META[s][1].split(',')[0]}`" for s in row["routed_categories"])
-        lines.append(f"| `{row['raw_stage']}` | `{row['count']}` | `#{def_idx}` {def_en} | {routed_str} |")
+        lines.append(f"| `{row['raw_stage']}` | `#{def_idx}` {def_en} | {routed_str} |")
     lines += ["", "</details>", ""]
 
     # Render each of the 8 Canonical Battlespace Categories
@@ -923,31 +844,31 @@ def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
 
         if lean_items:
             lines += [
-                "### Verified Lean Modules",
+                "### Catalogued Lean Modules",
                 "",
-                "| Module & Source | `import` Path | Axiom Tier | Import Weight & Local Closure | Key Exported Symbols | Summary |",
+                "| Module & Source | `import` Path | Import Scope (by prefix) | Weight Tier (Catalogued Local Closure) | Key Exported Symbols | Summary |",
                 "| :--- | :--- | :---: | :--- | :--- | :--- |",
             ]
             for m in lean_items:
-                link_cell = (
-                    f"[`{m['id']}`]({m['link_from_docs']})"
-                    if m["exists_on_disk"]
-                    else f"`{m['id']}`"
-                )
+                if base_dir is not None and m["exists_on_disk"]:
+                    link_cell = f"[`{m['id']}`]({format_target_link(root, m['path'], base_dir=base_dir)})"
+                else:
+                    link_cell = f"`{m['id']}` (`{m['path']}`)"
                 own_l = m["line_count"]
-                clos_l = m["closure_lines"]
+                clos_l = m["catalogued_closure_lines"]
                 dep_cnt = m["transitive_local_count"]
                 depth = m["import_depth"]
                 if dep_cnt == 0:
                     weight_cell = f"`{m['weight_tier']}` · {own_l}L · 0 local kits"
                 else:
                     weight_cell = (
-                        f"`{m['weight_tier']}` · {own_l}L ({clos_l}L closure, {dep_cnt} kit{'s' if dep_cnt != 1 else ''}, d={depth})"
+                        f"`{m['weight_tier']}` · {own_l}L ({clos_l}L catalogued closure, "
+                        f"{dep_cnt} local kit{'s' if dep_cnt != 1 else ''}, d={depth})"
                     )
                 syms = ", ".join(f"`{_escape_md_cell(s)}`" for s in m["symbols"][:4]) or "—"
                 summary_cell = _escape_md_cell(m["summary"])
                 lines.append(
-                    f"| {link_cell} | `import {m['import']}` | `{m['axiom_tier']}` | {weight_cell} | {syms} | {summary_cell} |"
+                    f"| {link_cell} | `import {m['import']}` | `{m['import_scope']}` | {weight_cell} | {syms} | {summary_cell} |"
                 )
             lines.append("")
 
@@ -959,11 +880,10 @@ def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
                 "| :--- | :---: | :---: | :--- |",
             ]
             for e in other_items:
-                link_cell = (
-                    f"[`{e['id']}`]({e['link_from_docs']})"
-                    if e["exists_on_disk"]
-                    else f"`{e['id']}`"
-                )
+                if base_dir is not None and e["exists_on_disk"]:
+                    link_cell = f"[`{e['id']}`]({format_target_link(root, e['path'], base_dir=base_dir)})"
+                else:
+                    link_cell = f"`{e['id']}` (`{e['path']}`)"
                 summary_cell = _escape_md_cell(e["summary"])
                 if e.get("argv"):
                     argv_str = " ".join(e["argv"])
@@ -973,21 +893,24 @@ def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
 
         if slug == "literature_dead_ends" and data["literature"]:
             lines += [
-                f"### Audited Literature & Frontier Digests (`docs/literature/index.d/`, `{len(data['literature'])}` Shards)",
+                "### Literature & Frontier Digests (`docs/literature/index.d/`)",
                 "",
                 "> Query programmatically with `python3 scripts/lit_index.py --query <term>` or `--barrier <B-id>` / `--module <KitName>`.",
                 "",
-                "| Entry ID & Digest | Year & Authors | Audit & Hypotheses | Linked Kits / Barriers | One-Line Takeaway & Applicability Caveat |",
+                "| Entry ID & Digest | Year & Authors | Audit Status & Hypotheses | Linked Kits / Barriers | One-Line Takeaway & Applicability Caveat |",
                 "| :--- | :--- | :---: | :--- | :--- |",
             ]
             for lit in data["literature"]:
                 lit_id = str(lit.get("id", "")).strip()
                 digest_rel = str(lit.get("digest_path") or "").replace("\\", "/").strip()
                 shard_rel = str(lit.get("_shard_path") or f"docs/literature/index.d/{lit_id}.json").replace("\\", "/")
-                if digest_rel and (root / digest_rel).is_file():
-                    id_cell = f"[`{lit_id}`]({rel_link_from_docs(digest_rel)})"
-                elif (root / shard_rel).is_file():
-                    id_cell = f"[`{lit_id}`]({rel_link_from_docs(shard_rel)})"
+                chosen_rel = digest_rel if (digest_rel and (root / digest_rel).is_file()) else (
+                    shard_rel if (root / shard_rel).is_file() else ""
+                )
+                if base_dir is not None and chosen_rel:
+                    id_cell = f"[`{lit_id}`]({format_target_link(root, chosen_rel, base_dir=base_dir)})"
+                elif chosen_rel:
+                    id_cell = f"`{lit_id}` (`{chosen_rel}`)"
                 else:
                     id_cell = f"`{lit_id}`"
 
@@ -1023,22 +946,24 @@ def render_catalog_index_markdown(data: dict[str, Any], root: Path) -> str:
 # 5. CLI Entrypoint
 # ---------------------------------------------------------------------------
 
-def _resolve_out_path(root: Path, out_arg: Path | None) -> Path:
+def _resolve_out_path(root: Path, out_arg: Path | None, *, for_check: bool = False) -> Path | None:
     if out_arg is None:
-        return root / DEFAULT_OUT_REL
+        return (root / DEFAULT_CHECK_OUT_REL) if for_check else None
     if out_arg.is_absolute():
         return out_arg
-    # When --out is default-like `docs/CATALOG_INDEX.md` and --root points to a repo, anchor under --root
     cwd_cand = Path.cwd() / out_arg
     root_cand = root / out_arg
-    if root != REPO_ROOT.resolve() and (root_cand.parent.exists() or out_arg == DEFAULT_OUT_REL):
+    if root != REPO_ROOT.resolve() and (root_cand.parent.exists() or out_arg == DEFAULT_CHECK_OUT_REL):
         return root_cand
     return cwd_cand
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Build or check the deterministic unified battlespace catalog index (docs/CATALOG_INDEX.md)."
+        description=(
+            "Build an on-demand unified battlespace catalog & attempt-notes index "
+            "(prints Markdown to stdout by default, or writes to --out PATH)."
+        )
     )
     parser.add_argument(
         "--root",
@@ -1050,12 +975,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--out",
         type=Path,
         default=None,
-        help="Markdown index path to write or check (default: <root>/docs/CATALOG_INDEX.md)",
+        help="Optional Markdown file path to write or check (default: print to stdout without writing files)",
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify that --out exists with LF line endings and matches generated output byte-for-byte",
+        help="Verify that --out (default: <root>/docs/CATALOG_INDEX.md) exists with LF endings and matches output",
     )
     parser.add_argument(
         "--json",
@@ -1074,15 +999,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: repository root does not exist: {root}", file=sys.stderr)
         return 2
 
-    out_path = _resolve_out_path(root, args.out)
+    out_path = _resolve_out_path(root, args.out, for_check=args.check)
+    base_dir = out_path.resolve().parent if out_path is not None else None
     data = build_catalog_index_data(root)
-    expected_md = render_catalog_index_markdown(data, root)
+    expected_md = render_catalog_index_markdown(data, root, base_dir=base_dir)
     expected_bytes = expected_md.encode("utf-8")
 
     if args.check:
+        assert out_path is not None
         if not out_path.is_file():
             print(
-                f"FAIL: catalog index missing at {out_path}. Run `python scripts/build_catalog_index.py`.",
+                f"FAIL: catalog index missing at {out_path}. "
+                f"Generate locally with `python scripts/build_catalog_index.py --out {out_path}`.",
                 file=sys.stderr,
             )
             return 1
@@ -1096,7 +1024,7 @@ def main(argv: list[str] | None = None) -> int:
         if actual_bytes != expected_bytes:
             print(
                 f"FAIL: {out_path} is out of date with repository state. "
-                "Regenerate with `python scripts/build_catalog_index.py`.",
+                f"Regenerate with `python scripts/build_catalog_index.py --out {out_path}`.",
                 file=sys.stderr,
             )
             return 1
@@ -1107,26 +1035,30 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"PASS: {out_path.name} is byte-for-byte up-to-date "
                 f"(lean={c['lean_modules']}, cli={c['cli_tools']}, exp={c['experiments']}, "
-                f"doc={c['documents']}, lit={c['literature_digests']}, dead_ends={c['dead_end_attempts']})."
+                f"doc={c['documents']}, lit={c['literature_digests']}, attempts={c['attempt_notes']})."
             )
         return 0
 
     if args.emit_json:
-        if args.out is not None:
+        if out_path is not None:
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(expected_md, encoding="utf-8", newline="\n")
         print(json.dumps(data, indent=2, ensure_ascii=False))
         return 0
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(expected_md, encoding="utf-8", newline="\n")
-    c = data["counts"]
-    print(
-        f"Wrote {out_path} "
-        f"(categories={c['canonical_categories']}, lean={c['lean_modules']}, "
-        f"cli={c['cli_tools']}, exp={c['experiments']}, doc={c['documents']}, "
-        f"lit={c['literature_digests']}, dead_ends={c['dead_end_attempts']})."
-    )
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(expected_md, encoding="utf-8", newline="\n")
+        c = data["counts"]
+        print(
+            f"Wrote {out_path} "
+            f"(categories={c['canonical_categories']}, lean={c['lean_modules']}, "
+            f"cli={c['cli_tools']}, exp={c['experiments']}, doc={c['documents']}, "
+            f"lit={c['literature_digests']}, attempts={c['attempt_notes']})."
+        )
+        return 0
+
+    sys.stdout.write(expected_md)
     return 0
 
 

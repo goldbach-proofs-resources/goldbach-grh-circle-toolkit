@@ -475,6 +475,11 @@ QUANT_DEFICIT_RE = re.compile(
 )
 KIT_REF_RE = re.compile(r"\b[A-Z][A-Za-z0-9]+Kit\b|\bGreedyHittingSet\b|\bTwistedPrimeSumGRH\b")
 MD_REL_LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
+_DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
+_POSITIVE_SEEMS_FALSE_RE = re.compile(
+    r"\bstatement_seems_false\b(?![ \t]*[:=][ \t]*(?:否|false|no|0)\b)",
+    re.I,
+)
 
 
 def _extract_shard_table_fields(shard_text: str) -> tuple[str, str]:
@@ -551,15 +556,18 @@ def discover_attempt_documents(root: Path) -> list[tuple[Path, Path | None]]:
             extra_docs.append(primary)
 
     candidates: list[Path] = []
+    top_dateless_slugs: set[str] = set()
     for md in sorted(attempts_dir.glob("*.md")):
         if md.is_file() and md.name.upper() != "README.MD":
             candidates.append(md.resolve())
+            top_dateless_slugs.add(_DATE_PREFIX_RE.sub("", md.stem))
 
     for sub_readme in sorted(attempts_dir.glob("*/README.md")):
         if not sub_readme.is_file() or sub_readme.parent.name == "index.d":
             continue
-        top_md = (attempts_dir / f"{sub_readme.parent.name}.md").resolve()
-        if not top_md.is_file():
+        sub_name = sub_readme.parent.name
+        top_md = (attempts_dir / f"{sub_name}.md").resolve()
+        if not top_md.is_file() and sub_name not in top_dateless_slugs:
             candidates.append(sub_readme.resolve())
 
     candidates.extend(extra_docs)
@@ -574,24 +582,12 @@ def discover_attempt_documents(root: Path) -> list[tuple[Path, Path | None]]:
     return ordered
 
 
-def resolve_repo_commit(snap: dict[str, Any], root: Path) -> str | None:
+def resolve_repo_commit(snap: dict[str, Any]) -> str | None:
     """Resolve toolkit commit SHA across `snapshot_rankings` v2 (`toolkit_commit`) and v1 (`repo_commit`)."""
     for key in ("toolkit_commit", "repo_commit"):
         val = snap.get(key)
         if isinstance(val, str) and val.strip():
             return val.strip()
-
-    latest_json = root / "docs" / "rankings" / "latest.json"
-    if latest_json.is_file():
-        try:
-            cached = json.loads(latest_json.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            cached = None
-        if isinstance(cached, dict):
-            for key in ("toolkit_commit", "repo_commit"):
-                val = cached.get(key)
-                if isinstance(val, str) and val.strip():
-                    return val.strip()
     return None
 
 
@@ -642,8 +638,12 @@ def distill_attempt_document(
         companion_dir = md_path.parent
     elif md_path.parent.name == "index.d":
         companion_dir = md_path.parent.parent / md_path.stem
+        if not companion_dir.is_dir():
+            companion_dir = md_path.parent.parent / _DATE_PREFIX_RE.sub("", md_path.stem)
     else:
         companion_dir = md_path.with_suffix("")
+        if not companion_dir.is_dir():
+            companion_dir = md_path.parent / _DATE_PREFIX_RE.sub("", md_path.stem)
     sorry_free_lean_files: list[str] = []
     sorry_lean_files: list[str] = []
     sorry_free_decl_count = 0
@@ -664,12 +664,12 @@ def distill_attempt_document(
         for pf in sorted(companion_dir.rglob("*.py")):
             companion_scripts.append(pf.relative_to(root).as_posix())
 
-    if any(w in combined_text for w in ("坏切题", "常数倒挂", "statement_seems_false", "假命题", "恒假")):
+    if any(w in combined_text for w in ("坏切题", "常数倒挂", "假命题")) or bool(_POSITIVE_SEEMS_FALSE_RE.search(combined_text)):
         outcome = "REFUTED_CONSTANT_DEFICIT"
-        action_guide = "避开正面强攻：题面常数超过主弧渐近真值或前提恒假（坏切题），优先复核数值反例与切题边界"
-    elif any(w in combined_text for w in ("等价完整父题", "超 RH", "真但不可证", "missing_lemma", "不可达", "负结果")):
+        action_guide = "避开正面强攻：题面常数超过主弧渐近真值（坏切题），优先复核数值反例与切题边界"
+    elif any(w in combined_text for w in ("等价完整父题", "超 RH", "真但不可证", "missing_lemma")):
         outcome = "HARD_EQUIVALENCE_BARRIER"
-        action_guide = "谨慎评估难度：子题撞上已核实负结果、等价完整父题或深层奇偶障碍，仅在具备新解析输入时介入"
+        action_guide = "谨慎评估难度：子题在代数上等价于完整父题或深层奇偶障碍，仅在具备新解析输入时介入"
     elif sorry_free_decl_count > 0:
         outcome = "SORRY_FREE_COMPANION_LEAN"
         action_guide = "附带静态无 sorry 归约源码（离线扫描未运行 Lean 内核类型检查，复用前须先在本地编译并核对公理）"
@@ -761,10 +761,12 @@ def build_distillation_index(
     upstream_root: Path | None = None,
     *,
     snapshot: dict[str, Any] | None = None,
+    include_commit: bool = False,
 ) -> dict[str, Any]:
     root = root.resolve()
     snap = snapshot if snapshot is not None else SR.compute_snapshot(root, upstream_root=upstream_root)
-    repo_commit = resolve_repo_commit(snap, root)
+    record_commit = upstream_root is not None or include_commit or snapshot is not None
+    repo_commit = resolve_repo_commit(snap) if record_commit else None
     catalog_entries = SR._load_catalog_entries(root)
     cat_by_path = {str(e.get("path", "")).replace("\\", "/"): e for e in catalog_entries}
 
@@ -837,9 +839,12 @@ def build_distillation_index(
     return {
         "schema": "goldbach_knowledge_distillation.v1",
         "repo_commit": repo_commit,
-        "toolkit_commit": repo_commit,
         "upstream_commit": snap.get("upstream_commit"),
-        "generation_mode": "with_upstream" if upstream_root is not None else "repo_only_reproducible",
+        "generation_mode": (
+            "with_upstream"
+            if upstream_root is not None
+            else ("repo_with_commit" if repo_commit is not None else "repo_only_reproducible")
+        ),
         "summary": {
             "total_lean_modules": len(enriched_modules),
             "general_lean_l1_modules": sum(1 for x in enriched_modules if x["general_lean_reusable"]),
@@ -1178,6 +1183,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dist = sub.add_parser("distill", help="Build L0-L3 toolkit taxonomy, value scores, and distilled barrier cards")
     p_dist.add_argument("--root", type=Path, default=REPO_ROOT, help="Toolkit repository root")
     p_dist.add_argument("--upstream", type=Path, default=None, help="Optional upstream goldbach-proofs checkout for live reuse counts")
+    p_dist.add_argument(
+        "--include-commit",
+        action="store_true",
+        help="Embed git HEAD commit SHA in repo-only mode (default omits HEAD so repo_only_reproducible stays commit-invariant)",
+    )
     p_dist.add_argument("--json-out", type=Path, default=None, help="Output JSON path")
     p_dist.add_argument("--md-out", type=Path, default=None, help="Output Markdown guide path")
 
@@ -1206,7 +1216,11 @@ def main(argv: list[str] | None = None) -> int:
     _configure_utf8_stdio()
     args = build_parser().parse_args(argv)
     if args.command == "distill":
-        data = build_distillation_index(args.root, upstream_root=args.upstream)
+        data = build_distillation_index(
+            args.root,
+            upstream_root=args.upstream,
+            include_commit=args.include_commit,
+        )
         md = render_distillation_markdown(data)
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)

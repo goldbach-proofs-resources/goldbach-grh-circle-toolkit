@@ -2,19 +2,18 @@
   "id": "build_catalog_index",
   "kind": "cli",
   "stage": "discover",
-  "summary": "生成并校验全仓统一检索总表 docs/CATALOG_INDEX.md：将 17+ 种历史 stage 归一为 8 大战区分类，自动标注每个 Lean 模块的公理层级、传递局部闭包行数档位（Light/Medium/Heavy）与核心符号，并置顶汇总已证伪死胡同账本",
+  "summary": "按需即时生成全仓 8 大标准战区检索视图与研究尝试记录摘要（默认输出 Markdown 到 stdout 或 --json，免除提交生成单体文件的并发冲突；自动标注 import 前缀范围与目录内局部闭包行数档位 Light/Medium/Heavy）",
   "path": "scripts/build_catalog_index.py",
   "argv": [
     "python",
     "scripts/build_catalog_index.py",
-    "--check"
+    "--json"
   ],
   "requires": [
     "Python 3.10+"
   ],
-  "output": "docs/CATALOG_INDEX.md (or deterministic JSON on stdout with --json)",
+  "output": "Unified 8-category Markdown index on stdout (or JSON with --json; optional local file write via --out PATH)",
   "references": [
-    "docs/CATALOG_INDEX.md",
     "docs/attribution.d/build_catalog_index.md"
   ]
 }

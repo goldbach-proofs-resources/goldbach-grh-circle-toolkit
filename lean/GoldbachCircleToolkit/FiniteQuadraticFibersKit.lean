@@ -807,6 +807,86 @@ theorem root_card_square_of_exact_valuation (p k j a : ℕ) (hp : p.Prime)
   simpa only [m, Nat.cast_pow, sub_neg_eq_add] using
     (splitPow hpZ d (q : ℤ) (A : ℤ) hnot)
 
+/-- Count the roots of a square in the residue ring using their canonical representatives. -/
+theorem card_zmod_squareRoots_natCast_sq (n a : ℕ) [NeZero n] :
+    (Finset.univ.filter (fun x : ZMod n => x ^ 2 = (a : ZMod n) ^ 2)).card =
+      rootCard n a := by
+  classical
+  have hroot (x : ℕ) :
+      ((x : ZMod n) ^ 2 = (a : ZMod n) ^ 2) ↔
+        (n : ℤ) ∣ (x : ℤ) ^ 2 - (a : ℤ) ^ 2 := by
+    rw [← sub_eq_zero, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    simp only [Int.cast_sub, Int.cast_pow, Int.cast_natCast]
+  unfold rootCard
+  apply Finset.card_bij (fun x _ => x.val)
+  · intro x hx
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr x.val_lt, (rootTest n a _).mpr ?_⟩
+    apply (hroot x.val).mp
+    simpa only [ZMod.natCast_zmod_val] using (Finset.mem_filter.mp hx).2
+  · intro x _ y _ he
+    exact ZMod.val_injective n he
+  · intro x hx
+    obtain ⟨hxlt, hxroot⟩ := Finset.mem_filter.mp hx
+    refine ⟨(x : ZMod n), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, ?_⟩
+    · exact (hroot x).mpr ((rootTest n a x).mp hxroot)
+    · exact ZMod.val_natCast_of_lt (Finset.mem_range.mp hxlt)
+
+/-- Any nonzero square with a root modulo an odd prime power has exactly
+`2 * p ^ multiplicity p r.val` roots, where `r` is one chosen root. -/
+theorem card_zmod_squareRoots_of_nonzero {p k : ℕ} [Fact p.Prime] [NeZero (p ^ k)]
+    (hpodd : Odd p) {D r : ZMod (p ^ k)} (hD : D ≠ 0) (hr : r ^ 2 = D) :
+    (Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = D)).card =
+      2 * p ^ multiplicity p r.val := by
+  have hndvd : ¬ p ^ k ∣ r.val ^ 2 := by
+    intro hdvd
+    apply hD
+    rw [← hr, ← ZMod.natCast_zmod_val r, ← Nat.cast_pow]
+    exact (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
+  have hval : r.val ≠ 0 := by
+    intro he
+    apply hndvd
+    simp [he]
+  have hlt : 2 * multiplicity p r.val < k := by
+    have hpow := (multiplicity_dvd_iff_le (pow_ne_zero 2 hval)).not.mp hndvd
+    rw [Nat.multiplicity_pow] at hpow
+    omega
+  calc
+    _ = rootCard (p ^ k) r.val := by
+      rw [← hr]
+      simpa only [ZMod.natCast_zmod_val] using
+        card_zmod_squareRoots_natCast_sq (p ^ k) r.val
+    _ = _ := root_card_square_of_exact_valuation p k _ r.val Fact.out hpodd hlt
+      (pow_multiplicity_dvd p r.val) (pow_succ_multiplicity_not_dvd hval)
+
+/-- Uniform square-root count at odd prime powers, including elements that are not squares. -/
+theorem card_zmod_squareRoots_le {p k : ℕ} [Fact p.Prime] [NeZero (p ^ k)]
+    (hpodd : Odd p) (D : ZMod (p ^ k)) :
+    (Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = D)).card ≤ 2 * p ^ (k / 2) := by
+  by_cases hD : D = 0
+  · subst D
+    rw [card_zmod_squareRoots_zero (Fact.out : p.Prime)]
+    omega
+  let roots := Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = D)
+  change roots.card ≤ _
+  rcases roots.eq_empty_or_nonempty with h | ⟨r, hr⟩
+  · simp [h]
+  have hr' : r ^ 2 = D := (Finset.mem_filter.mp hr).2
+  have hndvd : ¬ p ^ k ∣ r.val ^ 2 := by
+    intro hdvd
+    apply hD
+    rw [← hr', ← ZMod.natCast_zmod_val r, ← Nat.cast_pow]
+    exact (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
+  have hval : r.val ≠ 0 := by
+    intro he
+    apply hndvd
+    simp [he]
+  have hm := (multiplicity_dvd_iff_le (pow_ne_zero 2 hval)).not.mp hndvd
+  rw [Nat.multiplicity_pow] at hm
+  calc
+    roots.card = 2 * p ^ multiplicity p r.val := card_zmod_squareRoots_of_nonzero hpodd hD hr'
+    _ ≤ 2 * p ^ (k / 2) :=
+      Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (Fact.out : p.Prime).pos (by omega))
+
 end PrimePowerSquareRoots
 
 open scoped BigOperators Classical

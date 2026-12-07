@@ -1,0 +1,13 @@
+{
+  "id": "MULTI_FILE_BUNDLE_GUIDE",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "上游 #8181 多文件证明目录布局离线预检（bundle_packager.py validate）、goldbach-web#26 GBDL v2 提交流程说明与 Lean 4 统一内存/编译静态预检（precheck.py）指南",
+  "path": "docs/tooling/MULTI_FILE_BUNDLE_GUIDE.md",
+  "references": [
+    "scripts/bundle_packager.py",
+    "skills/lean-ci-memory-precommit/scripts/precheck.py",
+    "docs/attribution.d/bundle_packager.md",
+    "docs/attribution.d/lean_ci_memory_precheck.md"
+  ]
+}

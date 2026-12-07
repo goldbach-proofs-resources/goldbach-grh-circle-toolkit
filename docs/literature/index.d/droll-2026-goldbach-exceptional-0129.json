@@ -22,10 +22,10 @@
     "related_barriers": [],
     "related_toolkit_modules": []
   },
-  "one_line_takeaway": "计数转换和发布版内置的 Dirichlet 零点定理已通过独立 Lean 新内核重放。两条 θ>29/225 例外集主定理的最小导入公理检查已通过，正式入口和新内核重放仍在核验。",
+  "one_line_takeaway": "计数转换、内置 Dirichlet 零点定理和两条 θ>29/225 例外集主定理均已通过独立 Lean 新内核重放。主定理采用最小导入环境，正式入口仍在核验。",
   "key_results": [
     "已核查的独立工具：固定 θ>0 时，闭倍增区间 [Y, 2Y] 的 CY^θ 型界可转为累计区间 [4, X] 的同指数界，常数至多放大 1/(1−2^(−θ))。",
-    "预印本 Theorem 1.1 和发布版 Lean 声明的门槛均为 θ>29/225。发布版用 LFunction_eq_zero_re 兑现条件版的 DirichletLZerosOnLine。该零点定理的 206,390 个传递依赖声明已通过新内核重放，两条例外集主定理的闭包仍待重放。",
+    "预印本 Theorem 1.1 和发布版 Lean 声明的门槛均为 θ>29/225。发布版用 LFunction_eq_zero_re 兑现条件版的 DirichletLZerosOnLine。该零点定理的闭包含 206,390 个声明。两条例外集主定理在最小导入下的合并闭包含 255,003 个声明，均已通过新内核重放。",
     "Theorem 1.3 的 83/641 控制表示数偏少的整数。Theorem 1.4 的 19/150 留有显式调制 Kloosterman 假设。"
   ],
   "digest_path": "docs/literature/digests/droll-2026-goldbach-exceptional-0129.md",
@@ -34,10 +34,10 @@
     "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
     "unrefereed": true,
     "audited_at": "2026-12-07",
-    "auditor": "DeepSeek Harness model-assisted audit (pinned source review, independent counting proof, fresh-kernel replay of the transfer lemma and bundled Dirichlet zero theorem, and minimum-import axiom checks of both headline declarations)",
-    "summary": "累计计数转换已独立纸笔重证、Lean 编译和新内核重放。计数引理和内置零点定理的闭包分别包含 16,472 和 206,390 个声明，均只依赖三条标准公理。两条例外集主定理的 3,527 个最小导入依赖已编译，原样声明的公理报告均为 [propext, Classical.choice, Quot.sound]。正式入口及主定理闭包仍在核验。",
+    "auditor": "DeepSeek Harness model-assisted audit (pinned source review, independent counting proof, fresh-kernel replay of the transfer lemma and bundled Dirichlet zero theorem, and minimum-import axiom checks and fresh-kernel replay of both headline declarations)",
+    "summary": "累计计数转换已独立纸笔重证、Lean 编译和新内核重放。计数引理和内置零点定理的闭包分别包含 16,472 和 206,390 个声明，均只依赖三条标准公理。两条例外集主定理的 3,527 个最小导入依赖已编译，两条原样声明及其合计 255,003 个声明的依赖闭包成功通过新内核重放，公理集合为 [propext, Classical.choice, Quot.sound]。正式入口仍在核验。",
     "caveats": [
-      "预印本披露了 AI 参与。PARTIAL_TOOL_ONLY 表示本库准入范围，完整主证明待独立重放。",
+      "预印本披露了 AI 参与。PARTIAL_TOOL_ONLY 表示本库准入范围。独立新内核重放已覆盖两条原样主定理的最小导入闭包，正式入口与完整发布版仍在核验。",
       "DirichletLZerosOnLine 在核心推导中显式传入，由发布版 vendored GRH 定理兑现。19/150 仍要求 PublishedKloostermanBoundWith (1 / 2)。",
       "例外集上界未给出有效数值常数，29/225 等号端点未获本条定理覆盖。"
     ],

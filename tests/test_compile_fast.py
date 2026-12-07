@@ -44,12 +44,14 @@ class CompileFastTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def fake_run(self, cmd, cwd=None, env=None, capture_output=True, text=True):
+    def fake_run(self, cmd, cwd=None, env=None, capture_output=True, text=True, encoding=None, errors=None):
         self.runs.append((list(cmd), dict(env or {}), Path(cwd)))
         return subprocess.CompletedProcess(args=cmd, returncode=0, stdout="", stderr="")
 
     def patch_lean(self, code: int = 0):
-        def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True):
+        def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True, encoding=None, errors=None):
+            self.assertEqual(encoding, "utf-8")
+            self.assertEqual(errors, "replace")
             self.runs.append((list(cmd), dict(env or {}), Path(cwd)))
             return subprocess.CompletedProcess(args=cmd, returncode=code, stdout="", stderr="")
 

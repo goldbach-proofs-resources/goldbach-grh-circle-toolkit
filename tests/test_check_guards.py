@@ -114,7 +114,9 @@ class MainTest(unittest.TestCase):
     def test_happy_path_runs_all_three_steps(self):
         runs: list[list[str]] = []
 
-        def fake_run(cmd, capture_output=True, text=True):
+        def fake_run(cmd, capture_output=True, text=True, encoding=None, errors=None):
+            self.assertEqual(encoding, "utf-8")
+            self.assertEqual(errors, "replace")
             runs.append(list(cmd))
             return completed(0, "ok", "")
 

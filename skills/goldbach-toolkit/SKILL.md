@@ -17,6 +17,9 @@ Compatible out of the box with **Claude Code**, **Codex**, **Gemini**, **Antigra
 # Scan one or more Lean files (hard-fail on HIGH findings)
 python3 scripts/audit_statements.py --fail-on high file <target.lean>
 
+# Preflight a multi-agent cut/subgoal DAG (JSON manifest or .lean directory)
+python3 scripts/audit_statements.py cut-tree <cut_manifest_or_dir> --fail-on high
+
 # Scan a single inline Lean proposition or audit proof bodies for junk lemmas
 python3 scripts/audit_statements.py text '∀ x : ℝ, ...'
 python3 scripts/audit_statements.py proofs <target.lean>
@@ -56,7 +59,7 @@ python3 scripts/build_catalog_index.py --json
      python3 scripts/plan_fragments.py --module <KitName>
      python3 scripts/to_delivery_fragment.py --module <KitName> --out ./out/fragments
      ```
-   - Orchestrating parallel subgoals in **`ProofMesh`** or **`LoomMode-Math`**? Build and search a lemma index via [`scripts/lemma_index.py`](../../scripts/lemma_index.py) (`python3 scripts/lemma_index.py build . --out /tmp/tk-lemmas.json.gz` then `search` / `related`) and inspect task premises with [`scripts/premise_probe.py`](../../scripts/premise_probe.py) (`--repo <goldbach-proofs>`).
+   - Orchestrating parallel subgoals in **`ProofMesh`** or **`LoomMode-Math`**? Build and search a lemma index via [`scripts/lemma_index.py`](../../scripts/lemma_index.py) (`python3 scripts/lemma_index.py build . --out /tmp/tk-lemmas.json.gz` then `search` / `related`) and inspect task premises with [`scripts/premise_probe.py`](../../scripts/premise_probe.py) (`--repo <goldbach-proofs> --tasks <tasks.json>`).
 3. **Respect Fast-Track Import & `.olean` Budgets**:
    - Check each module's **Import Scope** (`Pure-Mathlib (import-prefix)` vs `GRH-Conditional (import-prefix)`) and **Weight Tier** (`Light (<250L)`, `Medium (250-800L)`, `Heavy (>800L)` across catalogued local dependencies) in `build_catalog_index.py` output.
    - **Never pull upstream GRH `Main` / `TwistedPrimeSumGRH` or an unneeded `Heavy (>800L)` closure into a 30s Fast-Track pure-Mathlib task!**
@@ -75,7 +78,7 @@ Keep Lean 4.36.0 elaboration parallel and compliant with the upstream `goldbach-
 1. **Unlock `Elab.async` (`<= 250` Lines per Proof Block)**:
    - Split any proof exceeding ~250 lines into `private lemma`s with explicit, fully-typed signatures (`:= by ...`). Lean 4 elaborates independent `private lemma`s concurrently under `Elab.async`, cutting latency and avoiding `maxHeartbeats` spikes.
 2. **Use Multi-File `#8181` Folder Packages via `goldbach-web` CLI When Scaling Up**:
-   - Instead of cramming >1.5 MiB into one file, structure large reductions or segmented certificates as a multi-file package per [`CGandGameEngineLearner/goldbach-proofs#8181`](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/8181), submitted as a folder package through the **`goldbach-web` CLI** ([`goldbach-web#26`](https://github.com/CGandGameEngineLearner/goldbach-web/pull/26), GBDL v2 frame):
+   - Instead of cramming >1.5 MiB into one file, structure large reductions or segmented certificates as a multi-file package per [`CGandGameEngineLearner/goldbach-proofs#8181`](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8181), submitted as a folder package through the **`goldbach-web` CLI** ([`Goldbach-Proofs/goldbach-web#26`](https://github.com/Goldbach-Proofs/goldbach-web/pull/26), GBDL v2 frame):
      - **`<= 64` `.lean` files** per package;
      - **`<= 8 MiB` total source size** (single-file paste submissions remain capped at `<= 2 MiB`);
      - **`<= 32` community module dependencies** in the transitive import closure.

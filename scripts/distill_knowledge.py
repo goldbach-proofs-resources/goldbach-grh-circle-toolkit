@@ -477,7 +477,7 @@ KIT_REF_RE = re.compile(r"\b[A-Z][A-Za-z0-9]+Kit\b|\bGreedyHittingSet\b|\bTwiste
 MD_REL_LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
 _DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 _POSITIVE_SEEMS_FALSE_RE = re.compile(
-    r"\bstatement_seems_false\b(?![ \t]*[:=][ \t]*(?:否|false|no|0)\b)",
+    r"\bstatement_seems_false\b[ \t]*[:=][ \t]*(?:true|yes|是|1)\b",
     re.I,
 )
 

@@ -269,6 +269,8 @@ class DistillKnowledgeTest(unittest.TestCase):
                 git_env = {
                     **os.environ,
                     "GIT_CONFIG_COUNT": "0",
+                    "GIT_CONFIG_GLOBAL": os.devnull,
+                    "GIT_CONFIG_NOSYSTEM": "1",
                     "GIT_AUTHOR_NAME": "Test",
                     "GIT_AUTHOR_EMAIL": "test@example.com",
                     "GIT_COMMITTER_NAME": "Test",
@@ -277,7 +279,7 @@ class DistillKnowledgeTest(unittest.TestCase):
                 subprocess.run([git_exe, "-C", str(root), "init"], check=True, capture_output=True, env=git_env)
                 subprocess.run([git_exe, "-C", str(root), "add", "."], check=True, capture_output=True, env=git_env)
                 subprocess.run(
-                    [git_exe, "-C", str(root), "commit", "-m", "initial"],
+                    [git_exe, "-C", str(root), "-c", "commit.gpgsign=false", "commit", "-m", "initial"],
                     check=True,
                     capture_output=True,
                     env=git_env,
@@ -300,7 +302,7 @@ class DistillKnowledgeTest(unittest.TestCase):
 
                 # Make an unrelated second commit and confirm repo_only_reproducible output is unchanged
                 subprocess.run(
-                    [git_exe, "-C", str(root), "commit", "--allow-empty", "-m", "second"],
+                    [git_exe, "-C", str(root), "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-m", "second"],
                     check=True,
                     capture_output=True,
                     env=git_env,

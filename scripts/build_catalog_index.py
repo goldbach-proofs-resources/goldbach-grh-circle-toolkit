@@ -447,7 +447,7 @@ def load_attempt_notes(root: Path) -> list[dict[str, Any]]:
             reported_status = clean_status or "statement_seems_false=true (contributor report)"
             status_source = "explicit_statement_seems_false_true"
         elif clean_status:
-            reported_status = clean_status[:120]
+            reported_status = clean_status
             status_source = "shard_or_index_table"
         else:
             reported_status = "Unclassified attempt note (read write-up)"
@@ -809,7 +809,7 @@ def render_catalog_index_markdown(
                 link_cell += f" · [`card`]({shard_link})"
             else:
                 link_cell += f" · `{att['index_shard']}`"
-        lines.append(f"| `{status_cell}` | {task_label} | {summary_cell} | {link_cell} |")
+        lines.append(f"| {status_cell} | {task_label} | {summary_cell} | {link_cell} |")
 
     # Stage Normalization Reference Table
     lines += [
@@ -946,9 +946,9 @@ def render_catalog_index_markdown(
 # 5. CLI Entrypoint
 # ---------------------------------------------------------------------------
 
-def _resolve_out_path(root: Path, out_arg: Path | None, *, for_check: bool = False) -> Path | None:
+def _resolve_out_path(root: Path, out_arg: Path | None) -> Path | None:
     if out_arg is None:
-        return (root / DEFAULT_CHECK_OUT_REL) if for_check else None
+        return None
     if out_arg.is_absolute():
         return out_arg
     cwd_cand = Path.cwd() / out_arg
@@ -980,7 +980,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify that --out (default: <root>/docs/CATALOG_INDEX.md) exists with LF endings and matches output",
+        help="Verify that the file at --out (required with --check) exists with LF endings and matches output",
     )
     parser.add_argument(
         "--json",
@@ -993,13 +993,16 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     _configure_utf8_stdio()
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.check and args.out is None:
+        parser.error("--check requires --out PATH")
     root = args.root.resolve()
     if not root.is_dir():
         print(f"ERROR: repository root does not exist: {root}", file=sys.stderr)
         return 2
 
-    out_path = _resolve_out_path(root, args.out, for_check=args.check)
+    out_path = _resolve_out_path(root, args.out)
     base_dir = out_path.resolve().parent if out_path is not None else None
     data = build_catalog_index_data(root)
     expected_md = render_catalog_index_markdown(data, root, base_dir=base_dir)

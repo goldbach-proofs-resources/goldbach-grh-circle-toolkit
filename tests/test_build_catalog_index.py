@@ -300,6 +300,11 @@ class BuildCatalogIndexTest(unittest.TestCase):
             self._build_fixture_repo(root)
             out_md = root / "docs" / "CATALOG_INDEX.md"
 
+            # --check without --out must error cleanly with exit code 2
+            with self.assertRaises(SystemExit) as ctx:
+                self._run_main_capture(["--root", str(root), "--check"])
+            self.assertEqual(ctx.exception.code, 2)
+
             self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md), "--check"])[0], 1)
             self.assertEqual(self._run_main_capture(["--root", str(root), "--out", str(out_md)])[0], 0)
             self.assertTrue(out_md.is_file())

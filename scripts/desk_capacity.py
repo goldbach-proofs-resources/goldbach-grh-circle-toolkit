@@ -3,8 +3,10 @@
 
 An explicit certificate proves a bound on an interval ``[lo, hi]`` by shipping
 one record per grid cell.  Its size therefore grows linearly with the span, and
-the desk's 2 MiB per-file cap turns into a hard limit on the span a single
-submission can cover.  This script measures that limit from a real certificate
+the desk's 2 MiB per-file cap (and 8 MiB / 64-file folder cap for multi-file
+`prove` submissions under goldbach-proofs#8181) turns into a hard limit on the
+span a submission can cover.  This script measures the single-file 2 MiB limit
+from a real certificate
 and extrapolates it to a target interval.
 
 Two modes:

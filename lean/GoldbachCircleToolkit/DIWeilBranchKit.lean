@@ -26,26 +26,11 @@ with `cuspWeilMajorant m n c = √(gcd(gcd m n) c) · √c · τ(c)`, i.e. exact
 numeric factor `(m,n,c)^{1/2} c^{1/2} τ(c)` of DI (2.18), printed p. 243
 (PDF p. 25).  `hprime` is a **hypothesis**: it is not discharged upstream.
 
-### Why `cuspWeilMajorant` is re-declared here
-
-The `.olean` set this file is compiled against is the one built at `dab3ba9`
-(PR #371), which predates PR #380.  This was checked by compiling a probe
-against that `.olean` set, not by reading sources:
-
-* **importable** — `localCuspSum_eq_kloostermanSum_of_coprime_w`,
-  `localCuspSum_eq_kloostermanSum_of_coprime_modulusOne`,
-  `localCuspSum_eq_quadratic_of_dvd_gcdWQ`,
-  `norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ`;
-* **not importable** — `cuspWeilMajorant`,
-  `norm_localCuspSum_le_cuspWeilMajorant_of_dvd_gcdWQ`,
-  `norm_cuspKloostermanSum_le_of_primePowerWeilBounds`.
-
-`cuspWeilMajorantLocal` below is therefore the *identical* formula, re-declared
-under a name that records its relationship to upstream
-`DICuspKloosterman.cuspWeilMajorant`.  Once the `.olean` set is rebuilt at or
-after PR #380, this local definition should be deleted and every occurrence
-replaced by `cuspWeilMajorant`; the theorem statements then drop straight into
-`norm_cuspKloostermanSum_le_of_primePowerWeilBounds` unchanged.
+`cuspWeilMajorant` itself is used directly from `DICuspKloostermanKit`; no local
+copy of the formula is declared here.  The statements of the four branch
+theorems below therefore match the `hprime` shape of
+`norm_cuspKloostermanSum_le_of_primePowerWeilBounds` verbatim at `k = 1`
+(`p ^ 1 = p`).
 
 ## 2. Missing-branch inventory
 
@@ -54,7 +39,7 @@ For a prime power `d = p^k ∣ P.modulusC = lcm(modulusOne, modulusTwo)`, with
 
 | # | Branch | Reduction | Weil-type bound | Status |
 |---|--------|-----------|-----------------|--------|
-| 0 | `p^k ∣ gcdWQ` (fully shared) | `localCuspSum_eq_quadratic_of_dvd_gcdWQ` — **proved**, `DICuspKloostermanKit` | `norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ` : `≤ 2 p^{k/2}` for **all** `p` (incl. `p = 2`) and **all** exponents — **proved**, PR #371 | `norm_localCuspSum_le_cuspWeilMajorant_of_dvd_gcdWQ` — **proved** upstream in PR #380 (not importable here) |
+| 0 | `p^k ∣ gcdWQ` (fully shared) | `localCuspSum_eq_quadratic_of_dvd_gcdWQ` — **proved**, `DICuspKloostermanKit` | `norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ` : `≤ 2 p^{k/2}` for **all** `p` (incl. `p = 2`) and **all** exponents — **proved**, PR #371 | `norm_localCuspSum_le_cuspWeilMajorant_of_dvd_gcdWQ` — **proved** upstream in PR #380 |
 | 1 | first determinant dominance `p^k ∣ modulusOne`, `p ∤ w` | `localCuspSum_eq_kloostermanSum_of_coprime_w` — **proved**, `DICuspKloostermanKit` | needs `‖S(m,n;p^k)‖ ≤ (m,n,p^k)^{1/2} p^{k/2} τ(p^k)` | **proved here only for `k = 1`, `p ≤ 7`**; `p ≥ 11` and `k ≥ 2` **open** |
 | 2 | second determinant dominance `p^k ∣ modulusTwo`, `p ∤ modulusOne` | `localCuspSum_eq_kloostermanSum_of_coprime_modulusOne` — **proved**, `DICuspKloostermanKit` | same classical Weil bound | **proved here only for `k = 1`, `p ≤ 7`**; `p ≥ 11` and `k ≥ 2` **open** |
 | 3 | common frequency factor `p^k ∣ m` and `p^k ∣ n` (maximal `(m,n,p^k)`) | both reductions above | `S(0,0;d) = φ(d) ≤ d·τ(d)` | **proved here for every modulus `d`**, both determinant branches |
@@ -81,13 +66,18 @@ and it adds none.  In particular it lacks the entire `gcdWQ` branch, the
 
 ## 3. What this file proves
 
-* `norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_prime` — branch 1 at
+* `norm_localCuspSum_le_cuspWeilMajorant_of_coprime_w_prime` — branch 1 at
   `k = 1`, `p ≤ 7`, all frequencies.
-* `norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_prime` —
+* `norm_localCuspSum_le_cuspWeilMajorant_of_coprime_modulusOne_prime` —
   branch 2 at `k = 1`, `p ≤ 7`, all frequencies.
-* `norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_zero` and
-  `norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_zero` —
+* `norm_localCuspSum_le_cuspWeilMajorant_of_coprime_w_zero` and
+  `norm_localCuspSum_le_cuspWeilMajorant_of_coprime_modulusOne_zero` —
   branch 3 at every modulus.
+* `norm_kloostermanSum_le_cuspWeilMajorant_prime` — the plain complete Kloosterman
+  sum at a prime `p ≤ 7` satisfies the (2.18) majorant at every frequency pair.
+* `norm_kloostermanSum_le_two_mul_sqrt_of_prime_le_seven` — the Weil bound
+  `‖S(m,n;p)‖ ≤ 2√p` for `p ≤ 7` and nonzero frequencies, derived from the
+  Kloosterman 1926 fourth-moment bound.
 
 This is **not** a proof of DI (2.18) or of the (1.25) boundary: it supplies
 only the local prime-power Weil bounds for branches 1 and 2 at `k = 1` and
@@ -106,23 +96,16 @@ namespace DIWeilBranch
 
 open DICuspKloosterman
 
-/-! ## The numeric factor of DI (2.18) -/
+/-! ## Elementary properties of the (2.18) majorant -/
 
-/-- The factor `(m,n,c)^{1/2} c^{1/2} τ(c)` on the right of DI (2.18), printed
-p. 243 (PDF p. 25).  This is definitionally the same formula as
-`DICuspKloosterman.cuspWeilMajorant` of PR #380, re-declared locally because
-that declaration is not importable from the pinned `dab3ba9` `.olean` set. -/
-noncomputable def cuspWeilMajorantLocal (m n c : ℕ) : ℝ :=
-  Real.sqrt (Nat.gcd (Nat.gcd m n) c : ℝ) * Real.sqrt c * (c.divisors.card : ℝ)
-
-theorem cuspWeilMajorantLocal_comm (m n c : ℕ) :
-    cuspWeilMajorantLocal m n c = cuspWeilMajorantLocal n m c := by
-  unfold cuspWeilMajorantLocal
+theorem cuspWeilMajorant_comm (m n c : ℕ) :
+    cuspWeilMajorant m n c = cuspWeilMajorant n m c := by
+  unfold cuspWeilMajorant
   rw [Nat.gcd_comm m n]
 
-theorem cuspWeilMajorantLocal_zero_zero {c : ℕ} (_hc : 0 < c) :
-    cuspWeilMajorantLocal 0 0 c = (c : ℝ) * (c.divisors.card : ℝ) := by
-  unfold cuspWeilMajorantLocal
+theorem cuspWeilMajorant_zero_zero {c : ℕ} (_hc : 0 < c) :
+    cuspWeilMajorant 0 0 c = (c : ℝ) * (c.divisors.card : ℝ) := by
+  unfold cuspWeilMajorant
   have h1 : Nat.gcd (Nat.gcd 0 0) c = c := by simp
   rw [h1]
   have h2 : Real.sqrt (c : ℝ) * Real.sqrt (c : ℝ) = (c : ℝ) :=
@@ -193,9 +176,9 @@ theorem norm_kloostermanSum_le_two_mul_sqrt_of_prime_le_seven {p : ℕ} [Fact p.
 /-- The plain complete Kloosterman sum at a prime `p ≤ 7` satisfies the DI
 (2.18) majorant at every pair of frequencies, including the degenerate pairs
 where one or both frequencies vanish. -/
-theorem norm_kloostermanSum_le_cuspWeilMajorantLocal_prime {p : ℕ} [Fact p.Prime]
+theorem norm_kloostermanSum_le_cuspWeilMajorant_prime {p : ℕ} [Fact p.Prime]
     (hp7 : p ≤ 7) (m n : ZMod p) :
-    ‖kloostermanSum m n‖ ≤ cuspWeilMajorantLocal m.val n.val p := by
+    ‖kloostermanSum m n‖ ≤ cuspWeilMajorant m.val n.val p := by
   have hp : Nat.Prime p := Fact.out
   have hcard : (p.divisors.card : ℝ) = 2 := divisors_card_prime
   have hnn : 0 ≤ (p : ℝ) := Nat.cast_nonneg p
@@ -205,9 +188,9 @@ theorem norm_kloostermanSum_le_cuspWeilMajorantLocal_prime {p : ℕ} [Fact p.Pri
     rwa [Real.sqrt_one] at h
   have hsqrt : Real.sqrt (p : ℝ) * Real.sqrt (p : ℝ) = (p : ℝ) :=
     Real.mul_self_sqrt hnn
-  have hboth : cuspWeilMajorantLocal m.val n.val p =
+  have hboth : cuspWeilMajorant m.val n.val p =
       Real.sqrt (Nat.gcd (Nat.gcd m.val n.val) p : ℝ) * Real.sqrt (p : ℝ) * 2 := by
-    unfold cuspWeilMajorantLocal
+    unfold cuspWeilMajorant
     rw [hcard]
   rcases eq_or_ne m 0 with rfl | hm
   · rcases eq_or_ne n 0 with rfl | hn
@@ -246,25 +229,25 @@ theorem norm_kloostermanSum_le_cuspWeilMajorantLocal_prime {p : ℕ} [Fact p.Pri
 /-- **Branch 1 of the inventory, at `k = 1`.**  If the prime `p ≤ 7` divides
 `modulusOne = γ·(q/w)` and is coprime to the cusp denominator `w`, the local
 cusp sum satisfies the DI (2.18) majorant at every pair of frequencies. -/
-theorem norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_prime
+theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_w_prime
     (P : CuspParameters) {p : ℕ} [Fact p.Prime] (hp7 : p ≤ 7)
     (hd : p ∣ P.modulusOne) (hw : P.w.Coprime p) (m n : ZMod p) :
-    ‖localCuspSum P p m n‖ ≤ cuspWeilMajorantLocal m.val n.val p := by
-  rw [localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw, cuspWeilMajorantLocal_comm]
-  exact norm_kloostermanSum_le_cuspWeilMajorantLocal_prime hp7 n m
+    ‖localCuspSum P p m n‖ ≤ cuspWeilMajorant m.val n.val p := by
+  rw [localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw, cuspWeilMajorant_comm]
+  exact norm_kloostermanSum_le_cuspWeilMajorant_prime hp7 n m
 
 /-! ## Branch 2: second determinant dominance -/
 
 /-- **Branch 2 of the inventory, at `k = 1`.**  If the prime `p ≤ 7` divides
 `modulusTwo = γ'·w` and is coprime to `modulusOne`, the local cusp sum satisfies
 the DI (2.18) majorant at every pair of frequencies. -/
-theorem norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_prime
+theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_modulusOne_prime
     (P : CuspParameters) {p : ℕ} [Fact p.Prime] (hp7 : p ≤ 7)
     (hd : p ∣ P.modulusTwo) (hOne : P.modulusOne.Coprime p) (m n : ZMod p) :
-    ‖localCuspSum P p m n‖ ≤ cuspWeilMajorantLocal m.val n.val p := by
+    ‖localCuspSum P p m n‖ ≤ cuspWeilMajorant m.val n.val p := by
   rw [localCuspSum_eq_kloostermanSum_of_coprime_modulusOne P hd hOne,
-    norm_mul, norm_stdAddChar, one_mul, cuspWeilMajorantLocal_comm]
-  exact norm_kloostermanSum_le_cuspWeilMajorantLocal_prime hp7 n m
+    norm_mul, norm_stdAddChar, one_mul, cuspWeilMajorant_comm]
+  exact norm_kloostermanSum_le_cuspWeilMajorant_prime hp7 n m
 
 /-! ## Branch 3: the maximal common frequency factor -/
 
@@ -277,26 +260,26 @@ private theorem totient_le_mul_divisors_card {d : ℕ} (hd : 0 < d) :
 
 /-- **Branch 3 of the inventory, first determinant branch.**  When both
 frequencies vanish modulo `d` — i.e. `d` is the maximal common frequency factor
-— the local cusp sum is `φ(d)`, which is at most `d·τ(d) = cuspWeilMajorantLocal 0 0 d`
+— the local cusp sum is `φ(d)`, which is at most `d·τ(d) = cuspWeilMajorant 0 0 d`
 for every modulus `d`, with no restriction on `d`. -/
-theorem norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_zero
+theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_w_zero
     (P : CuspParameters) {d : ℕ} [NeZero d] (hd : d ∣ P.modulusOne)
     (hw : P.w.Coprime d) :
-    ‖localCuspSum P d 0 0‖ ≤ cuspWeilMajorantLocal 0 0 d := by
+    ‖localCuspSum P d 0 0‖ ≤ cuspWeilMajorant 0 0 d := by
   have hdpos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   rw [localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw,
-    kloostermanSum_zero_zero d, Complex.norm_natCast, cuspWeilMajorantLocal_zero_zero hdpos]
+    kloostermanSum_zero_zero d, Complex.norm_natCast, cuspWeilMajorant_zero_zero hdpos]
   exact_mod_cast totient_le_mul_divisors_card hdpos
 
 /-- **Branch 3 of the inventory, second determinant branch.** -/
-theorem norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_zero
+theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_modulusOne_zero
     (P : CuspParameters) {d : ℕ} [NeZero d] (hd : d ∣ P.modulusTwo)
     (hOne : P.modulusOne.Coprime d) :
-    ‖localCuspSum P d 0 0‖ ≤ cuspWeilMajorantLocal 0 0 d := by
+    ‖localCuspSum P d 0 0‖ ≤ cuspWeilMajorant 0 0 d := by
   have hdpos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   rw [localCuspSum_eq_kloostermanSum_of_coprime_modulusOne P hd hOne,
     norm_mul, norm_stdAddChar, one_mul, kloostermanSum_zero_zero d,
-    Complex.norm_natCast, cuspWeilMajorantLocal_zero_zero hdpos]
+    Complex.norm_natCast, cuspWeilMajorant_zero_zero hdpos]
   exact_mod_cast totient_le_mul_divisors_card hdpos
 
 end DIWeilBranch

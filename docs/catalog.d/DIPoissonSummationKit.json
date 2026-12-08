@@ -1,0 +1,26 @@
+{
+  "id": "DIPoissonSummationKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "证明 DIProposition3OscillatoryKit 留下的未证义务 diPoissonSummationObligation（印刷页 256–257 的 Poisson 求和步）：对 N > 0、η ∈ C^∞、supp η ⊆ [diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]，有 ∑_n η(n/N) e(An + B√n) = ∑_u ∫ η(t/N) e((A − u)t + B√t) dt。证明只用 Mathlib 已有的 Schwartz 函数 Poisson 求和公式 SchwartzMap.tsum_eq_tsum_fourier，其 Fourier 变换取论文的负号约定，故右端直接是 ∑_u 𝓕 f u，无需重指标。两个关键点：Real.contDiffAt_sqrt 给出 √· 在每个 t ≠ 0 处任意阶光滑，故相位 t ↦ At + B√t 在原点之外光滑；在 t = 0 处，支集假设给出 η(t/N) = 0 对一切 t < N/2 成立，而 0 < N/2，故被积函数在该点邻域上恒为 0。紧支集由同一支集假设给出（支集含于 [N/2, 3N]），再由 HasCompactSupport.toSchwartzMap 得到 𝓢(ℝ, ℂ)。义务的两条 Summable 假设与 |η t| ≤ 1 假设均未被使用，因此所证等式略强于义务本身。本模块不证明 (1.27)：diIntegrationByPartsObligation 与印刷页 257 的零频行 |S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c) 仍未证",
+  "path": "lean/GoldbachCircleToolkit/DIPoissonSummationKit.lean",
+  "import": "GoldbachCircleToolkit.DIPoissonSummationKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIProposition3OscillatoryKit",
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.diSmoothOrder",
+    "GoldbachCircleToolkit.diPoissonIntegrand",
+    "GoldbachCircleToolkit.diPoissonPhase",
+    "GoldbachCircleToolkit.contDiff_diPoissonIntegrand",
+    "GoldbachCircleToolkit.hasCompactSupport_diPoissonIntegrand",
+    "GoldbachCircleToolkit.diPoissonSchwartz",
+    "GoldbachCircleToolkit.diPoissonSchwartz_apply",
+    "GoldbachCircleToolkit.diPoissonSummationObligation_holds"
+  ],
+  "references": [
+    "lean/Examples/DIPoissonSummationKitDemo.lean",
+    "docs/attribution.d/DIPoissonSummationKit.md"
+  ]
+}

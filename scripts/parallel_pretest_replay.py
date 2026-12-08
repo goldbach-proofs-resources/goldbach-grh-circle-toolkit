@@ -425,7 +425,39 @@ def build_pretest_verdict(
     return verdict
 
 
-def _ensure_harness_binary(cache_dir: Path, toolchain: str, lake_bin: str) -> Path:
+def _validate_cache_dir(cache_dir: Path, project_dir: Path, repo_root: Path | None = None) -> Path:
+    c = cache_dir.resolve()
+    p = project_dir.resolve()
+    r = (repo_root or Path(__file__).resolve().parents[1]).resolve()
+    if c.is_relative_to(r) or r.is_relative_to(c):
+        raise ValueError(f"--cache-dir must stay strictly outside the toolkit repository: {c}")
+    if c.is_relative_to(p) or p.is_relative_to(c):
+        raise ValueError(f"--cache-dir must not overlap --project: {c}")
+    if c.exists():
+        if (c / ".git").exists() or (c / "lakefile.lean").exists():
+            raise ValueError(f"--cache-dir points to an existing git/Lake directory: {c}")
+        toml = c / "lakefile.toml"
+        if toml.exists() and 'name = "pretest_harness_pkg"' not in toml.read_text(encoding="utf-8", errors="replace"):
+            raise ValueError(f"--cache-dir contains an unrelated lakefile.toml: {c}")
+    return c
+
+
+def _write_stdout_utf8(text: str) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    try:
+        sys.stdout.write(text)
+    except UnicodeEncodeError:
+        if hasattr(sys.stdout, "buffer"):
+            sys.stdout.buffer.write(text.encode("utf-8", errors="replace"))
+        else:
+            sys.stdout.write(text.encode("ascii", errors="replace").decode("ascii"))
+
+
+def _ensure_harness_binary(cache_dir: Path, toolchain: str, lake_bin: str, timeout_s: int | None = None) -> Path:
     cache_dir.mkdir(parents=True, exist_ok=True)
     exe_name = "pretest_harness.exe" if os.name == "nt" else "pretest_harness"
     exe_path = cache_dir / ".lake" / "build" / "bin" / exe_name
@@ -446,7 +478,15 @@ def _ensure_harness_binary(cache_dir: Path, toolchain: str, lake_bin: str) -> Pa
         newline="\n",
     )
     (cache_dir / "ParallelPretestReplay.lean").write_text(LEAN_HARNESS_SOURCE, encoding="utf-8", newline="\n")
-    res = subprocess.run([lake_bin, "build", "pretest_harness"], cwd=cache_dir, capture_output=True, text=True)
+    res = subprocess.run(
+        [lake_bin, "build", "pretest_harness"],
+        cwd=cache_dir,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout_s,
+    )
     if res.returncode != 0 or not exe_path.is_file():
         raise RuntimeError(f"Failed to build pretest harness (exit={res.returncode}): {res.stderr or res.stdout}")
     stamp_path.write_text(want_sha + "\n", encoding="utf-8", newline="\n")
@@ -472,15 +512,22 @@ def run_pretest_check(
 
     def _run_with_dir(hdir: Path) -> dict[str, object]:
         t0 = time.perf_counter()
-        exe_path = _ensure_harness_binary(hdir, toolchain, lake_bin)
-        cmd = [lake_bin, "env", str(exe_path), module, str(eff_workers), "1" if diff_official else "0"]
+        deadline = time.monotonic() + max(1, timeout_s)
         try:
+            build_budget = max(1, int(deadline - time.monotonic()))
+            exe_path = _ensure_harness_binary(hdir, toolchain, lake_bin, timeout_s=build_budget)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(cmd=[lake_bin, "build", "pretest_harness"], timeout=timeout_s)
+            cmd = [lake_bin, "env", str(exe_path), module, str(eff_workers), "1" if diff_official else "0"]
             proc = subprocess.run(
                 cmd,
                 cwd=project_dir,
                 capture_output=True,
                 text=True,
-                timeout=timeout_s,
+                encoding="utf-8",
+                errors="replace",
+                timeout=max(1, int(remaining)),
             )
         except subprocess.TimeoutExpired:
             elapsed = int(round((time.perf_counter() - t0) * 1000))
@@ -515,7 +562,7 @@ def run_pretest_check(
         )
 
     if cache_dir is not None:
-        return _run_with_dir(cache_dir.resolve())
+        return _run_with_dir(_validate_cache_dir(cache_dir, project_dir))
     with tempfile.TemporaryDirectory(prefix="goldbach_parallel_pretest_") as td:
         return _run_with_dir(Path(td))
 
@@ -546,14 +593,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "harness-info":
         if args.print_source:
-            sys.stdout.write(render_lean_harness())
+            _write_stdout_utf8(render_lean_harness())
         else:
-            print(json.dumps({
+            _write_stdout_utf8(json.dumps({
                 "schema_version": SCHEMA_VERSION,
                 "authority": AUTHORITY_LABEL,
                 "requires_official_replay": True,
                 "harness_sha256": harness_sha256(),
-            }, indent=2))
+            }, indent=2) + "\n")
         return 0
 
     verdict = run_pretest_check(
@@ -569,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
     rendered = json.dumps(verdict, ensure_ascii=False, indent=2)
     if args.json_out is not None:
         args.json_out.resolve().write_text(rendered + "\n", encoding="utf-8", newline="\n")
-    print(rendered)
+    _write_stdout_utf8(rendered + "\n")
     return 0 if verdict["status"] == "PRETEST_PASS" else 1
 
 

@@ -10,19 +10,21 @@ proof of (1.27) according to the size of the Kloosterman modulus `c`:
 > Now we proceed to prove (1.27) for c ≦ N^{1−ε}, the remaining range
 > N^{1−ε} < c ≦ N being covered by (1.26).
 
-This module formalises exactly that second sentence: it derives the printed
-(1.27) bound
+This module formalises that second sentence: it derives the printed (1.27)
+bound
 
   |B_a(θ,c,N)| ≪_ε θ^{−1/2} c^{1/2} N^{1/2+ε} ‖b_N‖₂²
 
-in the complementary range `N^{1−ε} ≤ c < N` from the already-proved printed
-(1.26) estimate
+in the range `N^{1−ε} ≤ c < N` from the already-proved printed (1.26)
+estimate
 
   |B_a(θ,c,N)| ≪ (c + N + √(θ c N)) ‖b_N‖₂²,
 
 which `DICuspKloostermanKit.exists_norm_cuspProposition3BPaper_le` supplies with
 an absolute implied constant for the canonical finite cusp model
-`cuspProposition3BPaper`.
+`cuspProposition3BPaper`.  The endpoint convention is recorded below: this
+range is a superset of the printed remaining range `N^{1−ε} < c < N`, because
+Proposition 3 itself assumes `c < N`.
 
 The transfer is an elementary comparison.  In the range `c < N` and `θ < 2`,
 
@@ -54,8 +56,6 @@ Three points of faithfulness are recorded explicitly:
 -/
 
 public section
-
-open scoped BigOperators
 
 namespace GoldbachCircleToolkit
 
@@ -105,7 +105,6 @@ theorem estimate126_bracket_le {c N θ : ℝ} (hcpos : 0 < c)
     (hθ2 : θ < 2) (hhi : c < N) :
     c + N + Real.sqrt (θ * c * N) ≤ (2 + Real.sqrt 2) * N := by
   have hNpos : 0 < N := lt_of_le_of_lt hcpos.le hhi
-  have hcN : c ≤ N := hhi.le
   have hprod : θ * c * N ≤ 2 * N ^ 2 := by
     have h1 : θ * c ≤ 2 * c := mul_le_mul_of_nonneg_right hθ2.le hcpos.le
     have h2 : 2 * c ≤ 2 * N := by linarith

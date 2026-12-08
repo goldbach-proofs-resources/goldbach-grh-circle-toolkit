@@ -4,7 +4,7 @@
 
 本模块补 [Deshouillers–Iwaniec](https://eudml.org/doc/142975) Proposition 3 的估计 (1.27) 中由 (1.26) 覆盖的那一半区间（印刷页 256）。
 
-**范围说明。** 本模块形式化的是印刷页 256 的这句话：
+**范围说明。** 本模块形式化的是印刷页 256 的这句话所对应的结论，端点约定见下：
 
 > Now we proceed to prove (1.27) for c ≦ N^{1−ε}, the remaining range N^{1−ε} < c ≦ N being covered by (1.26).
 

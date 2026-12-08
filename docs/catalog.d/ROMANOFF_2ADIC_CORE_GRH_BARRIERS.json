@@ -1,0 +1,10 @@
+{
+  "id": "ROMANOFF_2ADIC_CORE_GRH_BARRIERS",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "五组脱离单题的通用 Romanoff / 2-adic 核心与 GRH 短区间方差障碍定理：G_K 移位刚性谱与 Selberg RH 短区间方差消灭定理、GRH 模 2^m q 短区间方差（2^m 精确相消）与单调上包络引理、配对基 4 差值二次型 F_pi mod 29 三重逃逸反例、超立方体 Q_L 二阶谱/SDP No-Go 与 V_6 基准构造、以及小奇模数局部加权 CS 的精确 Jensen 天花板 1/(lambda + (ln 2)/2)。",
+  "path": "docs/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md",
+  "references": [
+    "docs/attribution.d/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md"
+  ]
+}

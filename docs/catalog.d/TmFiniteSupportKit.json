@@ -1,0 +1,24 @@
+{
+  "id": "TmFiniteSupportKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Finite-support simulation kit for deterministic Turing machines: tape-level semantics transported to a decidable Finset recurrence, so concrete machine runs reduce to decide (pure Mathlib).",
+  "path": "lean/GoldbachCircleToolkit/TmFiniteSupportKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TMFiniteSupport.run",
+    "GoldbachCircleToolkit.TMFiniteSupport.runS",
+    "GoldbachCircleToolkit.TMFiniteSupport.tset",
+    "GoldbachCircleToolkit.TMFiniteSupport.tstep",
+    "GoldbachCircleToolkit.TMFiniteSupport.tstep_eq",
+    "GoldbachCircleToolkit.TMFiniteSupport.step_cfg",
+    "GoldbachCircleToolkit.TMFiniteSupport.run_cfg"
+  ],
+  "import": "GoldbachCircleToolkit.TmFiniteSupportKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/TmFiniteSupportKitDemo.lean",
+    "docs/attribution.d/TmFiniteSupportKit.md"
+  ]
+}

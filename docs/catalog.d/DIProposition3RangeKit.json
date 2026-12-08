@@ -1,0 +1,29 @@
+{
+  "id": "DIProposition3RangeKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Deshouillers–Iwaniec Proposition 3 不等式 (1.27) 在互补区间 N^{1−ε} ≤ c < N 的形式：由上游已证的印刷 (1.26) 推出 |B_a(θ,c,N)| ≪_ε θ^{-1/2} c^{1/2} N^{1/2+ε}‖b_N‖₂²，对应印刷页 256 的 the remaining range N^{1−ε} < c ≦ N being covered by (1.26)。隐含常数是绝对常数（不依赖 ε、尖点参数、N、θ、b），强于印刷的 ≪_ε",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3RangeKit.lean",
+  "import": "GoldbachCircleToolkit.DIProposition3RangeKit",
+  "imports": [
+    "GoldbachCircleToolkit.DICuspKloostermanKit",
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.estimate126Constant",
+    "GoldbachCircleToolkit.estimate126Constant_nonneg",
+    "GoldbachCircleToolkit.norm_cuspProposition3BPaper_le_estimate126",
+    "GoldbachCircleToolkit.estimate127RangeConstant",
+    "GoldbachCircleToolkit.estimate127RangeConstant_pos",
+    "GoldbachCircleToolkit.estimate126_bracket_le",
+    "GoldbachCircleToolkit.one_le_estimate127_bracket",
+    "GoldbachCircleToolkit.norm_cuspProposition3BPaper_le_estimate127_upperRange",
+    "GoldbachCircleToolkit.proposition3Estimate127UpperRange",
+    "GoldbachCircleToolkit.proposition3Estimate127UpperRange_holds",
+    "GoldbachCircleToolkit.proposition3B_le_estimate127_upperRange"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3RangeKitDemo.lean",
+    "docs/attribution.d/DIProposition3RangeKit.md"
+  ]
+}

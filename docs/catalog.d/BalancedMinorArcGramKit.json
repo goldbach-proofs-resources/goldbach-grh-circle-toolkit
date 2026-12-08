@@ -1,0 +1,41 @@
+{
+  "id": "BalancedMinorArcGramKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib spectral, frequency-integral, K_{2,2} inclusion-exclusion, Cramer rigidity, linear frequency split, divisor-multiplicity diagonal bound, and structural minor-arc / Elliott-Halberstam obstruction theorems for k=1 balanced-box multiplier Gram operators.",
+  "path": "lean/GoldbachCircleToolkit/BalancedMinorArcGramKit.lean",
+  "import": "GoldbachCircleToolkit.BalancedMinorArcGramKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ContinuousParsevalTrigKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BalancedMinorArcGram.gram_tot_eq_frequency_integral",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.wide_matrix_l2_lower_bound",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.character_cofactor_spike_lower_bound",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.bilinear_form_le_l2_mul_frobenius",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.backtracking_fourth_moment_lower",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.modular_reciprocity_exp",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.off_diag_quad_inclusion_exclusion",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.off_diag_quad_re_le_tot_add_diag",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.trace_gram_tot_eq_two_freq_integral",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.same_pair_uniqueness_rigidity",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.cramer_determinant_uniqueness",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.divisor_conductor_minor_arc_migration",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.linear_frequency_split_gram",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.off_diag_quad_abs_le_major_minor_diag",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.cofactor_sum_eq_dirichlet_conv_prime_shift",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.tot_quad_le_card_mul_diag",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.diag_quad_le_multiplicity_conv_l2",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.sparse_comb_kernel_lower_bound",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.power_of_two_divisor_conductor_trap",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.single_divisor_column_compression",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.moebius_square_eq_liouville_sf",
+    "GoldbachCircleToolkit.BalancedMinorArcGram.tot_quad_implies_level_of_distribution_l1"
+  ],
+  "references": [
+    "lean/Examples/BalancedMinorArcGramKitDemo.lean",
+    "docs/attribution.d/BalancedMinorArcGramKit.md",
+    "docs/attempts/2026-12-08-k1-balanced-minor-arc-and-ell-halberstam-wall.md"
+  ]
+}

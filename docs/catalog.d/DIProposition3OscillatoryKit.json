@@ -2,7 +2,7 @@
   "id": "DIProposition3OscillatoryKit",
   "kind": "lean",
   "stage": "harmonic",
-  "summary": "DI Proposition 3 估计 (1.27) 的陈述冻结与印刷页 256–257 上初等分析/算术部分的机器核查：u ≠ A 格点步、Poisson 对偶尾的绝对可和性、u = A 的剩余类塌缩、f̂(A) 的平凡估计、gcd/|m₁−m₂| 行和与 ε 预算；Poisson 求和与反复分部积分作为未证的 Prop 义务保留，不证明 (1.27) 本身",
+  "summary": "DI Proposition 3 估计 (1.27) 的陈述冻结与印刷页 256–257 上初等分析/算术部分的机器核查：u ≠ A 格点步、Poisson 对偶尾截断和的一致界、u = A 的剩余类塌缩、f̂(A) 的平凡估计、gcd/|m₁−m₂| 行和与 ε 预算；Poisson 求和与反复分部积分作为未证的 Prop 义务保留，印刷的零频行 |S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c) 亦未证，不证明 (1.27) 本身",
   "path": "lean/GoldbachCircleToolkit/DIProposition3OscillatoryKit.lean",
   "symbols": [
     "proposition3Estimate127",
@@ -32,8 +32,8 @@
     "diEpsilonBudget",
     "diPoissonSummationObligation",
     "diIntegrationByPartsObligation",
-    "diZeroFrequencyGcdObligation",
-    "diZeroFrequencyGcdObligation_holds"
+    "diUnitGroupRamanujanGcdObligation",
+    "diUnitGroupRamanujanGcdObligation_holds"
   ],
   "references": [
     "docs/attribution.d/DIProposition3OscillatoryKit.md"

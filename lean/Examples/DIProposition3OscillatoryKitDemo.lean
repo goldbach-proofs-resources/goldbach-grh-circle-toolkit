@@ -21,17 +21,18 @@ theorem b_derivative_paper_demo {B N c θ : ℝ} (hN : 0 < N) (hc : 0 < c)
   diB_derivative_le_paper hN hc hθ hB ht
 
 /-- The `ε` budget: taking the square root of the printed squared estimate
-`|B_a|² ≪ θ^{-1} c N^{1+2ε} ‖b_N‖₂⁴` gives the shape of (1.27). -/
+`|B_a|² ≪ θ^{-1} c N^{1+ε} ‖b_N‖₂⁴` gives the shape of (1.27). -/
 theorem epsilon_budget_demo {B C θ c N E ε : ℝ}
     (hC : 0 ≤ C) (hθ : 0 < θ) (hc : 0 < c) (hN : 0 < N) (hE : 0 ≤ E)
     (h : B ^ 2 ≤ C * θ ^ (-(1 : ℝ)) * c * N ^ ((1 : ℝ) + 2 * ε) * E ^ 2) :
     B ≤ Real.sqrt C * θ ^ (-(1 / 2 : ℝ)) * Real.sqrt c * N ^ ((1 / 2 : ℝ) + ε) * E :=
   diEpsilonBudget hC hθ hc hN hE h
 
-/-- The zero-frequency obligation of printed p. 257 is discharged here from
-the upstream von Sterneck bound for the unit-group Ramanujan sum. -/
-theorem zero_frequency_demo : diZeroFrequencyGcdObligation :=
-  diZeroFrequencyGcdObligation_holds
+/-- The full unit-group Ramanujan bound is discharged from the upstream von
+Sterneck bound.  This is **not** the printed p. 257 zero-frequency line, which
+stays open; see the module docstring. -/
+theorem unit_group_ramanujan_demo : diUnitGroupRamanujanGcdObligation :=
+  diUnitGroupRamanujanGcdObligation_holds
 
 /-- The row-sum Cauchy--Schwarz step of printed p. 256: for a fixed `m₁`, the sum
 over `m₂ ≠ m₁` weighted by `w(|m₁ − m₂|)` is at most twice the bound of

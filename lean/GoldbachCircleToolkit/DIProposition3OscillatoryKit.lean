@@ -15,15 +15,33 @@ This module freezes the statement of estimate (1.27) of Proposition 3 (printed
 p. 229) and machine-checks the parts of its proof on printed pp. 256--257 that
 are elementary analysis and arithmetic.  The Poisson summation step and the
 repeated integration by parts are stated as explicit `Prop`-valued obligations
-at the end of the file; the zero-frequency Ramanujan bound of printed p. 257 is
-discharged here from the upstream von Sterneck bound.  The target estimate
-itself is **not** claimed here.
+at the end of the file.  The target estimate itself is **not** claimed here, and
+**the printed zero-frequency line `|S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c)` of printed
+p. 257 is not discharged either**: the printed `δ₁`-sum runs over the solution
+set of (2.15)--(2.16), which is generally a proper subset of `(ZMod c)ˣ`, so the
+full unit-group von Sterneck bound proved here is a different statement.
 
 **The printed argument covers only part of the range of (1.27).**  Printed
 p. 256 opens the section with: Now we proceed to prove (1.27) for `c ≦ N^{1−ε}`,
 the remaining range `N^{1−ε} < c ≦ N` being covered by (1.26).  The
 declarations below formalise the `c ≦ N^{1−ε}` argument only; nothing here
 covers the `(1.26)` half.
+
+**The formalised route does not cover the whole printed range of `θ`.**  The
+frozen statement quantifies `0 < θ < 2`, as printed, but
+`diIntegrationByPartsObligation` is stated for `θ < (2+√2)/2 ≈ 1.707` only,
+because the whole-support phase-derivative margin `1 − (2−√2)θ` is positive
+exactly below that threshold.  The route formalised here therefore does not
+reach (1.27) for `θ ∈ [(2+√2)/2, 2)`.  Whether the printed `θ < 2` can be
+recovered, for instance by splitting the integral at `t = N`, is not settled
+here.
+
+**The implied constant of (1.27).**  Printed (1.27) writes `≪_ε`, and printed
+p. 232, Theorem 5 (1.38), states explicitly: the constant implied in `≪`
+depending on `ε` alone.  `proposition3Estimate127` follows that reading and
+quantifies `∃ C` after `ε` and before `P`, so `C` is uniform in the cusp `a`, in
+`q` and in `c`.  This is a reading of the printed text, recorded here because
+printed (1.27) itself does not spell it out.
 
 ## Page / equation map
 
@@ -40,20 +58,20 @@ transcription of a printed line.
 | `diPhaseDerivative` | derivative of `(A−u)t + B√t`, printed p. 257 |
 | `diPaperMargin_pos` | `1 − (√2−1)θ > 0` for `θ < 2`; the positivity behind the printed `|B|/2√t ≦ (√2−1)θc^{-1}` |
 | `diB_derivative_le_paper` | `|B|/2√t ≦ (√2−1)θc^{-1}`, printed p. 257, on `t ≥ N` |
-| `diPhaseDerivative_lower_bound_paper` | phase-derivative lower bound on `t ≥ N`, printed p. 257 |
+| `diPhaseDerivative_lower_bound_paper` | **not printed**: the phase-derivative lower bound on `t ≥ N`, obtained from the two printed ingredients `|A−u| ≧ 1/c` and `|B|/2√t ≦ (√2−1)θc^{-1}` of printed p. 257 |
 | `diB_derivative_le_on_support`, `diPhaseDerivative_lower_bound`, `diFullSupportMargin_pos` | **not printed**: the same bounds on the whole support `t ≥ N/2`, which need `θ < (2+√2)/2` |
 | `abs_sub_ge_inv_of_lattice` | `u ≠ A ⟹ |A−u| ≥ 1/c`, printed p. 257 |
 | `poissonDualTail_le` | a truncated absolute-value form of `∑_{u≠A} f̂(u) ≪ N(c/N)^p`, printed p. 257 |
 | `diFrequency_eq_int_imp_dvd` | `u = A ⟹ α₁ ≡ α₂ (mod c)`, printed p. 257 |
 | `diResiduePair_injective` | `α₁ ≡ α₂ ⟹ δ₁ ≡ δ₂`, printed p. 257 |
 | `diTrivialEstimate_fhatA` | `f̂(A) ≪ N`, printed p. 257 |
-| `gcd_harmonic_row_sum_le` | **not printed**: the elementary route to `∑_{m₁≠m₂} |b_{m₁}b_{m₂}| (m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²`, printed p. 257 |
+| `gcd_harmonic_row_sum_le` | **not printed**: the elementary route towards the row-sum term of printed p. 257.  Printed p. 257 states only the combined `≪ θ^{-1}cN^{1+ε}‖b_N‖₂⁴`; the intermediate `∑_{m₁≠m₂} |b_{m₁}b_{m₂}| (m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²` is this module's own step, not a printed line |
 | `diShiftedRowSum_le`, `diFixedRowSum_le`, `diTwoSidedRowSum_le` | **not printed**: the row-sum Cauchy--Schwarz step; the Cauchy--Schwarz line itself is on printed p. 256 |
 | `diEpsilonBudget` | square-root / `ε` budget, printed p. 257 |
 | `diPoissonSummationObligation` | `∑ f(n) = ∑ f̂(u)`, printed pp. 256--257 |
 | `diIntegrationByPartsObligation` | `f̂(u) ≪ N(|A−u|N)^{-p}`, printed p. 257 |
-| `diZeroFrequencyGcdObligation` | `|S_aa(0,m₁−m₂;c)| ≤ (m₁−m₂,c)`, printed p. 257 |
-| `diZeroFrequencyGcdObligation_holds` | discharge of the preceding line |
+| `diUnitGroupRamanujanGcdObligation` | **not printed**: the full unit-group Ramanujan bound `‖∑_{x ∈ (ZMod c)ˣ} e(kx/c)‖ ≤ (|k|,c)`.  The printed p. 257 line `|S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c)` is **not** this statement and is **not** discharged here |
+| `diUnitGroupRamanujanGcdObligation_holds` | discharge of the preceding line, from the upstream von Sterneck bound |
 
 ## Conventions confirmed against the scan
 
@@ -70,9 +88,12 @@ transcription of a printed line.
   `B = 2(√m₁−√m₂)θ/c` on the `δ`-side; the Poisson phase is
   `(A − u)t + B√t`, i.e. the Fourier **minus**-sign convention.
 * The paper's printed line — If `u ≠ A` then `|A−u| ≥ 1/c` while
-  `|B|/2√t ≦ (√2−1)θc^{-1} ≦ 2(√2−1)c^{-1}` — uses `√t > √N`.  Since the
-  support of `η` is `(1/2, 3)`, that only holds on `t ≥ N`, i.e. on the part of
-  the support where `η` need not vanish.  On the whole support `t ≥ N/2` one
+  `|B|/2√t ≦ (√2−1)θc^{-1} ≦ 2(√2−1)c^{-1}` — does not state the range of `t`
+  on which it is used.  The only reading that makes it hold on the support is
+  `√t > √N`, i.e. `t ≥ N`; that restriction is this module's reconstruction,
+  not printed text.  Since the support of `η` is `(1/2, 3)`, the printed
+  constant then holds only on the part of the support where `η` need not
+  vanish.  On the whole support `t ≥ N/2` one
   gets `|B|/2√t ≦ (2−√2)θ/c` instead, and the resulting phase-derivative margin
   `1 − (2−√2)θ` is positive exactly when `θ < (2+√2)/2 ≈ 1.707`.  The printed
   hypothesis `θ < 2` therefore does **not** suffice on the whole support.  Both
@@ -164,8 +185,9 @@ theorem diPaperMargin_pos {θ : ℝ} (hθ2 : θ < 2) :
 /-- The margin on the **whole** support `t ≥ N/2`: `1 − (2 − √2)θ > 0` for
 `θ < (2 + √2)/2`.
 
-This is not a printed line.  Printed p. 257 uses `√t > √N`, which only holds
-on `t ≥ N`; on the whole support one has `√N/√t ≤ √2` and the constant
+This is not a printed line.  The printed p. 257 bound is used with `√t > √N`,
+which only holds on `t ≥ N`; that restriction is this module's reconstruction of
+the unstated range.  On the whole support one has `√N/√t ≤ √2` and the constant
 `√2 − 1` becomes `2 − √2`.  The threshold `(2 + √2)/2 ≈ 1.707` is strictly
 below the printed `θ < 2`, so the printed hypothesis does not by itself make
 the phase derivative bounded away from zero on the whole support. -/
@@ -642,8 +664,9 @@ p. 257 — the paper sums `f̂(u)` over all `u ≠ A` and writes only `≪`:
 
 `∑_{u ≠ A} f̂(u) ≪ N (c/N)^p ≪ c^{-1}`,
 
-with the explicit constant `6`, which is what `sum_abs_sub_rpow_le` gives for
-`1 ≤ c` and `2 ≤ p`.  The truncation to `Finset.Icc (-M) M` is what makes the
+with the explicit constant `6`.  `sum_abs_sub_rpow_le` gives `2c^p + 4`, and
+`2c^p + 4 ≤ 6c^p` follows from `c^p ≥ 1` for `1 ≤ c` and `2 ≤ p`; that step is
+in the proof below.  The truncation to `Finset.Icc (-M) M` is what makes the
 statement a finite inequality; passing to the limit in `M` is the step that
 turns it into the printed `tsum` estimate. -/
 theorem poissonDualTail_le {A : ℝ} {M : ℕ} {p N : ℝ} {c : ℕ}
@@ -726,7 +749,7 @@ for `i = 1, 2`, then `δ₁ ≡ δ₂ (mod M)`.
 This is the content of the printed sentence — and consequently
 `δ₁ ≡ δ₂ (mod c)`.  Here (2.16) supplies `α_i ≡ δ̄_i`, so `α_i δ_i ≡ 1`.  The paper
 applies this with the modulus coming from (2.15)--(2.16); identifying that
-modulus with `c` is a separate obligation (see `diZeroFrequencyGcdObligation`). -/
+modulus with `c` is a separate step that is not formalised here. -/
 theorem diResiduePair_injective {M : ℕ} [NeZero M] {α₁ α₂ δ₁ δ₂ : ZMod M}
     (h₁ : α₁ * δ₁ = 1) (h₂ : α₂ * δ₂ = 1) (hα : α₁ = α₂) : δ₁ = δ₂ := by
   have h0 : α₁ * (δ₁ - δ₂) = 0 := by
@@ -745,14 +768,17 @@ theorem diResiduePair_injective {M : ℕ} [NeZero M] {α₁ α₂ δ₁ δ₂ : 
 
 Here `η` is DI's cutoff, which printed p. 256 makes vanish outside
 `(1/2, 3)`, so `η(t/N)` is supported in `[N/2, 3N]`; it is bounded by `1`, and
-the phase is `e(B√t)`. -/
+the phase is `e(B√t) = exp(2πi·B√t)`, which is what the integrand below
+carries.  The explicit constant `5N/2` is the length of `[N/2, 3N]`. -/
 theorem diTrivialEstimate_fhatA {N B : ℝ} (hN : 0 < N) (η : ℝ → ℝ)
     (hη : ∀ t, |η t| ≤ 1) :
     ‖∫ t in (N / 2)..(3 * N),
-        (η (t / N) : ℂ) * Complex.exp (Complex.I * ((B * Real.sqrt t : ℝ) : ℂ))‖ ≤
+        (η (t / N) : ℂ) *
+          Complex.exp (Complex.I * ((2 * Real.pi * B * Real.sqrt t : ℝ) : ℂ))‖ ≤
       5 * N / 2 := by
   have hpt : ∀ t ∈ Set.uIoc (N / 2) (3 * N),
-      ‖(η (t / N) : ℂ) * Complex.exp (Complex.I * ((B * Real.sqrt t : ℝ) : ℂ))‖ ≤ 1 := by
+      ‖(η (t / N) : ℂ) *
+          Complex.exp (Complex.I * ((2 * Real.pi * B * Real.sqrt t : ℝ) : ℂ))‖ ≤ 1 := by
     intro t _
     rw [norm_mul, Complex.norm_real, Complex.norm_exp_I_mul_ofReal, mul_one]
     exact hη (t / N)
@@ -766,10 +792,12 @@ theorem diTrivialEstimate_fhatA {N B : ℝ} (hN : 0 < N) (η : ℝ → ℝ)
 /-- Route step 6: the harmonic row sum
 `∑_{1 ≤ r ≤ R} gcd(r,c)/r ≤ τ(c)(1 + log R)`.
 
-This inequality is **not printed**.  It is the elementary route by which the
-printed estimate on p. 257,
-`∑_{m₁≠m₂} |b_{m₁}b_{m₂}| gcd(m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²`, is reached
-together with `diShiftedRowSum_le` and `diTwoSidedRowSum_le`. -/
+This inequality is **not printed**, and neither is the intermediate estimate it
+is used for.  Printed p. 257 states only the combined
+`≪ θ^{-1} c N^{1+ε} ‖b_N‖₂⁴`; the step
+`∑_{m₁≠m₂} |b_{m₁}b_{m₂}| gcd(m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²` is this
+module's own intermediate, reached together with `diShiftedRowSum_le` and
+`diTwoSidedRowSum_le`. -/
 theorem gcd_harmonic_row_sum_le {c R : ℕ} (hc : 1 ≤ c) :
     ∑ r ∈ Finset.Icc 1 R, (Nat.gcd r c : ℝ) / (r : ℝ) ≤
       (c.divisors.card : ℝ) * (1 + Real.log (R : ℝ)) := by
@@ -896,9 +924,12 @@ theorem gcd_harmonic_row_sum_le {c R : ℕ} (hc : 1 ≤ c) :
 /-- Route step 6, per-shift bound: for any shift `r`,
 `∑_m ‖b_m‖ ‖b_{m+r}‖ ≤ (1/2)(∑ ‖b_m‖² + ∑ ‖b_{m+r}‖²)`.
 
-Applied with `s` the dyadic index set, the second sum is again a dyadic
-coefficient energy, which is how the printed estimate
-`∑_{m₁≠m₂} |b_{m₁}b_{m₂}| gcd(m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²` is reached. -/
+Applied with `s` the dyadic index set, the second sum is the coefficient energy
+of the **shifted** block `{N + r < n ≤ 2N + r}`, not of the original dyadic
+block.  Reaching the module's intermediate
+`∑_{m₁≠m₂} |b_{m₁}b_{m₂}| gcd(m₁−m₂,c)/|m₁−m₂| ≪ N^ε ‖b_N‖₂²` therefore needs
+one further step, bounding `∑_r w(r) ∑_{m∈s} ‖b(m+r)‖²` by
+`‖b‖₂² ∑_r w(r)` after summing over `r`; that step is not formalised here. -/
 theorem diShiftedRowSum_le (s : Finset ℕ) (b : ℕ → ℂ) (r : ℕ) :
     ∑ m ∈ s, ‖b m‖ * ‖b (m + r)‖ ≤
       ((∑ m ∈ s, ‖b m‖ ^ 2) + (∑ m ∈ s, ‖b (m + r)‖ ^ 2)) / 2 := by
@@ -1109,9 +1140,10 @@ any theorem above.  They are stated as `Prop`s so that a later module can
 discharge them and then assemble (1.27).
 
 Both obligations are written with the paper's `e(x) = exp(2πi x)` convention,
-and both take the cutoff's support to be the `N`-**independent** interval
-`[diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]` of printed p. 256.  The
-integrand is `η(t/N)`, whose support is `[N/2, 3N]`. -/
+and both assume only `supp η ⊆ [diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]`,
+the `N`-**independent** interval of printed p. 256; the support is not required
+to be exactly that interval.  The integrand is `η(t/N)`, whose support is then
+contained in `[N/2, 3N]`. -/
 
 /-- **Open obligation O1** (printed pp. 256--257): Poisson summation for the
 smooth cutoff, in the exact convention of the paper,
@@ -1143,11 +1175,12 @@ def diPoissonSummationObligation : Prop :=
 /-- **Open obligation O2** (printed p. 257): the repeated integration-by-parts
 bound `f̂(u) ≪ N(|A − u|N)^{-p}` for `u ≠ A`.
 
-Here `ω` is the shifted frequency `A − u`; the hypotheses `1/c ≤ |ω|` and
-`|B| ≤ 2θ(√2 − 1)√N/c` are exactly the ones verified in
-`abs_sub_ge_inv_of_lattice` and `diB_derivative_le_paper`, and the positivity
-of the phase derivative on the whole support `t ≥ N/2` is
-`diPhaseDerivative_lower_bound`.
+Here `ω` is the shifted frequency `A − u`; `1/c ≤ |ω|` is what
+`abs_sub_ge_inv_of_lattice` proves, while `|B| ≤ 2θ(√2 − 1)√N/c` is a
+**hypothesis** consumed by `diB_derivative_le_paper`, not a conclusion of this
+module — it comes from `|√m₁ − √m₂| ≤ (√2 − 1)√N` for `N < m₁, m₂ ≤ 2N`, which
+is not formalised here.  The positivity of the phase derivative on the whole
+support `t ≥ N/2` is `diPhaseDerivative_lower_bound`.
 
 **Why `θ < (2 + √2)/2` and not the printed `θ < 2`.**  The printed line uses
 `√t > √N`, so its phase-derivative margin is `1 − (√2 − 1)θ`, positive for
@@ -1177,27 +1210,37 @@ def diIntegrationByPartsObligation : Prop :=
               ((ω * t + B * Real.sqrt t : ℝ) : ℂ))‖ ≤
           K * N * (|ω| * N) ^ (-(p : ℝ))
 
-/-- **Obligation O3** (printed p. 257): the zero-frequency bound
+/-- The **full unit-group** Ramanujan bound.  This is **not** the printed
+zero-frequency line of p. 257 and does **not** discharge it.
 
-`|∑_{δ₁} e((m₁ − m₂)δ₁/c)| = |S_aa(0, m₁ − m₂; c)| ≤ (m₁ − m₂, c)`.
-
-The unnormalized Ramanujan-sum bound is available upstream as
+The unnormalized bound is available upstream as
 `RamanujanGcdBound.toolkit_ramanujanSum_norm_le_gcd`
-(`‖ramanujanSum D k‖ ≤ gcd(|k|, D)`); the normalized
-`ramanujanSum_norm_div_totient_le` of `CongruenceVarianceCircleKit` is the
-weaker variant.  The obligation below is the arithmetic core of the printed
-bound and is discharged immediately after its statement.
+(`‖ramanujanSum D k‖ ≤ gcd(|k|, D)`), where `ramanujanSum D k` is the complete
+sum over `(ZMod D)ˣ`.
 
-The identification of the solution set of (2.15) modulo `c` with `(ZMod c)ˣ`,
-which is what turns the printed `δ₁`-sum into a complete Ramanujan sum, is
-**not** formalised here; it belongs to `DICuspKloostermanKit`. -/
-def diZeroFrequencyGcdObligation : Prop :=
+Printed p. 257 needs instead the **partial** sum over the solution set of
+(2.15)--(2.16), namely
+`|∑_{δ₁} e((m₁ − m₂)δ₁/c)| = |S_aa(0, m₁ − m₂; c)| ≦ (m₁ − m₂, c)`.  That set is
+generally a **proper subset** of `(ZMod c)ˣ`, so the statement below does not
+imply it.  Concrete witness: take `q = 12`, `w = 4`, `u = 1`, `γ = 1`.  Then
+`qOverW = 3`, `modulusOne = γ·qOverW = 3`, `gcdWQ = gcd(4, 3) = 1` and
+`modulusC = γq/gcdWQ = 12`; `δ₁ = 2` satisfies `Nat.Coprime 2 3`,
+`IsCoprime (1 + 1·2) 4` and the congruence of (2.15) modulo `gcdWQ = 1`, so
+`2 ∈ deltaSet`, yet `Nat.gcd 2 12 = 2 ≠ 1`.  The printed zero-frequency line
+therefore remains an **open** obligation of this module.  It is described here
+rather than stated as a `Prop` because its exact formalisation, including the
+sign of `m₁ − m₂` and the prefactor of (2.14), still needs its own audit against
+printed p. 257. -/
+def diUnitGroupRamanujanGcdObligation : Prop :=
   ∀ (c : ℕ) [NeZero c] (k : ℤ),
     ‖ramanujanSum c k‖ ≤ (Nat.gcd k.natAbs c : ℝ)
 
-/-- The zero-frequency obligation of printed p. 257 holds: it is exactly the
-upstream von Sterneck bound for the unit-group Ramanujan sum. -/
-theorem diZeroFrequencyGcdObligation_holds : diZeroFrequencyGcdObligation :=
+/-- The full unit-group Ramanujan bound holds: it is exactly the upstream von
+Sterneck bound.  This discharges `diUnitGroupRamanujanGcdObligation` only; see
+that declaration for why it does **not** discharge the printed p. 257
+zero-frequency line. -/
+theorem diUnitGroupRamanujanGcdObligation_holds :
+    diUnitGroupRamanujanGcdObligation :=
   fun c _ k => RamanujanGcdBound.toolkit_ramanujanSum_norm_le_gcd c k
 
 end DIProposition3Oscillatory

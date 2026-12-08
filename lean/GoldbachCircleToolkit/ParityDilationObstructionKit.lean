@@ -4,15 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
 import GoldbachCircleToolkit.ContinuousParsevalTrigKit
+import GoldbachCircleToolkit.CongruenceVarianceCircleKit
 
 /-!
 # ParityDilationObstructionKit
 
-Standalone pure-Mathlib structural identities and quantitative obstruction theorems
-for primitive even-vs-odd Dirichlet characters on `N = 2^k`, rank-1 multiplicative
-tensor dilation, Hecke transfer operators, `(q, n)`-dispersion, 2-index minor-arc
-migration, and two-sided prime-dilation cyclic bidiagonal determinants (reusing
-`eChar` from `GoldbachCircleToolkit.ContinuousParsevalTrigKit`):
+Standalone pure-Mathlib algebraic and combinatorial identities supporting the analysis of
+primitive even-vs-odd Dirichlet characters on `N = 2^k`, `H`-adic fiber alignment, Hecke
+transfer operators, `(q, n)`-dispersion, and two-sided prime-dilation cyclic bidiagonal
+determinants (reusing `eChar` from `GoldbachCircleToolkit.ContinuousParsevalTrigKit` and
+`modOrthogonality_sum` from `GoldbachCircleToolkit.CongruenceVarianceCircleKit`):
 
 ### Part I — Primitive Character Pairing & Exact `2^k` Goldbach Identities
 1. `chi4_parity_pairing_identity`: Exact pointwise pairing
@@ -20,34 +21,33 @@ migration, and two-sided prime-dilation cyclic bidiagonal determinants (reusing
 2. `sum_dirichlet_parity_norm_sq`, `pow2_window_mod_eq_exact_sum`, &
    `primitive_goldbach_identity_pow2`: Exact primitive-only character identity on
    `N = 2^k` (`k ≥ 3`) for weights supported on `(2^(k-2), 3 * 2^(k-2))`, cancelling
-   all imprimitive characters of conductor `d ≤ 2^(k-1)` identically.
+   all imprimitive characters lifted from `2^(k-1)` identically.
 3. `oscillatory_symmetric_window_nonneg` & `one_level_prime_sum_vanishes_on_quarter_window`:
-   Pointwise nonnegativity `W(u) * W(1 - u) = W(u)^2 ≥ 0` for symmetric oscillatory
-   windows and exact vanishing `W(u) * W(n * u) = 0` for all `n ≥ 3` on `(1/4, 3/4)`.
+   Pointwise nonnegativity `W(u) * W(1 - u) = W(u)^2 ≥ 0` for symmetric windows and the
+   support identity `W(u) * W(n * u) = 0` for all `n ≥ 3` when `W` vanishes outside `(1/4, 3/4)`.
 
 ### Part II — `H`-Adic Fiber Alignment & Hecke Transfer Operator
 4. `hadic_fiber_alignment_zmod`: Exact determinant congruence
    `p₂ * m * n - p₁ * r * s = (p₂ - p₁) * H` locking `s * (p₂ * m)⁻¹ = n * (p₁ * r)⁻¹`
    in `ZMod H`.
-5. `sum_eChar_div_eq_ite`, `hecke_transfer_prime_shift_identity`, &
-   `principal_mode_weighted_l2_contraction`: Exact transfer identity
-   `∑_{p*q ≤ N} f(N - p*q) e(α*q) = p⁻¹ ∑_{h < p} F((α + h)/p)` and weighted
-   Cauchy-Schwarz contraction on the principal (`h = 0`) mode.
+5. `hecke_transfer_prime_shift_identity` & `principal_mode_weighted_l2_contraction`:
+   Exact finite-sum transfer identity
+   `∑_{p*q ≤ N} f(N - p*q) e(α*q) = p⁻¹ ∑_{h < p} F((α + h)/p)` (derived from
+   `CongruenceVarianceCircleKit.modOrthogonality_sum`) and weighted Cauchy-Schwarz
+   inequality `‖V⁻¹ ∑ w_p g_p‖² ≤ V⁻¹ ∑ w_p ‖g_p‖²`.
 
-### Part III — Asymmetric `(q, n)`-Dispersion & 2-Index Indicator Migration
+### Part III — Asymmetric `(q, n)`-Dispersion & Divisor-Character Phase Lock
 6. `qn_dispersion_offdiag_identities`, `qn_dispersion_offdiag_empty_of_gt`, &
    `divisor_character_phase_lock`: Exact off-diagonal collapse `n ∣ (p₂ - p₁)`,
    `m₁ - m₂ = d * q`, `p₂ * m₁ - p₁ * m₂ = d * N`, vanishing for `K > Y`, and exact
    `f ∣ N` character phase lock `χ(m₁) * star(χ(m₂)) = χ(p₁) * star(χ(p₂))`.
-7. `indicator_support_minor_arc_migration`: Exact 2-index indicator `X_ind = 1_{q₁ = q₂}`
-   obstruction preserving `G_off` entrywise while bounding `|supp(X_ind)| ≤ |E_off|`.
 
-### Part IV — Two-Sided Prime Dilation Cyclic Bidiagonal Determinant & Vise
-8. `twosided_walk_step_congruence`, `det_cyclicBidiagMatrix`,
+### Part IV — Two-Sided Prime Dilation Cyclic Bidiagonal Determinant & Vise Exponent
+7. `twosided_walk_step_congruence`, `det_cyclicBidiagMatrix`,
    `cyclic_det_eq_zero_iff_prime_multiset_eq`, & `twosided_dilation_vise_exponent`:
    Exact 2-step multiplicative walk congruence, exact `2R × 2R` cyclic bidiagonal
    determinant `∏ x_i - ∏ y_i`, unique-factorization prime-multiset characterization,
-   and exact Alon-Boppana vise equivalence `(H / Y)^(1/(2R)) * Y^(1/2) ≤ Y ↔ (H / Y)^2 ≤ Y^(2R)`.
+   and exact real-exponent equivalence `(H / Y)^(1/(2R)) * Y^(1/2) ≤ Y ↔ (H / Y)^2 ≤ Y^(2R)`.
 
 Attribution: `@yxydw98` (Apache-2.0); assisted by Antigravity.
 -/
@@ -58,60 +58,17 @@ open GoldbachCircleToolkit.ContinuousParseval
 
 namespace GoldbachCircleToolkit.ParityDilationObstruction
 
-/-- Exact discrete orthogonality modulo a positive natural number `p`:
-`∑_{h < p} e(h * m / p) = p` if `p ∣ m` and `0` otherwise. -/
-lemma sum_eChar_div_eq_ite {p : ℕ} (hp : 0 < p) (m : ℤ) :
+/-- Discrete orthogonality modulo `p > 0` in `eChar` form, delegated directly to
+`GoldbachCircleToolkit.modOrthogonality_sum` via `eChar_eq_phase`. -/
+private lemma sum_eChar_div_eq_ite {p : ℕ} (hp : 0 < p) (m : ℤ) :
     (∑ h ∈ Finset.range p, eChar ((h : ℝ) * (m : ℝ) / (p : ℝ))) =
       if (p : ℤ) ∣ m then (p : ℂ) else 0 := by
-  have hpR : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
-  set ζ : ℂ := eChar ((m : ℝ) / (p : ℝ)) with hζ_def
-  have hpow : ∀ h : ℕ, eChar ((h : ℝ) * (m : ℝ) / (p : ℝ)) = ζ ^ h := by
-    intro h
-    induction h with
-    | zero => simp [eChar_zero]
-    | succ k ih =>
-      rw [pow_succ, ← ih, hζ_def, ← eChar_add]
-      congr 1
-      push_cast
-      ring
-  simp_rw [hpow]
-  by_cases hdvd : (p : ℤ) ∣ m
-  · simp only [hdvd, ↓reduceIte]
-    rcases hdvd with ⟨k, rfl⟩
-    have hζ1 : ζ = 1 := by
-      rw [hζ_def]
-      have hdiv : (((p : ℤ) * k : ℤ) : ℝ) / (p : ℝ) = (k : ℝ) := by
-        push_cast
-        exact mul_div_cancel_left₀ (k : ℝ) hpR
-      rw [hdiv, eChar_int]
-    simp [hζ1]
-  · simp only [hdvd, ↓reduceIte]
-    have hζ_ne : ζ ≠ 1 := by
-      intro h1
-      rw [hζ_def, eChar, Complex.exp_eq_one_iff] at h1
-      rcases h1 with ⟨k, hk⟩
-      have h2piI : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by
-        refine mul_ne_zero (mul_ne_zero (by norm_num) ?_) Complex.I_ne_zero
-        exact_mod_cast Real.pi_ne_zero
-      have hEqC : (((m : ℝ) / (p : ℝ) : ℝ) : ℂ) = (k : ℂ) := by
-        apply mul_left_cancel₀ h2piI
-        calc
-          (2 * (Real.pi : ℂ) * Complex.I) * (((m : ℝ) / (p : ℝ) : ℝ) : ℂ)
-              = (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := hk
-          _ = (2 * (Real.pi : ℂ) * Complex.I) * (k : ℂ) := by ring
-      have hEqR : (m : ℝ) / (p : ℝ) = (k : ℝ) := by exact_mod_cast hEqC
-      have hEqR' : (m : ℝ) = (p : ℝ) * (k : ℝ) := by
-        have := congrArg (fun t => t * (p : ℝ)) hEqR
-        rw [div_mul_cancel₀ _ hpR] at this
-        linarith
-      have hEqZ : m = (p : ℤ) * k := by exact_mod_cast hEqR'
-      exact hdvd ⟨k, hEqZ⟩
-    have hζp : ζ ^ p = 1 := by
-      rw [← hpow p]
-      have hdiv : (p : ℝ) * (m : ℝ) / (p : ℝ) = (m : ℝ) := mul_div_cancel_left₀ (m : ℝ) hpR
-      rw [hdiv, eChar_int]
-    have hgeom := geom_sum_eq hζ_ne p
-    rw [hgeom, hζp, sub_self, zero_div]
+  have hterm : ∀ h ∈ Finset.range p,
+      eChar ((h : ℝ) * (m : ℝ) / (p : ℝ)) =
+        GoldbachCircleToolkit.phase ((m : ℝ) * (h : ℝ) / (p : ℝ)) := fun h _ => by
+    rw [eChar_eq_phase, mul_comm (h : ℝ) (m : ℝ)]
+  rw [Finset.sum_congr rfl hterm]
+  exact GoldbachCircleToolkit.modOrthogonality_sum hp m
 
 /-! ## Section 1: Primitive Character Pairing & Exact `2^k` Goldbach Identity -/
 
@@ -505,10 +462,10 @@ theorem oscillatory_symmetric_window_nonneg (W : ℝ → ℝ) (hsym : ∀ u, W (
   rw [hsym u, ← sq]
   exact ⟨rfl, sq_nonneg _⟩
 
-/-- **Theorem 3b (Exact Zero-Error 1-Level Prime-Sum Vanishing)**:
+/-- **Theorem 3b (Quarter-Window Support Disjointness for Dilations `n ≥ 3`)**:
 If `W : ℝ → ℝ` vanishes outside `(1/4, 3/4)`, then for every natural number `n ≥ 3`
-and every `u : ℝ`, `W(u) * W(n * u) = 0` identically (so the prime sum in the
-1-level explicit formula vanishes with zero error for every primitive character mod `2^k`). -/
+and every `u : ℝ`, `W(u) * W(n * u) = 0` identically. (The analytic application to the
+1-level explicit formula is argued on paper in the companion note and not formalized here.) -/
 theorem one_level_prime_sum_vanishes_on_quarter_window (W : ℝ → ℝ)
     (hsupp : ∀ x, x ≤ (1 : ℝ) / 4 ∨ (3 : ℝ) / 4 ≤ x → W x = 0)
     {n : ℕ} (hn : 3 ≤ n) (u : ℝ) :
@@ -645,10 +602,10 @@ theorem hecke_transfer_prime_shift_identity (f : ℕ → ℂ) (N p : ℕ) (hp : 
     push_cast
     field_simp [hpR]
 
-/-- **Theorem 5b (Principal Mode Weighted Cauchy-Schwarz Contraction)**:
-With `V = ∑_{p ∈ P} 1 / p > 0`, the weighted average satisfies
-`‖V⁻¹ ∑_{p ∈ P} p⁻¹ g(p)‖² ≤ V⁻¹ ∑_{p ∈ P} p⁻¹ ‖g(p)‖²`, which eliminates the
-`Y`-loss on the principal (`χ₀` / `h = 0`) mode of `Φ_v`. -/
+/-- **Theorem 5b (Weighted Cauchy-Schwarz Contraction)**:
+With positive weights `w p > 0` and `V = ∑_{p ∈ P} w p > 0`, the weighted average satisfies
+`‖V⁻¹ ∑_{p ∈ P} w p · g(p)‖² ≤ V⁻¹ ∑_{p ∈ P} w p · ‖g(p)‖²`. (The analytic application
+to the principal mode of `Φ_v` is argued on paper in the companion note.) -/
 theorem principal_mode_weighted_l2_contraction {ι : Type*} (P : Finset ι)
     (w : ι → ℝ) (hw : ∀ p ∈ P, 0 < w p) (g : ι → ℂ)
     (hV : 0 < ∑ p ∈ P, w p) :
@@ -774,50 +731,7 @@ theorem divisor_character_phase_lock {f d N m₁ m₂ p₁ p₂ : ℤ}
     _ = χ p₁ * (χ m₂ * star (χ m₂)) * star (χ p₂) := by ring
     _ = χ p₁ * star (χ p₂) := by rw [hcs_m₂, mul_one]
 
-/-! ## Section 4: Exact `X_ind = 1_{q₁ = q₂}` Migration Theorem -/
-
-/-- **Theorem 7 (Stage 3B Killer Counterexample `X_ind(m₁, m₂) = 1_{q₁ = q₂}`)**:
-Given finite index sets `I_M, I_K, P_Y, I_Q` and target `H`, let `E_off` be the set of
-off-diagonal edge tuples `(p₁, p₂, m₁, m₂, n, s, q)` with `p₁ ≠ p₂`, `m₁*n + p₁*q = H`,
-and `m₂*s + p₂*q = H`, and define the 2-index indicator `X_ind(m₁, m₂) ∈ {0, 1}` to be `1`
-iff `(m₁, m₂)` occurs in some edge of `E_off`. Then:
-1. The weighted off-diagonal Gram matrix with `X_ind` equals the control matrix
-   (`X ≡ 1`) entrywise (hence has identical Frobenius trace `Tr(G_off^2)`), and
-2. The support size of `X_ind` in `I_M × I_M` is bounded by `|E_off|` (so for `K = H^κ`
-   with `κ < 1/2`, its density is `O(H^{2κ - 1} Y) ≪ 1`, crushing the decoupled
-   major-arc matrix `G_𝔐`). -/
-theorem indicator_support_minor_arc_migration
-    (I_M I_K P_Y I_Q : Finset ℕ) (H : ℕ) (w : ℂ) :
-    let E_off :=
-      ((((((P_Y ×ˢ P_Y) ×ˢ I_M) ×ˢ I_M) ×ˢ I_K) ×ˢ I_K) ×ˢ I_Q).filter
-        (fun e =>
-          let p₁ := e.1.1.1.1.1.1
-          let p₂ := e.1.1.1.1.1.2
-          let m₁ := e.1.1.1.1.2
-          let m₂ := e.1.1.1.2
-          let n := e.1.1.2
-          let s := e.1.2
-          let q := e.2
-          p₁ ≠ p₂ ∧ m₁ * n + p₁ * q = H ∧ m₂ * s + p₂ * q = H)
-    let suppX := E_off.image (fun e => (e.1.1.1.1.2, e.1.1.1.2))
-    let X_ind : ℕ × ℕ → ℂ := fun mm => if mm ∈ suppX then 1 else 0
-    (∀ n s : ℕ,
-      (∑ e ∈ E_off.filter (fun _e => _e.1.1.2 = n ∧ _e.1.2 = s),
-          X_ind (e.1.1.1.1.2, e.1.1.1.2) * w) =
-      (∑ _e ∈ E_off.filter (fun _e => _e.1.1.2 = n ∧ _e.1.2 = s), w)) ∧
-    suppX.card ≤ E_off.card := by
-  intro E_off suppX X_ind
-  constructor
-  · intro n s
-    refine Finset.sum_congr rfl ?_
-    intro e he
-    have heE : e ∈ E_off := (Finset.mem_filter.mp he).1
-    have hmem : (e.1.1.1.1.2, e.1.1.1.2) ∈ suppX :=
-      Finset.mem_image.mpr ⟨e, heE, rfl⟩
-    simp [X_ind, hmem]
-  · exact Finset.card_image_le
-
-/-! ## Section 5: Two-Sided Prime Dilation & Cyclic Bidiagonal Determinant -/
+/-! ## Section 4: Two-Sided Prime Dilation & Cyclic Bidiagonal Determinant -/
 
 /-- **Theorem 8a (Exact Two-Sided 2-Step Walk Congruence)**:
 For a 2-step walk `p₁ * u₁' + p₂ * q₁ = H`, `p₃ * u₂' + p₄ * q₁ = H` in the two-sided

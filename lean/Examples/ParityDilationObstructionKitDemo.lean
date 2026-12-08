@@ -11,8 +11,8 @@ open GoldbachCircleToolkit.ParityDilationObstruction
 
 namespace GoldbachCircleToolkitExamples
 
-/-- End-to-end demo combining the exact primitive-only Goldbach character identity on `N = 2^k`,
-the `χ ↔ χ·χ₄` pointwise pairing identity, and the 1-level quarter-window vanishing theorem. -/
+/-- End-to-end demo combining the exact primitive-only character identity on `N = 2^k`,
+the `χ ↔ χ·χ₄` pointwise pairing identity, and the quarter-window dilation support identity. -/
 theorem parityDilationPrimitiveCharDemo {k : ℕ} (hk : 3 ≤ k)
     (S : Finset ℕ) (hodd : ∀ n ∈ S, n % 2 = 1)
     (hwin : ∀ n ∈ S, 2 ^ (k - 2) < n ∧ n < 3 * 2 ^ (k - 2))
@@ -36,39 +36,25 @@ theorem parityDilationPrimitiveCharDemo {k : ℕ} (hk : 3 ≤ k)
    chi4_parity_pairing_identity S hodd (fun n => (w n : ℂ)) χ,
    one_level_prime_sum_vanishes_on_quarter_window W hsupp (le_refl 3) u⟩
 
-/-- End-to-end demo combining the exact Hecke transfer operator identity, `(q, n)`-dispersion
-off-diagonal collapse, and the 2-index indicator `X_ind = 1_{q₁ = q₂}` migration theorem. -/
-theorem parityDilationHeckeAndDispersionDemo
+/-- End-to-end demo combining the exact Hecke transfer operator identity, weighted
+Cauchy-Schwarz contraction, and the `(q, n)`-dispersion off-diagonal collapse identity. -/
+theorem parityDilationHeckeAndDispersionDemo {ι : Type*}
     (f : ℕ → ℂ) (N p : ℕ) (hp : 0 < p) (α : ℝ)
+    (P : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ P, 0 < w i) (g : ι → ℂ)
+    (hV : 0 < ∑ i ∈ P, w i)
     {m₁ m₂ n p₁ p₂ q Nz : ℤ} (hn : n ≠ 0) (hcop : IsCoprime n Nz)
-    (h1 : m₁ * n + p₁ * q = Nz) (h2 : m₂ * n + p₂ * q = Nz)
-    (I_M I_K P_Y I_Q : Finset ℕ) (H : ℕ) (w : ℂ) :
-    let E_off :=
-      ((((((P_Y ×ˢ P_Y) ×ˢ I_M) ×ˢ I_M) ×ˢ I_K) ×ˢ I_K) ×ˢ I_Q).filter
-        (fun e =>
-          let a₁ := e.1.1.1.1.1.1
-          let a₂ := e.1.1.1.1.1.2
-          let b₁ := e.1.1.1.1.2
-          let b₂ := e.1.1.1.2
-          let c₁ := e.1.1.2
-          let c₂ := e.1.2
-          let qv := e.2
-          a₁ ≠ a₂ ∧ b₁ * c₁ + a₁ * qv = H ∧ b₂ * c₂ + a₂ * qv = H)
-    let suppX := E_off.image (fun e => (e.1.1.1.1.2, e.1.1.1.2))
-    let X_ind : ℕ × ℕ → ℂ := fun mm => if mm ∈ suppX then 1 else 0
+    (h1 : m₁ * n + p₁ * q = Nz) (h2 : m₂ * n + p₂ * q = Nz) :
+    let V := ∑ i ∈ P, w i
     (∑ q₀ ∈ (Finset.range (N + 1)).filter (fun q₀ => p * q₀ ≤ N),
         f (N - p * q₀) * eChar (α * (q₀ : ℝ))) =
       ((p : ℂ)⁻¹) * ∑ h ∈ Finset.range p,
         (∑ u ∈ Finset.range (N + 1), f u * eChar (((α + (h : ℝ)) / (p : ℝ)) * ((N - u : ℕ) : ℝ))) ∧
-    (∃ d : ℤ, p₂ - p₁ = d * n ∧ m₁ - m₂ = d * q ∧ p₂ * m₁ - p₁ * m₂ = d * Nz) ∧
-    ((∀ n₀ s₀ : ℕ,
-        (∑ e ∈ E_off.filter (fun _e => _e.1.1.2 = n₀ ∧ _e.1.2 = s₀),
-            X_ind (e.1.1.1.1.2, e.1.1.1.2) * w) =
-        (∑ _e ∈ E_off.filter (fun _e => _e.1.1.2 = n₀ ∧ _e.1.2 = s₀), w)) ∧
-      suppX.card ≤ E_off.card) :=
+    ‖((V⁻¹ : ℝ) : ℂ) * ∑ i ∈ P, ((w i : ℝ) : ℂ) * g i‖ ^ 2 ≤
+      V⁻¹ * ∑ i ∈ P, w i * ‖g i‖ ^ 2 ∧
+    (∃ d : ℤ, p₂ - p₁ = d * n ∧ m₁ - m₂ = d * q ∧ p₂ * m₁ - p₁ * m₂ = d * Nz) :=
   ⟨hecke_transfer_prime_shift_identity f N p hp α,
-   qn_dispersion_offdiag_identities hn hcop h1 h2,
-   indicator_support_minor_arc_migration I_M I_K P_Y I_Q H w⟩
+   principal_mode_weighted_l2_contraction P w hw g hV,
+   qn_dispersion_offdiag_identities hn hcop h1 h2⟩
 
 /-- End-to-end demo combining the `2R × 2R` cyclic bidiagonal determinant theorem, the prime
 multiset zero-determinant characterization, and the two-sided prime-dilation vise exponent. -/

@@ -2,15 +2,15 @@
   "id": "ParityDilationObstructionKit",
   "kind": "lean",
   "stage": "harmonic",
-  "summary": "Pure-Mathlib primitive even-vs-odd Dirichlet character identities on N = 2^k, exact H-adic fiber alignment, Hecke transfer operator U_p identity and principal-mode L^2 contraction, asymmetric (q, n)-dispersion collapse and divisor-character phase lock, 2-index X_ind = 1_{q1 = q2} minor-arc migration, and 2R x 2R cyclic bidiagonal determinant / two-sided prime-dilation vise theorems.",
+  "summary": "Pure-Mathlib algebraic and combinatorial identities for primitive even-vs-odd Dirichlet characters on N = 2^k, exact H-adic fiber alignment, Hecke transfer operator U_p identity and weighted Cauchy-Schwarz inequality, asymmetric (q, n)-dispersion off-diagonal collapse and divisor-character phase lock, and 2R x 2R cyclic bidiagonal determinant / two-sided prime-dilation vise exponent equivalence.",
   "path": "lean/GoldbachCircleToolkit/ParityDilationObstructionKit.lean",
   "import": "GoldbachCircleToolkit.ParityDilationObstructionKit",
   "imports": [
     "Mathlib",
-    "GoldbachCircleToolkit.ContinuousParsevalTrigKit"
+    "GoldbachCircleToolkit.ContinuousParsevalTrigKit",
+    "GoldbachCircleToolkit.CongruenceVarianceCircleKit"
   ],
   "symbols": [
-    "GoldbachCircleToolkit.ParityDilationObstruction.sum_eChar_div_eq_ite",
     "GoldbachCircleToolkit.ParityDilationObstruction.chi4_parity_pairing_identity",
     "GoldbachCircleToolkit.ParityDilationObstruction.sum_dirichlet_parity_norm_sq",
     "GoldbachCircleToolkit.ParityDilationObstruction.pow2_window_mod_eq_exact_sum",
@@ -23,7 +23,6 @@
     "GoldbachCircleToolkit.ParityDilationObstruction.qn_dispersion_offdiag_identities",
     "GoldbachCircleToolkit.ParityDilationObstruction.qn_dispersion_offdiag_empty_of_gt",
     "GoldbachCircleToolkit.ParityDilationObstruction.divisor_character_phase_lock",
-    "GoldbachCircleToolkit.ParityDilationObstruction.indicator_support_minor_arc_migration",
     "GoldbachCircleToolkit.ParityDilationObstruction.twosided_walk_step_congruence",
     "GoldbachCircleToolkit.ParityDilationObstruction.det_cyclicBidiagMatrix",
     "GoldbachCircleToolkit.ParityDilationObstruction.cyclic_det_eq_zero_iff_prime_multiset_eq",

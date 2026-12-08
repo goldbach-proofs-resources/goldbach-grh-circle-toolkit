@@ -23,8 +23,8 @@ $$
 
 *Proof.* From $\langle \mathbf{1}_A, T\mathbf{1}_B \rangle \ge (1 - \delta)\alpha$, Parseval gives $(1 - \delta)\alpha \le \alpha\beta + \sum_{\xi \neq 0} \lambda(\xi)\widehat{\mathbf{1}_A}(\xi)\overline{\widehat{\mathbf{1}_B}(\xi)}$. Splitting into $\Lambda_\eta$ and $\Lambda_\eta^c$, the tail is bounded by $\eta\sqrt{\alpha\beta} = \frac{1-\delta-\beta}{2}\alpha$, and Cauchy–Schwarz on $\Lambda_\eta$ yields the claim. $\square$
 
-**Proposition 1.2 (Exponential Thinness of $\Lambda_\eta$, unconditional).**
-Truncating the binary expansion of $\xi \cdot 2^j / 2^K \pmod 1$ at $m = \lceil \log_2(4/\eta) \rceil$ bits and partitioning $j$ into $m$ residue classes modulo $m$ yields $m$ independent-summand groups. By Hoeffding's inequality and a union bound,
+**Proposition 1.2 (Exponential Thinness of $\Lambda_\eta$, proof sketch / claim).**
+Truncating the binary expansion of $\xi \cdot 2^j / 2^K \pmod 1$ at $m = \lceil \log_2(4/\eta) \rceil$ bits and partitioning $j$ into $m$ residue classes modulo $m$ yields $m$ independent-summand groups. By Hoeffding's inequality and a union bound (proof sketch),
 $$
 |\Lambda_\eta| \le 2^{(1 - c(\eta))K}, \qquad c(\eta) = \Omega\!\left(\frac{\eta^2}{\log(2/\eta)}\right) > 0.
 $$
@@ -36,7 +36,7 @@ Let $\Lambda_{\mathrm{high}}(y) := \frac{1}{H}\sum_{z \in [0, H)} \Lambda(y H + 
 $$
 \frac{1}{X} \int_0^X \left|\frac{\psi(x + H) - \psi(x)}{H} - 1\right|^2 dx \ll \frac{(\log X)^2}{H} \qquad (H \ge (\log X)^2).
 $$
-Hence $\operatorname{Var}_y(\Lambda_{\mathrm{high}}(y)) = \sum_{\xi \neq 0} |\widehat{\Lambda_{\mathrm{high}}}(\xi)|^2 \ll L^2 / H$.
+Decomposing the continuous integral by $x = yH + t$ ($t \in [0, H)$) and averaging over the shift $t$ (or embedding the aligned blocks $[yH, (y+1)H)$ into continuous short-interval averages via a discrete Plancherel / explicit-formula bound) passes from all starting points $x$ to the aligned-block variance $\operatorname{Var}_y(\Lambda_{\mathrm{high}}(y)) = \sum_{\xi \neq 0} |\widehat{\Lambda_{\mathrm{high}}}(\xi)|^2 \ll L^2 / H$.
 
 **Corollary 1.3 (RH Elimination of Pure High-Bit Sets, conditional on RH).**
 For **any** subset $W_0 \subset U_L$ depending only on the top $K$ bits (no $D$-invariance or low-complexity assumption required), as soon as the unexamined low-bit block has width $L - K \ge 3\log_2 L$ (i.e., $H \ge L^3$),
@@ -68,9 +68,9 @@ $$
 
 *Proof outline.* By orthogonality of Dirichlet characters $\chi \bmod Q$,
 $$
-V(X, H; Q) = \frac{1}{H^2} \sum_{\chi \bmod Q} \left(\frac{1}{X/H} \sum_{y=0}^{X/H - 1} |\Delta_H \psi(yH, \chi)|^2\right).
+V(X, H; Q) = \frac{1}{H^2} \sum_{\chi \bmod Q} \left(\frac{1}{X/H} \sum_{y=0}^{X/H - 1} \bigl|\Delta_H \psi(yH, \chi) - \mathbf{1}_{\chi = \chi_0} H\bigr|^2\right),
 $$
-Under GRH, the explicit formula and discrete Plancherel/Hilbert bound give $\frac{1}{X/H}\sum_y |\Delta_H \psi(yH, \chi)|^2 \ll H(\log(QX/H))^2 + (\log QX)^4$ for each $\chi \bmod Q$. Summing over all $\varphi(Q) = 2^{m-1}\varphi(q)$ characters, the factor $2^m$ cancels identically against $H = 2^{m+\Delta}$. $\square$
+where $\chi_0$ is the principal character modulo $Q$. Under GRH, the explicit formula and a discrete Plancherel/Hilbert bound directly on the aligned grid $yH$ (equivalently, passing from continuous Selberg-type averages over $x$ to aligned blocks $[yH, (y+1)H)$ via shift averaging $x = yH + t$) give $\frac{1}{X/H}\sum_y |\Delta_H \psi(yH, \chi) - \mathbf{1}_{\chi = \chi_0} H|^2 \ll H(\log(QX/H))^2 + (\log QX)^4$ for each $\chi \bmod Q$. Summing over all $\varphi(Q) = 2^{m-1}\varphi(q)$ characters, the factor $2^m$ cancels identically against $H = 2^{m+\Delta}$. $\square$
 
 **Lemma 2.2 (Monotone Upper-Envelope Lemma, conditional on GRH).**
 For any $W_0 \subset U_L$, block $I = [m, m + \Delta)$, and odd $q \ge 1$, define the cylindrical mod-$q$ upper envelope
@@ -102,7 +102,7 @@ where $\mathbb{E}_{U_L}[\tilde{\Lambda}^2] = \frac{L\ln 2}{2} + O(1)$ and $R_2(X
    V_{\mathrm{minor}}^{\mathrm{diag}}\bigl(\Lambda_\eta^{(\Delta)}\bigr) \ge \frac{L\ln 2}{2}\cdot 2^{-C\eta^2\Delta}(1 + o(1)),
    $$
    which diverges as $\Omega(L^{1 - 3C\eta^2})$ at $\Delta = \lceil 3\log_2 L \rceil$.
-2. **GRH short-block minor-arc barrier**: Even after enlarging $\Delta$ (with $2^\Delta \ll X^{1/2}$), pointwise GRH minor-arc bounds $|T(\alpha)| \ll X L^2 / \sqrt{Q}$ ($Q \le X^{1/2}$) give only $\mathbb{E}_{y,z}[|S(y, z; \xi)|^2] \ll \frac{X L^4}{Q \cdot 2^\Delta} \to +\infty$. Proving $\mathbb{E}_{y,z}[|S(y,z;\xi)|^2] = o(1)$ for $2^\Delta \ll X^{1/2}$ is logically equivalent to cancellation in short-shift prime-pair autocorrelations $R_2(X; h \cdot 2^m)$, beyond GRH.
+2. **GRH short-block minor-arc barrier (proof sketch / claim)**: Even after enlarging $\Delta$ (with $2^\Delta \ll X^{1/2}$), pointwise GRH minor-arc bounds $|T(\alpha)| \ll X L^2 / \sqrt{Q}$ ($Q \le X^{1/2}$) give only $\mathbb{E}_{y,z}[|S(y, z; \xi)|^2] \ll \frac{X L^4}{Q \cdot 2^\Delta} \to +\infty$. Proving $\mathbb{E}_{y,z}[|S(y,z;\xi)|^2] = o(1)$ for $2^\Delta \ll X^{1/2}$ is expected to be logically equivalent to cancellation in short-shift prime-pair autocorrelations $R_2(X; h \cdot 2^m)$, beyond GRH.
 
 ---
 
@@ -120,6 +120,7 @@ Let $L = 4M$ and write the $2M$ base-4 digit differences as
 $$
 d_t(x) := \epsilon_{2t}(x) - \epsilon_{2t+1}(x) \in \{-1, 0, +1\}, \qquad t = 0, 1, \dots, 2M - 1.
 $$
+*(Remark: since $x \in U_L$ is odd, $\epsilon_0(x) = 1$ is forced, so $d_0(x) = 1 - \epsilon_1(x) \in \{0, 1\}$; this single boundary digit does not affect any of the asymptotic estimates below.)*
 For a fixed-point-free involution $\pi$ on $\{0, \dots, 2M-1\}$ (either the symmetric pairing $\pi(t) = M + t \bmod 2M$ giving $F_{\mathrm{sym}}(x) = \sum_{t=0}^{M-1} d_t(x) d_{M+t}(x) \pmod{29}$, or a fixed pseudorandom involution $\pi$ crossing every macroscopic cut $\mu = \beta L$), define
 $$
 F_\pi(x) := \frac{1}{2}\sum_{t=0}^{2M-1} d_t(x)\, d_{\pi(t)}(x) \pmod{29},
@@ -128,18 +129,20 @@ $$
 W_0 := \{x \in U_L : F_\pi(x) \equiv 0 \pmod{29}\}, \qquad W := \{x \in U_L : F_\pi(x) \bmod 29 \in [-4, 4]\}.
 $$
 
-**Theorem 3.1 (Deterministic $D$-Invariance and Triple Escape, unconditional).**
-1. **Exception-free $D$-invariance and density**: Adding $2^k$ flips every complete interior base-4 pair $(1, 1) \mapsto (0, 0)$, preserving $d_t = 0$ identically regardless of $d_{\pi(t)}$. Only the start and end pairs of the carry chain can change ($|\Delta d| \le 2$ each), so $|F_\pi(x + 2^k) - F_\pi(x)| \le 4$ for **all** $x \in U_L$ and **all** $k \in [1, L - 1]$, giving $(W_0 + 2^k) \cap U_L \subset W$. Moreover, $\mu(W_0) = \frac{1}{29} + O(e^{-c_0 M})$ and $\mu(W) = \frac{9}{29} + O(e^{-c_0 M}) < \frac{1}{3}$.
-2. **Escape from Mauduit–Rivat (2010) and finite-automaton extensions**: For $s \not\equiv 0 \pmod{29}$, the $3 \times 3$ kernel $K_s(u, v) = e(\frac{s}{29}uv)$ ($u, v \in \{-1, 0, +1\}$) has full rank $3$, so $e(\frac{s}{29}F_\pi)$ has exact rank $3^{\Omega(L)}$ across every macroscopic cut $\mu = \beta L$ (with Frobenius relative approximation error $1 - o(1)$ for any rank $< 2^{cL}$).
-3. **Escape from GRH mod $2^m q$ short-interval variance**: Since $\gcd(29, 3) = 1$, for every active base-4 digit ($d_{\pi(t)} = \pm 1$) the single-digit factor $\frac{1}{4}(1 + e(3\alpha) + e(\alpha + \phi) + e(2\alpha - \phi))$ ($\phi = \pm s/29$) has modulus $\le 1 - c_{29} < 1$ uniformly in $\alpha \in \mathbb{R}/\mathbb{Z}$. Hence $W_0$ has full monotone upper envelope $\frac{q}{\varphi(q)}\mu(W_0^{+, I, q} \cap (\mathbb{Z}/q\mathbb{Z})^\times) = 1 - o(1)$ for every macroscopic block $\Delta = \alpha L$ and every odd $q = o(2^\Delta / L^2)$ (including Mersenne moduli $q = 2^{r'} - 1$).
-4. **Escape from fixed-order Gowers $U^d$ norms**: For every fixed $d \ge 2$, the $d$-fold carry chain forms a constant-state Markov chain and $\gcd(29, 3) = 1$ prevents local polynomial phase resonance, yielding $\| \mathbf{1}_{W_0} - \mu(W_0) \|_{U^d(U_L)} = O_d(2^{-c_d L})$.
+**Theorem 3.1 (Deterministic $D$-Invariance and Triple Escape).**
+1. **Exception-free $D$-invariance and density (unconditional)**: Adding $2^k$ flips every complete interior base-4 pair $(1, 1) \mapsto (0, 0)$, preserving $d_t = 0$ identically regardless of $d_{\pi(t)}$. Only the start and end pairs of the carry chain can change ($|\Delta d| \le 2$ each), so $|F_\pi(x + 2^k) - F_\pi(x)| \le 4$ for **all** $x \in U_L$ and **all** $k \in [1, L - 1]$, giving $(W_0 + 2^k) \cap U_L \subset W$. Moreover, $\mu(W_0) = \frac{1}{29} + O(e^{-c_0 M})$ and $\mu(W) = \frac{9}{29} + O(e^{-c_0 M}) < \frac{1}{3}$.
+2. **Escape from Mauduit–Rivat (2010) and finite-automaton extensions (proof sketch / claim)**: For $s \not\equiv 0 \pmod{29}$, the $3 \times 3$ kernel $K_s(u, v) = e(\frac{s}{29}uv)$ ($u, v \in \{-1, 0, +1\}$) has full rank $3$, so $e(\frac{s}{29}F_\pi)$ has exact rank $3^{\Omega(L)}$ across every macroscopic cut $\mu = \beta L$ (with Frobenius relative approximation error $1 - o(1)$ for any rank $< 2^{cL}$).
+3. **Escape from GRH mod $2^m q$ short-interval variance (proof sketch / claim)**: Since $\gcd(29, 3) = 1$, for every active base-4 digit ($d_{\pi(t)} = \pm 1$) the single-digit factor $\frac{1}{4}(1 + e(3\alpha) + e(\alpha + \phi) + e(2\alpha - \phi))$ ($\phi = \pm s/29$) has modulus $\le 1 - c_{29} < 1$ uniformly in $\alpha \in \mathbb{R}/\mathbb{Z}$. Hence $W_0$ has full monotone upper envelope $\frac{q}{\varphi(q)}\mu(W_0^{+, I, q} \cap (\mathbb{Z}/q\mathbb{Z})^\times) = 1 - o(1)$ for every macroscopic block $\Delta = \alpha L$ and every odd $q = o(2^\Delta / L^2)$ (including Mersenne moduli $q = 2^{r'} - 1$).
+4. **Escape from fixed-order Gowers $U^d$ norms (proof sketch / claim)**: For every fixed $d \ge 2$, the $d$-fold carry chain forms a constant-state Markov chain and $\gcd(29, 3) = 1$ prevents local polynomial phase resonance, yielding $\| \mathbf{1}_{W_0} - \mu(W_0) \|_{U^d(U_L)} = O_d(2^{-c_d L})$.
 
-| Criterion / Tool | $w(x) \le \frac{L}{2} - c\sqrt{L}$ | $w_{\mathrm{alt}}(x) \bmod 16$ | $F_\pi(x) \bmod 29$ |
+The table below compares $F_\pi(x) \bmod 29$ against the **Tier 1** ($w(x) \le \frac{L}{2} - c\sqrt{L}$, Hamming-weight low-tail set) and **Tier 2** ($w_{\mathrm{alt}}(x) \bmod 16$, alternating-digit-sum set) constructions introduced in [`docs/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
+
+| Criterion / Tool | Tier 1: $w(x) \le \frac{L}{2} - c\sqrt{L}$ (#418) | Tier 2: $w_{\mathrm{alt}}(x) \bmod 16$ (#418) | $F_\pi(x) \bmod 29$ |
 | :--- | :--- | :--- | :--- |
 | **GRH mod $2^m q$ variance** | Eliminated by $q = 2^{r'} - 1$ | Escapes | **Escapes** |
 | **Global Fourier / fixed $U^d$** | Eliminated by $U^2$ | Escapes | **Escapes** ($O_d(2^{-c_d L})$) |
 | **Mauduit–Rivat / finite automata** | Eliminated | Eliminated | **Escapes** (rank $3^{\Omega(L)}$) |
-| **Strict $D$-invariance ($\mu(W) < 1/3$)** | Holds | Holds ($5/16$) | **Exception-free ($9/29 < 1/3$)** |
+| **Strict $D$-invariance ($\mu(W) < 1/3$)** | Asymptotic ($L \to \infty$); fails at some finite $K$ (e.g. $K = 21$) | Holds ($5/16$) | **Exception-free ($9/29 < 1/3$)** |
 
 ---
 
@@ -157,7 +160,11 @@ Let $E(S) := \widehat{\mathbf{1}_B}(S)^2 / \mu(B)^2 \ge 0$ ($E(\emptyset) = 1$).
 **Proposition 4.1 (Second-Order / SDP Spectral Escape No-Go, unconditional).**
 For every $\lambda_0 > 3 - 1/c \approx 2.6534$ and all sufficiently large $L$, there exists a nonnegative $S_L$-invariant spectral measure $E(S) \ge 0$ satisfying (i)–(iii) with **100% of its nonzero-frequency energy supported on $|\lambda(S)| = \sqrt{2c/L} + O(L^{-1}) = o(1)$**.
 
-*Proof.* Set $k_0 := \lfloor L/2 + \sqrt{cL/2} \rfloor$ and place total mass $L/c - 1$ uniformly on $\{S \subseteq [L] : |S| = k_0\}$. Then $\lambda(k_0) = -\sqrt{2c/L} + O(L^{-1})$, $\sum_{S \neq \emptyset} \lambda(S)^2 E(S) = 2 + O(L^{-1/2})$, and by $S_L$-invariance every pair satisfies
+*Proof.* Set $k_0 := \lceil L/2 + \sqrt{cL/2} \rceil + 1$ and place total mass $L/c - 1$ uniformly on $\{S \subseteq [L] : |S| = k_0\}$. Then $|\lambda(k_0)| = (2k_0 - L)/L \ge \sqrt{2c/L} + 2/L$ with $\lambda(k_0) = -\sqrt{2c/L} + O(L^{-1})$, so $\lambda(k_0)^2 \ge \frac{2c}{L} + \frac{4\sqrt{2c}}{L^{3/2}}$ and
+$$
+\sum_{S \neq \emptyset} \lambda(S)^2 E(S) = \left(\frac{L}{c} - 1\right)\lambda(k_0)^2 \ge 2 + \frac{4\sqrt{2}}{\sqrt{cL}} - O(L^{-1}) > 2
+$$
+for all sufficiently large $L$, so constraint (ii) holds strictly with margin $\Omega(L^{-1/2})$. By $S_L$-invariance, every pair satisfies
 $$
 \rho(e_i + e_j) = \overline{\rho} = 1 + \left(\frac{L}{c} - 1\right)\frac{L\lambda(k_0)^2 - 1}{L - 1} = 3 - \frac{1}{c} + O(L^{-1/2}) \approx 2.6534 < \lambda_0. \qquad \square
 $$
@@ -180,7 +187,7 @@ Let $W = \{p + 2^k : p \text{ prime},\ k \ge 1\}$ and $r(m) = \#\{(p, k) : p + 2
 $$
 \#\{p \le X : p, p + h \text{ prime}\} \le \lambda\,\mathfrak{S}(h)\frac{X}{(\ln X)^2}(1 + o(1)), \qquad \mathfrak{S}(h) = 2C_2 \prod_{\substack{p > 2 \\ p \mid h}} \frac{p - 1}{p - 2},
 $$
-where $C_2 = \prod_{p > 2}(1 - (p - 1)^{-2}) \approx 0.6601618$ ($\lambda = 1$: Hardy–Littlewood; $\lambda = 4$: Selberg sieve; $\lambda = 3.2$: Pascadi 2025, `arXiv:2505.00653`).
+where $C_2 = \prod_{p > 2}(1 - (p - 1)^{-2}) \approx 0.6601618$ ($\lambda = 1$: Hardy–Littlewood; $\lambda = 4$: Selberg sieve; $\lambda \approx 3.3996$: Wu 2004 twin-prime bound; $\lambda = 3.2$: Pascadi 2025, `arXiv:2505.00653`, Theorem 1.3 / Corollary 1.4, where exponent of distribution $\theta = 5/8$ gives $\lambda = 2/\theta = 3.2$; $\lambda = 3.3464$: large-shift distribution level $\theta = 153/256$, giving $\lambda = 2/(153/256) = 512/153 \approx 3.3464$).
 
 ### 5.1 Local Residue-Class Cauchy–Schwarz Formula
 
@@ -202,7 +209,7 @@ $$
 $$
 and even if the diagonal term $E_1(r)$ is omitted, $\lim_{q \to \infty} D_{\mathrm{no\text{-}diag}}(q; \lambda) \le \frac{1}{\lambda}$.
 
-Consequently, crossing $d_{\mathrm{odd}}(W) > 1/3$ via local odd-modulus weighted Cauchy–Schwarz **necessarily requires** $\lambda < 3 - \frac{\ln 2}{2} \approx \mathbf{2.6534}$ (or $\lambda < 3$ even without the diagonal term).
+Consequently, **in the limit $q \to \infty$**, crossing $d_{\mathrm{odd}}(W) > 1/3$ via local odd-modulus weighted Cauchy–Schwarz **necessarily requires** $\lambda < 3 - \frac{\ln 2}{2} \approx \mathbf{2.6534}$ (or $\lambda < 3$ even without the diagonal term)—deriving the $\lambda < 2.6534$ threshold referenced in [`docs/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
 
 ### 5.3 Numerical Verification Table (Python Sieve Verification)
 

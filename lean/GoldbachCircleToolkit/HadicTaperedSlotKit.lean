@@ -8,8 +8,9 @@ import Mathlib
 # H-Adic Tapered Dummy-Slot Optimization & Prime-Band Threshold Kit
 
 Pure-Mathlib Lean 4.36.0 formalization of the exact optimization laws, impossibility walls,
-and unequal / AM-GM tapered dummy-prime slot theorems for multi-band `H`-adic fiber
-contraction engines (Lichtman / LWW Goldbach-Chowla framework):
+and unequal / AM-GM tapered dummy-prime slot theorems for a multi-band `H`-adic fiber
+contraction parameter model (inspired by determinant/prime-predecessor methods for binary
+Chowla and shifted-prime sums):
 
 1. **Part I — Unconditional `k = 1` Contraction Impossibility**:
    - `exp_ge_e_mul_self`: `e · u ≤ exp u` for all `u : ℝ`.

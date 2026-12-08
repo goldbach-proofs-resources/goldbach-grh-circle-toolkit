@@ -61,7 +61,7 @@ theorem bender_two {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2) (f : Polynomial (ZMo
     ∃ g h : Polynomial (ZMod q), g.Monic ∧ Irreducible g ∧ g.natDegree = 2 ∧
       h.Monic ∧ Irreducible h ∧ h.natDegree = 1 ∧ f = g + h := by
   have hqpos : 0 < q := (Fact.out : q.Prime).pos
-  haveI : NeZero q := ⟨hqpos.ne'⟩
+  have : NeZero q := ⟨hqpos.ne'⟩
   have hchar : ringChar (ZMod q) ≠ 2 := by
     rw [ZMod.ringChar_zmod_n]
     exact hq2
@@ -120,7 +120,7 @@ theorem bender_two {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2) (f : Polynomial (ZMo
       have hk1 : k ≠ 1 := by omega
       have hk1' : ¬ (1 = k) := by omega
       have hk2 : k ≠ 2 := by omega
-      simp [hk0, hk1, hk1', hk2]
+      simp [hk0, hk1', hk2]
 
 end BenderN2
 
@@ -135,7 +135,7 @@ theorem bender_two_statement :
           h.Monic ∧ Irreducible h ∧ h.natDegree = 1 ∧ f = g + h := by
   refine ⟨0, ?_⟩
   intro q _hQ hq hq2 f hf hdeg
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   exact bender_two hq2 f hf hdeg
 
 end BenderN2
@@ -177,7 +177,7 @@ theorem cubic_irreducible_of_no_root (a B Cc : ZMod q)
   · intro x hx
     exact h x hx
 
-theorem quadratic_irreducible_of_discrim_nonsquare (hq2 : q ≠ 2) (bB cc : ZMod q)
+theorem quadratic_irreducible_of_discrim_nonsquare (_hq2 : q ≠ 2) (bB cc : ZMod q)
     (hns : ¬ IsSquare (bB ^ 2 - 4 * cc)) :
     Irreducible (X^2 + C bB * X + C cc : (ZMod q)[X]) := by
   apply irreducible_of_degree_le_three_of_not_isRoot
@@ -353,7 +353,7 @@ theorem exists_beta (hq : 11 ≤ q) (h3 : 3 ∣ q - 1) (K : ZMod q) :
     have hv0 : v ≠ 0 := by
       intro h0
       rw [h0] at hv
-      simp only [Nat.cast_zero, zero_pow (by norm_num : 3 ≠ 0)] at hv
+      simp only [zero_pow (by norm_num : 3 ≠ 0)] at hv
       exact Units.ne_zero u hv.symm
     refine ⟨(isUnit_iff_ne_zero.mpr hv0).unit, ?_⟩
     apply Units.ext
@@ -372,7 +372,7 @@ theorem exists_beta (hq : 11 ≤ q) (h3 : 3 ∣ q - 1) (K : ZMod q) :
     have hw0 : w ≠ 0 := by
       intro h0
       rw [h0] at hw
-      simp only [Nat.cast_zero, zero_pow (by norm_num : 2 ≠ 0)] at hw
+      simp only [zero_pow (by norm_num : 2 ≠ 0)] at hw
       have hu0 : (u : ZMod q) = 0 := by rw [← hβ, hw]
       exact Units.ne_zero u hu0
     refine ⟨(isUnit_iff_ne_zero.mpr hw0).unit, ?_⟩

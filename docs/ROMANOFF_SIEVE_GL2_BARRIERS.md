@@ -77,13 +77,15 @@ $$
 | Level $\theta$ | Reference / Hypothesis | Pure linear sieve $2/\theta$ | Total $P_3(x^{\theta/3})$ density | Optimistic $2/\theta - P_3(x^{\theta/3})$ | Selberg parity bound $2(1 + P_3(x^{\theta/3}))$ | Realistic Chen switching $\lambda$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | $1/2 = 0.50000$ | Bombieri–Vinogradov | $4.00000$ | $0.68368$ | $3.31632$ | $3.36736$ | $3.91045$ (Wu 2004) |
-| $4/7 \approx 0.57143$ | BFI (1986) | $3.50000$ | $0.47513$ | $3.02487$ | $2.95026$ | $3.39951$ (Wu 2004) |
-| $66/107 \approx 0.61682$ | Lichtman (2023) | $3.24242$ | $0.36879$ | $2.87363$ | $2.73758$ | $\approx 3.13$ (std. WF) |
-| **$5/8 = 0.62500$** | **Pascadi (2025)** | **$3.20000$** | **$0.35150$** | **$2.84850$** | **$2.70300$** | **$\approx 3.09\text{--}3.10$** |
-| $2/3 \approx 0.66667$ | Hypothetical $\theta = 2/3$ | $3.00000$ | $0.27147$ | $2.72853$ | $2.54294$ | $\approx 2.89$ |
-| $0.70000$ | Hypothetical $\theta = 0.70$ | $2.85714$ | $0.21639$ | $2.64075$ | $2.43278$ | $\approx 2.75$ |
-| $3/4 = 0.75000$ | Hypothetical $\theta = 3/4$ | $2.66667$ | $0.14722$ | $2.51945$ | $2.29444$ | $\approx 2.57$ |
-| $1.00000$ | Elliott–Halberstam | $2.00000$ | $0.00000$ | $2.00000$ | $2.00000$ | $2.00000$ |
+| $4/7 \approx 0.57143$* | BFI (1986) | $3.50000$ | $0.47513$ | $3.02487$ | $2.95026$ | $3.3996$ (Wu 2004, Thm. 3; unrounded $3.39951$) |
+| $66/107 \approx 0.61682$* | Lichtman (2023) | $3.24242$ | $0.36879$ | $2.87363$ | $2.73758$ | $\approx 3.13$ (std. WF) |
+| **$5/8 = 0.62500$*** | **Pascadi (2025)** | **$3.20000$** | **$0.35150$** | **$2.84850$** | **$2.70300$** | **$\approx 3.09\text{--}3.10$** |
+| $2/3 \approx 0.66667$* | Hypothetical $\theta = 2/3$ | $3.00000$ | $0.27147$ | $2.72853$ | $2.54294$ | $\approx 2.89$ |
+| $0.70000$* | Hypothetical $\theta = 0.70$ | $2.85714$ | $0.21639$ | $2.64075$ | $2.43278$ | $\approx 2.75$ |
+| $3/4 = 0.75000$* | Hypothetical $\theta = 3/4$ | $2.66667$ | $0.14722$ | $2.51945$ | $2.29444$ | $\approx 2.57$ |
+| $1.00000$* | Elliott–Halberstam | $2.00000$ | $0.00000$ | $2.00000$ | $2.00000$ | $2.00000$ |
+
+> *Note on shift uniformity*: Rows with $\theta \ge 4/7$ apply to a **fixed shift $h$** (or under a hypothetical uniform level-$\theta$ distribution across moving shifts $h$); in particular, the BFI $\theta = 4/7$ Chen-switching constant $3.3996$ (Wu 2004, Theorem 3; unrounded $3.39951$) is for fixed $h$.
 
 ### Rigorous Lower Bounds at $\theta = 5/8$
 
@@ -120,7 +122,7 @@ The required saving over the trivial bound $M^2 Q_2^2$ is $\mathcal{S}_{\mathrm{
   Q_1^{3/2} Q_2^2 \ll M N = x \iff 2\theta - \frac{1}{2} t_1 \le 1 \iff \theta \le \frac{1}{2} + \frac{1}{4} t_1.
   $$
   At the balanced Type II point $M = N = x^{1/2}$, the diagonal constraint $Q_1 \le M$ forces $t_1 \le 1/2$, locking $\theta \le 5/8$.
-- **Invariance under $k$-tuply well-factorable weights ($k \ge 4$, $k = \infty$)**: In $\mathrm{GL}_2$ Kuznetsov / Deshouillers–Iwaniec spectral large sieve, the modulus $q$ has only 3 structural slots ($Q_1, Q_2, Q_3$), and at the $\theta = 5/8$ boundary point ($Q_1 = x^{3/8}, Q_2 = x^{1/4}$), $Q_3 = 1$ is already unused. Thus upgrading to arbitrary $k$-tuply well-factorable weights or smooth moduli ($k = \infty$, cf. Pascadi 2025 Theorem 7.1) leaves $\theta = 5/8$ completely unchanged.
+- **Invariance under $k$-tuply well-factorable weights ($k \ge 4$, $k = \infty$)**: In $\mathrm{GL}_2$ Kuznetsov / Deshouillers–Iwaniec spectral large sieve, the modulus $q$ has only 3 structural slots ($Q_1, Q_2, Q_3$), and at the $\theta = 5/8$ boundary point ($Q_1 = x^{3/8}, Q_2 = x^{1/4}$), $Q_3 = 1$ is already unused. Thus upgrading to arbitrary $k$-tuply well-factorable weights or smooth moduli ($k = \infty$, cf. Pascadi 2025, Theorem 1.3(i) for primes with triply-well-factorable weights and Theorem 7.1 for smooth numbers to smooth moduli) leaves $\theta = 5/8$ completely unchanged.
 - **Invariance under Selberg's eigenvalue conjecture**: In Pascadi (2025), exceptional Maass eigenvalue losses cancel identically in $Q < x^{(5 - 5\theta_f)/(8 - 8\theta_f)} = x^{5/8}$, so setting $\theta_f = 0$ yields zero improvement.
 
 ### 2. The Exact $\mathrm{GL}_2$ Conductor Lock-In Inequality

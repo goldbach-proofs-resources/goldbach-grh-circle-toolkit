@@ -1,0 +1,27 @@
+{
+  "id": "DIWeilBranchKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "DI (2.18) 局部 Weil 分支的缺口盘点与部分补全：仅在 k = 1、p ≤ 7 时证明分支 1 与分支 2 的局部 prime-power Weil 界，并在任意模数下证明分支 3；不证明 DI (2.18) 或 (1.25) 本身",
+  "path": "lean/GoldbachCircleToolkit/DIWeilBranchKit.lean",
+  "symbols": [
+    "cuspWeilMajorantLocal",
+    "cuspWeilMajorantLocal_comm",
+    "cuspWeilMajorantLocal_zero_zero",
+    "norm_kloostermanSum_le_two_mul_sqrt_of_prime_le_seven",
+    "norm_kloostermanSum_le_cuspWeilMajorantLocal_prime",
+    "norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_prime",
+    "norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_prime",
+    "norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_w_zero",
+    "norm_localCuspSum_le_cuspWeilMajorantLocal_of_coprime_modulusOne_zero"
+  ],
+  "references": [
+    "docs/attribution.d/DIWeilBranchKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIWeilBranchKit",
+  "imports": [
+    "GoldbachCircleToolkit.DICuspKloostermanKit",
+    "GoldbachCircleToolkit.KloostermanDispersionKit",
+    "Mathlib"
+  ]
+}

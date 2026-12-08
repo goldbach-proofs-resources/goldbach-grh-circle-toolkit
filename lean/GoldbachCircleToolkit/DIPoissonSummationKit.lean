@@ -13,9 +13,9 @@ pages 256--257 as the unproved `Prop` `diPoissonSummationObligation`:
 This module discharges it.  No new analysis is needed: Mathlib already has
 Poisson summation for Schwartz functions (`SchwartzMap.tsum_eq_tsum_fourier`),
 and its Fourier transform uses the *minus* convention
-`𝓕 f w = ∫ v, 𝐞(-⟪v, w⟫) • f v` (`Real.fourier_eq'`), which is exactly the
-convention of the paper.  So the obligation reduces to showing that the
-integrand is a Schwartz function.
+`𝓕 f w = ∫ v, exp(-2 * π * ⟪v, w⟫ * I) • f v` (`Real.fourier_eq'`, the form
+actually used below), which is exactly the convention of the paper.  So the
+obligation reduces to showing that the integrand is a Schwartz function.
 
 Two facts make that immediate:
 
@@ -232,8 +232,8 @@ functions, whose Fourier transform uses the paper's minus convention.
 The two `Summable` hypotheses of the obligation are not used: Mathlib's
 `SchwartzMap.tsum_eq_tsum_fourier` is an unconditional identity of `tsum`s, so
 the equality proved here is slightly stronger than the obligation asks for.
-The bound `|η t| ≤ 1` is not used either; only the support hypothesis and
-`C^∞` smoothness of `η` enter. -/
+The bound `|η t| ≤ 1` is not used either; only `0 < N`, the support
+hypothesis and `C^∞` smoothness of `η` enter. -/
 theorem diPoissonSummationObligation_holds : diPoissonSummationObligation := by
   intro N A B η hN _hbound hsupp hη _hs1 _hs2
   have hF : ∀ t, diPoissonSchwartz N A B η hN hsupp hη t =

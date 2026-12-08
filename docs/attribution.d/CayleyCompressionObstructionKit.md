@@ -1,0 +1,12 @@
+# Attribution for `CayleyCompressionObstructionKit`
+
+- **Contributor and license.** `@yxydw98`, Apache-2.0.
+- **Nature.** Original standalone pure-Mathlib Lean 4.36.0 module (zero external axioms, strictly `[propext, Classical.choice, Quot.sound]`), importing `Mathlib` only.
+- **Files.**
+  - Module: [CayleyCompressionObstructionKit.lean](../../lean/GoldbachCircleToolkit/CayleyCompressionObstructionKit.lean)
+  - Demo: [CayleyCompressionObstructionKitDemo.lean](../../lean/Examples/CayleyCompressionObstructionKitDemo.lean)
+  - Accompanying spectral & Fourier obstruction note: [2026-12-08-cayley-compression-nonmoment-barriers.md](../attempts/2026-12-08-cayley-compression-nonmoment-barriers.md)
+- **Mathematical context & references.**
+  - Part I (`mod_eq_exact_sum_of_lt_two_mul`, `prime_diag_impossible_of_not_dvd`, `exact_compression_identity_on_interval`, `cayley_offdiag_dirichlet_unification`, `compressed_quadratic_form_dirichlet_unification`): exact no-wrap compression identity `T_{Y,Y} = P_I M_tilde^{mod H} P_I = P_I M_tilde^{off, mod H} P_I` on `I = [1, H / Y_hi)` and exact character-sum unification of two-sided prime-dilation quadratic forms with `χ(-1)`-signed Dirichlet character sums.
+  - Part II (`prime_ratio_injOn_offDiag`, `prime_ratio_disjoint_triangle`, `triangle_cayley_vanishes_on_interval`, `cayley_dual_parseval_wall`): for `4 Y^2 <= H`, injectivity of prime ratios `-(p_1 * p_2^{-1}) mod H` on `P_Y.offDiag`, 100% disjointness from triangle ratios `-(r_1 * r_2^{-1})` (`r_1 + r_2 <= 2 Y`) whose Cayley symbols vanish on `I x I`, and the exact Parseval dual obstruction lower bound `>= P(P-1) / V^4 * (1 - P(P-1)/phi(H))^2` against every triangle-supported dual majorant.
+  - Part III (`prime_prod_eq_iff_multiset_eq`, `primeCollisionCard`, `upf_moment_card_exact_1_2_3_4`, `dirichlet_centered_fourth_moment_exact`, `sum_sq_cube_le_sum_sq_mul_sum_pow_four`, `offdiag_psd_split_holder_wall`, `full_even_odd_psd_trace_exact`, `dirichlet_fourier_l1_ge_pointwise`): exact unique-prime-factorization collision polynomials `C_1, C_2, C_3, C_4`, exact 8th and centered 4th Dirichlet moments `<= 9 P^4 phi(H)` with zero error term for `16 Y^4 <= H`, elementary Holder `(sum a^2)^3 <= (sum a)^2 (sum a^4)` forcing both off-diagonal PSD halves `P_I D_+ P_I` and `P_I D_- P_I` to have trace average `>= (1/6 - o(1)) P / V^2`, exact full even/odd PSD trace `P / (2 V^2)`, and the multiplicative Fourier `l^1` majorant obstruction `||g(x)|| <= ||g_hat||_1`.

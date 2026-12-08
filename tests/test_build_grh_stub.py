@@ -70,7 +70,7 @@ class BuildGrhStubTest(unittest.TestCase):
         self.assertEqual(len(self.runs), len(build_grh_stub.STUB_MODULES))
         for cmd, _, cwd in self.runs:
             self.assertIn("-o", cmd)
-            self.assertEqual(cwd, self.repo / "lean")
+            self.assertEqual(cwd, self.repo.resolve() / "lean")
         self.assertIn("NEVER commit or submit", out)
 
     def test_lean_path_starts_with_output_directory(self):

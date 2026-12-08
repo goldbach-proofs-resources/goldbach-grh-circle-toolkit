@@ -1,0 +1,24 @@
+{
+  "id": "PowerSumCollisionBarrierKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Quantitative negative result for additive energies of cubes and fourth powers: two explicit families of triples with equal power sums, each realising Theta(M) distinct defects, so a fixed-defect slice bound cannot be summed over few defects.",
+  "path": "lean/GoldbachCircleToolkit/PowerSumCollisionBarrierKit.lean",
+  "import": "GoldbachCircleToolkit.PowerSumCollisionBarrierKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.cubic_defect_set",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.quartic_defect_set",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.cub_eq_cube_int",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.quartic_eq_four_int",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.cub_disj",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.cubic_large_defect_set",
+    "GoldbachCircleToolkit.PowerSumCollisionBarrier.quartic_large_defect_set"
+  ],
+  "references": [
+    "lean/Examples/PowerSumCollisionBarrierKitDemo.lean",
+    "docs/attribution.d/PowerSumCollisionBarrierKit.md"
+  ]
+}

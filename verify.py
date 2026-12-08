@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import io
 import os
 import re
 import subprocess
@@ -167,7 +168,17 @@ def discover_ordered_modules(lean_root: Path) -> list[tuple[str, Path]]:
     return mods
 
 
+def _configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main() -> int:
+    _configure_utf8_stdio()
     here = Path(__file__).resolve().parent
     default_project = here.parent.parent / "lean"
     ap = argparse.ArgumentParser(description="Verify all GoldbachCircleToolkit modules and Examples with strict axiom audit")
@@ -225,6 +236,8 @@ def main() -> int:
         cwd=project_dir,
         env=env,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     ).strip()
 
     with contextlib.ExitStack() as stack:
@@ -249,6 +262,8 @@ def main() -> int:
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             if res.stdout:
                 print(res.stdout, end="")
@@ -273,6 +288,8 @@ def main() -> int:
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             if co_res.returncode != 0:
                 if co_res.stdout:
@@ -294,6 +311,8 @@ def main() -> int:
             env=audit_env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
         found_map: dict[str, tuple[str, str, set[str]]] = {}

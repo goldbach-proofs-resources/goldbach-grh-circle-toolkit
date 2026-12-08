@@ -1,0 +1,20 @@
+{
+  "id": "LayeredCollisionTransferKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Cauchy-Schwarz layer reduction: if every layer carries at most Ssup distinct values of a second weight, the square of the pair count is at most #layers * Ssup times the slice energy, with a cleaned corollary that uses images and avoids any index-cardinality factor.",
+  "path": "lean/GoldbachCircleToolkit/LayeredCollisionTransferKit.lean",
+  "import": "GoldbachCircleToolkit.LayeredCollisionTransferKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.LayeredCollisionTransfer.layer_energy",
+    "GoldbachCircleToolkit.LayeredCollisionTransfer.layer_reduction",
+    "GoldbachCircleToolkit.LayeredCollisionTransfer.layer_reduction_clean"
+  ],
+  "references": [
+    "lean/Examples/LayeredCollisionTransferKitDemo.lean",
+    "docs/attribution.d/LayeredCollisionTransferKit.md"
+  ]
+}

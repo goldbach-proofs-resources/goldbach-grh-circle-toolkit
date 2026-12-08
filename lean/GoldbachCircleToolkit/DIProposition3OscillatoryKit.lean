@@ -1140,9 +1140,14 @@ any theorem above.  They are stated as `Prop`s so that a later module can
 discharge them and then assemble (1.27).
 
 Both obligations are written with the paper's `e(x) = exp(2πi x)` convention,
-and both assume only `supp η ⊆ [diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]`,
-the `N`-**independent** interval of printed p. 256; the support is not required
-to be exactly that interval.  The integrand is `η(t/N)`, whose support is then
+and both assume `supp η ⊆ [diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]`,
+the `N`-**independent** interval of printed p. 256 (the support is not required
+to be exactly that interval), together with `ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η`,
+i.e. `η` is `C^∞` (this is what the scoped notation `∞` unfolds to; the notation
+is not opened here because it would make `ω` a token).  The order must not be a
+bare `⊤`: in `ContDiff`, `⊤ : WithTop ℕ∞` is `ω` (analytic), and an analytic `η`
+vanishing outside `[1/2, 3]` is identically zero, which would make both
+obligations vacuous.  The integrand is `η(t/N)`, whose support is then
 contained in `[N/2, 3N]`. -/
 
 /-- **Open obligation O1** (printed pp. 256--257): Poisson summation for the
@@ -1158,7 +1163,7 @@ def diPoissonSummationObligation : Prop :=
     0 < N →
     (∀ t, |η t| ≤ 1) →
     (∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi) →
-    (∀ _ : ℝ, ContDiff ℝ ⊤ η) →
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η →
     Summable (fun n : ℤ => (η ((n : ℝ) / N) : ℂ) *
       Complex.exp (2 * Real.pi * Complex.I *
         ((A * (n : ℝ) + B * Real.sqrt (n : ℝ) : ℝ) : ℂ))) →
@@ -1199,7 +1204,7 @@ def diIntegrationByPartsObligation : Prop :=
     2 ≤ p → 0 < θ → θ < (2 + Real.sqrt 2) / 2 →
     (∀ t, |η t| ≤ 1) →
     (∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi) →
-    (∀ _ : ℝ, ContDiff ℝ ⊤ η) →
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η →
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (N ω B c : ℝ),
         0 < N → 0 < c →

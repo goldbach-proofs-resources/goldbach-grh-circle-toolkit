@@ -27,10 +27,12 @@ numeric factor `(m,n,c)^{1/2} c^{1/2} τ(c)` of DI (2.18), printed p. 243
 (PDF p. 25).  `hprime` is a **hypothesis**: it is not discharged upstream.
 
 `cuspWeilMajorant` itself is used directly from `DICuspKloostermanKit`; no local
-copy of the formula is declared here.  The statements of the four branch
-theorems below therefore match the `hprime` shape of
-`norm_cuspKloostermanSum_le_of_primePowerWeilBounds` verbatim at `k = 1`
-(`p ^ 1 = p`).
+copy of the formula is declared here.  The four branch theorems below therefore
+have the conclusion shape of the `hprime` hypothesis of
+`norm_cuspKloostermanSum_le_of_primePowerWeilBounds` at `k = 1`.  Instantiating
+`hprime` there additionally needs the rewrite `p ^ 1 = p`, and for branches 1
+and 2 the fact that `p ∣ P.modulusOne` or `p ∣ P.modulusTwo` implies
+`p ∣ P.modulusC`.
 
 ## 2. Missing-branch inventory
 
@@ -46,7 +48,7 @@ For a prime power `d = p^k ∣ P.modulusC = lcm(modulusOne, modulusTwo)`, with
 | 4 | partially shared / mixed: `p ∣ w`, `p^k ∤ gcdWQ`, `p^k ∣ modulusOne` | **no reduction theorem exists** upstream or in the research draft | p-adic analysis of `δ(δ+g)=1` plus a Weil-type sum when `p^j ∥ γ'` | **open** |
 | 5 | odd exponents `k ≥ 2` in branches 1–2 | — | needs the prime-power Weil bound | **open** |
 | 6 | `p = 2` in branches 1–2 | covered by the same reduction | `k = 1` **proved here**; `k ≥ 2` **open** | partly proved |
-| 7 | plain complete Kloosterman sum at a prime modulus | — | Weil `‖S(m,n;p)‖ ≤ 2√p` | **open**: no Mathlib declaration (loogle name search for `Kloosterman` is empty); the repo only has Kloosterman 1926 `‖S‖ ≤ 2^{1/4} p^{3/4}` (`kloostermanSum_norm_le_prime`), which is weaker than `2√p` for `p > 8` |
+| 7 | plain complete Kloosterman sum at a prime modulus | — | Weil `‖S(m,n;p)‖ ≤ 2√p` | **proved here for `p ≤ 7`** from the Kloosterman 1926 fourth-moment bound `‖S(m,n;p)‖⁴ ≤ 2p³`, since `2p³ ≤ 16p² ⟺ p ≤ 8`; **open for `p ≥ 11`**: no Mathlib declaration (loogle name search for `Kloosterman` is empty) and `kloostermanSum_norm_le_prime` gives only `‖S‖ ≤ 2^{1/4} p^{3/4}`, weaker than `2√p` for `p > 8` |
 
 Row 4 was re-checked against `origin/main`: the three reductions in
 `DICuspKloostermanKit` require respectively `P.w.Coprime d`,
@@ -103,7 +105,7 @@ theorem cuspWeilMajorant_comm (m n c : ℕ) :
   unfold cuspWeilMajorant
   rw [Nat.gcd_comm m n]
 
-theorem cuspWeilMajorant_zero_zero {c : ℕ} (_hc : 0 < c) :
+theorem cuspWeilMajorant_zero_zero (c : ℕ) :
     cuspWeilMajorant 0 0 c = (c : ℝ) * (c.divisors.card : ℝ) := by
   unfold cuspWeilMajorant
   have h1 : Nat.gcd (Nat.gcd 0 0) c = c := by simp
@@ -268,7 +270,7 @@ theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_w_zero
     ‖localCuspSum P d 0 0‖ ≤ cuspWeilMajorant 0 0 d := by
   have hdpos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   rw [localCuspSum_eq_kloostermanSum_of_coprime_w P hd hw,
-    kloostermanSum_zero_zero d, Complex.norm_natCast, cuspWeilMajorant_zero_zero hdpos]
+    kloostermanSum_zero_zero d, Complex.norm_natCast, cuspWeilMajorant_zero_zero d]
   exact_mod_cast totient_le_mul_divisors_card hdpos
 
 /-- **Branch 3 of the inventory, second determinant branch.** -/
@@ -279,7 +281,7 @@ theorem norm_localCuspSum_le_cuspWeilMajorant_of_coprime_modulusOne_zero
   have hdpos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   rw [localCuspSum_eq_kloostermanSum_of_coprime_modulusOne P hd hOne,
     norm_mul, norm_stdAddChar, one_mul, kloostermanSum_zero_zero d,
-    Complex.norm_natCast, cuspWeilMajorant_zero_zero hdpos]
+    Complex.norm_natCast, cuspWeilMajorant_zero_zero d]
   exact_mod_cast totient_le_mul_divisors_card hdpos
 
 end DIWeilBranch

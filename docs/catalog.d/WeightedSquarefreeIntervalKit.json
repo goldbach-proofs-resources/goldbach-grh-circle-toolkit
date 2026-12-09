@@ -1,0 +1,14 @@
+{
+  "id": "WeightedSquarefreeIntervalKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Explicit reciprocal-sum bound for squarefree integers in a multiplicative interval with bounded nonnegative prime weights",
+  "path": "lean/GoldbachCircleToolkit/WeightedSquarefreeIntervalKit.lean",
+  "symbols": [
+    "weighted_squarefree_interval"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedSquarefreeIntervalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

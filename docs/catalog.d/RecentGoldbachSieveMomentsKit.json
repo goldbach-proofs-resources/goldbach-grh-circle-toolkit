@@ -1,0 +1,43 @@
+{
+  "id": "RecentGoldbachSieveMomentsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Elementary finite pure-Mathlib helper lemmas motivated by five Oct-Dec 2026 math.NT preprints (no paper theorems or asymptotic results formalized): (1+alpha) notation and finite/asymptotic gluing (arXiv:2612.04463), general even-power (2*m) finite Markov/Chebyshev exceptional-set bounds extending BinaryBridgeAndRecentGoldbachKit.exceptional_set_l2_card_le (arXiv:2610.26756, arXiv:2611.09386), truncated k-fold sumset and symmetric-difference counting (arXiv:2610.15758), and finite-endpoint affine positivity and triangle-inequality cancellation transfer (arXiv:2610.09567).",
+  "path": "lean/GoldbachCircleToolkit/RecentGoldbachSieveMomentsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.SatisfiesOnePlusAlpha",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.satisfiesOnePlusAlpha_of_goldbach",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.satisfiesOnePlusAlpha_mono",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.satisfiesOnePlusAlpha_two_of_semiprime",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.satisfiesOnePlusAlpha_of_factor_power_bound",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.satisfiesOnePlusAlpha_uniform_of_split",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.exceptional_set_even_pow_half_card_le",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.exceptional_set_even_pow_zero_card_le",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.dual_sum_diff_even_pow_exceptional_card_le",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.sparse_inj_even_pow_exceptional_card_le",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.sumsetTrunc",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.kFoldSumset",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.card_kFoldSumset_filter_le_prod",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.card_le_add_card_symmDiff",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.inverse_goldbach_lower_from_upper",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.symmDiff_card_ge_of_density_defect",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.affine_pos_on_Icc_of_endpoints",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.finite_affine_min_pos_on_Icc_iff",
+    "GoldbachCircleToolkit.RecentGoldbachSieveMoments.short_interval_cancellation_of_model_close"
+  ],
+  "references": [
+    "docs/attribution.d/RecentGoldbachSieveMomentsKit.md",
+    "docs/RECENT_NT_PAPERS_2026Q4_ADDENDUM.md"
+  ],
+  "import": "GoldbachCircleToolkit.RecentGoldbachSieveMomentsKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Finset.SymmDiff",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ]
+}

@@ -497,6 +497,31 @@ def run_gate3_governance_and_tests(
     for p in cat_problems:
         problems.append(f"tool_catalog: {p}")
 
+    # Informational only. Lean source text cannot reliably classify the mathematics.
+    tier1_dir = pr_root / "lean" / "GoldbachCircleToolkit"
+    for change in changes or []:
+        rel = change["path"]
+        path = pr_root / rel
+        if change["status"] != "A" or path.parent != tier1_dir or path.suffix != ".lean":
+            continue
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            source = path.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError):
+            continue  # Existing checks own file-read and encoding failures.
+        if "Mathlib" in cat_mod.parse_lean_imports(source):
+            warnings.append(
+                f"[TIER1_FULL_MATHLIB] {rel}: imports all of Mathlib; "
+                "consider targeted Mathlib.* imports where practical."
+            )
+        line_count = source.count("\n") + bool(source and not source.endswith("\n"))
+        if line_count > 1200:
+            warnings.append(
+                f"[TIER1_LARGE_MODULE] {rel}: {line_count} lines (over 1200); "
+                "consider splitting independently reusable results where practical."
+            )
+
     # 3b. Trusted check_links
     links_script = base_root / "scripts" / "check_links.py"
     if not links_script.is_file():

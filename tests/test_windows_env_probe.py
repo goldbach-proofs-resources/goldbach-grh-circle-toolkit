@@ -118,7 +118,7 @@ class ProbeTests(unittest.TestCase):
             self.assertTrue(enc_ok_check["ok"])
 
             # Default ambient probing (encoding=None, utf8_mode=None) honors sys.flags.utf8_mode=1.
-            with mock.patch.object(self.module.locale, "getencoding", return_value="cp936"):
+            with mock.patch.object(self.module.locale, "getencoding", return_value="cp936", create=True):
                 ambient_utf8 = self.module.probe(
                     env=self.env_for(dirs),
                     which=lambda name: "C:/tools/" + name,
@@ -129,7 +129,7 @@ class ProbeTests(unittest.TestCase):
 
         # Default ambient probing with utf8_mode=0 and cp936 locale reports utf8_ok=False.
         with mock.patch.object(self.module.sys, "flags", SimpleNamespace(utf8_mode=0)), \
-                mock.patch.object(self.module.locale, "getencoding", return_value="cp936"):
+                mock.patch.object(self.module.locale, "getencoding", return_value="cp936", create=True):
             ambient_cp936 = self.module.probe(
                 env=self.env_for(dirs),
                 which=lambda name: "C:/tools/" + name,

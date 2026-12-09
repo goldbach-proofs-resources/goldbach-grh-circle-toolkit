@@ -1,0 +1,38 @@
+{
+  "id": "DIIntegrationByPartsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "证明 DIProposition3OscillatoryKit 留下的未证义务 diIntegrationByPartsObligation（印刷页 256–257 的反复分部积分步）：对任意 p : ℕ（义务形式上要求 p ≥ 2，但该假设未被使用）、任意 0 < θ < (2+√2)/2、任意 η ∈ C^∞ 且 supp η ⊆ [diCutoffSupportLo, diCutoffSupportHi] = [1/2, 3]，存在只依赖 p、θ、η 的常数 K ≥ 0，使得对任意 N > 0、c > 0、1/c ≤ |ω|、|B| ≤ 2θ(√2−1)√N/c（积分取遍 ℝ）有 ‖∫ η(t/N) e(ωt + B√t) dt‖ ≤ K·N·(|ω|·N)^(−p)。路线：换元 t = N s² 把相位变成 Ψ(s) = ωNs² + B√N s，其导数 Ψ′(s) = 2ωN(s+μ)（μ = B/(2ω√N)）对 s 是仿射的，故 ρ = 1/Ψ′ 的各阶导数有闭式，振幅变成光滑的 2Ns η(s²)。区间由 [√(1/2), √3] 加宽到 [√(1/2)−ε, √3+ε]，ε = δ/(2√2)，δ = 1−(2−√2)θ > 0；加宽后振幅在两个端点的整个邻域上恒为 0，故每次分部积分的边界项自动消失，不需要调用 η 在端点处各阶导数为 0 这一事实（该事实本身由支集假设与 C^∞ 自动蕴含）。递推 g_{k+1} = −(g_k ρ)′ 保持实值，ℂ 只在最后进入；由于 ρ 在 s = −μ 处有极点，分部积分步用区间上的 ContDiffAt 形式陈述，不假设 ρ 全局光滑。常数取显式形式 2A·T^p，其中 A 只依赖 p、θ 与 η（它是在加宽区间 [diIbpLo θ, diIbpHi θ] 上对 s·η(s²) 各阶导数取的上确界，故经由区间依赖 θ），T = diIbpTotalConst (diIbpEps θ) p 只依赖 p 与 θ，因此 K 可以在 N、ω、B、c 之前选取，这正是义务的量词顺序所要求的。阈值 θ < (2+√2)/2 来自整支集 t ≥ N/2 上极点分离的最坏情形，不是印刷页 229 的 θ < 2，本模块不声称恢复后者。义务的 2 ≤ p 与 |η t| ≤ 1 两个假设均未被使用。本模块只 discharge diIntegrationByPartsObligation 这一个义务，不证明 (1.25)、(1.26)、(1.27)，也不证明印刷页 257 的零频行 |S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c)（DIProposition3OscillatoryKit 已说明其 diUnitGroupRamanujanGcdObligation 不蕴含该零频行）；上游另有模块处理 (1.26) 与 (1.27) 的部分情形",
+  "path": "lean/GoldbachCircleToolkit/DIIntegrationByPartsKit.lean",
+  "import": "GoldbachCircleToolkit.DIIntegrationByPartsKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIProposition3OscillatoryKit",
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.diIbpSmoothOrder",
+    "GoldbachCircleToolkit.diIbpMargin",
+    "GoldbachCircleToolkit.diIbpEps",
+    "GoldbachCircleToolkit.diIbpLo",
+    "GoldbachCircleToolkit.diIbpHi",
+    "GoldbachCircleToolkit.diIbpPhase",
+    "GoldbachCircleToolkit.diIbpMu",
+    "GoldbachCircleToolkit.diIbpRho",
+    "GoldbachCircleToolkit.diIbpAmp",
+    "GoldbachCircleToolkit.diIbpSeq",
+    "GoldbachCircleToolkit.diIbpRhoBound",
+    "GoldbachCircleToolkit.diIbpStepConst",
+    "GoldbachCircleToolkit.diIbpTotalConst",
+    "GoldbachCircleToolkit.diIbp_step",
+    "GoldbachCircleToolkit.diIbp_iterate",
+    "GoldbachCircleToolkit.norm_iteratedDeriv_seq_le_explicit",
+    "GoldbachCircleToolkit.diIbp_interval_bound_of",
+    "GoldbachCircleToolkit.diIbp_interval_bound_uniform",
+    "GoldbachCircleToolkit.diIbp_change_of_variables",
+    "GoldbachCircleToolkit.diIntegrationByPartsObligation_holds"
+  ],
+  "references": [
+    "lean/Examples/DIIntegrationByPartsKitDemo.lean",
+    "docs/attribution.d/DIIntegrationByPartsKit.md"
+  ]
+}

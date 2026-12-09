@@ -250,14 +250,31 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
     accepted = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
     rejected = _load_json_shards(root / REJECTED_DIR_REL, pool="rejected")
     by_track = Counter(str(r.get("track", "unknown")) for r in accepted)
-    by_status = Counter(str((r.get("audit") or {}).get("status", "unknown")) for r in accepted)
+    by_status: Counter[str] = Counter()
     by_domain: Counter[str] = Counter()
     watch_count = 0
     for r in accepted:
-        tax = r.get("taxonomy") or {}
-        for dom in tax.get("domains") or []:
-            by_domain[str(dom)] += 1
-        if (r.get("lifecycle") or {}).get("watch_for_updates"):
+        metadata: dict[str, dict[str, Any]] = {}
+        for field in ("audit", "taxonomy", "lifecycle"):
+            value = r.get(field, {})
+            if not isinstance(value, dict):
+                print(f"warning: literature entry {r['id']!r}: ignoring invalid {field} object",
+                      file=sys.stderr)
+                value = {}
+            metadata[field] = value
+        by_status[str(metadata["audit"].get("status", "unknown"))] += 1
+        domains = metadata["taxonomy"].get("domains", [])
+        if not isinstance(domains, list):
+            print(f"warning: literature entry {r['id']!r}: ignoring invalid taxonomy.domains list",
+                  file=sys.stderr)
+            domains = []
+        for dom in domains:
+            if isinstance(dom, str):
+                by_domain[dom] += 1
+            else:
+                print(f"warning: literature entry {r['id']!r}: ignoring non-string taxonomy.domains item",
+                      file=sys.stderr)
+        if metadata["lifecycle"].get("watch_for_updates") is True:
             watch_count += 1
 
     watermarks: dict[str, str] = {}
@@ -267,7 +284,8 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
         for wm_file in sorted(wm_dir.glob("*.json")):
             try:
                 obj = json.loads(wm_file.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                print(f"warning: skipping unreadable watermark shard {wm_file}: {exc}", file=sys.stderr)
                 continue
             if not isinstance(obj, dict):
                 continue

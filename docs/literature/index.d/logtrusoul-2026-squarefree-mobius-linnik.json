@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "logtrusoul-2026-squarefree-mobius-linnik",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Squarefree Polynomial Shifts, Möbius Distributions and Robust Linnik Representations for Goldbach Numbers",
+  "authors": ["LogTruSoul"],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub research release v1.0.0",
+  "identifiers": {
+    "github_repo": "LogTruSoul/goldbach-squarefree-mobius-linnik"
+  },
+  "taxonomy": {
+    "domains": ["goldbach-binary", "sieve-theory", "parity-barrier", "linnik-binary-shifts", "formalization-lean4"],
+    "methods": ["hardy-littlewood-circle", "explicit-formula-zeros", "lean4-formalization"],
+    "hypotheses": ["grh"],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": ["PolynomialMomentBarrierKit", "ReflectedParityLiterature", "LinnikZeroDiagMajorantKit"]
+  },
+  "one_line_takeaway": "含四份 Lean 源码的独立研究归档，涵盖固定二次族平方自由移位的全密度、素数补数莫比乌斯三分布与 Linnik 五幂分割的计数和删除稳健性。",
+  "key_results": [
+    "对固定 c ≥ 1、A > 5，平方自由的 m²+c 在可产生二素数表示的参数中保留完整的平方自由值密度；c ≡ 0, 3 (mod 4) 时可要求整个偶数移位平方自由。",
+    "充分大的偶数 N 的素数补数在 Möbius 的正、负、零三类中有随 N 变化的 Euler 乘积主项；有符号抵消由上游社区定理提供。",
+    "每个充分大偶数的五幂表示至少有 N/200 个不同奇数两侧分割点；任意删去至多 N/400 个点，至少保留 N/400 个。"
+  ],
+  "digest_path": "docs/literature/digests/logtrusoul-2026-squarefree-mobius-linnik.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-09",
+    "auditor": "LogTruSoul 提交；Codex desktop（GPT-6，具体构建号未提供）对照固定源码、发布收据和数学说明并复算边界；人工核查由维护者审阅。",
+    "summary": "核对了固定发布、Lean 最终声明及原编译日志；复算了局部根数、有限 Möbius 计数恒等式与 Linnik 有理余量。",
+    "caveats": [
+      "三条应用证明调用已经编译的上游 Dirichlet GRH 声明；原发布和本条目均未从源重放整个 GRH 缓存。",
+      "本条目检查固定版本的证据与推导边界，未独立重编四份最终 Lean 文件。独立成果归档和工作台验收适用不同流程。",
+      "二次家族和五幂计数各有适用范围，未给出有效的大数阈值；原始归档的第一方内容保留权利。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/LogTruSoul/goldbach-squarefree-mobius-linnik",
+        "pinned_commit": "388a5f38310981e6fec4bacf7f70c546f02f2adf",
+        "notes": "固定提交下有三篇数学说明、四个 Lean 入口、复现指南和原编译日志。"
+      }
+    ],
+    "copyright_note": "公开阅读；原始归档中第一方内容保留权利，注明的上游源码部分沿用各自许可。此条目采用独立摘要和固定链接。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:388a5f38310981e6fec4bacf7f70c546f02f2adf",
+    "versions": [
+      {"version": "commit:388a5f38310981e6fec4bacf7f70c546f02f2adf", "date": "2026-12-09", "note": "GitHub Release v1.0.0"}
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-09",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

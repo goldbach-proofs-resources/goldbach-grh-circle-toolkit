@@ -26,7 +26,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, unquote, urlencode, urlparse
+from urllib.parse import parse_qsl, unquote, urlencode, urlparse, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LIT_REL = Path("docs") / "literature"
@@ -157,7 +157,8 @@ def normalize_url(raw: object) -> str | None:
     if not isinstance(raw, str) or not raw.strip():
         return None
     try:
-        parsed = urlparse(raw.strip())
+        # Keep semicolon path parameters as part of the resource identity.
+        parsed = urlsplit(raw.strip())
     except ValueError:
         return None
     if not parsed.netloc:
@@ -166,7 +167,7 @@ def normalize_url(raw: object) -> str | None:
     if host.startswith("www."):
         host = host[4:]
     path = parsed.path.rstrip("/")
-    kept_q = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=False) if k.lower() not in TRACKING_PARAMS]
+    kept_q = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k.lower() not in TRACKING_PARAMS]
     query = urlencode(sorted(kept_q))
     return f"{host}{path}" + (f"?{query}" if query else "")
 

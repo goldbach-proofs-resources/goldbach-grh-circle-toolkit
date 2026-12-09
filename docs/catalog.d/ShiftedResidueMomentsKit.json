@@ -1,0 +1,20 @@
+{
+  "id": "ShiftedResidueMomentsKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "比较任意平移同余类与齐次同余类的整数阶矩，适用于区间子集、重复模数和赋范加法群权重。",
+  "path": "lean/GoldbachCircleToolkit/ShiftedResidueMomentsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ShiftedResidueMoments.residueSum",
+    "GoldbachCircleToolkit.ShiftedResidueMoments.nonneg_moment_le",
+    "GoldbachCircleToolkit.ShiftedResidueMoments.norm_moment_le_range"
+  ],
+  "references": [
+    "docs/attribution.d/ShiftedResidueMomentsKit.md",
+    "lean/Examples/ShiftedResidueMomentsKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.ShiftedResidueMomentsKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

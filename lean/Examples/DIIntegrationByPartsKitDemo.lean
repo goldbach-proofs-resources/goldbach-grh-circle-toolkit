@@ -13,6 +13,32 @@ theorem diIntegrationByPartsDemo :
     GoldbachCircleToolkit.DIProposition3Oscillatory.diIntegrationByPartsObligation :=
   GoldbachCircleToolkit.diIntegrationByPartsObligation_holds
 
+/-- The same estimate in the printed range `θ < 2` of page 229, for cutoffs
+supported in `[9/10, 3]`. -/
+theorem diIntegrationByPartsPaperDemo :
+    GoldbachCircleToolkit.diIntegrationByPartsPaperObligation :=
+  GoldbachCircleToolkit.diIntegrationByPartsPaperObligation_holds
+
+/-- The printed range is not vacuous: a cutoff satisfying the printed constraints
+of p. 256 exists for which the estimate holds for every `0 < θ < 2`. -/
+theorem existsPaperEtaDemo :
+    ∃ η : ℝ → ℝ,
+      (∀ t, |η t| ≤ 1) ∧
+      (∀ t, t ∈ Set.Icc 1 2 → η t = 1) ∧
+      (∀ t, t ∉ Set.Ioo (1 / 2) 3 → η t = 0) ∧
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η ∧
+      ∀ (p : ℕ) (θ : ℝ), 2 ≤ p → 0 < θ → θ < 2 →
+        ∃ K : ℝ, 0 ≤ K ∧
+          ∀ (N ω B c : ℝ),
+            0 < N → 0 < c →
+            1 / c ≤ |ω| →
+            |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
+            ‖∫ t : ℝ, (η (t / N) : ℂ) *
+                Complex.exp (2 * Real.pi * Complex.I *
+                  ((ω * t + B * Real.sqrt t : ℝ) : ℂ))‖ ≤
+              K * N * (|ω| * N) ^ (-(p : ℝ)) :=
+  GoldbachCircleToolkit.exists_paperEta_integrationByParts
+
 /-- The single integration-by-parts step, in `ContDiffAt` form on the interval.
 No global smoothness of `ρ` is assumed, because `ρ` has a pole at `s = −μ`. -/
 theorem diIbpStepDemo {a b : ℝ} {g ρ Ψ : ℝ → ℝ}
@@ -29,23 +55,24 @@ theorem diIbpStepDemo {a b : ℝ} {g ρ Ψ : ℝ → ℝ}
   GoldbachCircleToolkit.diIbp_step hg hρ hΨ hinv ha hb
 
 /-- The interval estimate is uniform in `N`, `ω`, `B` and `c`: the constant `K`
-is chosen **before** them, which is the shape the obligation requires. -/
-theorem diIbpIntervalBoundUniformDemo {θ : ℝ} {η : ℝ → ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2)
+is chosen **before** them, which is the shape the obligations require. -/
+theorem diIbpIntervalBoundUniformDemo {a θ : ℝ} {η : ℝ → ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi)
     (hη : ContDiff ℝ GoldbachCircleToolkit.diIbpSmoothOrder η)
-    (hsupp : ∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi)
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
     (p : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (N ω B c : ℝ), 0 < N → 0 < c → 1 / c ≤ |ω| →
       |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
-      ‖∫ s in GoldbachCircleToolkit.diIbpLo θ..GoldbachCircleToolkit.diIbpHi θ,
+      ‖∫ s in GoldbachCircleToolkit.diIbpLo a θ..GoldbachCircleToolkit.diIbpHi a θ,
           ((GoldbachCircleToolkit.diIbpAmp N η s : ℝ) : ℂ) *
             Complex.exp (2 * Real.pi * Complex.I *
               (GoldbachCircleToolkit.diIbpPhase N ω B s : ℂ))‖ ≤
         K * N * (N * |ω|)⁻¹ ^ p :=
-  GoldbachCircleToolkit.diIbp_interval_bound_uniform hθ0 hθ hη hsupp p
+  GoldbachCircleToolkit.diIbp_interval_bound_uniform hθ0 hθa ha3 hη hsupp p
 
 /-- A **definitional-equality witness**, not a mathematical statement: the
-smoothness order supplied by the obligation is exactly `diIbpSmoothOrder`, the
+smoothness order supplied by the obligations is exactly `diIbpSmoothOrder`, the
 finite top of `ℕ∞`, so no downgrade is needed.  The proof term is `hη` itself,
 which type-checks only because the two `ContDiff` orders are definitionally
 equal. -/

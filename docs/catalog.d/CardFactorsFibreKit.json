@@ -1,0 +1,17 @@
+{
+  "id": "CardFactorsFibreKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Fibre decomposition of sums over Omega = ArithmeticFunction.cardFactors, with minFac power bounds and the damped four-class expansion",
+  "path": "lean/GoldbachCircleToolkit/CardFactorsFibreKit.lean",
+  "symbols": [
+    "minFac_pow_cardFactors_le",
+    "cardFactors_lt_of_minFac_pow_lt",
+    "sum_fibre_cardFactors",
+    "sum_pow_cardFactors"
+  ],
+  "import": "GoldbachCircleToolkit.CardFactorsFibreKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

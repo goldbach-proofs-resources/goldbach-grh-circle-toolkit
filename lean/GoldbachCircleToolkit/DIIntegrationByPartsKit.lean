@@ -2,7 +2,7 @@ import GoldbachCircleToolkit.DIProposition3OscillatoryKit
 import Mathlib
 
 /-!
-# Discharging the DI repeated integration-by-parts obligation
+# Discharging the DI repeated integration-by-parts obligation, and the printed range
 
 `DIProposition3OscillatoryKit` states the repeated integration-by-parts step of
 printed pages 256--257 as the unproved `Prop` `diIntegrationByPartsObligation`:
@@ -11,45 +11,69 @@ printed pages 256--257 as the unproved `Prop` `diIntegrationByPartsObligation`:
 
 uniformly in `N`, `ω`, `B` and `c`, with `K` depending only on `p`, `θ` and `η`.
 
-This module discharges it.  The proof is the classical one, arranged so that no
-flatness of `η` at the endpoints of its support has to be *established*:
-flatness does hold here -- the support hypothesis makes `η` vanish outside
-`[1/2, 3]`, and `C^∞` then forces every derivative of `η` to vanish at both
-endpoints -- but the proof below never has to build that fact.
+This module discharges it, and it also discharges the same integration-by-parts
+estimate for every `θ < 2`, the range in which printed p. 229 states (1.27), under
+a support refinement that printed p. 256 leaves free.  Both are instances of one
+parameterised theorem, so nothing is proved twice.  The module does **not** prove
+(1.27) itself.
+
+## Why the support lower bound is a parameter
+
+Printed p. 256 fixes only
+
+  `η(x) = 1` for `x ∈ (1, 2]`,   `η(x) = 0` for `x ∉ (1/2, 3)`.
+
+Nothing is asserted on `[1/2, 1)`.  Upstream reads the support as `[1/2, 3]`, and
+on that whole support the pole `s = −μ` of `ρ = 1/Ψ'` can reach the amplitude,
+because `|μ| ≤ θ(√2 − 1)` and `√(1/2) = 1/√2 = (√2 − 1) · (2 + √2)/2`.  That is
+exactly the threshold `θ < (2 + √2)/2`.
+
+If instead `η` vanishes below some `a` with `θ(√2 − 1) < √a`, then the `s`-interval
+is `[√a, √3]`, the pole stays strictly to its left throughout the printed range
+`θ < 2`, and the argument below applies verbatim.  Taking `a = 9/10` works for every
+`θ < 2`, because `2(√2 − 1) < 6/7 < √(9/10)` (`diIbp_shift_of_paper`).
+
+Note that `a = 1` is **not** available: the support hypothesis would force `η t = 0`
+for every `t < 1`, so continuity gives `η 1 = 0`, while `η = 1` on `(1, 2]` gives
+`η 1 = 1`.
+
+## The parameterised constants
+
+With `ε(a, θ) = (√a − θ(√2 − 1)) / 2` the widened interval is `[√a − ε, √3 + ε]`,
+and the distance from the pole's worst case to the left end is exactly `ε`:
+
+  `(√a − ε) − θ(√2 − 1) = ε`   (`diIbpLo_sub_mu_eq_eps`).
+
+At `a = 1/2` this is `ε = (1 − (2 − √2)θ) / (2 √2)`, the constant of the
+`θ < (2 + √2)/2` statement, so the parameterised theorem strictly generalises it
+rather than duplicating it; `diIbpEps_supportLo_eq` records the identity.
+
+## The rest of the proof
 
 * **Substitution.**  The change of variables `t = N s²` turns the phase into
   `Ψ(s) = ω N s² + B √N s`, whose derivative `Ψ'(s) = 2 ω N (s + μ)` with
-  `μ = B / (2 ω √N)` is **affine** in `s`.  Hence `ρ = 1 / Ψ'` has closed-form
-  iterated derivatives, and the amplitude becomes `2 N s η(s²)`, which is
-  smooth.
-* **Widening.**  The image interval `[√(1/2), √3]` is widened to
-  `[√(1/2) − ε, √3 + ε]` with `ε = δ / (2 √2)` and `δ = 1 − (2 − √2) θ > 0`.
-  On the widened interval the amplitude vanishes on a whole neighbourhood of
-  both endpoints, so every integration-by-parts boundary term is zero
-  **without** invoking flatness.
-* **Recursion.**  `g_{k+1} = −(g_k ρ)'` stays real-valued; `ℂ` only enters at
-  the end.  Because `ρ` has a pole at `s = −μ`, the integration-by-parts step
-  is stated in `ContDiffAt` form on the interval, never as global smoothness
-  of `ρ`.
-* **Uniform constant.**  The recursion constant `2 A · T^p` is spelled out,
-  with `A` depending only on `p`, `θ` and `η` and
-  `T = diIbpTotalConst (diIbpEps θ) p` depending only on `p` and `θ`.  This is
-  what lets `K` be chosen **before** `N`, `ω`, `B` and `c`.
+  `μ = B / (2 ω √N)` is **affine** in `s`.  Hence `ρ = 1/Ψ'` has closed-form
+  iterated derivatives, and the amplitude becomes `2 N s η(s²)`, which is smooth.
+* **Widening.**  On the widened interval the amplitude vanishes on a whole
+  neighbourhood of both endpoints, so every integration-by-parts boundary term is
+  zero **without** invoking flatness of `η` at the endpoints.
+* **Recursion.**  `g_{k+1} = −(g_k ρ)'` stays real-valued; `ℂ` only enters at the
+  end.  Because `ρ` has a pole at `s = −μ`, the integration-by-parts step is
+  stated in `ContDiffAt` form on the interval, never as global smoothness of `ρ`.
+* **Uniform constant.**  The recursion constant `2 A · T^p` is spelled out, with
+  `A` depending only on `p`, `θ`, `a` and `η` and
+  `T = diIbpTotalConst (diIbpEps a θ) p` depending only on `p`, `θ` and `a`.  This
+  is what lets `K` be chosen **before** `N`, `ω`, `B` and `c`.
 
-The threshold `θ < (2 + √2) / 2` is the one already present in
-`diIntegrationByPartsObligation`; it comes from the worst case of the pole
-separation on the whole support `t ≥ N/2`.  It is **not** the printed `θ < 2`
-of page 229, and this module does not claim to recover it.
-
-A note on the smoothness order.  The obligation supplies
-`ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η`, that is, `η` is `C^∞`.  The order must
-not be a bare `⊤`: in `ContDiff`, `⊤ : WithTop ℕ∞` is `ω`, i.e. analytic, and an
-analytic `η` vanishing outside `[1/2, 3]` is identically zero, which would make
+A note on the smoothness order.  The obligations supply
+`ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η`, that is, `η` is `C^∞`.  The order must not
+be a bare `⊤`: in `ContDiff`, `⊤ : WithTop ℕ∞` is `ω`, i.e. analytic, and an
+analytic `η` vanishing outside a compact set is identically zero, which would make
 the obligation vacuous.
 
-A note on the unused hypotheses: neither `2 ≤ p` nor the bound `|η t| ≤ 1` of
-the obligation is used.  Only `0 < N`, `0 < c`, the lower bound on `|ω|`, the
-bound on `|B|`, the support hypothesis and `C^∞` smoothness of `η` enter.
+A note on the unused hypotheses: neither `2 ≤ p` nor the bound `|η t| ≤ 1` of the
+obligations is used.  Only `0 < N`, `0 < c`, the lower bound on `|ω|`, the bound on
+`|B|`, the support hypothesis and `C^∞` smoothness of `η` enter.
 -/
 
 public section
@@ -65,18 +89,21 @@ abbrev diIbpSmoothOrder : WithTop ℕ∞ := (⊤ : ℕ∞)
 
 /-! ### Constants -/
 
-/-- The phase-derivative margin `δ = 1 − (2 − √2)θ` on the whole support `t ≥ N/2`.
-Positive exactly for `θ < (2 + √2)/2`. -/
-noncomputable def diIbpMargin (θ : ℝ) : ℝ := 1 - (2 - Real.sqrt 2) * θ
-
-/-- The widening `ε = δ / (2√2)`, which is also the distance kept from the pole `−μ`. -/
-noncomputable def diIbpEps (θ : ℝ) : ℝ := diIbpMargin θ / (2 * Real.sqrt 2)
+/-- The widening `ε(a, θ) = (√a − θ(√2 − 1)) / 2`, half the distance from the pole's
+worst case to the left end of the support.  Positive exactly when
+`θ(√2 − 1) < √a`. -/
+noncomputable def diIbpEps (a θ : ℝ) : ℝ := (Real.sqrt a - θ * (Real.sqrt 2 - 1)) / 2
 
 /-- Lower end of the widened `s`-interval. -/
-noncomputable def diIbpLo (θ : ℝ) : ℝ := Real.sqrt diCutoffSupportLo - diIbpEps θ
+noncomputable def diIbpLo (a θ : ℝ) : ℝ := Real.sqrt a - diIbpEps a θ
 
 /-- Upper end of the widened `s`-interval. -/
-noncomputable def diIbpHi (θ : ℝ) : ℝ := Real.sqrt diCutoffSupportHi + diIbpEps θ
+noncomputable def diIbpHi (a θ : ℝ) : ℝ := Real.sqrt diCutoffSupportHi + diIbpEps a θ
+
+/-- The support lower bound used for the printed range `θ < 2`: `9/10` lies above
+`θ²(√2 − 1)²` for every `θ < 2` and below `1`, so it is compatible with `η = 1` on
+`(1, 2]`. -/
+noncomputable def diPaperSupportLo : ℝ := 9 / 10
 
 /-! ### The `s`-variable phase, its inverse derivative, and the amplitude -/
 
@@ -109,59 +136,71 @@ private lemma sqrt_supportHi : Real.sqrt diCutoffSupportHi = Real.sqrt 3 := by
   unfold diCutoffSupportHi
   rfl
 
+private lemma sqrt_two_mul_sub_one :
+    Real.sqrt 2 * (Real.sqrt 2 - 1) = 2 - Real.sqrt 2 := by
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  calc Real.sqrt 2 * (Real.sqrt 2 - 1)
+      = Real.sqrt 2 * Real.sqrt 2 - Real.sqrt 2 := by ring
+    _ = 2 - Real.sqrt 2 := by rw [hsq]
+
+private lemma sqrt_two_sub_one_nonneg : 0 ≤ Real.sqrt 2 - 1 := by
+  have : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
+  linarith
+
 /-! ### Positivity of the constants -/
 
-private lemma diIbpMargin_pos {θ : ℝ} (hθ : θ < (2 + Real.sqrt 2) / 2) : 0 < diIbpMargin θ :=
-  diFullSupportMargin_pos hθ
+private lemma diIbp_support_pos {θ a : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) : 0 < a := by
+  have hnn : 0 ≤ θ * (Real.sqrt 2 - 1) := by
+    have h1 : 0 ≤ Real.sqrt 2 - 1 := sqrt_two_sub_one_nonneg
+    positivity
+  exact Real.sqrt_pos.mp (lt_of_le_of_lt hnn hθa)
 
-private lemma diIbpMargin_lt_one {θ : ℝ} (hθ : 0 < θ) : diIbpMargin θ < 1 := by
-  unfold diIbpMargin
-  have h : 0 < (2 - Real.sqrt 2) * θ := by
-    have h2 : 0 < 2 - Real.sqrt 2 := by
-      have : Real.sqrt 2 < 2 := by
-        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
-        exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-      linarith
-    exact mul_pos h2 hθ
-  linarith
-
-private lemma diIbpEps_pos {θ : ℝ} (hθ : θ < (2 + Real.sqrt 2) / 2) : 0 < diIbpEps θ := by
+private lemma diIbpEps_pos {a θ : ℝ} (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) :
+    0 < diIbpEps a θ := by
   unfold diIbpEps
-  exact div_pos (diIbpMargin_pos hθ) (by positivity)
-
-private lemma diIbpEps_lt {θ : ℝ} (hθ0 : 0 < θ) (_hθ : θ < (2 + Real.sqrt 2) / 2) :
-    diIbpEps θ < Real.sqrt diCutoffSupportLo := by
-  rw [sqrt_supportLo]
-  unfold diIbpEps
-  have hδ1 := diIbpMargin_lt_one hθ0
-  have h2 : 0 < Real.sqrt 2 := by positivity
-  have hmul : 1 / Real.sqrt 2 * (2 * Real.sqrt 2) = 2 := by
-    field_simp [h2.ne']
-  rw [div_lt_iff₀ (by positivity), hmul]
   linarith
 
-private lemma diIbpLo_pos {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    0 < diIbpLo θ := by
+private lemma diIbpLo_pos {a θ : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) : 0 < diIbpLo a θ := by
+  unfold diIbpLo diIbpEps
+  have hnn : 0 ≤ θ * (Real.sqrt 2 - 1) := by
+    have h1 : 0 ≤ Real.sqrt 2 - 1 := sqrt_two_sub_one_nonneg
+    positivity
+  have hsa : 0 < Real.sqrt a := lt_of_le_of_lt hnn hθa
+  linarith
+
+private lemma diIbpLo_lt {a θ : ℝ} (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) :
+    diIbpLo a θ < Real.sqrt a := by
   unfold diIbpLo
-  have := diIbpEps_lt hθ0 hθ
-  linarith
+  linarith [diIbpEps_pos hθa]
 
-private lemma diIbpLo_lt {θ : ℝ} (_hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    diIbpLo θ < Real.sqrt diCutoffSupportLo := by
-  unfold diIbpLo
-  have := diIbpEps_pos hθ
-  linarith
+private lemma diIbpHi_gt {a θ : ℝ} (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) :
+    Real.sqrt diCutoffSupportHi < diIbpHi a θ := by
+  unfold diIbpHi
+  linarith [diIbpEps_pos hθa]
 
-private lemma diIbpLo_le_hi {θ : ℝ} (_hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    diIbpLo θ ≤ diIbpHi θ := by
+private lemma diIbpLo_le_hi {a θ : ℝ} (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi) : diIbpLo a θ ≤ diIbpHi a θ := by
   unfold diIbpLo diIbpHi
-  have hε := diIbpEps_pos hθ
-  have h1 : 1 / Real.sqrt 2 ≤ 1 := by
-    rw [div_le_one (by positivity)]
-    exact Real.one_le_sqrt.mpr (by norm_num)
-  have h2 : 1 ≤ Real.sqrt 3 := Real.one_le_sqrt.mpr (by norm_num)
-  rw [sqrt_supportLo, sqrt_supportHi]
+  have hε : 0 < diIbpEps a θ := diIbpEps_pos hθa
+  have h1 : Real.sqrt a ≤ Real.sqrt diCutoffSupportHi := Real.sqrt_le_sqrt ha3
   linarith
+
+/-- At `a = diCutoffSupportLo` the parameterised widening is the constant
+`(1 − (2 − √2)θ) / (2 √2)` of the `θ < (2 + √2)/2` statement. -/
+theorem diIbpEps_supportLo_eq (θ : ℝ) :
+    diIbpEps diCutoffSupportLo θ = (1 - (2 - Real.sqrt 2) * θ) / (2 * Real.sqrt 2) := by
+  unfold diIbpEps
+  rw [sqrt_supportLo]
+  have h2 : Real.sqrt 2 ≠ 0 := by positivity
+  rw [div_eq_div_iff (by norm_num : (2 : ℝ) ≠ 0) (mul_ne_zero two_ne_zero h2)]
+  have hinv : Real.sqrt 2 * (1 / Real.sqrt 2) = 1 := mul_one_div_cancel h2
+  calc (1 / Real.sqrt 2 - θ * (Real.sqrt 2 - 1)) * (2 * Real.sqrt 2)
+      = (Real.sqrt 2 * (1 / Real.sqrt 2)) * 2 -
+          θ * (Real.sqrt 2 * (Real.sqrt 2 - 1)) * 2 := by ring
+    _ = 1 * 2 - θ * (2 - Real.sqrt 2) * 2 := by rw [hinv, sqrt_two_mul_sub_one]
+    _ = (1 - (2 - Real.sqrt 2) * θ) * 2 := by ring
 
 /-! ### The pole stays away from the widened interval -/
 
@@ -172,9 +211,7 @@ private lemma diIbpMu_abs_le {N ω B c θ : ℝ} (hθ0 : 0 < θ) (hN : 0 < N) (h
   have hω0 : 0 < |ω| := lt_of_lt_of_le (by positivity) hω
   have hsN : 0 < Real.sqrt N := Real.sqrt_pos.mpr hN
   have hnn : 0 ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N := by
-    have : 0 ≤ Real.sqrt 2 - 1 := by
-      have : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
-      linarith
+    have h1 : 0 ≤ Real.sqrt 2 - 1 := sqrt_two_sub_one_nonneg
     positivity
   have hB' : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N * |ω| := by
     have h1 : 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c ≤
@@ -194,34 +231,59 @@ private lemma diIbpMu_abs_le {N ω B c θ : ℝ} (hθ0 : 0 < θ) (hN : 0 < N) (h
 
 /-- The key distance identity: the widened lower end is exactly `ε` away from `−μ`'s
 worst case. -/
-private lemma diIbpLo_sub_mu_eq_eps (θ : ℝ) :
-    diIbpLo θ - θ * (Real.sqrt 2 - 1) = diIbpEps θ := by
-  unfold diIbpLo diIbpEps diIbpMargin
-  rw [sqrt_supportLo]
-  have h2 : Real.sqrt 2 ≠ 0 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  field_simp [h2]
-  linear_combination -2 * θ * hsq
+private lemma diIbpLo_sub_mu_eq_eps (a θ : ℝ) :
+    diIbpLo a θ - θ * (Real.sqrt 2 - 1) = diIbpEps a θ := by
+  unfold diIbpLo diIbpEps
+  ring
 
-private lemma diIbpShift_ge_eps {N ω B c θ s : ℝ} (hθ0 : 0 < θ)
-    (_hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c) (hω : 1 / c ≤ |ω|)
+private lemma diIbpShift_ge_eps {N ω B c θ a s : ℝ} (hθ0 : 0 < θ) (hN : 0 < N)
+    (hc : 0 < c) (hω : 1 / c ≤ |ω|)
     (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
-    diIbpEps θ ≤ s + diIbpMu N ω B := by
+    (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
+    diIbpEps a θ ≤ s + diIbpMu N ω B := by
   have hμ := diIbpMu_abs_le hθ0 hN hc hω hB
-  have hkey := diIbpLo_sub_mu_eq_eps θ
-  have h1 : diIbpLo θ ≤ s := hs.1
+  have hkey := diIbpLo_sub_mu_eq_eps a θ
+  have h1 : diIbpLo a θ ≤ s := hs.1
   have h2 : -(θ * (Real.sqrt 2 - 1)) ≤ diIbpMu N ω B := by
     have := neg_abs_le (diIbpMu N ω B)
     linarith
   linarith
 
-private lemma diIbpShift_pos {N ω B c θ s : ℝ} (hθ0 : 0 < θ)
-    (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c) (hω : 1 / c ≤ |ω|)
-    (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
+private lemma diIbpShift_pos {N ω B c θ a s : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
+    (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
+    (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
     0 < s + diIbpMu N ω B :=
-  lt_of_lt_of_le (diIbpEps_pos hθ) (diIbpShift_ge_eps hθ0 hθ hN hc hω hB hs)
+  lt_of_lt_of_le (diIbpEps_pos hθa) (diIbpShift_ge_eps hθ0 hN hc hω hB hs)
+
+/-- The printed range `θ < 2` gives the pole separation at `a = 9/10`. -/
+theorem diIbp_shift_of_paper {θ : ℝ} (hθ : θ < 2) :
+    θ * (Real.sqrt 2 - 1) < Real.sqrt diPaperSupportLo := by
+  unfold diPaperSupportLo
+  have hnn : 0 ≤ Real.sqrt 2 - 1 := sqrt_two_sub_one_nonneg
+  have h1 : θ * (Real.sqrt 2 - 1) ≤ 2 * (Real.sqrt 2 - 1) :=
+    mul_le_mul_of_nonneg_right hθ.le hnn
+  have h2 : Real.sqrt 2 < 10 / 7 :=
+    (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 10 / 7)).mpr (by norm_num)
+  have h3 : 2 * (Real.sqrt 2 - 1) < 6 / 7 := by linarith
+  have h4 : (6 / 7 : ℝ) < Real.sqrt (9 / 10 : ℝ) :=
+    (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 6 / 7)).mpr (by norm_num)
+  linarith
+
+/-- The existing threshold `θ < (2 + √2)/2` gives the pole separation at
+`a = diCutoffSupportLo = 1/2`. -/
+theorem diIbp_shift_of_threshold {θ : ℝ} (hθ : θ < (2 + Real.sqrt 2) / 2) :
+    θ * (Real.sqrt 2 - 1) < Real.sqrt diCutoffSupportLo := by
+  have hm : 0 < 1 - (2 - Real.sqrt 2) * θ := diFullSupportMargin_pos hθ
+  rw [sqrt_supportLo]
+  have hpos : 0 < Real.sqrt 2 := by positivity
+  rw [lt_div_iff₀ hpos]
+  have hid : θ * (Real.sqrt 2 - 1) * Real.sqrt 2 = (2 - Real.sqrt 2) * θ := by
+    calc θ * (Real.sqrt 2 - 1) * Real.sqrt 2
+        = θ * (Real.sqrt 2 * (Real.sqrt 2 - 1)) := by ring
+      _ = θ * (2 - Real.sqrt 2) := by rw [sqrt_two_mul_sub_one]
+      _ = (2 - Real.sqrt 2) * θ := by ring
+  linarith
 
 /-! ### Smoothness of the phase, `ρ` and the amplitude -/
 
@@ -242,12 +304,12 @@ private lemma deriv_diIbpPhase (N ω B s : ℝ) :
   rw [h3.deriv]
   ring
 
-private lemma diIbpRho_mul_deriv_phase {N ω B c θ s : ℝ} (hθ0 : 0 < θ)
-    (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c) (hω : 1 / c ≤ |ω|)
-    (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
+private lemma diIbpRho_mul_deriv_phase {N ω B c θ a s : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
+    (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
+    (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
     diIbpRho N ω B s * deriv (diIbpPhase N ω B) s = 1 := by
-  have hshift := diIbpShift_pos hθ0 hθ hN hc hω hB hs
+  have hshift := diIbpShift_pos hθ0 hθa hN hc hω hB hs
   have hω0 : 0 < |ω| := lt_of_lt_of_le (by positivity) hω
   have hωne : ω ≠ 0 := fun h => by simp [h] at hω0
   unfold diIbpRho
@@ -264,12 +326,12 @@ private lemma diIbpRho_mul_deriv_phase {N ω B c θ s : ℝ} (hθ0 : 0 < θ)
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hωne) hN.ne') hshift.ne'
   exact inv_mul_cancel₀ hne
 
-private lemma contDiffAt_diIbpRho {N ω B c θ s : ℝ} (hθ0 : 0 < θ)
-    (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c) (hω : 1 / c ≤ |ω|)
-    (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
+private lemma contDiffAt_diIbpRho {N ω B c θ a s : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
+    (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
+    (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
     ContDiffAt ℝ diIbpSmoothOrder (diIbpRho N ω B) s := by
-  have hshift := diIbpShift_pos hθ0 hθ hN hc hω hB hs
+  have hshift := diIbpShift_pos hθ0 hθa hN hc hω hB hs
   have hω0 : 0 < |ω| := lt_of_lt_of_le (by positivity) hω
   have hωne : ω ≠ 0 := fun h => by simp [h] at hω0
   unfold diIbpRho
@@ -288,17 +350,17 @@ private lemma contDiff_diIbpAmp {N : ℝ} {η : ℝ → ℝ} (hη : ContDiff ℝ
 
 /-! ### `g_k` is smooth on the widened interval and vanishes off the support -/
 
-private lemma contDiffAt_diIbpSeq {N ω B c θ : ℝ} {η : ℝ → ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c)
+private lemma contDiffAt_diIbpSeq {N ω B c θ a : ℝ} {η : ℝ → ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
     (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
     (hη : ContDiff ℝ diIbpSmoothOrder η) (k : ℕ) {s : ℝ}
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
+    (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
     ContDiffAt ℝ diIbpSmoothOrder (diIbpSeq N ω B η k) s := by
   induction k generalizing s with
   | zero =>
     exact (contDiff_diIbpAmp hη).contDiffAt
   | succ k ih =>
-    have hρ := contDiffAt_diIbpRho hθ0 hθ hN hc hω hB hs
+    have hρ := contDiffAt_diIbpRho hθ0 hθa hN hc hω hB hs
     have hk := ih hs
     have hmul : ContDiffAt ℝ diIbpSmoothOrder
         (fun s => diIbpSeq N ω B η k s * diIbpRho N ω B s) s := hk.mul hρ
@@ -307,12 +369,12 @@ private lemma contDiffAt_diIbpSeq {N ω B c θ : ℝ} {η : ℝ → ℝ}
       hmul.derivWithin (m := diIbpSmoothOrder) (by simp)
     exact hd.neg
 
-private lemma diIbpSeq_eq_zero_of_outside {N ω B : ℝ} {η : ℝ → ℝ}
-    (hsupp : ∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi)
-    (k : ℕ) {s : ℝ}
-    (hs : s ∈ Ioo 0 (Real.sqrt diCutoffSupportLo) ∪ Ioi (Real.sqrt diCutoffSupportHi)) :
+private lemma diIbpSeq_eq_zero_of_outside {N ω B : ℝ} {η : ℝ → ℝ} {a : ℝ}
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
+    (ha0 : 0 ≤ a) (k : ℕ) {s : ℝ}
+    (hs : s ∈ Ioo 0 (Real.sqrt a) ∪ Ioi (Real.sqrt diCutoffSupportHi)) :
     diIbpSeq N ω B η k s = 0 := by
-  have hopen : IsOpen (Ioo (0 : ℝ) (Real.sqrt diCutoffSupportLo) ∪
+  have hopen : IsOpen (Ioo (0 : ℝ) (Real.sqrt a) ∪
       Ioi (Real.sqrt diCutoffSupportHi)) := isOpen_Ioo.union isOpen_Ioi
   induction k generalizing s with
   | zero =>
@@ -321,12 +383,11 @@ private lemma diIbpSeq_eq_zero_of_outside {N ω B : ℝ} {η : ℝ → ℝ}
       by_contra hne
       obtain ⟨h1, h2⟩ := hsupp (s ^ 2) hne
       rcases hs with ⟨hs0, hs1⟩ | hs1
-      · have hsq : s ^ 2 < diCutoffSupportLo := by
-          have h5 : s ^ 2 < (Real.sqrt diCutoffSupportLo) ^ 2 := by
-            rw [sq_lt_sq, abs_of_nonneg hs0.le, abs_of_nonneg (Real.sqrt_nonneg _)]
+      · have hsq : s ^ 2 < a := by
+          have h5 : s ^ 2 < (Real.sqrt a) ^ 2 := by
+            rw [sq_lt_sq, abs_of_nonneg hs0.le, abs_of_nonneg (Real.sqrt_nonneg a)]
             exact hs1
-          have h6 : (Real.sqrt diCutoffSupportLo) ^ 2 = diCutoffSupportLo :=
-            Real.sq_sqrt (by unfold diCutoffSupportLo; norm_num)
+          have h6 : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt ha0
           linarith
         linarith
       · have hsq : diCutoffSupportHi < s ^ 2 := by
@@ -435,15 +496,15 @@ private lemma diIbpRho_eq (N ω B s : ℝ) :
   rw [mul_inv]
 
 /-- The bound on `‖ρ^{(m)}‖` on the widened interval. -/
-private lemma norm_iteratedDeriv_rho_le {N ω B c θ : ℝ} (hθ0 : 0 < θ)
-    (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c) (hω : 1 / c ≤ |ω|)
-    (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c) (m : ℕ) {s : ℝ}
-    (hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)) :
+private lemma norm_iteratedDeriv_rho_le {N ω B c θ a : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
+    (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c) (m : ℕ)
+    {s : ℝ} (hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)) :
     ‖iteratedDeriv m (diIbpRho N ω B) s‖ ≤
-      diIbpRhoBound (diIbpEps θ) m / (N * |ω|) := by
-  have hshift := diIbpShift_pos hθ0 hθ hN hc hω hB hs
-  have hge := diIbpShift_ge_eps hθ0 hθ hN hc hω hB hs
-  have hε := diIbpEps_pos hθ
+      diIbpRhoBound (diIbpEps a θ) m / (N * |ω|) := by
+  have hshift := diIbpShift_pos hθ0 hθa hN hc hω hB hs
+  have hge := diIbpShift_ge_eps hθ0 hN hc hω hB hs
+  have hε := diIbpEps_pos hθa
   have hω0 : 0 < |ω| := lt_of_lt_of_le (by positivity) hω
   have hωne : ω ≠ 0 := fun h => by simp [h] at hω0
   have hfun : diIbpRho N ω B = fun s => (2 * ω * N)⁻¹ * (s + diIbpMu N ω B)⁻¹ := by
@@ -463,20 +524,20 @@ private lemma norm_iteratedDeriv_rho_le {N ω B c θ : ℝ} (hθ0 : 0 < θ)
     rw [norm_mul, norm_mul, ha, hb, hc]
     ring
   rw [hnorm]
-  have hinv : (s + diIbpMu N ω B)⁻¹ ≤ (diIbpEps θ)⁻¹ :=
+  have hinv : (s + diIbpMu N ω B)⁻¹ ≤ (diIbpEps a θ)⁻¹ :=
     inv_anti₀ hε hge
-  have hpow : ((s + diIbpMu N ω B)⁻¹) ^ (m + 1) ≤ ((diIbpEps θ)⁻¹) ^ (m + 1) :=
+  have hpow : ((s + diIbpMu N ω B)⁻¹) ^ (m + 1) ≤ ((diIbpEps a θ)⁻¹) ^ (m + 1) :=
     pow_le_pow_left₀ (inv_nonneg.mpr hshift.le) hinv _
-  have h5 : (2 * |ω| * N)⁻¹ * (m.factorial : ℝ) * ((diIbpEps θ)⁻¹) ^ (m + 1) =
-      diIbpRhoBound (diIbpEps θ) m / (N * |ω|) := by
+  have h5 : (2 * |ω| * N)⁻¹ * (m.factorial : ℝ) * ((diIbpEps a θ)⁻¹) ^ (m + 1) =
+      diIbpRhoBound (diIbpEps a θ) m / (N * |ω|) := by
     unfold diIbpRhoBound
     rw [inv_pow]
     have hN0 : N ≠ 0 := hN.ne'
     have hω0' : |ω| ≠ 0 := hω0.ne'
     field_simp [hN0, hω0', (pow_pos hε _).ne']
   calc (2 * |ω| * N)⁻¹ * (m.factorial : ℝ) * ((s + diIbpMu N ω B)⁻¹) ^ (m + 1)
-      ≤ (2 * |ω| * N)⁻¹ * (m.factorial : ℝ) * ((diIbpEps θ)⁻¹) ^ (m + 1) := by gcongr
-    _ = diIbpRhoBound (diIbpEps θ) m / (N * |ω|) := h5
+      ≤ (2 * |ω| * N)⁻¹ * (m.factorial : ℝ) * ((diIbpEps a θ)⁻¹) ^ (m + 1) := by gcongr
+    _ = diIbpRhoBound (diIbpEps a θ) m / (N * |ω|) := h5
 
 /-! ### The integration-by-parts step, in `ContDiffAt` form
 
@@ -572,69 +633,66 @@ theorem diIbp_step {a b : ℝ} {g ρ : ℝ → ℝ} {Ψ : ℝ → ℝ}
 
 /-! ### Iterating the step, and the interval estimate -/
 
-private lemma diIbpHi_gt {θ : ℝ} (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    Real.sqrt diCutoffSupportHi < diIbpHi θ := by
-  unfold diIbpHi
-  have := diIbpEps_pos hθ
-  linarith
+private lemma diIbpLo_mem_outside {a θ : ℝ} (hθ0 : 0 < θ)
+    (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) :
+    diIbpLo a θ ∈ Ioo 0 (Real.sqrt a) ∪ Ioi (Real.sqrt diCutoffSupportHi) :=
+  Or.inl ⟨diIbpLo_pos hθ0 hθa, diIbpLo_lt hθa⟩
 
-private lemma diIbpLo_mem_outside {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    diIbpLo θ ∈ Ioo 0 (Real.sqrt diCutoffSupportLo) ∪ Ioi (Real.sqrt diCutoffSupportHi) :=
-  Or.inl ⟨diIbpLo_pos hθ0 hθ, diIbpLo_lt hθ0 hθ⟩
-
-private lemma diIbpHi_mem_outside {θ : ℝ} (hθ : θ < (2 + Real.sqrt 2) / 2) :
-    diIbpHi θ ∈ Ioo 0 (Real.sqrt diCutoffSupportLo) ∪ Ioi (Real.sqrt diCutoffSupportHi) :=
-  Or.inr (diIbpHi_gt hθ)
+private lemma diIbpHi_mem_outside {a θ : ℝ} (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) :
+    diIbpHi a θ ∈ Ioo 0 (Real.sqrt a) ∪ Ioi (Real.sqrt diCutoffSupportHi) :=
+  Or.inr (diIbpHi_gt hθa)
 
 /-- **The `p`-fold integration by parts.**  Iterating `diIbp_step` on the widened interval,
 where every boundary term vanishes because the amplitude is zero on a neighbourhood of both
 endpoints. -/
-theorem diIbp_iterate {N ω B c θ : ℝ} {η : ℝ → ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c)
+theorem diIbp_iterate {N ω B c a θ : ℝ} {η : ℝ → ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi) (hN : 0 < N) (hc : 0 < c)
     (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
     (hη : ContDiff ℝ diIbpSmoothOrder η)
-    (hsupp : ∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi)
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
     (k : ℕ) :
-    (∫ s in diIbpLo θ..diIbpHi θ,
+    (∫ s in diIbpLo a θ..diIbpHi a θ,
         ((diIbpSeq N ω B η 0 s : ℝ) : ℂ) *
           Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))) =
       (1 / (2 * Real.pi * Complex.I)) ^ k *
-        ∫ s in diIbpLo θ..diIbpHi θ,
+        ∫ s in diIbpLo a θ..diIbpHi a θ,
           ((diIbpSeq N ω B η k s : ℝ) : ℂ) *
             Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ)) := by
+  have ha0 : 0 ≤ a := (diIbp_support_pos hθ0 hθa).le
   induction k with
   | zero => rw [pow_zero, one_mul]
   | succ k ih =>
-    have hab := diIbpLo_le_hi hθ0 hθ
-    have hmem : ∀ s ∈ Set.uIcc (diIbpLo θ) (diIbpHi θ),
-        s ∈ Icc (diIbpLo θ) (diIbpHi θ) := by
+    have hab := diIbpLo_le_hi hθa ha3
+    have hmem : ∀ s ∈ Set.uIcc (diIbpLo a θ) (diIbpHi a θ),
+        s ∈ Icc (diIbpLo a θ) (diIbpHi a θ) := by
       intro s hs
       rw [Set.uIcc_of_le hab] at hs
       exact hs
-    have hstep : (∫ s in diIbpLo θ..diIbpHi θ,
+    have hstep : (∫ s in diIbpLo a θ..diIbpHi a θ,
         ((diIbpSeq N ω B η k s : ℝ) : ℂ) *
           Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))) =
         (1 / (2 * Real.pi * Complex.I)) *
-          ∫ s in diIbpLo θ..diIbpHi θ,
+          ∫ s in diIbpLo a θ..diIbpHi a θ,
             ((diIbpSeq N ω B η (k + 1) s : ℝ) : ℂ) *
               Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ)) :=
-      diIbp_step (a := diIbpLo θ) (b := diIbpHi θ)
+      diIbp_step (a := diIbpLo a θ) (b := diIbpHi a θ)
         (g := diIbpSeq N ω B η k) (ρ := diIbpRho N ω B) (Ψ := diIbpPhase N ω B)
-        (fun s hs => contDiffAt_diIbpSeq hθ0 hθ hN hc hω hB hη k (hmem s hs))
-        (fun s hs => contDiffAt_diIbpRho hθ0 hθ hN hc hω hB (hmem s hs))
+        (fun s hs => contDiffAt_diIbpSeq hθ0 hθa hN hc hω hB hη k (hmem s hs))
+        (fun s hs => contDiffAt_diIbpRho hθ0 hθa hN hc hω hB (hmem s hs))
         (fun s _ => (contDiff_diIbpPhase N ω B).contDiffAt)
-        (fun s hs => diIbpRho_mul_deriv_phase hθ0 hθ hN hc hω hB (hmem s hs))
-        (diIbpSeq_eq_zero_of_outside hsupp k (diIbpLo_mem_outside hθ0 hθ))
-        (diIbpSeq_eq_zero_of_outside hsupp k (diIbpHi_mem_outside hθ))
+        (fun s hs => diIbpRho_mul_deriv_phase hθ0 hθa hN hc hω hB (hmem s hs))
+        (diIbpSeq_eq_zero_of_outside hsupp ha0 k (diIbpLo_mem_outside hθ0 hθa))
+        (diIbpSeq_eq_zero_of_outside hsupp ha0 k (diIbpHi_mem_outside hθa))
     rw [ih, hstep, pow_succ]
     ring
 
 /-! ### The constant must be chosen **before** `N`, `ω`, `B` and `c`
 
 An existentially quantified recursion constant can only be produced after `N`, `ω`, `B` and `c`
-are fixed, whereas `diIntegrationByPartsObligation` quantifies `∃ K` first.  The two lemmas
-below make the constant explicit: `A` depends only on `p` and `η`, and
-`T = diIbpTotalConst (diIbpEps θ) p` depends only on `p` and `θ`. -/
+are fixed, whereas the obligations quantify `∃ K` first.  The two lemmas below make the
+constant explicit: `A` depends only on `p` and `η`, and
+`T = diIbpTotalConst (diIbpEps a θ) p` depends only on `p`, `θ` and `a`. -/
 
 private lemma exists_uniform_amp_bound {η : ℝ → ℝ}
     (hη : ContDiff ℝ diIbpSmoothOrder η) (p : ℕ) {a b : ℝ} (hab : a ≤ b) :
@@ -656,18 +714,18 @@ private lemma exists_uniform_amp_bound {η : ℝ → ℝ}
 
 /-- The recursion bound with the constant `2A · T^k` spelled out, so that it is visibly
 independent of `N`, `ω`, `B` and `c`. -/
-lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} {A : ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c)
+lemma norm_iteratedDeriv_seq_le_explicit {N ω B c a θ : ℝ} {η : ℝ → ℝ} {A : ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a) (hN : 0 < N) (hc : 0 < c)
     (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
     (hη : ContDiff ℝ diIbpSmoothOrder η) (p : ℕ) (hA0 : 0 ≤ A)
-    (hA : ∀ j ≤ p, ∀ s ∈ Icc (diIbpLo θ) (diIbpHi θ),
+    (hA : ∀ j ≤ p, ∀ s ∈ Icc (diIbpLo a θ) (diIbpHi a θ),
       ‖iteratedDeriv j (fun s : ℝ => s * η (s ^ 2)) s‖ ≤ A)
     (k : ℕ) (hk : k ≤ p) :
-    ∀ j ≤ p - k, ∀ s ∈ Icc (diIbpLo θ) (diIbpHi θ),
+    ∀ j ≤ p - k, ∀ s ∈ Icc (diIbpLo a θ) (diIbpHi a θ),
       ‖iteratedDeriv j (diIbpSeq N ω B η k) s‖ ≤
-        2 * A * diIbpTotalConst (diIbpEps θ) p ^ k * N * (N * |ω|)⁻¹ ^ k := by
-  have hε := diIbpEps_pos hθ
-  have hT0 : 0 ≤ diIbpTotalConst (diIbpEps θ) p := diIbpTotalConst_nonneg hε p
+        2 * A * diIbpTotalConst (diIbpEps a θ) p ^ k * N * (N * |ω|)⁻¹ ^ k := by
+  have hε := diIbpEps_pos hθa
+  have hT0 : 0 ≤ diIbpTotalConst (diIbpEps a θ) p := diIbpTotalConst_nonneg hε p
   induction k with
   | zero =>
     intro j hj s hs
@@ -686,7 +744,7 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
   | succ k ih =>
     intro j hj s hs
     have hC := ih (by omega)
-    set T := diIbpTotalConst (diIbpEps θ) p
+    set T := diIbpTotalConst (diIbpEps a θ) p
     set D := 2 * A * T ^ k
     have hD0 : 0 ≤ D := mul_nonneg (mul_nonneg (by norm_num) hA0) (pow_nonneg hT0 k)
     have hstep : iteratedDeriv j (diIbpSeq N ω B η (k + 1)) s =
@@ -696,14 +754,14 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
       rw [h1, iteratedDeriv_fun_neg, ← iteratedDeriv_succ']
     rw [hstep, norm_neg]
     have hgk : ContDiffAt ℝ ((j + 1 : ℕ) : WithTop ℕ∞) (diIbpSeq N ω B η k) s :=
-      (contDiffAt_diIbpSeq hθ0 hθ hN hc hω hB hη k hs).of_le (by simp)
+      (contDiffAt_diIbpSeq hθ0 hθa hN hc hω hB hη k hs).of_le (by simp)
     have hρk : ContDiffAt ℝ ((j + 1 : ℕ) : WithTop ℕ∞) (diIbpRho N ω B) s :=
-      (contDiffAt_diIbpRho hθ0 hθ hN hc hω hB hs).of_le (by simp)
+      (contDiffAt_diIbpRho hθ0 hθa hN hc hω hB hs).of_le (by simp)
     rw [iteratedDeriv_mul hgk hρk]
     have hsum : ‖∑ i ∈ Finset.range (j + 2),
         ((j + 1).choose i : ℝ) * iteratedDeriv i (diIbpSeq N ω B η k) s *
           iteratedDeriv (j + 1 - i) (diIbpRho N ω B) s‖ ≤
-        D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps θ) j := by
+        D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps a θ) j := by
       calc ‖∑ i ∈ Finset.range (j + 2),
               ((j + 1).choose i : ℝ) * iteratedDeriv i (diIbpSeq N ω B η k) s *
                 iteratedDeriv (j + 1 - i) (diIbpRho N ω B) s‖
@@ -712,7 +770,7 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
                 iteratedDeriv (j + 1 - i) (diIbpRho N ω B) s‖ := norm_sum_le _ _
         _ ≤ ∑ i ∈ Finset.range (j + 2),
               ((j + 1).choose i : ℝ) * (D * N * (N * |ω|)⁻¹ ^ k) *
-                (diIbpRhoBound (diIbpEps θ) (j + 1 - i) / (N * |ω|)) := by
+                (diIbpRhoBound (diIbpEps a θ) (j + 1 - i) / (N * |ω|)) := by
             refine Finset.sum_le_sum fun i hi => ?_
             have hi' : i ≤ j + 1 := by
               rw [Finset.mem_range] at hi; omega
@@ -720,8 +778,8 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
             have h1 : ‖iteratedDeriv i (diIbpSeq N ω B η k) s‖ ≤
                 D * N * (N * |ω|)⁻¹ ^ k := hC i (by omega) s hs
             have h2 : ‖iteratedDeriv (j + 1 - i) (diIbpRho N ω B) s‖ ≤
-                diIbpRhoBound (diIbpEps θ) (j + 1 - i) / (N * |ω|) :=
-              norm_iteratedDeriv_rho_le hθ0 hθ hN hc hω hB (j + 1 - i) hs
+                diIbpRhoBound (diIbpEps a θ) (j + 1 - i) / (N * |ω|) :=
+              norm_iteratedDeriv_rho_le hθ0 hθa hN hc hω hB (j + 1 - i) hs
             have hnn : (0 : ℝ) ≤ ((j + 1).choose i : ℝ) := Nat.cast_nonneg _
             have hNN : 0 ≤ D * N * (N * |ω|)⁻¹ ^ k :=
               mul_nonneg (mul_nonneg hD0 hN.le)
@@ -733,15 +791,15 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
                   have h3 := mul_le_mul_of_nonneg_left h1 hnn
                   exact mul_le_mul_of_nonneg_right h3 (norm_nonneg _)
               _ ≤ ((j + 1).choose i : ℝ) * (D * N * (N * |ω|)⁻¹ ^ k) *
-                    (diIbpRhoBound (diIbpEps θ) (j + 1 - i) / (N * |ω|)) :=
+                    (diIbpRhoBound (diIbpEps a θ) (j + 1 - i) / (N * |ω|)) :=
                   mul_le_mul_of_nonneg_left h2 (mul_nonneg hnn hNN)
-        _ = D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps θ) j := by
+        _ = D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps a θ) j := by
             unfold diIbpStepConst
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun i _ => ?_
             rw [pow_succ]
             ring
-    have hT' : diIbpStepConst (diIbpEps θ) j ≤ T := diIbpStepConst_le_total hε (by omega)
+    have hT' : diIbpStepConst (diIbpEps a θ) j ≤ T := diIbpStepConst_le_total hε (by omega)
     have hNN' : 0 ≤ D * N * (N * |ω|)⁻¹ ^ (k + 1) :=
       mul_nonneg (mul_nonneg hD0 hN.le)
         (pow_nonneg (inv_nonneg.mpr (mul_nonneg hN.le (abs_nonneg ω))) (k + 1))
@@ -752,27 +810,28 @@ lemma norm_iteratedDeriv_seq_le_explicit {N ω B c θ : ℝ} {η : ℝ → ℝ} 
     calc ‖∑ i ∈ Finset.range (j + 2),
             ((j + 1).choose i : ℝ) * iteratedDeriv i (diIbpSeq N ω B η k) s *
               iteratedDeriv (j + 1 - i) (diIbpRho N ω B) s‖
-        ≤ D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps θ) j := hsum
+        ≤ D * N * (N * |ω|)⁻¹ ^ (k + 1) * diIbpStepConst (diIbpEps a θ) j := hsum
       _ ≤ D * N * (N * |ω|)⁻¹ ^ (k + 1) * T :=
           mul_le_mul_of_nonneg_left hT' hNN'
       _ = (D * T) * N * (N * |ω|)⁻¹ ^ (k + 1) := by ring
       _ = 2 * A * T ^ (k + 1) * N * (N * |ω|)⁻¹ ^ (k + 1) := by rw [hDT]
 
 /-- **The interval estimate, with the recursion constant as an explicit parameter.** -/
-theorem diIbp_interval_bound_of {N ω B c θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2) (hN : 0 < N) (hc : 0 < c)
+theorem diIbp_interval_bound_of {N ω B c a θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi) (hN : 0 < N) (hc : 0 < c)
     (hω : 1 / c ≤ |ω|) (hB : |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c)
     (hη : ContDiff ℝ diIbpSmoothOrder η)
-    (hsupp : ∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi)
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
     (p : ℕ) (hC0 : 0 ≤ C)
-    (hC : ∀ s ∈ Icc (diIbpLo θ) (diIbpHi θ),
+    (hC : ∀ s ∈ Icc (diIbpLo a θ) (diIbpHi a θ),
       ‖diIbpSeq N ω B η p s‖ ≤ C * N * (N * |ω|)⁻¹ ^ p) :
-    ‖∫ s in diIbpLo θ..diIbpHi θ,
+    ‖∫ s in diIbpLo a θ..diIbpHi a θ,
         ((diIbpAmp N η s : ℝ) : ℂ) *
           Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))‖ ≤
       4 * C * (2 * Real.pi)⁻¹ ^ p * N * (N * |ω|)⁻¹ ^ p := by
-  have hab := diIbpLo_le_hi hθ0 hθ
-  have hiter := diIbp_iterate hθ0 hθ hN hc hω hB hη hsupp p
+  have hab := diIbpLo_le_hi hθa ha3
+  have hiter := diIbp_iterate hθ0 hθa ha3 hN hc hω hB hη hsupp p
   have h0 : diIbpSeq N ω B η 0 = diIbpAmp N η := rfl
   rw [h0] at hiter
   rw [hiter, norm_mul, norm_pow]
@@ -782,7 +841,7 @@ theorem diIbp_interval_bound_of {N ω B c θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
     rw [norm_div, norm_one, h, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (by positivity), one_div]
   rw [hn1]
-  have hbound : ∀ s ∈ Set.uIcc (diIbpLo θ) (diIbpHi θ),
+  have hbound : ∀ s ∈ Set.uIcc (diIbpLo a θ) (diIbpHi a θ),
       ‖((diIbpSeq N ω B η p s : ℝ) : ℂ) *
         Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))‖ ≤
         C * N * (N * |ω|)⁻¹ ^ p := by
@@ -794,7 +853,7 @@ theorem diIbp_interval_bound_of {N ω B c θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
       Real.norm_eq_abs]
     exact hC s hs
   have hint := norm_integral_le_of_norm_le_const
-    (a := diIbpLo θ) (b := diIbpHi θ)
+    (a := diIbpLo a θ) (b := diIbpHi a θ)
     (C := C * N * (N * |ω|)⁻¹ ^ p)
     (f := fun s => ((diIbpSeq N ω B η p s : ℝ) : ℂ) *
       Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ)))
@@ -802,28 +861,25 @@ theorem diIbp_interval_bound_of {N ω B c θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
   have hnn : 0 ≤ C * N * (N * |ω|)⁻¹ ^ p :=
     mul_nonneg (mul_nonneg hC0 hN.le)
       (pow_nonneg (inv_nonneg.mpr (mul_nonneg hN.le (abs_nonneg ω))) p)
-  have hlen : |diIbpHi θ - diIbpLo θ| ≤ 4 := by
+  have hlen : |diIbpHi a θ - diIbpLo a θ| ≤ 4 := by
     rw [abs_of_nonneg (sub_nonneg.mpr hab)]
-    unfold diIbpHi diIbpLo
-    have hε : diIbpEps θ ≤ 1 := by
-      unfold diIbpEps
-      rw [div_le_one (by positivity)]
-      have hm := diIbpMargin_lt_one hθ0
-      have h1 : 1 ≤ 2 * Real.sqrt 2 := by
-        have : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
-        linarith
-      linarith
+    have hnnθ : 0 ≤ θ * (Real.sqrt 2 - 1) := by
+      have h1 : 0 ≤ Real.sqrt 2 - 1 := sqrt_two_sub_one_nonneg
+      positivity
     have hhi : Real.sqrt diCutoffSupportHi ≤ 2 := by
       rw [sqrt_supportHi]
       nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
-    have hlo : 0 ≤ Real.sqrt diCutoffSupportLo := Real.sqrt_nonneg _
+    have hident : diIbpHi a θ - diIbpLo a θ =
+        Real.sqrt diCutoffSupportHi - θ * (Real.sqrt 2 - 1) := by
+      unfold diIbpHi diIbpLo diIbpEps
+      ring
     linarith
-  have hfinal : ‖∫ s in diIbpLo θ..diIbpHi θ,
+  have hfinal : ‖∫ s in diIbpLo a θ..diIbpHi a θ,
       ((diIbpSeq N ω B η p s : ℝ) : ℂ) *
         Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))‖ ≤
       4 * C * N * (N * |ω|)⁻¹ ^ p :=
     le_of_le_of_eq (le_trans hint (mul_le_mul_of_nonneg_left hlen hnn)) (by ring)
-  calc ((2 * Real.pi)⁻¹) ^ p * ‖∫ s in diIbpLo θ..diIbpHi θ,
+  calc ((2 * Real.pi)⁻¹) ^ p * ‖∫ s in diIbpLo a θ..diIbpHi a θ,
           ((diIbpSeq N ω B η p s : ℝ) : ℂ) *
             Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))‖
       ≤ ((2 * Real.pi)⁻¹) ^ p * (4 * C * N * (N * |ω|)⁻¹ ^ p) :=
@@ -831,110 +887,111 @@ theorem diIbp_interval_bound_of {N ω B c θ : ℝ} {η : ℝ → ℝ} {C : ℝ}
     _ = 4 * C * ((2 * Real.pi)⁻¹) ^ p * N * (N * |ω|)⁻¹ ^ p := by ring
 
 /-- **The interval estimate, uniform in `N`, `ω`, `B` and `c`.**  This is the shape the
-obligation needs: the constant is chosen before the parameters. -/
-theorem diIbp_interval_bound_uniform {θ : ℝ} {η : ℝ → ℝ}
-    (hθ0 : 0 < θ) (hθ : θ < (2 + Real.sqrt 2) / 2)
+obligations need: the constant is chosen before the parameters. -/
+theorem diIbp_interval_bound_uniform {a θ : ℝ} {η : ℝ → ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi)
     (hη : ContDiff ℝ diIbpSmoothOrder η)
-    (hsupp : ∀ t, η t ≠ 0 → diCutoffSupportLo ≤ t ∧ t ≤ diCutoffSupportHi)
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
     (p : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (N ω B c : ℝ), 0 < N → 0 < c → 1 / c ≤ |ω| →
       |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
-      ‖∫ s in diIbpLo θ..diIbpHi θ,
+      ‖∫ s in diIbpLo a θ..diIbpHi a θ,
           ((diIbpAmp N η s : ℝ) : ℂ) *
             Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))‖ ≤
         K * N * (N * |ω|)⁻¹ ^ p := by
-  have hab := diIbpLo_le_hi hθ0 hθ
+  have hab := diIbpLo_le_hi hθa ha3
   obtain ⟨A, hA0, hA⟩ := exists_uniform_amp_bound hη p hab
-  have hT0 : 0 ≤ diIbpTotalConst (diIbpEps θ) p :=
-    diIbpTotalConst_nonneg (diIbpEps_pos hθ) p
-  refine ⟨4 * (2 * A * diIbpTotalConst (diIbpEps θ) p ^ p) * (2 * Real.pi)⁻¹ ^ p,
+  have hT0 : 0 ≤ diIbpTotalConst (diIbpEps a θ) p :=
+    diIbpTotalConst_nonneg (diIbpEps_pos hθa) p
+  refine ⟨4 * (2 * A * diIbpTotalConst (diIbpEps a θ) p ^ p) * (2 * Real.pi)⁻¹ ^ p,
     by positivity, ?_⟩
   intro N ω B c hN hc hω hB
-  have hC : ∀ s ∈ Icc (diIbpLo θ) (diIbpHi θ),
+  have hC : ∀ s ∈ Icc (diIbpLo a θ) (diIbpHi a θ),
       ‖diIbpSeq N ω B η p s‖ ≤
-        (2 * A * diIbpTotalConst (diIbpEps θ) p ^ p) * N * (N * |ω|)⁻¹ ^ p := by
+        (2 * A * diIbpTotalConst (diIbpEps a θ) p ^ p) * N * (N * |ω|)⁻¹ ^ p := by
     intro s hs
-    have h := norm_iteratedDeriv_seq_le_explicit hθ0 hθ hN hc hω hB hη p hA0 hA p (le_refl p)
+    have h := norm_iteratedDeriv_seq_le_explicit hθ0 hθa hN hc hω hB hη p hA0 hA p (le_refl p)
       0 (by omega) s hs
     rw [iteratedDeriv_zero] at h
     exact h
-  exact diIbp_interval_bound_of hθ0 hθ hN hc hω hB hη hsupp p
+  exact diIbp_interval_bound_of hθ0 hθa ha3 hN hc hω hB hη hsupp p
     (mul_nonneg (mul_nonneg (by norm_num) hA0) (pow_nonneg hT0 p)) hC
 
 /-! ### From the widened interval back to the whole line
 
-The obligation integrates over all of `ℝ`.  The support of `t ↦ η(t/N)` sits in `[N/2, 3N]`, the
-substitution `t = N s²` turns that into `[1/√2, √3]`, and on the widened interval the integrand
-vanishes outside `[1/√2, √3]`, so the integral may be moved to `[diIbpLo θ, diIbpHi θ]`. -/
+The obligations integrate over all of `ℝ`.  The support of `t ↦ η(t/N)` sits in `[aN, 3N]`,
+the substitution `t = N s²` turns that into `[√a, √3]`, and on the widened interval the
+integrand vanishes outside `[√a, √3]`, so the integral may be moved to
+`[diIbpLo a θ, diIbpHi a θ]`. -/
 
-/-- Change of variables `t = N u²` on `[N/2, 3N]`. -/
-theorem diIbp_change_of_variables (N : ℝ) (hN : 0 < N) (F : ℝ → ℂ) :
-    (∫ t in Icc (N / 2) (3 * N), F t) =
-      ∫ u in Icc (1 / Real.sqrt 2) (Real.sqrt 3), (2 * N * u) • F (N * u ^ 2) := by
-  set a : ℝ := 1 / Real.sqrt 2
-  set b : ℝ := Real.sqrt 3
-  have ha : 0 < a := by
-    dsimp [a]
-    positivity
-  have hab : a ≤ b := by
-    have h1 : a ≤ 1 := by
-      dsimp [a]
-      rw [div_le_one (Real.sqrt_pos.mpr (by norm_num))]
-      exact Real.le_sqrt_of_sq_le (by norm_num)
-    have h2 : 1 ≤ b := by
-      dsimp [b]
-      exact Real.one_le_sqrt.mpr (by norm_num)
-    linarith
+/-- Change of variables `t = N u²` on `[aN, 3N]`. -/
+theorem diIbp_change_of_variables (N : ℝ) (hN : 0 < N) {a : ℝ} (ha0 : 0 < a)
+    (ha3 : a ≤ diCutoffSupportHi) (F : ℝ → ℂ) :
+    (∫ t in Icc (a * N) (3 * N), F t) =
+      ∫ u in Icc (Real.sqrt a) (Real.sqrt 3), (2 * N * u) • F (N * u ^ 2) := by
+  set s0 : ℝ := Real.sqrt a
+  set s1 : ℝ := Real.sqrt 3
+  have hs0 : 0 < s0 := Real.sqrt_pos.mpr ha0
+  have hs01 : s0 ≤ s1 := Real.sqrt_le_sqrt ha3
   have hderiv : ∀ u : ℝ, HasDerivAt (fun u : ℝ => N * u ^ 2) (N * (2 * u)) u := by
     intro u
     simpa using ((hasDerivAt_pow 2 u).const_mul N)
-  have hcont : ContinuousOn (fun u : ℝ => N * u ^ 2) (Icc a b) :=
+  have hcont : ContinuousOn (fun u : ℝ => N * u ^ 2) (Icc s0 s1) :=
     (continuous_const.mul (continuous_pow 2)).continuousOn
-  have hmono : StrictMonoOn (fun u : ℝ => N * u ^ 2) (Icc a b) := by
-    refine strictMonoOn_of_deriv_pos (convex_Icc a b) hcont ?_
+  have hmono : StrictMonoOn (fun u : ℝ => N * u ^ 2) (Icc s0 s1) := by
+    refine strictMonoOn_of_deriv_pos (convex_Icc s0 s1) hcont ?_
     intro u hu
     rw [interior_Icc] at hu
-    have hu0 : 0 < u := lt_trans ha hu.1
+    have hu0 : 0 < u := lt_trans hs0 hu.1
     rw [(hderiv u).deriv]
     positivity
-  have hinj : InjOn (fun u : ℝ => N * u ^ 2) (Icc a b) := hmono.injOn
-  have hwithin : ∀ u ∈ Icc a b, HasDerivWithinAt (fun u : ℝ => N * u ^ 2) (N * (2 * u))
-      (Icc a b) u := fun u _ => (hderiv u).hasDerivWithinAt
-  have himg : (fun u : ℝ => N * u ^ 2) '' Icc a b = Icc (N / 2) (3 * N) := by
-    rw [hcont.image_Icc_of_monotoneOn hab hmono.monotoneOn]
+  have hinj : InjOn (fun u : ℝ => N * u ^ 2) (Icc s0 s1) := hmono.injOn
+  have hwithin : ∀ u ∈ Icc s0 s1, HasDerivWithinAt (fun u : ℝ => N * u ^ 2) (N * (2 * u))
+      (Icc s0 s1) u := fun u _ => (hderiv u).hasDerivWithinAt
+  have himg : (fun u : ℝ => N * u ^ 2) '' Icc s0 s1 = Icc (a * N) (3 * N) := by
+    rw [hcont.image_Icc_of_monotoneOn hs01 hmono.monotoneOn]
     congr 1
-    · dsimp [a]
-      have hsq : (1 / Real.sqrt 2) ^ 2 = (1 : ℝ) / 2 := by
-        rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
+    · dsimp [s0]
+      have hsq : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt ha0.le
       rw [hsq]
       ring
-    · dsimp [b]
+    · dsimp [s1]
       have hsq : (Real.sqrt 3) ^ 2 = (3 : ℝ) := Real.sq_sqrt (by norm_num)
       rw [hsq]
       ring
   rw [← himg, integral_image_eq_integral_abs_deriv_smul measurableSet_Icc hwithin hinj]
   refine setIntegral_congr_fun measurableSet_Icc ?_
   intro u hu
-  have hu0 : 0 ≤ u := le_trans ha.le hu.1
+  have hu0 : 0 ≤ u := le_trans hs0.le hu.1
   have habs : |N * (2 * u)| = 2 * N * u := by
     rw [abs_of_nonneg (by positivity)]
     ring
   dsimp only
   rw [habs]
 
-/-- **The obligation.**  Repeated integration by parts discharges
-`diIntegrationByPartsObligation`: the constant `K` depends only on `p`, `θ` and `η`. -/
-theorem diIntegrationByPartsObligation_holds : diIntegrationByPartsObligation := by
-  unfold diIntegrationByPartsObligation
-  intro p θ η _hp hθ0 hθ _hη1 hsupp hη
-  obtain ⟨K, hK0, hK⟩ := diIbp_interval_bound_uniform hθ0 hθ hη hsupp p
+/-- **The whole-line estimate, uniform in `N`, `ω`, `B` and `c`.**  This is the
+parameterised theorem from which both obligations are read off. -/
+theorem diIbp_whole_line_bound {a θ : ℝ} {η : ℝ → ℝ}
+    (hθ0 : 0 < θ) (hθa : θ * (Real.sqrt 2 - 1) < Real.sqrt a)
+    (ha3 : a ≤ diCutoffSupportHi)
+    (hη : ContDiff ℝ diIbpSmoothOrder η)
+    (hsupp : ∀ t, η t ≠ 0 → a ≤ t ∧ t ≤ diCutoffSupportHi)
+    (p : ℕ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (N ω B c : ℝ), 0 < N → 0 < c → 1 / c ≤ |ω| →
+      |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
+      ‖∫ t : ℝ, (η (t / N) : ℂ) *
+          Complex.exp (2 * Real.pi * Complex.I * ((ω * t + B * Real.sqrt t : ℝ) : ℂ))‖ ≤
+        K * N * (|ω| * N) ^ (-(p : ℝ)) := by
+  have ha0 : 0 < a := diIbp_support_pos hθ0 hθa
+  obtain ⟨K, hK0, hK⟩ := diIbp_interval_bound_uniform hθ0 hθa ha3 hη hsupp p
   refine ⟨K, hK0, fun N ω B c hN hc hω hB => ?_⟩
-  have hab := diIbpLo_le_hi hθ0 hθ
+  have hab := diIbpLo_le_hi hθa ha3
   set F : ℝ → ℂ := fun t => (η (t / N) : ℂ) *
     Complex.exp (2 * Real.pi * Complex.I * ((ω * t + B * Real.sqrt t : ℝ) : ℂ))
   set G : ℝ → ℂ := fun s => ((diIbpAmp N η s : ℝ) : ℂ) *
     Complex.exp (2 * Real.pi * Complex.I * (diIbpPhase N ω B s : ℂ))
-  have hsuppF : Function.support F ⊆ Icc (N / 2) (3 * N) := by
+  have hsuppF : Function.support F ⊆ Icc (a * N) (3 * N) := by
     intro t ht
     simp only [Function.mem_support] at ht
     have hηne : η (t / N) ≠ 0 := by
@@ -942,33 +999,31 @@ theorem diIntegrationByPartsObligation_holds : diIntegrationByPartsObligation :=
       apply ht
       simp only [F, h0, Complex.ofReal_zero, zero_mul]
     obtain ⟨h1, h2⟩ := hsupp (t / N) hηne
-    have hlo : diCutoffSupportLo = (1 / 2 : ℝ) := rfl
     have hhi : diCutoffSupportHi = (3 : ℝ) := rfl
-    rw [hlo] at h1
     rw [hhi] at h2
-    have h1' : N / 2 ≤ t := by
+    have h1' : a * N ≤ t := by
       have := (le_div_iff₀ hN).mp h1
       linarith
     have h2' : t ≤ 3 * N := by
       have := (div_le_iff₀ hN).mp h2
       linarith
     exact ⟨h1', h2'⟩
-  have hwhole : (∫ t : ℝ, F t) = ∫ t in Icc (N / 2) (3 * N), F t := by
+  have hwhole : (∫ t : ℝ, F t) = ∫ t in Icc (a * N) (3 * N), F t := by
     rw [← MeasureTheory.integral_indicator measurableSet_Icc]
     refine congrArg (fun H : ℝ → ℂ => ∫ t, H t) ?_
     funext t
-    by_cases ht : t ∈ Icc (N / 2) (3 * N)
+    by_cases ht : t ∈ Icc (a * N) (3 * N)
     · exact (Set.indicator_of_mem ht F).symm
     · rw [Set.indicator_of_notMem ht]
       by_contra hne
       exact ht (hsuppF (Function.mem_support.mpr hne))
-  have hchg : (∫ t in Icc (N / 2) (3 * N), F t) =
-      ∫ s in Icc (1 / Real.sqrt 2) (Real.sqrt 3), (2 * N * s) • F (N * s ^ 2) :=
-    diIbp_change_of_variables N hN F
-  have hfun : ∀ s ∈ Icc (1 / Real.sqrt 2) (Real.sqrt 3),
+  have hchg : (∫ t in Icc (a * N) (3 * N), F t) =
+      ∫ s in Icc (Real.sqrt a) (Real.sqrt 3), (2 * N * s) • F (N * s ^ 2) :=
+    diIbp_change_of_variables N hN ha0 ha3 F
+  have hfun : ∀ s ∈ Icc (Real.sqrt a) (Real.sqrt 3),
       (2 * N * s) • F (N * s ^ 2) = G s := by
     intro s hs
-    have hs0 : 0 ≤ s := le_trans (by positivity) hs.1
+    have hs0 : 0 ≤ s := le_trans (Real.sqrt_nonneg a) hs.1
     have hsq : Real.sqrt (N * s ^ 2) = Real.sqrt N * s := by
       rw [Real.sqrt_mul hN.le, Real.sqrt_sq hs0]
     have hdiv : (N * s ^ 2) / N = s ^ 2 := by field_simp [hN.ne']
@@ -977,35 +1032,29 @@ theorem diIntegrationByPartsObligation_holds : diIntegrationByPartsObligation :=
     simp only [F, G, diIbpAmp, diIbpPhase, hdiv, hsq, Complex.real_smul, hexp]
     push_cast
     ring
-  have hsub : Icc (1 / Real.sqrt 2) (Real.sqrt 3) ⊆
-      Icc (diIbpLo θ) (diIbpHi θ) := by
+  have hsub : Icc (Real.sqrt a) (Real.sqrt 3) ⊆
+      Icc (diIbpLo a θ) (diIbpHi a θ) := by
     intro s hs
-    have h1 : diIbpLo θ ≤ 1 / Real.sqrt 2 := by
-      have h := diIbpLo_lt hθ0 hθ
-      rw [sqrt_supportLo] at h
-      exact h.le
-    have h2 : Real.sqrt 3 ≤ diIbpHi θ := by
-      have h := diIbpHi_gt hθ
+    have h1 : diIbpLo a θ ≤ Real.sqrt a := (diIbpLo_lt hθa).le
+    have h2 : Real.sqrt 3 ≤ diIbpHi a θ := by
+      have h := diIbpHi_gt hθa
       rw [sqrt_supportHi] at h
       exact h.le
     exact ⟨le_trans h1 hs.1, le_trans hs.2 h2⟩
-  have hGzero : ∀ s ∈ Icc (diIbpLo θ) (diIbpHi θ),
-      s ∉ Icc (1 / Real.sqrt 2) (Real.sqrt 3) → G s = 0 := by
+  have hGzero : ∀ s ∈ Icc (diIbpLo a θ) (diIbpHi a θ),
+      s ∉ Icc (Real.sqrt a) (Real.sqrt 3) → G s = 0 := by
     intro s hs hnot
-    have hs0 : 0 < s := lt_of_lt_of_le (diIbpLo_pos hθ0 hθ) hs.1
+    have hs0 : 0 < s := lt_of_lt_of_le (diIbpLo_pos hθ0 hθa) hs.1
     have hη0 : η (s ^ 2) = 0 := by
       by_contra hne
       obtain ⟨h1, h2⟩ := hsupp (s ^ 2) hne
-      have hlo : diCutoffSupportLo = (1 / 2 : ℝ) := rfl
       have hhi : diCutoffSupportHi = (3 : ℝ) := rfl
-      rw [hlo] at h1
       rw [hhi] at h2
-      have hA : 1 / Real.sqrt 2 ≤ s := by
-        have h4 : (1 / Real.sqrt 2) ^ 2 = (1 : ℝ) / 2 := by
-          rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
-        have h3 : (1 / Real.sqrt 2) ^ 2 ≤ s ^ 2 := by linarith
+      have hA : Real.sqrt a ≤ s := by
+        have h4 : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt ha0.le
+        have h3 : (Real.sqrt a) ^ 2 ≤ s ^ 2 := by linarith
         have h5 := sq_le_sq.mp h3
-        rw [abs_of_pos (by positivity), abs_of_pos hs0] at h5
+        rw [abs_of_nonneg (Real.sqrt_nonneg a), abs_of_pos hs0] at h5
         exact h5
       have hB : s ≤ Real.sqrt 3 := by
         have h4 : Real.sqrt 3 ^ 2 = (3 : ℝ) := Real.sq_sqrt (by norm_num)
@@ -1015,35 +1064,143 @@ theorem diIntegrationByPartsObligation_holds : diIntegrationByPartsObligation :=
         exact h5
       exact hnot ⟨hA, hB⟩
     simp only [G, diIbpAmp, hη0, mul_zero, Complex.ofReal_zero, zero_mul]
-  have hwiden : (∫ s in Icc (1 / Real.sqrt 2) (Real.sqrt 3), G s) =
-      ∫ s in Icc (diIbpLo θ) (diIbpHi θ), G s := by
+  have hwiden : (∫ s in Icc (Real.sqrt a) (Real.sqrt 3), G s) =
+      ∫ s in Icc (diIbpLo a θ) (diIbpHi a θ), G s := by
     rw [← MeasureTheory.integral_indicator measurableSet_Icc,
         ← MeasureTheory.integral_indicator measurableSet_Icc]
     refine congrArg (fun H : ℝ → ℂ => ∫ s, H s) ?_
     funext s
-    by_cases hs : s ∈ Icc (diIbpLo θ) (diIbpHi θ)
-    · by_cases hs' : s ∈ Icc (1 / Real.sqrt 2) (Real.sqrt 3)
+    by_cases hs : s ∈ Icc (diIbpLo a θ) (diIbpHi a θ)
+    · by_cases hs' : s ∈ Icc (Real.sqrt a) (Real.sqrt 3)
       · rw [Set.indicator_of_mem hs', Set.indicator_of_mem hs]
       · rw [Set.indicator_of_notMem hs', Set.indicator_of_mem hs]
         exact (hGzero s hs hs').symm
-    · have hs' : s ∉ Icc (1 / Real.sqrt 2) (Real.sqrt 3) := fun h => hs (hsub h)
+    · have hs' : s ∉ Icc (Real.sqrt a) (Real.sqrt 3) := fun h => hs (hsub h)
       rw [Set.indicator_of_notMem hs', Set.indicator_of_notMem hs]
-  have hIcc : (∫ s in Icc (diIbpLo θ) (diIbpHi θ), G s) =
-      ∫ s in diIbpLo θ..diIbpHi θ, G s := by
+  have hIcc : (∫ s in Icc (diIbpLo a θ) (diIbpHi a θ), G s) =
+      ∫ s in diIbpLo a θ..diIbpHi a θ, G s := by
     rw [MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hab]
   have hbound := hK N ω B c hN hc hω hB
   have hpow : (N * |ω|)⁻¹ ^ p = (|ω| * N) ^ (-(p : ℝ)) := by
     rw [inv_pow, ← Real.rpow_natCast,
         ← Real.rpow_neg (mul_nonneg hN.le (abs_nonneg ω)), mul_comm]
   calc ‖∫ t : ℝ, F t‖
-      = ‖∫ t in Icc (N / 2) (3 * N), F t‖ := by rw [hwhole]
-    _ = ‖∫ s in Icc (1 / Real.sqrt 2) (Real.sqrt 3), (2 * N * s) • F (N * s ^ 2)‖ := by
+      = ‖∫ t in Icc (a * N) (3 * N), F t‖ := by rw [hwhole]
+    _ = ‖∫ s in Icc (Real.sqrt a) (Real.sqrt 3), (2 * N * s) • F (N * s ^ 2)‖ := by
         rw [hchg]
-    _ = ‖∫ s in Icc (1 / Real.sqrt 2) (Real.sqrt 3), G s‖ := by
+    _ = ‖∫ s in Icc (Real.sqrt a) (Real.sqrt 3), G s‖ := by
         rw [MeasureTheory.setIntegral_congr_fun measurableSet_Icc hfun]
-    _ = ‖∫ s in Icc (diIbpLo θ) (diIbpHi θ), G s‖ := by rw [hwiden]
-    _ = ‖∫ s in diIbpLo θ..diIbpHi θ, G s‖ := by rw [hIcc]
+    _ = ‖∫ s in Icc (diIbpLo a θ) (diIbpHi a θ), G s‖ := by rw [hwiden]
+    _ = ‖∫ s in diIbpLo a θ..diIbpHi a θ, G s‖ := by rw [hIcc]
     _ ≤ K * N * (N * |ω|)⁻¹ ^ p := hbound
     _ = K * N * (|ω| * N) ^ (-(p : ℝ)) := by rw [hpow]
+
+/-! ### The two obligations -/
+
+/-- **The obligation.**  Repeated integration by parts discharges
+`diIntegrationByPartsObligation`: the constant `K` depends only on `p`, `θ` and `η`. -/
+theorem diIntegrationByPartsObligation_holds : diIntegrationByPartsObligation := by
+  unfold diIntegrationByPartsObligation
+  intro p θ η _hp hθ0 hθ _hη1 hsupp hη
+  exact diIbp_whole_line_bound hθ0 (diIbp_shift_of_threshold hθ)
+    (by unfold diCutoffSupportLo diCutoffSupportHi; norm_num) hη hsupp p
+
+/-- **The printed range.**  Printed p. 229 states (1.27) for `0 < θ < 2`.  Printed p. 256
+leaves `η` free on `[1/2, 1)`, so the estimate holds in that range for every smooth cutoff
+supported in `[diPaperSupportLo, diCutoffSupportHi] = [9/10, 3]`, and such a cutoff exists
+(`exists_paperAdmissibleEta`).  This is **not** the same statement as
+`diIntegrationByPartsObligation`, whose support is the whole `[1/2, 3]`. -/
+def diIntegrationByPartsPaperObligation : Prop :=
+  ∀ (p : ℕ) (θ : ℝ) (η : ℝ → ℝ),
+    2 ≤ p → 0 < θ → θ < 2 →
+    (∀ t, |η t| ≤ 1) →
+    (∀ t, η t ≠ 0 → diPaperSupportLo ≤ t ∧ t ≤ diCutoffSupportHi) →
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η →
+    ∃ K : ℝ, 0 ≤ K ∧
+      ∀ (N ω B c : ℝ),
+        0 < N → 0 < c →
+        1 / c ≤ |ω| →
+        |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
+        ‖∫ t : ℝ, (η (t / N) : ℂ) *
+            Complex.exp (2 * Real.pi * Complex.I *
+              ((ω * t + B * Real.sqrt t : ℝ) : ℂ))‖ ≤
+          K * N * (|ω| * N) ^ (-(p : ℝ))
+
+theorem diIntegrationByPartsPaperObligation_holds :
+    diIntegrationByPartsPaperObligation := by
+  unfold diIntegrationByPartsPaperObligation
+  intro p θ η _hp hθ0 hθ _hη1 hsupp hη
+  exact diIbp_whole_line_bound hθ0 (diIbp_shift_of_paper hθ)
+    (by unfold diPaperSupportLo diCutoffSupportHi; norm_num) hη hsupp p
+
+/-! ### The refined support is not vacuous -/
+
+/-- The printed constraints of p. 256 are compatible with a smooth cutoff that vanishes
+on `[1/2, 9/10]`, equals `1` on `[1, 2]` and vanishes on `[3, ∞)`. -/
+theorem exists_paperAdmissibleEta :
+    ∃ η : ℝ → ℝ,
+      (∀ t, |η t| ≤ 1) ∧
+      (∀ t, η t ≠ 0 → diPaperSupportLo ≤ t ∧ t ≤ diCutoffSupportHi) ∧
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η ∧
+      (∀ t, t ∈ Icc 1 2 → η t = 1) ∧
+      (∀ t, t ∉ Ioo (1 / 2) 3 → η t = 0) := by
+  let f : ContDiffBump (3 / 2 : ℝ) := ⟨1 / 2, 3 / 5, by norm_num, by norm_num⟩
+  refine ⟨f, ?_, ?_, ?_, ?_, ?_⟩
+  · intro t
+    rw [abs_of_nonneg f.nonneg]
+    exact f.le_one
+  · intro t ht
+    have hs : Function.support f = Metric.ball (3 / 2 : ℝ) (3 / 5) := f.support_eq
+    have hmem : t ∈ Metric.ball (3 / 2 : ℝ) (3 / 5) := by
+      rw [← hs]
+      exact ht
+    rw [Metric.mem_ball, Real.dist_eq] at hmem
+    have hlt := abs_lt.mp hmem
+    have hhi : diCutoffSupportHi = (3 : ℝ) := rfl
+    have hlo : diPaperSupportLo = (9 / 10 : ℝ) := rfl
+    rw [hhi, hlo]
+    constructor <;> linarith
+  · exact f.contDiff (n := (⊤ : ℕ∞))
+  · intro t ht
+    obtain ⟨ht1, ht2⟩ := ht
+    have hx : t ∈ Metric.closedBall (3 / 2 : ℝ) (1 / 2) := by
+      rw [Metric.mem_closedBall, Real.dist_eq, abs_le]
+      constructor <;> linarith
+    exact f.one_of_mem_closedBall hx
+  · intro t ht
+    apply f.zero_of_le_dist
+    rw [Real.dist_eq]
+    have hor : t ≤ 1 / 2 ∨ 3 ≤ t := by
+      by_contra h
+      exact ht ⟨lt_of_not_ge (fun h1 => h (Or.inl h1)),
+        lt_of_not_ge (fun h2 => h (Or.inr h2))⟩
+    rcases hor with h | h
+    · rw [abs_of_nonpos (by linarith : t - 3 / 2 ≤ 0)]
+      linarith
+    · rw [abs_of_nonneg (by linarith : 0 ≤ t - 3 / 2)]
+      linarith
+
+/-- The printed range is therefore not vacuous: there is a cutoff satisfying the printed
+constraints of p. 256 for which the repeated integration-by-parts estimate holds for every
+`0 < θ < 2`. -/
+theorem exists_paperEta_integrationByParts :
+    ∃ η : ℝ → ℝ,
+      (∀ t, |η t| ≤ 1) ∧
+      (∀ t, t ∈ Icc 1 2 → η t = 1) ∧
+      (∀ t, t ∉ Ioo (1 / 2) 3 → η t = 0) ∧
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η ∧
+      ∀ (p : ℕ) (θ : ℝ), 2 ≤ p → 0 < θ → θ < 2 →
+        ∃ K : ℝ, 0 ≤ K ∧
+          ∀ (N ω B c : ℝ),
+            0 < N → 0 < c →
+            1 / c ≤ |ω| →
+            |B| ≤ 2 * θ * (Real.sqrt 2 - 1) * Real.sqrt N / c →
+            ‖∫ t : ℝ, (η (t / N) : ℂ) *
+                Complex.exp (2 * Real.pi * Complex.I *
+                  ((ω * t + B * Real.sqrt t : ℝ) : ℂ))‖ ≤
+              K * N * (|ω| * N) ^ (-(p : ℝ)) := by
+  obtain ⟨η, h1, h2, h3, h4, h5⟩ := exists_paperAdmissibleEta
+  refine ⟨η, h1, h4, h5, h3, fun p θ hp hθ0 hθ =>
+    diIntegrationByPartsPaperObligation_holds p θ η hp hθ0 hθ h1 h2 h3⟩
 
 end GoldbachCircleToolkit

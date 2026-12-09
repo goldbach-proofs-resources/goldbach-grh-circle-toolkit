@@ -16,6 +16,7 @@
     "docs/literature/TAXONOMY.json",
     "docs/tooling/LITERATURE_LIBRARY_GUIDE.md",
     "docs/attribution.d/LiteratureKnowledgeBase.md",
-    "tests/test_lit_dedup_ledger.py"
+    "tests/test_lit_dedup_ledger.py",
+    "tests/test_lit_dedup_urls.py"
   ]
 }

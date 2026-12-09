@@ -10,11 +10,12 @@
     "--stats"
   ],
   "requires": "Python 3.10+",
-  "output": "stdout JSON 数组或 --brief 单行摘要，退出码 0/1/2",
+  "output": "stdout JSON 数组或 --brief 单行摘要，退出码 0/1/2；--stats 对损坏元数据及不可读水位线在 stderr 告警并继续统计",
   "references": [
     "docs/literature/README.md",
     "docs/literature/SCHEMA.md",
     "docs/tooling/LITERATURE_LIBRARY_GUIDE.md",
-    "docs/attribution.d/LiteratureKnowledgeBase.md"
+    "docs/attribution.d/LiteratureKnowledgeBase.md",
+    "tests/test_lit_index_resilience.py"
   ]
 }

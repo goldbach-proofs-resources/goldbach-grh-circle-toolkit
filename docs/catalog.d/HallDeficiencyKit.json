@@ -1,0 +1,20 @@
+{
+  "id": "HallDeficiencyKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "有限集合族的 Hall 缺额判据及最优匹配大小公式，允许候选集和标签类型为空。",
+  "path": "lean/GoldbachCircleToolkit/HallDeficiencyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HallDeficiency.HasReps",
+    "GoldbachCircleToolkit.HallDeficiency.hall_iff",
+    "GoldbachCircleToolkit.HallDeficiency.optimal_selection"
+  ],
+  "references": [
+    "docs/attribution.d/HallDeficiencyKit.md",
+    "lean/Examples/HallDeficiencyKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.HallDeficiencyKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

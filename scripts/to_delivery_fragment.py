@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strip file headers and local toolkit imports so GoldbachCircleToolkit modules
 can be pasted directly into goldbach-proofs single-file submissions while passing
-the upstream static guard (`tools/goldbach.py::local_check_proof`).
+the official CLI static guard (`goldbach_cli.lean_guard.local_check_proof`).
 
 Background (see Issue #2):
   `local_check_proof` stops scanning `import` lines at the very first non-import
@@ -10,7 +10,7 @@ Background (see Issue #2):
   (in both code and comments).
 
 Usage:
-  # Check and export all 21 pure-Mathlib toolkit modules against upstream guard:
+  # Check and export all pure-Mathlib toolkit modules against the official guard:
   python scripts/to_delivery_fragment.py --all --repo <goldbach-proofs> --drop-header --out /tmp/frag
 
   # Export one or more specific modules (without needing goldbach-proofs repo):
@@ -154,7 +154,10 @@ def main() -> int:
     ap.add_argument("--keep-local-imports", action="store_true", help="Keep `import GoldbachCircleToolkit.*` lines")
     ap.add_argument("--out", type=Path, default=None, help="Optional output directory to write fragment .lean files")
     ap.add_argument("--repo", type=Path, default=None, help="Optional goldbach-proofs repo root to run upstream local_check_proof")
+    ap.add_argument("--cli-repo", type=Path, help="Official CLI checkout (default: goldbach-proofs-cli inside or beside --repo)")
     args = ap.parse_args()
+    if args.cli_repo is not None and args.repo is None:
+        ap.error("--cli-repo requires the proof checkout via --repo")
 
     targets: list[str] = []
     if args.all:
@@ -169,14 +172,15 @@ def main() -> int:
     guard_fn = None
     repo_root = None
     if args.repo is not None:
+        if __package__:
+            from .check_guards import load_cli_guard
+        else:
+            from check_guards import load_cli_guard
         repo_root = args.repo.resolve()
-        tools_dir = repo_root / "tools"
-        if not (tools_dir / "goldbach.py").exists():
-            print(f"ERROR: tools/goldbach.py not found under {repo_root}", file=sys.stderr)
-            return 2
-        sys.path.insert(0, str(tools_dir))
-        import goldbach  # type: ignore
-        guard_fn = goldbach.local_check_proof
+        try:
+            guard_fn = load_cli_guard(repo_root, args.cli_repo)
+        except (FileNotFoundError, ImportError) as exc:
+            ap.error(str(exc))
 
     if args.out is not None:
         args.out.mkdir(parents=True, exist_ok=True)

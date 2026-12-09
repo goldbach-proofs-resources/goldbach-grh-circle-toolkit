@@ -2,9 +2,8 @@
 """Batch pre-submission guard checker wrapping upstream goldbach-proofs CI guard scripts.
 
 Attribution:
-  This wrapper invokes upstream `tools/goldbach.py` (`local_check_proof`) and
-  `.github/scripts/outside-guard.mjs` (`imports` and `closure`), both authored and
-  maintained by the `CGandGameEngineLearner/goldbach-proofs` repository.
+  The Python proof check comes from Goldbach-Proofs/goldbach-proofs-cli.
+  The imports and closure checks come from outside-guard.mjs in the proof repository.
   Only this CLI wrapper was written independently.
 """
 from __future__ import annotations
@@ -17,6 +16,32 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+def load_cli_guard(repo: Path, cli_repo: Path | None):
+    """Locate the official Python guard for a proof checkout."""
+    if not repo.is_dir():
+        raise FileNotFoundError(f"proof checkout directory does not exist: {repo}")
+    if cli_repo is None:
+        checkouts = [repo / "goldbach-proofs-cli", repo.parent / "goldbach-proofs-cli"]
+    else:
+        checkouts = [cli_repo.resolve()]
+    for checkout in checkouts:
+        source = checkout / "goldbach_cli" / "lean_guard.py"
+        if not source.is_file() or not source.with_name("__init__.py").is_file():
+            continue
+        sys.path.insert(0, str(checkout))
+        try:
+            from goldbach_cli import lean_guard
+        finally:
+            sys.path.remove(str(checkout))
+        if Path(lean_guard.__file__).resolve() != source.resolve():
+            raise ImportError(f"a different goldbach_cli package is already loaded; expected {source}")
+        return lean_guard.local_check_proof
+    raise FileNotFoundError(
+        "official proof guard missing; pass --cli-repo pointing to a "
+        "Goldbach-Proofs/goldbach-proofs-cli checkout"
+    )
 
 
 def _resolve_node(node_arg: str) -> str | None:
@@ -48,6 +73,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Run upstream local_check_proof + outside-guard.mjs (imports & closure)")
     ap.add_argument("file", type=Path, help="Proof .lean file to check")
     ap.add_argument("--repo", required=True, type=Path, help="Path to local goldbach-proofs checkout")
+    ap.add_argument("--cli-repo", type=Path, help="Official CLI checkout (default: goldbach-proofs-cli inside or beside --repo)")
     ap.add_argument("--module", required=True, help="Target Lean module (e.g., Conjectures.Goldbach.MyModule)")
     ap.add_argument("--rel-path", required=True, help="Repo-relative path (e.g., lean/Conjectures/Goldbach/MyModule.lean)")
     ap.add_argument("--community-imports", default="", help="Comma-separated allowed community module imports (e.g., Conjectures.Goldbach.FrontierGrhMediumZones)")
@@ -61,12 +87,14 @@ def main() -> int:
         print(f"ERROR: CRLF line endings in {proof}", file=sys.stderr)
         return 2
 
-    sys.path.insert(0, str(repo / "tools"))
-    import goldbach  # type: ignore  # Upstream CGandGameEngineLearner/goldbach-proofs tool
+    try:
+        check_proof = load_cli_guard(repo, args.cli_repo)
+    except (FileNotFoundError, ImportError) as exc:
+        ap.error(str(exc))
 
     comm_imports = [x.strip() for x in args.community_imports.split(",") if x.strip()]
-    goldbach.local_check_proof(raw, {"module": args.module, "imports": comm_imports}, repo)
-    print(f"[1/3] goldbach.local_check_proof PASS: {proof.name} ({len(raw):,d} bytes)")
+    check_proof(raw, {"module": args.module, "imports": comm_imports}, repo)
+    print(f"[1/3] goldbach_cli.lean_guard.local_check_proof PASS: {proof.name} ({len(raw):,d} bytes)")
 
     guard_js = repo / ".github" / "scripts" / "outside-guard.mjs"
     node_exe = _resolve_node(args.node)

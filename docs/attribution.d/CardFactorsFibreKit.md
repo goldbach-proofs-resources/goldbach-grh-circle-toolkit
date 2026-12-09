@@ -4,15 +4,17 @@
 
 Mixed: partly **adapted** from the upstream proof repository, partly new.
 
-- `minFac_pow_cardFactors_le` and `cardFactors_lt_of_minFac_pow_lt` are **adapted** from
-  `Conjectures.Goldbach.RoughFifthBridge_aux.minFac_pow_cardFactors_le` and
-  `...RoughFifthBridge_aux.cardFactors_le_four` in
+- `minFac_pow_cardFactors_le` is the `1 < n` form of the toolkit's existing
+  `Red2Tools.minFac_pow_cardFactors_le` (`Red2SwitchingAndAnalyticToolsKit`, hypothesis `0 < m`),
+  so the toolkit keeps a single proof of this bound. The list-induction proof that #437 adapted
+  from `Conjectures.Goldbach.RoughFifthBridge_aux.minFac_pow_cardFactors_le` in
   `CGandGameEngineLearner/goldbach-proofs` (`lean/Conjectures/Goldbach/RoughFifthBridge.lean`,
-  Apache-2.0, same licence as this repository). The upstream statements are specialised to the
-  fifth-root sieve (`N < minFac m ^ 5`); here they are stated for a general power `K`, and the
-  list induction is kept in the same shape as upstream.
-- `sum_fibre_cardFactors` (fibre decomposition over `Ω`) and `sum_pow_cardFactors`
-  (the `Ω ∈ {1,2,3,4}` damped expansion) are **new** in this repository.
+  Apache-2.0) was removed in favour of that lemma.
+- `cardFactors_lt_of_minFac_pow_lt` is **adapted** from `...RoughFifthBridge_aux.cardFactors_le_four`
+  in the same upstream file, stated for a general power `K` instead of the fifth-root sieve.
+- `sum_fibre_cardFactors` (fibre decomposition over `Ω`) is Mathlib's
+  `Finset.sum_fiberwise_of_maps_to'` with the fibres indexed by `range (K + 1)`.
+- `sum_pow_cardFactors` (the `Ω ∈ {1,2,3,4}` damped expansion) is **new** in this repository.
 
 No third-party source file was copied wholesale; no `simp` set or attribute from upstream is
 redeclared here.
@@ -28,7 +30,7 @@ redeclared here.
 
 ## Axioms
 
-Zero external axioms: the module compiles against `Mathlib` alone and the audited declarations
+Zero external axioms: the module compiles against `Mathlib` and `Red2SwitchingAndAnalyticToolsKit`, and the audited declarations
 depend only on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, `axiom`,
 `unsafe`, `native_decide` or `implemented_by` is used anywhere in the file.
 

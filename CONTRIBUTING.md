@@ -93,14 +93,14 @@ lake exe cache get
 `to_delivery_fragment.py` 的常用形态：
 
 ```bash
-# 导出全部纯 Mathlib 模块（模块名单是脚本里的 TOOLKIT_MODULES）
+# 导出全部纯 Mathlib 模块
 python scripts/to_delivery_fragment.py --all --out ./out/frag
 
-# 只导出一个，并顺带用上游 local_check_proof 复检（要求 --repo 是 goldbach-proofs 根，且含 tools/goldbach.py）
-python scripts/to_delivery_fragment.py --module KloostermanDispersionKit --repo <goldbach-proofs> --out ./out/frag
+# 导出一个模块，使用独立官方 CLI 的 local_check_proof 复检
+python scripts/to_delivery_fragment.py --module KloostermanDispersionKit --repo <goldbach-proofs> --cli-repo <goldbach-proofs-cli> --out ./out/frag
 ```
 
-没有 `--repo` 时只做片段导出、不跑上游守卫；给了 `--repo` 但目录里没有 `tools/goldbach.py` 会直接报错退出（码 2）。
+片段导出可以独立运行。传入 `--repo` 后，导出器和 `scripts/check_guards.py` 都会从本地官方 CLI 加载 Python 静态检查，并使用题库目录解析模块。两者优先查找题库下的 `goldbach-proofs-cli/`，其次查找题库的同级目录。其他位置用 `--cli-repo` 指定。缺少官方 CLI 时会以退出码 2 提示安装位置。[官方 CLI 仓库](https://github.com/Goldbach-Proofs/goldbach-proofs-cli)
 
 > 若仓库中存在 `scripts/check_links.py`（Markdown 内链检查），也把它加进必跑项。
 

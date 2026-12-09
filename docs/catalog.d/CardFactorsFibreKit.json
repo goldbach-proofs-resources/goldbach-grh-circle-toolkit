@@ -12,6 +12,7 @@
   ],
   "import": "GoldbachCircleToolkit.CardFactorsFibreKit",
   "imports": [
-    "Mathlib"
+    "Mathlib",
+    "GoldbachCircleToolkit.Red2SwitchingAndAnalyticToolsKit"
   ]
 }

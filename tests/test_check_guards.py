@@ -23,8 +23,10 @@ def completed(code: int, out: str = "", err: str = "") -> subprocess.CompletedPr
 
 def make_repo(root: Path) -> Path:
     repo = root / "repo"
-    (repo / "tools").mkdir(parents=True)
-    (repo / "tools" / "goldbach.py").write_text(
+    package = repo / "goldbach-proofs-cli" / "goldbach_cli"
+    package.mkdir(parents=True)
+    (package / "__init__.py").touch()
+    (package / "lean_guard.py").write_text(
         "CALLS = []\n"
         "def local_check_proof(raw, gap, repo):\n"
         "    CALLS.append((raw, gap, str(repo)))\n",
@@ -91,8 +93,8 @@ class MainTest(unittest.TestCase):
         ]
 
     def tearDown(self):
-        sys.modules.pop("goldbach", None)
-        sys.path[:] = [p for p in sys.path if p != str(self.repo / "tools")]
+        sys.modules.pop("goldbach_cli.lean_guard", None)
+        sys.modules.pop("goldbach_cli", None)
         self._tmp.cleanup()
 
     def test_crlf_is_rejected_before_any_guard(self):
@@ -124,15 +126,17 @@ class MainTest(unittest.TestCase):
             with mock.patch.object(check_guards.subprocess, "run", side_effect=fake_run):
                 code, out, err = run_main(self.argv + ["--community-imports", " A , B "])
         self.assertEqual(code, 0)
-        self.assertIn("[1/3] goldbach.local_check_proof PASS", out)
+        self.assertIn("[1/3] goldbach_cli.lean_guard.local_check_proof PASS", out)
         self.assertIn("[2/3] outside-guard.mjs imports PASS", out)
         self.assertIn("[3/3] outside-guard.mjs closure PASS", out)
         self.assertEqual(len(runs), 2)
         self.assertEqual(runs[0][2], "imports")
         self.assertEqual(runs[1][2], "closure")
-        import goldbach  # type: ignore
-        self.assertEqual(goldbach.CALLS[0][1]["module"], "Conftest.Test")
-        self.assertEqual(goldbach.CALLS[0][1]["imports"], ["A", "B"])
+        from goldbach_cli import lean_guard
+        raw, gap, repo = lean_guard.CALLS[0]
+        self.assertEqual(raw, self.proof.read_bytes())
+        self.assertEqual(gap, {"module": "Conftest.Test", "imports": ["A", "B"]})
+        self.assertEqual(repo, str(self.repo))
 
     def test_imports_step_failure_propagates(self):
         with mock.patch.object(check_guards, "_resolve_node", return_value="/usr/bin/node"):

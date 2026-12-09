@@ -1,4 +1,5 @@
 import Mathlib
+import GoldbachCircleToolkit.Red2SwitchingAndAnalyticToolsKit
 
 /-!
 # Fibre decomposition of sums over `Ω = ArithmeticFunction.cardFactors`
@@ -17,13 +18,20 @@ They give the exact fibre decomposition `sum_fibre_cardFactors` and its `Ω ∈ 
 Scope note: these are elementary, unconditional identities.  Nothing here asserts any
 distribution of primes, and no analytic estimate is formalised.
 
+## Reuse
+
+`minFac_pow_cardFactors_le` is the `1 < n` form of `Red2Tools.minFac_pow_cardFactors_le`
+(`Red2SwitchingAndAnalyticToolsKit`, which needs only `0 < m`), so the toolkit keeps one proof
+of this bound.  `sum_fibre_cardFactors` is Mathlib's `Finset.sum_fiberwise_of_maps_to'` with the
+fibres indexed by `range (K + 1)`.
+
 ## Attribution
 
-`minFac_pow_cardFactors_le` and `cardFactors_lt_of_minFac_pow_lt` are adapted from the proof of
+`minFac_pow_cardFactors_le` and `cardFactors_lt_of_minFac_pow_lt` were adapted from the proof of
 `Conjectures.Goldbach.RoughFifthBridge_aux.minFac_pow_cardFactors_le` /
 `cardFactors_le_four` in `CGandGameEngineLearner/goldbach-proofs`
-(`lean/Conjectures/Goldbach/RoughFifthBridge.lean`, Apache-2.0).  The fibre decomposition and the
-damped-moment statements are new here.
+(`lean/Conjectures/Goldbach/RoughFifthBridge.lean`, Apache-2.0).  The damped-moment statement
+`sum_pow_cardFactors` is new here.
 -/
 
 namespace GoldbachCircleToolkit.CardFactorsFibre
@@ -33,28 +41,8 @@ open Finset
 /-- For `1 < n`, the smallest prime factor raised to the number of prime factors (with
 multiplicity) is at most `n`. -/
 theorem minFac_pow_cardFactors_le {n : ℕ} (hn : 1 < n) :
-    n.minFac ^ ArithmeticFunction.cardFactors n ≤ n := by
-  rw [ArithmeticFunction.cardFactors_apply]
-  have hmain : ∀ l : List ℕ, (∀ a ∈ l, n.minFac ≤ a) → n.minFac ^ l.length ≤ l.prod := by
-    intro l
-    induction l with
-    | nil => intro _; simp
-    | cons a l ih =>
-      intro h
-      have ha : n.minFac ≤ a := h a (by simp)
-      have hl : ∀ b ∈ l, n.minFac ≤ b := by
-        intro b hb
-        exact h b (by simp [hb])
-      calc n.minFac ^ (a :: l).length = n.minFac * n.minFac ^ l.length := by
-            simp [pow_succ, Nat.mul_comm]
-        _ ≤ a * l.prod := Nat.mul_le_mul ha (ih hl)
-        _ = (a :: l).prod := by simp
-  calc n.minFac ^ n.primeFactorsList.length ≤ n.primeFactorsList.prod := by
-        apply hmain
-        intro a ha
-        exact Nat.minFac_le_of_dvd (Nat.prime_of_mem_primeFactorsList ha).two_le
-          (Nat.dvd_of_mem_primeFactorsList ha)
-    _ = n := Nat.prod_primeFactorsList (by omega)
+    n.minFac ^ ArithmeticFunction.cardFactors n ≤ n :=
+  Red2Tools.minFac_pow_cardFactors_le n (by omega)
 
 /-- If `n` is below the `K`-th power of its smallest prime factor, then `Ω n < K`. -/
 theorem cardFactors_lt_of_minFac_pow_lt {n K : ℕ} (hn : 1 < n)
@@ -65,41 +53,18 @@ theorem cardFactors_lt_of_minFac_pow_lt {n K : ℕ} (hn : 1 < n)
   exact (Nat.pow_lt_pow_iff_right hmin).mp hpow
 
 /-- Fibre decomposition: a sum of `f ∘ Ω` over `s` is the sum over the finitely many fibre
-counts, provided `Ω` is bounded by `K` on `s`. -/
+counts, provided `Ω` is bounded by `K` on `s`.  This is `Finset.sum_fiberwise_of_maps_to'`
+with target `range (K + 1)`. -/
 theorem sum_fibre_cardFactors {M : Type*} [AddCommMonoid M] (s : Finset ℕ) (K : ℕ)
     (hK : ∀ n ∈ s, ArithmeticFunction.cardFactors n ≤ K) (f : ℕ → M) :
     ∑ n ∈ s, f (ArithmeticFunction.cardFactors n)
       = ∑ k ∈ Finset.range (K + 1),
           (s.filter (fun n => ArithmeticFunction.cardFactors n = k)).card • f k := by
   classical
-  have hcover : s = (Finset.range (K + 1)).biUnion
-      (fun k => s.filter (fun n => ArithmeticFunction.cardFactors n = k)) := by
-    ext n
-    constructor
-    · intro hn
-      refine Finset.mem_biUnion.mpr ⟨ArithmeticFunction.cardFactors n, ?_, ?_⟩
-      · exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hK n hn))
-      · exact Finset.mem_filter.mpr ⟨hn, rfl⟩
-    · intro hn
-      obtain ⟨k, -, hk⟩ := Finset.mem_biUnion.mp hn
-      exact (Finset.mem_filter.mp hk).1
-  have hdisj : ((Finset.range (K + 1) : Finset ℕ) : Set ℕ).PairwiseDisjoint
-      (fun k => s.filter (fun n => ArithmeticFunction.cardFactors n = k)) := by
-    intro k _ l _ hkl
-    show Disjoint (s.filter (fun n => ArithmeticFunction.cardFactors n = k))
-      (s.filter (fun n => ArithmeticFunction.cardFactors n = l))
-    rw [Finset.disjoint_left]
-    intro n hn hn'
-    exact hkl ((Finset.mem_filter.mp hn).2.symm.trans (Finset.mem_filter.mp hn').2)
-  conv_lhs => rw [hcover]
-  rw [Finset.sum_biUnion hdisj]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  have : ∑ n ∈ s.filter (fun n => ArithmeticFunction.cardFactors n = k),
-      f (ArithmeticFunction.cardFactors n)
-      = ∑ _n ∈ s.filter (fun n => ArithmeticFunction.cardFactors n = k), f k := by
-    refine Finset.sum_congr rfl (fun n hn => ?_)
-    rw [(Finset.mem_filter.mp hn).2]
-  rw [this, Finset.sum_const]
+  rw [← Finset.sum_fiberwise_of_maps_to' (t := Finset.range (K + 1))
+    (g := ArithmeticFunction.cardFactors)
+    (fun n hn => Finset.mem_range.mpr (Nat.lt_succ_of_le (hK n hn))) f]
+  simp only [Finset.sum_const]
 
 /-- Damped four-class expansion: if `Ω` takes values in `{1,2,3,4}` on `s`, then the weighted
 sum `∑ t ^ Ω n` is a linear combination of the four fibre counts. -/

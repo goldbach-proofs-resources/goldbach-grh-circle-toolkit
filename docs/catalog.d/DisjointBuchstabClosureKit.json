@@ -1,0 +1,41 @@
+{
+  "id": "DisjointBuchstabClosureKit",
+  "kind": "lean",
+  "stage": "sieve",
+  "summary": "Pure-Mathlib pairwise-disjoint Nat.minFac layer partition for rough composites, disjoint Buchstab L^2 energy bounds, and measure-theoretic Cauchy-Schwarz M_{2,4} support lower bounds.",
+  "path": "lean/GoldbachCircleToolkit/DisjointBuchstabClosureKit.lean",
+  "import": "GoldbachCircleToolkit.DisjointBuchstabClosureKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Data.Nat.Bits",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherenceKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.disjointLayer_disjoint",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.minFac_partition_finset",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.disjointLayer_mem_iff_cofactor",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.disjoint_buchstab_energy_le",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.integral_mul_sq_le_mul_integral",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.minor_arc_cauchy_schwarz_m24",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.cs_support_lower_of_major_minor_m24",
+    "GoldbachCircleToolkit.DisjointBuchstabClosure.cs_density_ratio_of_major_minor_m24"
+  ],
+  "references": [
+    "lean/Examples/DisjointBuchstabClosureKitDemo.lean",
+    "docs/attribution.d/DisjointBuchstabClosureKit.md"
+  ]
+}

@@ -42,9 +42,21 @@ positive-axis integrals. For a continuous weight whose support is contained in
 `[a,b]` with `a > 0`, it proves whole-real-line integrability of the `J_ν`,
 `(J_{2ir}-J_{-2ir})/(2i)`, and `K_{2ir}` kernels; hence their positive-axis
 integrals are genuine integrals for these tests. It also proves local
-integrability on every positive compact window. The removable value at `r=0`,
-transform decay in the spectral parameter, and either Kuznetsov identity
-remain unproved.
+integrability on every positive compact window. The removable value at `r=0`
+and either Kuznetsov identity remain unproved. Spectral-parameter decay for the
+Maass `J` transform on a fixed positive compact window is proved in
+`KuznetsovJDecayKit`: for `1 ≤ r`, `r ≠ 0`, `0 < a` and continuous `φ`,
+`norm_maassJTransform_le_div_sqrt_spectral` gives
+
+```text
+‖maassJTransform r hr0 φ a b‖ ≤
+  (Real.pi * Real.exp ((b / 2) ^ 2) * √(2 / (Real.pi * r)) / a) *
+    ∫ x in Icc a b, ‖φ x‖
+```
+
+with the matching kernel estimate `norm_besselJ_maass_difference_div_sinh_le`.
+Both `1 ≤ r` and `0 < a` are hypotheses of these statements, so they do not
+cover `0 < r < 1` or windows meeting `0`.
 
 The unnormalized Maass `J` kernel is odd in the spectral parameter and
 vanishes at zero (`maassJKernel_neg`, `maassJKernel_zero`). The normalized

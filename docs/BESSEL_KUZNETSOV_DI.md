@@ -59,6 +59,11 @@ The transform estimate assumes `1 ≤ r`, `r ≠ 0`, `0 < a` and continuous `φ`
 kernel estimate assumes `1 ≤ r` and `0 < x`.  Neither covers `0 < r < 1`, and the
 transform estimate does not cover windows meeting `0`.
 
+`KuznetsovJDecayAllRKit` proves the same two estimates for every `0 < r`, keeping the
+exact factor `√(cosh (π r) / (π r · sinh (π r)))` in place of `√(2 / (π r))`.  On
+`1 ≤ r` that factor is the smaller of the two, so the newer estimate implies the one
+above.  Windows meeting `0` are still not covered.
+
 The unnormalized Maass `J` kernel is odd in the spectral parameter and
 vanishes at zero (`maassJKernel_neg`, `maassJKernel_zero`). The normalized
 `J` transforms are even away from zero (`maassJTransform_neg`,

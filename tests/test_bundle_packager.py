@@ -293,12 +293,12 @@ class BundlePackager8181Test(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             bdir = Path(td) / "no_thm"
             _write_lf(
-                bdir / "lean" / "Conjectures" / "Goldbach" / "NoThm" / "Aux.lean",
+                bdir / "lean" / "Conjectures" / "Goldbach" / "NoThm" / "AuxDef.lean",
                 "import Mathlib\ndef auxVal : Nat := 1\n",
             )
             _write_lf(
                 bdir / "lean" / "Conjectures" / "Goldbach" / "NoThm.lean",
-                "import Conjectures.Goldbach.NoThm.Aux\n"
+                "import Conjectures.Goldbach.NoThm.AuxDef\n"
                 "import Conjectures.Goldbach.NoThm.MissingHelper\n"
                 "lemma not_a_theorem : auxVal = 1 := rfl\n",
             )

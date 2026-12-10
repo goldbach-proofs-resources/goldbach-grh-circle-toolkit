@@ -1,0 +1,43 @@
+{
+  "id": "DiscreteMomentAndCarryDecoherenceKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Block-weighted Cauchy-Schwarz and discrete Dawson-Sankoff support lower bounds, squarefree radical coprimality invariance, and 2-adic carry reverse characterization, joint decoherence, and variance penalty.",
+  "path": "lean/GoldbachCircleToolkit/DiscreteMomentAndCarryDecoherenceKit.lean",
+  "import": "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherenceKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Int.GCD",
+    "Mathlib.Data.Nat.Factorization.Basic",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+    "Mathlib.RingTheory.Coprime.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.finset_cs_support_lower",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.block_weighted_cs_lower",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.discrete_dawson_sankoff_lower",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.block_discrete_ds_lower",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.dawson_sankoff_dominates_cs",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.mod_coprime_shift_rad_invariant",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.carry_length_reverse_eq_padic_val",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.carry_joint_split_identity",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.carry_covariance_exp_decay",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.carry_covariance_avg_decay",
+    "GoldbachCircleToolkit.DiscreteMomentAndCarryDecoherence.carry_weighted_cs_variance_penalty"
+  ],
+  "references": [
+    "lean/Examples/DiscreteMomentAndCarryDecoherenceKitDemo.lean",
+    "docs/attribution.d/DiscreteMomentAndCarryDecoherenceKit.md"
+  ]
+}

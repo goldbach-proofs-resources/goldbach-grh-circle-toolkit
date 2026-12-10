@@ -55,8 +55,9 @@ Maass `J` transform on a fixed positive compact window is proved in
 ```
 
 with the matching kernel estimate `norm_besselJ_maass_difference_div_sinh_le`.
-Both `1 ≤ r` and `0 < a` are hypotheses of these statements, so they do not
-cover `0 < r < 1` or windows meeting `0`.
+The transform estimate assumes `1 ≤ r`, `r ≠ 0`, `0 < a` and continuous `φ`; the
+kernel estimate assumes `1 ≤ r` and `0 < x`.  Neither covers `0 < r < 1`, and the
+transform estimate does not cover windows meeting `0`.
 
 The unnormalized Maass `J` kernel is odd in the spectral parameter and
 vanishes at zero (`maassJKernel_neg`, `maassJKernel_zero`). The normalized

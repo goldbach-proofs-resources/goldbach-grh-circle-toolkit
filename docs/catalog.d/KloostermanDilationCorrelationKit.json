@@ -1,0 +1,18 @@
+{
+  "id": "KloostermanDilationCorrelationKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact dilation correlation Σ_m S(m,n)·conj S(rm,n) of complete Kloosterman sums for every modulus, and its prime-modulus value -p for n ≠ 0, r ≠ 1.",
+  "path": "lean/GoldbachCircleToolkit/KloostermanDilationCorrelationKit.lean",
+  "import": "GoldbachCircleToolkit.KloostermanDilationCorrelationKit",
+  "imports": ["Mathlib", "GoldbachCircleToolkit.KloostermanDispersionKit"],
+  "symbols": [
+    "GoldbachCircleToolkit.KloostermanDilationCorrelation.sum_kloostermanSum_mul_conj_dilate",
+    "GoldbachCircleToolkit.KloostermanDilationCorrelation.sum_units_stdAddChar_mul_inv",
+    "GoldbachCircleToolkit.KloostermanDilationCorrelation.sum_kloostermanSum_mul_conj_dilate_prime"
+  ],
+  "references": [
+    "lean/Examples/KloostermanDilationCorrelationKitDemo.lean",
+    "docs/attribution.d/KloostermanDilationCorrelationKit.md"
+  ]
+}

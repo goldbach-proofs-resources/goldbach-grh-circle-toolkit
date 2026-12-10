@@ -1,0 +1,24 @@
+{
+  "id": "DIProposition3DyadicKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "DI (1.27) 行和中间量在二进块上的显式常数形式：在 DIHybridLargeSieve.dyadicIndices N = {n : N < n ≤ 2N} 上，∑_{m₁}∑_{m₂≠m₁}‖b m₁‖·‖b m₂‖·gcd(|m₁−m₂|,c)/|m₁−m₂| ≤ 2·c.divisors.card·(1 + log ⌊N⌋)·proposition3CoefficientEnergy N b，仅需 1 ≤ c（块为空时两端皆零，非空时由成员性推出 0 < N）。权重和由上游 gcd_harmonic_row_sum_le 给出，右端能量由上游 proposition3CoefficientEnergy_eq_sum 给出。本模块不吸收 c.divisors.card·(1 + log ⌊N⌋)，也不证明 proposition3Estimate127",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3DyadicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIProposition3Dyadic.dyadicIndices_mem",
+    "GoldbachCircleToolkit.DIProposition3Dyadic.dyadicIndices_sub_le_floor",
+    "GoldbachCircleToolkit.DIProposition3Dyadic.dyadic_row_sum_le"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3DyadicKitDemo.lean",
+    "docs/attribution.d/DIProposition3DyadicKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3DyadicKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.DIHybridLargeSieveKit",
+    "GoldbachCircleToolkit.DIProposition3Kit",
+    "GoldbachCircleToolkit.DIProposition3OscillatoryKit",
+    "GoldbachCircleToolkit.DIProposition3TwoSidedKit"
+  ]
+}

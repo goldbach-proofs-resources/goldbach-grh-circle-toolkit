@@ -232,9 +232,9 @@ theorem convWeight_even (A B : ℤ) {u v : ℤ → ℝ}
       simp only [Finset.mem_Icc]
       omega
     by_cases h1 : h - (-a) ∈ Finset.Icc (-B) B
-    · rw [if_pos (hmem.mpr h1), if_pos h1, hu a,
+    · rw [ite_eq_left (hmem.mpr h1), ite_eq_left h1, hu a,
         show -h - a = -(h - (-a)) by ring, hv (h - (-a))]
-    · rw [if_neg (mt hmem.mp h1), if_neg h1]
+    · rw [ite_eq_right (mt hmem.mp h1), ite_eq_right h1]
 
 /-- Product of two even real cosine polynomials equals the cosine polynomial of their convolution. -/
 theorem trigCosPoly_mul_eq_conv (A B : ℤ)
@@ -279,15 +279,15 @@ theorem trigCosPoly_mul_eq_conv (A B : ℤ)
   rw [Finset.sum_filter, Finset.sum_product]
   refine Finset.sum_congr rfl fun a _ => ?_
   by_cases hb : h - a ∈ Finset.Icc (-B) B
-  · rw [if_pos hb, Finset.sum_eq_single (h - a)]
+  · rw [ite_eq_left hb, Finset.sum_eq_single (h - a)]
     · simp
     · intro b _ hne
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
     · intro hnot
       exact absurd hb hnot
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     refine Finset.sum_eq_zero fun b hb_mem => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro heq
     apply hb
     have hba : h - a = b := by omega
@@ -803,8 +803,8 @@ theorem autocorr_neg (N : ℕ) (f : ℕ → ℝ) (h : ℤ) :
     dsimp only
     have heq : (p.1 : ℤ) - (p.2 : ℤ) = -h ↔ (p.2 : ℤ) - (p.1 : ℤ) = h := by omega
     by_cases h1 : (p.2 : ℤ) - (p.1 : ℤ) = h
-    · rw [if_pos (heq.mpr h1), if_pos h1, mul_comm]
-    · rw [if_neg (mt heq.mp h1), if_neg h1]
+    · rw [ite_eq_left (heq.mpr h1), ite_eq_left h1, mul_comm]
+    · rw [ite_eq_right (mt heq.mp h1), ite_eq_right h1]
 
 theorem autocorr_zero_eq_sum_sq (N : ℕ) (f : ℕ → ℝ) :
     autocorr N f 0 = ∑ n ∈ Finset.Ico 0 N, (f n) ^ 2 := by
@@ -814,7 +814,7 @@ theorem autocorr_zero_eq_sum_sq (N : ℕ) (f : ℕ → ℝ) :
   rw [Finset.sum_eq_single n]
   · simp [sq]
   · intro m _ hmn
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   · intro hnot
     exact absurd hn hnot
 
@@ -910,7 +910,7 @@ theorem integral_trigSumNat_norm_sq_unit (N : ℕ) (f : ℕ → ℝ) :
     · rw [intervalIntegral.integral_const_mul, integral_eChar_int_unit 0]
       simp
     · intro k _ hk
-      rw [intervalIntegral.integral_const_mul, integral_eChar_int_unit k, if_neg hk, mul_zero]
+      rw [intervalIntegral.integral_const_mul, integral_eChar_int_unit k, ite_eq_right hk, mul_zero]
     · intro hnot
       exact absurd h0 hnot
   rw [hterm, autocorr_zero_eq_sum_sq]
@@ -976,8 +976,8 @@ theorem integral_trigSumNat_shift_mul_trigCosPoly_eq (N : ℕ) (f : ℕ → ℝ)
     rw [intervalIntegral.integral_const_mul, integral_eChar_int_unit (k - h)]
     have heq : k - h = 0 ↔ k = h := sub_eq_zero
     by_cases h1 : k = h
-    · rw [if_pos (heq.mpr h1), if_pos h1, mul_one]
-    · rw [if_neg (mt heq.mp h1), if_neg h1, mul_zero]
+    · rw [ite_eq_left (heq.mpr h1), ite_eq_left h1, mul_one]
+    · rw [ite_eq_right (mt heq.mp h1), ite_eq_right h1, mul_zero]
   rw [hswap, Finset.sum_comm]
   have hcollapse :
       (∑ h ∈ Finset.Icc (-M) M, ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
@@ -989,15 +989,15 @@ theorem integral_trigSumNat_shift_mul_trigCosPoly_eq (N : ℕ) (f : ℕ → ℝ)
     rw [hset, Finset.sum_filter]
     refine Finset.sum_congr rfl fun h _ => ?_
     by_cases hmem : h ∈ Finset.Icc (-(N : ℤ)) (N : ℤ)
-    · rw [if_pos hmem, Finset.sum_eq_single h]
+    · rw [ite_eq_left hmem, Finset.sum_eq_single h]
       · simp [mul_comm]
       · intro k _ hk
-        rw [if_neg hk]
+        rw [ite_eq_right hk]
       · intro hnot
         exact absurd hmem hnot
-    · rw [if_neg hmem]
+    · rw [ite_eq_right hmem]
       refine Finset.sum_eq_zero fun k hk => ?_
-      rw [if_neg]
+      rw [ite_eq_right]
       intro heq
       exact hmem (heq ▸ hk)
   rw [hcollapse]

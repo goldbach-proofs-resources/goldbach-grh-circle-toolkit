@@ -1,0 +1,36 @@
+{
+  "id": "DIZeroFrequencyPrintRefuteKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "机器核查 Deshouillers–Iwaniec p.257 印刷零频行 |S_aa(0,n;c)| ≦ (n,c) 为假。见证取 q=49、w=7、u=1、γ=7，即 Γ₀(49) 的尖点 a=1/7，γ 是 (2.12) 由矩阵 (1 0; 49 1) 给出的值；此时 c=γq/(w,q/w)=49，(2.15) 的可容许集是 49 以下满足 δ ≡ ±1 (mod 7) 的 14 个类，n=7 时零频和的实部为 14·cos(2π/7) > 7 = gcd(7,49)。主定理 exists_printed_zero_frequency_bound_false 给出满足印刷范围必要条件 gcd(w,q/w) ∣ γ（即 c ≡ 0 (mod q)）的反例，not_forall_norm_cuspKloostermanSum_zero_le_gcd 是其不带范围限制的全称否定形式。本模块不证印刷行，也不声称与印刷行一致；带因子 2^ω(gcd(w,q/w)) 的修正界由上游 DIZeroFrequencyKit.norm_cuspKloostermanSum_zero_le 给出，本模块不证该因子最优，也不形式化比值在所有尖点上的无界性",
+  "path": "lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_qOverW",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_gcdWQ",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_modulusOne",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_modulusC",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_gcdWQ_dvd_gamma",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessDeltaSet",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessDeltaSet_card",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessDeltaSet_mod",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessDeltaSet_subset_range",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_deltaSet",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.phase_re",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.cos_two_pi_mul_div_seven_of_mod",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.witnessParams_sum_re",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.seven_lt_fourteen_cos",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.seven_lt_norm_witness_sum",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.seven_lt_norm_cuspKloostermanSum_witness",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.exists_printed_zero_frequency_bound_false",
+    "GoldbachCircleToolkit.DIZeroFrequencyPrintRefute.not_forall_norm_cuspKloostermanSum_zero_le_gcd"
+  ],
+  "references": [
+    "lean/Examples/DIZeroFrequencyPrintRefuteKitDemo.lean",
+    "docs/attribution.d/DIZeroFrequencyPrintRefuteKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIZeroFrequencyPrintRefuteKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIZeroFrequencyKit"
+  ]
+}

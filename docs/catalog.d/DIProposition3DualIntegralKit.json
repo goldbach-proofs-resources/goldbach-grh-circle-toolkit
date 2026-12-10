@@ -1,0 +1,38 @@
+{
+  "id": "DIProposition3DualIntegralKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "DI (1.27) 中频率 u = A 的对偶积分估计：线性相位在该频率处抵消，f̂(A) = ∫η(t/N)e(B√t)dt。diDual_whole_line_bound 给出 ‖f̂(A)‖ ≤ K·|B|⁻¹·√N（K 只依赖 a 与 η），diDual_trivial_bound 给出对一切 B（含 B = 0）‖f̂(A)‖ ≤ K·N，diDual_inv_freq_le 把 |B|⁻¹√N 化为 √2·c·N/(θ|m₁−m₂|)。路线是代换 t = N s²（diIbp_change_of_variables）后相位 B√N·s 变为线性，做一次分部积分（diIbp_step），逆导数 (B√N)⁻¹ 为常数，积分区间取在支集之外使两端项消失。exists_paperEta_dualIntegral 记录与印刷 p.256 约束相容的截断函数满足全部假设。本模块不证明 (1.27)：对 u 的求和、Poisson 步、Cauchy–Schwarz 展开、印刷零频行 |S_aa(0,m₁−m₂;c)| ≦ (m₁−m₂,c) 与最终组装均不在其中",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3DualIntegralKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualPhase",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualRho",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualLo",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualHi",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualConst",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualLo_le_hi",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDualRho_mul_deriv_phase",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.contDiff_diDualPhase",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.contDiff_diDualRho",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.contDiff_diIbpAmp",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diIbpAmp_eq_zero_of_eta",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_amp_lo_eq_zero",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_amp_hi_eq_zero",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_step",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_interval_bound",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.hasDerivAt_amp_mul_rho",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.norm_deriv_amp_rho_le",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_whole_line_bound",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_trivial_bound",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.exists_paperEta_dualIntegral",
+    "GoldbachCircleToolkit.DIProposition3DualIntegral.diDual_inv_freq_le"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3DualIntegralKitDemo.lean",
+    "docs/attribution.d/DIProposition3DualIntegralKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3DualIntegralKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIIntegrationByPartsKit"
+  ]
+}

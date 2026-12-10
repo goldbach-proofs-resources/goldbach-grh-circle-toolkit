@@ -1,0 +1,19 @@
+{
+  "id": "InvolutionPairingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pair an involution-invariant natural-valued finite sum by doubling the lower-ranked endpoint, with correct rank ties and fixed points; specialize to symmetric convolution on finite commutative groups.",
+  "path": "lean/GoldbachCircleToolkit/InvolutionPairingKit.lean",
+  "import": "GoldbachCircleToolkit.InvolutionPairingKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.InvolutionPairing.pairedTerm",
+    "GoldbachCircleToolkit.InvolutionPairing.pairedTerm_add_partner",
+    "GoldbachCircleToolkit.InvolutionPairing.sum_pairedTerm",
+    "GoldbachCircleToolkit.InvolutionPairing.sum_group_pairedTerm"
+  ],
+  "references": [
+    "lean/Examples/InvolutionPairingKitDemo.lean",
+    "docs/attribution.d/InvolutionPairingKit.md"
+  ]
+}

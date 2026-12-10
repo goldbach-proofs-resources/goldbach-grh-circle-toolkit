@@ -1,0 +1,27 @@
+{
+  "id": "SubsetSumPaddingKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "基 b 的幂子集和单射（子集 ↔ 位向量编码的唯一性），以及把 m 对不相交且相邻的子集对从 k₀ 个正权重补位到任意 k ≥ k₀ 个权重、六条性质（正性、子集和单射、左端单射、不相交、严格增、相邻）全部保持的补位构造",
+  "path": "lean/GoldbachCircleToolkit/SubsetSumPaddingKit.lean",
+  "import": "GoldbachCircleToolkit.SubsetSumPaddingKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.SubsetSumPadding.mul_add_decomp",
+    "GoldbachCircleToolkit.SubsetSumPadding.sum_mul_pow_succ",
+    "GoldbachCircleToolkit.SubsetSumPadding.geom_sum_mul_pow_succ",
+    "GoldbachCircleToolkit.SubsetSumPadding.geom_sum_pred_mul_pow",
+    "GoldbachCircleToolkit.SubsetSumPadding.sum_digits_injective",
+    "GoldbachCircleToolkit.SubsetSumPadding.sum_pow_injective",
+    "GoldbachCircleToolkit.SubsetSumPadding.SubsetSumPairFamily",
+    "GoldbachCircleToolkit.SubsetSumPadding.exists_padding",
+    "GoldbachCircleToolkit.SubsetSumPadding.nonempty_padding",
+    "GoldbachCircleToolkit.SubsetSumPadding.pad"
+  ],
+  "references": [
+    "lean/Examples/SubsetSumPaddingKitDemo.lean",
+    "docs/attribution.d/SubsetSumPaddingKit.md"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "CrossModCRTSupportLockKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Pure-Mathlib inductive Fin k pairwise-coprime Chinese Remainder ring isomorphism and integer-interval CRT residue-intersection counting bounds.",
+  "path": "lean/GoldbachCircleToolkit/CrossModCRTSupportLockKit.lean",
+  "import": "GoldbachCircleToolkit.CrossModCRTSupportLockKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Ring.Abs",
+    "Mathlib.Algebra.Ring.Equiv",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Nat.GCD.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Order.Interval.Finset.Basic",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CrossModCRTSupportLock.multiCRT",
+    "GoldbachCircleToolkit.CrossModCRTSupportLock.card_Ico_filter_zmod_eq_le",
+    "GoldbachCircleToolkit.CrossModCRTSupportLock.card_Ico_filter_zmod_le",
+    "GoldbachCircleToolkit.CrossModCRTSupportLock.crt_coprime_pair_card_le",
+    "GoldbachCircleToolkit.CrossModCRTSupportLock.crt_multiMod_filter_Ico_le"
+  ],
+  "references": [
+    "lean/Examples/CrossModCRTSupportLockKitDemo.lean",
+    "docs/attribution.d/CrossModCRTSupportLockKit.md"
+  ]
+}

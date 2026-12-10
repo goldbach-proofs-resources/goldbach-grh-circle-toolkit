@@ -1,0 +1,38 @@
+{
+  "id": "DyadicShiftOperatorSpectralInverseKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib binary run-boundary count r(ξ), parity-isolated transition subset, and spectral inverse lower bound (1/9) r(ξ)/M ≤ (1/M) ∑_{a<M} (1 - cos(2π ξ 2^a / 2^M)).",
+  "path": "lean/GoldbachCircleToolkit/DyadicShiftOperatorSpectralInverseKit.lean",
+  "import": "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverseKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Data.Nat.Bits",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "GoldbachCircleToolkit.FejerSamplingKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.jumpIndices",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.bitRunBoundaries",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.one_sub_cos_ge_eight_sq",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.one_sub_cos_ge_eight_distInt_sq",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.isolatedParitySubset",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.isolatedJumpIndices",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.isolatedJumpIndices_card_ge",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.distInt_dyadicShift_ge_sixth",
+    "GoldbachCircleToolkit.DyadicShiftOperatorSpectralInverse.dyadicShiftOp_eigen_realPart_lower"
+  ],
+  "references": [
+    "lean/Examples/DyadicShiftOperatorSpectralInverseKitDemo.lean",
+    "docs/attribution.d/DyadicShiftOperatorSpectralInverseKit.md"
+  ]
+}

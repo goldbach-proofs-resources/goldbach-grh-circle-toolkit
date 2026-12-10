@@ -68,7 +68,9 @@ def probe(env: dict | None = None, which=None, home: Path | None = None,
           encoding: str | None = None, utf8_mode: int | bool | None = None) -> dict:
     """Run every check and return the report as a dict."""
     env = dict(os.environ if env is None else env)
-    which = shutil.which if which is None else which
+    if which is None:
+        def which(name):
+            return shutil.which(name, path=env.get("PATH", os.defpath))
     home = Path(home if home is not None else env.get("USERPROFILE") or Path.home())
 
     elan_home = Path(_first_env(env, ("ELAN_HOME",), str(home / ".elan")))

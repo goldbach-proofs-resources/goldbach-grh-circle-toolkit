@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-cross-repo-theorem-audit",
+  "kind": "document",
+  "stage": "iterate",
+  "summary": "固定公开来源 commit 的跨仓库定理审计，记录可复用、已覆盖、局部胶水及证明边界风险",
+  "path": "docs/audits/2026-12-09-cross-repo-theorem-audit.md",
+  "references": [
+    "docs/attribution.d/2026-12-09-cross-repo-theorem-audit.md"
+  ]
+}

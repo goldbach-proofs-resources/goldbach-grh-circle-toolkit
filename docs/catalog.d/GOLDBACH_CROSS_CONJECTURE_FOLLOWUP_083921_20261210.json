@@ -1,0 +1,10 @@
+{
+  "id": "GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_083921_20261210",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "08392168 增量审查：GRH 条件下的 MR/MRT 平均 Chowla 形式化、Gallagher 素数加二幂密度一结果、Alpoge–Liu–Chen 平滑特征级数工具，以及它们与 Goldbach 和其他著名猜想的真实边界。",
+  "path": "docs/audits/2026-12-10-goldbach-cross-conjecture-followup-083921.md",
+  "references": [
+    "docs/attribution.d/GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_083921_20261210.md"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "GOLDBACH_PROOFS_RESULTS_AUDIT_20261210",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "固定上游快照的全量静态扫描覆盖说明、重大成果候选和条件边界；明确未经全量 Lean 内核认证。",
+  "path": "docs/audits/2026-12-10-goldbach-proofs-results.md",
+  "references": [
+    "docs/audits/2026-12-10-goldbach-proofs-results/coverage.json",
+    "docs/audits/2026-12-10-goldbach-proofs-results/source-scan.json",
+    "docs/audits/2026-12-10-goldbach-proofs-results/candidate-sources.json",
+    "docs/attribution.d/GOLDBACH_PROOFS_RESULTS_AUDIT_20261210.md"
+  ]
+}

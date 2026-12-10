@@ -1,0 +1,93 @@
+{
+  "repository": "CGandGameEngineLearner/goldbach-proofs",
+  "commit": "3e5fd9e5f78f72ef63eafddd2625e2f649ea09a2",
+  "audit_date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "inventory": {
+    "total_files": 51184,
+    "blob_files": 51184,
+    "gitlinks": 0,
+    "lean_files": 46686,
+    "nonlean_files": 4498,
+    "conjecture_lean": 12899,
+    "lean_sections": {
+      "lean/Migrated": 29073,
+      "lean/Conjectures": 12899,
+      "research/reference-proofs": 3867,
+      "lean/ResearchSupport": 799,
+      "research/checkpoint": 31,
+      "lean/Archive": 6,
+      "research/problems": 3,
+      "deploy/jenkins": 1,
+      "lean/CheckLemma.lean": 1,
+      "lean/CheckerSuite": 1,
+      "lean/ResearchSupport.lean": 1,
+      "research/check-statement-scope.lean": 1,
+      "research/notes": 1,
+      "research/quadratic-primes-bridges.lean": 1,
+      "research/strong-goldbach.lean": 1
+    },
+    "conjecture_topics": {
+      "Cuts": 4890,
+      "Erdos": 787,
+      "Goldbach": 5343,
+      "HashCollisionLab": 198,
+      "JoshiAbc": 343,
+      "Legendre": 12,
+      "LogRank": 193,
+      "NegMoments": 24,
+      "NoThreeInLine": 199,
+      "OddPerfect": 17,
+      "QuadraticPrimes": 342,
+      "SieveParity": 17,
+      "SquarePacking": 190,
+      "TwinPrimes": 344
+    }
+  },
+  "coverage": {
+    "all_tracked_blob_paths_read_and_git_blob_sha1_matched": true,
+    "static_scan_is_lean_parser": false,
+    "all_proofs_read_line_by_line": false,
+    "full_lean_build_performed": false,
+    "transitive_axiom_audit_performed": false,
+    "all_results_novelty_checked": false,
+    "human_line_by_line_review_documented": false
+  },
+  "method": [
+    "Inventory from git ls-tree -r -z at the pinned commit, excluding local files and history.",
+    "Read the bytes for each blob path and recompute SHA1(blob + space + decimal byte length + NUL + bytes).",
+    "For .lean files, heuristically blank nested block comments, line comments and quoted strings, preserving newlines.",
+    "Regex-extract declaration heads, imports and selected textual signals; not a Lean parser or elaborator.",
+    "Counters count textual occurrences and paths, including migrated and repeated material; not independent original theorems.",
+    "Zero local signals cannot establish a clean import closure or a correct theorem."
+  ],
+  "non_set_option_signal_files": 189,
+  "local_evidence_artifact_digests": {
+    "REPO_ALL_FILES.tsv": {
+      "bytes": 7329183,
+      "sha256": "dc18e09ae90342ad6a06d87d9604ca65f5557055a20223cca6ef77aad2c2f681",
+      "included_in_this_pr": false
+    },
+    "REPO_SOURCE_COVERAGE.tsv": {
+      "bytes": 10023161,
+      "sha256": "4fd7caf0bc28e91f191af8e0b7f2679c44dc0c3a155def917326f27f8bac2207",
+      "included_in_this_pr": false
+    },
+    "REPO_DECLARATIONS.tsv": {
+      "bytes": 312266324,
+      "sha256": "86ecb0ec22ee4a4b2a063266b535e742e2b8d8a9064080d0558d8f3b927eb7fc",
+      "included_in_this_pr": false
+    },
+    "REPO_SOURCE_SIGNALS.tsv": {
+      "bytes": 31573153,
+      "sha256": "293d55a6692284440ca8d3a26558035c343bb90c5760d960c02d9de1552130b6",
+      "included_in_this_pr": false
+    },
+    "REPO_IMPORTS.tsv": {
+      "bytes": 15770271,
+      "sha256": "9c070a6a90555f6b38fd2d6190186c9e7adc87d3e6bf602e1941a004c781de91",
+      "included_in_this_pr": false
+    }
+  },
+  "artifact_note": "Digests identify the local evidence used for this summary. Large tables and source cache are not published here; digests alone do not independently reproduce the scan."
+}

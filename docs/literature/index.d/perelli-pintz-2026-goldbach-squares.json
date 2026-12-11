@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "perelli-pintz-2026-goldbach-squares",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The exceptional set of Goldbach numbers within the set of squares",
+  "title_alt": [
+    "平方数序列 2n^2 中哥德巴赫例外集的显式幂次上界 E_2(N) << N^(19/24+eps)"
+  ],
+  "authors": [
+    "Alberto Perelli",
+    "János Pintz"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2610.29470v1 (2026-10-21; preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2610.29470",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros",
+      "weyl-hua-differencing"
+    ],
+    "hypotheses": [
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "PolynomialMomentBarrierKit",
+      "PolynomialEnergyKit",
+      "QuadraticStructuralDecompKit",
+      "BinaryBridgeAndRecentGoldbachKit"
+    ]
+  },
+  "one_line_takeaway": "结合 Pintz 显式主弧公式、OpenAI 2026 Quasi-RH（Re s > 7/8）与 Maynard-Pandey-Radziwill (2026) 素数指数和次弧新界，证明平方序列 2n^2 (n <= N) 的哥德巴赫例外指标集满足 E_2(N) <<_eps N^{19/24+eps}；纸笔核查抓出原文摘要把指标上界 N 误写成值域上界 X 的尺度笔误，且该界在 16 天后即被同作者团的 ACPP (arXiv:2611.09386) 改进至 N^{1/2+eps}。",
+  "key_results": [
+    "Theorem 1 (Quadratic Goldbach exceptional set in index variable N): Defining E_2(N) = #{n <= N : 2n^2 != p_1 + p_2}, proves E_2(N) <<_eps N^(19/24 + eps) for every eps > 0 (equivalently, O_eps(X^(19/48 + eps)) in terms of the value bound X = 2N^2).",
+    "Proof mechanism: Combines Pintz (2023) major-arc explicit formula up to P_0 = X^(4/9 - eps), OpenAI (2026) Quasi-RH zero-free half-plane Re(s) > 7/8 to empty the generalized exceptional zero set, Maynard-Pandey-Radziwill (arXiv:2608.14777v1) minor-arc bound sup |S(alpha)| <= X^(19/24 + eps), and the classical fourth-moment bound int |f|^4 << N^2 (log N)^3 via Holder's inequality.",
+    "Superseded 16 days later: Althofer-Chen-Perelli-Pintz (arXiv:2611.09386v1, 2026-11-06) replaces the L^infty minor-arc input with Li-Liu's fourth-moment prime bound to sharpen E_2(N) from N^(19/24 + eps) (~N^0.7917) down to N^(1/2 + eps) (saving 7/24 in the exponent) and generalizes to all degrees k >= 2."
+  ],
+  "digest_path": "docs/literature/digests/perelli-pintz-2026-goldbach-squares.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + full-text HTML audit of arXiv:2610.29470v1 + dimensional & Holder Fraction audit in verify_batch_6b.py)",
+    "summary": "对 arXiv:2610.29470v1 进行了逐式全文 HTML 纸笔核查，抓出三项关键事实：(1) 摘要将「指标数 n <= N」误表述为「数值 n = 2m^2 below X 上界 X^(19/24)」（而 <= X 的 2m^2 总数仅有 sqrt(X/2) = X^(1/2)，若按字面 X^(19/24) 将弱于平凡界！Theorem 1 实际证得的是指标界 E_2(N) << N^(19/24+eps) 等价于值域界 X^(19/48+eps)）；(2) 全文并非经典无条件，而是显式依赖 OpenAI 2026 family 003 Quasi-RH (Re s > 7/8) 与 MPR 2026 预印本；(3) 16 天后已被 ACPP (arXiv:2611.09386v1) 全面超越至 N^(1/2+eps)。",
+    "caveats": [
+      "摘要尺度/变量笔误（scaling_edge_cases 重点预警）：摘要写 'numbers of type n = 2m^2 below X ... cardinality at most X^{19/24+o(1)}'，与正文 Theorem 1（指标界 E_2(N) <<_eps N^{19/24+eps}，其中 N = sqrt(X/2)）变量名错位；因 19/24 > 1/2，按值域 X 计算的正确等价界实为 X^{19/48+eps}（19/48 ~ 0.3958 < 1/2）。此外正文式 (1.13)/(2.4)/(2.5) 排版漏印因子 m，式 (3.11) 误印 |R_2(2m)|^2（应为 |R_2(2m^2)|），但主证明式 (3.1)/(3.10) 尺度自洽。",
+      "隐式外部前沿依赖（非经典无条件）：§2 Theorem B 显式调用未同行评审的 OpenAI Math Release family 003 (commit fd4aeeb2ee4f) Quasi-RH（Re s > 7/8 无零半平面）以消去 Pintz 广义例外零点集，Theorem D 调用未评审预印本 Maynard-Pandey-Radziwill (arXiv:2608.14777v1)；若换用经典无条件 Vinogradov 界则无法得 19/24，若换用 GRH/Alpöge 底座则同样覆盖 Theorem B。",
+      "已被后续版本全面超越且常数非有效：仅 16 天后 Althöfer-Chen-Perelli-Pintz (arXiv:2611.09386v1) 已把二次情形压缩至 E_2(N) << N^{1/2+eps}（省 7/24），故本篇主要具方法史与中间基准价值；隐含常数非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2610.29470.pdf",
+        "notes": "arXiv:2610.29470v1 官方开放获取 PDF（CC BY 4.0，2026-10-21），HTML 全文已逐式核查。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2610.29470",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "CC BY 4.0 开放获取预印本；本仓严格遵守非营利学术边界与 MIT/Apache-2.0 兼容原则，不镜像 PDF/TeX，仅保存独立纸笔核查摘要与勘误标注。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2610.29470v1",
+    "versions": [
+      {
+        "version": "arXiv:2610.29470v1",
+        "date": "2026-10-21",
+        "note": "Initial preprint establishing E_2(N) << N^(19/24+eps)"
+      }
+    ],
+    "superseded_by": [
+      "althoefer-chen-perelli-pintz-2026-goldbach-polynomials"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

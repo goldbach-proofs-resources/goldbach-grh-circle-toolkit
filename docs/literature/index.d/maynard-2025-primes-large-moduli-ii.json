@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "maynard-2025-primes-large-moduli-ii",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Primes in Arithmetic Progressions to Large Moduli II: Well-Factorable Estimates",
+  "title_alt": [
+    "大模等差数列中的素数分布 II：良因子化估计（三重良因子化筛权推进 BFI 的 4/7 至 3/5 - eps）"
+  ],
+  "authors": [
+    "James Maynard"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "Memoirs of the American Mathematical Society 306(1543) (2025) (arXiv:2006.07088)",
+  "identifiers": {
+    "doi": "10.1090/memo/1543",
+    "arxiv_base": "2006.07088",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "sieve-theory",
+      "parity-barrier"
+    ],
+    "methods": [
+      "bombieri-vinogradov",
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "linear-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B04-eh-parity-shrink",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "DWellFactorizationKit",
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "BESSEL_KUZNETSOV_DI"
+    ]
+  },
+  "one_line_takeaway": "将 Bombieri-Friedlander-Iwaniec (1986) 保持 34 年的良因子化分布水平 4/7 - eps 推进至 3/5 - eps（增益 +1/35）；核心精细区别：要求严格更强的「三重良因子化」筛权，且仍受制于固定剩余类（B13）与奇偶屏障（B04）。",
+  "key_results": [
+    "Extends Bombieri-Friedlander-Iwaniec's 1986 level of distribution theta = 4/7 - eps (~0.571429) for primes in arithmetic progressions to a fixed nonzero residue class a up to theta = 3/5 - eps (= 0.600000 - eps, a rational gain of +1/35 over BFI and +1/10 over Bombieri-Vinogradov).",
+    "Introduces and handles 'triply well-factorable' sieve weights lambda_q (a slightly stricter factorization condition than Iwaniec's classical doubly well-factorable weights), which match linear-sieve weights and directly feed into modern Chen/Brun-Titchmarsh improvements (e.g., Lichtman 2023/2025).",
+    "Combines Part I's amplification/dispersion architecture with Deshouillers-Iwaniec Kloosterman estimates to control bilinear/trilinear error terms, while remaining strictly subject to fixed-residue (B13) and sieve-parity (B04) obstructions."
+  ],
+  "digest_path": "docs/literature/digests/maynard-2025-primes-large-moduli-ii.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + Crossref DOI 10.1090/memo/1543 / arXiv:2006.07088 + Python exact rational verification 1/2 < 11/21 < 4/7 < 3/5 and +1/35 gain)",
+    "summary": "突破 BFI 4/7 里程碑并刷新线筛分布水平至 3/5 - eps 的同行评审前沿长文（Memoirs AMS 2025）；接入下游筛法或本仓 DWellFactorizationKit 时必须严核三点边界：三重良因子化（triply well-factorable）严于 Iwaniec 经典良因子化、强依赖固定剩余类 a（B13），以及即便推进至 3/5 仍完全不破奇偶屏障（B04）。",
+    "caveats": [
+      "三重良因子化（triply well-factorable）严于经典良因子化：对任意给定的三分解参数 R S T = Q 均需可因子化，而 Iwaniec (1980) / BFI (1986) 的线性筛余项仅天然满足二分解良因子化（well-factorable）；将其接入双筛或陈氏切换（如 Lichtman 后续工作）时必须额外验证对应筛权确实属于三重良因子化类。",
+      "固定剩余类与奇偶性双屏障（B13 / B04）：与 Part I 相同，3/5 - eps 仅对固定非零剩余类 a 成立（不能覆盖二元哥猜的增长剩余类 a = N）；且即使分布水平达到 3/5 乃至任意 theta < 1，纯线性筛仍因 B04 奇偶性极限无法触及二元哥猜或孪生素数。",
+      "非有效常数：沿用 Siegel-Walfisz 处理小模，隐含常数 O_A(x/(log x)^A) 与起始阈值均非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2006.07088",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2006.07088）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2006.07088.pdf",
+        "notes": "arXiv 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/memo/1543",
+        "notes": "Memoirs of the American Mathematical Society 306(1543) (2025-01-24) 官方 DOI。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 Memoirs AMS 306(1543), 2025）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "Memoirs.AMS.2025-arXiv:2006.07088",
+    "versions": [
+      {
+        "version": "arXiv:2006.07088",
+        "date": "2020-06-12",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "Memoirs.AMS.306.1543",
+        "date": "2025-01-24",
+        "note": "Published in Memoirs of the American Mathematical Society 306(1543)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

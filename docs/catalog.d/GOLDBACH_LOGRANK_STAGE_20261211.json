@@ -1,0 +1,11 @@
+{
+  "id": "GOLDBACH_LOGRANK_STAGE_20261211",
+  "kind": "document",
+  "stage": "cross-conjecture-audit",
+  "path": "docs/audits/2026-12-11-goldbach-logrank-cross-conjecture-stage.md",
+  "summary": "Frozen-source Lean compilation and axiom audit of a general Boolean rectangle exponent 0.49999, its paper-based deterministic communication corollary, and explicit exclusions and coverage limits.",
+  "references": [
+    "docs/audits/2026-12-11-goldbach-logrank-cross-conjecture-evidence.json",
+    "docs/attribution.d/GOLDBACH_LOGRANK_STAGE_20261211.md"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "polymath8b-2014-selberg-sieve-gaps",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+  "title_alt": [
+    "Selberg 筛变体与含多素数的有界区间（Polymath8b：无条件 H_1 <= 246、GEH 下 H_1 <= 6 与奇偶性极限）"
+  ],
+  "authors": [
+    "D. H. J. Polymath"
+  ],
+  "year": 2014,
+  "language": "en",
+  "venue": "Research in the Mathematical Sciences 1:12 (2014) (arXiv:1407.4897)",
+  "identifiers": {
+    "doi": "10.1186/s40687-014-0012-7",
+    "arxiv_base": "1407.4897",
+    "zbl": "1365.11110",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "weighted-sieve",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "elliott-halberstam",
+      "generalized-eh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B03-gpy-symmetric-truncation",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "FiniteSelbergKernelKit",
+      "SelbergSieveKit",
+      "TwinBound"
+    ]
+  },
+  "one_line_takeaway": "扩张支集非对称多维 Selberg 筛将无条件素数间隙推至 H_1 <= 246（k=50）、GEH 下推至任意容许三元组 H_1 <= 6，并严证纯筛法奇偶屏障以 H_1 <= 6 为绝对极限，无条件多素数间隙达 H_m << m e^((4 - 24/181)m)。",
+  "key_results": [
+    "Extends Maynard-Tao's multidimensional Selberg sieve with enlarged/non-symmetric support and high-degree numerical optimization to prove H_1 = liminf (p_{n+1} - p_n) <= 246 unconditionally using an admissible 50-tuple of diameter 246 and Bombieri-Vinogradov (theta = 1/2).",
+    "Under the Generalized Elliott-Halberstam conjecture (GEH), proves that for every admissible triple (h_1, h_2, h_3) there are infinitely many n with at least two of n+h_1, n+h_2, n+h_3 prime, yielding H_1 <= H(3) = 6, and adapts Selberg's parity barrier to prove that two primes in an admissible triple (H_1 <= 6) is the absolute limit of purely sieve-theoretic methods.",
+    "Improves Maynard's asymptotic bound for m-step prime gaps from H_m << m^3 e^(4m) to H_m << m e^((4 - 24/181)m) = m e^((700/181)m) unconditionally (via Polymath8a/Motohashi-Pintz-Zhang distribution beyond 1/2), and H_m << m e^(2m) under Elliott-Halberstam."
+  ],
+  "digest_path": "docs/literature/digests/polymath8b-2014-selberg-sieve-gaps.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + DOI 10.1186/s40687-014-0012-7 / arXiv:1407.4897 / Zbl 1365.11110 + Python verification of H(3)=6, explicit admissible 50-tuple diam 246, and 4 - 24/181 = 700/181)",
+    "summary": "多维 Selberg 筛法与素数间隙理论的集大成同行评审论文，我们在 Python 中独立构造并核验了直径 246 的容许 50 元组、穷举证实 H(3) = 6 及精确有理指数 4 - 24/181 = 700/181；对二元哥猜须严守三大注意事项：B03 反射非负性失效、B04 奇偶性屏障封顶于三元组二素数（不能推至孪生素数或哥猜），以及 Bombieri-Vinogradov 导致的起始阈值非有效。",
+    "caveats": [
+      "奇偶性屏障与二元哥猜排雷（B03-gpy-symmetric-truncation / B04-eh-parity-shrink）：论文自身以修正 Selberg 奇偶论证严证纯筛法即便在 GEH 下亦止步于容许三元组含至少 2 个素数（H_1 <= 6），无法触及孪生素数（k=2）；对固定目标偶数 N 的二元哥猜更因缺乏滑动窗口平方非负性（B03）而不可直接套用。",
+      "两种归一化口径勿混淆：在 Maynard 标准单纯形 T = 1 归一化（sum t_i <= 1）下，无条件 BV (theta = 1/2) 判定门槛为 M_k > 4（标准单纯形上 k=50 仍略低于 4，须借助扩张支集才能在 k=50 突破）；在半单纯形 T = 1/2 归一化下门槛对应减半为 > 2。引用数值优化表时务必锁定归一化口径。",
+      "数值优化依赖与非有效起始位置：间距常数 246 与 6 为显式结果（k=50 变分下界含大矩阵数值认证），但底层 Bombieri-Vinogradov / Motohashi-Pintz-Zhang 分布定理沿用 Siegel-Walfisz，导致素数对出现位置 N_0 严格非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1407.4897",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:1407.4897）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1407.4897.pdf",
+        "notes": "arXiv 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1186/s40687-014-0012-7",
+        "notes": "Research in the Mathematical Sciences 1:12 (2014) 官方开放获取 DOI（CC-BY 4.0）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/1365.11110",
+        "notes": "zbMATH 权威书目索引（Zbl 1365.11110）。"
+      }
+    ],
+    "copyright_note": "arXiv 与 Research in the Mathematical Sciences 开放获取论文（DOI 10.1186/s40687-014-0012-7）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "Res.Math.Sci.2014-arXiv:1407.4897",
+    "versions": [
+      {
+        "version": "arXiv:1407.4897",
+        "date": "2014-07-18",
+        "note": "Initial arXiv preprint by D. H. J. Polymath"
+      },
+      {
+        "version": "Res.Math.Sci.1:12",
+        "date": "2014-12",
+        "note": "Published in Research in the Mathematical Sciences 1:12 (2014)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

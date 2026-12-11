@@ -1,0 +1,27 @@
+{
+  "id": "LTKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Lifting-the-exponent (LTE) for odd primes on the padicValNat interface: the subtractive and additive forms, the y = 1 specialisation, product additivity and the p^k-divisibility criterion, plus three applications (iterated a^(k*n) - b^(k*n), the p-th cyclotomic polynomial at a, and the divisor-sum valuation v_p(sigma(q^e)) = v_p(e+1)).",
+  "path": "lean/GoldbachCircleToolkit/LTKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LTKit.padicValNat_pow_sub_pow",
+    "GoldbachCircleToolkit.LTKit.padicValNat_pow_add_pow",
+    "GoldbachCircleToolkit.LTKit.padicValNat_pow_sub_one",
+    "GoldbachCircleToolkit.LTKit.padicValNat_pow_sub_pow_of_coprime",
+    "GoldbachCircleToolkit.LTKit.padicValNat_mul",
+    "GoldbachCircleToolkit.LTKit.padicValNat_dvd_iff_le",
+    "GoldbachCircleToolkit.LTKit.padicValNat_div_of_dvd",
+    "GoldbachCircleToolkit.LTKit.padicValNat_pow_mul_pow_sub_pow",
+    "GoldbachCircleToolkit.LTKit.padicValNat_geom_sum_prime",
+    "GoldbachCircleToolkit.LTKit.padicValNat_sigma_prime_pow_of_dvd_sub_one"
+  ],
+  "references": [
+    "lean/Examples/LTKitDemo.lean",
+    "docs/attribution.d/LTKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LTKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "AbundancyKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Rational abundancy index sigma(n)/n of a natural number: the definition as a total function on N, the bridge to Mathlib's Nat.abundancyIndex, nonnegativity and positivity, the perfect / abundant / deficient classifications recast as equalities and inequalities for the abundancy index, divisibility monotonicity, multiplicativity on coprime arguments, and the closed form for prime powers via the geometric sum.",
+  "path": "lean/GoldbachCircleToolkit/AbundancyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AbundancyKit.abundancy",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_eq_abundancyIndex",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_nonneg",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_pos",
+    "GoldbachCircleToolkit.AbundancyKit.perfect_iff_abundancy_eq_two",
+    "GoldbachCircleToolkit.AbundancyKit.abundant_iff_two_lt_abundancy",
+    "GoldbachCircleToolkit.AbundancyKit.deficient_iff_abundancy_lt_two",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_le_of_dvd",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_le_mul_left",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_mul_coprime",
+    "GoldbachCircleToolkit.AbundancyKit.abundancy_prime_pow"
+  ],
+  "references": [
+    "lean/Examples/AbundancyKitDemo.lean",
+    "docs/attribution.d/AbundancyKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.AbundancyKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SigmaKit"
+  ]
+}

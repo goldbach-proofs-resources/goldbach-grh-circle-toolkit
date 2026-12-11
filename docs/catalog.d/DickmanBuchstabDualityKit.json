@@ -1,0 +1,27 @@
+{
+  "id": "DickmanBuchstabDualityKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib continuous normalized Buchstab functions (u_F, u_f), Dickman delay-ODE duality rho(u) = u_F(u+1) - u_f(u+1), moving-window positivity, strict monotonicity, decay to 0, and closed-form three-term two-stage Buchstab cancellation.",
+  "path": "lean/GoldbachCircleToolkit/DickmanBuchstabDualityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.u_F",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.u_f",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.u_F_integral_eq",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.u_f_integral_eq",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.dickmanRho",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.dickmanRho_pos",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.dickmanRho_strictAntiOn",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.dickmanRho_tendsto_zero",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.exact_dickman_buchstab_three_term_cancellation",
+    "GoldbachCircleToolkit.DickmanBuchstabDuality.exact_dickman_buchstab_general_cancellation"
+  ],
+  "references": [
+    "lean/Examples/DickmanBuchstabDualityKitDemo.lean",
+    "docs/attribution.d/DickmanBuchstabDualityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DickmanBuchstabDualityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

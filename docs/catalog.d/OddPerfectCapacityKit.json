@@ -1,0 +1,20 @@
+{
+  "id": "OddPerfectCapacityKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Capacity potential sum (E r - A r) over finite targets: a legal registration strictly decreases it by exactly its valuation, so any finite legal run has length at most the initial potential; the conclusion fails when a transition may introduce a fresh target.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectCapacityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectCapacityKit.potential",
+    "GoldbachCircleToolkit.OddPerfectCapacityKit.transition_count_le_capacity",
+    "GoldbachCircleToolkit.OddPerfectCapacityKit.capacity_fails_with_new_target"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectCapacityKitDemo.lean",
+    "docs/attribution.d/OddPerfectCapacityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddPerfectCapacityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

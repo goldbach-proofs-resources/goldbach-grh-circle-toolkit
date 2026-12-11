@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "ingham-1940-zero-density",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the estimation of N(sigma, T)",
+  "title_alt": [
+    "关于黎曼 zeta 函数零点密度 N(σ, T) 的估计（Ingham 1940 界）"
+  ],
+  "authors": [
+    "Albert E. Ingham"
+  ],
+  "year": 1940,
+  "language": "en",
+  "venue": "The Quarterly Journal of Mathematics (Oxford Series) 11(1) (1940), 201–202",
+  "identifiers": {
+    "doi": "10.1093/qmath/os-11.1.201",
+    "arxiv_base": null,
+    "zbl": "0025.02704",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZetaHadamardClosureKit",
+      "LargeValuesRankinSieveKit",
+      "RectangularResidueContourKit"
+    ]
+  },
+  "one_line_takeaway": "2 页里程碑短文：仅凭临界线四阶矩与软化 Dirichlet 多项式平衡证得 N(sigma, T) << T^{3(1-sigma)/(2-sigma)} (log T)^5（1/2 <= sigma <= 1），在 sigma = 3/4 达 12/5，至今仍在 [1/2, 7/10] 保持经典标杆地位。",
+  "key_results": [
+    "Proves the unconditional zero-density estimate N(sigma, T) << T^{3(1-sigma)/(2-sigma)} * (log T)^5 uniformly for 1/2 <= sigma <= 1, with density exponent A_Ing(sigma) = 3/(2 - sigma) (yielding A_Ing(1/2) = 2, A_Ing(3/4) = 12/5, A_Ing(7/8) = 8/3, and lim_{sigma->1} A_Ing(sigma) = 3).",
+    "Achieves the exact 3-term mollified balance using only Ingham's (1926) fourth moment of zeta(1/2 + it) and Holder's inequality with exponents (3, 3/2) at X = T^{1/(2-sigma)} and Y = T^{3/(2(2-sigma))}, independent of subconvexity exponents c.",
+    "Forms the left branch of the iconic Ingham-Huxley zero-density envelope min(3/(2-sigma), 3/(3*sigma-1)) <= 12/5 (meeting Huxley 1972 at sigma = 3/4), and remains unbeaten by Guth-Maynard (2024) on 1/2 <= sigma <= 7/10."
+  ],
+  "digest_path": "docs/literature/digests/ingham-1940-zero-density.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1093/qmath/os-11.1.201 / Zbl 0025.02704 + pen-and-paper derivation + verify_batch_5a.py)",
+    "summary": "零点密度理论的 2 页奠基经典，三项软化平衡在精确有理数下恒等闭合；注意事项在于隐含常数非显式、邻近 sigma = 1 处 A_Ing(sigma) -> 3 弱于 Ingham (1937) 8/3 与 Huxley (1972) 3/(3*sigma-1)，以及在 (7/10, 23/30) 已被 Guth-Maynard (2024) 超越。",
+    "caveats": [
+      "非显式渐近常数（constants_effective: false）：原文使用 Vinogradov 记号 << 与 (log T)^5；工程显式化须对接现代显式零点密度文献（如 Kadiri-Lumley-Ng 2018 或本仓 ZetaZeroDensityKit 底层基础设施）。",
+      "与 Ingham (1937) 及 5/8 素数间隙的精确区分：A_Ing(sigma) = 3/(2-sigma) 在 sigma -> 1 趋近 3（而非 8/3）；5/8 = 1 - 1/(8/3) 的短区间素数间隙界源自将其与 Ingham (1937) 的 (2+4c)(1-sigma)（c = 1/6 得 A = 8/3）或邻近 sigma=1 的 Vinogradov-Korobov / Halasz-Turan 界拼接。",
+      "部分区间后继超越：在 sigma > 3/4 上由 Huxley (1972) 的 3/(3*sigma-1) 接管（联合得一致常数 12/5 与间隙 7/12），而在临界窗口 (7/10, 23/30) 上已由 Guth-Maynard (2024) 推进至 30/13（间隙 17/30）；但在 [1/2, 7/10] 上 3/(2-sigma) 仍保持经典标准。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1093/qmath/os-11.1.201",
+        "notes": "Oxford University Press / Quarterly Journal of Mathematics 官方 DOI（Vol. 11(1), 1940, pp. 201–202）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0025.02704",
+        "notes": "zbMATH 权威书目索引（Zbl 0025.02704）。"
+      }
+    ],
+    "copyright_note": "Oxford University Press 期刊版权论文；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方书目指针，绝不镜像原始 PDF 或链接盗版站点。"
+  },
+  "lifecycle": {
+    "latest_version": "1940-published",
+    "versions": [
+      {
+        "version": "1940-published",
+        "date": "1940",
+        "note": "The Quarterly Journal of Mathematics (Oxford Series) 11(1) (1940), 201-202"
+      }
+    ],
+    "superseded_by": [
+      "huxley-1972-consecutive-primes",
+      "guth-maynard-2024-large-values"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

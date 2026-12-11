@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "tauceti-2026-lean-math-library",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "TauCeti: Collaborative AI-Authored Formal Mathematics Library in Lean 4",
+  "title_alt": [
+    "Tau Ceti：由 Lean FRO 与 Mathlib Initiative 孵化的 AI 协作 Lean 4 形式化数学基础设施库"
+  ],
+  "authors": [
+    "Tau Ceti Project Contributors"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (TauCetiProject/TauCeti, Apache-2.0, Lean v4.37.0-rc1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "TauCetiProject/TauCeti"
+  },
+  "taxonomy": {
+    "domains": [
+      "formalization-lean4",
+      "circle-method",
+      "prime-distribution-explicit",
+      "sieve-theory",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "lean4-formalization",
+      "hardy-littlewood-circle",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": null,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "COMMUNITY_TOOLS_CATALOG",
+      "PartialSummationKit",
+      "DirichletSeriesAbelTailKit",
+      "CoprimeRamanujanExponentialKit",
+      "ChebyshevThetaKit"
+    ]
+  },
+  "one_line_takeaway": "由 Lean FRO 与 Mathlib Initiative 孵化的超大规模 Apache-2.0 AI 编撰 Lean 4 数学库（53,217 个 .lean 文件，人类定路线图 TauCetiRoadmap + AI 对抗审稿 TauCetiReview + 自动队列 gerat），其 NumberTheory 目录已涵盖 CircleMethod、Chebyshev、Burgess、AbelSummation、AlmostPrime、AutomorphicForms 等解析数论模块。",
+  "key_results": [
+    "Three-repository governance architecture: human-reviewed roadmaps (TauCetiRoadmap), AI-authored Lean 4 implementation (TauCeti, 53,217 .lean files at commit 53445a2072f8 on 2026-12-11, Apache-2.0), and adversarial AI review rubrics (TauCetiReview) explicitly targeting mis-formalizations and vacuous statements, landed via automated merge queue gerat.",
+    "Active analytic number theory coverage verified directly in TauCeti/NumberTheory/: includes CircleMethod, Chebyshev, Burgess, AbelSummation.lean, AlmostPrime.lean, AutomorphicForms, Admissible, ArithmeticDirichletSeries, AddCharacter, CuspTruncationSet.lean, ClassNumberOne, DirichletCharacter, Divisors.lean, EffectiveBounds, EulerProduct, ExplicitBounds, ExponentialSum, and FareySequence.lean.",
+    "Reusability & cache policy: depends directly on Mathlib master with hourly bot bumps, publishes separate public Lake olean cache (scripts/lake-cache-get.sh) and 3-hourly doc-gen4 API docs, and recommends downstream projects pin security-audited toolchain tags or nightly main-YYYY-MM-DD snapshots rather than untagged main commits."
+  ],
+  "digest_path": "docs/literature/digests/tauceti-2026-lean-math-library.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + GitHub API commit 53445a2072f8, README & TauCeti/NumberTheory live directory inspection)",
+    "summary": "极具战略参考价值的 Mathlib 下游超大规模 AI 形式化数学基础设施库（Apache-2.0，53,217 个 .lean 文件，Lean v4.37.0-rc1）。经 GitHub API 实测核验了锁定提交、Apache-2.0 许可、三仓治理架构与 TauCeti/NumberTheory 下的解析数论模块分布；核心注意事项包括版本超前于本仓 v4.36.0、体量庞大不可整仓镜像、以及所有 AI 编撰定义在跨项目复用前仍须做声明级空真/垃圾值审计。",
+    "caveats": [
+      "AI 编撰定义信任模型与声明级复审要求：README 明确指出 'AI formalized definitions are, a priori, untrustworthy'；尽管经由 TauCetiReview 对抗审稿与环境 linter 把关，下游项目复用任何 NumberTheory 定理前仍须人工/脚本审计其定义链、防止 Mathlib 垃圾值或空真前提（可配合本仓 audit_statements）。",
+      "快速滚动工具链版本差与超大仓库体量：锁定快照处于 leanprover/lean4:v4.37.0-rc1 且每小时跟随 Mathlib master 推进（超前于本仓锁定的 v4.36.0），全仓高达 53,217 个 .lean 文件；README 明确警示不得在生产依赖中锁定未打标签的 main 提交（应锁定带安全审计的 toolchain tag 或 main-YYYY-MM-DD 快照），且遵循 CONTRIBUTING.md 绝不将第三方 .lean 源码镜像入本仓。",
+      "核查范围限制：本次仅通过 GitHub API 核实了锁定提交 53445a2072f8b02edac1151bc367cc3c4a725463（2026-12-11）、Apache-2.0 许可证、lean-toolchain、README 全文及 TauCeti/NumberTheory 目录清单，未在本地克隆编译全部 53,217 个文件或逐条核验具体数论模块源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "N/A",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/TauCetiProject/TauCeti",
+        "pinned_commit": "53445a2072f8b02edac1151bc367cc3c4a725463",
+        "notes": "Apache-2.0，Lean v4.37.0-rc1，53,217 个 .lean 文件（2026-12-11 快照）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/TauCetiProject/TauCetiRoadmap",
+        "notes": "人类主导与审阅的路线图仓库。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/TauCetiProject/TauCetiReview",
+        "notes": "对抗式 AI 审稿 rubric 与评审引擎仓库。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源项目，完全兼容本仓 MIT/Apache-2.0 边界；遵循 CONTRIBUTING.md 仅维护独立书目索引与治理/目录范围审校摘要，绝不镜像任何第三方 .lean 源码。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:53445a2072f8b02edac1151bc367cc3c4a725463",
+    "versions": [
+      {
+        "version": "commit:53445a2072f8b02edac1151bc367cc3c4a725463",
+        "date": "2026-12-11",
+        "note": "Snapshot on main (53,217 .lean files, leanprover/lean4:v4.37.0-rc1, Apache-2.0)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

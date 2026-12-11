@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "maynard-2025-primes-large-moduli-i",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Primes in Arithmetic Progressions to Large Moduli I: Fixed Residue Classes",
+  "title_alt": [
+    "大模等差数列中的素数分布 I：固定剩余类（突破 1/2 屏障至 Q <= x^(11/21 - eps)）"
+  ],
+  "authors": [
+    "James Maynard"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "Memoirs of the American Mathematical Society 306(1542) (2025) (arXiv:2006.06572)",
+  "identifiers": {
+    "doi": "10.1090/memo/1542",
+    "arxiv_base": "2006.06572",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit",
+      "sieve-theory"
+    ],
+    "methods": [
+      "bombieri-vinogradov",
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "BESSEL_KUZNETSOV_DI",
+      "KuznetsovHeckeAbstractKit"
+    ]
+  },
+  "one_line_takeaway": "融合 BFI 色散、放大法与 Zhang/Polymath 组合，对固定非零剩余类 a 将等分布模数推进至 Q <= x^(11/21 - eps)（除至多 O(delta Q) 例外模）；核心排雷（B13）：强依赖固定 a，二元哥猜中增长剩余类 a = N 会使指数塌缩。",
+  "key_results": [
+    "Establishes equidistribution of primes in a FIXED nonzero residue class a (mod q) across moduli q ~ Q = x^(1/2 + delta) possessing a convenient-sized factor, extending up to Q <= x^(11/21 - eps) (11/21 = 0.523810..., gaining 1/42 over Bombieri-Vinogradov's 1/2).",
+    "As a direct consequence, proves that the expected prime asymptotic pi(x; q, a) ~ pi(x)/phi(q) holds for all but O(delta Q) moduli q ~ Q = x^(1/2 + delta) for fixed nonzero a, without requiring smooth moduli.",
+    "Combines Bombieri-Fouvry-Friedlander-Iwaniec dispersion with amplification methods, Zhang/Polymath-style bilinear decompositions, and exponential-sum bounds from both automorphic spectral theory (Deshouillers-Iwaniec / Kuznetsov trace formula) and algebraic geometry (Weil-Deligne)."
+  ],
+  "digest_path": "docs/literature/digests/maynard-2025-primes-large-moduli-i.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + Crossref DOI 10.1090/memo/1542 / arXiv:2006.06572 + Python exact rational ladder 1/2 < 11/21 < 4/7 < 3/5 and B13 corner check)",
+    "summary": "解析数论突破 x^(1/2) 障碍的三部曲首篇（正式刊于 Memoirs AMS 2025），逻辑与指数配平严密；对本仓二元哥猜研究的核心排雷在于 B13 固定剩余类边界（a 固定而非 a = N）、需存在合适大小因子且仍有 O(delta Q) 例外模，以及底层 Siegel-Walfisz 导致常数非有效。",
+    "caveats": [
+      "二元哥猜增长剩余类屏障（B13-kloosterman-fractions-and-level-gt-half）：主定理严格要求剩余类 a != 0 固定（或增长极慢）；在二元哥猜 N = p + p' 中目标剩余类 a = N 随 x 线性增长，导致 Kloosterman 色散对角/非对角移位指数全面退化，不可直接套用于固定大偶数哥猜。",
+      "因子条件与例外模集：突破至 x^(11/21 - eps) 需模数 q 含合适大小因子（convenient-sized factor），或以排除至多 O(delta Q) 个例外模的方式成立；对无限制全模绝对值求和并不成立。",
+      "非有效常数：小模误差沿用 Siegel-Walfisz，导致隐含常数与起始阈值均非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2006.06572",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2006.06572）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2006.06572.pdf",
+        "notes": "arXiv 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/memo/1542",
+        "notes": "Memoirs of the American Mathematical Society 306(1542) (2025-01-24) 官方 DOI。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 Memoirs AMS 306(1542), 2025）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "Memoirs.AMS.2025-arXiv:2006.06572",
+    "versions": [
+      {
+        "version": "arXiv:2006.06572",
+        "date": "2020-06-11",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "Memoirs.AMS.306.1542",
+        "date": "2025-01-24",
+        "note": "Published in Memoirs of the American Mathematical Society 306(1542)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

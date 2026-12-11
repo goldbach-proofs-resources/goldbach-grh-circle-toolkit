@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-11-wave5-sieve-pillars-and-lean4-goldbach",
+  "executed_at_utc": "2026-12-11T08:20:00Z",
+  "queries": [
+    {
+      "source": "zbmath",
+      "query": "wave5-classics-and-monographs:Zbl:59.0198.01,61.0170.02,0013.00603,0025.02704,0041.01903,0219.10048,0241.10026,0444.10038,0502.10021,0856.11042,1290.11128,1002.11001,0859.11002",
+      "date_from": "1933-01-01",
+      "date_to": "2014-12-31",
+      "exhausted": true,
+      "raw_hits": 13,
+      "promoted_ids": [
+        "schnirelmann-1933-additive-eigenschaften",
+        "siegel-1935-classenzahl",
+        "walfisz-1936-additive-zahlentheorie",
+        "ingham-1940-zero-density",
+        "selberg-1947-elementary-sieve",
+        "gallagher-1970-large-sieve-density",
+        "huxley-1972-consecutive-primes",
+        "iwaniec-1980-linear-sieve-error",
+        "deshouillers-iwaniec-1982-kloosterman",
+        "ramare-rumely-1996-primes-ap",
+        "zhang-2014-bounded-gaps",
+        "davenport-2000-mnt-monograph",
+        "nathanson-1996-additive-classical-bases"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "query": "wave5-abs:1407.4897,2006.06572,2006.07088,2206.12557",
+      "date_from": "2014-01-01",
+      "date_to": "2026-12-11",
+      "exhausted": true,
+      "raw_hits": 4,
+      "promoted_ids": [
+        "polymath8b-2014-selberg-sieve-gaps",
+        "maynard-2025-primes-large-moduli-i",
+        "maynard-2025-primes-large-moduli-ii",
+        "fiori-kadiri-swidinsky-2022-pnt-error"
+      ]
+    },
+    {
+      "source": "github",
+      "query": "wave5-repos:alpha-squared-labs/Lean-Goldbach,gersh/ternary-goldbach-lean,amellendijk/selberg-sieve4,jasondavies/iwaniec-linear-sieve,WESSELL0/goldbach-lean4-contributions",
+      "date_from": "2024-01-01",
+      "date_to": "2026-12-11",
+      "exhausted": true,
+      "raw_hits": 5,
+      "promoted_ids": [
+        "alpha-squared-2026-lean-goldbach-0345",
+        "gersh-2026-ternary-goldbach-lean",
+        "amellendijk-2024-selberg-sieve4",
+        "jasondavies-2026-iwaniec-linear-sieve",
+        "wessell0-2026-goldbach-lean4-contributions"
+      ]
+    }
+  ]
+}

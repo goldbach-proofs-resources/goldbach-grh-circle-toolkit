@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "qazaqzeh-rawashdeh-2026-goldbach-withdrawn",
+  "track": "frontier",
+  "title": "An Elementary Proof of the Binary Goldbach Conjecture",
+  "authors": [
+    "Khaled Qazaqzeh",
+    "Aymen Rawashdeh"
+  ],
+  "year": 2026,
+  "venue": "arXiv:2611.09007v2 (posted 2026-11-06; withdrawn by authors 2026-11-21)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2611.09007",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "audit": {
+    "status": "QUARANTINED_ERRONEOUS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + arXiv API 2611.09007v2 withdrawal verification + logical big-O upper-bound vacuity check in verify_batch_6b.py)",
+    "rejection_reasons": [
+      "Withdrawn by authors in v2 (2026-11-21T02:57:35Z): the official arXiv comment states verbatim 'A couple of flaws have been identified, and we hope they can be fixed in the near future', and the v2 manuscript text is withdrawn/unavailable.",
+      "Fatal asymptotic-direction conflation in the v1 abstract: claims to prove the binary Goldbach conjecture 'by proving that the number of ordered Goldbach pairs that add up to 2n is an O(n / ln^2 n) function'. A big-O upper bound r_2(2n) = O(n / log^2 n) is already classical via Brun/Selberg sieve, is trivially satisfied by the identically zero function f(2n) = 0 for every C > 0 and n >= 3, and can never imply positivity r_2(2n) >= 1.",
+      "Parity barrier obstruction: any purely elementary counting or inclusion-exclusion sieve argument lacking genuine bilinear/parity-breaking oscillation cannot establish a positive lower bound for binary Goldbach (blocked by B01-rough-pigeonhole, B04-eh-parity-shrink, and P04-fixed-N-moebius-and-reflected-chowla)."
+    ],
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "FAIL",
+      "log_and_boundary_terms": "FAIL",
+      "sign_and_parity": "FAIL",
+      "effectiveness_clarity": "N/A",
+      "circularity_hidden_assumptions": "FAIL",
+      "scaling_edge_cases": "FAIL",
+      "citation_and_errata": "FAIL",
+      "empirical_or_formal_check": "FAIL"
+    }
+  },
+  "re_audit_trigger": "Do not re-audit unless replaced by a peer-reviewed journal publication establishing a rigorous lower bound r_2(2n) >= 1 and explicitly overcoming the sieve parity barrier."
+}

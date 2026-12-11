@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "linnik-1953-primes-powers-of-two",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Addition of prime numbers with powers of one and the same number",
+  "title_alt": [
+    "О сложении простых чисел со степенями одного и того же числа",
+    "林尼克（1953）素数与固定底数幂之和（哥德巴赫–林尼克问题奠基论文）"
+  ],
+  "authors": [
+    "Yuri V. Linnik"
+  ],
+  "year": 1953,
+  "language": "ru",
+  "venue": "Matematicheskii Sbornik (N.S.) 32(74), No. 1 (1953), 3-60 (continuing Linnik 1951, Trudy Mat. Inst. Steklov. 38, 152-169)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "0050.03001",
+    "mr": "0055767",
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "linnik-binary-shifts",
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "LinnikZeroDiagMajorantKit",
+      "LinnikMechanism2Mod3Kit",
+      "RieszLinnikGRHKit",
+      "LINNIK_GRH_ROADMAP",
+      "ROMANOFF_2ADIC_CORE_GRH_BARRIERS",
+      "TruncatedLinnikDirichletKit"
+    ]
+  },
+  "one_line_takeaway": "哥德巴赫–林尼克问题奠基论文：首次无条件证明存在绝对常数 K 使每个充分大偶数可表为两素数与 K 个 2 的幂之和，开启了通向 K=13/8（无条件）与 K=7/6（GRH）的七十年压缩史。",
+  "key_results": [
+    "Unconditional Goldbach-Linnik theorem: there exists an absolute constant K in N such that every sufficiently large even integer N can be represented as N = p_1 + p_2 + 2^{k_1} + ... + 2^{k_K} (and analogously for any fixed integer base a >= 2).",
+    "Combines Hardy-Littlewood circle-method major/minor-arc analysis for two primes with Gallagher/Romanoff-type power-of-two exponential sums G(alpha) = sum_{k <= L} e(2^k alpha) and unconditional zero-density estimates.",
+    "Establishes the foundational framework whose K has been reduced to K = 13 (uncond) / 7 (GRH) by Heath-Brown-Puchta (2002), K = 7 (GRH) / 8 (uncond) by Pintz-Ruzsa (2003/2020), and K = 6 (GRH) by Li-Liu (2026)."
+  ],
+  "digest_path": "docs/literature/digests/linnik-1953-primes-powers-of-two.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (Zbl 0050.03001 + MR0055767 + cross-check with LINNIK_GRH_ROADMAP & LinnikZeroDiagMajorantKit + verify_batch_6a.py K=2 check & G_L(alpha) Fourier/mod-3 checks)",
+    "summary": "哥德巴赫–林尼克问题（N = p_1 + p_2 + 2^{k_1} + ... + 2^{k_K}）的无条件奠基之作，将 Linnik (1951) 的 GRH 结果去条件化；其未明示的大常数 K 已被后续工作（Heath-Brown-Puchta 2002, Pintz-Ruzsa 2003, Li-Liu 2026）大幅压缩至 8（无条件）与 6（GRH）。",
+    "caveats": [
+      "常数 K 已被大幅超越：1953 原文仅证明存在绝对常数 K（未计算数值，刘建亚-刘明炽-王天泽 1998 首次给出显式 K = 54000）；现代纪录已推进至 K = 8（无条件，Pintz-Ruzsa Part II）与 K = 6（GRH，li-liu-2026-linnik-six-powers）。",
+      "与 1951 条件版的关系：Linnik 先于 1951 年（Trudy Mat. Inst. Steklov. 38, 152-169）在 GRH 条件下完成证明，再于本篇 1953 年 Mat. Sb. 论文中借零点密度方法彻底去除 GRH 假设并推广至一般固定底数 a >= 2。",
+      "模 3 奇偶振荡机制（LinnikMechanism2Mod3Kit）：二进制指数和 G_L(1/3) = -L/2（L 为偶数）导致因子 (-1/2)^K 随 K 奇偶变号——在 K=7（负）与 K=6/8（正）处直接决定主弧模 3 奇异级数的损耗方向。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0050.03001",
+        "notes": "zbMATH 书目记录（Zbl 0050.03001，Mat. Sb. (N.S.) 32(74):1 (1953), 3-60）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://mathscinet.ams.org/mathscinet-getitem?mr=0055767",
+        "notes": "MathSciNet 书目记录（MR0055767）。"
+      }
+    ],
+    "copyright_note": "Matematicheskii Sbornik 1953 历史俄文文献（Zbl 0050.03001, MR0055767）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方书目指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1953-published",
+    "versions": [
+      {
+        "version": "1953-published",
+        "date": "1953",
+        "note": "Mat. Sb. (N.S.) 32(74), No. 1 (1953), 3-60 (unconditional sequel to Linnik 1951 Steklov 38)"
+      }
+    ],
+    "superseded_by": [
+      "heath-brown-puchta-2002-powers-of-two",
+      "pintz-ruzsa-2003-linnik-goldbach-i",
+      "li-liu-2026-linnik-six-powers"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

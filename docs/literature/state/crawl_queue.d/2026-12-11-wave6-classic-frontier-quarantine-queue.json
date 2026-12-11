@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-11-wave6-classic-frontier-quarantine-queue",
+  "created_at_utc": "2026-12-11T08:25:00Z",
+  "notes": "22 primary-source verified Wave 6 candidates (11 classic sieve/Kloosterman/Linnik/dispersion/GPY pillars + 8 frontier 2022-2026 papers + 2 Apache-2.0 Lean 4 libraries + 1 withdrawn elementary Goldbach preprint quarantined in rejected.d/) audited by fresh dual parallel subagents on 2026-12-11 with asserted pure-stdlib Python verifiers verify_batch_6a.py & verify_batch_6b.py.",
+  "candidates": [
+    {
+      "id": "brun-1920-crible-goldbach",
+      "track": "classic",
+      "title": "Le crible d'Eratosthène et le théorème de Goldbach",
+      "authors": [
+        "Viggo Brun"
+      ],
+      "year": 1920,
+      "identifiers": {
+        "zbl": "47.0162.02"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "kloosterman-1926-quaternary-quadratic",
+      "track": "classic",
+      "title": "On the representation of numbers in the form ax^2 + by^2 + cz^2 + dt^2",
+      "authors": [
+        "Hendrik Douwe Kloosterman"
+      ],
+      "year": 1926,
+      "identifiers": {
+        "doi": "10.1007/bf02564120",
+        "zbl": "53.0155.01"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "linnik-1944-least-prime-ap",
+      "track": "classic",
+      "title": "On the least prime in an arithmetic progression. I: The basic theorem",
+      "authors": [
+        "Yuri V. Linnik"
+      ],
+      "year": 1944,
+      "identifiers": {
+        "zbl": "0063.03584",
+        "mr": "0012111"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "renyi-1948-goldbach-one-plus-c",
+      "track": "classic",
+      "title": "On the representation of an even number as the sum of a single prime and a single almost-prime number",
+      "authors": [
+        "Alfréd Rényi"
+      ],
+      "year": 1948,
+      "identifiers": {
+        "zbl": "0031.10403",
+        "mr": "0024755"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "weil-1948-exponential-sums",
+      "track": "classic",
+      "title": "On some exponential sums",
+      "authors": [
+        "André Weil"
+      ],
+      "year": 1948,
+      "identifiers": {
+        "doi": "10.1073/pnas.34.5.204",
+        "zbl": "0032.26102"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "linnik-1953-primes-powers-of-two",
+      "track": "classic",
+      "title": "Addition of prime numbers with powers of one and the same number",
+      "authors": [
+        "Yuri V. Linnik"
+      ],
+      "year": 1953,
+      "identifiers": {
+        "zbl": "0050.03001",
+        "mr": "0055767"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "fouvry-iwaniec-1983-primes-ap",
+      "track": "classic",
+      "title": "Primes in arithmetic progressions",
+      "authors": [
+        "Étienne Fouvry",
+        "Henryk Iwaniec"
+      ],
+      "year": 1983,
+      "identifiers": {
+        "doi": "10.4064/aa-42-2-197-218"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "friedlander-iwaniec-1985-incomplete-kloosterman",
+      "track": "classic",
+      "title": "Incomplete Kloosterman sums and a divisor problem",
+      "authors": [
+        "John B. Friedlander",
+        "Henryk Iwaniec"
+      ],
+      "year": 1985,
+      "identifiers": {
+        "doi": "10.2307/1971175",
+        "zbl": "0572.10029"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "titchmarsh-1986-riemann-zeta-monograph",
+      "track": "classic",
+      "title": "The Theory of the Riemann Zeta-Function (2nd ed.)",
+      "authors": [
+        "E. C. Titchmarsh",
+        "D. R. Heath-Brown"
+      ],
+      "year": 1986,
+      "identifiers": {
+        "zbl": "0601.10026",
+        "isbn": "978-0-19-853369-6"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "goldston-1992-hl-goldbach",
+      "track": "classic",
+      "title": "On Hardy and Littlewood's contribution to the Goldbach conjecture",
+      "authors": [
+        "Daniel A. Goldston"
+      ],
+      "year": 1992,
+      "identifiers": {
+        "zbl": "0792.11039",
+        "mr": "1220461"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "goldston-pintz-yildirim-2009-primes-tuples",
+      "track": "classic",
+      "title": "Primes in Tuples I",
+      "authors": [
+        "Daniel A. Goldston",
+        "János Pintz",
+        "Cem Y. Yıldırım"
+      ],
+      "year": 2009,
+      "identifiers": {
+        "doi": "10.4007/annals.2009.170.819",
+        "arxiv_base": "math/0508185"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "salmensuu-2022-goldbach-ap",
+      "track": "frontier",
+      "title": "The Goldbach conjecture with summands in arithmetic progressions",
+      "authors": [
+        "Juho Salmensuu"
+      ],
+      "year": 2022,
+      "identifiers": {
+        "doi": "10.1093/qmath/haac008",
+        "arxiv_base": "2106.00778"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "lichtman-2023-primes-ap-goldbach",
+      "track": "frontier",
+      "title": "Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier",
+      "authors": [
+        "Jared Duker Lichtman"
+      ],
+      "year": 2023,
+      "identifiers": {
+        "arxiv_base": "2309.08522"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "maynard-2025-primes-large-moduli-iii",
+      "track": "frontier",
+      "title": "Primes in arithmetic progressions to large moduli III: Uniform residue classes",
+      "authors": [
+        "James Maynard"
+      ],
+      "year": 2025,
+      "identifiers": {
+        "doi": "10.1090/memo/1544",
+        "arxiv_base": "2006.08250"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "lee-nosal-2026-explicit-pnt-rh",
+      "track": "frontier",
+      "title": "Sharper bounds for the error in the prime number theorem assuming the Riemann Hypothesis",
+      "authors": [
+        "Ethan Simpson Lee",
+        "Paweł Nosal"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "doi": "10.1016/j.jnt.2025.12.003",
+        "arxiv_base": "2312.05628"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "perelli-pintz-2026-goldbach-squares",
+      "track": "frontier",
+      "title": "The exceptional set of Goldbach numbers within the set of squares",
+      "authors": [
+        "Alberto Perelli",
+        "János Pintz"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "arxiv_base": "2610.29470"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "althoefer-chen-perelli-pintz-2026-goldbach-polynomials",
+      "track": "frontier",
+      "title": "The exceptional set of Goldbach numbers among polynomial values",
+      "authors": [
+        "Ingo Althöfer",
+        "D. Chen",
+        "Alberto Perelli",
+        "János Pintz"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "arxiv_base": "2611.09386"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "luo-song-2026-linnik-goldbach-18-powers",
+      "track": "frontier",
+      "title": "An Explicit All-Range Reduction for the Linnik--Goldbach Problem with Eighteen Powers of Two",
+      "authors": [
+        "Zhengwang Luo",
+        "Xidan Song"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "arxiv_base": "2611.38910"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "li-shen-2026-finite-1-plus-2-goldbach",
+      "track": "frontier",
+      "title": "Improved sieve for the finite range of the 1+2 Goldbach problem",
+      "authors": [
+        "Nero Ziyu Li",
+        "Zihao Shen"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "arxiv_base": "2612.02559"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "qazaqzeh-rawashdeh-2026-goldbach-withdrawn",
+      "track": "frontier",
+      "title": "An Elementary Proof of the Binary Goldbach Conjecture",
+      "authors": [
+        "Khaled Qazaqzeh",
+        "Aymen Rawashdeh"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "arxiv_base": "2611.09007"
+      },
+      "status": "rejected"
+    },
+    {
+      "id": "smmercuri-2026-zeta-lean",
+      "track": "frontier",
+      "title": "smmercuri/zeta: Certifying the Riemann hypothesis up to bounded height in Lean",
+      "authors": [
+        "Salvatore Mercuri",
+        "Bhavik Mehta"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "github_repo": "smmercuri/zeta"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "tauceti-2026-lean-math-library",
+      "track": "frontier",
+      "title": "TauCeti: Collaborative AI-Authored Formal Mathematics Library in Lean 4",
+      "authors": [
+        "Tau Ceti Project Contributors"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "github_repo": "TauCetiProject/TauCeti"
+      },
+      "status": "processed"
+    }
+  ]
+}

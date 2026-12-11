@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "fouvry-iwaniec-1983-primes-ap",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Primes in arithmetic progressions",
+  "title_alt": [
+    "富夫里–伊万尼茨（1983）等差数列中的素数（首次无条件突破 Bombieri-Vinogradov 的 x^(1/2) 屏障）"
+  ],
+  "authors": [
+    "Étienne Fouvry",
+    "Henryk Iwaniec"
+  ],
+  "year": 1983,
+  "language": "en",
+  "venue": "Acta Arithmetica 42(2) (1983), 197-218",
+  "identifiers": {
+    "doi": "10.4064/aa-42-2-197-218",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "sieve-theory",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "bombieri-vinogradov",
+      "linear-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "DWellFactorizationKit"
+    ]
+  },
+  "one_line_takeaway": "历史上首次无条件突破固定非零剩余类 a != 0 的 Bombieri-Vinogradov x^(1/2) 屏障：联用 Linnik 色散法、良因子化筛权与 Deshouillers-Iwaniec 克鲁斯特曼和谱界达成 theta > 1/2，开启通向 BFI (1986, 4/7) 的大门。",
+  "key_results": [
+    "First unconditional breakthrough past the Bombieri-Vinogradov square-root barrier Q = x^(1/2) for primes in a FIXED nonzero residue class a != 0, reaching distribution level theta > 1/2 (e.g., 9/17 ~ 0.5294 / 17/32 = 0.53125 for well-factorable / bilinear weights in the Fouvry-Iwaniec framework).",
+    "Combines Linnik's dispersion method, bilinear Type-II convolutions of arithmetic sequences with well-factorable weights lambda(q), and Deshouillers-Iwaniec spectral bounds for sums of Kloosterman sums.",
+    "Establishes the foundational dispersion-plus-well-factorable-weights architecture subsequently sharpened to theta = 4/7 - eps by Bombieri-Friedlander-Iwaniec (1986, bfi-1986-primes-large-moduli) and formalized at the algebraic/Kloosterman layer in KloostermanDispersionKit, WeilDispersionKit, and DWellFactorizationKit."
+  ],
+  "digest_path": "docs/literature/digests/fouvry-iwaniec-1983-primes-ap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (DOI 10.4064/aa-42-2-197-218 + cross-check with bfi-1986-primes-large-moduli & KloostermanDispersionKit.lean + verify_batch_6a.py exact rational exponent ladder)",
+    "summary": "无条件击穿素数等差数列 x^(1/2) 分布壁垒的历史开端，其良因子化权重与克鲁斯特曼色散范式影响深远；面向二元哥猜须严守三大排雷边界：仅对固定非零剩余类 a != 0 成立（无法覆盖哥猜增长剩余类 a = N，见 B13）、需良因子化/双线性权重、且小模控制继承 Siegel-Walfisz 非有效性。",
+    "caveats": [
+      "已被 BFI (1986, bfi-1986-primes-large-moduli) 进一步推进：本文首次把良因子化素数分布水平推过 1/2（9/17 ~ 0.5294 / 17/32 = 0.53125 变体），随后 BFI (1986) 将良因子化素数水平进一步提升至 4/7 - eps (~ 0.5714)。",
+      "致命二元哥猜排雷边界（B13-kloosterman-fractions-and-level-gt-half）：全部超 1/2 估计严格要求剩余类 a != 0 固定（隐含常数依赖 a）；二元哥猜同余条件 p == N (mod q) 含随模尺度增长的剩余类 a = N，导致色散移位与谱界退化，绝不可直接移植至强哥猜。",
+      "权重与有效性限制：突破 1/2 依赖良因子化权重 lambda(q)（并非任意绝对值求和），且小模主项沿用 Siegel-Walfisz 而使隐含常数非有效。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4064/aa-42-2-197-218",
+        "notes": "Acta Arithmetica 42(2) (1983), 197-218 官方 DOI（IMPAN）。"
+      }
+    ],
+    "copyright_note": "Acta Arithmetica (IMPAN) 历史期刊论文（DOI: 10.4064/aa-42-2-197-218）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI 指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1983-published",
+    "versions": [
+      {
+        "version": "1983-published",
+        "date": "1983",
+        "note": "Acta Arithmetica 42(2) (1983), 197-218"
+      }
+    ],
+    "superseded_by": [
+      "bfi-1986-primes-large-moduli"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

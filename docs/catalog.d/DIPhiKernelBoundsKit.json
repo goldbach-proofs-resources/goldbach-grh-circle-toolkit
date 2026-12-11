@@ -1,0 +1,22 @@
+{
+  "id": "DIPhiKernelBoundsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "形式化 DI 印刷 p.260 在 (5.6)/(5.7) 之后写下的『When treated trivially (5.6) yields Φ(x) ≪ 1 while (5.7) yields Φ(x) ≪ x^{-1}K²』这一步估计，并给出显式常数。phiKernel56 是印刷 (5.6) 的右端 √π i K³ ∫_0^∞ e^{-(ξK)²} ξ th ξ sin(x ch ξ) dξ，phiKernel57 是印刷 (5.7) 的右端 √π i K³ ∫_0^∞ e^{-(ξK)²} (1 − ξ th ξ − 2ξ²K²) cos(x ch ξ) dξ/ch ξ。norm_phiKernel56_le 给出 ‖phiKernel56 K x‖ ≤ π/4（对 0 < K 与任意 x），norm_phiKernel57_le 给出 ‖phiKernel57 K x‖ ≤ π K² + π/4，norm_phiKernel57_le_of_one_le 在 1 ≤ K 时给出 ‖phiKernel57 K x‖ ≤ (5π/4) K²。证明用 th ξ ≤ ξ（0 ≤ ξ，由单调性引理 monotoneOn_of_deriv_nonneg 证明）、|sin| ≤ 1、|cos| ≤ 1、1/ch ξ ≤ 1，以及两个半线高斯矩 ∫_0^∞ e^{-(ξK)²} dξ = √π/(2K) 与 ∫_0^∞ ξ² e^{-(ξK)²} dξ = √π/(4K³)（由 Mathlib 的 integral_rpow_mul_exp_neg_mul_rpow 取 p = 2，配合 Γ(1/2) = √π 与 Γ(3/2) = √π/2）。本模块不证 (5.6) 与 (5.7) 本身——它们由印刷的 Φ(x) = ∫_{-∞}^{∞} t² e^{-(t/K)²} ∫_{-i}^{i} K_{2it}(x v) dv/v（印刷行到 dv/v 为止，未写出外层 dt）推出，需要虚数阶修正 Bessel 函数的围道积分，本模块不涉及；本模块也不涉及混合大筛的任何一步。0 < K 是本模块自己的假设，印刷显示式未写；1 ≤ K 只用于把 π K² + π/4 变成 (5π/4) K²",
+  "path": "lean/GoldbachCircleToolkit/DIPhiKernelBoundsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIPhiKernelBounds.phiKernel56",
+    "GoldbachCircleToolkit.DIPhiKernelBounds.phiKernel57",
+    "GoldbachCircleToolkit.DIPhiKernelBounds.norm_phiKernel56_le",
+    "GoldbachCircleToolkit.DIPhiKernelBounds.norm_phiKernel57_le",
+    "GoldbachCircleToolkit.DIPhiKernelBounds.norm_phiKernel57_le_of_one_le"
+  ],
+  "references": [
+    "lean/Examples/DIPhiKernelBoundsKitDemo.lean",
+    "docs/attribution.d/DIPhiKernelBoundsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIPhiKernelBoundsKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

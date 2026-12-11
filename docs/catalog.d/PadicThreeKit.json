@@ -1,0 +1,21 @@
+{
+  "id": "PadicThreeKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "3-adic valuation of sigma(q^e) in all four residue cases (q = 3, q = 1 mod 3, q = 2 mod 3 with e even/odd), via lifting-the-exponent.",
+  "path": "lean/GoldbachCircleToolkit/PadicThreeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PadicThreeKit.padicValNat_three_sigma_three",
+    "GoldbachCircleToolkit.PadicThreeKit.padicValNat_three_sigma_mod_three_one",
+    "GoldbachCircleToolkit.PadicThreeKit.padicValNat_three_sigma_mod_three_two_even",
+    "GoldbachCircleToolkit.PadicThreeKit.padicValNat_three_sigma_mod_three_two_odd"
+  ],
+  "references": [
+    "lean/Examples/PadicThreeDemo.lean",
+    "docs/attribution.d/PadicThreeKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PadicThreeKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "SigmaKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "General divisor-sum sigma, prime-support radical, and p-adic factorization toolkit: multiplicativity of sigma on coprime arguments, the geometric-sum form of sigma(p^e), the Euler-product decomposition of sigma(n), parity of sigma(p^e) for an odd prime p, rad(n) divides n, and additivity of v_q on products and powers.",
+  "path": "lean/GoldbachCircleToolkit/SigmaKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SigmaKit.sumDivisors",
+    "GoldbachCircleToolkit.SigmaKit.sumDivisors_mul_coprime",
+    "GoldbachCircleToolkit.SigmaKit.sumDivisors_prime_pow",
+    "GoldbachCircleToolkit.SigmaKit.sumDivisors_eq_prod_primeFactors",
+    "GoldbachCircleToolkit.SigmaKit.sumDivisors_prime_pow_odd_iff_even",
+    "GoldbachCircleToolkit.SigmaKit.radical_dvd",
+    "GoldbachCircleToolkit.SigmaKit.factorization_mul_apply"
+  ],
+  "references": [
+    "lean/Examples/SigmaKitDemo.lean",
+    "docs/attribution.d/SigmaKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SigmaKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

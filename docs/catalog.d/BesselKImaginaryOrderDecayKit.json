@@ -1,0 +1,28 @@
+{
+  "id": "BesselKImaginaryOrderDecayKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "纯虚阶修正 Bessel K 关于阶参数的指数衰减：对 0 < x、0 ≤ τ 与 0 < a < π/2，|imaginaryOrderValue τ x| ≤ Real.exp (-τ * a) * value 0 (x * Real.cos a)。上游 ModifiedBesselKKit 只给出对 τ 一致的界，其 docstring 写明更尖锐的衰减估计仍待后续解析文件证明；本模块用整函数 contourIntegrand τ x z = Complex.exp (-(x : ℂ) * Complex.cosh z + (τ : ℂ) * Complex.I * z) 的围道平移，对 0 < a < π/2 给出显式的指数衰减界（a = π/2 不在本模块范围内，也不声称这是任何具体应用所需的精确形式）：有限矩形 Cauchy 定理（Mathlib 的 integral_boundary_rect_eq_zero_of_differentiableOn，取 z = ⟨-n, 0⟩、w = ⟨n, a⟩）给出两条横边积分之差等于两条竖边积分；竖边上 ‖F(n + i y)‖ ≤ Real.exp (-x * Real.cosh n * Real.cos a)，随 n → ∞ 趋于 0；两条横边积分由控制收敛趋于整条实轴上的积分，控制函数为 Real.exp (-x * Real.cosh t) 与 Real.exp (-(x * Real.cos a) * Real.cosh s)。由此得 ∫_{-∞}^{∞} F(t) dt = ∫_{-∞}^{∞} F(s + i a) ds；右端取范数得 Real.exp (-τ * a) 乘 2 * value 0 (x * Real.cos a)，左端取实部得 2 * imaginaryOrderValue τ x（被积函数为偶函数）。本模块不证 Kuznetsov 迹公式、r = 0 处的可去值、任一条 Kuznetsov 恒等式，不涉及 Deshouillers–Iwaniec 的任何估计，也不涉及混合大筛。a < π/2 是本模块的必要假设：a = π/2 时 value 0 (x * Real.cos a) 不是收敛积分",
+  "path": "lean/GoldbachCircleToolkit/BesselKImaginaryOrderDecayKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BesselK.contourIntegrand",
+    "GoldbachCircleToolkit.BesselK.contourIntegrand_differentiable",
+    "GoldbachCircleToolkit.BesselK.norm_contourIntegrand",
+    "GoldbachCircleToolkit.BesselK.norm_contourIntegrand_add_I",
+    "GoldbachCircleToolkit.BesselK.norm_contourIntegrand_ofReal",
+    "GoldbachCircleToolkit.BesselK.re_contourIntegrand_ofReal",
+    "GoldbachCircleToolkit.BesselK.integrable_exp_neg_cosh",
+    "GoldbachCircleToolkit.BesselK.integral_univ_eq_two_mul_Ioi",
+    "GoldbachCircleToolkit.BesselK.abs_imaginaryOrderValue_le_exp_neg_mul_value_zero",
+    "GoldbachCircleToolkit.BesselK.abs_imaginaryOrderValue_le_exp_neg_abs_mul_value_zero"
+  ],
+  "references": [
+    "lean/Examples/BesselKImaginaryOrderDecayKitDemo.lean",
+    "docs/attribution.d/BesselKImaginaryOrderDecayKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.BesselKImaginaryOrderDecayKit",
+  "imports": [
+    "GoldbachCircleToolkit.ModifiedBesselKKit",
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "KuznetsovJTransformRZeroOriginKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "窗口从 0 开始时 Maass J 变换在谱参数 r = 0 处的可去值：0 < b、φ 连续且权重 (2 + |Real.log (x / 2)|) * ‖φ x‖ * x⁻¹ 在 Icc 0 b 上可积时，maassJTransform r hr φ 0 b 在 r → 0（r ≠ 0）时趋于 ∫ x in Icc 0 b, (2 * deriv (fun ν : ℂ ↦ besselJ ν (x : ℂ)) 0) * φ x * ((x⁻¹ : ℝ) : ℂ)。上游 KuznetsovJTransformRZeroKit 只覆盖 0 < a 的紧窗口，其界用 exp (3 / 2 * |Real.log (x / 2)|) 控制阶因子 (x / 2) ^ ν，在 a → 0 时退化；本模块去掉 0 < a，代价是对数因子，因此测试函数必须在原点消失得足够快。证明路线：把 Bessel 级数的阶因子写成 h(ν, n, x) = ((x / 2 : ℝ) : ℂ) ^ ν * (Gamma (ν + 1 + (n : ℂ)))⁻¹，对两个纯虚阶 2 * I * r 与 -2 * I * r 用分解 h(2ir) − h(−2ir) = z * (A − B) + B * (z − w)，其中 z = (x / 2) ^ (2ir)、w = (x / 2) ^ (−2ir)、A = (Gamma (1 + n + 2ir))⁻¹、B = (Gamma (1 + n − 2ir))⁻¹；‖A − B‖ ≤ 8 * C₁ * |r| 由 Gamma 的倒数在半径 3 / 2 圆盘上有界与半径 1 圆盘上的导数界（Cauchy 估计）给出，‖z − w‖ ≤ 4 * |r| * |Real.log (x / 2)| 由 |sin t| ≤ |t| 给出；对 |w| ^ n / n! 求和得 ‖besselJ (2 * I * r) x − besselJ (−2 * I * r) x‖ ≤ C * |r| * (2 + |Real.log (x / 2)|)，归一化因子 π / sinh (π r) 由 |sinh (π r)| ≥ π * |r| 吸收；再对 Ioc 0 b 用控制收敛定理（tendsto_integral_filter_of_dominated_convergence），逐点极限取自上游 BesselJOrder 的 tendsto_maassJ_normalized_difference_zero。本模块不证 Kuznetsov 迹公式与任一条 Kuznetsov 恒等式，不涉及正半轴变换 maassJPositiveAxisTransform 与 K 变换，也不涉及 Deshouillers–Iwaniec 的任何估计或混合大筛的任何一步。测试函数在原点不消失的情形未覆盖（此时权重在原点不可积）",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovJTransformRZeroOriginKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KuznetsovJTransformRZeroOrigin.exists_norm_maassJ_normalized_kernel_le_of_origin",
+    "GoldbachCircleToolkit.KuznetsovJTransformRZeroOrigin.tendsto_maassJTransform_zero_of_origin"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovJTransformRZeroOriginKitDemo.lean",
+    "docs/attribution.d/KuznetsovJTransformRZeroOriginKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovJTransformRZeroOriginKit",
+  "imports": [
+    "GoldbachCircleToolkit.BesselJOrder",
+    "GoldbachCircleToolkit.KuznetsovBesselTransformsKit"
+  ]
+}

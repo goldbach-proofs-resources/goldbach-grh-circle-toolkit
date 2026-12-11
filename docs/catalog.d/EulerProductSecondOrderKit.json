@@ -1,0 +1,22 @@
+{
+  "id": "EulerProductSecondOrderKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Second-order two-sided exponential bounds for finite products of complement factors, together with a quadratic bound on the logarithmic error against the summed weights.",
+  "path": "lean/GoldbachCircleToolkit/EulerProductSecondOrderKit.lean",
+  "import": "GoldbachCircleToolkit.EulerProductSecondOrderKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FiniteProductBoundsKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.EulerProductSecondOrder.exp_neg_sub_sq_le_one_sub",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.exp_neg_sum_add_sq_le_prod_one_sub",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.exp_sandwich",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.abs_log_prod_one_sub_add_sum_le_sum_sq"
+  ],
+  "references": [
+    "lean/Examples/EulerProductSecondOrderKitDemo.lean",
+    "docs/attribution.d/EulerProductSecondOrderKit.md"
+  ]
+}

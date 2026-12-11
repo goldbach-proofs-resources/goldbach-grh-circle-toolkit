@@ -58,3 +58,17 @@ source. The source and this contribution are released under Apache-2.0.
 
 Source: [module](../../lean/GoldbachCircleToolkit/DirichletMomentParityReductionKit.lean).
 Usage: [independent examples](../../lean/Examples/DirichletMomentParityReductionKitDemo.lean).
+
+## Cross moments of two unit weights
+
+The contribution by **vege114514** extends the existing pointwise odd-character
+orthogonality theorem to two independent complex weights on the units modulo
+any positive integer. The general identity evaluates the odd spectral pairing
+against the difference between a weight and its reflection. The disjoint-support
+corollary isolates the reflected pairing with its exact sign and normalization.
+The example specializes the identity to a reflection-invariant second weight.
+
+The new proofs use the existing `dirichletChar_odd_orthogonality` and Mathlib's
+finite sum identities. Copyright © 2026 vege114514, Apache-2.0. Model and
+harness used for these additions were OpenAI GPT-6 and Codex (installed CLI
+0.169.1). The contributor authorized publication. Human mathematical review is pending.

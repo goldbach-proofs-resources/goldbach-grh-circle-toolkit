@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "amellendijk-2024-selberg-sieve4",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "selberg-sieve4: A formalisation of the Selberg sieve in Lean 4",
+  "title_alt": [
+    "amellendijk/selberg-sieve4：Heath-Brown 版 Selberg 筛基本定理与显式 Brun-Titchmarsh 不等式的 Lean 4 教学级形式化"
+  ],
+  "authors": [
+    "Arend Mellendijk"
+  ],
+  "year": 2024,
+  "language": "en",
+  "venue": "GitHub (amellendijk/selberg-sieve4, Apache-2.0, Lean v4.7.0-rc2)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "amellendijk/selberg-sieve4"
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B01-rough-pigeonhole"
+    ],
+    "related_toolkit_modules": [
+      "FiniteSelbergKernelKit",
+      "SelbergSieveKit",
+      "SelbergSieveWheelKit",
+      "SelbergApp",
+      "TwinBound"
+    ]
+  },
+  "one_line_takeaway": "20 文件精简教学级 Lean 4 Selberg 筛库（Apache-2.0）：零 sorry 证毕 Heath-Brown 版 Selberg 筛基本定理、π(x) << x/log x 及显式 Brun-Titchmarsh；实测捕获 TwinPrime.lean:34 含未完成 sorry 且停留在旧版 Lean v4.7.0-rc2。",
+  "key_results": [
+    "Proves Heath-Brown's Fundamental Theorem of the Selberg sieve (fundamental_theorem_simple in SelbergSieve/MainResults.lean, 0 sorry) ported from FLDutchmann/selberg-sieve (Lean 3), yielding s.siftedSum <= s.totalMass / s.selbergBoundingSum + sum_{d|P, d<=y} 3^{omega(d)} |R_d|.",
+    "Derives Chebyshev-order prime counting upper bound pi(x) << x / log x (primeCounting_isBigO_atTop, primeCounting_le_mul) and an explicit Brun-Titchmarsh inequality primesBetween_le: #{p prime : x <= p <= x+y} <= 2y/log z + 6z(1 + log z)^3 for 0 < x, 0 < y, 1 < z (0 sorry in MainResults.lean and BrunTitchmarsh.lean).",
+    "Provides clean ArithmeticFunction/multiplicativity tactics and SelbergSieve structure design, while leaving TwinPrime.lean unfinished (sorry at line 34) and pinned to legacy Lean v4.7.0-rc2."
+  ],
+  "digest_path": "docs/literature/digests/amellendijk-2024-selberg-sieve4.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + GitHub API commit 64530a38a1e7 inspection of README/MainResults/BrunTitchmarsh/TwinPrime + Python verification of primesBetween_le on 6 grids and S > H_7)",
+    "summary": "结构清晰的教学级 Selberg 筛 Lean 4 形式化（20 个 .lean 文件，Apache-2.0），核心 MainResults.lean 与 BrunTitchmarsh.lean 无 sorry 且 Python 独立复验显式 Brun-Titchmarsh 上界完全成立；实测审计捕获两大硬伤：SelbergSieve/Applications/TwinPrime.lean 第 34 行留有未完成 sorry（且第 32 行密度函数仍误沿用一维 1/p，Brun 孪生素数定理未证），且锁定过时工具链 Lean v4.7.0-rc2（2024-05 后停更），与本仓 v4.36.0 已有零依赖模块不能直接兼容。",
+    "caveats": [
+      "TwinPrime.lean 含未完成 sorry 且密度设定未完工：直接检视 SelbergSieve/Applications/TwinPrime.lean 发现第 34 行存在 nu_pos_of_prime := fun p hp _ => sorry，且第 32 行 nu := (ζ : ArithmeticFunction ℝ).pdiv .id 仍为 1/p（未改为孪生素数所需的 2/p 奇素数密度），README 末尾的 Brun 孪生素数上界与倒数收敛仅属未实现的远期目标。",
+      "过时工具链版本（v4.7.0-rc2 vs 本仓 v4.36.0）：仓库最后提交为 2024-05-27，锁定 leanprover/lean4:v4.7.0-rc2，跨 29 个 Lean/Mathlib 小版本无法直接接入本仓 v4.36.0；工程开发应优先直接使用本仓已完备的 v4.36.0 模块 FiniteSelbergKernelKit、SelbergSieveKit、SelbergSieveWheelKit、SelbergApp 与 TwinBound。",
+      "核查范围限制：本次仅通过 GitHub API 审读了提交 64530a38a1e7e32357e1be8462dbfce5e445919a 的 README.md、MainResults.lean、BrunTitchmarsh.lean 与 TwinPrime.lean，并用 Python 验证了 primesBetween_le 数值界与 Selberg 界和 S > H_7，未在本地安装旧版 v4.7.0-rc2 编译器复跑构建。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/amellendijk/selberg-sieve4",
+        "pinned_commit": "64530a38a1e7e32357e1be8462dbfce5e445919a",
+        "notes": "Apache-2.0，Lean v4.7.0-rc2，20 个 .lean 文件（2024-05-27）；MainResults/BrunTitchmarsh 无 sorry，TwinPrime.lean:34 有 sorry。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库，与本仓 Apache-2.0 / MIT 边界兼容；本仓严格不镜像任何第三方 .lean 源码，仅保留独立审校摘要与元数据指针。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:64530a38a1e7e32357e1be8462dbfce5e445919a",
+    "versions": [
+      {
+        "version": "commit:64530a38a1e7e32357e1be8462dbfce5e445919a",
+        "date": "2024-05-27",
+        "note": "readme changes (20 .lean files, Lean v4.7.0-rc2)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "yearly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "brun-1920-crible-goldbach",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Le crible d'Eratosthène et le théorème de Goldbach",
+  "title_alt": [
+    "布朗（1920）埃拉托斯特尼筛法与哥德巴赫定理（现代组合筛奠基论文，9+9 与布朗常数）"
+  ],
+  "authors": [
+    "Viggo Brun"
+  ],
+  "year": 1920,
+  "language": "fr",
+  "venue": "Videnskapsselskapets Skrifter. I. Mat.-naturv. Klasse (Kristiania), 1920, No. 3, 1-36 (presented Jan 1919)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "47.0162.02",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "goldbach-binary",
+      "parity-barrier"
+    ],
+    "methods": [
+      "linear-sieve",
+      "weighted-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "TwinBound"
+    ]
+  },
+  "one_line_takeaway": "现代组合筛法诞生的奠基论文：通过按素因子个数奇偶深度截断 Möbius 容斥，首次无条件证明每个充分大偶数可表为 P_9 + P_9，并给出孪生素数上界 pi_2(x) << x(log log x)^2/(log x)^2 与布朗常数 B_2 收敛性。",
+  "key_results": [
+    "Introduces Brun's combinatorial sieve by truncating Eratosthenes-Legendre inclusion-exclusion at even/odd depths of omega(d), exploiting the exact alternating inequalities sum_{d|n, omega(d)<=2r} mu(d) >= 1_{n=1} >= sum_{d|n, omega(d)<=2r-1} mu(d).",
+    "First unconditional Goldbach approximation of almost-prime type: every sufficiently large even integer 2N is representable as 2N = P_9 + P_9, a sum of two integers each having at most 9 prime factors.",
+    "Establishes the twin-prime upper bound pi_2(x) << x (log log x)^2 / (log x)^2 (extending Brun 1919), proving convergence of the twin-prime reciprocal series sum_{p, p+2 prime} (1/p + 1/(p+2)) = B_2 < infty (Brun's constant ~ 1.90216058)."
+  ],
+  "digest_path": "docs/literature/digests/brun-1920-crible-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (JFM 47.0162.02 + Halberstam-Richert Ch. 2 / Opera de Cribro Ch. 6 cross-check + verify_batch_6a.py exact alternating Mobius & B_2 check)",
+    "summary": "现代组合筛法的开山之作，其奇偶截断 Möbius 上下界恒等式与布朗常数收敛性历百年检验完全严谨；其 (9, 9) 哥德巴赫结论已被 Rényi (1948) 与陈景润 (1973, 1+2) 定量超越，孪生素数上界常数已被 Selberg/Chen/Wu 超越，且因筛法奇偶性屏障（B01）无法直接推进至 1+1。",
+    "caveats": [
+      "定量结论已被后续工作超越：二元哥猜 (a, b) 近似已由陈景润 (1973, chen-1973-large-even-integer) 推进至 1+2；孪生素数上界已去掉 (log log x)^2 因子并由 Selberg 筛及 Wu (2004, wu-2004-chen-double-sieve) 压紧常数，但本文组合截断机制仍为基本引理（fundamental lemma）之源。",
+      "筛法奇偶性壁垒（B01-rough-pigeonhole）：Brun 组合筛仅依靠素因子个数深度截断与等差数列余项估计，无法区分奇数个与偶数个大素因子，因此原则上无法单独触达 1+1 二元哥猜或孪生素数下界。",
+      "布朗常数 B_2 定义口径细节：标准值 B_2 ~ 1.9021605831 按孪生对 (3,5), (5,7), (11,13), ... 逐对累加 (1/p + 1/(p+2))，故 1/5 被计入两次；若按互异孪生素数求和则精确少 1/5 = 0.2（~ 1.70216058）。",
+      "阈值显式性说明：方法纯属初等组合与 Chebyshev/Mertens 估计，原则上完全有效（不依赖 Siegel 零点），但 1920 原文以渐近大偶数形式陈述，未给出显式数值起点 N_0。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/47.0162.02",
+        "notes": "zbMATH / Jahrbuch über die Fortschritte der Mathematik 历史书目记录（JFM 47.0162.02）。"
+      }
+    ],
+    "copyright_note": "挪威科学院历史文献（Viggo Brun, 1885-1978）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查单与官方 zbMATH/JFM 书目指针，不镜像或托管原始扫描 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1920-published",
+    "versions": [
+      {
+        "version": "1920-published",
+        "date": "1920",
+        "note": "Videnskapsselskapets Skrifter. I. Mat.-naturv. Klasse (Kristiania), 1920, No. 3, 1-36 (presented Jan 1919)"
+      }
+    ],
+    "superseded_by": [
+      "chen-1973-large-even-integer",
+      "wu-2004-chen-double-sieve"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

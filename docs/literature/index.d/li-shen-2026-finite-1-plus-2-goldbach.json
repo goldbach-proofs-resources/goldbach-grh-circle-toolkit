@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "li-shen-2026-finite-1-plus-2-goldbach",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Improved sieve for the finite range of the 1+2 Goldbach problem",
+  "title_alt": [
+    "1+2 哥德巴赫问题有限范围的单一加权筛改进（统一覆盖 42.83 <= log N <= 4600）"
+  ],
+  "authors": [
+    "Nero Ziyu Li",
+    "Zihao Shen"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.02559v1 (2026-12-01; preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.02559",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "computational-verification",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "weighted-sieve",
+      "linear-sieve",
+      "selberg-sieve",
+      "chen-switching",
+      "interval-arithmetic-cert",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "grh",
+      "conditional-other"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "BinaryBridgeAndRecentGoldbachKit",
+      "SelbergSieveKit",
+      "BuchstabLevelKit",
+      "ExplicitChebyshevMertensKit",
+      "RecentNTPapers2025_2026Survey"
+    ]
+  },
+  "one_line_takeaway": "用单一固定筛权（a=3/32, d=21/80, c=31/96, b=65/192, theta=19/40）取代原先 2,019 段分块加 [42.83, 43] 特判，在全部 42.83 <= log N <= 4600 上给出严格一致正下界 > 0.00030 N V_N(N^{3/32})/6，并结合 GRH 与 4*10^18 有限验算推得全局无平方 1+2 陈氏定理。",
+  "key_results": [
+    "Theorem 2.3 (Uniform single-weight finite-range lower bound): Using a single explicit Rosser-Selberg weighted switching sieve across the entire interval 42.83 <= log N <= 4600, proves that the ordinary lower bound minus switched upper bound exceeds 0.00030 * N * V_N(N^(3/32)) / 6 everywhere (covered by three overlapping analytic/interval regimes [42.83, 90], [90, 285], [280, 4600] with margins >= 0.000352165717, 0.000317, and 0.00031064).",
+    "Lemma 2.1 (Exact triple-factor algebraic cancellation): For squarefree complements with 3 prime factors above z = N^(3/32), the unweighted residual equals -prod_{p|m}(1 - h(p))/2 <= 0; for >= 4 factors, 3c + a = 17/16 > 1 forces nonpositive weight, isolating strictly squarefree P_2 complements.",
+    "Theorem 3.2 (Global squarefree Chen 1+2 theorem): Gluing Oliveira e Silva-Herzog-Pardi (4*10^18, log(4e18) ~ 42.832826 > 42.83), Theorem 2.3, and the authors' asymptotic half-line lemma (Zenodo 24603388, built on Alpoge's 2026 GRH proof), concludes every even N >= 4 is p + q or p + qr (q != r prime); §2 claims accompanying Lean verification at Nero-17/Improved-sieve-for-the-finite-range-of-the-1-plus-2-Goldbach-problem."
+  ],
+  "digest_path": "docs/literature/digests/li-shen-2026-finite-1-plus-2-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + arXiv:2612.02559v1 HTML full inspection of Thm 2.3, Lemma 2.1 & Thm 3.2 + exact Fraction sieve-identity & range checks in verify_batch_6b.py)",
+    "summary": "大幅简化全局 1+2 陈氏定理有限段核验的前沿预印本，从 2,020 个碎片区间收敛至单一公式筛权并配 Lean 验证声明。纸笔核查用精确有理数验证了 Lemma 2.1 三因子精确残差恒等式、3c+a=17/16 > 1 四因子消去及 log(4e18) > 42.83 无缝衔接，但必须明确标注其依赖链包含 Alpöge 2026 GRH 底座（因此标为 grh + conditional-other）、外部 4*10^18 计算验证及 Zenodo 24603388 前篇高段引理，且本次未克隆编译作者外部 Lean 仓。",
+    "caveats": [
+      "外部 GRH 与多环依赖链：正文 §1 明确以 Alpöge 2026 GRH 定理为前提（从而可用 Ramaré 2013、Schoenfeld 1976 RH 界与 Büthe 2018 有限界），全局结论 Theorem 3.2 还依赖 Oliveira e Silva-Herzog-Pardi (2014) 4*10^18 二元验证以及作者前篇 Zenodo 10.5281/zenodo.24603388（v1，2026-11-27）的 log N >= 4600 半线高段引理；脱离 GRH 时并不能无条件推出全局 1+2（经典无条件显式陈氏阈值仍在 Bordignon-Johnston-Starichkova 2022 的 exp(exp(32.7)) 附近）。",
+      "未同行评审 v1 预印本且未本地复验外部 Lean 仓：arXiv:2612.02559v1（2026-12-01）声明对 §2 提供了 Lean 形式化与 135 区间数值证书（GitHub 仓库 Nero-17/Improved-sieve-for-the-finite-range-of-the-1-plus-2-Goldbach-problem），本次仅做 arXiv HTML 纸笔核查与代数恒等式复算，未克隆编译外部 Lean 仓库。",
+      "仍位于奇偶屏障 B01/B04 之上：改进仅优化 1+2 有限段加权筛的统一性与可读性，无法消去半素数 qr 项到达 1+1 二元哥猜。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.02559.pdf",
+        "notes": "arXiv:2612.02559v1 官方开放获取 PDF（2026-12-01），HTML 核心定理与引理已核查。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.02559",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/Nero-17/Improved-sieve-for-the-finite-range-of-the-1-plus-2-Goldbach-problem",
+        "notes": "论文正文披露的 §2 Lean 验证与数值证书配套仓库（本次未克隆编译）。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓严格遵守非营利公益学术边界与 MIT/Apache-2.0 兼容原则，绝不镜像原 PDF 或第三方 .lean 源码，仅存独立核查摘要与官方指针。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.02559v1",
+    "versions": [
+      {
+        "version": "arXiv:2612.02559v1",
+        "date": "2026-12-01",
+        "note": "Initial preprint replacing 2,020 finite-range pieces with a single uniform sieve weight on 42.83 <= log N <= 4600"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "batch_id": "2026-12-04-wave5-sieve-pillars-and-lean4-goldbach-queue",
   "created_at_utc": "2026-12-04T12:30:00Z",
-  "notes": "22 primary-source verified Wave 5 candidates (classic Goldbach/zero-density/sieve/dispersion pillars, Davenport & Nathanson monographs, Maynard large-moduli I-III & FKS PNT, plus newly discovered Lean 4 Goldbach/sieve repos and 1 high-risk unconditional strong-Goldbach Lean audit candidate) queued for fresh dual-subagent pen-and-paper audit in Wave 5.",
+  "notes": "All 22 Wave 5 candidates (11 classic sieve/zero-density/dispersion/prime-gap pillars + Polymath8b + Davenport/Nathanson monographs + Maynard large moduli I-II + FKS 2022/2023 + 5 Apache-2.0 Lean 4 Goldbach/sieve repos) completed fresh dual-subagent pen-and-paper audit on 2026-12-11 with asserted Python verifiers verify_batch_5a.py & verify_batch_5b.py and were promoted to docs/literature/index.d/ & digests/.",
   "candidates": [
     {
       "id": "schnirelmann-1933-additive-eigenschaften",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Über additive Eigenschaften von Zahlen",
       "authors": [
@@ -21,7 +21,7 @@
     },
     {
       "id": "siegel-1935-classenzahl",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Über die Classenzahl quadratischer Zahlkörper",
       "authors": [
@@ -36,7 +36,7 @@
     },
     {
       "id": "walfisz-1936-additive-zahlentheorie",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Zur additiven Zahlentheorie",
       "authors": [
@@ -50,7 +50,7 @@
     },
     {
       "id": "ingham-1940-zero-density",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "On the estimation of N(sigma, T)",
       "authors": [
@@ -63,7 +63,7 @@
     },
     {
       "id": "selberg-1947-elementary-sieve",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "On an elementary method in the theory of primes",
       "authors": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "gallagher-1970-large-sieve-density",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "A large sieve density estimate near sigma = 1",
       "authors": [
@@ -91,7 +91,7 @@
     },
     {
       "id": "huxley-1972-consecutive-primes",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "On the difference between consecutive primes",
       "authors": [
@@ -106,7 +106,7 @@
     },
     {
       "id": "iwaniec-1980-linear-sieve-error",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "A new form of the error term in the linear sieve",
       "authors": [
@@ -121,7 +121,7 @@
     },
     {
       "id": "deshouillers-iwaniec-1982-kloosterman",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Kloosterman sums and Fourier coefficients of cusp forms",
       "authors": [
@@ -137,7 +137,7 @@
     },
     {
       "id": "ramare-rumely-1996-primes-ap",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Primes in arithmetic progressions",
       "authors": [
@@ -152,7 +152,7 @@
     },
     {
       "id": "zhang-2014-bounded-gaps",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Bounded gaps between primes",
       "authors": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "polymath8b-2014-selberg-sieve-gaps",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
       "authors": [
@@ -181,7 +181,7 @@
     },
     {
       "id": "davenport-2000-mnt-monograph",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Multiplicative number theory (3rd ed.)",
       "authors": [
@@ -195,7 +195,7 @@
     },
     {
       "id": "nathanson-1996-additive-classical-bases",
-      "status": "pending",
+      "status": "processed",
       "track": "classic",
       "title": "Additive number theory: The classical bases",
       "authors": [
@@ -208,7 +208,7 @@
     },
     {
       "id": "maynard-2025-primes-large-moduli-i",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "Primes in arithmetic progressions to large moduli I: Fixed residue classes",
       "authors": [
@@ -221,7 +221,7 @@
     },
     {
       "id": "maynard-2025-primes-large-moduli-ii",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "Primes in arithmetic progressions to large moduli II: Well-factorable estimates",
       "authors": [
@@ -234,7 +234,7 @@
     },
     {
       "id": "fiori-kadiri-swidinsky-2022-pnt-error",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "Sharper bounds for the error term in the Prime Number Theorem",
       "authors": [
@@ -249,7 +249,7 @@
     },
     {
       "id": "alpha-squared-2026-lean-goldbach-0345",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "Lean-Goldbach: A Lean 4 proof of the 0.345 bound on the binary Goldbach exceptional set",
       "authors": [
@@ -262,7 +262,7 @@
     },
     {
       "id": "gersh-2026-ternary-goldbach-lean",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "ternary-goldbach-lean: A Lean 4 formalization of the ternary (weak) Goldbach theorem",
       "authors": [
@@ -275,7 +275,7 @@
     },
     {
       "id": "amellendijk-2024-selberg-sieve4",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "selberg-sieve4: A formalisation of the Selberg sieve in Lean 4",
       "authors": [
@@ -288,7 +288,7 @@
     },
     {
       "id": "jasondavies-2026-iwaniec-linear-sieve",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "iwaniec-linear-sieve: Lean 4 formalisation of Iwaniec's linear sieve",
       "authors": [
@@ -301,7 +301,7 @@
     },
     {
       "id": "wessell0-2026-goldbach-lean4-contributions",
-      "status": "pending",
+      "status": "processed",
       "track": "frontier",
       "title": "goldbach-lean4-contributions: Preprint and machine-verified Lean 4 archive",
       "authors": [

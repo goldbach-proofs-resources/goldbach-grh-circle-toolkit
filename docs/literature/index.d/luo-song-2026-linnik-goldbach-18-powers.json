@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "luo-song-2026-linnik-goldbach-18-powers",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "An Explicit All-Range Reduction for the Linnik--Goldbach Problem with Eighteen Powers of Two",
+  "title_alt": [
+    "十八个 2 的幂 Linnik-Goldbach 问题的显式全范围归约（参数化二进制桥 H_18 与 sin^2 反射二阶矩框架）"
+  ],
+  "authors": [
+    "Zhengwang Luo",
+    "Xidan Song",
+    "Contributors from the Goldbach Open Conjecture Platform",
+    "the Zhihu AI4S Community"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2611.38910v1 (2026-11-28; preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2611.38910",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "linnik-binary-shifts",
+      "goldbach-binary",
+      "circle-method",
+      "prime-distribution-explicit",
+      "computational-verification"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "selberg-sieve",
+      "explicit-formula-zeros",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "grh",
+      "conditional-other"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "BinaryBridgeAndRecentGoldbachKit",
+      "LinnikZeroDiagMajorantKit",
+      "LinnikMechanism2Mod3Kit",
+      "RieszLinnikGRHKit",
+      "SelbergSieveWheelKit",
+      "RecentNTPapers2025_2026Survey"
+    ]
+  },
+  "one_line_takeaway": "构建无条件参数化二进制桥将 4*10^18 有限哥猜延拓至精确 18 个正二幂端点 H_18 = 1,208,925,207,928,610,747,318,272，并在 N > H_18 上以紧支撑 sin^2(pi*x/N) 权与 RH 显式一阶矩把全范围 18 幂 Linnik-Goldbach 归约为明确的二阶矩不等式 m_9(N) < 2(1 - eps_N)^2。",
+  "key_results": [
+    "Theorems 1.1 & 2.3 (Parameterized binary bridge): Given binary Goldbach verification G(B) and 1 <= r <= E with 2^E <= B - 4, every even 2r + 4 <= N <= B + (2^(r+1) - 2)*2^E has an exact r-power representation R_r^+(N); for B = 4*10^18, E = 61, r = 18 this yields exact endpoint H_18 = 1,208,925,207,928,610,747,318,272 (covering all even 40 <= N <= H_18 for exact 18 powers and 4 <= N <= H_18 for <= 18 powers, with L_N = floor(log_2(N/8)) >= 76 above H_18).",
+    "Theorem 1.2 (Weighted reflection all-range reduction): Using w_N(x) = sin^2(pi*x/N) 1_{[0,N]}(x) (with E_2 = int w_N^2 = 3N/8) and an explicit RH first-moment bound with error eps_N = (2*pi^2/3)(3/(16L) + 9/(2L^2)) + 2(log N)^2/(pi*sqrt(N)), reduces exact 18-power positivity for all even N >= 40 to GRH + G(4*10^18) + the single high-range second-moment bound m_9(N) < 2(1 - eps_N)^2 for all even N > H_18.",
+    "Direct toolkit landing: Both the parameterized binary bridge (including H_18 exact arithmetic) and the sin^2(pi*x/N) weighted reflection reduction are already independently formalized in pure Mathlib in GoldbachCircleToolkit.BinaryBridgeAndRecentGoldbachKit."
+  ],
+  "digest_path": "docs/literature/digests/luo-song-2026-linnik-goldbach-18-powers.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + arXiv:2611.38910v1 HTML Theorems 1.1-2.3 & Section 3 inspection + exact integer H_18 & moment checks in verify_batch_6b.py)",
+    "summary": "结构极其清晰且诚实标明边界的显式全范围归约预印本：前半段二进制桥（至 H_18）完全初等无条件（仅依赖 Oliveira e Silva 4*10^18 验证）且已被本仓 BinaryBridgeAndRecentGoldbachKit 形式化；后半段在 N > H_18 上诚实标注为条件归约（依赖 GRH 与尚未独立全证毕的高段二阶矩条件 m_9(N) < 2(1 - eps_N)^2），不得误读为已无条件证毕全体偶数 18 幂定理。",
+    "caveats": [
+      "条件归约而非自包含完结证明：Theorem 1.2 的高段结论显式条件依赖于 GRH、外部有限验证 G(4*10^18)（Oliveira e Silva-Herzog-Pardi 2014），以及单独列出的高段二阶矩前提 m_9(N) < 2(1 - eps_N)^2（式 1.10，在 N = H_18 + 2 处右侧阈值约 1.915476）；§4 仅提供解读配套数值框架所需的解析引理接口，并未在文内独立完成该高段二阶矩的封闭证明。",
+      "许可与版本提示：arXiv:2611.38910v1（2026-11-28）采用 CC BY-NC-SA 4.0 许可且为未同行评审预印本；本仓不拷贝论文原文或外部数值源码，BinaryBridgeAndRecentGoldbachKit 中对应的二进制桥与 sin^2 反射归约均为从零独立重写的纯 Mathlib Apache-2.0 代码。",
+      "边界口径提醒：精确 18 个正二幂表示 R_18^+(N) 要求偶数 N >= 40（因最小正二幂和 2 + 2 + 18*2 = 40），偶数 4 <= N <= 38 仅满足至多 18 幂 R_{<=18}^+(N)。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2611.38910.pdf",
+        "notes": "arXiv:2611.38910v1 官方开放获取 PDF（CC BY-NC-SA 4.0，2026-11-28），HTML 核心定理已核查。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2611.38910",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本（CC BY-NC-SA 4.0）；本仓严格遵守非营利公益学术边界与 MIT/Apache-2.0 兼容原则，绝不镜像原文 PDF/TeX，仅保存独立核查摘要与官方链接。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2611.38910v1",
+    "versions": [
+      {
+        "version": "arXiv:2611.38910v1",
+        "date": "2026-11-28",
+        "note": "Initial preprint presenting the parameterized binary bridge H_18 and sin^2 weighted reflection reduction"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

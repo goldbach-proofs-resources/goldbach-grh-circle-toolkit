@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "smmercuri-2026-zeta-lean",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "smmercuri/zeta: Certifying the Riemann hypothesis up to bounded height in Lean",
+  "title_alt": [
+    "Lean 4 内核有限高度黎曼猜想与单零点认证工程（最高已达 T = 100,000,300 与 248,008,818 个零点）"
+  ],
+  "authors": [
+    "Salvatore Mercuri",
+    "Bhavik Mehta"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (smmercuri/zeta, Apache-2.0, Lean v4.35.0)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "smmercuri/zeta"
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "computational-verification",
+      "formalization-lean4",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "interval-arithmetic-cert",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZetaCriticalLineHadamardKit",
+      "ZetaGlobalZerosGrowthKit",
+      "RectangularResidueContourKit",
+      "COMMUNITY_TOOLS_CATALOG",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "在 Lean 4.35.0 纯内核（仅标准三公理、零 native_decide）中以 Turing 方法 + Riemann-Siegel Z-函数 + Enclosure 区间算术认证 RiemannHypothesisUpTo T 与 SimpleZerosUpTo T，最高通过 Cirrus 超算达成 T = 100,000,300（248,008,818 个零点，600 万生成模块），且 v1-1.8956e6 直接桥接 Garald1/RSBounds。",
+  "key_results": [
+    "Kernel-checked main theorems (Zeta.riemannHypothesisUpTo_<T> and Zeta.simpleZerosUpTo_<T>, standard 3 axioms [propext, Classical.choice, Quot.sound] only, enforced by #guard_msgs): certifies all nontrivial zeta zeros up to height T lie on Re(s) = 1/2 and are simple via formalized Turing's method, Riemann-Siegel Z-function, Enclosure binary-splitting interval arithmetic, Bernoulli library, and pinned PrimeNumberTheoremAnd.",
+    "Certified Frontier heights across branches/tags: 10,011 (main/v1-1e4, 10,156 zeros), 100,013 (v1-1e5, 138,090 zeros), 1,000,449 (v1-1e6, 1,748,002 zeros), 1,895,609 (v1-1.8956e6, consumed by Garald1/RSBounds), 10,001,072 (v1-1e7, 21,138,563 zeros, Zenodo 10.5281/zenodo.24090489), and record 100,000,300 (v1-1e8, 248,008,818 zeros, 6,013,448 modules / 66,053,993 LOC, 139,753 CPU core-hours on Cirrus HPC, Zenodo 10.5281/zenodo.24085182).",
+    "Three-tier trust model cleanly separates untrusted Python proposer, Native checker (compiled NativeEval + native_decide for fast preflight), and Kernel certifier (zero native_decide, GMP literal comparisons + sharded Comparator verification completed up to 1e6)."
+  ],
+  "digest_path": "docs/literature/digests/smmercuri-2026-zeta-lean.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + GitHub API commit 4704234df2d9 & full README inspection + Riemann-von Mangoldt zero-count & scaling checks in verify_batch_6b.py)",
+    "summary": "极具里程碑意义的 Lean 4 有限高度 RH 纯内核认证工程（Apache-2.0，Lean v4.35.0，main 分支 346 个 .lean 文件 + 28 个 .py 文件）。我们独立核实了全部 5 个公开 Frontier 高度的认证零点数与 Riemann-von Mangoldt 公式的吻合度（相对偏差 1.25e-5 至 8.48e-9）及 1e8 批次树容量；主要 caveats 在于 1e7/1e8 标签不含生成的证书源码（需下载 Zenodo 并重建）、Native 层依赖 native_decide、Lean v4.35.0 与本仓 v4.36.0 版本差，以及本次未本地编译。",
+    "caveats": [
+      "高高度标签不含生成证书与极高复现算力门槛：v1-1e7 与 v1-1e8 标签因 GitHub 存储限制未托管零点数据与生成的 Lean 证书（Zeta/Main.lean 仍指向 10^4），复现须下载对应 Zenodo 数据（10.5281/zenodo.24090489 / 24085182）并运行 scripts/gen_certificates.sh；其中 1e8 纯内核构建消耗 139,753 CPU 核时，且受 lean4#15686 影响，全局单次 Comparator 检验在 > 1e4 上不可行（目前 1e5/1e6 为分片 Comparator 通过，1e8 依赖抽样分片）。",
+      "信任层区分与工具链版本差：仓库明确区分 Kernel 层（仅标准三公理）与 Native 层（每批引入一条 native_decide 公理，信任编译器）；此外工具链锁定 leanprover/lean4:v4.35.0（与本仓 v4.36.0 不同），直接导入须版本适配。",
+      "核查范围限制：本次仅通过 GitHub API 核查了锁定提交 4704234df2d97563936adcaf0b89e2f8955389f9、Apache-2.0 许可证、346 个 .lean 文件列表、README 全文及 Python Riemann-von Mangoldt 数值一致性校验，未在本地克隆编译任何 Lean 文件。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/smmercuri/zeta",
+        "pinned_commit": "4704234df2d97563936adcaf0b89e2f8955389f9",
+        "notes": "Apache-2.0，Lean v4.35.0，main 分支 346 个 .lean 文件 + 28 个 .py 文件（2026-11-24，zeta v1）。"
+      },
+      {
+        "kind": "zenodo_archive",
+        "url": "https://doi.org/10.5281/zenodo.24090489",
+        "notes": "v1-1e7（T = 10,001,072，21,138,563 零点）Zenodo 零点数据与 Comparator 目标归档。"
+      },
+      {
+        "kind": "zenodo_archive",
+        "url": "https://doi.org/10.5281/zenodo.24085182",
+        "notes": "v1-1e8（T = 100,000,300，248,008,818 零点）Zenodo 零点数据与 Comparator 目标归档。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库，完全兼容本仓 MIT/Apache-2.0 边界；遵循 CONTRIBUTING.md 仅维护独立索引与范围审校摘要，绝不镜像第三方 .lean 源码或零点数据包。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:4704234df2d97563936adcaf0b89e2f8955389f9",
+    "versions": [
+      {
+        "version": "commit:4704234df2d97563936adcaf0b89e2f8955389f9",
+        "date": "2026-11-24",
+        "note": "zeta v1 release on main (346 .lean files, Lean v4.35.0; record tag v1-1e8 reaches T = 100,000,300)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

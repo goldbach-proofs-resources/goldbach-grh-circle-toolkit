@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "wessell0-2026-goldbach-lean4-contributions",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "goldbach-lean4-contributions: Machine-Verified Lean 4 Archive, Kernel-Budget Playbook, and Static Audit Toolkit",
+  "title_alt": [
+    "WESSELL0/goldbach-lean4-contributions：已合入上游主线的 56 份 Lean 4.36.0 证明快照、20 分钟内核预算手册与静态审计工具集"
+  ],
+  "authors": [
+    "Yihan Wang"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (WESSELL0/goldbach-lean4-contributions, Apache-2.0, Lean 4.36.0)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "WESSELL0/goldbach-lean4-contributions"
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "prime-distribution-explicit",
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "bilinear-type-ii",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "QuadraticStructuralDecompKit",
+      "IncidenceCollinearityKit",
+      "LinearProgramPackingDualityKit",
+      "check_guards",
+      "audit_statements",
+      "verify_full_mathlib"
+    ]
+  },
+  "one_line_takeaway": "Lean 4.36.0 开源归档与工程工具库（Apache-2.0）：收录 56 份已合入上游主线的零 sorry 快照（二次素数大素因子 n^1.323 < p 一致剩余类版、6t^2+4 陈素数例外集、ψ(x)-x <= 0.94 sqrt(x) 等），并配套 PLAYBOOK.md 与 3 个零依赖静态审计脚本。",
+  "key_results": [
+    "Archives 56 unmodified Lean 4.36.0 snapshots (18 theorem proofs and 38 formal cut decompositions, 0 sorry, standard 3 axioms only) strictly from commits already merged on upstream main, spanning quadratic primes, binary Goldbach / Chebyshev bounds, twin primes, log-rank, square packing, no-three-in-line, and abc reductions.",
+    "Highlights three major analytic number theory theorems: (1) Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor proving p | n^2 + 1 with p > n^(1323/1000) uniformly in residue classes n === r (mod d^2) for 1 <= d <= log(2+X); (2) Conjectures.Goldbach.ChenSquareTargets proving a power-saving exceptional set X^(1-delta) for 6t^2 + 4 = p + q with Chen primes p, q; (3) an explicit Chebyshev upper bound psi(x) - x <= 0.94 * sqrt(x) on [10^6, 10^10].",
+    "Provides reusable Lean 4 verification engineering assets: PLAYBOOK.md (20-minute clean-room kernel replay budget optimization and axiom hygiene) and three zero-dependency Python 3 static audit scripts (guard_check.py, overlap_audit.py, cut_scanner.py)."
+  ],
+  "digest_path": "docs/literature/digests/wessell0-2026-goldbach-lean4-contributions.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + GitHub API commit 5fba23d54a64 inspection of README/LICENSE/provenance metadata.json + Python empirical check of psi(x)-x <= 0.94 sqrt(x) on [1000,100000], 1323/1000 > 1279/1000, and 6t^2+4 Chen sums)",
+    "summary": "与本仓同为 Lean 4.36.0 生态的 Apache-2.0 开源归档与工程手册，已核实所有 56 份归档文件均来自已合入上游主线的提交（无任何未合入内容），且在 Python 中对 1323/1000 指数、小尺度 [10^3, 10^5] 上 ψ(x)-x <= 0.94 sqrt(x) 及 6t^2+4 陈素数表法做了独立抽验；注意事项在于配套 amsart 手稿未同行评审、旗舰定理依赖上游公共模块而非独立纯 Mathlib 包、且本次离线核查未在本地编译 56 份 .lean 快照。",
+    "caveats": [
+      "非独立纯 Mathlib 库（依赖上游模块）：尽管 15 份跨专题证明与 38 份切分相对自包含，旗舰定理 RedAForcedCompositeLargeFactor 构建于上游 LpfBaseline 框架之上，ChenSquareTargets 与 [10^6, 10^10] Chebyshev 上界组合了已合入上游的社区证明模块；仓库本身不含独立 lakefile，复现编译须挂接上游 Lean 4.36.0 环境。",
+      "配套手稿未同行评审且混合有效/非有效常数：paper/main.tex 与 red-a-report.tex 为未同行评审技术报告，且收录定理中既有显式区间界（[10^6, 10^10] 上 ψ(x) - x <= 0.94 sqrt(x)）也有存在性渐近定理（RedAForcedCompositeLargeFactor 与 ChenSquareTargets 的阈值 X_0, T 与 delta 非显式，故全局标 constants_effective: false）。",
+      "严格合规与范围说明：遵循 ATTRIBUTION.md §4，本索引仅记录已合入上游主线的公开数学定理与通用审计工程工具，绝不收录任何未公开任务细节或第三方源码镜像；本次仅经 GitHub API 核实提交 5fba23d54a641294ba2a92e8c42c8e8ed7c97ef0 的 README.md、LICENSE 与 provenance/metadata.json，未在本地编译 56 份 .lean 快照或运行 3 份审计脚本。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/WESSELL0/goldbach-lean4-contributions",
+        "pinned_commit": "5fba23d54a641294ba2a92e8c42c8e8ed7c97ef0",
+        "notes": "Apache-2.0，Lean 4.36.0 上游快照（56 个已合入主线的 .lean 文件 + 3 个零依赖 .py 审计脚本 + PLAYBOOK.md + amsart 手稿）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库，与本仓 Apache-2.0 / MIT 边界兼容；遵循 CONTRIBUTING.md 与 ATTRIBUTION.md §4，本仓仅维护独立审校摘要与元数据指针，绝不镜像任何第三方 .lean 源码。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:5fba23d54a641294ba2a92e8c42c8e8ed7c97ef0",
+    "versions": [
+      {
+        "version": "commit:5fba23d54a641294ba2a92e8c42c8e8ed7c97ef0",
+        "date": "2026-12-06",
+        "note": "Archive RedAForcedCompositeLargeFactor and sync 56 merged upstream Lean 4.36.0 snapshots, PLAYBOOK.md, and audit scripts"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

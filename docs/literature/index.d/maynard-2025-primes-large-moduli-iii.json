@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "maynard-2025-primes-large-moduli-iii",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Primes in arithmetic progressions to large moduli III: Uniform residue classes",
+  "title_alt": [
+    "大模数等差数列中的素数分布 III：关于剩余类完全一致的超平方根均值定理"
+  ],
+  "authors": [
+    "James Maynard"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "Memoirs of the American Mathematical Society 306(1544) (2025) (arXiv:2006.08250)",
+  "identifiers": {
+    "doi": "10.1090/memo/1544",
+    "arxiv_base": "2006.08250",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "sieve-theory",
+      "goldbach-binary"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "heath-brown-identity",
+      "bilinear-type-ii",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "BESSEL_KUZNETSOV_DI",
+      "DWellFactorizationKit",
+      "ArithProgCircleKit"
+    ]
+  },
+  "one_line_takeaway": "Maynard 大模数三部曲第三部：首次在模数超过 x^{1/2} 达 x^{1/2+delta}（带便利尺寸因子）上实现关于全部互素剩余类 a 完全一致的 Bombieri-Vinogradov 型素数分布均值估计（覆盖 exp(x^{1/2+delta+o(1)}) 组剩余类），彻底突破 BFI 固定小剩余类限制。",
+  "key_results": [
+    "Theorem 1.1 (Complete residue-class uniformity, weak error): For Q_1 <= x^(1/10 - 3*delta)/(log x)^C and Q_2 <= x^(4/10 + 4*delta)(log x)^C (product x^(1/2+delta)), sum_{q_1~Q_1} sum_{q_2~Q_2} sup_{(a,q_1 q_2)=1} |pi(x;q_1 q_2,a) - pi(x)/phi(q_1 q_2)| << delta*pi(x) + x(log log x)^2/(log x)^2.",
+    "Theorem 1.2 (Almost-uniform equidistribution with full log-power saving): For 0 < delta < 1/1000, Q_1 Q_2 Q_3 = x^(1/2+delta), x^(40*delta) < Q_2 < x^(1/20 - 7*delta), and x^(1/10+12*delta)/Q_2 < Q_3 < x^(1/10-4*delta)/Q_2^(3/5), achieves O_{A,delta}(x/(log x)^A) saving with sup over b mod q_1 q_2 and sup over a == b (mod q_1 q_2).",
+    "Theorem 1.3 & Corollary 1.4 (Equidistributed prime minorant & primes in ALL classes): Constructs a prime minorant rho <= 1_P with sum_{n<=x} rho(n) >= pi(x)/8 equidistributed uniformly over all (a, q_1 q_2)=1 for Q_1 in [x^(2/5+5*delta), x^(3/7)], Q_2 = x^(1/2+delta)/Q_1; hence for almost all moduli q <= x^(1/2+delta) with a divisor in [x^(2/5+delta), x^(3/7)], EVERY coprime residue class satisfies pi(x;q,a) ~ pi(x)/phi(q) in order of magnitude."
+  ],
+  "digest_path": "docs/literature/digests/maynard-2025-primes-large-moduli-iii.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + Crossref DOI 10.1090/memo/1544 + arXiv:2006.08250v1 HTML Theorems 1.1-1.3 & Cor 1.4 inspection + verify_batch_6b.py)",
+    "summary": "Memoirs of the AMS 306(1544) 同行评审长篇专论（arXiv 79 页），以代数几何型指数和与 Zhang/Polymath 式 Type-II 估计取代纯自守谱方法，首次在超 x^{1/2} 模长下获得关于剩余类完全一致的素数等分布定理。核查严格界定了其适用条件：模数必须含特定区间内的便利因子（不覆盖一般素模）、delta 极小（< 1/1000 且未显式优化）、隐含常数受 Siegel 零点影响非有效，且对哥猜 B13 的突破仍需全模无因子结构假设。",
+    "caveats": [
+      "便利因子分解限制（不覆盖全部素模）：Theorem 1.1 要求模数含接近 x^{1/10} 的因子，Theorem 1.2 需三因子分解，Theorem 1.3 / Corollary 1.4 要求存在 [x^{2/5+delta}, x^{3/7}] 区间内的因子；因此无法直接对全部素数模 q ~ x^{1/2+delta} 给出一致界。",
+      "微小超额指数 delta 与弱误差权衡：Theorem 1.1 仅比 Brun-Titchmarsh 平凡界省一个 O(delta) 因子（仅当 delta 充分小时非平凡）；Theorem 1.2 要求 0 < delta < 1/1000（精确可行边界为 delta < 1/940）；Theorem 1.3 需把素数示性函数替换为总质量 >= pi(x)/8 的下优控 minorant。",
+      "非有效常数与对 B13 屏障的边界：作者在 §1 Remark 明确指出 Theorems 1.1–1.3 的隐含常数因潜在 Siegel 零点而非有效（constants_effective: false）；尽管移除了 BFI 固定剩余类瓶颈，但对二元哥猜区域 Q / B13 而言，微小 delta 加上便利因子约束仍远不足以消除所有未因子化大模。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "mixed",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2006.08250.pdf",
+        "notes": "arXiv:2006.08250v1 开放获取预印本（2020-06-15，79 页），HTML 正文核心定理已核查。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/memo/1544",
+        "notes": "Memoirs of the American Mathematical Society 306(1544) (2025-01-24) 正式发表版 DOI。"
+      }
+    ],
+    "copyright_note": "正式发表版归 American Mathematical Society 版权所有，作者在 arXiv 提供开放获取预印本；本仓严格遵守非营利学术边界与 MIT/Apache-2.0 兼容原则，绝不镜像原 PDF/TeX，仅存原创核查摘要与官方链接。"
+  },
+  "lifecycle": {
+    "latest_version": "MemAMS.306.1544-arXiv:2006.08250v1",
+    "versions": [
+      {
+        "version": "arXiv:2006.08250v1",
+        "date": "2020-06-15",
+        "note": "Initial 79-page arXiv preprint"
+      },
+      {
+        "version": "MemAMS.306.1544",
+        "date": "2025-01-24",
+        "note": "Published in Memoirs of the American Mathematical Society 306(1544) (DOI 10.1090/memo/1544)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

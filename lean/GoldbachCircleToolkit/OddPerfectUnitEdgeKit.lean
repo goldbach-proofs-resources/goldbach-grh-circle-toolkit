@@ -143,7 +143,7 @@ lemma unitEdge_into_primeFactors {n p r : ℕ} (hperf : n.Perfect) (hn_odd : Odd
 /-- **No infinite unit-edge chain**: any `f : ℕ → ℕ` whose consecutive terms are unit edges
 through exact exponent-2 prime factors of a perfect `n` is impossible, because it is strictly
 increasing yet all its values lie in the finite set `n.primeFactors`. -/
-theorem no_infinite_unit_edge_chain {n : ℕ} (hperf : n.Perfect) (hn_odd : Odd n)
+theorem no_infinite_unit_edge_chain {n : ℕ} (_hperf : n.Perfect) (hn_odd : Odd n)
     (f : ℕ → ℕ)
     (hchain : ∀ k, f k ∈ n.primeFactors ∧ n.factorization (f k) = 2 ∧
       unitEdge (f k) (f (k + 1))) : False := by

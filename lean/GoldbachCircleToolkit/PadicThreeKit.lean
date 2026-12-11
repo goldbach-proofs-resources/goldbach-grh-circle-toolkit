@@ -163,7 +163,7 @@ lemma padicValNat_three_sigma_mod_three_two_odd {q e : ℕ} (hq : q.Prime) (hmod
     have h3dvd_q2_1 : 3 ∣ q ^ 2 - 1 := by
       rw [Nat.dvd_iff_mod_eq_zero]
       have hq2 : (q ^ 2) % 3 = 1 := by
-        simpa [Nat.pow_mod, hmod]
+        simp [Nat.pow_mod, hmod]
       omega
     have h3ndvd_q2 : ¬ 3 ∣ q ^ 2 := by
       intro hd

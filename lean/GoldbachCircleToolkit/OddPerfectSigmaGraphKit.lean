@@ -165,7 +165,7 @@ lemma even_factorization_of_ne {q : ℕ} (hqp : q ≠ S.p) :
   have h2 : (S.m ^ 2).factorization q = 2 * S.m.factorization q := by
     rw [Nat.factorization_pow, Finsupp.nsmul_apply, Nat.nsmul_eq_mul]
   rw [h1, h2]
-  simpa using even_two_mul (S.m.factorization q)
+  simp
 
 /-- `sigma1 (p ^ α)` is even for the special component. -/
 lemma even_sigma1_special : Even (sigma1 (S.p ^ S.n.factorization S.p)) := by
@@ -207,7 +207,7 @@ lemma s_dvd_n {q : ℕ} (hq : q ∈ S.n.primeFactors) : s S.n S.p q ∣ S.n := b
       even_iff_two_dvd.mp S.even_sigma1_special
     have hs2 : 2 * s S.n S.p S.p = sigma1 (S.p ^ S.n.factorization S.p) := by
       dsimp [s]
-      rw [epsilon, if_pos rfl]
+      rw [epsilon, ite_eq_left rfl]
       exact Nat.mul_div_cancel' h2dvd
     have h2sp : 2 * s S.n S.p S.p ∣ 2 * S.n := by
       simpa [hs2] using hσ_dvd_2n
@@ -215,7 +215,7 @@ lemma s_dvd_n {q : ℕ} (hq : q ∈ S.n.primeFactors) : s S.n S.p q ∣ S.n := b
   · have hqne : q ≠ S.p := hqp
     have hs_eq : s S.n S.p q = sigma1 (q ^ S.n.factorization q) := by
       dsimp [s]
-      rw [epsilon, if_neg hqne]
+      rw [epsilon, ite_eq_right hqne]
       simp [Nat.div_one]
     have hs_dvd_2n : s S.n S.p q ∣ 2 * S.n := by
       simpa [hs_eq] using hσ_dvd_2n
@@ -319,7 +319,7 @@ lemma factorization_prod_pow_primes (s : Finset ℕ) (f : ℕ → ℕ)
     (∏ x ∈ s, x ^ f x).factorization t = if t ∈ s then f t else 0 := by
   classical
   by_cases ht : t ∈ s
-  · rw [if_pos ht]
+  · rw [ite_eq_left ht]
     rw [Nat.factorization_prod_apply]
     · rw [Finset.sum_eq_single t]
       · rw [Nat.factorization_pow, Finsupp.nsmul_apply, Nat.nsmul_eq_mul,
@@ -336,7 +336,7 @@ lemma factorization_prod_pow_primes (s : Finset ℕ) (f : ℕ → ℕ)
         exact (ht_notmem ht).elim
     · intro x hx
       exact pow_ne_zero (f x) (hs x hx).ne_zero
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     rw [Nat.factorization_prod_apply]
     · rw [Finset.sum_eq_zero]
       intro x hx
@@ -464,7 +464,7 @@ lemma strict_orientation (S : EulerForm) {U : Finset ℕ} (hU : U ⊆ S.n.primeF
         (Nat.dvd_of_mem_primeFactors (hU hq))
     have hs_eq : s S.n S.p q = sigma1 (q ^ S.n.factorization q) := by
       dsimp [s]
-      rw [epsilon, if_neg hqp]
+      rw [epsilon, ite_eq_right hqp]
       simp [Nat.div_one]
     rw [hs_eq]
     exact sigma1_prime_pow_gt hq_prime he_pos
@@ -532,7 +532,7 @@ lemma out_edge (S : EulerForm) {U : Finset ℕ} (hU : U ⊆ S.n.primeFactors)
 /-- The symmetric incoming-arrow version: a nonempty proper subset `U` containing `p` has an
 incoming arrow (some `q ∉ U` points to some `r ∈ U`). -/
 lemma in_edge (S : EulerForm) {U : Finset ℕ} (hU : U ⊆ S.n.primeFactors)
-    (hne : U.Nonempty) (hp_mem : S.p ∈ U) (hproper : U ≠ S.n.primeFactors) :
+    (_hne : U.Nonempty) (hp_mem : S.p ∈ U) (hproper : U ≠ S.n.primeFactors) :
     ∃ q ∈ S.n.primeFactors \ U, ∃ r ∈ U, edge S q r := by
   have hVU_sub : S.n.primeFactors \ U ⊆ S.n.primeFactors := Finset.sdiff_subset
   have hVU_ne : (S.n.primeFactors \ U).Nonempty := by
@@ -600,7 +600,7 @@ lemma s_gt_of_ne (S : EulerForm) {q : ℕ} (hq : q ∈ S.n.primeFactors) (hqp : 
     hq_prime.factorization_pos_of_dvd (Nat.ne_of_gt S.hn_perf.2) (Nat.dvd_of_mem_primeFactors hq)
   have hs_eq : s S.n S.p q = sigma1 (q ^ S.n.factorization q) := by
     dsimp [s]
-    rw [epsilon, if_neg hqp]
+    rw [epsilon, ite_eq_right hqp]
     simp [Nat.div_one]
   rw [hs_eq]
   exact sigma1_prime_pow_gt hq_prime he_pos
@@ -812,12 +812,12 @@ lemma s_odd (S : EulerForm) {q : ℕ} (hq : q ∈ S.n.primeFactors) : Odd (s S.n
       omega
     have hs : s S.n S.p S.p = sigma1 (S.p ^ S.n.factorization S.p) / 2 := by
       dsimp [s]
-      rw [epsilon, if_pos rfl]
+      rw [epsilon, ite_eq_left rfl]
       simp
     rwa [hs]
   · have hs_eq : s S.n S.p q = sigma1 (q ^ S.n.factorization q) := by
       dsimp [s]
-      rw [epsilon, if_neg hqp]
+      rw [epsilon, ite_eq_right hqp]
       simp [Nat.div_one]
     rw [hs_eq]
     have hq_prime : q.Prime := Nat.prime_of_mem_primeFactors hq
@@ -856,8 +856,7 @@ lemma exists_crossing_edge (S : EulerForm) {U : Finset ℕ} {a b : ℕ}
     (fun b h => a ∉ U → b ∈ U → ∃ x y, x ∉ U ∧ y ∈ U ∧ edge S x y) b h ?_ ?_
   · intro haa hba
     exact (haa hba).elim
-  · intro b c h₁ h₂ ih
-    intro ha hbc
+  · intro b c h₁ h₂ ih ha hbc
     by_cases hbU : b ∈ U
     · exact ih ha hbU
     · exact ⟨b, c, hbU, hbc, h₂⟩

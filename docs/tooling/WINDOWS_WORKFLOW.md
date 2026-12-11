@@ -108,3 +108,77 @@ checker fault: permission denied (error code: 13)
 - `winget install --id GitHub.cli` 在部分网络下报 `InternetOpenUrl() failed`：改用发布页的便携版 `gh_<version>_windows_amd64.zip`，解压后直接用 `bin\gh.exe`。
 - 某些 agent shell 的 `PATH` 里没有 `git`：显式前置 `C:\Program Files\Git\cmd` 与 `%ELAN_HOME%\bin`。
 - `git fetch` 可能因代理/网络策略失败（`Failed to connect to github.com:443`），但 `api.github.com` 仍可用；`gh api` 走后者，因此领取任务（`gh api user`）与工具库文件读取不受影响。
+
+## 5. 分式重写 tactic 的选型与命名规律（`div_*_iff` 家族）
+
+在 Lean 4.36.0 + 锁定 Mathlib 下实测：分式恒等式/不等式写错时最常见的原因不是数学错，而是**选错 lemma 或漏掉 `₀` 下标**。下面每条形态都在本机 `lake env lean` 下编译通过（含在完整 `goldbach-proofs/lean` 工程内验证）。
+
+### 5.1 命名规律：只有 `div_eq_div_iff` 不带下标
+
+| 目标形态 | lemma | 下标 |
+| :--- | :--- | :--- |
+| `a / b = c / d` → `a * d = c * b` | `div_eq_div_iff` | **无** |
+| `a / b < c / d` | `div_lt_div_iff₀` | 有 |
+| `a / b ≤ c / d` | `div_le_div_iff₀` | 有 |
+| `a ≤ c / b` | `le_div_iff₀` | 有 |
+| `a / b < c` | `div_lt_iff₀` | 有 |
+| `a / b ≤ c` | `div_le_iff₀` | 有 |
+| `a / c / (b / c) = a / b` | `div_div_div_cancel_right₀` | 有 |
+
+写成 `div_eq_div_iff₀` 或 `div_lt_div_iff` 都会报 `Unknown identifier`。`div_eq_div_iff` 是这一族里**唯一**不带 `₀` 的。
+
+### 5.2 `div_sub_div` 的结果是 `a * d - b * c`（b 在前）
+
+```lean
+rw [div_sub_div _ _ hb hd]
+-- a / b - c / d  ⟹  (a * d - b * c) / (b * d)
+```
+
+手写右侧若写成 `(a * d - c * b)`，会留下 `⊢ (a*d - b*c)/(b*d) = (a*d - c*b)/(b*d)` 这种看似显然却关不掉的残留目标。**不要手写右侧**，改写后直接接 `ring`。
+
+### 5.3 六个可直接复用的模板
+
+```lean
+-- A. 分式恒等式（两侧都是分式）
+have hA : (0:ℝ) < D1 := by linarith
+have hB : (0:ℝ) < D2 := by linarith
+have hD : (0:ℝ) < D1 * D2 := mul_pos hA hB
+rw [div_sub_div _ _ hA.ne' hB.ne', div_eq_div_iff hD.ne' hD.ne']
+ring
+
+-- B. 分式不等式 → 交叉相乘
+rw [div_lt_div_iff₀ hB hA]
+nlinarith [h0, h1]
+
+-- C. 单边比值
+rw [div_lt_iff₀ h]; linarith    -- a/b < c  ⟹  a < c*b
+rw [le_div_iff₀ h]; linarith    -- a ≤ c/b  ⟹  a*b ≤ c
+
+-- D. 同分子、分母单调（分母变大 ⇒ 值变小）
+have hy : (0:ℝ) < 1 - α₂ * θ := by nlinarith
+exact div_lt_div_of_pos_left (by norm_num) hy (by nlinarith)
+-- 参数顺序: (分子>0) (新分母>0) (旧分母 > 新分母)
+
+-- E. 纯数值恒等式
+by norm_num    -- (4:ℝ)/(5/8) = 32/5
+
+-- F. 带 letI 的命题骨架
+theorem <module> : (letI := Classical.propDecidable;
+∀ θ : ℝ, 0 < θ → θ < 1 → ...) := by
+  classical
+  intro θ h0 h1
+```
+
+### 5.4 `field_simp; ring` 不总是够用
+
+- 分母含未知量、两侧都是分式时，`field_simp` 后常残留 `... * (8 - θ*3)⁻¹ ...` 形式，此时 `ring` 报 *failed to close the goal*。改用模板 A。
+- 分母形如 `1 - (3/8) * θ` 时，`div_eq_div_iff` 的非零性参数用 `by positivity` 不足以关闭，改用 `by nlinarith`。
+
+### 5.5 与 CI 对齐的编译命令
+
+```
+cd lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 <相对 lean/ 的路径>
+```
+
+单文件冷启动约 100–115 秒（主要开销是首次 `import Mathlib`）。批量验证多条形态时，把若干 `example` 写进**同一个文件**一次编译，比逐条试错快一个数量级。

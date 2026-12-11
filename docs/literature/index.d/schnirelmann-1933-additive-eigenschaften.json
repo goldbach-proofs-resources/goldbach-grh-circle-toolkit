@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "schnirelmann-1933-additive-eigenschaften",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Über additive Eigenschaften von Zahlen",
+  "title_alt": [
+    "论数的加性性质（施尼勒尔曼密度与有界素数和定理）",
+    "On additive properties of numbers"
+  ],
+  "authors": [
+    "Lev Schnirelmann"
+  ],
+  "year": 1933,
+  "language": "de",
+  "venue": "Mathematische Annalen 107(1) (1933), 649–690",
+  "identifiers": {
+    "doi": "10.1007/bf01448914",
+    "arxiv_base": null,
+    "zbl": "59.0198.01",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "159613",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "goldbach-ternary",
+      "sieve-theory",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "linear-sieve",
+      "weighted-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "ExplicitChebyshevMertensKit",
+      "GreedyHittingSet"
+    ]
+  },
+  "one_line_takeaway": "加性数论奠基之作：创立施尼勒尔曼密度 σ(A+B) >= σ(A)+σ(B)-σ(A)σ(B)，并结合 Brun 筛 r_2(n) 上界与 Cauchy-Schwarz 首次无条件证明存在绝对常数 S 使每个整数 n >= 2 至多为 S 个素数之和。",
+  "key_results": [
+    "Introduces Schnirelmann density sigma(A) = inf_{n >= 1} A(n)/n and proves Schnirelmann's sumset inequality sigma(A + B) >= sigma(A) + sigma(B) - sigma(A)*sigma(B) for 0 in A, B (later sharpened by Mann 1942 to min(1, sigma(A) + sigma(B))), together with the pigeonhole covering theorem sigma(A) + sigma(B) >= 1 => A + B = N_{>=0}.",
+    "Combines Brun's upper-bound sieve r_2(n) << (n / (log n)^2) * prod_{p | n, p > 2} (1 + 1/p) with Cauchy-Schwarz to establish that the prime sumset P + P (after adjoining 0 and 1) has strictly positive Schnirelmann density sigma > 0.",
+    "Iterates the sumset density inequality to prove the first unconditional theorem toward Goldbach's conjecture: there exists an absolute constant S such that every integer n >= 2 is a sum of at most S primes (quantitatively superseded by Ramare 1995, Tao 2014, and Helfgott 2013)."
+  ],
+  "digest_path": "docs/literature/digests/schnirelmann-1933-additive-eigenschaften.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1007/bf01448914 / Zbl 59.0198.01 / EuDML 159613 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "历史性奠基论文，证明框架（密度次可加性 + Brun 筛二阶矩 + Cauchy-Schwarz）完全严谨；主要局限在于原文所证素数个数上界 S 极大且非显式，且在二元哥猜方向仅能导出正密度而无法消灭例外偶数，定量常数已由 Ramaré (1995)、Tao (2014) 与 Helfgott (2013) 全面超越。",
+    "caveats": [
+      "非显式极大常数与历史取代：原文（扩展自 1930 年俄文简报）仅给出存在性上界 S（未给出实用显式小常数），定量上已被 Ramaré (1995，偶数 <= 6、全体 <= 7)、Tao (2014，奇数 <= 5) 与 Helfgott (2013，奇数 = 3、全体 <= 4) 全面超越。",
+      "边界元素 0, 1 与密度定义陷阱：施尼勒尔曼密度 sigma(A) = inf_{n >= 1} A(n)/n 对初始元素极度敏感（若 1 不在 A 中则 sigma(A) = 0！），因此必须先向 P + P 添入 {0, 1} 才能启动密度迭代，并在结尾单独核验小整数以去掉辅助元素 1。",
+      "不等式非紧性与二元哥猜局限：原文不等式 sigma(A+B) >= sigma(A)+sigma(B)-sigma(A)sigma(B) 弱于 Mann (1942) 的最优界 min(1, sigma(A)+sigma(B))；且 Cauchy-Schwarz 仅得 P + P 具正密度，无法排除二元哥猜中的稀疏例外偶数（关联 B12）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/159613",
+        "notes": "EuDML / GDZ 开放获取历史文献入口（EuDML 159613，Math. Ann. 107 (1933), 649–690）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01448914",
+        "notes": "Springer Mathematische Annalen 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/59.0198.01",
+        "notes": "zbMATH 权威书目索引（JFM / Zbl 59.0198.01）。"
+      }
+    ],
+    "copyright_note": "1933 年 Mathematische Annalen 经典期刊论文（EuDML / GDZ 历史数字馆合法开放访问）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1933-published",
+    "versions": [
+      {
+        "version": "1933-published",
+        "date": "1933",
+        "note": "Mathematische Annalen 107(1) (1933), 649-690 (expanded German version of the 1930 Izv. Donsk. Politekhn. Inst. announcement)"
+      }
+    ],
+    "superseded_by": [
+      "ramare-1995-snirelman-constant",
+      "tao-2014-five-primes",
+      "helfgott-2013-ternary-goldbach"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "goldston-pintz-yildirim-2009-primes-tuples",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Primes in Tuples I",
+  "title_alt": [
+    "GPY（2009）元组中的素数 I（无条件任意小素数间隙与 Elliott-Halberstam 下间隙 <= 16）"
+  ],
+  "authors": [
+    "Daniel A. Goldston",
+    "János Pintz",
+    "Cem Y. Yıldırım"
+  ],
+  "year": 2009,
+  "language": "en",
+  "venue": "Annals of Mathematics (2) 170(2) (2009), 819-862 (arXiv:math/0508185)",
+  "identifiers": {
+    "doi": "10.4007/annals.2009.170.819",
+    "arxiv_base": "math/0508185",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "weighted-sieve",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "elliott-halberstam"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B03-gpy-symmetric-truncation",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "FiniteSelbergKernelKit",
+      "SelbergSieveKit"
+    ]
+  },
+  "one_line_takeaway": "GPY 筛法里程碑：无条件证得 liminf (p_{n+1}-p_n)/log p_n = 0，并证明任意分布水平 theta > 1/2 即蕴含有界素数间隙（EH 下 <= 16）；同时以精确一维上限 M_GPY < 4 揭示对称截断天花板（B03），直到 Maynard (2015) 用多维权击穿。",
+  "key_results": [
+    "Unconditionally proves liminf_{n -> infty} (p_{n+1} - p_n) / log p_n = 0, establishing arbitrarily small multiples of the average prime gap using Bombieri-Vinogradov (theta = 1/2).",
+    "Proves that ANY prime level of distribution theta > 1/2 yields bounded gaps between primes; in particular, under the Elliott-Halberstam conjecture (theta = 1), proves liminf_{n -> infty} (p_{n+1} - p_n) <= 16 via the admissible 6-tuple (0, 4, 6, 10, 12, 16) and linear combinations of shifted GPY weights (e.g., P(u) = 1 + 5u gives M_6^{1D} = 188/93 > 2).",
+    "Reveals the sharp 1-D symmetric-truncation ceiling: single-monomial weights satisfy M_GPY(k, l) = 2k(2l+1)/((l+1)(k+2l+1)) < 4k/(k+1) < 4 (and general 1-D weights satisfy Soundararajan's Bessel ceiling 4k(k-1)/j_{k-2,1}^2 < 4), falling narrowly short of > 2 at theta = 1/2 (where 4 * (1/2) = 2) until Zhang (2014) pushed theta > 1/2 and Maynard (2015) replaced 1-D weights with multidimensional smooth weights."
+  ],
+  "digest_path": "docs/literature/digests/goldston-pintz-yildirim-2009-primes-tuples.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (DOI 10.4007/annals.2009.170.819 + arXiv:math/0508185 + B03/B04 barrier audit + verify_batch_6a.py exact Q GPY ratio, k=6 188/93 > 2, certified Bessel j_{3,1}/j_{4,1} bounds & H_6 admissibility)",
+    "summary": "现代有界素数间隙革命的开篇巨作，我们用精确有理数算术与带严格尾界的 Bessel 零点括界完整复证了 GPY 一维变分天花板 M_GPY < 4、k=6 线性组合突破 2（188/93 > 2）及 6-元组 (0,4,6,10,12,16) 可容许性；核心排雷警示在于 B03 非负性在固定单点二元哥猜上完全崩塌，且其一维筛权已被 Maynard (2015) 多维筛全面超越。",
+    "caveats": [
+      "面向二元哥猜的致命排雷（B03-gpy-symmetric-truncation & B04-eh-parity-shrink）：GPY 之所以能合法绕开奇偶壁垒检测 k-元组中的素数对，全赖滑动区间上的平方非负权重 (sum lambda)^2 >= 0；一旦试图将对称截断 Lambda = Lambda_R + rho 施于固定单点大偶数 N 的二元哥猜，反射余项 sum rho(n) rho(N-n) 失去非负性而完全失效。",
+      "k = 6 单幂打平 vs 线性组合严格胜出：在 Maynard 归一化下，k = 6 的单幂 GPY 权 (ell = 1) 恰好满足 M_GPY(6, 1) = 2（卡在 EH 阈值 2/theta = 2 上）；必须取两项及以上线性组合（如 P(u) = 1 + 5u 得 188/93 > 2，一维最优 Bessel 上限为 120/j_{4,1}^2 ~ 2.08395 > 2）方能严格超过 2 而导出 H_1 <= 16。",
+      "已被 Maynard (2015, maynard-2015-small-gaps-primes) 超越：一维 GPY 权重受困于严格上限 4（在 BV theta = 1/2 下差最后一丝无法导出有界间隙，且 k = 5 的全部一维最优值 80/j_{3,1}^2 ~ 1.9653 < 2 无法达到 12）；Maynard (2015) 引入多维权重突破上限 4，无条件即得 <= 600 且 EH 下推进至 <= 12。",
+      "非有效阈值：底层调用 Bombieri-Vinogradov 导致小间隙出现的起始位置非有效。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/math/0508185",
+        "notes": "arXiv 原生 LaTeX 源码（arXiv:math/0508185）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/math/0508185.pdf",
+        "notes": "arXiv 开放获取 PDF（arXiv:math/0508185）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4007/annals.2009.170.819",
+        "notes": "Annals of Mathematics (2) 170(2) (2009), 819-862 官方开放获取 DOI 页面。"
+      }
+    ],
+    "copyright_note": "开放获取期刊与 arXiv 预印本（arXiv:math/0508185, DOI: 10.4007/annals.2009.170.819）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、纸笔核查单与官方指针，不镜像 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2009-published",
+    "versions": [
+      {
+        "version": "2005-arxiv",
+        "date": "2005-08",
+        "note": "arXiv:math/0508185 preprint"
+      },
+      {
+        "version": "2009-published",
+        "date": "2009",
+        "note": "Annals of Mathematics (2) 170(2) (2009), 819-862"
+      }
+    ],
+    "superseded_by": [
+      "maynard-2015-small-gaps-primes"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "fiori-kadiri-swidinsky-2022-pnt-error",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Sharper bounds for the error term in the prime number theorem",
+  "title_alt": [
+    "素数定理误差项的更锐显式界（将 ψ(x) 界高效转化为 θ(x) 与 |π(x) - Li(x)| 显式界）"
+  ],
+  "authors": [
+    "Andrew Fiori",
+    "Habiba Kadiri",
+    "Joshua Swidinsky"
+  ],
+  "year": 2023,
+  "language": "en",
+  "venue": "Research in Number Theory 9(3), Art. 63 (2023) (arXiv:2206.12557)",
+  "identifiers": {
+    "doi": "10.1007/s40993-023-00454-w",
+    "arxiv_base": "2206.12557",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "computational-verification"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "zero-density-large-values",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "ChebyshevThetaKit",
+      "ExplicitApThetaTailBudgetKit"
+    ]
+  },
+  "one_line_takeaway": "FKS 显式 ψ(x) 论文的姊妹篇：给出 ψ → θ → π 的高效显式转换法，证得全区间 |π(x) - Li(x)| <= 9.2211 x sqrt(log x) exp(-0.8476 sqrt(log x)) (x >= 2) 及至 exp(1.8e9) 的最锐分段数值界；中小 x 仍须用分段表而非全局闭式。",
+  "key_results": [
+    "Provides sharp, systematic transfer theorems converting both asymptotic and explicit numeric bounds on psi(x) - x (from companion paper arXiv:2204.02588, JMAA 2023) into matching explicit bounds on theta(x) - x and pi(x) - Li(x).",
+    "Proves the global unconditional explicit bound |pi(x) - Li(x)| <= 9.2211 * x * sqrt(log x) * exp(-0.8476 * sqrt(log x)) for all x >= 2.",
+    "Establishes the sharpest unconditional numeric bounds for |pi(x) - Li(x)| and |theta(x) - x| over the vast range up to x <= exp(1.8 * 10^9) via refined partial summation and explicit prime-power corrections."
+  ],
+  "digest_path": "docs/literature/digests/fiori-kadiri-swidinsky-2022-pnt-error.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + Crossref DOI 10.1007/s40993-023-00454-w / arXiv:2206.12557 + Python exact pi(x) & Simpson Li(x) check on x in {2,10,100,1000,10000,100000} and crossover L_0=124.518074)",
+    "summary": "同行评审的前沿无条件显式 PNT 误差转换论文（Res. Number Theory 2023），我们在 Python 中用精确素数筛与高阶分段 Simpson 积分验证了 x in {2, 10, 10^2, 10^3, 10^4, 10^5} 均严格满足全局界；关键排雷在于全局闭式包络直至 log x_0 = 124.518074 (x_0 ~ 10^54.08) 才首次低于主项尺度 x/log x，中小 x 必须采用文内分段数值表。",
+    "caveats": [
+      "中小 x 区间全局闭式界远大于主项 Li(x) ~ x/log x：Python 实测表明 9.2211 * (log x)^(3/2) * exp(-0.8476 * sqrt(log x)) 直到 L_0 = log x_0 = 124.518074（即 x_0 ~ 10^54.08）才首次跌破 1；在 x <= 10^54 区间务必改用本文分段数值表（有效覆盖至 exp(1.8 * 10^9)）或 Büthe (2018) / BKLNW (2021) / Dusart (2010)，绝不可在中等 x 处套用全局闭式。",
+      "规范 ID 年份与正式发表年份差异：arXiv:2206.12557 初稿提交于 2022-06-25（规范队列 ID 保留 2022），正式刊发于 Research in Number Theory 9(3), Art. 63 (2023-09)，元数据 year 字段按正式出版年记为 2023。",
+      "与姊妹篇 arXiv:2204.02588 的依赖衔接：本文依赖姊妹篇 fiori-kadiri-swidinsky-2023-psi（JMAA 2023）的显式 ψ(x) 界及 Platt-Trudgian (2021) 的有限 RH 高度 H_0 = 3 * 10^12；形式化引用前应锁定正式期刊版常数表。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2206.12557",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2206.12557）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2206.12557.pdf",
+        "notes": "arXiv 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/s40993-023-00454-w",
+        "notes": "Research in Number Theory 9(3), Art. 63 (2023-09) 官方 DOI。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 Research in Number Theory 9(3), Art. 63, 2023）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "Res.NumberTheory.2023-arXiv:2206.12557",
+    "versions": [
+      {
+        "version": "arXiv:2206.12557",
+        "date": "2022-06-25",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "Res.NumberTheory.9.63",
+        "date": "2023-09",
+        "note": "Published in Research in Number Theory 9(3), Art. 63 (2023)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

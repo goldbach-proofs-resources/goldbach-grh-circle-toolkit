@@ -1,0 +1,19 @@
+{
+  "id": "DIGaussianFirstMomentKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "形式化 DI 印刷 p.260 在推导 (5.6)/(5.7) 时引用的高斯一阶矩恒等式 ∫_{-∞}^{∞} t e^{-(t/K)²} sin(2tξ) dt = √π K³ ξ e^{-(ξK)²}；原文注明 see [G-R], p. 214，故这是引用的外部公式，不是 DI 自己证明的命题。integral_mul_exp_neg_mul_sq_mul_sin 给出一般形式：对 0 < a，∫ x, x e^{-a x²} sin(ω x) = (ω/2a) √(π/a) e^{-ω²/(4a)}；integral_mul_exp_neg_sq_div_mul_sin 取 a = 1/K²、ω = 2ξ 得到印刷形式，其中 0 < K 是本模块自己的假设（印刷行未写 K 的正性）。证明先把 Mathlib 的 fourierIntegral_gaussian 取实部得到零阶矩 ∫ e^{-a x²} cos(ω x) = √(π/a) e^{-ω²/(4a)}（私有引理，不重复上游 DIHybridLargeSieveKit 的公开引理），再对 ω 用 hasDerivAt_integral_of_dominated_loc_of_deriv_le 求导，控制函数为 |x| e^{-a x²}（由 integrable_mul_exp_neg_mul_sq 给出）。本模块只 import Mathlib，不证 (5.5)、(5.6)、(5.7)，也不涉及虚数阶修正 Bessel 函数的围道积分 ∫_{-i}^{i} K_{2it}(xv) dv/v",
+  "path": "lean/GoldbachCircleToolkit/DIGaussianFirstMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIGaussianFirstMoment.integral_mul_exp_neg_mul_sq_mul_sin",
+    "GoldbachCircleToolkit.DIGaussianFirstMoment.integral_mul_exp_neg_sq_div_mul_sin"
+  ],
+  "references": [
+    "lean/Examples/DIGaussianFirstMomentKitDemo.lean",
+    "docs/attribution.d/DIGaussianFirstMomentKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIGaussianFirstMomentKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

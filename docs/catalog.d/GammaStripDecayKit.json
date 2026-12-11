@@ -1,0 +1,11 @@
+{
+  "id": "GammaStripDecayKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "复伽马函数沿竖条的显式衰减：有限乘积展开与对 Γ(σ)² 的比较",
+  "path": "lean/GoldbachCircleToolkit/GammaStripDecayKit.lean",
+  "import": "GoldbachCircleToolkit.GammaStripDecayKit",
+  "imports": ["Mathlib"],
+  "symbols": ["GammaSeq_normSq_eq", "normSq_Gamma_strip_eq", "normSq_Gamma_strip_le_gamma",
+              "tprod_stripFactor_one", "sq_Gamma_le_pi", "tprod_stripFactor_mono", "normSq_Gamma_strip_le"]
+}

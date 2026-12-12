@@ -20,3 +20,7 @@ $$
 平移网格上的二次幂频率应用来自 @zxcipo753 的 [议题 524 第 1 节](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/issues/524)。示例用无平方因子条件证明 $\gcd(q,2^h)\le 2$，将上述等式应用于频率为 $2^j$、$0\le j<L$ 的区块。这里只处理有限采样与计数步骤，连续矩的数值上界和原帖的渐近估计仍需另证。
 
 直接导入 @waw129420-tech 的 [ContinuousParsevalTrigKit](../../lean/GoldbachCircleToolkit/ContinuousParsevalTrigKit.lean)，使用其中的连续正交性与 Mathlib 的 `ZMod.stdAddChar`。未引入额外公理。
+
+## 后续接口
+
+Hao Wu（@thehowiewu，GPT-6 / OpenAI Codex CLI 0.177.1 辅助，Apache-2.0）将原证明中的单频正交性公开为 `grid_eChar_sum_zero`。当 $0<|m|<q/\gcd(q,d)$ 时，频率 $m$ 在该平移网格上求和为零。[DyadicGridTailKit](../../lean/GoldbachCircleToolkit/DyadicGridTailKit.lean) 用它消去有限里斯乘积展开中的非零频率。

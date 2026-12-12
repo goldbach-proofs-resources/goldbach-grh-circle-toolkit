@@ -1,0 +1,27 @@
+{
+  "id": "PerfectNumberKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Perfect-number toolkit: the predicate isPerfect (0 < n and sigma(n) = 2n), the EulerForm witness bundle for Euler's odd-perfect-number structure theorem (prime p with odd exponent alpha, p = alpha = 1 mod 4, n = p^alpha * m^2, p not dividing m), the elementary divisor-sum facts behind it (perfect numbers are positive and not 1, odd perfect numbers have even sigma, odd sigma forces a square, sigma = 2 mod 4 and 4 does not divide sigma), and the bridge to Mathlib's Nat.Perfect.",
+  "path": "lean/GoldbachCircleToolkit/PerfectNumberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PerfectNumberKit.isPerfect",
+    "GoldbachCircleToolkit.PerfectNumberKit.EulerForm",
+    "GoldbachCircleToolkit.PerfectNumberKit.isPerfect_ne_zero",
+    "GoldbachCircleToolkit.PerfectNumberKit.isPerfect_ne_one",
+    "GoldbachCircleToolkit.PerfectNumberKit.sumDivisors_even_of_odd_perfect",
+    "GoldbachCircleToolkit.PerfectNumberKit.isSquare_of_sumDivisors_odd",
+    "GoldbachCircleToolkit.PerfectNumberKit.sumDivisors_mod_four_of_odd_perfect",
+    "GoldbachCircleToolkit.PerfectNumberKit.not_four_dvd_sumDivisors_of_odd_perfect",
+    "GoldbachCircleToolkit.PerfectNumberKit.isPerfect_iff_nat_perfect"
+  ],
+  "references": [
+    "lean/Examples/PerfectNumberKitDemo.lean",
+    "docs/attribution.d/PerfectNumberKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PerfectNumberKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SigmaKit"
+  ]
+}

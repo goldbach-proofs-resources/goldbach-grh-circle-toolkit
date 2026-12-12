@@ -46,19 +46,51 @@ Declaration-by-declaration axiom audit performed locally on that build: `#print 
 
 ## Relation to nearest kits
 
+### Per-character input already on `main`: `nonprincipal_line_lower`
+
+`lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean:320-322` states, for a **fixed**
+non-principal character `χ` mod `q` and `1 ≤ σ`, `0 ≤ T`:
+
+    ∃ c > 0, ∀ t : ℝ, |t| ≤ T → c ≤ ‖DirichletCharacter.LFunction χ ((σ : ℂ) + (t : ℂ) * I)‖
+
+Its constant is the minimum of `‖χ.LFunction ·‖` over the compact segment `Set.Icc (-T) T`
+(`:329-334`), and `χ` is fixed by the statement, so the constant is allowed to depend on `χ` (and
+on `q`). Specialising `σ = 1`, `T = 0` turns the conclusion into `c ≤ ‖χ.LFunction 1‖` — because
+`((1 : ℝ) : ℂ) + (0 : ℂ) * Complex.I = 1`, and `|t| ≤ 0` forces `t = 0`. In that precise sense the
+**per-character content of the present kit at `s = 1` is already available on `main`**, and the
+analytic input is the same on both sides: non-vanishing at `s = 1`
+(`Mathlib/NumberTheory/LSeries/Nonvanishing.lean:412`). This module claims no new analytic input.
+
+### What the present kit adds: the quantifier order
+
+- `exists_pos_le_norm_LFunction_one` (`LFunctionOneUniformLowerKit.lean:38-39`) moves `∀ χ` inside
+  the existential: one `c` for **all** non-principal `χ` mod `q`. Instantiating `:320` produces a
+  possibly different `c_χ` for each character, so this declaration is not an instance of that
+  theorem; it needs a finite minimum over `DirichletCharacter ℂ q` (`Finset.exists_min_image`,
+  `:42-48`), plus separate handling of the empty case `q = 1`, where no non-principal character
+  exists and `c = 1` is returned (`:49-50`).
+- `exists_uniform_lower_bound` (`:87-89`) then takes a second finite minimum, over the moduli
+  `q ≤ N` (`:95-110`), giving one `c` for the whole finite family
+  `{(q, χ) : q ≤ N, χ ≠ 1}`; `N = 0` is vacuous (`:91-93`). This is the point of the kit: a
+  circle-method argument that ranges over finitely many moduli needs a constant that does not move
+  with them. The only `∃ c > 0, ∀ …` lower-bound declarations in `lean/GoldbachCircleToolkit/` are
+  `:322`, `:342` and `:372` of the same file, and all three fix one character, so there is no
+  existing declaration to specialise for the cross-modulus form.
+
+Honest limit: this is a packaging theorem. The mathematical content is non-vanishing at `s = 1`
+plus two finite minima; the contribution is the uniform quantifier form (including the degenerate
+`q = 1` and `N = 0` cases), not a new estimate.
+
+### Other neighbours
+
 - `DirichletLRightHalfPlaneKit.lean:417 real_character_LFunction_pos_of_one_le` gives pointwise
   positivity of `LFunction χ σ` for a single real character at each `σ ≥ 1`. The present kit
   quantifies over all non-principal characters of all moduli `q ≤ N` at once, produces one constant,
   and needs no real-character hypothesis.
-- `DirichletLRightHalfPlaneKit.lean:320 nonprincipal_line_lower` bounds one character on a vertical
-  segment `|t| ≤ T`, with a constant that depends on the character and on `T`. The present kit is
-  uniform both in the character and in the modulus, but only at the single point `s = 1`.
 - `DirichletLRealNonvanishingKit.lean` treats non-vanishing for the concrete conductors 4, 7, 8 and
   16 (`LFunction_ne_zero_mod8_even` at line 520, `no_real_zero_for_real_primitive_mod_4_7_8_16` at
   line 579). The present kit is not a non-vanishing statement for specific conductors but a
   cross-modulus quantitative bound, and it covers complex characters as well.
-
-The distinguishing feature is therefore uniformity across moduli, not pointwise non-vanishing.
 
 ## Reusable declarations
 

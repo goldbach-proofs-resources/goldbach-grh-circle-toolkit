@@ -1,7 +1,10 @@
 # Attribution Shard: `SumBiUnionBoundKit`
 
 - **Component paths**: `lean/GoldbachCircleToolkit/SumBiUnionBoundKit.lean` and
-  `lean/Examples/SumBiUnionBoundKitDemo.lean`, with the axiom audit in `AxiomAudit.lean`.
+  `lean/Examples/SumBiUnionBoundKitDemo.lean`, together with a declaration-by-declaration axiom
+  audit performed locally on that build (standard axioms `[propext, Classical.choice,
+  Quot.sound]` only). The audit script is a local artifact and is deliberately not part of this
+  shard.
 - **Nature and licence**: an independently written pure-Mathlib Lean 4.36.0 module, released under
   Apache-2.0, with Mathlib as its only dependency. Independently authored by @Dr-HeartBeat.
 - **Content**: one-line summary: the sum over a `Finset.biUnion` is bounded by the sum of the

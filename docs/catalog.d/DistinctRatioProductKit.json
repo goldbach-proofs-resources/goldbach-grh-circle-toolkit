@@ -1,0 +1,19 @@
+{
+  "id": "DistinctRatioProductKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Sharp card + 1 bound for the distinct-ratio product over finsets of integers at least m: for 2 <= m and all p in S at least m, the product of p/(p-1) over S is at most (m + card - 1)/(m - 1); no primality or analytic input is used, only induction on the maximum element.",
+  "path": "lean/GoldbachCircleToolkit/DistinctRatioProductKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DistinctRatioProduct.div_sub_one_antitone",
+    "GoldbachCircleToolkit.DistinctRatioProduct.prod_div_sub_one_le",
+    "GoldbachCircleToolkit.DistinctRatioProduct.prod_div_sub_one_le_card_add_one"
+  ],
+  "references": [
+    "docs/attribution.d/DistinctRatioProductKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DistinctRatioProductKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

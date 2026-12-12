@@ -1,0 +1,29 @@
+{
+  "id": "ApPsiProductBoxCertKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "纯 Mathlib 等差数列切比雪夫函数 ψ(x; q, a) 有限区间平方根误差界内核认证引擎：提供二进制区间乘积盒 ProductBox、任意有理半径 scaledRadius/10^10 的双端点窗口判据、自适应步长网格检验器及经证明的分段素数幂筛表（改编并一般化自 fchvvjchvccj-cmyk/-goldbach-ap-prime-error-bounds）",
+  "path": "lean/GoldbachCircleToolkit/ApPsiProductBoxCertKit.lean",
+  "import": "GoldbachCircleToolkit.ApPsiProductBoxCertKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.factor_eq",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.log_factor",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.ProductBox.contains_mul",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.ProductBox.log_bounds",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.log_classProduct",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.ProductBox.bound_between",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.ProductBox.bound_inside",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.checkClass_sound",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.checkModulus_sound",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.checkGridClass_sound",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.checkGridModulus_sound",
+    "GoldbachCircleToolkit.ApPsiProductBoxCert.weightFromBlock_eq"
+  ],
+  "references": [
+    "lean/Examples/ApPsiProductBoxCertKitDemo.lean",
+    "docs/attribution.d/ApPsiProductBoxCertKit.md"
+  ]
+}

@@ -6,7 +6,7 @@ triple_mean_square bounds the centered multiplicative triple convolution over al
 Original contribution by AstrumNya.
 -/
 import Mathlib
-import GoldbachCircleToolkit.CharacterSynthesisEnergyKit
+import GoldbachCircleToolkit.FiberGaussCircleKit
 
 open Finset
 
@@ -22,8 +22,8 @@ abbrev CharactersAt (q : ℕ) := DirichletCharacter ℂ q
 def coefficient (f : UnitsAt q → ℂ) (χ : CharactersAt q) : ℂ :=
   ∑ u : UnitsAt q, f u * χ ((u⁻¹ : UnitsAt q) : ZMod q)
 
-abbrev moment (a : UnitsAt q → ℂ) (χ : CharactersAt q) : ℂ :=
-  CharacterEnergy.coeff a χ
+def moment (a : UnitsAt q → ℂ) (χ : CharactersAt q) : ℂ :=
+  ∑ u : UnitsAt q, a u * χ (u : ZMod q)
 
 private theorem unit_orthogonality (u v : UnitsAt q) :
     (∑ χ : CharactersAt q, χ ((u⁻¹ : UnitsAt q) : ZMod q) * χ (v : ZMod q)) =
@@ -57,7 +57,7 @@ theorem triple_projection (f a b c : UnitsAt q → ℂ) :
   calc
     _ = ∑ χ : CharactersAt q, ∑ w : UnitsAt q, ∑ v : UnitsAt q, ∑ u : UnitsAt q,
         a u * b v * c w * (coefficient f χ * χ ((u * v * w : UnitsAt q) : ZMod q)) := by
-      simp only [moment, CharacterEnergy.coeff, Finset.sum_mul, Finset.mul_sum]
+      simp only [moment, Finset.sum_mul, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro χ _
       apply Finset.sum_congr rfl
@@ -132,7 +132,15 @@ theorem averaged_nonprincipal_bound (f : UnitsAt q → ℂ) (hf : ∀ u, ‖f u�
   change (∑ u : UnitsAt q, ‖(∑ χ : CharactersAt q, G χ * χ (u : ZMod q)) /
     (q.totient : ℂ)‖ ^ 2) ≤ _
   simp only [norm_div, Complex.norm_natCast, div_pow, ← Finset.sum_div]
-  rw [CharacterEnergy.synthesis_energy univ G]
+  have hnorm (u : UnitsAt q) :
+      ‖∑ χ : CharactersAt q, G χ * χ (u : ZMod q)‖ =
+        ‖∑ χ : CharactersAt q, star (χ (u : ZMod q)) * star (G χ)‖ := by
+    rw [← norm_star (∑ χ : CharactersAt q, G χ * χ (u : ZMod q))]
+    simp only [star_sum, star_mul]
+  have energy := dirichletChar_dual_plancherel (fun χ : CharactersAt q => star (G χ))
+  simp only [norm_star] at energy
+  simp_rw [hnorm]
+  rw [energy]
   rw [div_le_iff₀ (pow_pos ht _)]
   calc
     _ ≤ (q.totient : ℝ) * (E ^ 2 * ((q.totient : ℝ) * q.totient)) := by gcongr

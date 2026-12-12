@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-erdos-reciprocal-quasipoly-ap",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Quasipolynomial Bounds for Arithmetic Progressions",
+  "title_alt": [
+    "等差数列拟多项式密度上界与 Erdős 倒数和猜想"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math@0a7d702ba75d, Apache-2.0, 2026-09-23; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "PrimeReciprocalBoundsKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release（Family 159）宣称对任意固定 k >= 3 建立无 k 项等差数列子集的拟多项式上界 r_k(N) <= C_k N exp(-c_k (log N)^{eps_k}) 并证毕 Erdős 倒数和猜想，但 lean/docs/159.md 明确声明 Lean Comparator 仅覆盖定性的倒数和推论、不含定量 r_k(N) 上界。",
+  "key_results": [
+    "Paper quantitative claim: for every fixed k >= 3, the maximum size r_k(N) of a subset of {1, ..., N} containing no nonconstant k-term arithmetic progression satisfies r_k(N) <= C_k * N * exp(-c_k * (log N)^(eps_k)) with positive constants C_k, c_k, eps_k depending only on k.",
+    "Resolves Erdős's reciprocal-sum conjecture: every set of positive integers with divergent reciprocal sum contains nonconstant arithmetic progressions of every finite length with positive common difference (Comparator theorem OAI.Erdos3.manuscriptReciprocalProgressionTheorem).",
+    "Explicit formalization boundary (lean/docs/159.md): ComparatorChallenges/ErdosReciprocal.{lean,json} targeting OAI.Combinatorics.Progressions.Main (Lean v4.34.1, permitted_axioms [propext, Quot.sound, Classical.choice], enable_nanoda: false, not in lean/formalization.yaml) covers only the qualitative reciprocal-sum consequence; the quantitative r_k(N) upper bound is explicitly outside the Comparator statement."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-erdos-reciprocal-quasipoly-ap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-b-metadata-audit (Antigravity; openai/math@0a7d702ba75d README, CONTENTS.md, lean/docs/159.md & ComparatorChallenges/ErdosReciprocal.json audit; pen-and-paper proof re-derivation, Python script, and local Lean compilation skipped per user instruction)",
+    "summary": "已核对 openai/math@0a7d702ba75d 中 Family 159 的 README、目录摘要、lean/docs/159.md 与 ErdosReciprocal.json，明确记录定量 r_k(N) 界位于 Comparator 形式化范围之外；直接衔接本仓 B12-green-tao-and-moments 屏障分析，但未经同行评审、未列入 formalization.yaml、关闭 nanoda 且未做纸笔重证与本地编译。",
+    "caveats": [
+      "按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/159.md 形式化边界与 Comparator JSON 配置，未在本地编译外部 Lean v4.34.1 源码，亦未审阅 paper.pdf 与推理轨迹全文。",
+      "严格形式化范围缩窄：lean/docs/159.md 明确声明论文的核心定量上界 r_k(N) <= C_k N exp(-c_k (log N)^{eps_k}) 不在 ComparatorChallenges/ErdosReciprocal.lean（OAI.Erdos3.manuscriptReciprocalProgressionTheorem）陈述之内，仅形式化了定性的倒数和发散推论。",
+      "未经同行评审的 AI 数学发布，未列入 lean/formalization.yaml（全仓 review.status 为 unchecked），ErdosReciprocal.json 设置 enable_nanoda: false；且即便定量 Szemerédi 界与 Erdős 倒数和猜想成立，仍属有限复杂度线性型范畴，无法突破二元哥德巴赫猜想的无穷复杂度与单点例外集屏障（B12-green-tao-and-moments）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "OpenAI Math Release Family 159 原始预印本 PDF（2026-09-23，Apache-2.0）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/reasoning_traces/quasipolynomial-arithmetic-progressions.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "配套公开推理轨迹 PDF（reasoning_traces/quasipolynomial-arithmetic-progressions.pdf）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/159.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 159 Lean 4 形式化范围说明文档（明示定量 r_k(N) 界在范围外）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ErdosReciprocal.lean",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 挑战陈述文件（ErdosReciprocal.lean）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ErdosReciprocal.json",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 配置文件（OAI.Erdos3.manuscriptReciprocalProgressionTheorem、enable_nanoda: false）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（openai/math）；本子系统坚持严格非营利学术定位，遵循 MIT/Apache-2.0 兼容边界与 CONTRIBUTING.md §7，不镜像任何第三方 PDF 或 .lean 源码，仅保存锁定提交 URL 与独立审计摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "2026-09-23 preprint (commit:0a7d702ba75db81ba09de7600adeefcd637588c1)",
+        "date": "2026-09-23",
+        "note": "OpenAI Math Release Family 159 preprint, reasoning trace, and Lean v4.34.1 reciprocal-sum formalization snapshot"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-adelic-tensor-comparison",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Adelic comparison for tensors and Hodge filtrations",
+  "title_alt": [
+    "张量与 Hodge 滤过的 Adelic 比较定理"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (openai/math, Family 382-2, December 11/12, 2026 release, pinned commit 0a7d702ba75db81ba09de7600adeefcd637588c1, Apache-2.0; 218 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "bilinear-type-ii",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": null,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI 2026-12-12 批次的核心共享枢纽（218 页未审预印本，无 Lean Comparator 覆盖）：以 Theorem A.1(1)–(3) 将数域乘积公式推广至全位张量度量并建立 Hodge 滤过算术输运，直接驱动 ERH、abc 与 Vojta 预印本。",
+  "key_results": [
+    "Theorem A.1 (thm:Aprices, Section A1): Over any totally imaginary number field K, constructs a geometric tensor functional H and, for each lambda > 0 and place v, a translation-invariant Borel probability distribution of local functionals P_v obeying P_v(T) <= H(T) + lambda log F_v(T) and sum_v n_v (E P_v(T) - H(T)) >= 0, bounding the weighted expected local comparison gaps by lambda h(T).",
+    "Direct-sum soft_w rule in Theorem A.1(1)–(2): H combines direct sums on S by soft_{W(S)}, while P_v uses soft_{W(S) + lambda/2} at archimedean places (reflecting the Euclidean norm sqrt(q) of D_S(q)) and soft_{W(S)} at finite places; for scalars c != 0 this reduces exactly to the product formula sum_v n_v log |c|_v = 0.",
+    "Theorem C (thm:C-transport) & Theorem H (thm:transport): Constructs a metric on tensor presentations and proves arithmetic transport for polarized integral variations of Hodge structure of weight zero on punctured lines along a nonprincipal ultrafilter.",
+    "Direct logical dependency of openai-2026-erh-dedekind-zeta (invoking Section A1, Theorem A.1(1)–(3) and Sections B7–B8), as well as companion preprints on abc, Vojta/strong Bombieri–Lang, and period monodromy."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-adelic-tensor-comparison.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave7a-openai-audit (Antigravity + pinned commit 0a7d702ba75d LaTeX inspection + verify_batch_7a_openai_erh.py)",
+    "summary": "基于原生 LaTeX 源码（16,844 行）审读了导论、Section A（含 Theorem A.1 完整表述与 Blocked comparison 构造）及 Theorem C/H 输运结论，并以 Python 独立验证了 Q 与 Q(i) 上的乘积公式特化、Weil 高度非负与尺度不变性、diag(1,p^m) 局部缺口单调性及 soft_w 组合子性质；但属未经同行评审的超长 AI 预印本，无 Lean Comparator 直接覆盖，且上游强依赖 382-1。",
+    "caveats": [
+      "原始 AI 生成预印本（218 页，标注日期 December 9, 2026，随 2026-12-12 仓库发布），未经任何同行评审。",
+      "据仓库 lean/docs/382.md，本文的张量 adelic 比较与 Hodge 滤过输运定理并未被 Lean Comparator 挑战直接覆盖；且 PR #8 声明 Lean 与 Comparator 均未运行、formalization.yaml 标为 unchecked。",
+      "核心证明（Section A）直接依赖未同行评审的同源预印本 Arithmetic tensor geometry（382-1，明确引用其 Theorems 8.1, 16.4, 3.4, 4.2、Proposition 3.1/3.3 与 §5.1）以及 2026-11-24 的 Euclidean geometry in the asymptotic spectrum of tensors。",
+      "Theorem H (thm:transport) 沿固定非主超滤子取极限且依赖 Section H1 的技术高度与打包假设；跨论文对照须注意本文采用自然对数（base e）而 382-1 Parts I–III 采用 base 2。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Apache-2.0；382-2 原生 LaTeX 源码（16,844 行，218 页 PDF 源文件）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "官方编译 PDF（218 pp.）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（OpenAI）；本子系统坚持严格非营利公益学术定位，不镜像任何第三方 PDF/TeX 原文，仅存独立元数据索引、审慎摘要与可复现 Python 数值核查脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Initial OpenAI Math Release preprint (382-2, December 9/11, 2026 edition; 218 pp., no Lean Comparator coverage)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

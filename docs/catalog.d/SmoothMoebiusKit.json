@@ -1,0 +1,30 @@
+{
+  "id": "SmoothMoebiusKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Count smooth numbers by a finite Möbius sum over rough divisors. Bound the rounding error on each side by the number of rough nondivisors of Y with the corresponding Möbius sign.",
+  "path": "lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SmoothMoebius.roughWeight",
+    "GoldbachCircleToolkit.SmoothMoebius.roughWeight_pos",
+    "GoldbachCircleToolkit.SmoothMoebius.roughWeight_minFac",
+    "GoldbachCircleToolkit.SmoothMoebius.roughWeight_mult",
+    "GoldbachCircleToolkit.SmoothMoebius.rough_divisor_sum",
+    "GoldbachCircleToolkit.SmoothMoebius.smooth_count",
+    "GoldbachCircleToolkit.SmoothMoebius.floor_error",
+    "GoldbachCircleToolkit.SmoothMoebius.smooth_error",
+    "GoldbachCircleToolkit.SmoothMoebius.rough_reciprocal_lower"
+  ],
+  "references": [
+    "lean/Examples/SmoothMoebiusKitDemo.lean",
+    "docs/attribution.d/SmoothMoebiusKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothMoebiusKit",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

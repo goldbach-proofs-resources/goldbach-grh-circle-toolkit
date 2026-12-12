@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026 qdvtn. All rights reserved.
+Copyright (c) 2026 vege114514. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
-Examples of modulus-divisibility comparison and upper error transfer.
+Examples of modulus-divisibility comparison, upper error transfer, and odd-character moments.
 -/
 import GoldbachCircleToolkit.DirichletMomentParityReductionKit
 
@@ -30,5 +31,14 @@ theorem noncoprimeResidueDemo {x B : ℝ}
     (h : psiAP 9 3 x - x / (9 : ℕ).totient ≤ B) :
     psiAP 18 3 x - x / (18 : ℕ).totient ≤ B := by
   exact psiAP_two_mul_error_upper_of_odd (by decide : Odd 9) h
+
+/-- A reflection-invariant second weight annihilates the odd cross moment of any first weight. -/
+theorem evenWeightCrossMomentDemo {N : ℕ} [NeZero N] (f g : (ZMod N)ˣ → ℂ)
+    (hg : ∀ u, g (-u) = g u) :
+    (∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ N => χ (-1) = -1),
+      (∑ u, f u * χ (u : ZMod N)) * (∑ v, g v * star (χ (v : ZMod N)))) = 0 := by
+  have h := oddChar_crossMoment f g
+  simp only [hg, sub_self, mul_zero, Finset.sum_const_zero] at h
+  exact (mul_eq_zero.mp h).resolve_left (by norm_num)
 
 end GoldbachCircleToolkit.DirichletMomentParityReductionKitExamples

@@ -2,7 +2,7 @@
   "id": "NormalisedExpKit",
   "kind": "lean",
   "stage": "assemble",
-  "summary": "The normalised exponential e x = exp (2 pi i x): group law, unit circle, integer periodicity, conjugation, the bridge to ZMod.stdAddChar, and the geometric-series (Dirichlet-kernel) bounds",
+  "summary": "The normalised exponential e x = exp (2 pi i x): group law, unit circle, integer periodicity, conjugation, the bridge to ZMod.stdAddChar with residue reduction and CRT pairing, the geometric-series (Dirichlet-kernel) bounds, and the chord distance to 1 with its Lipschitz upper bound and Jordan-type lower bounds",
   "path": "lean/GoldbachCircleToolkit/NormalisedExpKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.NormalisedExp.e",
@@ -21,10 +21,23 @@
     "GoldbachCircleToolkit.NormalisedExp.norm_e",
     "GoldbachCircleToolkit.NormalisedExp.eDiv",
     "GoldbachCircleToolkit.NormalisedExp.eDiv_eq_stdAddChar",
+    "GoldbachCircleToolkit.NormalisedExp.eDiv_modulus",
+    "GoldbachCircleToolkit.NormalisedExp.eDiv_pair",
     "GoldbachCircleToolkit.NormalisedExp.sum_e_le_card",
     "GoldbachCircleToolkit.NormalisedExp.sum_e_mul_sub",
     "GoldbachCircleToolkit.NormalisedExp.sum_e_mul_norm_le_two",
-    "GoldbachCircleToolkit.NormalisedExp.sum_e_le_min"
+    "GoldbachCircleToolkit.NormalisedExp.sum_e_le_min",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one_le",
+    "GoldbachCircleToolkit.NormalisedExp.sin_pi_mul_ge_two_mul",
+    "GoldbachCircleToolkit.NormalisedExp.sin_pi_mul_lower",
+    "GoldbachCircleToolkit.NormalisedExp.sin_pi_mul_lower_on_middle",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one_ge_of_le_half",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one_ge",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one_ge_period",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e_sub_one_ge_round",
+    "GoldbachCircleToolkit.NormalisedExp.abs_sin_pi_mul_fract",
+    "GoldbachCircleToolkit.NormalisedExp.stdAddChar_sub_one_lower"
   ],
   "import": "GoldbachCircleToolkit.NormalisedExpKit",
   "imports": [

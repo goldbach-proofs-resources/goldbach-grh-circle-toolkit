@@ -58,10 +58,20 @@ and destroy the constant `N + 2 * K * L ^ 2`).  The final estimate is arranged
 multiplicatively (left-hand side `N * card`) so that no division has to be
 eliminated anywhere.
 
-Only the two aggregation theorems need decidable equality on `α`, and only
-because they form a `Finset.biUnion` over the defects; all other statements are
-stated for a bare `α`.  The pair sets below are `Finset.filter`s whose predicate
-is decidable from the order and equality on `ℤ` alone.
+The four theorems inside `section Aggregation` -- `window_defect_bound`,
+`windowPairs_eq_biUnion`, `window_count_bound_of_mul_rigidity` and
+`window_count_bound_of_linear_rigidity` -- need decidable equality on `α`, and
+only because they form a `Finset.biUnion` over the defects; every other statement
+is stated for a bare `α`.  The pair sets below are `Finset.filter`s whose
+predicate is decidable from the order and equality on `ℤ` alone.
+
+The constant `8` in `window_count_bound_of_linear_rigidity` is not arbitrary: it
+is the short-window rigidity constant, coming from the estimate
+`|N * (sum x - sum y)| <= 8 * L ^ 2` for two triples in `[N, N + L]` whose cubic
+values agree, as formalized in `ShortWindowCollisionRigidityKit`.  The generic
+`K` version `window_count_bound_of_mul_rigidity` exists so that a caller with a
+different rigidity constant can still feed it in; `K = 8` is the specialization
+that the cubic window produces.
 -/
 
 namespace GoldbachCircleToolkit.WindowDefectAggregation

@@ -19,7 +19,10 @@ Then the square of the total number of points is at most `#layers * Ssup` times 
 `layer_reduction` restates this in counting form with an explicit energy upper bound
 `Jb`, and `layer_reduction_clean` is the sharpest form: both the layer family and
 the value family are taken as images of `univ`, so no index-cardinality factor appears
-in the conclusion and no nonemptiness hypothesis is needed.
+in the conclusion and no nonemptiness hypothesis is needed.  Its conclusion carries the
+factor `Ssup - 1` rather than `Ssup`: the counted set already demands `G p.1 != G p.2`,
+so the diagonal of every layer is excluded, and a layer carrying `k` distinct second
+weights contributes `T_w^2 - J_w <= (k - 1) * J_w` instead of `k * J_w`.
 
 ## Proof shape
 
@@ -32,8 +35,13 @@ of at most `Ssup` values, so `#A <= #layers * Ssup`.
 The factor `#layers` is an honest feature of the argument, not a defect: the
 Cauchy--Schwarz step yields the squared bound `N^2 <= #layers * Ssup * J`, and in any
 reduction where the layer family is fixed that factor is absorbed into the constant.
-`layer_reduction` makes this explicit, and turns the squared bound into a counting
-bound using `N <= N^2` for `N >= 1`.
+
+`layer_reduction` turns that squared bound into the counting bound
+`N <= sqrt(#layers * Ssup * Jb)` by `Real.le_sqrt_of_sq_le`.  This is strictly stronger
+than the linear consequence `N <= #layers * Ssup * Jb`, and the linear consequence is in
+fact vacuous: every fibre multiplicity `r` is a natural number, so `r <= r^2`, and
+summing gives `N = sum r <= sum r^2 = J <= Jb` with no Cauchy--Schwarz step at all.
+Taking the square root is what makes the argument do work.
 
 ## Why it is reusable
 

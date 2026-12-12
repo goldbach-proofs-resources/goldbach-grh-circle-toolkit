@@ -74,4 +74,26 @@ uses a different mechanism: **explicit triples built from a taxicab identity**, 
 an exact collision for `Theta(M)` distinct defects. The two constructions do not
 overlap and neither implies the other.
 
+## Relation to `QuarticSquareMod12Kit`
+
+`QuarticSquareMod12Kit`, an earlier contribution to this repository, contains
+`rpow_eighth_lt_iff_ne_zero` with hypothesis `M < 12 ^ 8` and `12 | h`. That lemma
+carries the **same `M < 12 ^ 8` threshold** as the quartic large-defect statement here
+and should be reused for the quartic large-defect step rather than reproved.
+
+For the record: `QuarticSquareMod12Kit` does **not** contain the `2 4 7 / 3 6 6`
+collision family. Its content is the congruence `z ^ 4 = z ^ 2 (mod 12)` and the
+resulting threshold lemma. The collision family lives here.
+
+The small helper `lt_rpow_eighth` in this kit overlaps that threshold lemma; a later
+revision should call `rpow_eighth_lt_iff_ne_zero` instead, and the two should not
+diverge.
+
+## Provenance
+
+The statements and proofs here were developed in the contributors' private workspace
+before extraction into this kit; only the module header, namespace and section titles
+are new. The extraction was checked line by line: the retained region (209 non-comment
+lines) is byte-identical to the original.
+
 Apache-2.0. Prepared using DeepSeek. Contributed via the `goldbach.tech` research desk.

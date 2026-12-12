@@ -39,13 +39,14 @@ in `f = a * exp J` constant, and a disk supplies both for free.
 
 Independently authored by @Dr-HeartBeat; Apache-2.0; Mathlib only.
 
-This kit was written from scratch for this repository. No declaration, statement, or proof was
-copied from another file in the repository, and no proof body was transported from the upstream
-formalizations that motivate the statement. The mathematical route (differentiate the logarithm,
-integrate, and pin the additive constant at the centre) is the classical one, and the Lean
-architecture follows Mathlib's own devices: `DifferentiableOn.isExactOn_ball` for the primitive and
-`logDeriv_eqOn_iff` for the constant factor. Neither device is applied elsewhere in this repository
-to this statement.
+This kit was independently authored in this repository, and no proof body was transported from the
+upstream formalizations that motivate the statement. The mathematical route (differentiate the
+logarithm, integrate, and pin the additive constant at the centre) is the classical one, and the
+Lean architecture follows Mathlib's own devices: `DifferentiableOn.isExactOn_ball` for the primitive
+and `logDeriv_eqOn_iff` for the constant factor. The neighbouring `exists_holo_log_on_ball`
+(`lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean:381-387`) reaches the normalized form through a
+`cauchyPowerSeries` primitive on a strictly smaller disk `R' < R`, whereas this kit integrates
+`logDeriv f` on the original disk; the exact overlap is recorded under Relation to nearest kits.
 
 A declaration-by-declaration axiom audit performed locally on that build found every public
 declaration below to depend on exactly `[propext, Classical.choice, Quot.sound]`.
@@ -129,27 +130,37 @@ used for the build (Lean 4.36.0).
 
 ## Relation to nearest kits
 
-The nearest neighbour is the consumer of this statement in this repository,
-`lean/GoldbachCircleToolkit/AnalyticDiskDivisorLogDerivKit.lean:520`, theorem
-`logDeriv_exp_disk_bound`. It takes the identity `Complex.exp (L z) = g z` on a closed disk as the
-hypothesis `hexp`, and derives a bound for the logarithmic derivative; it never constructs `L`. The
-present kit is the producer of exactly that hypothesis, and it supplies it in the stronger
-normalized form (`exp (J z) = f z / f c`, with `J c = 0` and the real part of `J` identified with
-`Real.log ‖f z‖ - Real.log ‖f c‖`), so a consumer can read off the growth of the logarithm instead
-of reconstructing it.
-
-* **Domain.** A disk `Metric.ball c R` with `0 < R`. The state of the art in Mathlib is
-  `Complex.exists_continuousOn_eqOn_exp_comp` (`Mathlib/Analysis/Complex/BranchLogRoot.lean:39`),
-  which gives a continuous logarithm on any open simply connected set; it is not used here, because
-  upgrading continuity to analyticity for a function whose exponential is holomorphic is a separate
-  argument that Mathlib does not currently provide, whereas the disk needs no such upgrade.
-* **Conclusion.** An analytic logarithm, together with its derivative and the real part of its
-  normalized form. The continuous version above concludes only `ContinuousOn g U` and
-  `EqOn (exp ∘ g) f U`.
-
-The two are complementary rather than overlapping: this kit trades generality of the domain for
-analyticity and for the two normalized forms that the estimates want, while the Mathlib statement
-trades analyticity for arbitrary simply connected domains.
+The nearest declaration in this repository is `exists_holo_log_on_ball` at
+`lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean:381-387`: from `0 < R'`, `R' < R`,
+`DifferentiableOn ℂ F (Metric.ball c R)` and `∀ z ∈ Metric.ball c R, F z ≠ 0` it returns `g` with
+`g c = 0`, `∀ z ∈ Metric.ball c R', HasDerivAt g (deriv F z / F z) z` and
+`∀ z ∈ Metric.ball c R', F z = F c * Complex.exp (g z)`. Main therefore already has the normalized
+logarithmic representation, but only on a strictly smaller disk `Metric.ball c R'` with `R' < R`,
+and it asserts nothing about `g` besides that derivative and the exponential identity. This kit
+proves the same representation without the radius loss: `exists_normalizedLog_on_ball` at
+`lean/GoldbachCircleToolkit/AnalyticLogOnBallKit.lean:82-87` keeps `J c = 0`,
+`∀ z ∈ Metric.ball c R, HasDerivAt J (logDeriv f z) z` and
+`∀ z ∈ Metric.ball c R, Complex.exp (J z) = f z / f c` on the very disk where `f` is assumed
+analytic. It adds three things beyond that: `AnalyticOnNhd ℂ J (Metric.ball c R)` instead of a bare
+derivative identity, the real-part identity
+`∀ z ∈ Metric.ball c R, (J z).re = Real.log ‖f z‖ - Real.log ‖f c‖`, and the un-normalized form
+`∀ z ∈ Metric.ball c R, Complex.exp (g z) = f z` of `exists_analyticLog_on_ball` at `:104-107`,
+which `:381-387` does not state; the regularity hypothesis is restated as
+`AnalyticOnNhd ℂ f (Metric.ball c R)`, the same condition as `DifferentiableOn` on an open ball. The
+overlap is exactly the normalized identity `F z = F c * Complex.exp (g z)` with `g c = 0` and
+`g' = F'/F`, and it is not a duplication because that identity holds here on the whole
+`Metric.ball c R`: the existing consumer `norm_logDeriv_le_of_ball` at
+`RieszLinnikGRHKit.lean:496-501` has to instantiate `:381-387` at `R = 11 / 8`, `R' = 43 / 32` and
+gets its bound only on `Metric.closedBall c (5 / 4)`, so the `R' < R` gap is load-bearing in the
+current development rather than cosmetic. The same holds for the other consumer,
+`logDeriv_exp_disk_bound` at
+`lean/GoldbachCircleToolkit/AnalyticDiskDivisorLogDerivKit.lean:520-526`, which assumes
+`hexp : ∀ z ∈ Metric.closedBall c R, Complex.exp (L z) = g z` and never constructs `L`;
+`exists_analyticLog_on_ball` is the form that supplies that missing logarithm for a zero-free
+analytic `g`. Mathlib's nearest statement is `Complex.exists_continuousOn_eqOn_exp_comp` at
+`Mathlib/Analysis/Complex/BranchLogRoot.lean:39`, which gives a merely continuous logarithm on any
+open simply connected set, so this kit trades generality of the domain for analyticity on a disk and
+for the two normalized forms that the estimates use.
 
 ## Reusable declarations
 

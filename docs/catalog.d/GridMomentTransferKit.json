@@ -1,0 +1,17 @@
+{
+  "id": "GridMomentTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "整数频率直径至多 D 的有限指数和，在 kD < q / gcd(q,d) 时，步长 d/q 的任意平移网格上 2k 次矩与圆周积分精确相等，并给出达到或超过阈值的剩余类数上界。",
+  "path": "lean/GoldbachCircleToolkit/GridMomentTransferKit.lean",
+  "import": "GoldbachCircleToolkit.GridMomentTransferKit",
+  "imports": ["GoldbachCircleToolkit.ContinuousParsevalTrigKit"],
+  "symbols": [
+    "GoldbachCircleToolkit.GridMomentTransfer.grid_even_moment_eq_integral",
+    "GoldbachCircleToolkit.GridMomentTransfer.card_large_grid_mul_pow_le"
+  ],
+  "references": [
+    "lean/Examples/GridMomentTransferKitDemo.lean",
+    "docs/attribution.d/GridMomentTransferKit.md"
+  ]
+}

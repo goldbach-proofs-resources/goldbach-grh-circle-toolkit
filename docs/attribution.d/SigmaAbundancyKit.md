@@ -1,0 +1,7 @@
+# Attribution for `SigmaAbundancyKit`
+
+- **Contributor and license.** who123again, Apache-2.0.
+- **Module and example.** [SigmaAbundancyKit.lean](../../lean/GoldbachCircleToolkit/SigmaAbundancyKit.lean) and [SigmaAbundancyKitDemo.lean](../../lean/Examples/SigmaAbundancyKitDemo.lean).
+- **Sources.** The main theorem is Theorem 2 of J. Zelinsky, *Must a Primitive Non-Deficient Number Always Have a Small Component?* ([arXiv:2005.12115](https://arxiv.org/abs/2005.12115)). The Servais bound step follows the standard gap-product argument for the abundancy ratio: distinct primes bounded below by `m` give `prod p/(p-1) <= (m + k - 1)/(m - 1)`, so non-deficiency forces the smallest prime factor to be at most the number of distinct prime factors. The remaining lemmas (`sigma` multiplicativity, the `R / phi R` factorization of the abundancy ratio, the Bernoulli-type product bound) are standard. This is an independent formalization that uses only Mathlib.
+- **Scope note.** The sharper statement asking for a constant `2` in place of `2 * omega n` is a still-open conjecture; only the published `2 * omega n` form is proved here, and the module header says so explicitly.
+- **Model and harness.** Formulated and proved with assistance from the DeepSeek Harness agent loop (deepseek-flash and Gemini planning passes), with all statements verified by the pinned Lean 4.36.0 compiler and a kernel axiom audit. The exact runtime model identifiers were not recorded beyond the harness name.

@@ -1,0 +1,43 @@
+{
+  "id": "SigmaClosedEscapeKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Explicit finite escape bounds for finite nonempty sets of primes closed under p -> (prime divisors of p^2 + p + 1): the sigma-closed predicate and the no_sigmaClosed_below predicate, the forced chain membership 3 -> 13 -> 61 -> 97 -> 3169 -> 3348577 -> 3737657091169 -> 987900542491 -> 35762279071487989 -> 373187005832371976587241443 -> 8829080212055109653815815331 -> 13482162740838759256170048511960598899759 (the large members certified prime by Lucas certificates), and six explicit bounds, the strongest being no_sigmaClosed_below 13482162740838759256170048511960598899758. The unrestricted no-finite-sigma-closed-set statement is deliberately not stated or exported.",
+  "path": "lean/GoldbachCircleToolkit/SigmaClosedEscapeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.sigmaClosed",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.three_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.thirteen_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.sixty_one_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.ninety_seven_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.three_thousand_sixty_nine_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.three_million_three_hundred_forty_eight_thousand_five_hundred_seventy_seven_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.three_trillion_seven_hundred_thirty_seven_billion_six_hundred_fifty_seven_million_ninety_one_thousand_one_hundred_sixty_nine_mem",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.mem_987900542491",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.mem_35762279071487989",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.mem_373187005832371976587241443",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.mem_8829080212055109653815815331",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.mem_13482162740838759256170048511960598899759",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_987900542491",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_35762279071487989",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_373187005832371976587241443",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_8829080212055109653815815331",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_13482162740838759256170048511960598899759",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.prime_3737657091169",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_3348577",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_3737657091169",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_35762279071487989",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_373187005832371976587241443",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_8829080212055109653815815331",
+    "GoldbachCircleToolkit.SigmaClosedEscapeKit.no_sigmaClosed_below_13482162740838759256170048511960598899759"
+  ],
+  "import": "GoldbachCircleToolkit.SigmaClosedEscapeKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/SigmaClosedEscapeKitDemo.lean",
+    "docs/attribution.d/SigmaClosedEscapeKit.md"
+  ]
+}

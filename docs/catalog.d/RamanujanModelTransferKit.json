@@ -1,0 +1,32 @@
+{
+  "id": "RamanujanModelTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "在加权二次幂指数和的大值集上控制 Ramanujan 截断模型差的平方积分。证明显式有限界、任意固定次对数节省和允许分母上限超过平方根的无条件小 o 估计。",
+  "path": "lean/GoldbachCircleToolkit/RamanujanModelTransferKit.lean",
+  "import": "GoldbachCircleToolkit.RamanujanModelTransferKit",
+  "imports": [
+    "GoldbachCircleToolkit.FareyKernelPackingKit",
+    "GoldbachCircleToolkit.DyadicGridTailKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RamanujanModelTransfer.sum_le_harmonic_of_weighted_prefix",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.budget",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.div_totient_le_budget",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.sum_sq_coeff_mul_le",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.packet_restriction",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.model",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.model_restriction",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.volume_large_le",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.model_transfer_tendsto",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.dyadicLength",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.z",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.dyadicLength_estimates",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.sharp_model_transfer",
+    "GoldbachCircleToolkit.RamanujanModelTransfer.sharp_model_log_bound"
+  ],
+  "references": [
+    "lean/Examples/RamanujanModelTransferKitDemo.lean",
+    "docs/attribution.d/RamanujanModelTransferKit.md"
+  ]
+}

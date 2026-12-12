@@ -1,0 +1,18 @@
+{
+  "id": "LFunctionOneUniformLowerKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "For every N there is one positive c with c ≤ ‖χ.LFunction 1‖ for every modulus q ≤ N and every non-principal Dirichlet character χ mod q, together with the fixed-modulus form of the same bound.",
+  "path": "lean/GoldbachCircleToolkit/LFunctionOneUniformLowerKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LFunctionOneUniformLower.exists_pos_le_norm_LFunction_one",
+    "GoldbachCircleToolkit.LFunctionOneUniformLower.exists_uniform_lower_bound"
+  ],
+  "references": [
+    "docs/attribution.d/LFunctionOneUniformLowerKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LFunctionOneUniformLowerKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

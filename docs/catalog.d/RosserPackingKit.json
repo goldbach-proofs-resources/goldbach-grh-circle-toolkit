@@ -1,0 +1,11 @@
+{
+  "id": "RosserPackingKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact three-bin partitions of weighted lists from logarithmic prefix tests, including alternating Rosser tests with an arbitrary reserved tail.",
+  "path": "lean/GoldbachCircleToolkit/RosserPackingKit.lean",
+  "symbols": ["Cubic", "Partition", "Alternating", "partition_three", "Cubic.mono", "cubic_append_iff", "cubic_of_alternating", "partition_rosser_tail"],
+  "references": ["docs/attribution.d/RosserPackingKit.md"],
+  "import": "GoldbachCircleToolkit.RosserPackingKit",
+  "imports": ["Mathlib.Basic.Real.Basic", "Mathlib.Algebra.BigOperators.Group.List.Basic", "Mathlib.Tactic.Linarith"]
+}

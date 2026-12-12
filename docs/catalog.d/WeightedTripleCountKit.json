@@ -1,0 +1,21 @@
+{
+  "id": "WeightedTripleCountKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "在交换加法群中，用有界非负权的定和三元组加权和推导满足指定条件的有序三元组个数下界，显式扣除例外元素的贡献。",
+  "path": "lean/GoldbachCircleToolkit/WeightedTripleCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedTripleCount.triples",
+    "GoldbachCircleToolkit.WeightedTripleCount.goodTriples",
+    "GoldbachCircleToolkit.WeightedTripleCount.support_count",
+    "GoldbachCircleToolkit.WeightedTripleCount.weighted_triples_le"
+  ],
+  "references": [
+    "docs/attribution.d/WeightedTripleCountKit.md",
+    "lean/Examples/WeightedTripleCountKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedTripleCountKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

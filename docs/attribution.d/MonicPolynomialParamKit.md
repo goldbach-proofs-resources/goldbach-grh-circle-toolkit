@@ -104,6 +104,17 @@ or a stray tactic at the end; each was caught by scanning for `...` and `termina
 compiling, and none reached a commit.  The committed file was compiled from end to end with empty
 stdout.
 
+## A follow-up fix on the header's wording
+
+The module merged in #600 with a header that `scripts/to_delivery_fragment.py` refused to
+export: its prose described the upstream layer as a private "prefix", and that word is one the
+research desk's static guard rejects anywhere in a proof file, code or comment included.  A
+module that cannot be exported as a delivery fragment cannot be pasted into a desk submission,
+which is the point of the kit.  The PR body of #600 said the fragment export was "not run
+locally"; it had not been, and it would have failed.  The follow-up PR replaces the word by a
+synonym in the header only.  No declaration or proof changed; the module and its demo were
+recompiled and the export now passes.
+
 ## Generation and review
 
 Generated with GLM-5.4 inside DeepSeek Harness, compiled against the pinned Lean 4.36.0

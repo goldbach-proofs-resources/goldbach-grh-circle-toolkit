@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave7-openai-dec12",
+  "sources": {
+    "github": "2026-12-12T18:30:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 7 emergency insert of OpenAI Math Release December 12, 2026 (openai/math@0a7d702ba75d, PR #8, Families 382-384): 7 analytic-NT/ERH/ABC/p-adic/zeta manuscripts promoted to index.d/ + digests/, 5 pure algebraic-geometry/transcendence manuscripts recorded as out-of-scope."
+}

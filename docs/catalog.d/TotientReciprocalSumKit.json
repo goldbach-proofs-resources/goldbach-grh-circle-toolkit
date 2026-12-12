@@ -1,0 +1,26 @@
+{
+  "id": "TotientReciprocalSumKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Sums of reciprocal totients: unitsBelow m, the numbers below m coprime to m, with (unitsBelow m).card = phi m; Gauss's inequality q <= d(q) * phi(q) and its real form q / phi q <= d(q); 1 / phi q <= the sum of 1 / (a * b) over factorisations a * b = q; and the bound sum over q <= Q of 1 / phi q <= (1 + log Q)^2",
+  "path": "lean/GoldbachCircleToolkit/TotientReciprocalSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TotientReciprocalSum.unitsBelow",
+    "GoldbachCircleToolkit.TotientReciprocalSum.mem_unitsBelow",
+    "GoldbachCircleToolkit.TotientReciprocalSum.unitsBelow_card",
+    "GoldbachCircleToolkit.TotientReciprocalSum.totient_le_of_dvd",
+    "GoldbachCircleToolkit.TotientReciprocalSum.le_divisorCount_mul_totient",
+    "GoldbachCircleToolkit.TotientReciprocalSum.div_totient_le_divisorCount",
+    "GoldbachCircleToolkit.TotientReciprocalSum.inv_totient_le_pairs",
+    "GoldbachCircleToolkit.TotientReciprocalSum.sum_inv_totient_le",
+    "GoldbachCircleToolkit.TotientReciprocalSum.sum_inv_totient_le_of_subset"
+  ],
+  "import": "GoldbachCircleToolkit.TotientReciprocalSumKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/TotientReciprocalSumKitDemo.lean",
+    "docs/attribution.d/TotientReciprocalSumKit.md"
+  ]
+}

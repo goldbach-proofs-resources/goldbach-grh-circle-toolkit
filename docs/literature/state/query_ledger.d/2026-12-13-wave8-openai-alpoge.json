@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave8-openai-alpoge",
+  "executed_at_utc": "2026-12-12T18:55:00Z",
+  "queries": [
+    {
+      "source": "github",
+      "query": "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1 full 384-family scan for Goldbach/analytic-NT/parity/sieve/L-function Lean-formalized families (003, 007, 011, 012, 013, 020, 021, 023, 024, 026, 028, 159, 182)",
+      "date_from": "2026-09-17",
+      "date_to": "2026-12-12",
+      "exhausted": true,
+      "raw_hits": 14,
+      "promoted_ids": [
+        "openai-2026-quasi-rh-seven-eighths",
+        "openai-2026-landau-siegel-zeros-exclusion",
+        "openai-2026-ordinary-two-point-chowla-elliott",
+        "openai-2026-weighted-dilation-shifted-primes",
+        "openai-2026-joint-dickman-consecutive",
+        "openai-2026-ostmann-inverse-goldbach",
+        "openai-2026-squarefree-quartics-power-free",
+        "openai-2026-jacobsthal-quadratic-bound",
+        "openai-2026-patterson-cubic-gauss-sums",
+        "openai-2026-totient-count-asymptotic",
+        "openai-2026-large-prime-gaps-density",
+        "openai-2026-gaussian-moat-bounded-walks",
+        "openai-2026-erdos-reciprocal-quasipoly-ap",
+        "openai-2026-square-difference-prime-polynomials"
+      ]
+    },
+    {
+      "source": "alpo_ge_and_uwaterloo",
+      "query": "Levent Alpoge Nov-Dec 2026 releases: lsernau/grh-lean (already indexed as sernau-alpoge-2026-grh-lean, unchanged since 72fead102f66) + alpo.ge/statements_only.tar.gz (Dec 7, 2026, 41 statement-only Lean 4 files, guide at math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)",
+      "date_from": "2026-11-20",
+      "date_to": "2026-12-12",
+      "exhausted": true,
+      "raw_hits": 2,
+      "promoted_ids": [
+        "alpoge-2026-41-lean-statements-announcement"
+      ],
+      "already_indexed_ids": [
+        "sernau-alpoge-2026-grh-lean",
+        "rubinstein-2026-alpoge-grh-exposition",
+        "holtz-2026-rh-for-humans",
+        "schiller-2026-alpoge-lean-audit"
+      ]
+    }
+  ]
+}

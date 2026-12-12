@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave7-openai-dec12",
+  "executed_at_utc": "2026-12-12T18:30:00Z",
+  "queries": [
+    {
+      "source": "github",
+      "query": "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1 PR#8 families 382-384 (12 December 11-12, 2026 manuscripts, 1,249 pp., 27 Lean Comparator challenges)",
+      "date_from": "2026-12-08",
+      "date_to": "2026-12-12",
+      "exhausted": true,
+      "raw_hits": 12,
+      "promoted_ids": [
+        "openai-2026-erh-dedekind-zeta",
+        "openai-2026-arithmetic-tensor-geometry",
+        "openai-2026-adelic-tensor-comparison",
+        "openai-2026-odd-zeta-algebraic-independence",
+        "openai-2026-abc-conjecture",
+        "openai-2026-vojta-strong-bombieri-lang",
+        "openai-2026-leopoldt-gross-kuzmin"
+      ],
+      "excluded_out_of_scope_titles": [
+        "Monodromy and algebraic relations among periods (125 pp., Family 382, no Comparator; noted as upstream dependency of odd zeta values)",
+        "Schanuel's conjecture (21 pp., Family 382, general complex exponential transcendence)",
+        "The Mumford-Tate conjecture for abelian varieties (21 pp., Family 382, no Comparator, arithmetic geometry of abelian varieties)",
+        "The p-adic Schanuel conjecture (163 pp., Family 382, general p-adic transcendence; number-field/L-function consequences covered by Leopoldt & Gross-Kuz'min)",
+        "Effective Zilber-Pink for mixed Shimura varieties (156 pp., Family 383, unlikely intersections on mixed Shimura varieties)"
+      ]
+    }
+  ]
+}

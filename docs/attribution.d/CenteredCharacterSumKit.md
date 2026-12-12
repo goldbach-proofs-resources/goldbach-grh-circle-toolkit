@@ -82,6 +82,17 @@ appears in the code of the module or the demo, and the module sets no option.
 None is offered and none is needed: every statement is proved by the kernel.  The demo reads off
 the two forms of the mean and instantiates the bounds.
 
+## A follow-up commit on the header's wording
+
+The first version of this PR carried a module header that `scripts/to_delivery_fragment.py`
+refused to export: its prose contained two ordinary English words that the research desk's
+static guard rejects anywhere in a proof file, code or comment (I had written "partial sums" and
+described the upstream layer as a private "prefix").  A module that cannot be exported as a
+delivery fragment cannot be pasted into a desk submission, which is the point of the kit.  The
+follow-up commit replaces those words by synonyms in the header only; no declaration or proof
+changed, and the module was recompiled.  The PR body said the fragment export was "not run
+locally" — it had not been, and it would have failed.
+
 ## Generation and review
 
 Generated with GLM-5.4 inside DeepSeek Harness, compiled against the pinned Lean 4.36.0

@@ -7,6 +7,7 @@
   "import": "GoldbachCircleToolkit.GridMomentTransferKit",
   "imports": ["GoldbachCircleToolkit.ContinuousParsevalTrigKit"],
   "symbols": [
+    "GoldbachCircleToolkit.GridMomentTransfer.grid_eChar_sum_zero",
     "GoldbachCircleToolkit.GridMomentTransfer.grid_even_moment_eq_integral",
     "GoldbachCircleToolkit.GridMomentTransfer.card_large_grid_mul_pow_le"
   ],

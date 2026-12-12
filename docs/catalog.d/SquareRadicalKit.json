@@ -1,0 +1,20 @@
+{
+  "id": "SquareRadicalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Square-radical glue for the prime-support radical, written inline as n.primeFactors.prod id (no new radical definition): pointwise parity of a finite product, rad(m)^2 <= m for a nonzero square m, and rad(t).factorization q = 1 for each prime q in the prime support of t. Pure Mathlib, no inter-kit import.",
+  "path": "lean/GoldbachCircleToolkit/SquareRadicalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquareRadicalKit.odd_prod_iff",
+    "GoldbachCircleToolkit.SquareRadicalKit.radical_sq_le_of_isSquare",
+    "GoldbachCircleToolkit.SquareRadicalKit.radical_factorization_eq_one_of_mem"
+  ],
+  "references": [
+    "lean/Examples/SquareRadicalKitDemo.lean",
+    "docs/attribution.d/SquareRadicalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SquareRadicalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

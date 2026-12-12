@@ -1,0 +1,19 @@
+{
+  "id": "AbelSummationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "离散分部求和（Abel 变换）：交换环上 Σ aₖΔbₖ 与 Σ Δaₖ bₖ₊₁ 的互化，含 range n 与 range (n+1) 两种索引形式",
+  "path": "lean/GoldbachCircleToolkit/AbelSummationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AbelSummation.sum_range_mul_sub",
+    "GoldbachCircleToolkit.AbelSummation.sum_range_succ_mul_sub",
+    "GoldbachCircleToolkit.AbelSummation.sum_range_sub_mul_comm"
+  ],
+  "references": [
+    "docs/attribution.d/AbelSummationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.AbelSummationKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

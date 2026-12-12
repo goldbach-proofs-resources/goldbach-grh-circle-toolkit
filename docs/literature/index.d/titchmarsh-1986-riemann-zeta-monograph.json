@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "titchmarsh-1986-riemann-zeta-monograph",
+  "track": "classic",
+  "resource_type": "monograph",
+  "title": "The Theory of the Riemann Zeta-Function (2nd ed., revised by D. R. Heath-Brown)",
+  "title_alt": [
+    "蒂奇马什–希斯-布朗（1986）黎曼 Zeta 函数理论（第 2 版经典专著）"
+  ],
+  "authors": [
+    "Edward C. Titchmarsh",
+    "D. Roger Heath-Brown"
+  ],
+  "year": 1986,
+  "language": "en",
+  "venue": "Oxford University Press / Clarendon Press, Oxford (2nd ed., x + 412 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "0601.10026",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": "978-0-19-853369-6",
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "van-der-corput",
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "OscillatoryIntegralSmoothingKit",
+      "ZetaCriticalLineHadamardKit",
+      "ZetaGlobalZerosGrowthKit",
+      "ZetaHadamardClosureKit",
+      "ZetaZeroDensityKit",
+      "RectangularResidueContourKit"
+    ]
+  },
+  "one_line_takeaway": "黎曼 zeta 函数百科级经典圣经（OUP 1986 第 2 版，412 页）：涵盖函数方程与零点自由区 (Ch.2-3)、van der Corput 振荡积分/指数和 A/B 过程 (Ch.4-5，直接映射 OscillatoryIntegralSmoothingKit)、均值定理 (Ch.7)、零点计数与零点密度 (Ch.9) 及 RH 推论 (Ch.14)。",
+  "key_results": [
+    "Ch. 2-3: Functional equation, Hadamard product, and classical/Vinogradov-Korobov zero-free regions for zeta(s) (mapping to ZetaCriticalLineHadamardKit, ZetaHadamardClosureKit, RectangularResidueContourKit).",
+    "Ch. 4-5: Van der Corput first, second, and k-th derivative tests for oscillatory integrals (Lemmas 4.2, 4.4: 4/lambda and 8/sqrt(mu)) and exponential-sum A/B-processes (directly cited and formalized with explicit constants in OscillatoryIntegralSmoothingKit).",
+    "Ch. 7, 9, 14: Mean-value theorems, Riemann-von Mangoldt zero-counting N(T) and S(T), zero-density theorems, and conditional consequences of RH (Lindelof, log zeta, S(T) = O(log T / log log T)), mapping to ZetaGlobalZerosGrowthKit and ZetaZeroDensityKit."
+  ],
+  "digest_path": "docs/literature/digests/titchmarsh-1986-riemann-zeta-monograph.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (Zbl 0601.10026 + ISBN 978-0-19-853369-6 + direct inspection of OscillatoryIntegralSmoothingKit.lean + verify_batch_6a.py certified Simpson vdC 1st/2nd deriv & N(100) checks)",
+    "summary": "黎曼 zeta 函数领域最权威的系统专著（Heath-Brown 修订补充第 2 版），已建立核心章节至本仓 6 个 zeta/振荡积分 Lean 4 模块的精确映射，并对 Ch. 4 van der Corput 一阶/二阶导数振荡积分界做了带严格四阶导误差认证的数值复核；注意事项为 OUP 版权专著仅做章节导航、多数定理采用非显式渐近常数。",
+    "caveats": [
+      "版权红线（OUP 版权专著，ISBN 978-0-19-853369-6）：本仓坚持严格非营利公益学术定位，仅维护 MIT/Apache-2.0 兼容的独立章节-模块导航、纸笔核查单与官方书目指针，绝不镜像 PDF、绝不粘贴版权正文、绝不链接盗版站点。",
+      "渐近非显式口径与形式化常数差异：除 Ch. 4 van der Corput 引理常数（如 4/lambda, 8/sqrt(mu)）显式外，全书零点密度、均值与 RH 推论多用 O/<< 渐近记号；此外本仓 OscillatoryIntegralSmoothingKit 为兼容一般光滑振幅 A(s) 给出的纯 Mathlib 显式常数为 (4 M_A + V_A)/lambda 与 (10 M_A + 2 V_A)/sqrt(mu)（在 A=1 时分别对应 4/lambda 与 10/sqrt(mu)，略宽于 Titchmarsh 的 8/sqrt(mu) 但零额外假设）。",
+      "版本区分与现代增补：1986 年第 2 版由 D. R. Heath-Brown 在 1951 年首版基础上于各章末尾新增了 1951-1985 年进展评注（含零点密度与临界线零点比例），引用时请明确注明 2nd ed. (1986) 以与 1951 首版区分。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0601.10026",
+        "notes": "zbMATH 权威书目索引与评述（Zbl 0601.10026，ISBN 978-0-19-853369-6）。"
+      }
+    ],
+    "copyright_note": "Oxford University Press / Clarendon Press 版权专著（ISBN 978-0-19-853369-6）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的章节-工具箱导航摘要、纸笔核查单与官方书目指针，绝不镜像原文或第三方法律受限材料。"
+  },
+  "lifecycle": {
+    "latest_version": "1986-2nd-edition",
+    "versions": [
+      {
+        "version": "1986-2nd-edition",
+        "date": "1986",
+        "note": "Oxford University Press / Clarendon Press, 2nd ed. revised by D. R. Heath-Brown (x + 412 pp., ISBN 978-0-19-853369-6)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

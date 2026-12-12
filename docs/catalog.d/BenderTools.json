@@ -1,0 +1,26 @@
+{
+  "id": "BenderTools",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Slices n = 2 and n = 3 (q ≡ 1 mod 3) of Bender's two-irreducibles theorem: every monic polynomial over a prime field splits as a sum of two monic irreducibles of degrees n and n − 1, with explicit finite-field counting lemmas.",
+  "path": "lean/GoldbachCircleToolkit/BenderTools.lean",
+  "import": "GoldbachCircleToolkit.BenderTools",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BenderN2.eq_normal",
+    "GoldbachCircleToolkit.BenderN2.bender_two",
+    "GoldbachCircleToolkit.BenderN2.bender_two_statement",
+    "GoldbachCircleToolkit.BenderN3.bender_three_of_shift",
+    "GoldbachCircleToolkit.bender_three_q1",
+    "GoldbachCircleToolkit.BenderCnt.exists_beta",
+    "GoldbachCircleToolkit.BenderCnt.card_nonCube",
+    "GoldbachCircleToolkit.BenderCnt.card_nonSquare",
+    "GoldbachCircleToolkit.bender_three_q1"
+  ],
+  "references": [
+    "lean/Examples/BenderToolsDemo.lean",
+    "docs/attribution.d/BenderTools.md"
+  ]
+}

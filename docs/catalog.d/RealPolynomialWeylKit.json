@@ -1,0 +1,10 @@
+{
+  "id": "RealPolynomialWeylKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Weyl's minor-arc inequality for a real polynomial on an integer interval, with arbitrary lower coefficients and a closed rational approximation interval",
+  "path": "lean/GoldbachCircleToolkit/RealPolynomialWeylKit.lean",
+  "symbols": ["weylRealBudget", "weyl_sum_real_polynomial_bound"],
+  "import": "GoldbachCircleToolkit.RealPolynomialWeylKit",
+  "imports": ["GoldbachCircleToolkit.WeylDifferencingHuaKit"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "WindowDefectAggregationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Purely combinatorial core of short-window rigidity arguments: a uniform bound on the number of pairs at each fixed defect of one integer functional, combined with a rigidity statement for a second functional, controls the total collision count.",
+  "path": "lean/GoldbachCircleToolkit/WindowDefectAggregationKit.lean",
+  "import": "GoldbachCircleToolkit.WindowDefectAggregationKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.WindowDefectAggregation.window_defect_bound",
+    "GoldbachCircleToolkit.WindowDefectAggregation.window_count_bound_of_mul_rigidity",
+    "GoldbachCircleToolkit.WindowDefectAggregation.window_count_bound_of_linear_rigidity",
+    "GoldbachCircleToolkit.WindowDefectAggregation.window_count_bound_of_single_slice",
+    "GoldbachCircleToolkit.WindowDefectAggregation.window_count_bound_of_two_slice",
+    "GoldbachCircleToolkit.WindowDefectAggregation.windowPairs_eq_biUnion"
+  ],
+  "references": [
+    "lean/Examples/WindowDefectAggregationKitDemo.lean",
+    "docs/attribution.d/WindowDefectAggregationKit.md"
+  ]
+}

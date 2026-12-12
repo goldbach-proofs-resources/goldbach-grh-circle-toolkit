@@ -1,0 +1,18 @@
+{
+  "id": "SixthMomentPartitionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "在任意测度空间上，用两组非负权控制有限函数和的六次矩。各项可以重叠，无需正交性。",
+  "path": "lean/GoldbachCircleToolkit/SixthMomentPartitionKit.lean",
+  "import": "GoldbachCircleToolkit.SixthMomentPartitionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.SixthMomentPartition.integral_sum_le"
+  ],
+  "references": [
+    "docs/attribution.d/SixthMomentPartitionKit.md",
+    "lean/Examples/SixthMomentPartitionKitDemo.lean"
+  ]
+}

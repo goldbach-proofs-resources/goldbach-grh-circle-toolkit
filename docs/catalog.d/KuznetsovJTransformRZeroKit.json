@@ -1,0 +1,20 @@
+{
+  "id": "KuznetsovJTransformRZeroKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "窗口化 Maass J 变换在谱参数 r = 0 处的可去值：0 < a、φ 连续时，maassJTransform r hr φ a b 在 r → 0（r ≠ 0）时趋于 ∫ x in Icc a b, (2 * deriv (fun ν : ℂ ↦ besselJ ν (x : ℂ)) 0) * φ x * ((x⁻¹ : ℝ) : ℂ)。定理陈述不要求 a ≤ b（b < a 时 Icc a b 为空，两条陈述平凡成立）。上游 BesselJOrder 只给出逐点核极限 tendsto_maassJ_normalized_difference_zero，其范围说明明写要得到积分与极限交换仍需另行证明一致控制或支配收敛；本模块补上这一步。公开定理 exists_norm_maassJ_normalized_kernel_le 给出归一化核在 0 < |r| ≤ 1/2 与 x ∈ Icc a b 上的一致界（常数只证存在，不显式）。证明路线：把 besselJ 写成 (x / 2) ^ ν * ∑' n, w ^ n * (n ! : ℂ)⁻¹ * (Gamma (ν + 1 + n))⁻¹（w = -((x : ℂ) / 2) ^ 2），记 hTerm n x ν = ((x / 2 : ℝ) : ℂ) ^ ν * (Gamma (ν + 1 + (n : ℂ)))⁻¹；hTerm 关于 ν 整，在以 [-2ir, 2ir] 上任一点为心、半径 1/2 的圆上模不超过 C₁ * Real.exp (3 / 2 * M)，其中 C₁ 是 (Gamma (w + 1 + n))⁻¹ 在半径 3/2 圆盘上对 n 一致的界，M = max |Real.log (a / 2)| |Real.log (b / 2)|；由 Cauchy 导数估计得 ν 导数界，再由凸集均值定理得 ‖hTerm n x (2 * I * r) - hTerm n x (-2 * I * r)‖ ≤ 8 * C₂ * |r|，对 ‖w‖ ^ n / n ! 求和得 ‖besselJ (2 * I * r) x - besselJ (-2 * I * r) x‖ ≤ C * |r|；最后用 |Real.sinh (Real.pi * r)| ≥ Real.pi * |r| 吸收归一化因子 Real.pi / Real.sinh (Real.pi * r)。公开定理 tendsto_maassJTransform_zero 用 tendsto_integral_filter_of_dominated_convergence（滤子 𝓝[≠] 0 可数生成）把逐点极限与积分交换，控制函数取 C * ‖φ x‖ / a。本模块不延拓正半轴变换 maassJPositiveAxisTransform，不证 Kuznetsov 迹公式与任一条 Kuznetsov 恒等式，不涉及 K 变换，也不涉及 Deshouillers–Iwaniec 的任何估计或混合大筛的任何一步。窗口是正紧区间，不与 0 相交",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovJTransformRZeroKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KuznetsovJTransformRZero.exists_norm_maassJ_normalized_kernel_le",
+    "GoldbachCircleToolkit.KuznetsovJTransformRZero.tendsto_maassJTransform_zero"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovJTransformRZeroKitDemo.lean",
+    "docs/attribution.d/KuznetsovJTransformRZeroKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovJTransformRZeroKit",
+  "imports": [
+    "GoldbachCircleToolkit.BesselJOrder",
+    "GoldbachCircleToolkit.KuznetsovBesselTransformsKit"
+  ]
+}

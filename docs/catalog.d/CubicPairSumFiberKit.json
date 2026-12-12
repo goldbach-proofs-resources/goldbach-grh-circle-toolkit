@@ -1,0 +1,23 @@
+{
+  "id": "CubicPairSumFiberKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "For any integral cubic P with nonzero leading coefficient, the two-variable additive fibre P x + P y = W inside [1, M]^2 has at most K_{P,eps} * M^eps elements, via the depressed-cubic factorisation and a divisor sub-power bound.",
+  "path": "lean/GoldbachCircleToolkit/CubicPairSumFiberKit.lean",
+  "import": "GoldbachCircleToolkit.CubicPairSumFiberKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.CubicLayerDivisorKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CubicPairSumFiber.cubic_pair_sum_fiber_le",
+    "GoldbachCircleToolkit.CubicPairSumFiber.card_le_four_mul_divisors",
+    "GoldbachCircleToolkit.CubicPairSumFiber.cubic_pair_iff",
+    "GoldbachCircleToolkit.CubicPairSumFiber.count_zero",
+    "GoldbachCircleToolkit.CubicPairSumFiber.D_natAbs_le"
+  ],
+  "references": [
+    "lean/Examples/CubicPairSumFiberKitDemo.lean",
+    "docs/attribution.d/CubicPairSumFiberKit.md"
+  ]
+}

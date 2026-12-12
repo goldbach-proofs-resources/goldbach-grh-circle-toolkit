@@ -1,0 +1,15 @@
+{
+  "id": "parallel_pretest_replay",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "Opt-in 多核 Lean 4.36.0 内核重放防 DDoS 预检过滤器（PRETEST_ONLY_NON_AUTHORITATIVE，零修改现有权威 checker，仓外临时构建并支持 --diff-official 逐常量差分核验）。",
+  "path": "scripts/parallel_pretest_replay.py",
+  "argv": ["python", "scripts/parallel_pretest_replay.py", "harness-info"],
+  "requires": "Python 3.10+ standard library (check 子命令另需锁定 Lean 4.36.0 工程)",
+  "output": "JSON envelope stamped with authority=PRETEST_ONLY_NON_AUTHORITATIVE and requires_official_replay=true.",
+  "references": [
+    "docs/tooling/PARALLEL_PRETEST_REPLAY.md",
+    "docs/attribution.d/parallel_pretest_replay.md",
+    "tests/test_parallel_pretest_replay.py"
+  ]
+}

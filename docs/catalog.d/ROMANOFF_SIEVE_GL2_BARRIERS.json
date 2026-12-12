@@ -1,0 +1,10 @@
+{
+  "id": "ROMANOFF_SIEVE_GL2_BARRIERS",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "三组独立定量负结果与元障碍定理：Romanoff 密度 d_odd(W)>1/3 的三层 2-进反例族（Hamming 球、交错数字和、块奇偶和/随机块函数）、theta=5/8 素数对上界筛的 P_3 与 Selberg 奇偶绝对下界（lambda>=2.7030）、以及平衡 Type II 单重 dispersion 的 GL_2 导体锁死不等式与 Blomer-Khan 谱互反律退化机制。",
+  "path": "docs/ROMANOFF_SIEVE_GL2_BARRIERS.md",
+  "references": [
+    "docs/attribution.d/ROMANOFF_SIEVE_GL2_BARRIERS.md"
+  ]
+}

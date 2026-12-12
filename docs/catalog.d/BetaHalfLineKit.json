@@ -1,0 +1,21 @@
+{
+  "id": "BetaHalfLineKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Half-line Beta integral: the integral of x ^ (a - 1) / (1 + x) ^ (a + b) over (0, infinity) equals B(a, b), the unit-interval Beta integral, and the pi / sin (pi * s) case for b = 1 - s.",
+  "path": "lean/GoldbachCircleToolkit/BetaHalfLineKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BetaHalfLine.integral_rpow_div_one_add_rpow_eq_beta",
+    "GoldbachCircleToolkit.BetaHalfLine.integral_rpow_div_one_add_rpow_eq_Gamma",
+    "GoldbachCircleToolkit.BetaHalfLine.integral_rpow_div_one_add_eq_pi_div_sin",
+    "GoldbachCircleToolkit.BetaHalfLine.integral_Ioi_eq_integral_Ioo",
+    "GoldbachCircleToolkit.BetaHalfLine.beta_eq_integral_Ioo"
+  ],
+  "references": [
+    "docs/attribution.d/BetaHalfLineKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.BetaHalfLineKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

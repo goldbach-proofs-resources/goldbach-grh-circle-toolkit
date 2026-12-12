@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "deshouillers-iwaniec-1982-kloosterman",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Kloosterman sums and Fourier coefficients of cusp forms",
+  "title_alt": [
+    "Kloosterman 和与尖点形式的 Fourier 系数（DI 1982：Kuznetsov 迹公式、谱大筛与印刷版 p. 257 零频勘误）"
+  ],
+  "authors": [
+    "Jean-Marc Deshouillers",
+    "Henryk Iwaniec"
+  ],
+  "year": 1982,
+  "language": "en",
+  "venue": "Inventiones Mathematicae 70(2) (1982), 219–288",
+  "identifiers": {
+    "doi": "10.1007/bf01390728",
+    "arxiv_base": null,
+    "zbl": "0502.10021",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "142975",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit",
+      "sieve-theory"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "large-sieve",
+      "bilinear-type-ii",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half",
+      "B05-pan-double-moebius-region-Q",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "BESSEL_KUZNETSOV_DI",
+      "DICuspKloostermanKit",
+      "DIHybridLargeSieveKit",
+      "DIProposition3Kit",
+      "DIZeroFrequencyKit",
+      "DIZeroFrequencyPrintRefuteKit",
+      "KuznetsovBesselTransformsKit",
+      "KuznetsovHeckeAbstractKit",
+      "KloostermanDispersionKit"
+    ]
+  },
+  "one_line_takeaway": "70 页自守谱理论与 Kloosterman 和相消的现代圣经（Kuznetsov 迹公式 + 谱大筛 Theorem 2 + 多重 Kloosterman 相消 Theorem 1–12）；重大形式化勘误捕获：本仓 DIZeroFrequencyPrintRefuteKit 机器证伪原文印刷版 p. 257 系数 1 零频界，DIZeroFrequencyKit 给出修正因子 2^{omega(gcd(w, q/w))}。",
+  "key_results": [
+    "Develops the Kuznetsov trace formula for congruence subgroups Gamma_0(q) at arbitrary pairs of cusps (a, b) with explicit Bessel integral transforms (1.21)-(1.23) (formalized in KuznetsovBesselTransformsKit and KuznetsovHeckeAbstractKit).",
+    "Proves spectral large-sieve inequalities for Fourier coefficients of Maass cusp forms, holomorphic cusp forms, and Eisenstein series (Theorem 2), together with Proposition 3 (eqs. (1.25)-(1.27)) and deep cancellation estimates for multilinear sums of Kloosterman sums (Theorems 1-12).",
+    "CRITICAL MACHINE-CHECKED ERRATUM (our repo's DIZeroFrequencyPrintRefuteKit, PR #519): Printed p. 257 (case u = A) asserts the coefficient-one bound |S_{aa}(0, m_1 - m_2; c)| <= (m_1 - m_2, c), which is FALSE at cusp a = 1/7 of Gamma_0(49) (q = 49, w = 7, u = 1, gamma = 7, c_K = 49, n = 7): exact sum = 14*cos(2*pi/7) ~ 8.728857 > 7 = (7, 49); repaired in DIZeroFrequencyKit to <= 2^{omega(gcd(w, q/w))} * (n, c_K) (= 14 at this witness)."
+  ],
+  "digest_path": "docs/literature/digests/deshouillers-iwaniec-1982-kloosterman.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1007/bf01390728 / Zbl 0502.10021 / EuDML 142975 + local DIZeroFrequencyPrintRefuteKit & BESSEL_KUZNETSOV_DI audit + verify_batch_5a.py)",
+    "summary": "解析数论最具影响力的经典长文之一（支撑 BFI 1986 与当代超 1/2 分布水平全部谱理论）；本次审计重点整合了本仓 PR #519 对印刷版 p. 257 系数 1 零频界的机器证伪（14*cos(2pi/7) > 7）及其 2^{omega(gcd(w, q/w))} 修正定理，并明示本仓 Lean 形式化边界与 Selberg 特征值猜想依赖。",
+    "caveats": [
+      "已机器证伪的印刷版勘误（p. 257，case u = A，对应本仓 DIZeroFrequencyPrintRefuteKit）：原文印刷版声称系数 1 零频界 |S_{aa}(0, m_1 - m_2; c)| <= (m_1 - m_2, c)，在 Gamma_0(49) 尖点 a = 1/7（q=49, w=7, u=1, gamma=7, c_K=49, 14 个允许类 delta === +-1 mod 7）与 n = 7 处实测和为 14*cos(2*pi/7) ~ 8.728857 > 7 = (7, 49)，直接证伪！本仓 DIZeroFrequencyKit 已正式证明修正界 <= 2^{omega(gcd(w, q/w))} * (n, c_K)（该反例处为 14）；因 2^{omega(gcd(w,q/w))} <= tau(q) << q^eps，该修补不破坏 (1.27) 的最终 c^{1/2+eps} 渐近形式，但 Lean 形式化严禁照抄印刷版系数 1 中间引理。",
+      "例外特征值与 Selberg 特征值猜想：Kuznetsov 谱大筛与 Kloosterman 多重和的最终指数依赖于 Gamma_0(q) 上 Maass 尖点形式最小正特征值 lambda_1 >= 1/4 - theta_S^2（无条件当时用 Selberg 3/16，现代用 Kim-Sarnak theta_S = 7/64；若假定 Selberg 特征值猜想 theta_S = 0 则更强）。",
+      "二元哥猜大移位壁垒（B13 / B05）与本仓形式化边界：本文谱估计用于 BFI/Pascadi 时对固定移位极为强力，但在二元哥猜区域 Q（a = N）处受阻于 B13；此外据 docs/BESSEL_KUZNETSOV_DI.md，本仓已形式化 Bessel 核、DI (5.1) 混合大筛（显式常数 6*e*sqrt(pi) + 8*e*pi）、尖点 Kloosterman 局部分解、Proposition 3 (1.26) 与零频修正界，但完整 Kuznetsov 迹公式与 (1.27) 振荡/Poisson 步骤在 Lean 中仍待完成。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/142975",
+        "notes": "EuDML / GDZ 开放获取全文入口（EuDML 142975，Invent. Math. 70 (1982), 219–288）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01390728",
+        "notes": "Springer Inventiones Mathematicae 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0502.10021",
+        "notes": "zbMATH 权威书目索引（Zbl 0502.10021）。"
+      }
+    ],
+    "copyright_note": "1982 年 Inventiones Mathematicae 经典论文（EuDML / GDZ 历史开放数字馆）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、机器验证勘误记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1982-published",
+    "versions": [
+      {
+        "version": "1982-published",
+        "date": "1982",
+        "note": "Inventiones Mathematicae 70(2) (1982), 219-288"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

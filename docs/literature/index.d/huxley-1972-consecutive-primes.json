@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "huxley-1972-consecutive-primes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the difference between consecutive primes",
+  "title_alt": [
+    "论相邻素数之差（Huxley 12/5 零点密度界与 7/12 短区间素数定理）"
+  ],
+  "authors": [
+    "Martin N. Huxley"
+  ],
+  "year": 1972,
+  "language": "en",
+  "venue": "Inventiones Mathematicae 15(2) (1972), 164–170",
+  "identifiers": {
+    "doi": "10.1007/bf01418933",
+    "arxiv_base": null,
+    "zbl": "0241.10026",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "142126",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZetaHadamardClosureKit",
+      "LargeValuesRankinSieveKit"
+    ]
+  },
+  "one_line_takeaway": "矗立 52 年的零点密度丰碑：借 Dirichlet 多项式大值细分法在 sigma > 3/4 证得 N(sigma, T) << T^{3(1-sigma)/(3*sigma-1)+eps}，与 Ingham (1940) 在 3/4 交汇得一致界 12/5 与短区间素数定理 7/12 + eps（直至 2024 年方由 Guth-Maynard 推进至 30/13 与 17/30）。",
+  "key_results": [
+    "Establishes Huxley's large-values estimate for Dirichlet polynomials, yielding the zero-density bound N(sigma, T) << T^{3(1-sigma)/(3*sigma - 1) + eps} for 3/4 < sigma <= 1 (where 4 - 6*sigma < 1 - 2*sigma strictly beats the Mean Value Theorem).",
+    "Intersects Ingham's (1940) 3(1-sigma)/(2 - sigma) at sigma = 3/4 with exact common density constant A(3/4) = 12/5 = 2.4, giving the uniform bound N(sigma, T) << T^{(12/5)(1-sigma) + eps} for all 1/2 <= sigma <= 1.",
+    "Deduces the unconditional short-interval prime number theorem on (x, x + x^{7/12 + eps}] and consecutive prime gap bound p_{n+1} - p_n << p_n^{7/12 + eps} (7/12 = 1 - 5/12), standing for 52 years until Guth-Maynard (2024, arXiv:2405.20552) lowered 12/5 to 30/13 (and 7/12 to 17/30)."
+  ],
+  "digest_path": "docs/literature/digests/huxley-1972-consecutive-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1007/bf01418933 / Zbl 0241.10026 / EuDML 142126 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "解析数论最具标志性的 7 页经典论文之一，Ingham-Huxley 精确交点 3/4 -> 12/5、全域包络单调性及短区间门槛 7/12 全部通过精确有理数验证；注意事项在于常数非显式、临界窗口 (7/10, 23/30) 已被 Guth-Maynard (2024) 刷新（但 sigma >= 23/30 上 Huxley 仍严格优于 30/13），以及 Crossref 电子记录日期 1971 与期刊卷期年 1972 之别。",
+    "caveats": [
+      "后继突破与有效窗口（superseded_by guth-maynard-2024-large-values）：Guth-Maynard (2024) 将全局一致密度指数从 12/5 = 2.4 降至 30/13 ~ 2.3077、短区间素数定理门槛从 7/12 降至 17/30；但需注意其严格改进窗口仅为 7/10 < sigma < 23/30，在 sigma >= 23/30 上 Huxley 的 3/(3*sigma - 1) 仍严格优于 30/13！",
+      "非显式渐近常数（constants_effective: false）：原文采用渐近 << 与 (log T)^44（或 T^eps）记号，不可直接代入有限范围显式数值拼接。",
+      "期刊年份与预出版日期区别：Crossref 电子日期标注为 1971-06，而 Inventiones Mathematicae 第 15 卷第 2 期正式期刊出版年份为 1972（Zbl 0241.10026 / EuDML 142126），规范引用年份统一记 1972。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/142126",
+        "notes": "EuDML / GDZ 开放获取全文入口（EuDML 142126，Invent. Math. 15 (1972), 164–170）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01418933",
+        "notes": "Springer Inventiones Mathematicae 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0241.10026",
+        "notes": "zbMATH 权威书目索引（Zbl 0241.10026）。"
+      }
+    ],
+    "copyright_note": "1972 年 Inventiones Mathematicae 经典论文（EuDML / GDZ 历史开放数字馆）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1972-published",
+    "versions": [
+      {
+        "version": "1972-published",
+        "date": "1972",
+        "note": "Inventiones Mathematicae 15(2) (1972), 164-170 (online record dated 1971-06; journal volume year 1972)"
+      }
+    ],
+    "superseded_by": [
+      "guth-maynard-2024-large-values"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

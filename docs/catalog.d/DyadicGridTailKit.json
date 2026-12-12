@@ -1,0 +1,23 @@
+{
+  "id": "DyadicGridTailKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "用有限里斯乘积估计平移网格上的加权二次幂频率和。无平方因子模数下，四分块给出全体剩余类上的指数尾界、任意次幂衰减和移位周期核的局部能量界。",
+  "path": "lean/GoldbachCircleToolkit/DyadicGridTailKit.lean",
+  "import": "GoldbachCircleToolkit.DyadicGridTailKit",
+  "imports": ["GoldbachCircleToolkit.GridMomentTransferKit"],
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicGridTail.grid_riesz_product",
+    "GoldbachCircleToolkit.DyadicGridTail.grid_exp_moment_le",
+    "GoldbachCircleToolkit.DyadicGridTail.block",
+    "GoldbachCircleToolkit.DyadicGridTail.card_large_block_le",
+    "GoldbachCircleToolkit.DyadicGridTail.card_large_squarefree_le",
+    "GoldbachCircleToolkit.DyadicGridTail.card_ratio_le_inv_pow",
+    "GoldbachCircleToolkit.DyadicGridTail.integral_shifts_le_of_occupancy",
+    "GoldbachCircleToolkit.DyadicGridTail.integral_grid_energy_le"
+  ],
+  "references": [
+    "lean/Examples/DyadicGridTailKitDemo.lean",
+    "docs/attribution.d/DyadicGridTailKit.md"
+  ]
+}

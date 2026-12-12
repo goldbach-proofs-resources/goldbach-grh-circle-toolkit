@@ -1,0 +1,35 @@
+{
+  "id": "TwinBound",
+  "kind": "lean",
+  "stage": "sieve",
+  "summary": "Explicit counting bounds for twin primes by elementary period counting. For the primes 3, 5, 7 (modulus 105) exactly 15 of the 105 residue classes avoid divisibility of both n and n + 2, giving at most N / 7 + 15 pairs; adding 11 and 13 (modulus 15015) leaves 1485 of 15015 classes and improves the constant to 1485 / 15015 = 9/91, i.e. about 0.0989 N. Includes the modular reduction lemma, the fibre injection n -> n / m, and the transfer from the admissible set to genuine twin prime pairs. Neither bound is a Selberg main term: only small primes enter, so the constants stay far from the conjectured one.",
+  "path": "lean/GoldbachCircleToolkit/TwinBound.lean",
+  "import": "GoldbachCircleToolkit.TwinBound",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.TwinBound.twinOk",
+    "GoldbachCircleToolkit.TwinBound.dvd_mod_add_iff",
+    "GoldbachCircleToolkit.TwinBound.dvd_mod_iff",
+    "GoldbachCircleToolkit.TwinBound.twinOk_mod",
+    "GoldbachCircleToolkit.TwinBound.twinOk_adm_card",
+    "GoldbachCircleToolkit.TwinBound.not_dvd_of_prime_lt",
+    "GoldbachCircleToolkit.TwinBound.twinOk_of_prime",
+    "GoldbachCircleToolkit.TwinBound.fiber_card_le",
+    "GoldbachCircleToolkit.TwinBound.twin_prime_count_le",
+    "GoldbachCircleToolkit.TwinBound.twinOk5",
+    "GoldbachCircleToolkit.TwinBound.twinOk5_mod",
+    "GoldbachCircleToolkit.TwinBound.twinOk5_adm_card",
+    "GoldbachCircleToolkit.TwinBound.twinOk5_of_prime",
+    "GoldbachCircleToolkit.TwinBound.fiber_card_le_15015",
+    "GoldbachCircleToolkit.TwinBound.twin_prime_count_le_five",
+    "GoldbachCircleToolkit.TwinBound.twinAdmissibleClassesDemo",
+    "GoldbachCircleToolkit.TwinBound.twinElevenDemo",
+    "GoldbachCircleToolkit.TwinBound.twinBoundHundredDemo"
+  ],
+  "references": [
+    "lean/Examples/TwinBoundDemo.lean",
+    "docs/attribution.d/TwinBound.md"
+  ]
+}

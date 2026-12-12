@@ -1,0 +1,10 @@
+{
+  "id": "ShiftedHarmonicSumKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "任意整数子集在离实频率 K 以内的移位调和和一致界（1/(1+|n-y|) 之和 ≤ 4(1+log(K+2))）",
+  "path": "lean/GoldbachCircleToolkit/ShiftedHarmonicSumKit.lean",
+  "import": "GoldbachCircleToolkit.ShiftedHarmonicSumKit",
+  "imports": ["Mathlib.NumberTheory.Harmonic.Bounds", "Mathlib.Algebra.Order.Round"],
+  "symbols": ["sum_shifted_inv_one_add_abs_le"]
+}

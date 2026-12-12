@@ -1,0 +1,863 @@
+"""Tests for lemma_index.py on a small fixture checkout (standard library only)."""
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import lemma_index as L  # noqa: E402
+
+FILES = {
+    "lean/lakefile.toml": '[[lean_lib]]\nname = "GRH"\nsrcDir = "grh/src"\nroots = ["Main"]\n',
+    "lean/grh/src/Main.lean": "import New.Core\n\ntheorem riemannHypothesis : RiemannHypothesis := New.rh\n",
+    "lean/grh/src/New/Core.lean": "namespace New\n\ntheorem rh : RiemannHypothesis := by\n  sorry\n\nend New\n",
+    "lean/Conjectures/Goldbach/Bridge.lean": (
+        "import Mathlib\n\n"
+        "/-! A module comment\nspanning\nseveral lines. -/\n\n"
+        "noncomputable section\n\n"
+        "namespace Bridge\n\n"
+        "/-- Schoenfeld's bound under RH. -/\n"
+        "theorem psi_bound (hRH : RiemannHypothesis) (x : ℝ) (hx : 30000 ≤ x) :\n"
+        "    |Chebyshev.psi x - x| < Real.sqrt x * Real.log x ^ 2 := by\n  sorry\n\n"
+        "private theorem helper (n : ℕ) : n ≤ n + 1 := by omega\n\n"
+        "theorem twice_le (n m : ℕ) : n ≤ 2 * n + m * 0 + 0 := by omega\n\n"
+        "end Bridge\n\nend\n\n"
+        "theorem Bridge.after_section (n : ℕ) : n ≤ n * 1 + 0 := by simp\n"),
+    "lean/Conjectures/Cuts/Task1.lean": (
+        "import Mathlib\nimport Conjectures.Goldbach.Bridge\n\n"
+        "theorem Conjectures.Cuts.Task1 : ∀ (x1 : ℝ), (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (2000000 : ℝ) → "
+        "|Chebyshev.psi x1 - x1| ≤ 0.94 * √x1 := by\n  sorry\n"),
+    "lean/Conjectures/Cuts/Task2.lean": (
+        "theorem Conjectures.Cuts.Task2 : (∀ x1 ≤ (0 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → "
+        "|Chebyshev.psi x1 - x1| ≤ √x1) := by\n  sorry\n"),
+    "lean/Conjectures/Cuts/Task3.lean": (
+        "theorem Conjectures.Cuts.Task3 : ((∀ (x1 : ℝ), 2 ≤ x1 → |Chebyshev.psi x1 - x1| ≤ √x1) → "
+        "∀ (x2 : ℕ), 2 ≤ x2 → (x2 : ℝ) ≤ 2 * x2) := by\n  sorry\n"),
+    "lean/Conjectures/Cuts/CutA.lean": (
+        "-- child 1 en: Small range.\n"
+        "theorem Conjectures.Cuts.CutA\n    (h₁ : ∀ (x1 : ℝ), x1 ≤ 5 → |Chebyshev.psi x1 - x1| ≤ √x1) :\n"
+        "    ∀ (x1 : ℝ), x1 ≤ 5 → |Chebyshev.psi x1 - x1| ≤ √x1 := by\n  exact h₁\n"),
+    "lean/Conjectures/Cuts/Refute1.lean": (
+        "theorem Conjectures.Cuts.Refute1 : ¬ (∀ (x : ℝ), |Chebyshev.psi x - x| ≤ √x / 2) := by\n  sorry\n"),
+    "lean/Conjectures/Goldbach/UsesMain.lean": (
+        "import Main\n\ntheorem psi_unconditional (x : ℝ) (hx : 30000 ≤ x) : "
+        "|Chebyshev.psi x - x| < Real.sqrt x * Real.log x ^ 2 := by\n  sorry\n"),
+    "lean/Conjectures/Goldbach/Copy.lean": (
+        "namespace Copy\n\ntheorem twice_le (n m : ℕ) : n ≤ 2 * n + m * 0 + 0 := by omega\n\nend Copy\n"),
+    "lean/Migrated/Other/Skip.lean": "theorem skipped : True := trivial\n",
+    "lean/.lake/packages/Junk.lean": "theorem junk : True := trivial\n",
+}
+COMMIT = "0123456789abcdef0123456789abcdef01234567"
+
+
+def make_checkout(d):
+    root = Path(d)
+    for rel, text in FILES.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    (root / ".git").mkdir()
+    (root / ".git" / "HEAD").write_text("ref: refs/heads/main\n")
+    (root / ".git" / "refs" / "heads").mkdir(parents=True)
+    (root / ".git" / "refs" / "heads" / "main").write_text(COMMIT + "\n")
+    return root
+
+
+class GitCommitTests(unittest.TestCase):
+    def test_relative_gitdir_and_shared_branch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "linked"
+            root.mkdir()
+            common = Path(d) / "repo/.git"
+            gitdir = common / "worktrees/linked"
+            gitdir.mkdir(parents=True)
+            (root / ".git").write_bytes(b"gitdir: ../repo/.git/worktrees/linked\n")
+            (gitdir / "commondir").write_bytes(b"../..\n")
+            ref = "refs/heads/中".encode("utf-8")
+            (gitdir / "HEAD").write_bytes(b"ref: " + ref + b"\n")
+            loose = common / os.fsdecode(ref)
+            loose.parent.mkdir(parents=True)
+            loose.write_text(COMMIT + "\n", encoding="ascii")
+            self.assertEqual(L.build(root)["commit"], COMMIT)
+
+    def test_per_worktree_ref_storage(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            common = root / "common"
+            gitdir = common / "worktrees/linked"
+            gitdir.mkdir(parents=True)
+            (root / ".git").write_bytes(b"gitdir: common/worktrees/linked\n")
+            (gitdir / "commondir").write_bytes(b"../..\n")
+            (gitdir / "HEAD").write_bytes(b"ref: refs/heads/alias\n")
+            alias = common / "refs/heads/alias"
+            alias.parent.mkdir(parents=True)
+            packed = common / "packed-refs"
+            for namespace in ("worktree", "bisect", "rewritten"):
+                ref = f"refs/{namespace}/fixture"
+                alias.write_text(f"ref: {ref}\n", encoding="ascii")
+                (common / ref).parent.mkdir(parents=True)
+                (common / ref).write_text("b" * 40, encoding="ascii")
+                with self.subTest(namespace=namespace, storage="main loose only"):
+                    self.assertIsNone(L.git_commit(root))
+                packed.write_text(f"{COMMIT} {ref}\n", encoding="ascii")
+                with self.subTest(namespace=namespace, storage="packed"):
+                    self.assertEqual(L.git_commit(root), COMMIT)
+                (gitdir / ref).parent.mkdir(parents=True)
+                (gitdir / ref).write_text("c" * 40, encoding="ascii")
+                with self.subTest(namespace=namespace, storage="linked loose"):
+                    self.assertEqual(L.git_commit(root), "c" * 40)
+                packed.unlink()
+
+    def test_symbolic_branch_target_loose_or_packed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_checkout(d)
+            gitdir = root / ".git"
+            target = "refs/heads/中".encode("utf-8")
+            (gitdir / "refs/heads/main").write_bytes(b"ref: " + target + b"\n")
+            (gitdir / "packed-refs").write_bytes(COMMIT.encode("ascii") + b" " + target + b"\n")
+            with self.subTest(storage="packed"):
+                self.assertEqual(L.build(root)["commit"], COMMIT)
+            loose_oid = "a" * 40
+            (gitdir / os.fsdecode(target)).write_text(loose_oid + "\n", encoding="ascii")
+            with self.subTest(storage="loose"):
+                self.assertEqual(L.build(root)["commit"], loose_oid)
+
+    @unittest.skipUnless(os.name == "nt" or sys.getfilesystemencoding() == "utf-8",
+                         "fixture needs Unicode filenames")
+    def test_windows_legacy_ref_loose_and_packed(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(L, "sys", platform="win32"):
+            gitdir = Path(d) / ".git"
+            heads = gitdir / "refs/heads"
+            heads.mkdir(parents=True)
+            loose_oid = "a" * 40
+            # These are the loose filenames Git for Windows creates for the raw names.
+            for raw, filename in [(b"prefix-\xc3\xa9-\xd6\xd0\xce\xc4", "prefix-é-ÖÐÎÄ"),
+                                  (b"topic-\x81@", "topic-81@")]:
+                ref = b"refs/heads/" + raw
+                (gitdir / "HEAD").write_bytes(b"ref: " + ref + b"\n")
+                (gitdir / "packed-refs").write_bytes(COMMIT.encode("ascii") + b" " + ref + b"\n")
+                with self.subTest(filename=filename, storage="packed"):
+                    self.assertEqual(L.git_commit(Path(d)), COMMIT)
+                (heads / filename).write_text(loose_oid + "\n", encoding="ascii")
+                with self.subTest(filename=filename, storage="loose"):
+                    self.assertEqual(L.git_commit(Path(d)), loose_oid)
+
+    def test_unresolved_symbolic_branch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_checkout(d)
+            heads = root / ".git/refs/heads"
+            (heads / "main").write_bytes(b"ref: refs/heads/alias\n")
+            with self.subTest(target="missing"):
+                self.assertIsNone(L.git_commit(root))
+            for content in (b"ref: refs/heads/main\n", b"not-an-object-id\n"):
+                with self.subTest(target=content):
+                    (heads / "alias").write_bytes(content)
+                    self.assertIsNone(L.git_commit(root))
+
+    def test_gitdir_preserves_filename_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            # The final non-breaking space is part of the directory name.
+            gitdir = root / os.fsdecode("中\u00a0".encode("utf-8"))
+            gitdir.mkdir()
+            (root / ".git").write_bytes(b"gitdir: " + os.fsencode(gitdir.as_posix()) + b"\n")
+            (gitdir / "HEAD").write_text(COMMIT + "\n", encoding="ascii")
+            self.assertEqual(L.build(root)["commit"], COMMIT)
+
+    def test_packed_refs_with_non_utf8_name(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            gitdir = root / ".git"
+            gitdir.mkdir()
+            (gitdir / "HEAD").write_bytes(b"ref: refs/heads/topic\n")
+            (gitdir / "packed-refs").write_bytes(
+                b"f" * 40 + b" refs/heads/old-\xff\n" + COMMIT.encode("ascii") + b" refs/heads/topic\n")
+            self.assertEqual(L.build(root)["commit"], COMMIT)
+
+
+class LemmaIndexTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = make_checkout(cls.tmp.name)
+        cls.index = L.build(cls.root)
+        cls.by_name = {d["name"]: d for d in cls.index["decls"]}
+        cls.mods = {m["name"]: m for m in cls.index["modules"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_modules_follow_the_desk_import_whitelist(self):
+        self.assertEqual(sorted(self.mods), sorted([
+            "Conjectures.Cuts.CutA", "Conjectures.Cuts.Refute1", "Conjectures.Cuts.Task1",
+            "Conjectures.Cuts.Task2", "Conjectures.Cuts.Task3", "Conjectures.Goldbach.Bridge",
+            "Conjectures.Goldbach.Copy", "Conjectures.Goldbach.UsesMain", "Main", "New.Core"]))
+        self.assertEqual(self.index["commit"], COMMIT)
+
+    def test_names_lines_and_privacy(self):
+        d = self.by_name["Bridge.psi_bound"]
+        src = (self.root / "lean/Conjectures/Goldbach/Bridge.lean").read_text(encoding="utf-8").split("\n")
+        self.assertTrue(src[d["line"] - 1].startswith("theorem psi_bound"))
+        self.assertTrue(self.by_name["Bridge.helper"]["private"])
+        self.assertIn("Bridge.after_section", self.by_name)
+        self.assertIn("New.rh", self.by_name)
+
+    def test_kinds_tags_and_ranges(self):
+        self.assertEqual(self.by_name["Bridge.psi_bound"]["kind"], "theorem")
+        self.assertIn("RH", self.by_name["Bridge.psi_bound"]["tags"])
+        self.assertEqual(self.by_name["Conjectures.Cuts.Task1"]["ranges"], [["x1", "1000000", "2000000"]])
+        self.assertEqual(self.by_name["Conjectures.Cuts.Task2"]["kind"], "vacuous")
+        self.assertEqual(self.by_name["Conjectures.Cuts.CutA"]["kind"], "cut")
+        self.assertEqual(self.by_name["Conjectures.Cuts.Refute1"]["kind"], "refutation")
+        self.assertIn("conditional", self.by_name["Conjectures.Cuts.Task3"]["tags"])
+
+    def test_import_cost(self):
+        self.assertEqual(self.mods["Conjectures.Goldbach.Bridge"]["importers"], 1)
+        self.assertEqual(self.mods["Conjectures.Cuts.Task1"]["closure_modules"], 1)
+        self.assertTrue(self.mods["Conjectures.Goldbach.UsesMain"]["grh"])
+        self.assertFalse(self.mods["Conjectures.Goldbach.Bridge"]["grh"])
+
+    def test_search_ranking_and_filters(self):
+        hits = [d["name"] for d in L.search(self.index, uses=["Chebyshev.psi", "sqrt"])]
+        self.assertEqual(hits[0], "Bridge.psi_bound")
+        self.assertLess(hits.index("Conjectures.Cuts.Task1"), hits.index("Conjectures.Cuts.Refute1"))
+        self.assertNotIn("Conjectures.Cuts.Task2", hits)
+        self.assertNotIn("Conjectures.Cuts.CutA", hits)
+        self.assertGreater(hits.index("Conjectures.Cuts.Task3"), hits.index("Conjectures.Cuts.Task1"))
+        no_grh = [d["name"] for d in L.search(self.index, uses=["Chebyshev.psi"], no_grh=True)]
+        self.assertNotIn("psi_unconditional", no_grh)
+        unbounded = [d["name"] for d in L.search(self.index, uses=["Chebyshev.psi"], unbounded=True)]
+        self.assertNotIn("Conjectures.Cuts.Task1", unbounded)
+        vac = [d["name"] for d in L.search(self.index, uses=["Chebyshev.psi"], kinds=("vacuous",))]
+        self.assertEqual(vac, ["Conjectures.Cuts.Task2"])
+
+    def test_canonical_lists_every_copy(self):
+        copies = L.canonical(self.index, name="Copy.twice_le")
+        self.assertEqual(sorted(d["name"] for d in copies), ["Bridge.twice_le", "Copy.twice_le"])
+
+    def test_stats(self):
+        st = L.stats(self.index)
+        self.assertEqual(st["kinds"]["vacuous"], 1)
+        self.assertEqual(st["most_imported"][0][1], 1)
+        self.assertGreaterEqual(st["reproved_statements"], 1)
+
+    def test_save_load_and_cli(self):
+        out = Path(self.tmp.name) / "idx.json.gz"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(L.main(["build", str(self.root), "--out", str(out)]), 0)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            L.main(["search", str(out), "--uses", "psi", "--limit", "1"])
+        self.assertIn("import Conjectures.Goldbach.Bridge", buf.getvalue())
+        self.assertIn(f"/blob/{COMMIT}/lean/Conjectures/Goldbach/Bridge.lean#L", buf.getvalue())
+        bad = Path(self.tmp.name) / "old.json"
+        bad.write_text('{"version": 0}')
+        with self.assertRaises(SystemExit):
+            L.load(bad)
+
+    def test_fmt_num_handles_huge_bounds(self):
+        from fractions import Fraction
+        self.assertEqual(L.fmt_num(Fraction(2000000)), "2000000")
+        self.assertEqual(L.fmt_num(Fraction(1, 2)), "0.5")
+        self.assertEqual(L.fmt_num(Fraction(10) ** 400), "≈10^400")
+        self.assertTrue(L.fmt_num(-(Fraction(2) ** 60000)).startswith("-≈10^1806"))
+
+    def test_blank_comments_keeps_lines(self):
+        src = 'a /- x\ny\nz -/ b\n-- c\n"s -- t"\nd'
+        out = L.blank_comments(src)
+        self.assertEqual(out.count("\n"), src.count("\n"))
+        self.assertNotIn("y", out)
+        self.assertIn('"s -- t"', out)
+
+    def test_mutual_end_keeps_the_namespace(self):
+        src = ("namespace Foo\nmutual\ndef ev : Nat → Bool\n  | 0 => true\n  | n + 1 => od n\n"
+               "def od : Nat → Bool\n  | 0 => false\n  | n + 1 => ev n\nend\n"
+               "theorem after_mutual : ev 0 = true := rfl\nend Foo\n")
+        decls, _ = L.scan_module("T", src)
+        self.assertEqual([d["name"] for d in decls], ["Foo.after_mutual"])
+
+    def test_desk_profile_is_detected(self):
+        self.assertEqual(self.index["profile"], "desk")
+        self.assertEqual(self.index["repo_url"], L.DEFAULT_REPO_URL)
+
+    def test_scan_module_keeps_its_two_value_api(self):
+        # ci_pr_gate.py (G4) and snapshot_rankings.py unpack exactly two values.
+        decls, local_defs = L.scan_module("M", "def foo (n : ℕ) : ℕ := n\ntheorem bar : foo 1 = 1 := rfl\n")
+        self.assertEqual([d["name"] for d in decls], ["bar"])
+        self.assertEqual(local_defs, {"foo"})
+
+
+# ---------------------------------------------------------------------------
+# A toolkit checkout. The three kits below mirror the main-side results that
+# #179, #180 and #182 restated; the rest are distractors that share notation
+# (∑, ‖·‖, ∫, log, totient) without being the same result.
+
+TOOLKIT_FILES = {
+    "lean/GoldbachCircleToolkit/FareySobolevKit.lean": (
+        "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\n"
+        "noncomputable def phase (x : ℝ) : ℂ :=\n  Complex.exp (((2 * Real.pi * x : ℝ) : ℂ) * Complex.I)\n\n"
+        "theorem phase_add (x y : ℝ) : phase (x + y) = phase x * phase y := by\n  sorry\n\n"
+        "theorem norm_phase (x : ℝ) : ‖phase x‖ = 1 := by\n  sorry\n\n"
+        "noncomputable def poly (N : ℕ) (a : ℕ → ℂ) (t : ℝ) : ℂ :=\n"
+        "  ∑ k ∈ Finset.range N, a k * phase ((k : ℝ) * t)\n\n"
+        "theorem integral_phase_int (k : ℤ) :\n"
+        "    (∫ t in (0 : ℝ)..1, phase ((k : ℝ) * t)) = if k = 0 then 1 else 0 := by\n  sorry\n\n"
+        "theorem poly_norm_le (N : ℕ) (a : ℕ → ℂ) (t : ℝ) :\n"
+        "    ‖poly N a t‖ ≤ ∑ k ∈ Finset.range N, ‖a k‖ := by\n  sorry\n\n"
+        "theorem trigPoly_parseval (N : ℕ) (a : ℕ → ℂ) :\n"
+        "    (∫ t in (0 : ℝ)..1, ‖poly N a t‖ ^ 2) = ∑ k ∈ Finset.range N, ‖a k‖ ^ 2 := by\n  sorry\n\n"
+        "end GoldbachCircleToolkit\n"),
+    "lean/GoldbachCircleToolkit/FejerSamplingKit.lean": (
+        "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\n"
+        "noncomputable def circlePoly (M : ℕ) (c : ℕ → ℂ) : C(AddCircle (1 : ℝ), ℂ) :=\n"
+        "  ∑ j ∈ Finset.range M, c j • fourier (j : ℤ)\n\n"
+        "theorem circlePoly_parseval (M : ℕ) (c : ℕ → ℂ) :\n"
+        "    (∫ x in (0 : ℝ)..1, ‖circlePoly M c (x : AddCircle (1 : ℝ))‖ ^ 2) =\n"
+        "      ∑ j ∈ Finset.range M, ‖c j‖ ^ 2 := by\n  sorry\n\n"
+        "theorem fejer_weight_nonneg (L j : ℕ) (hj : j ≤ L) : 0 ≤ (1 - (j : ℝ) / (L + 1)) := by\n  sorry\n\n"
+        "end GoldbachCircleToolkit\n"),
+    "lean/GoldbachCircleToolkit/CongruenceVarianceCircleKit.lean": (
+        "import Mathlib\nimport GoldbachCircleToolkit.FareySobolevKit\n\nnamespace GoldbachCircleToolkit\n\n"
+        "noncomputable def modPhase (D : ℕ) (u : ℤ) (m : ZMod D) : ℂ :=\n"
+        "  fourier (u * (m.val : ℤ)) ((1 / D : ℝ) : AddCircle (1 : ℝ))\n\n"
+        "/-- Classical Ramanujan sum. -/\n"
+        "noncomputable def ramanujanSum (D : ℕ) [NeZero D] (k : ℤ) : ℂ :=\n"
+        "  ∑ x : (ZMod D)ˣ, modPhase D k (x : ZMod D)\n\n"
+        "theorem ramanujanSum_coprime_eq_moebius :\n"
+        "    ∀ d : ℕ, [NeZero d] → ∀ k : ℤ, Nat.Coprime k.natAbs d →\n"
+        "      ramanujanSum d k = ((ArithmeticFunction.moebius d : ℤ) : ℂ) := by\n  sorry\n\n"
+        "theorem ramanujanSum_eq_moebius_mul_totient_div {D : ℕ} [NeZero D] (k : ℤ) :\n"
+        "    (((D / Nat.gcd k.natAbs D).totient : ℕ) : ℂ) * ramanujanSum D k =\n"
+        "      (D.totient : ℂ) * ((ArithmeticFunction.moebius (D / Nat.gcd k.natAbs D) : ℤ) : ℂ) := by\n"
+        "  sorry\n\n"
+        "theorem sum_totient_divisors (n : ℕ) : ∑ d ∈ n.divisors, Nat.totient d = n := by\n  sorry\n\n"
+        "theorem moebius_sq_le_one (n : ℕ) : (ArithmeticFunction.moebius n) ^ 2 ≤ 1 := by\n  sorry\n\n"
+        "theorem totient_mul_coprime {m n : ℕ} (h : Nat.Coprime m n) :\n"
+        "    Nat.totient (m * n) = Nat.totient m * Nat.totient n := by\n  sorry\n\n"
+        "end GoldbachCircleToolkit\n"),
+    "lean/GoldbachCircleToolkit/CenteredBilinearReflectionKit.lean": (
+        "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\n"
+        "theorem nonunit_mangoldt_sum_le (q n : ℕ) (hq : 1 ≤ q) (hn : 1 ≤ n) :\n"
+        "    (∑ k ∈ (Finset.range (n + 1)).filter (fun k => ¬ Nat.Coprime k q),\n"
+        "        ArithmeticFunction.vonMangoldt k) ≤\n"
+        "      (q.primeFactors.card : ℝ) * Real.log n := by\n  sorry\n\n"
+        "theorem vonMangoldt_le_log (n : ℕ) : ArithmeticFunction.vonMangoldt n ≤ Real.log n := by\n  sorry\n\n"
+        "theorem chebyshev_psi_le (n : ℕ) :\n"
+        "    ∑ k ∈ Finset.range (n + 1), ArithmeticFunction.vonMangoldt k ≤ 2 * Real.log 2 * n := by\n  sorry\n\n"
+        "theorem card_primeFactors_le (q : ℕ) (hq : 1 ≤ q) :\n"
+        "    (q.primeFactors.card : ℝ) ≤ Real.log q / Real.log 2 + 1 := by\n  sorry\n\n"
+        "end GoldbachCircleToolkit\n"),
+    "lean/GoldbachCircleToolkit/AnalyticTricksKit.lean": (
+        "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\n"
+        "theorem log_le_sub_one_small (x : ℝ) (h1 : 1 ≤ x) (h2 : x ≤ 100) : Real.log x ≤ x - 1 := by\n  sorry\n\n"
+        "theorem lipschitz_l4_lower {P : ℝ → ℂ} {L B a : ℝ} (hL : 0 < L) (hB : 0 < B) :\n"
+        "    B ^ 5 / (16 * L) ≤ ∫ t in a..(a + B / L), ‖P t‖ ^ 4 := by\n  sorry\n\n"
+        "theorem cauchy_schwarz_sum (s : Finset ℕ) (f g : ℕ → ℝ) :\n"
+        "    (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2 := by\n  sorry\n\n"
+        "theorem log_le_sub_one (x : ℝ) (hx : 0 < x) : Real.log x ≤ x - 1 := by\n  sorry\n\n"
+        "theorem norm_ofReal_nonneg {x : ℝ} (hx : 0 ≤ x) : ‖(x : ℂ)‖ = x := by\n  sorry\n\n"
+        "theorem norm_sum_le_sum_norm (s : Finset ℤ) (w : ℤ → ℂ) :\n"
+        "    ‖∑ k ∈ s, w k‖ ≤ ∑ k ∈ s, ‖w k‖ := by\n  sorry\n\n"
+        "theorem integral_sq_le (f : ℝ → ℝ) (a : ℝ) :\n"
+        "    (∫ t in a..(a + 1), f t) ^ 2 ≤ ∫ t in a..(a + 1), f t ^ 2 := by\n  sorry\n\n"
+        "end GoldbachCircleToolkit\n"),
+    "lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean": (
+        "import Mathlib\n\nnamespace TwistedGRH\n\n"
+        "noncomputable def ex (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * x)\n\n"
+        "theorem norm_ex (x : ℝ) : ‖ex x‖ = 1 := by\n  sorry\n\n"
+        "theorem twisted_sum_bound (N : ℕ) (hRH : DirichletLZerosOnLine) :\n"
+        "    ‖∑ n ∈ Finset.range N, (ArithmeticFunction.vonMangoldt n : ℂ) * ex n‖ ≤ N := by\n  sorry\n\n"
+        "end TwistedGRH\n"),
+    "lean/Examples.lean": (
+        "import GoldbachCircleToolkit.FareySobolevKit\n\nnamespace GoldbachCircleToolkitExamples\n\n"
+        "theorem phaseDemo : GoldbachCircleToolkit.phase 0 = 1 := by\n  sorry\n\n"
+        "end GoldbachCircleToolkitExamples\n"),
+    "lean/Examples/FejerSamplingDemo.lean": (
+        "import GoldbachCircleToolkit.FejerSamplingKit\n\n"
+        "theorem fejerDemo : (0 : ℝ) ≤ 1 - (1 : ℝ) / 3 := by\n  sorry\n"),
+    "lean/Scratch/NotIndexed.lean": "theorem scratch : True := trivial\n",
+}
+
+# The three drafts, as their pull requests first stated them.
+DRAFT_182 = (
+    "import Mathlib\n\nnamespace GoldbachCircleToolkit.CoprimeRamanujan\n\n"
+    "/-- The Ramanujan sum `c_q(a) = ∑_{(b, q) = 1} e(ab/q)`. -/\n"
+    "noncomputable def ramanujanSum (q : ℕ) (a : ℤ) : ℂ :=\n"
+    "  ∑ b ∈ (Finset.range q).filter (fun b => Nat.Coprime b q),\n"
+    "    Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((a : ℂ) * (b : ℂ) / (q : ℂ)))\n\n"
+    "theorem ramanujanSum_holder_mul (q : ℕ) (hq : 1 ≤ q) (a : ℤ) :\n"
+    "    ramanujanSum q a * (Nat.totient (q / Nat.gcd a.natAbs q) : ℂ) =\n"
+    "      (Nat.totient q : ℂ) * (ArithmeticFunction.moebius (q / Nat.gcd a.natAbs q) : ℂ) := by\n"
+    "  sorry\n\nend GoldbachCircleToolkit.CoprimeRamanujan\n")
+DRAFT_180 = (
+    "import Mathlib\n\nnamespace GoldbachCircleToolkit.VonMangoldtLogSeries\n\n"
+    "theorem vonMangoldt_noncoprime_sum_le_omega_mul_log {N q : ℕ} (hN : 1 ≤ N) (hq : 1 ≤ q) :\n"
+    "    (∑ n ∈ (Finset.Icc 1 N).filter (fun n => ¬ Nat.Coprime n q),\n"
+    "      ArithmeticFunction.vonMangoldt n) ≤\n"
+    "    (q.primeFactors.card : ℝ) * Real.log (N : ℝ) := by\n  sorry\n\n"
+    "end GoldbachCircleToolkit.VonMangoldtLogSeries\n")
+DRAFT_179 = (
+    "import Mathlib\n\nnamespace GoldbachCircleToolkit.ContinuousParseval\n\n"
+    "noncomputable def eChar (x : ℝ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ))\n\n"
+    "noncomputable def trigPoly (I : Finset ℤ) (w : ℤ → ℂ) (t : ℝ) : ℂ :=\n"
+    "  ∑ k ∈ I, w k * eChar ((k : ℝ) * t)\n\n"
+    "theorem continuous_parseval_int_shift (a : ℝ) (I : Finset ℤ) (w : ℤ → ℂ) :\n"
+    "    (∫ t : ℝ in a..(a + 1), ‖trigPoly I w t‖ ^ 2) = ∑ k ∈ I, ‖w k‖ ^ 2 := by\n  sorry\n\n"
+    "end GoldbachCircleToolkit.ContinuousParseval\n")
+# (draft, draft theorem, main-side results it restates, modules of the draft once merged)
+OVERLAPS = [
+    (DRAFT_182, "ramanujanSum_holder_mul", ["GoldbachCircleToolkit.ramanujanSum_eq_moebius_mul_totient_div"],
+     "CoprimeRamanujan"),
+    (DRAFT_180, "vonMangoldt_noncoprime_sum_le_omega_mul_log", ["GoldbachCircleToolkit.nonunit_mangoldt_sum_le"],
+     "VonMangoldtNoncoprime"),
+    (DRAFT_179, "continuous_parseval_int_shift",
+     ["GoldbachCircleToolkit.trigPoly_parseval", "GoldbachCircleToolkit.circlePoly_parseval"], "ContinuousParseval"),
+]
+
+
+def top_names(groups, theorem, k=3):
+    group = next(g for g in groups if g["query"].split(".")[-1] == theorem)
+    return [c["name"] for _, c, _ in group["hits"][:k]]
+
+
+class RelatedTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name) / "toolkit"
+        for rel, text in TOOLKIT_FILES.items():
+            p = cls.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        cls.index = L.build(cls.root, commit=COMMIT)
+        cls.drafts = {}
+        for i, (src, *_rest) in enumerate(OVERLAPS):
+            p = Path(cls.tmp.name) / f"Draft{i}.lean"
+            p.write_text(src, encoding="utf-8")
+            cls.drafts[i] = p
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_build_detects_the_toolkit_and_its_roots(self):
+        self.assertEqual(self.index["profile"], "toolkit")
+        names = sorted(m["name"] for m in self.index["modules"])
+        self.assertIn("Examples", names)
+        self.assertIn("Examples.FejerSamplingDemo", names)
+        self.assertIn("TwistedPrimeSumGRH.TwistedPrimeSumGRH", names)
+        self.assertNotIn("Scratch.NotIndexed", names)
+        m = next(m for m in self.index["modules"] if m["name"].endswith("CongruenceVarianceCircleKit"))
+        self.assertTrue(L.permalink(self.index, m, 3).startswith(f"{L.TOOLKIT_REPO_URL}/blob/{COMMIT}/lean/"))
+        self.assertIn("GoldbachCircleToolkit.ramanujanSum", {d["name"] for d in self.index["defs"]})
+
+    def test_include_option(self):
+        self.assertEqual(L.resolve_include("auto", self.root), ("toolkit", L.TOOLKIT_INCLUDE))
+        self.assertEqual(L.resolve_include("desk", self.root)[1], L.DEFAULT_INCLUDE)
+        profile, roots = L.resolve_include("TwistedPrimeSumGRH., Examples", self.root)
+        self.assertEqual((profile, roots), ("custom", ("TwistedPrimeSumGRH.", "Examples")))
+        only = L.build(self.root, include=roots)
+        self.assertEqual(sorted(m["name"] for m in only["modules"]),
+                         ["Examples", "TwistedPrimeSumGRH.TwistedPrimeSumGRH"])
+        with self.assertRaises(SystemExit):
+            L.resolve_include(" , ", self.root)
+
+    def test_features_read_notation_and_ignore_variables(self):
+        concl, hyps, unfold = L.statement_features(
+            "(q n : ℕ) (hq : 1 ≤ q) : (∑ k ∈ (Finset.range (n + 1)).filter (fun k => ¬ k.Coprime q), Λ k) ≤ "
+            "(q.primeFactors.card : ℝ) * Real.log n")
+        for f in ("sum", "range", "filter", "coprime", "vonmangoldt", "primefactors", "card", "log", "ℝ"):
+            self.assertIn(f, concl)
+        for v in ("q", "n", "k", "hq"):
+            self.assertNotIn(v, concl + hyps)
+        self.assertIn("ℕ", hyps)
+        # Only names that may be project definitions are unfolded: not notation, not `Real.log`.
+        self.assertEqual(unfold, [])
+        self.assertEqual(L.statement_features("(N : ℕ) : poly N 0 = GoldbachCircleToolkit.phase 0 ^ 2")[2],
+                         ["phase", "poly"])
+        # `Nat.Coprime k q` and `k.Coprime q` are the same constant; a bound `μ` is not Möbius.
+        self.assertEqual(L.text_features("Nat.Coprime k q"), L.text_features("k.Coprime q", {"k"}))
+        self.assertNotIn("moebius", L.statement_features("(μ : MeasureTheory.Measure ℝ) : μ Set.univ = 1")[0])
+        self.assertIn("moebius", L.statement_features("(n : ℕ) : μ n ^ 2 ≤ 1")[0])
+        self.assertEqual(L.shape_features("(∫ t in a..b, ‖f t‖ ^ 2) = ∑ k ∈ s, ‖w k‖ ^ 2"),
+                         {"~∫‖", "~‖‖", "~‖^2", "~^2=", "~=∑", "~∑‖"})
+
+    def test_definitions_are_unfolded(self):
+        poly = next(d for d in self.index["defs"] if d["name"] == "GoldbachCircleToolkit.poly")
+        self.assertIn("phase", poly["feats"])
+        e = L.Related(self.index)
+        mi = poly["module"]
+        vec, concepts = e.vector(["poly"], [], {"poly"}, e.lookup_in_module(mi))
+        self.assertEqual(concepts, {"poly", "phase"})
+        self.assertIn("exp", vec)  # poly -> phase -> exp, two levels down
+        self.assertLess(vec["exp"], vec["poly"])
+        # A tactic body and the lemma names in it are not part of a definition.
+        feats, unfold = L.def_features("(n : ℕ) : ℕ := by simp [one_pow, Nat.succ_le_iff]; exact helperDef n",
+                                       "f")
+        self.assertEqual((feats, unfold), (["ℕ"], []))
+
+    def test_the_three_overlaps_rank_in_the_top_three(self):
+        for i, (_, theorem, targets, _) in enumerate(OVERLAPS):
+            top = top_names(L.related(self.index, path=self.drafts[i], limit=3, min_score=0), theorem)
+            for t in targets:
+                self.assertIn(t, top, f"{theorem}: {t} not in top 3 {top}")
+
+    def test_draft_definition_finds_the_existing_definition(self):
+        groups = L.related(self.index, path=self.drafts[0], defs=True, limit=3)
+        g = next(g for g in groups if g["kind"] == "def" and g["query"].endswith("ramanujanSum"))
+        self.assertEqual(g["hits"][0][1]["name"], "GoldbachCircleToolkit.ramanujanSum")
+        self.assertIn("same name", g["hits"][0][2])
+
+    def test_statement_keys_and_name_queries(self):
+        stmt = ("theorem t {N q : ℕ} (hq : 1 ≤ q) : (∑ n ∈ (Finset.Icc 1 N).filter (fun n => ¬ Nat.Coprime n q), "
+                "ArithmeticFunction.vonMangoldt n) ≤ (q.primeFactors.card : ℝ) * Real.log N := by simp")
+        hits = L.related(self.index, statement=stmt, limit=3)[0]["hits"]
+        self.assertEqual(hits[0][1]["name"], "GoldbachCircleToolkit.nonunit_mangoldt_sum_le")
+        self.assertTrue(0 < hits[0][0] <= 1)
+        hits = L.related(self.index, keys=["ramanujanSum", "totient", "moebius"], limit=2)[0]["hits"]
+        self.assertIn("GoldbachCircleToolkit.ramanujanSum_eq_moebius_mul_totient_div", [c["name"] for _, c, _ in hits])
+        hits = L.related(self.index, name="trigPoly_parseval", limit=3)[0]["hits"]
+        names = [c["name"] for _, c, _ in hits]
+        self.assertNotIn("GoldbachCircleToolkit.trigPoly_parseval", names)
+        self.assertEqual(names[0], "GoldbachCircleToolkit.circlePoly_parseval")
+        hits = L.related(self.index, name="trigPoly_parseval", exclude="FejerSampling", limit=3)[0]["hits"]
+        self.assertNotIn("GoldbachCircleToolkit.circlePoly_parseval", [c["name"] for _, c, _ in hits])
+        with self.assertRaises(SystemExit):
+            L.related(self.index, name="no_such_theorem")
+        # A finite-range certificate ranks below the unbounded result for an unbounded draft.
+        hits = L.related(self.index, statement="(y : ℝ) (hy : 0 < y) : Real.log y ≤ y - 1", limit=2)[0]["hits"]
+        self.assertEqual([c["name"].split(".")[-1] for _, c, _ in hits], ["log_le_sub_one", "log_le_sub_one_small"])
+
+    def test_an_indexed_file_is_not_its_own_neighbour(self):
+        path = self.root / "lean/GoldbachCircleToolkit/FareySobolevKit.lean"
+        groups = L.related(self.index, path=path, limit=5, min_score=0)
+        mods = {self.index["modules"][c["module"]]["name"] for g in groups for _, c, _ in g["hits"]}
+        self.assertNotIn("GoldbachCircleToolkit.FareySobolevKit", mods)
+        self.assertEqual(top_names(groups, "trigPoly_parseval", 1), ["GoldbachCircleToolkit.circlePoly_parseval"])
+
+    def test_cli(self):
+        out = Path(self.tmp.name) / "tk.json.gz"
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(L.main(["build", str(self.root), "--out", str(out), "--include", "toolkit"]), 0)
+        self.assertIn("(toolkit:", buf.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(L.main(["related", str(out), "--file", str(self.drafts[0])]), 0)
+        text = buf.getvalue()
+        self.assertIn("ramanujanSum_holder_mul", text)
+        self.assertIn("import GoldbachCircleToolkit.CongruenceVarianceCircleKit", text)
+        self.assertIn("shared: ", text)
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            L.main(["related", str(out), "--keys", "vonMangoldt", "primeFactors", "--json", "--limit", "1"])
+        hit = json.loads(buf.getvalue())[0]["hits"][0]
+        self.assertEqual(hit["name"], "GoldbachCircleToolkit.nonunit_mangoldt_sum_le")
+        self.assertEqual(hit["module"], "GoldbachCircleToolkit.CenteredBilinearReflectionKit")
+        old = Path(self.tmp.name) / "v1.json"
+        old.write_text('{"version": 1}')
+        with self.assertRaises(SystemExit):
+            L.load(old)
+
+
+@unittest.skipUnless((ROOT / "lean" / "GoldbachCircleToolkit").is_dir(), "not a toolkit checkout")
+class RelatedOnThisCheckoutTests(unittest.TestCase):
+    """The same three drafts against the real toolkit. A target that has been renamed
+    or removed is skipped, and the drafts' own kits are excluded once they merge, so
+    the check follows main instead of breaking on unrelated changes."""
+
+    def test_the_three_overlaps_rank_in_the_top_three(self):
+        index = L.build(ROOT)
+        names = {d["name"] for d in index["decls"]}
+        with tempfile.TemporaryDirectory() as d:
+            for i, (src, theorem, targets, kit) in enumerate(OVERLAPS):
+                present = [t for t in targets if t in names]
+                if not present:
+                    continue
+                p = Path(d) / f"Draft{i}.lean"
+                p.write_text(src, encoding="utf-8")
+                groups = L.related(index, path=p, limit=3, min_score=0, exclude=kit)
+                top = top_names(groups, theorem)
+                with self.subTest(theorem=theorem):
+                    self.assertIn(present[0], top, f"{theorem}: {present[0]} not in top 3 {top}")
+
+
+# ---------------------------------------------------------------------------
+# Fingerprints and the pull-request duplicate check
+
+def fp(stmt, project=()):
+    return L.fingerprints(stmt, frozenset(project))
+
+
+class FingerprintTests(unittest.TestCase):
+    def test_two_counts_share_their_right_hand_side(self):
+        # #294 and LinnikMechanism2Mod3Kit: the same count under two definitions
+        a = fp("(L : ℕ) : zeroShiftCount (Finset.Icc 1 L) = 2 * L ^ 2 - L", {"zeroShiftCount"})
+        b = fp("(L : ℕ) : (dyadicQuadDiag L).card = 2 * L ^ 2 - L", {"dyadicQuadDiag"})
+        self.assertIn("S:2 * _ ^ 2 - _", a)
+        self.assertEqual(set(a) & set(b), {"S:2 * _ ^ 2 - _"})
+        self.assertIn("C:_.card = 2 * _ ^ 2 - _", b)
+        c = fp("(L : ℕ) : (dyadicQuadDiag L).card = 3 * L ^ 2 - L", {"dyadicQuadDiag"})
+        self.assertFalse(set(b) & set(c) - {"S:_.card"})  # numerals are kept
+
+    def test_casts_ascriptions_and_binder_ranges_are_dropped(self):
+        # #294 against ExplicitChebyshevMertensKit: `∃ a : ZMod d, a ≠ 0 ∧ …` and `∃ h ∈ Ico 1 d, …`
+        a = fp("(d : ℕ) [NeZero d] (hd : 2 ≤ d) (P : Finset ℕ) (hP : ∀ p ∈ P, ¬ d ∣ p) : "
+               "∃ a : ZMod d, a ≠ 0 ∧ (P.card : ℝ)/((d : ℝ)-1) ≤ ‖primeWave P (a.val/(d : ℝ))‖", {"primeWave"})
+        b = fp("{d : ℕ} (hd : 2 ≤ d) (P : Finset ℕ) (hmiss : ∀ n ∈ P, ¬ (d ∣ n)) : ∃ h ∈ Finset.Ico 1 d, "
+               "(P.card : ℝ) / ((d - 1 : ℕ) : ℝ) ≤ ‖∑ n ∈ P, rationalPhase d (h : ℤ) (n : ℤ)‖", {"rationalPhase"})
+        self.assertIn("S:_.card / ( _ - 1 )", set(a) & set(b))
+        self.assertIn("H:∀ , ¬ _ ∣ _", set(a) & set(b))
+        self.assertIn("R:_.card / ( _ - 1 ) ≤ ‖ _ ‖", a)
+
+    def test_integrals_keep_their_interval_and_project_functions_are_opaque(self):
+        # #299 against ContinuousParsevalTrigKit
+        a = fp("(h : ℤ) : (∫ x in (0 : ℝ)..1, mode h x) = if h = 0 then 1 else 0", {"mode"})
+        b = fp("(k : ℤ) : (∫ t : ℝ in (0 : ℝ)..1, eChar ((k : ℝ) * t)) = if k = 0 then 1 else 0", {"eChar"})
+        # `eChar (k * t)` keeps its argument in the `A:` piece only
+        self.assertEqual(set(b) - set(a), {"A:∫ in 0 .. 1 , _ ( _ * _ ) = if _ = 0 then 1 else 0"})
+        self.assertEqual(set(a), {k for k in b if not k.startswith("A:")})
+        self.assertIn("C:∫ in 0 .. 1 , _ = if _ = 0 then 1 else 0", a)
+        c = fp("(a : ℝ) (k : ℤ) : (∫ t : ℝ in a..(a + 1), eChar ((k : ℝ) * t)) = if k = 0 then 1 else 0",
+               {"eChar"})
+        self.assertNotEqual(set(a), set(c))
+
+    def test_symmetry_identities_keep_the_argument(self):
+        # #353 against CenteredBilinearReflectionKit: `C:` would be `_ = star _`, too short to count
+        a = fp("(s : Finset ℕ) (w : ℕ → ℝ) (t : ℝ) : weightedExpSum s w (1 - t) = star (weightedExpSum s w t)",
+               {"weightedExpSum"})
+        b = fp("(w : ℕ → ℝ) (n : ℕ) (t : ℝ) : "
+               "realWeightedFourierSum w n (1 - t) = conj (realWeightedFourierSum w n t)", {"realWeightedFourierSum"})
+        self.assertEqual(a, {"A:_ ( 1 - _ ) = star _": L.FP_ROLES["A"]})
+        self.assertEqual(a, b)  # `conj` is `star`
+        # a kit defines `EisensteinInt.conj`; a bare `conj` is still `star`
+        self.assertEqual(fp("(w : ℕ → ℝ) (n : ℕ) (t : ℝ) : realWeightedFourierSum w n (1 - t) = "
+                            "conj (realWeightedFourierSum w n t)", {"realWeightedFourierSum", "conj"}), a)
+        self.assertEqual(fp("(t : ℝ) : f (t + 1) = star (f t)", {"f"}), {"A:_ ( _ + 1 ) = star _": L.FP_ROLES["A"]})
+        self.assertEqual(fp("(t : ℝ) : f t = star (f t)", {"f"}), {})  # a one-token argument stays opaque
+        for text in ("conj z", "(starRingEnd ℂ) z", "star z"):
+            self.assertIn("star", L.text_features(text))
+
+    def test_big_operators_lose_their_binders(self):
+        # #291 against FiberGaussCircleKit
+        a = fp("(z : (ZMod q)ˣ → ℂ) : ∑ χ, ‖coeff z χ‖ ^ 2 = (q.totient : ℝ) * ∑ a, ‖z a‖ ^ 2", {"coeff"})
+        b = fp("{D : ℕ} [NeZero D] (s : Finset (ZMod D)ˣ) (f : (ZMod D)ˣ → ℂ) : "
+               "(∑ χ : DirichletCharacter ℂ D, ‖∑ x ∈ s, star (χ (x : ZMod D)) * f x‖ ^ 2) = "
+               "(D.totient : ℝ) * ∑ x ∈ s, ‖f x‖ ^ 2")
+        self.assertIn("S:_.totient * ∑ ‖ _ ‖ ^ 2", set(a) & set(b))
+        whole = next(k for k in b if k.startswith("C:"))
+        self.assertEqual(whole, "C:∑ ‖ ∑ star _ * _ ‖ ^ 2 = _.totient * ∑ ‖ _ ‖ ^ 2")
+
+    def test_shapes_without_content_and_data_binders_are_skipped(self):
+        f = fp("(a b c d : ℝ) (w : Fin 4 → ℤ) (h : a ≤ b) : a - c ≤ b * d ∧ c ≤ d")
+        self.assertEqual(f, {})
+        g = fp("(n : ℕ) (hn : 3 ≤ n) (hm : ∀ m < n, 0 < f m) : Nat.choose n 2 ≤ n ^ 2")
+        self.assertIn("H:∀ , 0 < _", g)
+        self.assertEqual(g["H:∀ , 0 < _"], L.FP_ROLES["H"])
+
+    def test_shared_shapes_raise_the_score(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "lean/GoldbachCircleToolkit").mkdir(parents=True)
+            (root / "lean/GoldbachCircleToolkit/CountKit.lean").write_text(
+                "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\n"
+                "def quadDiag (L : ℕ) : Finset (ℕ × ℕ) := (Finset.range L ×ˢ Finset.range L).filter (fun t => t.1 = t.2)\n\n"
+                "theorem quadDiag_card (L : ℕ) : (quadDiag L).card = 2 * L ^ 2 - L := by\n  sorry\n\n"
+                "theorem quadDiag_card_le (L : ℕ) : (quadDiag L).card ≤ 2 * L ^ 2 := by\n  sorry\n\n"
+                "end GoldbachCircleToolkit\n", encoding="utf-8")
+            index = L.build(root, commit=COMMIT)
+            e = L.Related(index)
+            stmt = "(L : ℕ) : zeroShift (Finset.Icc 1 L) = 2 * L ^ 2 - L"
+            fc, fh, fu = L.statement_features(stmt)
+            plain = e.rank(fc, fh, fu, e.lookup_for_draft(), limit=5)
+            boosted = e.rank(fc, fh, fu, e.lookup_for_draft(), limit=5, fps=e.fingerprints_of(stmt, {"zeroShift"}))
+            score = lambda hits: {c["name"].split(".")[-1]: s for s, c, _ in hits}  # noqa: E731
+            self.assertGreater(score(boosted)["quadDiag_card"], score(plain)["quadDiag_card"])
+            self.assertEqual(boosted[0][1]["name"], "GoldbachCircleToolkit.quadDiag_card")
+            self.assertIn("shape 2 * _ ^ 2 - _", boosted[0][2])
+
+    def test_a_symmetry_identity_finds_its_restatement(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "lean/GoldbachCircleToolkit").mkdir(parents=True)
+            (root / "lean/GoldbachCircleToolkit/ReflectKit.lean").write_text(
+                "import Mathlib\n\nnamespace GoldbachCircleToolkit\n\nopen ComplexConjugate\n\n"
+                "noncomputable def realWeightedFourierSum (w : ℕ → ℝ) (n : ℕ) (t : ℝ) : ℂ :=\n"
+                "  ∑ m ∈ Finset.range n, (w m : ℂ) * Complex.exp (2 * Real.pi * Complex.I * m * t)\n\n"
+                "theorem realWeightedFourierSum_reflect (w : ℕ → ℝ) (n : ℕ) (t : ℝ) :\n"
+                "    realWeightedFourierSum w n (1 - t) = conj (realWeightedFourierSum w n t) := by\n  sorry\n\n"
+                "theorem realWeightedFourierSum_neg (w : ℕ → ℝ) (n : ℕ) (t : ℝ) :\n"
+                "    realWeightedFourierSum w n (-t) = conj (realWeightedFourierSum w n t) := by\n  sorry\n\n"
+                "end GoldbachCircleToolkit\n", encoding="utf-8")
+            e = L.Related(L.build(root, commit=COMMIT))
+            stmt = "(s : Finset ℕ) (w : ℕ → ℝ) (t : ℝ) : weightedExpSum s w (1 - t) = star (weightedExpSum s w t)"
+            fc, fh, fu = L.statement_features(stmt)
+            fps = e.fingerprints_of(stmt, {"weightedExpSum"})
+            hits = e.rank(fc, fh, fu, e.lookup_for_draft(), limit=5, fps=fps)
+            self.assertEqual(hits[0][1]["name"], "GoldbachCircleToolkit.realWeightedFourierSum_reflect")
+            self.assertIn("shape _ ( 1 - _ ) = star _", hits[0][2])
+            self.assertGreater(hits[0][0], hits[1][0])  # `f (-t)` is another identity
+
+
+NEW_KIT = (
+    "import Mathlib\n\nnamespace GoldbachCircleToolkit.FoldedLags\n\n"
+    "noncomputable def e (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * x)\n\n"
+    "noncomputable def mode (h : ℤ) (x : ℝ) : ℂ := e (h * x)\n\n"
+    "/-- Whole-circle orthogonality for an integer mode. -/\n"
+    "theorem integral_mode (h : ℤ) : (∫ x in (0 : ℝ)..1, mode h x) = if h = 0 then 1 else 0 := by\n  sorry\n\n"
+    "theorem choose_two_mul (n : ℕ) : n.choose 2 * 2 = n * (n - 1) := by\n  sorry\n\n"
+    "private theorem helper (n : ℕ) : n ≤ n + 1 := by omega\n\n"
+    "end GoldbachCircleToolkit.FoldedLags\n")
+
+
+class DuplicateCheckTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.base = Path(cls.tmp.name) / "base"
+        cls.head = Path(cls.tmp.name) / "head"
+        for root in (cls.base, cls.head):
+            for rel, text in TOOLKIT_FILES.items():
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+        (cls.head / "lean/GoldbachCircleToolkit/FoldedLagsKit.lean").write_text(NEW_KIT, encoding="utf-8")
+        tricks = cls.head / "lean/GoldbachCircleToolkit/AnalyticTricksKit.lean"
+        tricks.write_text(tricks.read_text(encoding="utf-8").replace("(h2 : x ≤ 100)", "(h2 : x ≤ 1000)"),
+                          encoding="utf-8")
+        cls.paths = L.changed_toolkit_files(cls.base, cls.head)
+        cls.report = L.duplicate_check(cls.base, cls.head, cls.paths)
+        cls.by_name = {r["name"].split(".")[-1]: r for r in cls.report}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_only_new_or_changed_public_theorems_are_checked(self):
+        self.assertEqual(self.paths, ["lean/GoldbachCircleToolkit/AnalyticTricksKit.lean",
+                                      "lean/GoldbachCircleToolkit/FoldedLagsKit.lean"])
+        self.assertEqual(set(self.by_name), {"integral_mode", "choose_two_mul", "log_le_sub_one_small"})
+
+    def test_a_restatement_is_flagged_with_its_original_first(self):
+        r = self.by_name["integral_mode"]
+        self.assertTrue(r["flagged"])
+        top = r["hits"][0]
+        self.assertEqual(top["name"], "GoldbachCircleToolkit.integral_phase_int")
+        self.assertGreaterEqual(top["score"], L.DUP_FLAG)
+        self.assertTrue(any(s.startswith("shape ") for s in top["shared"]), top["shared"])
+        self.assertEqual(r["defs"], ["GoldbachCircleToolkit.FoldedLags.mode"])
+        self.assertEqual(top["defs"], ["GoldbachCircleToolkit.phase"])
+        self.assertEqual(r["line"], 10)
+
+    def test_unrelated_theorems_are_listed_but_not_flagged(self):
+        self.assertFalse(self.by_name["choose_two_mul"]["flagged"])
+        for r in self.report:
+            hits = r["hits"]
+            if r["flagged"]:
+                self.assertLessEqual(len(hits), L.DUP_TOP)
+            else:  # the best neighbour, and the next ones only from DUP_BELOW_FLOOR
+                self.assertLessEqual(len(hits), L.DUP_BELOW_TOP)
+                self.assertTrue(all(h["score"] >= L.DUP_BELOW_FLOOR for h in hits[1:]), hits)
+            self.assertEqual([h["score"] for h in hits], sorted((h["score"] for h in hits), reverse=True))
+
+    def test_below_the_cutoff_more_neighbours_are_listed(self):
+        r = self.by_name["choose_two_mul"]
+        wide = L.duplicate_check(self.base, self.head, self.paths, below_floor=0.0)
+        rec = next(x for x in wide if x["name"] == r["name"])
+        self.assertGreater(len(rec["hits"]), len(r["hits"]))
+        self.assertEqual(rec["hits"][0]["name"], r["hits"][0]["name"])
+        md = L.render_duplicate_markdown(wide)
+        line = next(x for x in md.splitlines() if x.startswith(f"- `{r['name']}`"))
+        self.assertEqual(line.count("; "), len(rec["hits"]) - 1)
+
+    def test_own_module_and_examples_are_never_neighbours(self):
+        for r in self.report:
+            for h in r["hits"]:
+                self.assertNotEqual(h["module"], r["module"])
+                self.assertFalse(h["module"].startswith("Examples"))
+
+    def test_confirmation_pairs_and_lean_source(self):
+        pairs = L.confirmation_pairs(self.report)
+        self.assertEqual([(p["new"], p["old"]) for p in pairs],
+                         [("GoldbachCircleToolkit.FoldedLags.integral_mode", "GoldbachCircleToolkit.integral_phase_int")])
+        self.assertEqual(pairs[0]["unfold"], ["GoldbachCircleToolkit.FoldedLags.mode", "GoldbachCircleToolkit.phase"])
+        src, layout = L.lean_confirmation_source(pairs)
+        lines = src.splitlines()
+        self.assertEqual(lines[:2], ["import GoldbachCircleToolkit.FareySobolevKit",
+                                     "import GoldbachCircleToolkit.FoldedLagsKit"])
+        self.assertEqual([a for *_, a in layout], list(L.DUP_CONFIRM_ATTEMPTS))
+        for k, (start, end, i, attempt) in enumerate(layout):
+            block = "\n".join(lines[start - 1:end])
+            self.assertIn("example : type_of% @GoldbachCircleToolkit.FoldedLags.integral_mode := by", block)
+            self.assertIn(f"maxHeartbeats {L.DUP_CONFIRM_HEARTBEATS}", block)
+            self.assertIn(f'#print "related-check {k}"', block)
+        # cheap attempts of every pair before any `exact?`
+        two = pairs + [dict(pairs[0], new="GoldbachCircleToolkit.FoldedLags.other", unfold=[])]
+        self.assertEqual([(i, a) for *_, i, a in L.lean_confirmation_source(two)[1]],
+                         [(0, "exact"), (1, "exact"), (0, "simpa"), (1, "simpa"), (0, "simpa-unfold"),
+                          (0, "exact?"), (1, "exact?")])
+        self.assertIn("simpa [GoldbachCircleToolkit.FoldedLags.mode, GoldbachCircleToolkit.phase] using "
+                      "@GoldbachCircleToolkit.integral_phase_int", src)
+        self.assertIn("exact? using h", src)
+        self.assertEqual(L.confirmation_pairs(self.report, roots=("Other.",)), [])
+
+    def test_confirmation_pairs_need_plain_names(self):
+        # names read from a pull request end up in a generated Lean file
+        flagged = next(r for r in self.report if r["flagged"])
+        for bad in ("GoldbachCircleToolkit.«a b»", "GoldbachCircleToolkit.x := by sorry\nexample",
+                    "GoldbachCircleToolkit.x; #eval 1"):
+            rec = dict(flagged, name=bad)
+            self.assertEqual(L.confirmation_pairs([rec]), [])
+        rec = dict(flagged, defs=flagged["defs"] + ["GoldbachCircleToolkit.«weird»"])
+        self.assertNotIn("GoldbachCircleToolkit.«weird»", L.confirmation_pairs([rec])[0]["unfold"])
+
+    def test_parse_confirmation(self):
+        layout = [(3, 7, 0, "exact"), (8, 12, 0, "simpa"), (13, 17, 1, "exact"), (18, 22, 1, "exact?"),
+                  (23, 27, 2, "exact?"), (28, 32, 3, "exact")]
+
+        def mark(k, line):
+            return {"severity": "information", "pos": {"line": line}, "data": f"related-check {k}\n"}
+
+        msgs = [{"severity": "error", "pos": {"line": 5}, "data": "type mismatch"}, mark(0, 6), mark(1, 11),
+                {"severity": "error", "pos": {"line": 15}, "data": "type mismatch"}, mark(2, 16),
+                {"severity": "information", "pos": {"line": 20}, "data": "Try this: exact h n (by omega)"},
+                mark(3, 21), {"severity": "information", "pos": {"line": 25}, "data": "no suggestion"}, mark(4, 26)]
+        out = L.parse_confirmation(msgs, layout, 4)
+        self.assertEqual(out[0], {"attempt": "simpa", "detail": ""})
+        self.assertEqual(out[1], {"attempt": "exact?", "detail": "exact h n (by omega)"})
+        self.assertIsNone(out[2])
+        # block 5 has no marker: Lean never got there (a run cut short), so no claim
+        self.assertIsNone(out[3])
+        # without markers nothing counts, even with no errors
+        self.assertEqual(L.parse_confirmation([], layout, 4), [None] * 4)
+
+    def test_markdown_and_cli(self):
+        md = L.render_duplicate_markdown(self.report, [{"new": "GoldbachCircleToolkit.FoldedLags.integral_mode",
+                                                        "old": "GoldbachCircleToolkit.integral_phase_int",
+                                                        "result": {"attempt": "simpa", "detail": ""}}])
+        self.assertIn("### Related results already on main (advisory, never blocks)", md)
+        self.assertIn("`GoldbachCircleToolkit.FoldedLags.integral_mode` "
+                      "(`lean/GoldbachCircleToolkit/FoldedLagsKit.lean:10`)", md)
+        self.assertIn("proved from the first by `simpa`", md)
+        # names come from pull requests: a `|` must not break the table, a backtick the code span
+        odd = [dict(r, name=r["name"] + "|x`y") if r["flagged"] else r for r in self.report]
+        self.assertIn("`GoldbachCircleToolkit.FoldedLags.integral_mode\\|x'y`", L.render_duplicate_markdown(odd))
+        self.assertIn("<details><summary>Theorems below the cutoff</summary>", md)
+        self.assertIn(f"up to {L.DUP_BELOW_TOP - 1} more scoring ≥ {L.DUP_BELOW_FLOOR:.2f}", md)
+        self.assertEqual(L.render_duplicate_markdown([]), "")
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(L.main(["dupcheck", str(self.base), str(self.head), "--json"]), 0)
+        self.assertEqual({r["name"] for r in json.loads(buf.getvalue())}, {r["name"] for r in self.report})
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            L.main(["dupcheck", str(self.base), str(self.head)])
+        self.assertIn("3 new or changed public theorems in 2 module(s); 1 with", buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

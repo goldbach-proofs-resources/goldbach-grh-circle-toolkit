@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-11-wave6",
+  "sources": {
+    "arxiv": "2026-12-11T08:50:00Z",
+    "eudml_numdam": "2026-12-11T08:50:00Z",
+    "github": "2026-12-11T08:50:00Z",
+    "openalex": "2026-12-11T08:50:00Z",
+    "zbmath": "2026-12-11T08:50:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 6 (21 accepted entries promoted + 1 withdrawn preprint quarantined in rejected.d/)."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "HadicTaperedSlotKit",
+  "kind": "lean",
+  "stage": "sieve",
+  "summary": "Pure-Mathlib sharp exponent and slot-allocation laws for the H-adic fiber moment-contraction engine: unconditional k = 1 impossibility (spectral root >= sqrt(2 e log 2) > 1), exact equal-allocation fixed-k ceiling L^((k - 1 - 4 E_0)/(2 k)), unequal-band cofactor bijection and gcd recovery (permitting J_k = 0), weighted AM-GM slot-product optimality, supercritical finite-k sqrt(L log L) existence for k > 2 + 4 E_0 (k = 3 at E_0 = 0), boundary-strip k-fold exponent boost for 1 + 4 E_0 < k <= 2 + 4 E_0, and two-sided cross-allocation raw-coordinate divisibility counterexample.",
+  "path": "lean/GoldbachCircleToolkit/HadicTaperedSlotKit.lean",
+  "import": "GoldbachCircleToolkit.HadicTaperedSlotKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HadicTaperedSlot.exp_ge_e_mul_self",
+    "GoldbachCircleToolkit.HadicTaperedSlot.k1_contraction_sq_lower_bound",
+    "GoldbachCircleToolkit.HadicTaperedSlot.k1_contraction_impossibility",
+    "GoldbachCircleToolkit.HadicTaperedSlot.rpow_exp_upper_bound",
+    "GoldbachCircleToolkit.HadicTaperedSlot.equal_allocation_fixed_k_ceiling",
+    "GoldbachCircleToolkit.HadicTaperedSlot.unequal_band_cofactor_card",
+    "GoldbachCircleToolkit.HadicTaperedSlot.unequal_band_gcd_eq_dummy",
+    "GoldbachCircleToolkit.HadicTaperedSlot.weighted_amgm_slot_product_le",
+    "GoldbachCircleToolkit.HadicTaperedSlot.supercritical_tapered_sqrt_L_log_L_witness",
+    "GoldbachCircleToolkit.HadicTaperedSlot.boundary_strip_tapered_boost",
+    "GoldbachCircleToolkit.HadicTaperedSlot.tapered_vs_equal_exponent_gap",
+    "GoldbachCircleToolkit.HadicTaperedSlot.twosided_cross_allocation_raw_coord_dvd_failure"
+  ],
+  "references": [
+    "lean/Examples/HadicTaperedSlotKitDemo.lean",
+    "docs/attribution.d/HadicTaperedSlotKit.md",
+    "docs/attempts/2026-12-08-hadic-tapered-slot-threshold.md"
+  ]
+}

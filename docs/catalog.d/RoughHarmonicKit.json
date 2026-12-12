@@ -1,0 +1,32 @@
+{
+  "id": "RoughHarmonicKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Bound reciprocal sums of rough numbers by multiplying each term by a small integer. The sum over positive s-rough numbers up to s^r is at most r + 1 for every natural exponent r.",
+  "path": "lean/GoldbachCircleToolkit/RoughHarmonicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RoughHarmonic.roughUpTo",
+    "GoldbachCircleToolkit.RoughHarmonic.harmonicSum",
+    "GoldbachCircleToolkit.RoughHarmonic.harmonic_blocks",
+    "GoldbachCircleToolkit.RoughHarmonic.harmonic_mul",
+    "GoldbachCircleToolkit.RoughHarmonic.harmonic_pow_succ",
+    "GoldbachCircleToolkit.RoughHarmonic.rough_coprime",
+    "GoldbachCircleToolkit.RoughHarmonic.rough_mul_injective",
+    "GoldbachCircleToolkit.RoughHarmonic.rough_mul_harmonic",
+    "GoldbachCircleToolkit.RoughHarmonic.rough_reciprocal_pow"
+  ],
+  "references": [
+    "lean/Examples/RoughHarmonicKitDemo.lean",
+    "docs/attribution.d/RoughHarmonicKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.RoughHarmonicKit",
+  "imports": [
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity"
+  ]
+}

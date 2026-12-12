@@ -62,6 +62,14 @@ private lemma exactGrid_char (m : ℤ) (hm : m.natAbs < q / q.gcd d) :
   rw [ite_eq_right hne, ite_eq_right h]
   simp
 
+/-- Discrete orthogonality on a translated grid below its first nonzero alias.
+This is the character case of the quadrature argument, useful independently of
+even moments, for instance in finite Riesz products. -/
+theorem grid_eChar_sum_zero (β : ℝ) (d : ℕ) (m : ℤ) (hm : m ≠ 0)
+    (hsize : m.natAbs < q / q.gcd d) :
+    ∑ u : ZMod q, eChar (m * (β + d * (u.val : ℝ) / q)) = 0 := by
+  rw [(exactGrid_char (β := β) m hsize).2, integral_eChar_int_unit, ite_eq_right hm, mul_zero]
+
 variable {ι : Type*} {D : ℕ}
 
 /-- Each pair of factors adds one frequency difference to the running mode.

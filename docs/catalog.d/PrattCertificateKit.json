@@ -1,0 +1,24 @@
+{
+  "id": "PrattCertificateKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Pratt (Lucas) primality certificates checked by fuelled structural recursion, with a soundness theorem; proves large primes by kernel reduction without trial division",
+  "path": "lean/GoldbachCircleToolkit/PrattCertificateKit.lean",
+  "symbols": [
+    "modPowAux",
+    "modPowAux_lt",
+    "modPowAux_cast",
+    "stripPow",
+    "dvd_stripPow",
+    "dvd_foldl_stripPow",
+    "checkNode",
+    "checkNodes",
+    "checkNode_prime",
+    "checkNodes_prime_of",
+    "checkNodes_prime"
+  ],
+  "import": "GoldbachCircleToolkit.PrattCertificateKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

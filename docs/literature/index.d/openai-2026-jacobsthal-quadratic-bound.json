@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-jacobsthal-quadratic-bound",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "A quadratic bound for Jacobsthal's function",
+  "title_alt": [
+    "Jacobsthal 函数的二次上界与双对数节省 h(k) << k^2 / (log log(3k))^2（Erdős 问题 #970）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprint 2026-09-25; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "linear-sieve",
+      "selberg-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "SelbergSieveWheelKit",
+      "ExplicitChebyshevMertensKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 021 预印本及 819 文件 Lean 4 形式化：肯定回答 Jacobsthal 二次上界问题（Erdős #970），证明对一切 k >= 1 与任意起点有向整数区间均满足 h(k) <= C k^2 / (log log(3k))^2，彻底消去 Iwaniec (1978) 经典 (k log k)^2 中的对数平方损失。",
+  "key_results": [
+    "Affirmatively answers Jacobsthal's quadratic-bound question (Erdos Problem #970): proves h(k) <= C k^2 / (log log(3k))^2 for an absolute constant C > 0 and every k >= 1, uniformly over all prescribed moduli with at most k distinct prime divisors and all signed integer interval starting points.",
+    "Removes the classical (log k)^2 loss from Iwaniec's 1978 bound h(k) << (k log k)^2 (formalized in jasondavies-2026-iwaniec-linear-sieve); also retains the quadratic bound h(k) <= C k^2 as a separate Comparator target while leaving the optimal growth order open.",
+    "Lean 4 formalization under OAI/NumberTheory/Jacobsthal/ (819 .lean files, Lean v4.34.1) pairs ComparatorChallenges.JacobsthalImproved (OAI.Erdos970.Erdos970Final.erdos_970_iterated_log) and ComparatorChallenges.Jacobsthal against OAI.NumberTheory.Jacobsthal.Main under [propext, Quot.sound, Classical.choice]."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-jacobsthal-quadratic-bound.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-021/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 预印本 README、CONTENTS.md 摘要、lean/docs/021.md 与 cfg_Jacobsthal Comparator 配置；该工作在 819 个 Lean 4.34.1 文件中形式化了 Jacobsthal 函数双对数节省界 h(k) <= C k^2 / (log log(3k))^2（超越 Iwaniec 1978 的 (k log k)^2），但属 AI 产出的未评审预印本，review: status: unchecked、enable_nanoda: false、绝对常数 C 非显式，且本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），上游 formalization.yaml 标记 review: status: unchecked，Comparator 配置设 enable_nanoda: false。",
+      "绝对常数非显式且最优阶未定：形式化仅给出存在性绝对常数 C > 0（constants_effective: false），未提取数值上界；lean/docs/021.md 亦明确说明 h(k) 的最优增长阶尚未确定。",
+      "外部 Lean 工具链锁定 v4.34.1（早于本仓 v4.36.0 与 jasondavies/iwaniec-linear-sieve 的 v4.35.0）；与本仓筛法轮盘工具交互时需注意版本隔离。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/021.md 形式化边界与 cfg_Jacobsthal Comparator JSON 配置，未通读 paper.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "预印本 PDF（2026-09-25，A quadratic bound for Jacobsthal's function，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/021.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 021 Lean 形式化范围说明与 Jacobsthal / JacobsthalImproved Comparator 链接（OAI/NumberTheory/Jacobsthal/，819 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-25",
+        "date": "2026-09-25",
+        "note": "Initial preprint establishing h(k) << k^2 / (log log(3k))^2 for Jacobsthal's function"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/Jacobsthal (819 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

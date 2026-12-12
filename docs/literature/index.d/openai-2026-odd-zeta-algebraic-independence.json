@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-odd-zeta-algebraic-independence",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Algebraic independence of odd zeta values",
+  "title_alt": [
+    "奇 zeta 值的代数无关性、Hoffman 基与 Zagier 维数公式"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (openai/math, Family 382-6, December 11/12, 2026 release, pinned commit 0a7d702ba75db81ba09de7600adeefcd637588c1, Apache-2.0; 18 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": null,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "DirichletSeriesAbelTailKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI 18 页未审预印本及三套 Lean 4.34.1 Comparator 挑战，结合混合 Tate 动机 2-adic 伽罗瓦稠密性与同源周期单值性预印本（382-3）宣称证明 pi, zeta(3), zeta(5), ... 代数无关、Hoffman {2,3}* 基与 Zagier 维数公式。",
+  "key_results": [
+    "Theorem 1.1 (thm:headline): Claims that pi, zeta(3), zeta(5), zeta(7), ... are algebraically independent over Qbar.",
+    "Theorem 1.2 (thm:hoffman) & eq. (1.1) (eq:zagier): Claims that for E = Q or Qbar, the Hoffman family (zeta(u))_{u in {2,3}*} (including the empty word) forms an E-basis of the E-algebra of multiple zeta values across all weights and in each weight w separately, yielding Zagier's dimension generating function sum_{w>=0} d_w t^w = 1/(1 - t^2 - t^3).",
+    "Corollary 5.2 (cor:eval): Establishes injectivity of Brown's period map per: E tensor_Q H -> E[MZV] by realizing truncated path motives in smooth affine cohomology (Proposition 3.2 & Lemma 3.3), proving 2-adic Galois Zariski density via Beilinson–Lichtenbaum / Bloch–Lichtenbaum over Q(i) (Proposition 4.2), and invoking the orbit bound Theorem 7.3 of the companion preprint Monodromy and algebraic relations among periods (382-3).",
+    "Lean 4.34.1 Comparator challenges HoffmanBasis, ZagierMZV, and RiemannZetaValues (0 sorry hits in solution modules; ZagierMZV.lean explicitly bridges reversed MZV index conventions via multiZeta_eq)."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-odd-zeta-algebraic-independence.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave7a-openai-audit (Antigravity + pinned commit 0a7d702ba75d full 1,706-line LaTeX & Lean inspection + verify_batch_7a_openai_erh.py)",
+    "summary": "通读了 382-6 全部 1,706 行 LaTeX 源码及 3 组 Lean 4.34.1 Comparator 挑战/解答文件，逻辑结构极为清晰（光滑仿射悬置 + Q(i) 上 2-adic 伽罗瓦稠密性 + Brown 动机 MZV 嵌入），并以 Python 精确核验了 w=0..25 全部 Hoffman 词计数、Padovan 递推与 6 组经典 MZV 恒等式；但关键算术输入完全依赖未审且不在 Comparator 范围内的伴生预印本 382-3（Monodromy and algebraic relations among periods），且 PR #8 未运行 Lean/Comparator、enable_nanoda=false、未本地编译。",
+    "caveats": [
+      "原始 AI 生成预印本（18 页，标注日期 December 9, 2026，随 2026-12-12 仓库发布），未经同行评审。",
+      "核心算术引擎（Proposition 5.1 中的周期轨道下界）显式调用伴生预印本 Monodromy and algebraic relations among periods（382-3，Theorem 7.3），而 382-3 本身同样未经同行评审、不在 Lean Comparator 覆盖范围，且因偏离解析数论主线被本知识库排除在收录范围之外（该伴生链经由 382-2 与 382-1）。",
+      "PR #8 明确声明 'Lean and Comparator were not run while preparing this PR'，lean/formalization.yaml 标注 review: status: unchecked，三份 Comparator JSON（HoffmanBasis / ZagierMZV / RiemannZetaValues）均设 enable_nanoda: false，Lean 工具链为 v4.34.1（低于本仓 v4.36.0）且本次核查未本地编译（所在 OAI/NumberTheory/Transcendence/ 目录共 11,724 个 .lean 文件）。",
+      "须注意正文中 Hoffman 记号（0 < m_1 < ... < m_r，末位 >= 2）与 ZagierMZV.lean 记号（n_1 > ... > n_k > 0，首位 >= 2）指标顺序互为反转（ZagierMZV.lean 已通过 multiZeta_eq 显式桥接）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Apache-2.0；382-6 预印本目录（18 页 paper.pdf 与 build/main.tex，1,706 行）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "含完整参考文献与 Appendix A 的原生 LaTeX 源码。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Lean v4.34.1 解答文件（HoffmanBasis.lean, ZagierMZV.lean, RiemannZetaValues.lean）及对应 ComparatorChallenges 配置。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（OpenAI）；本子系统坚持严格非营利公益学术定位，不镜像任何第三方 PDF/TeX/.lean 原文，仅存独立元数据索引、审慎摘要与可复现 Python 数值核查脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Initial OpenAI Math Release preprint (382-6, December 9/11, 2026 edition; 18 pp.) & unchecked Lean v4.34.1 Comparator targets"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

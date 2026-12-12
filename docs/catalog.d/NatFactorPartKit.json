@@ -1,0 +1,25 @@
+{
+  "id": "NatFactorPartKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Positive-integer factorization toolkit: coprime_div_pow_factorization (removing the full p-part p^v_p(x) of a nonzero x leaves a cofactor coprime to p) and prime_factor_part_decomp (for distinct primes p,q the {p,q}-part p^v_p(x) * q^v_q(x) divides x and its cofactor is coprime to both), plus the ordered-basis monomial comparison monomial_compare (for 1 <= a <= b <= c, a^p1*b^q1*c^r1 <= a^p2*b^q2*c^r2 under the exponent-sum inequalities) and four small parity/arithmetic lemmas (odd_prime_ge_three, odd_lt_add_two, sq_add_self_add_one_lt_sq, lt_two_and_sum_gt_one, odd_eq_three). Distinct from SigmaKit, which states the additivity/multiplicativity of the factorization assignment and the radical/divisor-sum; the two kits do not import each other and share no symbols.",
+  "path": "lean/GoldbachCircleToolkit/NatFactorPartKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NatFactorPartKit.coprime_div_pow_factorization",
+    "GoldbachCircleToolkit.NatFactorPartKit.prime_factor_part_decomp",
+    "GoldbachCircleToolkit.NatFactorPartKit.monomial_compare",
+    "GoldbachCircleToolkit.NatFactorPartKit.odd_prime_ge_three",
+    "GoldbachCircleToolkit.NatFactorPartKit.odd_lt_add_two",
+    "GoldbachCircleToolkit.NatFactorPartKit.sq_add_self_add_one_lt_sq",
+    "GoldbachCircleToolkit.NatFactorPartKit.lt_two_and_sum_gt_one",
+    "GoldbachCircleToolkit.NatFactorPartKit.odd_eq_three"
+  ],
+  "references": [
+    "lean/Examples/NatFactorPartKitDemo.lean",
+    "docs/attribution.d/NatFactorPartKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.NatFactorPartKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

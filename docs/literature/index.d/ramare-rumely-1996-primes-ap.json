@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "ramare-rumely-1996-primes-ap",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Primes in arithmetic progressions",
+  "title_alt": [
+    "等差数列中的素数分布显式界（Ramaré-Rumely 1996，RR96）"
+  ],
+  "authors": [
+    "Olivier Ramaré",
+    "Robert Rumely"
+  ],
+  "year": 1996,
+  "language": "en",
+  "venue": "Mathematics of Computation 65(213) (1996), 397–425",
+  "identifiers": {
+    "doi": "10.1090/s0025-5718-96-00669-2",
+    "arxiv_base": null,
+    "zbl": "0856.11042",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "computational-verification",
+      "goldbach-ternary"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "ExplicitApThetaTailBudgetKit",
+      "ArithProgCircleKit",
+      "PartialSummationKit"
+    ]
+  },
+  "one_line_takeaway": "等差数列素数显式界的历史里程碑（RR96）：结合 Rumely 有限 GRH 验证与平滑显式公式，给出全部模长 k <= 72 及精选模长至 k <= 432 在 x >= 10^{10} 与 10^{100} 下的显式 |theta(x; k, l) - x/phi(k)| <= eps(k) x；现代新工程应优先选用 BMOR (2018)（覆盖至 q <= 10^5 且紧约 128 倍）。",
+  "key_results": [
+    "Establishes unconditional fully explicit bounds |theta(x; k, l) - x/phi(k)| <= eps(k) * x for all x >= 10^{10} (and tighter tables for x >= 10^{100}) across every modulus k <= 72 and selected larger moduli up to k <= 432 (e.g., eps(3) = eps(4) ~ 0.002238 for x >= 10^{10}).",
+    "Combines Rumely's (1993) finite GRH verifications (T = 10,000 for k <= 13 and T = 2,500 for 14 <= k <= 72) with smoothed explicit formulas and explicit zero-counting estimates.",
+    "Historically cited by Helfgott (2013) and calr3/ternary-goldbach, while quantitatively superseded for modern applications by BMOR (2018, bmor-2018-explicit-primes-ap, covering all 3 <= q <= 10^5 with >128x tighter constants at x = 10^{10} for q = 3) and Platt (2016)."
+  ],
+  "digest_path": "docs/literature/digests/ramare-rumely-1996-primes-ap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1090/s0025-5718-96-00669-2 / Zbl 0856.11042 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "20 世纪末等差数列显式素数界的奠基标准表，方法严谨（支撑 Helfgott 2013 与 calr3 形式化链路）；主要注意事项在于其模长覆盖有限（k <= 72 全覆盖、精选至 432）且数值常数现已被 BMOR (2018) 与 Platt (2016) 大幅超越（如 q=3, x=10^{10} 处 BMOR 紧 128.35 倍），现代新形式化应优先采用 BMOR。",
+    "caveats": [
+      "已被现代显式表大幅超越（superseded_by bmor-2018-explicit-primes-ap）：RR96 在 x >= 10^{10}、k=3 处给出 eps(3) = 0.002238，而 BMOR (2018) 覆盖全部 3 <= q <= 10^5 且于 x = 10^{10}, q = 3 处给出 c_theta(3)/log(10^{10}) ~ 1.744e-5，收紧达 128.35 倍！除非复现 Helfgott (2013) / calr3 既有引用链，新工程应直接采用 BMOR (2018)。",
+      "门槛与尺度依赖：RR96 主表阈值起步于 x >= 10^{10}（另一套表为 x >= 10^{100}）；在中小尺度如 x = 10^5 处实测 |theta(x; q, a) - x/phi(q)| / x 可达 ~0.0029（超出 0.002238），切勿将 x >= 10^{10} 的表值误用于小 x！",
+      "有限 GRH 计算依赖与左极限端点：定理无条件成立，但其证明输入依赖 Rumely (1993) 的有限高度 GRH 数值计算（T = 10,000 对 k <= 13；T = 2,500 对 14 <= k <= 72），且与所有 Chebyshev 显式界一样，形式化须覆盖素数跳点左极限 x^-。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/s0025-5718-96-00669-2",
+        "notes": "AMS Mathematics of Computation 官方开放获取 DOI（Vol. 65, No. 213, 1996, pp. 397–425）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0856.11042",
+        "notes": "zbMATH 权威书目索引（Zbl 0856.11042）。"
+      }
+    ],
+    "copyright_note": "AMS Mathematics of Computation 开放存档论文；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1996-published",
+    "versions": [
+      {
+        "version": "1996-published",
+        "date": "1996",
+        "note": "Mathematics of Computation 65(213) (1996), 397-425"
+      }
+    ],
+    "superseded_by": [
+      "bmor-2018-explicit-primes-ap"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "CyclotomicValuationKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Cyclotomic four-case classification of the q-adic valuation of sigma(p^e) by d = orderOf (p : ZMod q): q | p, d = 1, 2 <= d with d not dividing e+1, and 2 <= d with d dividing e+1 (lifting-the-exponent), generalising PadicThreeKit.",
+  "path": "lean/GoldbachCircleToolkit/CyclotomicValuationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclotomicValuationKit.padicValNat_sumDivisors_eq_of_dvd",
+    "GoldbachCircleToolkit.CyclotomicValuationKit.padicValNat_sumDivisors_eq_zero_of_dvd",
+    "GoldbachCircleToolkit.CyclotomicValuationKit.padicValNat_sumDivisors_eq_of_order_one",
+    "GoldbachCircleToolkit.CyclotomicValuationKit.padicValNat_sumDivisors_eq_zero_of_not_dvd"
+  ],
+  "references": [
+    "lean/Examples/CyclotomicValuationKitDemo.lean",
+    "docs/attribution.d/CyclotomicValuationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CyclotomicValuationKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SigmaKit"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "BochnerFejerLocalRigidityKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib k=2 and k=4 Fejér kernel convolution powers with (H * distInt θ)^(-8) off-diagonal decay, main-lobe lower bounds, and Bochner non-negative autocorrelation local window energy rigidity.",
+  "path": "lean/GoldbachCircleToolkit/BochnerFejerLocalRigidityKit.lean",
+  "import": "GoldbachCircleToolkit.BochnerFejerLocalRigidityKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.Algebra.Ring.GeomSum",
+    "Mathlib.Algebra.Order.Round",
+    "Mathlib.Tactic",
+    "GoldbachCircleToolkit.ContinuousParsevalTrigKit",
+    "GoldbachCircleToolkit.FejerSamplingKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerL1Kernel",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerL1Kernel_eq_sum_weight",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerSqKernel_eq_trigCosPoly",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerQuarticKernel_eq_trigCosPoly",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerL1Kernel_le_inv_sq",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerSqKernel_le_inv_pow_four",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerQuarticKernel_le_inv_pow_eight",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerNormQuarticKernel_le_inv_pow_eight",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerNormQuarticKernel_le_zpow_neg_eight",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.fejerNormQuarticKernel_lower_on_window",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.autocorr_nonneg",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.bochner_shift_energy_le",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.bochner_shift_kernel_energy_le",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.bochner_autocorr_window_energy_le",
+    "GoldbachCircleToolkit.BochnerFejerLocalRigidity.bochner_autocorr_window_energy_le_of_inner_bound"
+  ],
+  "references": [
+    "lean/Examples/BochnerFejerLocalRigidityKitDemo.lean",
+    "docs/attribution.d/BochnerFejerLocalRigidityKit.md"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "BilinearDNNDualKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib bilinear DNN spectral dual quadratic bounds, symmetric and diagonal-preserving Gershgorin spectral inequalities, and Diophantine main-lobe near-collision box counting bounds.",
+  "path": "lean/GoldbachCircleToolkit/BilinearDNNDualKit.lean",
+  "import": "GoldbachCircleToolkit.BilinearDNNDualKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Ring.Abs",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Nat.GCD.Basic",
+    "Mathlib.Order.Interval.Finset.Basic",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BilinearDNNDual.dnn_dual_quadratic_le",
+    "GoldbachCircleToolkit.BilinearDNNDual.gershgorin_sym_quadratic_le",
+    "GoldbachCircleToolkit.BilinearDNNDual.gershgorin_diag_dominant_le",
+    "GoldbachCircleToolkit.BilinearDNNDual.smooth_mainLobe_ratio_eq",
+    "GoldbachCircleToolkit.BilinearDNNDual.smooth_mainLobe_gcd_ratio_eq",
+    "GoldbachCircleToolkit.BilinearDNNDual.mainLobe_near_collision_card_le",
+    "GoldbachCircleToolkit.BilinearDNNDual.mainLobe_near_collision_box_card_le"
+  ],
+  "references": [
+    "lean/Examples/BilinearDNNDualKitDemo.lean",
+    "docs/attribution.d/BilinearDNNDualKit.md"
+  ]
+}

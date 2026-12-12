@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-11",
+  "upstream_snapshot": {
+    "repository": "CGandGameEngineLearner/goldbach-proofs",
+    "commit": "87ff91dafa706aae07ec0175777692496b7bfd74",
+    "root_tree": "c6a3bf9e9f8d7367901a1d75c869ee449a3acd75",
+    "conjectures_tree": "427b036f0af66a07362e1b5c6ff2b04fbee96f45"
+  },
+  "lean_scope": "Listed project sources recompiled with Lean 4.36.0 against existing Mathlib objects; final elaborated type and transitive axiom list inspected. No separate leanchecker replay of the entire Mathlib closure.",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "root": {
+    "path": "lean/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean",
+    "sha": "958c5baa8470b9c69edaa4995f1f3252b88f8d15",
+    "lines": 29769,
+    "bytes": 1937139,
+    "export_lines": "29766-29769",
+    "endpoint": "monochromatic rectangle area density >= 2^(-C * rank^0.49999) for every nonempty Boolean real matrix of positive rank",
+    "lean_replay": {
+      "status": "success",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "root_olean_bytes": 94043008,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "cut_imports": [
+    {
+      "module": "Cute69bfe67e07eb96eab1dee7c",
+      "sha": "04294da798273316fcee5c3e9166aa81ef71323a",
+      "status": "success"
+    },
+    {
+      "module": "Cutbc626dd829b4fab408b6416f",
+      "sha": "1ad6f44a42756b106d49b3d9a71dad975644d5db",
+      "status": "success"
+    },
+    {
+      "module": "Task5400ba537e7d29138aafacb0",
+      "sha": "a75def03430a23d6639e53b5ac013d3b5221fba5",
+      "status": "success"
+    },
+    {
+      "module": "Cutc126be1ee896fced2eb1d79f",
+      "sha": "fd4edf3c1b7c34cf5eddc7e27445e9f7fcfe4c2c",
+      "status": "success"
+    },
+    {
+      "module": "Task7c5825d2c46cb3605a272e8e",
+      "sha": "2f176160810e61570fc2d0022bdfc0e958c162cc",
+      "status": "success"
+    },
+    {
+      "module": "Cut765c05a2c4e9e804a8aaaf5f",
+      "sha": "eb64a00764078361df6b2de06240da36ca9fbe83",
+      "status": "success"
+    },
+    {
+      "module": "Taskcbccc9d5812a56f6aa4581d3",
+      "sha": "54050ddf333ba686fd35e9412559434afffecf54",
+      "status": "success"
+    },
+    {
+      "module": "Cut3b8ff484100ea7f27c661e88",
+      "sha": "a01f93a2f7de2113d07fc52d6473be6ac3952755",
+      "status": "success"
+    },
+    {
+      "module": "Taskffecbfb927838e88467ff6d0",
+      "sha": "0951a59b7195670da402b2bd33e0284391904f4e",
+      "status": "success"
+    }
+  ],
+  "source_hashes_independently_recomputed": [
+    {
+      "path": "lean/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean",
+      "git_blob": "958c5baa8470b9c69edaa4995f1f3252b88f8d15",
+      "sha256": "9a08832db734c0412b2fe9c24c2d99853f58a32cb1b32c99f0cc7c638d81d928"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cute69bfe67e07eb96eab1dee7c.lean",
+      "git_blob": "04294da798273316fcee5c3e9166aa81ef71323a",
+      "sha256": "2cf9cabd688c08361d6196118922c74f13f1e9b59208d763802a52f78b1d9a0b"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cutbc626dd829b4fab408b6416f.lean",
+      "git_blob": "1ad6f44a42756b106d49b3d9a71dad975644d5db",
+      "sha256": "bad58646e2f4d6ae74a0b8b861313d7d03679fe5d5d36296a714b0e62704cafd"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Task5400ba537e7d29138aafacb0.lean",
+      "git_blob": "a75def03430a23d6639e53b5ac013d3b5221fba5",
+      "sha256": "fafa4492e65be83737558c7a824112cdef3a2f97166c1cfdb24388740b476cfa"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cutc126be1ee896fced2eb1d79f.lean",
+      "git_blob": "fd4edf3c1b7c34cf5eddc7e27445e9f7fcfe4c2c",
+      "sha256": "4981df04833d52daf1b3c0ea3669f77847a3c64dd15b0484ff32373d47637613"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Task7c5825d2c46cb3605a272e8e.lean",
+      "git_blob": "2f176160810e61570fc2d0022bdfc0e958c162cc",
+      "sha256": "f454e9cf8dd914ef241cd405eebe332ac92ac376f72b2e26aabb759bbbcc06dc"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cut765c05a2c4e9e804a8aaaf5f.lean",
+      "git_blob": "eb64a00764078361df6b2de06240da36ca9fbe83",
+      "sha256": "9ca1a54881b77a4bdda6efa15344e6f45b590e98beee615242708cd121f7451b"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Taskcbccc9d5812a56f6aa4581d3.lean",
+      "git_blob": "54050ddf333ba686fd35e9412559434afffecf54",
+      "sha256": "9e6a92e69e04deb0be62f9abec009fa3723e6cfa0811a2e4df9dc49eacd79c2e"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cut3b8ff484100ea7f27c661e88.lean",
+      "git_blob": "a01f93a2f7de2113d07fc52d6473be6ac3952755",
+      "sha256": "8c5279ebbc2027946f09517079a6e4bbd15efd97fa1a746fc44298bdcc9f9a48"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Taskffecbfb927838e88467ff6d0.lean",
+      "git_blob": "0951a59b7195670da402b2bd33e0284391904f4e",
+      "sha256": "816ecead342e1d9cbd7bd582f41525ec4021f389825dd89dbae43824bd8a1c2d"
+    }
+  ],
+  "elaborated_type_and_axioms_stdout": "Conjectures.LogRank.ImprovedGeneralRectangleExponent : ∃ C,\r\n  0 < C ∧\r\n    ∀ (m n : ℕ) (M : Matrix (Fin m) (Fin n) ℝ),\r\n      0 < m →\r\n        0 < n →\r\n          (∀ (i : Fin m) (j : Fin n), M i j = 0 ∨ M i j = 1) →\r\n            1 ≤ M.rank →\r\n              ∃ A B v,\r\n                (∀ i ∈ A, ∀ j ∈ B, M i j = v) ∧\r\n                  ↑m * ↑n ≤ ↑A.card * ↑B.card * Real.rpow 2 (C * (↑M.rank).rpow (49999 / 100000))\r\nclaimedRootFromThirdPremise : (∃ R₀,\r\n    ∀ (r m n : ℕ),\r\n      R₀ ≤ r →\r\n        ¬∃ μX μY S U₀ V₀,\r\n            (∀ (i : Fin m), 0 < μX i) ∧\r\n              ∑ i, μX i = 1 ∧\r\n                (∀ (j : Fin n), 0 < μY j) ∧\r\n                  ∑ j, μY j = 1 ∧\r\n                    (∀ (i : Fin m) (j : Fin n), S i j ^ 2 = 1) ∧\r\n                      U₀ * V₀ = S ∧\r\n                        have μ₀ := μX ⬝ᵥ S.mulVec μY;\r\n                        3 * ↑r ^ (-(11 / 1000000)) ≤ μ₀ ∧\r\n                          μ₀ ≤ 1 - 2 * ↑r ^ (-(11 / 500000)) ∧\r\n                            ∀ (νX : Fin m → ℝ) (νY : Fin n → ℝ),\r\n                              (∀ (i : Fin m), 0 ≤ νX i) →\r\n                                ∑ i, νX i = 1 →\r\n                                  (∀ (j : Fin n), 0 ≤ νY j) →\r\n                                    ∑ j, νY j = 1 →\r\n                                      ∀ (U : Matrix (Fin m) (Fin (r + 2)) ℝ) (V : Matrix (Fin (r + 2)) (Fin n) ℝ),\r\n                                        U * V = S →\r\n                                          have Eν := νX ⬝ᵥ S.mulVec νY;\r\n                                          (νX ⬝ᵥ (U₀ * U₀.transpose - U * U.transpose).diag +\r\n                                                  νY ⬝ᵥ (V₀.transpose * V₀ - V.transpose * V).diag) /\r\n                                                2 +\r\n                                              ↑r ^ (125003 / 250000) *\r\n                                                ((3 + μ₀) / 2 *\r\n                                                    (Eν - νX ⬝ᵥ S.mulVec μY - Matrix.vecMul μX S ⬝ᵥ νY + μ₀) +\r\n                                                  (Eν - μ₀) ^ 2 / 4) ≤\r\n                                            ↑r ^ (11 / 500000) *\r\n                                              (∑ i, νX i * Real.log (νX i / μX i) +\r\n                                                ∑ j, νY j * Real.log (νY j / μY j))) →\r\n  ∃ C,\r\n    0 < C ∧\r\n      ∀ (m n : ℕ) (M : Matrix (Fin m) (Fin n) ℝ),\r\n        0 < m →\r\n          0 < n →\r\n            (∀ (i : Fin m) (j : Fin n), M i j = 0 ∨ M i j = 1) →\r\n              1 ≤ M.rank →\r\n                ∃ A B v,\r\n                  (∀ i ∈ A, ∀ j ∈ B, M i j = v) ∧\r\n                    ↑m * ↑n ≤ ↑A.card * ↑B.card * Real.rpow 2 (C * (↑M.rank).rpow (49999 / 100000))\r\nConjectures.LogRank.BulkSingularRegularization_aux.Noise.stable_sign_factorization_impossible : ∃ R₀,\r\n  ∀ (r m n : ℕ),\r\n    R₀ ≤ r →\r\n      ¬∃ μX μY S U₀ V₀,\r\n          (∀ (i : Fin m), 0 < μX i) ∧\r\n            ∑ i, μX i = 1 ∧\r\n              (∀ (j : Fin n), 0 < μY j) ∧\r\n                ∑ j, μY j = 1 ∧\r\n                  (∀ (i : Fin m) (j : Fin n), S i j ^ 2 = 1) ∧\r\n                    U₀ * V₀ = S ∧\r\n                      have μ₀ := μX ⬝ᵥ S.mulVec μY;\r\n                      3 * ↑r ^ (-(11 / 1000000)) ≤ μ₀ ∧\r\n                        μ₀ ≤ 1 - 2 * ↑r ^ (-(11 / 500000)) ∧\r\n                          ∀ (νX : Fin m → ℝ) (νY : Fin n → ℝ),\r\n                            (∀ (i : Fin m), 0 ≤ νX i) →\r\n                              ∑ i, νX i = 1 →\r\n                                (∀ (j : Fin n), 0 ≤ νY j) →\r\n                                  ∑ j, νY j = 1 →\r\n                                    ∀ (U : Matrix (Fin m) (Fin (r + 2)) ℝ) (V : Matrix (Fin (r + 2)) (Fin n) ℝ),\r\n                                      U * V = S →\r\n                                        have Eν := νX ⬝ᵥ S.mulVec νY;\r\n                                        (νX ⬝ᵥ (U₀ * U₀.transpose - U * U.transpose).diag +\r\n                                                νY ⬝ᵥ (V₀.transpose * V₀ - V.transpose * V).diag) /\r\n                                              2 +\r\n                                            ↑r ^ (125003 / 250000) *\r\n                                              ((3 + μ₀) / 2 * (Eν - νX ⬝ᵥ S.mulVec μY - Matrix.vecMul μX S ⬝ᵥ νY + μ₀) +\r\n                                                (Eν - μ₀) ^ 2 / 4) ≤\r\n                                          ↑r ^ (11 / 500000) *\r\n                                            (∑ i, νX i * Real.log (νX i / μX i) + ∑ j, νY j * Real.log (νY j / μY j))\r\n'Conjectures.LogRank.ImprovedGeneralRectangleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n",
+  "type_audit_wrapper": "import Conjectures.LogRank.ImprovedGeneralRectangleExponent\n#check @Conjectures.LogRank.ImprovedGeneralRectangleExponent\n#check @claimedRootFromThirdPremise\n#check @Conjectures.LogRank.BulkSingularRegularization_aux.Noise.stable_sign_factorization_impossible\n#print axioms Conjectures.LogRank.ImprovedGeneralRectangleExponent\n",
+  "communication_corollary": {
+    "reference": "Lovett arXiv:1306.1877, Theorem 1.4, PDF p.2 and proof sketch PDF pp.6-7",
+    "formula": "D(r)=O(log^2 r + sum_i c(r/2^i))",
+    "substitution": "c(q)=C*(q+1)^0.49999",
+    "result": "D(r)=O(r^0.49999)"
+  },
+  "communication_corollary_formalized": false,
+  "minimal_slice_scope": {
+    "path": "lean/Conjectures/LogRank/MinimalSliceProtocol.lean",
+    "sha": "4797f64be23b08dd1d865e9fcb9ae27807ec05c3",
+    "export_lines": "1573-1587",
+    "scope_lines": "170-179",
+    "lean_replay": "success",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "allowed rows are empty, singleton, singleton complement, or universal"
+  },
+  "literature": [
+    {
+      "arxiv": "1306.1877v2",
+      "title": "Communication is bounded by root of rank",
+      "authors": [
+        "Shachar Lovett"
+      ],
+      "used": "Theorem 1.4, general rank-halving rectangle-to-protocol reduction"
+    },
+    {
+      "arxiv": "2311.18524",
+      "title": "Matrix discrepancy and the log-rank conjecture",
+      "authors": [
+        "Benny Sudakov",
+        "István Tomon"
+      ],
+      "used": "General D=O(sqrt(r)) and rectangle bound"
+    },
+    {
+      "arxiv": "2608.01812",
+      "title": "Alphabet-Preserving Lifting for the Log-Rank Conjecture",
+      "authors": [
+        "Zhao Song"
+      ],
+      "used": "Later 2026 paper explicitly states the same general upper bound"
+    }
+  ],
+  "novelty_boundary": "Strict improvement over located literature, not an independent priority claim and not a solution of the polylogarithmic log-rank conjecture.",
+  "coverage_baseline": {
+    "commit": "87ff91dafa706aae07ec0175777692496b7bfd74",
+    "root_tree": "c6a3bf9e9f8d7367901a1d75c869ee449a3acd75",
+    "path_manifest_complete_against_cached_tree_chain": true,
+    "tree_cache_checks": [
+      {
+        "cache": "tree-.agents.json",
+        "sha": "d579ea9b5e96905327b15db91ec07856231a8d2e",
+        "truncated": false
+      },
+      {
+        "cache": "tree-.circleci.json",
+        "sha": "644798e6483fafb422ce0e07f980499c3f313c5b",
+        "truncated": false
+      },
+      {
+        "cache": "tree-.github.json",
+        "sha": "e14abfe19217c48d63123f5843d45ea640cbd66b",
+        "truncated": false
+      },
+      {
+        "cache": "tree-assets.json",
+        "sha": "503ecb173137bbbf9d6bc58a97c05a95e33cf970",
+        "truncated": false
+      },
+      {
+        "cache": "tree-deploy.json",
+        "sha": "c257fdda21184971ec1ff3eb7590f336e89c3c31",
+        "truncated": false
+      },
+      {
+        "cache": "tree-docs.json",
+        "sha": "7a60755a515b785efb6f83e7114d50f5e8ffe2e7",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean.json",
+        "sha": "3de34ba1114d4a8230395ae8db2bd47a4b4a5595",
+        "truncated": true
+      },
+      {
+        "cache": "tree-root-lean.json",
+        "sha": "3de34ba1114d4a8230395ae8db2bd47a4b4a5595",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-Archive.json",
+        "sha": "1eb05edc8a27388e5304a4634eb1169c1d47b4e3",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-CheckerSuite.json",
+        "sha": "5f1a3106876537bd259a6716d5d0a0f54d960841",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-Conjectures.json",
+        "sha": "427b036f0af66a07362e1b5c6ff2b04fbee96f45",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-Migrated.json",
+        "sha": "c4b26f7a3d7ce0002cd6ea5ce1a9dfbc96597d54",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-ResearchSupport.json",
+        "sha": "c5ca0df38f1d9914521bd3086c4226d4e4f26758",
+        "truncated": false
+      },
+      {
+        "cache": "tree-lean-vendor.json",
+        "sha": "b0f6167078462e559679dd1329833a595e0281c2",
+        "truncated": false
+      },
+      {
+        "cache": "tree-research.json",
+        "sha": "369986b775faf5ae22aac727b3a01bd7df86a164",
+        "truncated": false
+      },
+      {
+        "cache": "tree-tools.json",
+        "sha": "9f57faf27acad9fb8e7afd446dc8685fb1b24522",
+        "truncated": false
+      }
+    ],
+    "non_blob_non_tree_entries": [],
+    "recursive_git_tree_objects_rehashed": 3724,
+    "root_and_truncated_subtree_immediate_objects_rehashed": true,
+    "blob_count": 57123,
+    "lean_count": 52575,
+    "content_scan_counts": {
+      "verified-local-blob": 40903,
+      "pending": 11672
+    },
+    "pending_conjectures": 11661,
+    "declaration_lexeme_count_matched_files_only": 661264,
+    "all_lean_paths_blob_ids_sizes_match_manifest": true,
+    "source_tree_json_used": false,
+    "verification_limits": [
+      "No fresh network tree retrieval in this check. All relevant cached tree objects were cryptographically rehashed and linked to the root recorded in source-commit.json.",
+      "No fresh rehash of all 40903 local source blobs in this check; content_scan statuses were produced by inventory.py.",
+      "No whole-repository mathematical proof review or Lean replay is implied."
+    ]
+  },
+  "coverage_baseline_note": "These are statuses in the earlier inventory; selected follow-up compilation is recorded separately and is not an exhaustive mathematical audit.",
+  "corradi_katai_exclusion": {
+    "dedicated_repository": "Goldbach-Proofs/binary-goldbach-chowla",
+    "dedicated_commit": "631ef17a1a11c6d78557cf7d6fc6f5f2a9eeae6e",
+    "normalization": {
+      "renames": {
+        "ChowlaCoreMoebius": "ChowlaCore",
+        "ChowlaBoxRamareMoebius": "ChowlaBoxRamare",
+        "ChowlaPoolTypeIMoebius": "ChowlaPoolTypeI",
+        "ChowlaMajorMoebius": "ChowlaMajor",
+        "ChowlaMinorMoebius": "ChowlaMinor",
+        "kcl_typical_all_thm15": "kcl_typical_all",
+        "KcThm15TwoLiouvilleParity": "KcLiouvilleParity"
+      },
+      "results": [
+        {
+          "name": "BinaryChowlaLiouville",
+          "normalized_identical": true
+        },
+        {
+          "name": "BinaryChowlaMoebius",
+          "normalized_identical": true
+        },
+        {
+          "name": "KcRadicalChowlaLiouville",
+          "normalized_identical": true
+        },
+        {
+          "name": "KcRadicalChowlaMoebius",
+          "normalized_identical": true
+        },
+        {
+          "name": "KcTargetThm15TwoLiouville",
+          "normalized_identical": true
+        },
+        {
+          "name": "KcTargetThm15TwoMoebius",
+          "normalized_identical": true
+        }
+      ]
+    },
+    "source_and_dedicated_blobs": [
+      [
+        "source",
+        "BinaryChowlaLiouville",
+        "624bac179fcbbfde92567d124d6107d4d6337274",
+        11275
+      ],
+      [
+        "known",
+        "BinaryChowlaLiouville",
+        "2fdef274b68057a575429888efdb6b82fd493f8c",
+        11493
+      ],
+      [
+        "source",
+        "BinaryChowlaMoebius",
+        "cd66765922a1afc6035e9fed8f73de8ba61a3de6",
+        1247334
+      ],
+      [
+        "known",
+        "BinaryChowlaMoebius",
+        "a1a3918f0e4bf3e569be25888a7ba69b27b68ddb",
+        1270369
+      ],
+      [
+        "source",
+        "KcRadicalChowlaLiouville",
+        "47979ec5e0e884933ebf02f893b5de4207972973",
+        105707
+      ],
+      [
+        "known",
+        "KcRadicalChowlaLiouville",
+        "d00a934161e9fe12b370e4ab842d329bea4d7386",
+        107318
+      ],
+      [
+        "source",
+        "KcRadicalChowlaMoebius",
+        "2a200a948fb2eca25c21e174ecb6ff7b91adc46c",
+        100990
+      ],
+      [
+        "known",
+        "KcRadicalChowlaMoebius",
+        "62e48980104a977ee145b234c8b8ffa8a89557fb",
+        103330
+      ],
+      [
+        "source",
+        "KcTargetThm15TwoLiouville",
+        "11d57b86eee7a0bd4a2f7bed7118a5fe2b72c0c1",
+        105616
+      ],
+      [
+        "known",
+        "KcTargetThm15TwoLiouville",
+        "241f9553eddf06e18b686358526ce79778d1e3fc",
+        107314
+      ],
+      [
+        "source",
+        "KcTargetThm15TwoMoebius",
+        "b5d57cb667bc463b1023b9c772c9d3afdd4b697c",
+        9788
+      ],
+      [
+        "known",
+        "KcTargetThm15TwoMoebius",
+        "e3da057761369c3a94ca07d98a1e2ac9ca89005c",
+        9982
+      ]
+    ],
+    "scope": "Textual duplication and user-requested exclusion; no independent certification of a claimed Corradi-Katai proof."
+  },
+  "lean_replay_record": {
+    "snapshot": "87ff91dafa706aae07ec0175777692496b7bfd74",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "environment": {
+      "LEAN_PATH": "<AUDIT_ROOT>;<EXISTING_MATHLIB_PACKAGE_OLEAN_PATHS>;<LEAN_STDLIB_PATH>"
+    },
+    "commands_as_executed_with_private_paths_redacted": [
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Cute69bfe67e07eb96eab1dee7c.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Cute69bfe67e07eb96eab1dee7c.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Cutbc626dd829b4fab408b6416f.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Cutbc626dd829b4fab408b6416f.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Task5400ba537e7d29138aafacb0.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Task5400ba537e7d29138aafacb0.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Cutc126be1ee896fced2eb1d79f.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Cutc126be1ee896fced2eb1d79f.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Task7c5825d2c46cb3605a272e8e.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Task7c5825d2c46cb3605a272e8e.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Cut765c05a2c4e9e804a8aaaf5f.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Cut765c05a2c4e9e804a8aaaf5f.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Taskcbccc9d5812a56f6aa4581d3.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Taskcbccc9d5812a56f6aa4581d3.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Cut3b8ff484100ea7f27c661e88.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Cut3b8ff484100ea7f27c661e88.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/Cuts/Taskffecbfb927838e88467ff6d0.lean -o <AUDIT_ROOT>/Conjectures/Cuts/Taskffecbfb927838e88467ff6d0.olean",
+      "lean.exe <AUDIT_ROOT>/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean -o <AUDIT_ROOT>/Conjectures/LogRank/ImprovedGeneralRectangleExponent.olean",
+      "lean.exe <AUDIT_ROOT>/RectangleAxioms.lean -o <AUDIT_ROOT>/RectangleAxioms.olean",
+      "lean.exe <AUDIT_ROOT>/check-types.lean -o <AUDIT_ROOT>/check-types.olean"
+    ],
+    "original_replay": {
+      "status": "success",
+      "imports_compiled": [
+        "Cute69bfe67e07eb96eab1dee7c",
+        "Cutbc626dd829b4fab408b6416f",
+        "Task5400ba537e7d29138aafacb0",
+        "Cutc126be1ee896fced2eb1d79f",
+        "Task7c5825d2c46cb3605a272e8e",
+        "Cut765c05a2c4e9e804a8aaaf5f",
+        "Taskcbccc9d5812a56f6aa4581d3",
+        "Cut3b8ff484100ea7f27c661e88",
+        "Taskffecbfb927838e88467ff6d0"
+      ],
+      "import_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_exit_code": 0,
+      "root_object_bytes": 94043008,
+      "elapsed_seconds": null,
+      "elapsed_note": "Not separately recorded by original batched compilation. A later duplicate requested solely to measure elapsed was cancelled, and its interrupted result is not the original successful result.",
+      "root_diagnostics": "Lean ring tactic suggestions occurred as informational output; root compilation finished with exit code 0.",
+      "root_success_stdout": "OK Conjectures/LogRank/ImprovedGeneralRectangleExponent"
+    },
+    "axiom_check": {
+      "exit_code": 0,
+      "wrapper_source": "import Conjectures.LogRank.ImprovedGeneralRectangleExponent\n#print axioms Conjectures.LogRank.ImprovedGeneralRectangleExponent",
+      "stdout": "'Conjectures.LogRank.ImprovedGeneralRectangleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "elaborated_type_check": {
+      "exit_code": 0,
+      "command_in_source": "#check @Conjectures.LogRank.ImprovedGeneralRectangleExponent",
+      "stdout": "Conjectures.LogRank.ImprovedGeneralRectangleExponent : ∃ C,\r\n  0 < C ∧\r\n    ∀ (m n : ℕ) (M : Matrix (Fin m) (Fin n) ℝ),\r\n      0 < m →\r\n        0 < n →\r\n          (∀ (i : Fin m) (j : Fin n), M i j = 0 ∨ M i j = 1) →\r\n            1 ≤ M.rank →\r\n              ∃ A B v,\r\n                (∀ i ∈ A, ∀ j ∈ B, M i j = v) ∧\r\n                  ↑m * ↑n ≤ ↑A.card * ↑B.card * Real.rpow 2 (C * (↑M.rank).rpow (49999 / 100000))",
+      "hidden_section_hypotheses": false
+    },
+    "scope": "Only audited repository source files were replayed; existing Mathlib package object files were used rather than rebuilding all of Mathlib."
+  }
+}

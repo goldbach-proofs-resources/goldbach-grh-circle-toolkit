@@ -1,0 +1,19 @@
+{
+  "id": "KuznetsovKDecayKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "窗口化 Maass K 变换在正紧区间上的谱参数衰减：对 0 < a 与 3 * b ≤ 2 * |r|，‖maassKTransform r φ a b‖ ≤ (2 / Real.pi * (1 + Real.exp (-2 * |r| * Real.pi)) * (24 / Real.sqrt (2 * |r|) + 15 / (2 * |r|))) * ∫ x in Icc a b, ‖φ x‖ / x。上游 KuznetsovBesselTransformsKit 只定义 maassKTransform 并证明其代数对称性与核在正紧窗口上的可积性，仓库中此前没有任何 K 侧变换的界；BesselKImaginaryOrderSharpDecayKit 给出核界 |imaginaryOrderValue (2 * r) x| ≤ Real.exp (-|r| * Real.pi) * (24 / Real.sqrt (2 * |r|) + 15 / (2 * |r|))（条件 3 * x ≤ 2 * |r|）。两者相乘时前置因子 4 / π · cosh (π r) 与指数因子相消：私有引理 cosh_mul_exp_neg_abs 证明 Real.cosh (Real.pi * r) * Real.exp (-|r| * Real.pi) = (1 + Real.exp (-2 * |r| * Real.pi)) / 2，故只剩 |r| 的负半次与负一次衰减。证明路线：把 maassKTransform 展开为 (4 / π · cosh (π r)) • ∫ x in Icc a b, besselKKernel r φ x，用 integral_smul 与 integral_const_mul 把常数搬进积分，用 norm_integral_le_of_norm_le 配合控制函数 K * (‖φ x‖ / x) 在 Icc a b 上的可积性（由 ‖φ x‖ / x 在 0 < a 的紧区间上连续得到）把积分的范数换成被积函数范数的积分；逐点把 besselKKernel 展开为 (imaginaryOrderValue (2 * r) x : ℂ) * φ x * ((x⁻¹ : ℝ) : ℂ)，取范数得 C * |imaginaryOrderValue (2 * r) x| * ‖φ x‖ / x，其中 C = 4 / π · cosh (π r)；再用 x ≤ b 与 3 * b ≤ 2 * |r| 推出 3 * x ≤ 2 * |r| 以调用核界。本模块不证 Kuznetsov 迹公式、r = 0 处的可去值、任一条 Kuznetsov 恒等式，不涉及 Deshouillers–Iwaniec 的任何估计（包括 (1.25)、(1.26)、(1.27) 与 Proposition 3），也不涉及混合大筛。窗口是正紧区间，不与 0 相交；正半轴变换未覆盖。常数 24 与 15 不是最优的。r = 0 时假设迫使 b ≤ 0 < a，窗口为空，两边都为零",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovKDecayKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KuznetsovBesselTransforms.norm_maassKTransform_le_of_three_mul"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovKDecayKitDemo.lean",
+    "docs/attribution.d/KuznetsovKDecayKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovKDecayKit",
+  "imports": [
+    "GoldbachCircleToolkit.BesselKImaginaryOrderSharpDecayKit",
+    "GoldbachCircleToolkit.KuznetsovBesselTransformsKit"
+  ]
+}

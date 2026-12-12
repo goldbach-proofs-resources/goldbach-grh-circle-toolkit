@@ -64,9 +64,9 @@ theorem modPowAux_lt {m : ℕ} (hm : 0 < m) :
     · exact hacc
     · rename_i he0
       by_cases hodd : e % 2 = 1
-      · rw [if_pos hodd]
+      · rw [ite_eq_left hodd]
         exact modPowAux_lt hm fuel ((a * a) % m) (e / 2) ((acc * a) % m) (Nat.mod_lt _ hm)
-      · rw [if_neg hodd]
+      · rw [ite_eq_right hodd]
         exact modPowAux_lt hm fuel ((a * a) % m) (e / 2) acc hacc
 
 /-- `modPowAux` computes `acc * a ^ e` in `ZMod m`, as soon as the fuel covers the exponent. -/
@@ -87,12 +87,12 @@ theorem modPowAux_cast (m : ℕ) :
       subst he0; simp
     · rename_i he0
       by_cases hodd : e % 2 = 1
-      · rw [if_pos hodd, modPowAux_cast m fuel ((a * a) % m) (e / 2) ((acc * a) % m) he2]
+      · rw [ite_eq_left hodd, modPowAux_cast m fuel ((a * a) % m) (e / 2) ((acc * a) % m) he2]
         push_cast [ZMod.natCast_mod]
         conv_rhs => rw [he_eq, hodd]
         rw [pow_add, pow_one, pow_mul]
         ring
-      · rw [if_neg hodd, modPowAux_cast m fuel ((a * a) % m) (e / 2) acc he2]
+      · rw [ite_eq_right hodd, modPowAux_cast m fuel ((a * a) % m) (e / 2) acc he2]
         push_cast [ZMod.natCast_mod]
         have h0 : e % 2 = 0 := by omega
         conv_rhs => rw [he_eq, h0, Nat.add_zero]

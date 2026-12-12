@@ -1,0 +1,19 @@
+{
+  "id": "SumBiUnionBoundKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "The sum over a Finset.biUnion is bounded by the sum of the per-block sums, for values in any ordered additive commutative monoid, with a hypothesis-free natural-number corollary.",
+  "path": "lean/GoldbachCircleToolkit/SumBiUnionBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SumBiUnionBound.sum_union_le_of_nonneg",
+    "GoldbachCircleToolkit.SumBiUnionBound.sum_biUnion_le_of_nonneg",
+    "GoldbachCircleToolkit.SumBiUnionBound.sum_biUnion_le_nat"
+  ],
+  "references": [
+    "docs/attribution.d/SumBiUnionBoundKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SumBiUnionBoundKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

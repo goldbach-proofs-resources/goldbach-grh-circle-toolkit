@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-squarefree-quartics-power-free",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Squarefree values of quartics and power-free values of polynomials",
+  "title_alt": [
+    "四次不可约多项式的无平方因子值与高次多项式的 (d-2)-次幂自由值密度"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprint 2026-09-24; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "additive-combinatorics-moments",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "SquarefreeMobiusSieveKit",
+      "PolynomialMoebiusKit",
+      "SelbergSieveKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 020 预印本及极紧凑 63 文件 Lean 4 形式化：宣称证毕四次不可约整多项式无平方因子值猜想，并将 (d-2)-次幂自由值的预期正 Euler 乘积密度 c_f X + o_f(X) 补全至全部次数 d >= 4（含 4 <= d <= 8 与 Browning 高次情形，不限首一或本原）。",
+  "key_results": [
+    "Proves the squarefree-values conjecture for every Q-irreducible integer quartic f with no fixed prime-square divisor, obtaining the predicted positive local Euler-product density c_f X + o_f(X).",
+    "Establishes (d - 2)-power-free value density for all Q-irreducible integer polynomials of degrees 4 <= d <= 8 via number-field factorization, determinant estimates with adaptive auxiliary primes, and explicit low-degree geometry; combined with Browning's theorem for higher degrees, covers every degree d >= 4 without monicity, primitivity, or coefficient-height restrictions (negative values allowed, zero excluded).",
+    "Lean 4 formalization under OAI/NumberTheory/PowerFree/ is unusually compact (63 .lean files, Lean v4.34.1), matching ComparatorChallenges.PowerFreeValues against OAI.NumberTheory.PowerFree.Main exporting OAI.QuarticPowerFree.allDegrees under [propext, Quot.sound, Classical.choice]."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-squarefree-quartics-power-free.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-020/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 预印本 README、CONTENTS.md 摘要、lean/docs/020.md 与 cfg_PowerFree Comparator 配置；该工作在仅 63 个 Lean 4.34.1 文件中形式化了全体 d >= 4 不可约整多项式的 (d-2)-幂自由值正密度定理（特别含四次无平方因子值），但属 AI 产出的未评审预印本，review: status: unchecked、enable_nanoda: false、余项 o_f(X) 常数非有效，且本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），上游 formalization.yaml 标记 review: status: unchecked，Comparator 配置设 enable_nanoda: false。",
+      "主密度常数显式而余项非有效：局部 Euler 乘积 c_f > 0 有显式局部因子形式，但误差项 o_f(X) 依赖多项式 f 且无显式收敛速率（constants_effective: false）；此外形式化约定允许负值但排除 f(n) = 0。",
+      "外部 Lean 工具链锁定 v4.34.1（早于本仓 v4.36.0）；虽然 63 文件体量在 openai/math 中极适于后续优先人工抽查或独立编译复验，本次尚未执行本地编译。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/020.md 形式化边界与 cfg_PowerFree Comparator JSON 配置，未通读 manuscript.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/manuscript.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "预印本 PDF（2026-09-24，manuscript.pdf，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/020.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 020 Lean 形式化范围说明与 PowerFreeValues Comparator 链接（OAI/NumberTheory/PowerFree/，63 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-24",
+        "date": "2026-09-24",
+        "note": "Initial manuscript proving squarefree values of quartics and (d - 2)-free values for all irreducible polynomials of degree d >= 4"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/PowerFree (63 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DirichletCharacterArithmeticKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Interface facts between a Dirichlet character, the arithmetic function toArithmeticFunction (fun n => chi n), its LSeries and Mathlib's chi.LFunction: values at prime powers, nonnegativity of convolutions, quadratic characters, LSeries of chi and of zeta * chi, change of level, products of characters, and the mean of a character over a period. Builds on RegularizedLSeriesMellinKit.",
+  "path": "lean/GoldbachCircleToolkit/DirichletCharacterArithmeticKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.primePower_zeta",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.primePower_one",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.primePower_character",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.arithmetic_convolution_nonneg",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.arithmetic_convolution_re_nonneg",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.quadratic_character_im",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.quadratic_mul",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.quadratic_changeLevel",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.LSeries_character_summable",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.LSeries_character_eq",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.LSeries_zeta_complex_eq",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.LSeries_zetaMul_eq",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.changeLevel_natCast",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.productCharacter",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.productCharacter_apply",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.productCharacter_quadratic",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.productCharacter_ne_one_of_levels_ne",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.primitiveCharacter_eq_one_iff",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.characterMean",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.characterMean_norm_le",
+    "GoldbachCircleToolkit.DirichletCharacterArithmetic.characterMean_eq_zero"
+  ],
+  "import": "GoldbachCircleToolkit.DirichletCharacterArithmeticKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.RegularizedLSeriesMellinKit"
+  ],
+  "references": [
+    "lean/Examples/DirichletCharacterArithmeticKitDemo.lean",
+    "docs/attribution.d/DirichletCharacterArithmeticKit.md"
+  ]
+}

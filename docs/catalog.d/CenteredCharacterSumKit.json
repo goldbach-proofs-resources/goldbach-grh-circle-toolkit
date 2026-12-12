@@ -1,0 +1,32 @@
+{
+  "id": "CenteredCharacterSumKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Centered sums of a Dirichlet character: charMean, the mean over a full period (phi q / q for the principal character, 0 otherwise); charPartialSum and the sum over a block of length q; integerRemainder, the centered sum at an integer endpoint, periodic of period q with norm at most 2 q; periodicRemainder, its version for a real endpoint, of norm at most 3 q; and measurability of these functions",
+  "path": "lean/GoldbachCircleToolkit/CenteredCharacterSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredCharacterSum.charMean",
+    "GoldbachCircleToolkit.CenteredCharacterSum.charMean_eq",
+    "GoldbachCircleToolkit.CenteredCharacterSum.level_mul_charMean",
+    "GoldbachCircleToolkit.CenteredCharacterSum.norm_charMean_le_one",
+    "GoldbachCircleToolkit.CenteredCharacterSum.charPartialSum",
+    "GoldbachCircleToolkit.CenteredCharacterSum.norm_charPartialSum_le",
+    "GoldbachCircleToolkit.CenteredCharacterSum.sum_character_block",
+    "GoldbachCircleToolkit.CenteredCharacterSum.integerRemainder",
+    "GoldbachCircleToolkit.CenteredCharacterSum.integerRemainder_periodic",
+    "GoldbachCircleToolkit.CenteredCharacterSum.norm_integerRemainder_le",
+    "GoldbachCircleToolkit.CenteredCharacterSum.periodicRemainder",
+    "GoldbachCircleToolkit.CenteredCharacterSum.norm_periodicRemainder_le",
+    "GoldbachCircleToolkit.CenteredCharacterSum.measurable_partialSum_floor",
+    "GoldbachCircleToolkit.CenteredCharacterSum.measurable_centeredCharSum",
+    "GoldbachCircleToolkit.CenteredCharacterSum.measurable_periodicRemainder"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredCharacterSumKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/CenteredCharacterSumKitDemo.lean",
+    "docs/attribution.d/CenteredCharacterSumKit.md"
+  ]
+}

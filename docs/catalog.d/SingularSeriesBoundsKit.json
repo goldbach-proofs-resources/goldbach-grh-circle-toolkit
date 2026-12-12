@@ -1,0 +1,22 @@
+{
+  "id": "SingularSeriesBoundsKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "The Goldbach singular-series factor prod_{p | m, p > 2} (p-1)/(p-2): every factor is at least one, so the factor is at least one and positive, it is one at m = 1, and it is monotone under divisibility because m | n makes the prime factors of m a subset of those of n.",
+  "path": "lean/GoldbachCircleToolkit/SingularSeriesBoundsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SingularSeriesBoundsKit.singularSeries",
+    "GoldbachCircleToolkit.SingularSeriesBoundsKit.one_le_singularSeries",
+    "GoldbachCircleToolkit.SingularSeriesBoundsKit.singularSeries_pos",
+    "GoldbachCircleToolkit.SingularSeriesBoundsKit.singularSeries_one",
+    "GoldbachCircleToolkit.SingularSeriesBoundsKit.singularSeries_mono"
+  ],
+  "references": [
+    "lean/Examples/SingularSeriesBoundsDemo.lean",
+    "docs/attribution.d/SingularSeriesBoundsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SingularSeriesBoundsKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -4,13 +4,15 @@ import GoldbachCircleToolkit.SumBiUnionBoundKit
 # Examples for `SumBiUnionBoundKit`
 
 Small instances of `sum_biUnion_le_of_nonneg`: a singleton index set, a constant family, and two
-concrete overlaps showing that the right-hand side counts an element once per containing block.
+concrete overlaps showing that the right-hand side counts an element once per containing block. The
+last two examples run the same bound over `ℤ` and over `ℝ≥0`, where the codomain is not `ℝ`.
 
 Independently authored by @Dr-HeartBeat; Apache-2.0; Mathlib only.
 -/
 
 open Finset
 open scoped BigOperators
+open scoped NNReal
 open GoldbachCircleToolkit.SumBiUnionBound
 
 namespace GoldbachCircleToolkitExamples.SumBiUnionBound
@@ -43,5 +45,17 @@ theorem overlap_strict :
           ∑ b ∈ (if a = 1 then ({1, 2} : Finset ℕ) else {2, 3}), (fun _ => (1 : ℝ)) b := by
   norm_num [Finset.biUnion_insert, Finset.singleton_biUnion, Finset.sum_insert, Finset.sum_singleton,
     ite_eq_left, ite_eq_right]
+
+/-- The same bound with integer values: the hypothesis `0 ≤ f` is the only extra input. -/
+theorem sum_biUnion_le_int {α β : Type*} [DecidableEq β]
+    (s : Finset α) (t : α → Finset β) (f : β → ℤ) (hf : ∀ b, 0 ≤ f b) :
+    ∑ b ∈ s.biUnion t, f b ≤ ∑ a ∈ s, ∑ b ∈ t a, f b :=
+  sum_biUnion_le_of_nonneg s t f hf
+
+/-- The same bound with values in `ℝ≥0`, where it needs no hypothesis at all. -/
+theorem sum_biUnion_le_nnreal {α β : Type*} [DecidableEq β]
+    (s : Finset α) (t : α → Finset β) (f : β → ℝ≥0) :
+    ∑ b ∈ s.biUnion t, f b ≤ ∑ a ∈ s, ∑ b ∈ t a, f b :=
+  sum_biUnion_le_of_nonneg s t f (fun _ => zero_le)
 
 end GoldbachCircleToolkitExamples.SumBiUnionBound

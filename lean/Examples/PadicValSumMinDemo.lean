@@ -56,7 +56,8 @@ private lemma mem_triple {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
 
 /-- The sum `1 / 1 + 1 / 2 = 3 / 2` has 2-adic valuation `-1`, the valuation of its unique
 strictly minimal term `1 / 2`. -/
-example : padicValRat 2 (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = -1 := by
+theorem padicValSumMinPairDemo :
+    padicValRat 2 (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = -1 := by
   have hsum : (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) ≠ 0 :=
     (Finset.sum_pos (fun k hk => inv_nat_pos (by
       rcases mem_pair hk with rfl | rfl <;> norm_num)) ⟨1, by simp⟩).ne'
@@ -76,7 +77,8 @@ example : padicValRat 2 (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻
 
 /-- The sum `1 / 1 + 1 / 2 + 1 / 3` has 2-adic valuation `-1`, again the valuation of its
 unique strictly minimal term `1 / 2`. -/
-example : padicValRat 2 (∑ k ∈ ({1, 2, 3} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = -1 := by
+theorem padicValSumMinTripleDemo :
+    padicValRat 2 (∑ k ∈ ({1, 2, 3} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = -1 := by
   have hsum : (∑ k ∈ ({1, 2, 3} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) ≠ 0 :=
     (Finset.sum_pos (fun k hk => inv_nat_pos (by
       rcases mem_triple hk with rfl | rfl | rfl <;> norm_num)) ⟨1, by simp⟩).ne'
@@ -96,56 +98,24 @@ example : padicValRat 2 (∑ k ∈ ({1, 2, 3} : Finset ℕ), (((k : ℕ) : ℚ))
   rw [h]
   exact val_inv_two
 
-/-- The same two-term sum, in the interval form used for reciprocal sums over intervals of
-natural numbers. -/
-example : padicValRat 2 (∑ k ∈ Finset.Icc 1 2, (((k : ℕ) : ℚ))⁻¹) = -1 := by
-  have hsum : (∑ k ∈ Finset.Icc 1 2, (((k : ℕ) : ℚ))⁻¹) ≠ 0 :=
-    (Finset.sum_pos (fun k hk => inv_nat_pos (by
-      obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-      omega)) ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, by norm_num⟩⟩).ne'
-  have h := padicValRat_Icc_sum_eq_min (p := 2) (a := 1) (b := 2)
-    (f := fun k : ℕ => (((k : ℕ) : ℚ))⁻¹) (k₀ := 2) (by norm_num)
-    (by
-      intro k hk
-      obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-      interval_cases k <;> norm_num)
-    hsum
-    (Finset.mem_Icc.mpr ⟨by norm_num, by norm_num⟩)
-    (by
-      intro k hk hne
-      obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-      interval_cases k
-      · rw [val_inv_two, val_inv_one]
-        norm_num
-      · exact absurd rfl hne)
-  rw [h]
-  exact val_inv_two
+/-- The same two-term sum in interval form: `∑ k ∈ Icc 1 2, 1 / k` is the pair sum above, so
+the interval version of the criterion returns the same valuation `-1`. -/
+theorem padicValSumMinIccDemo :
+    padicValRat 2 (∑ k ∈ Finset.Icc 1 2, (((k : ℕ) : ℚ))⁻¹) = -1 := by
+  have hIcc : (Finset.Icc 1 2 : Finset ℕ) = ({1, 2} : Finset ℕ) := by decide
+  simpa only [hIcc] using padicValSumMinPairDemo
 
 /-- `1 / 1 + 1 / 2 = 3 / 2` is not an integer: an integer has nonnegative 2-adic valuation,
-whereas this sum has valuation `-1`. -/
-example : ¬ ∃ n : ℤ, (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = ((n : ℤ) : ℚ) := by
+whereas this sum has valuation `-1` by `padicValSumMinPairDemo`. -/
+theorem padicValSumMinNotIntDemo :
+    ¬ ∃ n : ℤ, (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = ((n : ℤ) : ℚ) := by
   rintro ⟨n, hn⟩
-  have hval : padicValRat 2 (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) = -1 := by
-    have hsum : (∑ k ∈ ({1, 2} : Finset ℕ), (((k : ℕ) : ℚ))⁻¹) ≠ 0 :=
-      (Finset.sum_pos (fun k hk => inv_nat_pos (by
-        rcases mem_pair hk with rfl | rfl <;> norm_num)) ⟨1, by simp⟩).ne'
-    have h := padicValRat_finset_sum_eq_min' (s := ({1, 2} : Finset ℕ))
-      (f := fun k : ℕ => (((k : ℕ) : ℚ))⁻¹) (i₀ := 2) (by simp)
-      (by
-        intro k hk
-        rcases mem_pair hk with rfl | rfl <;> norm_num) hsum
-      (by
-        intro k hk hne
-        rcases mem_pair hk with rfl | rfl
-        · rw [val_inv_two, val_inv_one]
-          norm_num
-        · exact absurd rfl hne)
-    rw [h]
-    exact val_inv_two
+  have hval : padicValRat 2 (((n : ℤ) : ℚ)) = -1 := by
+    rw [← hn]
+    exact padicValSumMinPairDemo
   have hnonneg : 0 ≤ padicValRat 2 (((n : ℤ) : ℚ)) := by
     rw [padicValRat.of_int]
     exact Int.natCast_nonneg _
-  rw [hn] at hval
   omega
 
 end GoldbachCircleToolkitExamples

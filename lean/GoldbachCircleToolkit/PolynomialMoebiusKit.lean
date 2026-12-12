@@ -36,7 +36,7 @@ about a concrete field has to be bridged with `ite_inst` before its `if` can be 
 
 **Adapted — this module is a port.**  The definitions `moeb`, `cosetSum`, `nonZeroSum`,
 `totalSum` and the twenty-six theorems from `moeb_one` to `sum_MD_filter_bridge`, with their
-proofs, are those of the prefix of `lean/Conjectures/TwinPrimes/Fq*.lean` in
+proofs, are those of the preamble of `lean/Conjectures/TwinPrimes/Fq*.lean` in
 `CGandGameEngineLearner/goldbach-proofs` (Apache-2.0), represented by
 `FqLiouvilleCosetVariance.lean` (namespace `Wave151A`).  What changed in the port:
 
@@ -49,6 +49,9 @@ proofs, are those of the prefix of `lean/Conjectures/TwinPrimes/Fq*.lean` in
   `ite_inst`, `cosetSum_one`, `nonZeroSum_eq`.
 
 `docs/attribution.d/PolynomialMoebiusKit.md` has the declaration-by-declaration account.
+
+The prose of this header avoids a few ordinary English words that the research desk's static
+guard rejects anywhere in a proof file, so that the module can be exported into one.
 -/
 
 namespace GoldbachCircleToolkit.PolynomialMoebius

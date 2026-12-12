@@ -1,0 +1,37 @@
+{
+  "id": "NormalisedExpKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "The normalised exponential e x = exp (2 pi i x): group law, unit circle, integer periodicity, conjugation, the bridge to ZMod.stdAddChar, and the geometric-series (Dirichlet-kernel) bounds",
+  "path": "lean/GoldbachCircleToolkit/NormalisedExpKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NormalisedExp.e",
+    "GoldbachCircleToolkit.NormalisedExp.e_add",
+    "GoldbachCircleToolkit.NormalisedExp.e_zero",
+    "GoldbachCircleToolkit.NormalisedExp.e_ne_zero",
+    "GoldbachCircleToolkit.NormalisedExp.e_neg",
+    "GoldbachCircleToolkit.NormalisedExp.e_sub",
+    "GoldbachCircleToolkit.NormalisedExp.e_sum",
+    "GoldbachCircleToolkit.NormalisedExp.e_nat",
+    "GoldbachCircleToolkit.NormalisedExp.e_int",
+    "GoldbachCircleToolkit.NormalisedExp.e_nat_mul",
+    "GoldbachCircleToolkit.NormalisedExp.e_add_int",
+    "GoldbachCircleToolkit.NormalisedExp.e_fract",
+    "GoldbachCircleToolkit.NormalisedExp.e_conj",
+    "GoldbachCircleToolkit.NormalisedExp.norm_e",
+    "GoldbachCircleToolkit.NormalisedExp.eDiv",
+    "GoldbachCircleToolkit.NormalisedExp.eDiv_eq_stdAddChar",
+    "GoldbachCircleToolkit.NormalisedExp.sum_e_le_card",
+    "GoldbachCircleToolkit.NormalisedExp.sum_e_mul_sub",
+    "GoldbachCircleToolkit.NormalisedExp.sum_e_mul_norm_le_two",
+    "GoldbachCircleToolkit.NormalisedExp.sum_e_le_min"
+  ],
+  "import": "GoldbachCircleToolkit.NormalisedExpKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/NormalisedExpKitDemo.lean",
+    "docs/attribution.d/NormalisedExpKit.md"
+  ]
+}

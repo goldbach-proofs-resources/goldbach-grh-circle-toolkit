@@ -1,0 +1,25 @@
+{
+  "id": "Phi3RootArithmeticKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Arithmetic of the third cyclotomic value p^2 + p + 1: existence of a primitive (non-3) prime divisor, the q ∤ p - 1 exclusion, the equal-or-inverse relation between two roots of X^2 + X + 1 in ZMod q, agreement of the q-adic factorization with p^3 - 1, the 3-adic upper bound and exact criterion (never divisible by 9, divisible by 3 iff p % 3 = 1), and the σ(r^2) ∣ σ(r^(2k)) exponent criterion 2*k % 6 = 2.",
+  "path": "lean/GoldbachCircleToolkit/Phi3RootArithmeticKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.exists_prime_dvd_phi3_ne_three",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.phi3_not_dvd_sub_one",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.phi3_root_pair_relation",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.phi3_factorization_eq_cube_sub_one",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.not_nine_dvd_phi3",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.phi3_factorization_three_le_one",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.phi3_factorization_three_eq_one_iff",
+    "GoldbachCircleToolkit.Phi3RootArithmeticKit.sigma_sq_dvd_sigma_pow_two_mul_iff"
+  ],
+  "references": [
+    "lean/Examples/Phi3RootArithmeticKitDemo.lean",
+    "docs/attribution.d/Phi3RootArithmeticKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.Phi3RootArithmeticKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "GOLDBACH_PARITY_CHEN_STAGE_20261211",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "素数采样消去与 Chowla、孪生素数、Chen 推论的边界，实际 GRH/RH 调用与固定快照证据。",
+  "path": "docs/audits/2026-12-11-goldbach-parity-chen-stage.md",
+  "references": [
+    "docs/audits/2026-12-11-goldbach-parity-chen-stage-evidence.json",
+    "docs/attribution.d/GOLDBACH_PARITY_CHEN_STAGE_20261211.md"
+  ]
+}

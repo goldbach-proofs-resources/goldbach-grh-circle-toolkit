@@ -1,0 +1,26 @@
+{
+  "id": "CyclotomicFactorKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "General cyclotomic-factor toolkit: the natural-number cyclotomic value cyclotomicNat n a = |Phi_n(a)| (written through Polynomial.cyclotomic n Z, since Mathlib has no Nat.cyclotomic), positivity for 2 < n, the N specialisation prod_{d | n} Phi_d(a) = a^n - 1, the divisibility Phi_d(a) | a^n - 1, the order conclusion orderOf (p : ZMod q) = d for a prime divisor q of Phi_d(p) with q not dividing d, the resulting congruence q = 1 mod d (for 1 < d), and the small cases Phi_3, Phi_4, Phi_6.",
+  "path": "lean/GoldbachCircleToolkit/CyclotomicFactorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat_pos",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.prod_cyclotomicNat_eq_pow_sub_one",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat_dvd_pow_sub_one",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomic_factor_order_eq",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomic_factor_mod_one",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat_three",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat_four",
+    "GoldbachCircleToolkit.CyclotomicFactorKit.cyclotomicNat_six"
+  ],
+  "references": [
+    "lean/Examples/CyclotomicFactorKitDemo.lean",
+    "docs/attribution.d/CyclotomicFactorKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CyclotomicFactorKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave7-openai-dec12-queue",
+  "created_at_utc": "2026-12-12T18:20:00Z",
+  "notes": "Emergency Wave 7 triage of all 12 December 12, 2026 manuscripts in github.com/openai/math@0a7d702ba75d (PR #8, Families 382-384, Apache-2.0, 1,249 pp. total): 7 manuscripts directly relevant to analytic number theory / ERH-GRH / effective abc-radical-Vojta / p-adic L-functions / odd zeta values promoted to index.d + digests with reproducible pure-stdlib check scripts verify_batch_7a_openai_erh.py & verify_batch_7b_openai_abc_padic.py; 5 pure algebraic-geometry/transcendence manuscripts recorded as deferred/out-of-scope for goldbach-grh-circle-toolkit.",
+  "candidates": [
+    {
+      "id": "openai-2026-erh-dedekind-zeta",
+      "track": "frontier",
+      "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {
+        "github_repo": "openai/math"
+      },
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-arithmetic-tensor-geometry",
+      "track": "frontier",
+      "title": "Arithmetic tensor geometry",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-adelic-tensor-comparison",
+      "track": "frontier",
+      "title": "Adelic comparison for tensors and Hodge filtrations",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-odd-zeta-algebraic-independence",
+      "track": "frontier",
+      "title": "Algebraic independence of odd zeta values",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-abc-conjecture",
+      "track": "frontier",
+      "title": "The abc conjecture",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-vojta-strong-bombieri-lang",
+      "track": "frontier",
+      "title": "Vojta's conjecture and strong Bombieri-Lang",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-leopoldt-gross-kuzmin",
+      "track": "frontier",
+      "title": "The conjectures of Leopoldt and Gross-Kuz'min",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-monodromy-periods",
+      "track": "frontier",
+      "title": "Monodromy and algebraic relations among periods",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "deferred",
+      "reason": "Out of goldbach-grh-circle-toolkit scope (Hodge/Betti/2-adic period monodromy, no Lean Comparator challenge); cross-referenced as upstream dependency of openai-2026-odd-zeta-algebraic-independence."
+    },
+    {
+      "id": "openai-2026-schanuel-conjecture",
+      "track": "frontier",
+      "title": "Schanuel's conjecture",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "deferred",
+      "reason": "Out of goldbach-grh-circle-toolkit core scope (general complex exponential transcendence)."
+    },
+    {
+      "id": "openai-2026-mumford-tate-abelian-varieties",
+      "track": "frontier",
+      "title": "The Mumford-Tate conjecture for abelian varieties",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "deferred",
+      "reason": "Out of goldbach-grh-circle-toolkit scope (arithmetic geometry of abelian varieties & 1-motives, no Lean Comparator challenge)."
+    },
+    {
+      "id": "openai-2026-padic-schanuel-conjecture",
+      "track": "frontier",
+      "title": "The p-adic Schanuel conjecture",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "deferred",
+      "reason": "Out of goldbach-grh-circle-toolkit core scope (general p-adic transcendence; number-field and p-adic L-function consequences are covered in openai-2026-leopoldt-gross-kuzmin)."
+    },
+    {
+      "id": "openai-2026-effective-zilber-pink",
+      "track": "frontier",
+      "title": "Effective Zilber-Pink for mixed Shimura varieties",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "status": "deferred",
+      "reason": "Out of goldbach-grh-circle-toolkit scope (unlikely intersections on mixed Shimura varieties)."
+    }
+  ]
+}

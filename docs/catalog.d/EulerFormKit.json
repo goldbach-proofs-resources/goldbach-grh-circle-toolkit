@@ -1,0 +1,28 @@
+{
+  "id": "EulerFormKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Euler's odd-perfect-number structure theorem in existence form: every odd perfect number has an Euler form (a prime p with odd exponent alpha, p = alpha = 1 mod 4, n = p^alpha * m^2, p not dividing m), proved from the mod-4 geometric-sum analysis and the 2-adic splitting of sigma at the unique odd-exponent prime.",
+  "path": "lean/GoldbachCircleToolkit/EulerFormKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EulerFormKit.exists_euler_form",
+    "GoldbachCircleToolkit.EulerFormKit.exists_unique_odd_exponent_prime",
+    "GoldbachCircleToolkit.EulerFormKit.special_prime_mod_four",
+    "GoldbachCircleToolkit.EulerFormKit.cofactor_isSquare",
+    "GoldbachCircleToolkit.EulerFormKit.special_prime_coprime_cofactor",
+    "GoldbachCircleToolkit.EulerFormKit.sigma_ordProj_mod_four_and_ordCompl_odd",
+    "GoldbachCircleToolkit.EulerFormKit.sigma_mul_ordCompl",
+    "GoldbachCircleToolkit.EulerFormKit.geom_sum_mod_four_eq_of_p_mod_one",
+    "GoldbachCircleToolkit.EulerFormKit.geom_sum_mod_four_zero_of_p_mod_three"
+  ],
+  "references": [
+    "lean/Examples/EulerFormKitDemo.lean",
+    "docs/attribution.d/EulerFormKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.EulerFormKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SigmaKit",
+    "GoldbachCircleToolkit.PerfectNumberKit"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "PowerRangeSieveKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Finite sieve for up to four forbidden residues per prime, leaving at least one allowed class. Gives an unconditional relative error estimate in a progression with step coprime to the sieving primes, and a survivor in [0,N) for cutoff B >= 24 and B^25 < 2N. The demo finds a number coprime to the primorial of B in any interval of length N.",
+  "path": "lean/GoldbachCircleToolkit/PowerRangeSieveKit.lean",
+  "import": "GoldbachCircleToolkit.PowerRangeSieveKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Data.Int.CardIntervalMod",
+    "Mathlib.Data.Nat.Choose.Factorization",
+    "Mathlib.NumberTheory.Primorial",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PowerRangeSieve.Classes",
+    "GoldbachCircleToolkit.PowerRangeSieve.level",
+    "GoldbachCircleToolkit.PowerRangeSieve.level_lower",
+    "GoldbachCircleToolkit.PowerRangeSieve.level_upper",
+    "GoldbachCircleToolkit.PowerRangeSieve.err",
+    "GoldbachCircleToolkit.PowerRangeSieve.density",
+    "GoldbachCircleToolkit.PowerRangeSieve.density_pos",
+    "GoldbachCircleToolkit.PowerRangeSieve.survivors",
+    "GoldbachCircleToolkit.PowerRangeSieve.count",
+    "GoldbachCircleToolkit.PowerRangeSieve.estimate",
+    "GoldbachCircleToolkit.PowerRangeSieve.exists_free"
+  ],
+  "references": [
+    "lean/Examples/PowerRangeSieveKitDemo.lean",
+    "docs/attribution.d/PowerRangeSieveKit.md"
+  ]
+}

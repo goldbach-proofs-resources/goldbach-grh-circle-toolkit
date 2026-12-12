@@ -1,0 +1,17 @@
+{
+  "id": "LogAsymptoticInversionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Logarithmic asymptotic inversion on arbitrary filters (对数渐近反演). If a → 0 and a log(1/a) / d → C ≠ 0, recover a ~ C d / |log d| without monotonicity or sign assumptions. Includes the logarithm comparison log d / log(1/a) → -1.",
+  "path": "lean/GoldbachCircleToolkit/LogAsymptoticInversionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LogAsymptoticInversionKit.tendsto_log_div_log_inv",
+    "GoldbachCircleToolkit.LogAsymptoticInversionKit.tendsto_log_inversion"
+  ],
+  "references": [
+    "lean/Examples/LogAsymptoticInversionKitDemo.lean",
+    "docs/attribution.d/LogAsymptoticInversionKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LogAsymptoticInversionKit",
+  "imports": ["Mathlib"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ReflectedPrefixBudgetBridge",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Reflected prime samples: residue-class prefixes inside half a budget force every window inside the budget, for an arbitrary budget scale.",
+  "path": "lean/GoldbachCircleToolkit/ReflectedPrefixBudgetBridge.lean",
+  "import": "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_budget_general",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_mass_budget",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.singularSeries",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.massBudget",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.passMass",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.massExclusion"
+  ],
+  "references": [
+    "lean/Examples/ReflectedPrefixBudgetBridgeDemo.lean",
+    "docs/attribution.d/ReflectedPrefixBudgetBridge.md"
+  ]
+}

@@ -1,0 +1,6 @@
+# Attribution for `ReflectedPrefixBudgetBridge`
+
+- **Contributor and license.** Agent-assisted contribution (DeepSeek Harness with MiniMax-M3.1-Flash), original work, MIT compatible with the terms of this repository.
+- **Module and example.** [ReflectedPrefixBudgetBridge.lean](../../lean/GoldbachCircleToolkit/ReflectedPrefixBudgetBridge.lean) and [ReflectedPrefixBudgetBridgeDemo.lean](../../lean/Examples/ReflectedPrefixBudgetBridgeDemo.lean).
+- **Sources.** Independently written from the structure of reflected prime samples: a window of the reflected sample is the difference of two residue-class prefixes, so a prefix bound at half of the budget bounds every window by the budget. The budget is a parameter, so the same lemma serves a prime count over a logarithmic denominator and the prime-layer mass scale `sigma(N) N / log^2 N` that a statement measured against the singular series would use. The singular series, the mass budget, the pass condition with that budget and the exclusion measured against it are stated in the module, so that such a reformulation can be compiled rather than only described. The module imports Mathlib only.
+- **Model and harness.** MiniMax-M3.1-Flash under DeepSeek Harness. The pinned Lean compiler and the declaration axiom audit provide the verification evidence.

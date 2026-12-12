@@ -77,4 +77,17 @@ theorem singularSeries_mono {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0) :
     rw [le_div_iff₀ hpos]
     linarith
 
+/-- The singular series is multiplicative on coprime arguments: the prime factors of
+`m * n` are the union of those of `m` and `n`, and for coprime arguments that union is
+disjoint, so the product splits. -/
+theorem singularSeries_mul_coprime {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0)
+    (hcop : Nat.Coprime m n) :
+    singularSeries (m * n) = singularSeries m * singularSeries n := by
+  have hdisj : Disjoint (m.primeFactors.filter (fun p : ℕ => 2 < p))
+      (n.primeFactors.filter (fun p : ℕ => 2 < p)) :=
+    (Nat.Coprime.disjoint_primeFactors hcop).mono
+      (Finset.filter_subset _ _) (Finset.filter_subset _ _)
+  unfold singularSeries
+  rw [Nat.primeFactors_mul hm hn, Finset.filter_union, Finset.prod_union hdisj]
+
 end GoldbachCircleToolkit.SingularSeriesBoundsKit

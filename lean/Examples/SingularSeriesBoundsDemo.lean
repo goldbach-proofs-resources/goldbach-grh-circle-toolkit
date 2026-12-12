@@ -26,4 +26,9 @@ theorem singularSeriesOneLeOfDvd (n : ℕ) (hn : n ≠ 0) :
     singularSeries 1 ≤ singularSeries n :=
   singularSeries_mono (one_dvd n) hn
 
+/-- The factor is multiplicative on coprime arguments: `3` and `4` are coprime. -/
+theorem singularSeriesThreeMulFour :
+    singularSeries (3 * 4) = singularSeries 3 * singularSeries 4 :=
+  singularSeries_mul_coprime (by norm_num) (by norm_num) (by norm_num)
+
 end GoldbachCircleToolkitExamples.SingularSeriesBounds

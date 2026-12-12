@@ -73,9 +73,10 @@ analytic input is the same on both sides: non-vanishing at `s = 1`
   `q ≤ N` (`:95-110`), giving one `c` for the whole finite family
   `{(q, χ) : q ≤ N, χ ≠ 1}`; `N = 0` is vacuous (`:91-93`). This is the point of the kit: a
   circle-method argument that ranges over finitely many moduli needs a constant that does not move
-  with them. The only `∃ c > 0, ∀ …` lower-bound declarations in `lean/GoldbachCircleToolkit/` are
-  `:322`, `:342` and `:372` of the same file, and all three fix one character, so there is no
-  existing declaration to specialise for the cross-modulus form.
+  with them. In `lean/GoldbachCircleToolkit/` the only declarations asserting an existential
+  positive constant followed by a universal quantifier over a point or contour are `:322`, `:342`
+  and `:372` of the same file (`:372` prefixes an existential width `δ`), and all three fix one
+  character, so there is no existing declaration to specialise for the cross-modulus form.
 
 Honest limit: this is a packaging theorem. The mathematical content is non-vanishing at `s = 1`
 plus two finite minima; the contribution is the uniform quantifier form (including the degenerate

@@ -1,0 +1,19 @@
+{
+  "id": "QuadraticInertPrimeKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "The inert branch of the quadratic-order norm criterion: when the discriminant is not a square modulo an odd prime p, the rational prime p is itself a prime element (of norm p^2). Complements QuadraticNormPrimeKit, which handles the prime-norm branch.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticInertPrimeKit.lean",
+  "import": "GoldbachCircleToolkit.QuadraticInertPrimeKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticInertPrime.prime_intCast_of_not_isSquare",
+    "GoldbachCircleToolkit.QuadraticInertPrime.mapRingHom_re_apply",
+    "GoldbachCircleToolkit.QuadraticInertPrime.mapRingHom_im_apply",
+    "GoldbachCircleToolkit.QuadraticInertPrime.mapRingHom_eq_zero_iff"
+  ],
+  "references": [
+    "lean/Examples/QuadraticInertPrimeKitDemo.lean",
+    "docs/attribution.d/QuadraticInertPrimeKit.md"
+  ]
+}

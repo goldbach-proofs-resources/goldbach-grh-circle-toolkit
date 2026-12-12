@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-square-difference-prime-polynomials",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Power savings for intersective polynomial differences and prime arguments (Square-difference-free sets & prime polynomial differences)",
+  "title_alt": [
+    "无平方差集合、相交多项式差与素数变元多项式差的幂次节省"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math@0a7d702ba75d, Apache-2.0, 2026-09-24 & 2026-10-05; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "PolynomialMomentBarrierKit",
+      "PolynomialEnergyKit",
+      "QuadraticStructuralDecompKit",
+      "DirichletLRightHalfPlaneKit"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release（Family 182 三篇论文族）宣称对无平方差集、任意次数 k >= 2 相交多项式差及素数变元多项式差均建立固定幂次节省上界 N^{1-c}（素数变元篇调用伴随 Dirichlet L-函数无零半平面定理）；但 SquareDifference.lean 仅覆盖最初的无平方差情形，未涵盖后两篇 10 月 5 日伴随论文。",
+  "key_results": [
+    "Square-difference-free sets (2026-09-24): proves absolute constants c > 0 and C < infinity such that every A subset {1, ..., N} avoiding nonzero square differences a - b = m^2 (m >= 1) satisfies |A| <= C * N^(1-c) uniformly for all N >= 1, answering the Green–Sawhney fixed-power question (Comparator theorem OAI.SquareDifference.power_saving).",
+    "General intersective polynomial differences (2026-10-05 companion): for every degree k >= 2, claims an exponent c_k > 0 depending only on k such that any A subset {1, ..., N} avoiding nonzero values h(1), h(2), ... of a fixed degree-k intersective integer polynomial h with positive leading coefficient satisfies |A| = O_h(N^(1-c_k)).",
+    "Prime-argument polynomial differences (2026-10-05 companion): for a fixed integer polynomial h of degree >= 2 with positive leading coefficient and a unit root modulo every positive integer, claims |A| <= C_h * N^(1-c_h) for sets avoiding nonzero h(p) at primes, explicitly relying on the companion zero-free half-plane theorem for Dirichlet L-functions.",
+    "Explicit formalization boundary (lean/docs/182.md): ComparatorChallenges/SquareDifference.{lean,json} targeting OAI.Combinatorics.SquareDifference.Main (Lean v4.34.1, permitted_axioms [propext, Quot.sound, Classical.choice], enable_nanoda: false, not in lean/formalization.yaml) formalizes ONLY the square-difference-free theorem; neither October 5, 2026 companion paper is covered by SquareDifference.lean."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-square-difference-prime-polynomials.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-b-metadata-audit (Antigravity; openai/math@0a7d702ba75d READMEs, CONTENTS.md, lean/docs/182.md & ComparatorChallenges/SquareDifference.json audit; pen-and-paper proof re-derivation, Python script, and local Lean compilation skipped per user instruction)",
+    "summary": "已核对 openai/math@0a7d702ba75d 中 Family 182 全部 3 篇预印本路径、摘要、lean/docs/182.md 与 SquareDifference.json，明确标出仅 9 月 24 日无平方差论文对应 Lean Comparator 挑战，10 月 5 日两篇一般 k 次与素数变元伴随论文不在形式化覆盖范围内；全族未经同行评审且本次按约定未做纸笔重证与本地编译。",
+    "caveats": [
+      "按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/182.md 形式化边界与 Comparator JSON 配置，未在本地编译外部 Lean v4.34.1 源码，亦未审阅三篇 PDF 正文证明。",
+      "严格形式化覆盖差异：lean/docs/182.md 与 SquareDifference.json 仅链接 2026-09-24 的无平方差论文（OAI.SquareDifference.power_saving）；2026-10-05 的一般 k 次相交多项式差论文与素数变元多项式差论文均未被 SquareDifference.lean 形式化覆盖。",
+      "跨家族依赖与未评审风险：素数变元伴随论文摘要明确声明依赖伴随的 Dirichlet L-函数无零半平面定理（即 OpenAI Family 003 拟黎曼猜想）；Family 182 未列入 lean/formalization.yaml（全仓 review.status 为 unchecked），SquareDifference.json 设置 enable_nanoda: false，且全部幂次节省指数与常数为非显式（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-power-saving-for-square-difference-free-sets-September-24-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "主篇（2026-09-24）：无平方差集合的固定幂次节省（对应 SquareDifference.lean）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-Power-Saving-for-Polynomial-Differences-at-Prime-Arguments-October-5-2026/prime-argument-polynomial-differences.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "伴随篇 1（2026-10-05）：素数变元多项式差的幂次节省（未由 SquareDifference.lean 覆盖）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-power-saving-for-intersective-polynomial-differences-with-an-exponent-depending-only-on-the-degree-October-5-2026/power-saving-intersective-polynomial-differences.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "伴随篇 2（2026-10-05）：仅依赖次数 k 的一般相交多项式差幂次节省（未由 SquareDifference.lean 覆盖）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/182.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 182 Lean 4 形式化范围说明文档（明示仅对应无平方差篇）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SquareDifference.lean",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 挑战陈述文件（SquareDifference.lean）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SquareDifference.json",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 配置文件（OAI.SquareDifference.power_saving、enable_nanoda: false）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（openai/math）；本子系统坚持严格非营利学术定位，遵循 MIT/Apache-2.0 兼容边界与 CONTRIBUTING.md §7，不镜像任何第三方 PDF 或 .lean 源码，仅保存锁定提交 URL 与独立审计摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "2026-09-24 square-difference preprint",
+        "date": "2026-09-24",
+        "note": "Initial square-difference-free power-saving preprint and SquareDifference.lean formalization"
+      },
+      {
+        "version": "2026-10-05 companions (commit:0a7d702ba75db81ba09de7600adeefcd637588c1)",
+        "date": "2026-10-05",
+        "note": "Added general degree-k intersective polynomial and prime-argument polynomial difference companion preprints"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

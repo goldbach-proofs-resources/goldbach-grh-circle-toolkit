@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-landau-siegel-zeros-exclusion",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Uniform exclusion of Landau–Siegel zeros",
+  "title_alt": [
+    "Landau–Siegel 零点的一致排除：实本原 Dirichlet 特征的 1 - beta >= c / log q 界"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprint 2026-10-01; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "zero-density-large-values",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance"
+    ],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "DirichletLRealNonvanishingKit",
+      "DirichletLRightHalfPlaneKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 003b 预印本及 306 文件 Lean 4 形式化（WeightedTorusJets）：宣称存在绝对常数 c > 0，使全部导子 q >= 3 的本原非主实 Dirichlet L-函数（含奇偶两种宇称）的实零点 beta in (0, 1) 均满足 1 - beta >= c / log q；常数 c 非显式且未排除 (0, 1 - c / log q] 其余实零点。",
+  "key_results": [
+    "Proves uniform exclusion of Landau-Siegel zeros: there exists an absolute constant c > 0 such that every real zero beta in (0, 1) of every primitive nonprincipal real Dirichlet L-function of conductor q >= 3 satisfies (1 - beta) log q >= c.",
+    "Covers both even and odd real character parities uniformly, with no explicit numerical value of c extracted (constants_effective: false) and without ruling out real zeros outside the interval (1 - c / log q, 1).",
+    "Lean 4 formalization under OAI/NumberTheory/SiegelZeros/ (306 .lean files, Lean v4.34.1) pairs ComparatorChallenges.SiegelZeros with OAI.NumberTheory.SiegelZeros.Main exporting OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap and dirichletRealZeroBound_proof under standard three Lean axioms [propext, Classical.choice, Quot.sound]."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-landau-siegel-zeros-exclusion.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-003/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 预印本 README、CONTENTS.md 摘要、lean/docs/003.md 及 cfg_Siegel Comparator 配置；主结论为 306 文件 Lean 4.34.1 形式化的 Landau–Siegel 零点一致排除（1 - beta >= c / log q），但属 AI 产出的未同行评审预印本，formalization.yaml 标为 review: status: unchecked，Comparator 关闭了 nanoda（enable_nanoda: false），常数 c 非显式，且本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），上游仓库 formalization.yaml 标记 review: status: unchecked，且 Comparator 配置设 enable_nanoda: false。",
+      "常数非显式且排除区间仅限 s = 1 附近：lean/docs/003.md 明确指出未给出常数 c 的显式数值（constants_effective: false），且本定理本身仅排除 (1 - c / log q, 1) 内的实零点，不单独排除 (0, 1) 其余位置实零点。",
+      "外部 Lean 工具链锁定 v4.34.1（早于本仓 v4.36.0）；同时就无零区域强度而言，对 beta > 1/2 的排除可由后续 GRH / ERH 形式化蕴含，但本条目保留了独立的 306 文件 WeightedTorusJets 轻量路径。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/003.md 形式化边界与 cfg_Siegel Comparator JSON 配置，未通读 paper.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "预印本 PDF（2026-10-01，Uniform exclusion of Landau–Siegel zeros，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/003.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 003 Lean 形式化范围说明与 SiegelZeros Comparator 链接（OAI/NumberTheory/SiegelZeros/，306 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-10-01",
+        "date": "2026-10-01",
+        "note": "Initial preprint establishing uniform exclusion (1 - beta) log q >= c for real primitive Dirichlet characters q >= 3"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/SiegelZeros (306 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

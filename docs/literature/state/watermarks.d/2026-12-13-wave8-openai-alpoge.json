@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave8-openai-alpoge",
+  "sources": {
+    "github": "2026-12-12T18:55:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 8: 14 Goldbach/analytic-NT-relevant OpenAI families from openai/math@0a7d702ba75d (13 Lean-formalized + Family 011 weighted dilation graphs on shifted primes) plus 1 Levent Alpoge Dec 7, 2026 41-statement archive tracking entry (alpo.ge/statements_only.tar.gz)."
+}

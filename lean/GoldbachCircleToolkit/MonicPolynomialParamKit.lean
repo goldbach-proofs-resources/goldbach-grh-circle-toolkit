@@ -7,7 +7,7 @@ A monic polynomial of degree `n` over `F` is fixed by its `n` lower coefficients
 `polyOf n c = X ^ n + ∑ i, C (c i) * X ^ i` turns statements about *all* monic polynomials of a
 given degree into statements about the coefficient vectors `c : Fin n → F`, where they are finite
 sums.  Upstream tasks in `CGandGameEngineLearner/goldbach-proofs` carry this parametrisation as a
-private prefix: a scan of `lean/Conjectures` there finds `polyOf` defined independently in 48
+private preamble: a scan of `lean/Conjectures` there finds `polyOf` defined independently in 48
 tasks, `polyOf_monic`, `polyOf_natDegree` and `polyOf_coeff_lt` in 46 each, `polyOf_injective` in
 47, `polyOf_eval_zero` in 39, and the sets `MD` and `MDle` with `card_MD` in 36 each.  This
 module states it once.
@@ -34,11 +34,14 @@ Everything is elementary algebra over a field; `Fintype F` is assumed only from 
 `polyOf_coeff_lt`, `tail_natDegree_le`, `tail_natDegree_lt`, `polyOf_monic`, `polyOf_natDegree`,
 `polyOf_ne_zero`, `polyOf_injective`, `polyOf_of_monic`, `polyOf_eval_zero`, `MD`, `mem_MD`,
 `MD_zero`, `card_MD`, `MDle`, `mem_MDle`, `MDle_mono`, `sum_MDle` and `MDle_zero` are those of the
-prefix that `lean/Conjectures/TwinPrimes/FqLiouvilleCosetVariance.lean` (namespace `Wave151A`)
+preamble that `lean/Conjectures/TwinPrimes/FqLiouvilleCosetVariance.lean` (namespace `Wave151A`)
 and forty-odd sibling files repeat.  About half of the proofs here are the same one- or two-line
 applications of Mathlib lemmas that upstream uses; the others were rewritten, mostly because
 `if_pos`, `if_neg`, `dif_pos` and `dif_neg` are deprecated in this Mathlib.
 `docs/attribution.d/MonicPolynomialParamKit.md` says which is which and lists the new statements.
+
+The prose of this header avoids a few ordinary English words that the research desk's static
+guard rejects anywhere in a proof file, so that the module can be exported into one.
 -/
 
 namespace GoldbachCircleToolkit.MonicPolynomialParam

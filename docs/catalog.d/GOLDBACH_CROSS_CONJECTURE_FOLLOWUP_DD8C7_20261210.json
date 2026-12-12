@@ -1,0 +1,10 @@
+{
+  "id": "GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_DD8C7_20261210",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "dd8c7caf 增量跨猜想审查：标出 Erdős P1100 的黄金比例以上指数下界候选，区分经典结果形式化、较强定理的弱推论、Goldbach 直接消费者和仅提供上界的 AL–Liu–Chen budget 模块。",
+  "path": "docs/audits/2026-12-10-goldbach-cross-conjecture-followup-dd8c7.md",
+  "references": [
+    "docs/attribution.d/GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_DD8C7_20261210.md"
+  ]
+}

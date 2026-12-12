@@ -1,0 +1,11 @@
+{
+  "id": "REFLECTED_CHOWLA_STAGE_20261210",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "阶段交叉核对：BinaryChowla 反射偶数终端、KcTargetThm15 全 N Corrádi–Kátai 主张、素数移位 Liouville 奇偶统计，以及它们与 P04 open-route 障碍的冲突和验证边界。",
+  "path": "docs/audits/2026-12-10-reflected-chowla-stage.md",
+  "references": [
+    "docs/route_barriers_2026.json",
+    "docs/attribution.d/REFLECTED_CHOWLA_STAGE_20261210.md"
+  ]
+}

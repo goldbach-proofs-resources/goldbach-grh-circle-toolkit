@@ -1,0 +1,8 @@
+{
+  "id": "GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_D7AEEB_20261210",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "审计 goldbach-proofs 至 d7aeeb0 的增量：区分对数平均 Chowla、Green 移位素数差集、ABC 条件引理、经典定理形式化与 Goldbach 消费者证据。",
+  "path": "docs/audits/2026-12-10-goldbach-cross-conjecture-followup-d7aeeb.md",
+  "references": ["docs/attribution.d/GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_D7AEEB_20261210.md"]
+}

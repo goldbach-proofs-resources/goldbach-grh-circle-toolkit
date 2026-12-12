@@ -1,0 +1,472 @@
+{
+  "repository_commit": "3e5fd9e5f78f72ef63eafddd2625e2f649ea09a2",
+  "reviewed_entries": [
+    {
+      "path": "lean/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean",
+      "oid": "958c5baa8470b9c69edaa4995f1f3252b88f8d15",
+      "bytes": "1937139",
+      "lines": "29769",
+      "source_status": "read",
+      "signals": "set_option=24",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext.lean",
+      "oid": "510501cf76d32305978b30acf6d6a970d0ae112f",
+      "bytes": "268",
+      "lines": "4",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/MassReduction.lean",
+      "oid": "988cbd799ca7bbf6f00269887254d988fefcbe11",
+      "bytes": "14541",
+      "lines": "294",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/SquarePacking/SeventeenWeightedSites4661Refute.lean",
+      "oid": "c3800458b6817dfb0ba87fcde12c1b244ae9778e",
+      "bytes": "62434",
+      "lines": "1185",
+      "source_status": "read",
+      "signals": "set_option=106",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/SquarePacking/ElevenLowerBound.lean",
+      "oid": "399a636ab31582e75aecb1eb62c14f19e16359e5",
+      "bytes": "98792",
+      "lines": "1757",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/NoThreeInLine/HjswFoldUpperBound.lean",
+      "oid": "d803a82d5f7f17a19801698cdc02a51a72cf7833",
+      "bytes": "12381",
+      "lines": "250",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/NoThreeInLine/FoldOptimalityAttained.lean",
+      "oid": "263d1376b90cbb53ba0d4978b364935df9f4208c",
+      "bytes": "29792",
+      "lines": "720",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P792.lean",
+      "oid": "db33fe7df7770860616ce499112779fb9290f9d2",
+      "bytes": "786482",
+      "lines": "16354",
+      "source_status": "read",
+      "signals": "set_option=17",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P1002.lean",
+      "oid": "52e0f57b06f102da234eb9811f545ea66033bfa1",
+      "bytes": "930364",
+      "lines": "20638",
+      "source_status": "read",
+      "signals": "set_option=1",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P1016.lean",
+      "oid": "afc399e906588803299a16a7301d059abcd81319",
+      "bytes": "735",
+      "lines": "13",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P1038.lean",
+      "oid": "1b3ec2204bd94af554737b9a8677e3a618bbd780",
+      "bytes": "2880",
+      "lines": "61",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P1066.lean",
+      "oid": "7ff357a748a2d0478f842541ae85339f1b41c5bc",
+      "bytes": "6790",
+      "lines": "154",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/P725.lean",
+      "oid": "4260c13e60088098cb0bb3ecb236890e3948b2c0",
+      "bytes": "16211",
+      "lines": "319",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/TwinPrimes/UnconditionalShort.lean",
+      "oid": "3b9fa1d00409bc8a7f8aa9b67b57f4ddb97b257c",
+      "bytes": "528849",
+      "lines": "10977",
+      "source_status": "read",
+      "signals": "set_option=4",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/TwinPrimes/WindowBridge.lean",
+      "oid": "2e28da426b889d9fc90b376f3565239d4089b5f6",
+      "bytes": "1923",
+      "lines": "26",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Legendre/SquareWindowMangoldtToPrimeCount.lean",
+      "oid": "3b564f067d8dfd031b6d2d7ff1feb42aeb6b3d8c",
+      "bytes": "2721",
+      "lines": "53",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/Legendre/SquareWindowPrimePowerPollution.lean",
+      "oid": "4ce32ff3d3556e8d822adc12ea483e0a2fff3028",
+      "bytes": "11633",
+      "lines": "247",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/OddPerfect/SingleDeficitSeeds.lean",
+      "oid": "101d9948df1c1d92405c1c3fab0858402c340e9d",
+      "bytes": "60423",
+      "lines": "1333",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "research/checkpoint/OddPerfectFiniteness.lean",
+      "oid": "b6d19c2f90163dfd9f0e42f2fcfb467fdb6ddb69",
+      "bytes": "5769",
+      "lines": "129",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/WeakFromFrey.lean",
+      "oid": "4b1c36704aed15cc679aff0952be33eb8f3a3f97",
+      "bytes": "1148",
+      "lines": "19",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/HeightBridge.lean",
+      "oid": "80ef86251ebe2ecce1364b0b2001cc91621498a4",
+      "bytes": "2012",
+      "lines": "29",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/AlpogeSharpMordellPsiFibre.lean",
+      "oid": "bc9607f60d0face97d1dfd31492cdbcb3f32aa77",
+      "bytes": "8706",
+      "lines": "40",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/AlpogeEffectiveFaltingsAckermannIterates.lean",
+      "oid": "b98dc8731dd2534d751a23d95388fe0d8f1ead08",
+      "bytes": "16673",
+      "lines": "368",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/AlpogeEffectiveFaltingsComputableIterates.lean",
+      "oid": "3e27c8080ca92ecf15038092f9681bc82f7940ad",
+      "bytes": "7730",
+      "lines": "109",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    },
+    {
+      "path": "lean/Conjectures/JoshiAbc/AlpogeEffectiveFaltingsAdditionLaws.lean",
+      "oid": "9234bc2b9ffb4901339cd42ef08823d7870b51ab",
+      "bytes": "48609",
+      "lines": "993",
+      "source_status": "read",
+      "signals": "",
+      "semantic_review": "entry statement and key proof connections reviewed by AI; no Lean build"
+    }
+  ],
+  "lpf_next_repository_internal_closure_including_entry": [
+    {
+      "path": "lean/Conjectures/Cuts/Cut3518a78d6c3ef2389da9b421.lean",
+      "oid": "f2c938c67d94fb2fbd0ae5cf73f6ff9c2d347c01",
+      "bytes": "1831",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Refute359fb2bfba7687230b3e5a26.lean",
+      "oid": "0195fe58051a95a1574724b1a52af3fb79d00030",
+      "bytes": "90986",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/FareyHyperbolaRectangles.lean",
+      "oid": "4c313994efc7c8537a67dc5eaed33bce59a05c4f",
+      "bytes": "266155",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/RoughFifthMass.lean",
+      "oid": "9960cad303aaa1851fecf7cbd3cfa39abf3d7d63",
+      "bytes": "1978347",
+      "signals": "set_option=667"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/DyadicPrimeDivisor.lean",
+      "oid": "e3969cd8c56916b5fa5d7ab589dfaa12ec56bbca",
+      "bytes": "128000",
+      "signals": "set_option=96"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LeventDyadicLogAbsorption.lean",
+      "oid": "db966bfd17adde2de76bbdc02170975040f64a65",
+      "bytes": "1481",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LeventFixedACrtDensity.lean",
+      "oid": "30386748f346e2efe58dee215a1bd27215cf87d1",
+      "bytes": "8403",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LeventFixedAPrimePowerRoots.lean",
+      "oid": "b2ee964a9cc16d4d27b92772f2fbaa7ac6da8d08",
+      "bytes": "9229",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LeventRootCardSplitting.lean",
+      "oid": "37b831cc20f0254c52fd1657a20af8327841b43b",
+      "bytes": "5449",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfBaseline.lean",
+      "oid": "b627efaac6389aeffaa4357cc7d67f8a5f3a7666",
+      "bytes": "27469",
+      "signals": "set_option=170"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfBaseline/LpfAnalyticRemainder.lean",
+      "oid": "96c69d988d712540c628b8d6059d6a81ffeafb78",
+      "bytes": "732506",
+      "signals": "set_option=209"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfBaseline/LpfAutomorphicKernel.lean",
+      "oid": "28687cd8322d81dd6122978e92397ea4a33e8a2d",
+      "bytes": "1353490",
+      "signals": "set_option=82"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfBaseline/LpfNumericalCertificate.lean",
+      "oid": "d70de18c12bae80b13a8b75927e726521c6e392e",
+      "bytes": "14729",
+      "signals": "set_option=172"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfBaseline/LpfSieveCore.lean",
+      "oid": "20c08cb4203d6217c2189e8e4d51ddc0a2b5c486",
+      "bytes": "1520529",
+      "signals": "set_option=81"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext.lean",
+      "oid": "510501cf76d32305978b30acf6d6a970d0ae112f",
+      "bytes": "268",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/AutomorphicRange.lean",
+      "oid": "7e9755a438712e809acaf88b42a1e92e681e6ece",
+      "bytes": "10990",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/CompositeIncidence.lean",
+      "oid": "6b48537198c58e1b70d10633370b0d06776d7ba6",
+      "bytes": "4543",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/CompositeModel.lean",
+      "oid": "269498fd1086da5b30b681794d959423ef643c76",
+      "bytes": "14095",
+      "signals": "set_option=2"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/CompositeWindow.lean",
+      "oid": "60e4f809f3fef0258d1fcb153bc4e5059556cbc6",
+      "bytes": "8754",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/DyadicExponent.lean",
+      "oid": "5d6390be91655690542b57ab8437a536c0f23caa",
+      "bytes": "1494",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/EarlySaving.lean",
+      "oid": "8e4fc4120932ebf6d5144807213b9bee790e647d",
+      "bytes": "13020",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/MassReduction.lean",
+      "oid": "988cbd799ca7bbf6f00269887254d988fefcbe11",
+      "bytes": "14541",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/TailMass.lean",
+      "oid": "761e7c1f8e38a1109ff5af592268dffe0f19aa11",
+      "bytes": "18290",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/LpfNext/TypeIRange.lean",
+      "oid": "ec4a5ba65c1a6ea355597ec0eed7d85221819bc1",
+      "bytes": "14369",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/MidRepeatBlockCost.lean",
+      "oid": "d9b36ae4c54714f0dcd49525100339893c006a86",
+      "bytes": "13300",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/MiddlePrimeSaving.lean",
+      "oid": "b149e5b2beac7d766a4e22c23ae0bc8df1a9d775",
+      "bytes": "444428",
+      "signals": "set_option=497"
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/SmallPrimeMass.lean",
+      "oid": "ec2b9728169fd2d3665c4d897f384baf5fba8bdb",
+      "bytes": "44435",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/QuadraticPrimes/TotalMassLower.lean",
+      "oid": "2e4c6748c636eeced78f1ca7d205dc3c5668c389",
+      "bytes": "1257",
+      "signals": ""
+    }
+  ],
+  "logrank_repository_internal_closure_including_entry": [
+    {
+      "path": "lean/Conjectures/Cuts/Cut3b8ff484100ea7f27c661e88.lean",
+      "oid": "a01f93a2f7de2113d07fc52d6473be6ac3952755",
+      "bytes": "2877",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cut765c05a2c4e9e804a8aaaf5f.lean",
+      "oid": "eb64a00764078361df6b2de06240da36ca9fbe83",
+      "bytes": "15313",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cutbc626dd829b4fab408b6416f.lean",
+      "oid": "1ad6f44a42756b106d49b3d9a71dad975644d5db",
+      "bytes": "3062",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cutc126be1ee896fced2eb1d79f.lean",
+      "oid": "fd4edf3c1b7c34cf5eddc7e27445e9f7fcfe4c2c",
+      "bytes": "4614",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Cute69bfe67e07eb96eab1dee7c.lean",
+      "oid": "04294da798273316fcee5c3e9166aa81ef71323a",
+      "bytes": "149518",
+      "signals": "set_option=1"
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Task5400ba537e7d29138aafacb0.lean",
+      "oid": "a75def03430a23d6639e53b5ac013d3b5221fba5",
+      "bytes": "1637",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Task7c5825d2c46cb3605a272e8e.lean",
+      "oid": "2f176160810e61570fc2d0022bdfc0e958c162cc",
+      "bytes": "6076",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Taskcbccc9d5812a56f6aa4581d3.lean",
+      "oid": "54050ddf333ba686fd35e9412559434afffecf54",
+      "bytes": "5200",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/Cuts/Taskffecbfb927838e88467ff6d0.lean",
+      "oid": "0951a59b7195670da402b2bd33e0284391904f4e",
+      "bytes": "4728",
+      "signals": ""
+    },
+    {
+      "path": "lean/Conjectures/LogRank/ImprovedGeneralRectangleExponent.lean",
+      "oid": "958c5baa8470b9c69edaa4995f1f3252b88f8d15",
+      "bytes": "1937139",
+      "signals": "set_option=24"
+    }
+  ],
+  "closure_note": "File counts include the entry itself and exclude external Mathlib/Lean dependencies. No transitive axiom certificate is asserted.",
+  "external_comparison": {
+    "repository": "google-research/google-research",
+    "commit": "ff7ba34ff3028a22bd7ff3b7a89b6fdcc306b690",
+    "path": "cogentic_research_papers/logrank_conjecture/README.md",
+    "blob_oid": "0b5a8b3e2ba0c25779475572a3a7cd51d10a8aaf",
+    "sha256": "0125de488c93f40c6a03471cf12333a481bf3087ddc0ef594ccb98ddf97660cd",
+    "url": "https://github.com/google-research/google-research/blob/ff7ba34ff3028a22bd7ff3b7a89b6fdcc306b690/cogentic_research_papers/logrank_conjecture/README.md",
+    "scope": "README statement checked; paper proof and accompanying Lean formalization not independently audited."
+  }
+}

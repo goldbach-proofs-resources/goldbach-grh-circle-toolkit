@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-ostmann-inverse-goldbach",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The additive indecomposability of the primes",
+  "title_alt": [
+    "素数集的加法不可分解性（Ostmann 逆哥德巴赫猜想）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprint 2026-09-24; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "additive-combinatorics-moments",
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "large-sieve",
+      "selberg-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": null,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "SelbergSieveWheelKit",
+      "RecentGoldbachSieveMomentsKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 013 预印本及 7,716 文件 Lean 4 形式化：宣称证毕 Ostmann 逆哥德巴赫猜想——对任意满足 |A|, |B| >= 2 的非负整数子集 A, B，和集 A + B 与素数集的对称差必为无穷集，即素数集在允许有限修改的意义下加法不可分解。",
+  "key_results": [
+    "Resolves Ostmann's inverse Goldbach conjecture unconditionally: for any two subsets A, B of Z_{>= 0} with |A| >= 2 and |B| >= 2, the symmetric difference (A + B) Delta P between their sumset and the set of primes is infinite.",
+    "Equivalently, no set differing from the primes by finitely many elements can be written as a nontrivial sumset A + B; also isolates the two-infinite-summands obstruction separately.",
+    "Lean 4 formalization under OAI/NumberTheory/Ostmann/ (7,716 .lean files, Lean v4.34.1) pairs ComparatorChallenges.OstmannComplete (OAI.Ostmann.inverseGoldbach, OAI.Ostmann.twoInfiniteSummandsImpossible) and ComparatorChallenges.OstmannPrimes under standard three Lean axioms [propext, Quot.sound, Classical.choice]."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-ostmann-inverse-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-013/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 预印本 README、CONTENTS.md 摘要、lean/docs/013.md 与 cfg_Ostmann Comparator 配置；该工作在 7,716 个 Lean 4.34.1 文件中形式化了 Ostmann 逆哥德巴赫猜想（含两无穷加项特例），但属 AI 产出的未评审预印本，formalization.yaml 标为 review: status: unchecked 且关闭了 nanoda（enable_nanoda: false），工程体量极大且与正向二元哥猜无直接蕴含关系。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），上游 formalization.yaml 标记 review: status: unchecked，Comparator 配置设 enable_nanoda: false。",
+      "逆问题 vs 正向哥猜的严格边界：Ostmann 逆哥德巴赫猜想否定素数集作为非平凡和集 A + B（至多差有限集）的可分解性，属于加性结构逆问题；它绝不蕴含正向二元强哥德巴赫猜想（每个 >= 4 的偶数可表为两素数之和）。",
+      "极大规模形式化工程与工具链差异：OAI/NumberTheory/Ostmann/ 含 7,716 个 .lean 文件（Batch 8A 体量最大）且锁定 Lean v4.34.1（早于本仓 v4.36.0），人工通读与独立全量编译成本极高。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/013.md 形式化边界与 cfg_Ostmann Comparator JSON 配置，未通读 paper.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "N/A",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/the-additive-indecomposability-of-the-primes-September-24-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "预印本 PDF（2026-09-24，The additive indecomposability of the primes，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/013.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 013 Lean 形式化范围说明与 OstmannComplete / OstmannPrimes Comparator 链接（OAI/NumberTheory/Ostmann/，7,716 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-24",
+        "date": "2026-09-24",
+        "note": "Initial preprint resolving Ostmann's inverse Goldbach conjecture on additive indecomposability of primes"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/Ostmann (7,716 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

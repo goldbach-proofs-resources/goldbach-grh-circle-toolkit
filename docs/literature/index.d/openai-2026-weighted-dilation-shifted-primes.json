@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-weighted-dilation-shifted-primes",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Weighted dilation graphs, smooth shifted primes and totient fibers",
+  "title_alt": [
+    "加权伸缩图、光滑移位素数与欧拉函数大纤维（含 p-1 素因子 Poisson–Dirichlet 定律与 mu(p-1)=1 姊妹篇）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprints 2026-09-17 / 2026-09-24; no Lean formalization)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "parity-barrier",
+      "sieve-theory",
+      "linnik-binary-shifts"
+    ],
+    "methods": [
+      "weighted-dilation-graph",
+      "bilinear-type-ii",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "C01-cofactor-prime-shifted-and-goldbach",
+      "P01-lemma-M-liouville-prime-multipliers",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "PARITY_BARRIERS_AND_2026_ROUTES",
+      "RamareParityIdentityKit",
+      "LiouvillePrimeMultiplierKit",
+      "TotientReciprocalSumKit",
+      "SmoothMoebiusKit"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 011 三篇联动预印本（尚无 Lean Comparator 形式化！）：依托加权伸缩图宣称证毕 Erdős 欧拉函数大纤维猜想（无穷多 n 有超 n^(1-eps) 个 phi 原像）、光滑移位素数下界 x^(1-o(1))、Ford–Konyagin–Luca 的 p-1 素因子 PD(1) 定律及无穷多素数满足 mu(p-1) = 1，直接关联本仓 C01/P01 破奇偶机制。",
+  "key_results": [
+    "Main preprint (September 24, 2026): Proves Erdos's conjecture on largest totient fibers (for every eps > 0, infinitely many positive integers n have more than n^(1 - eps) preimages under Euler's totient function) and shows that for every fixed delta > 0 there are at least x^(1 - o(1)) primes p in (2x, 5x] with P^+(p - 1) <= x^delta.",
+    "Companion preprint 1 (The Poisson-Dirichlet law for prime predecessors, September 24, 2026): Resolves the Ford-Konyagin-Luca conjecture that the ordered normalized logarithms of the prime factors of p - 1 (with multiplicity) converge in every finite joint distribution to the Poisson-Dirichlet law PD(1) as p ranges uniformly over 3 <= p <= x.",
+    "Companion preprint 2 (Prime Predecessors with an Even Number of Prime Factors, September 17, 2026): Proves there are infinitely many primes p such that p - 1 is squarefree with an even number of prime factors, i.e., mu(p - 1) = 1 infinitely often; CRITICAL CAVEAT: Family 011 currently has NO Lean Comparator formalization in openai/math@0a7d702ba75d."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-weighted-dilation-shifted-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README metadata check; NO Lean formalization present; pen-and-paper re-derivation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 中家族 011 三篇预印本的 CONTENTS.md 摘要与 README 元数据；本组直接提出加权伸缩图在移位素数 p - 1 光滑性、欧拉函数大纤维、PD(1) 极限定律及 mu(p - 1) = 1 中的应用，但属于本批唯一完全缺乏 Lean Comparator 形式化的家族（lean=False），且未经同行评审与人工纸笔重证，引用时风险等级显著高于附 Lean 形式化的同批条目。",
+    "caveats": [
+      "无 Lean 形式化（最高优先级预警）：与 Batch 8A 其余 7 个条目不同，家族 011 在 openai/math@0a7d702ba75d 中完全没有 Lean 源码、lean/docs 文档或 Comparator 校验配置（lean=False），目前仅有三篇未经同行评审的 AI 产出预印本 PDF。",
+      "不可外推至二元哥猜目标 N - p：三篇预印本均针对固定移位 p - 1（单个素数与其固定前驱的乘性结构），由 p - 1 转向随尺度增长的 N - p（或两个同时素数的 N = p + q）仍面临本仓记录的 B06/C01/P04 奇偶与余因子色散壁垒。",
+      "渐近常数非显式：所有 x^(1-o(1))、n^(1-eps) 与 PD(1) 收敛速率均无显式常数（constants_effective: false）。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录、CONTENTS.md 摘要与 011a/011b README 元数据（text_provenance: metadata_and_secondary_verified），未通读三篇 PDF 全文。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "主预印本 PDF（2026-09-24，加权伸缩图、光滑移位素数与欧拉函数大纤维，Apache-2.0，无 Lean 形式化）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "姊妹预印本 PDF（2026-09-24，Ford–Konyagin–Luca 猜想 / p-1 素因子 PD(1) 定律）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Prime-Predecessors-with-an-Even-Number-of-Prime-Factors-September-17-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "姊妹预印本 PDF（2026-09-17，无穷多素数满足 p-1 无平方因子且含偶数个素因子，即 mu(p-1)=1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-17-even-omega",
+        "date": "2026-09-17",
+        "note": "Companion preprint proving infinitely many primes p with mu(p - 1) = 1"
+      },
+      {
+        "version": "preprint-2026-09-24-dilation-pd1",
+        "date": "2026-09-24",
+        "note": "Primary weighted dilation graph / totient fiber preprint and companion PD(1) preprint"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot (Family 011, lean=False)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "BrunPureSieveKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Brun's pure sieve in an abstract form. For a finite weighted set, a finite set P of sifting elements and a level of distribution for the subsets of P with at most R+1 elements (density g, total mass X, error r), the sifted sum equals X times the product of (1 - g) over P up to 3 X G^(R+1)/(R+1)! + r (|P|+1)^(R+1), where G bounds the sum of g and 2G <= R+2; for 8G <= R+1 the first term is at most 3 X / 2^(R+1). Includes Bonferroni's inequality (binomial, finite set, weighted and truncated forms), the expansion of the sieve product into elementary symmetric sums with the bound e_j <= G^j/j!, and the instance for the integers of an interval without prime factor in a finite set of primes. Elementary and unconditional; not the fundamental lemma of the sieve.",
+  "path": "lean/GoldbachCircleToolkit/BrunPureSieveKit.lean",
+  "import": "GoldbachCircleToolkit.BrunPureSieveKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BrunPureSieve.alternating_choose_sum",
+    "GoldbachCircleToolkit.BrunPureSieve.bonferroni_choose",
+    "GoldbachCircleToolkit.BrunPureSieve.bonferroni_card",
+    "GoldbachCircleToolkit.BrunPureSieve.bonferroni_weighted",
+    "GoldbachCircleToolkit.BrunPureSieve.choose_card_eq_sum_powersetCard",
+    "GoldbachCircleToolkit.BrunPureSieve.sum_mul_choose_card",
+    "GoldbachCircleToolkit.BrunPureSieve.bonferroni_truncation",
+    "GoldbachCircleToolkit.BrunPureSieve.level_sum",
+    "GoldbachCircleToolkit.BrunPureSieve.prod_one_sub_eq_sum_esymm",
+    "GoldbachCircleToolkit.BrunPureSieve.esymm_insert",
+    "GoldbachCircleToolkit.BrunPureSieve.pow_add_ge",
+    "GoldbachCircleToolkit.BrunPureSieve.esymm_le_pow_div_factorial",
+    "GoldbachCircleToolkit.BrunPureSieve.halving_tail_sum_le",
+    "GoldbachCircleToolkit.BrunPureSieve.pow_div_factorial_halving",
+    "GoldbachCircleToolkit.BrunPureSieve.esymm_tail_sum_le",
+    "GoldbachCircleToolkit.BrunPureSieve.sum_choose_le_succ_pow",
+    "GoldbachCircleToolkit.BrunPureSieve.combine",
+    "GoldbachCircleToolkit.BrunPureSieve.brun_pure_sieve",
+    "GoldbachCircleToolkit.BrunPureSieve.pow_div_factorial_le_half_pow",
+    "GoldbachCircleToolkit.BrunPureSieve.brun_pure_sieve_half_pow",
+    "GoldbachCircleToolkit.BrunPureSieve.card_Icc_filter_mod_sub_le_one",
+    "GoldbachCircleToolkit.BrunPureSieve.prod_primes_dvd_iff",
+    "GoldbachCircleToolkit.BrunPureSieve.brun_pure_sieve_Icc",
+    "GoldbachCircleToolkit.BrunPureSieve.brun_pure_sieve_Icc_half_pow"
+  ],
+  "references": [
+    "lean/Examples/BrunPureSieveKitDemo.lean",
+    "docs/attribution.d/BrunPureSieveKit.md"
+  ]
+}

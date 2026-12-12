@@ -1,0 +1,24 @@
+{
+  "id": "ProgressionThetaIntervalKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Conditional transfer from the von Mangoldt function to primes in intervals. From the explicit hypothesis PsiProgressionBound C (for every modulus q, reduced class a and X >= 2, the sum of Lambda over k <= X with k = a mod q is X/phi(q) up to C sqrt(X) log^2(2qX), the shape that GRH gives), the sum of log p over the primes p of an interval [n1, m] in a reduced class modulo M is (m + 1 - n1)/phi(M) up to (18C + 24) sqrt(X) log^2 X, uniformly for m <= X and M <= X. Unconditional parts: the proper prime powers carry at most 2 sqrt(x) log x of the von Mangoldt sum in every residue class, and a filtered interval sum is a difference of two initial segments. The hypothesis itself is not proved here.",
+  "path": "lean/GoldbachCircleToolkit/ProgressionThetaIntervalKit.lean",
+  "import": "GoldbachCircleToolkit.ProgressionThetaIntervalKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ProgressionThetaInterval.PsiProgressionBound",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.psi_sub_theta_class",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.sum_Icc_filter_eq_sub",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.error_arith",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.theta_range_of_psi",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.theta_Icc_of_psi",
+    "GoldbachCircleToolkit.ProgressionThetaInterval.exists_theta_Icc_of_psi"
+  ],
+  "references": [
+    "lean/Examples/ProgressionThetaIntervalKitDemo.lean",
+    "docs/attribution.d/ProgressionThetaIntervalKit.md"
+  ]
+}

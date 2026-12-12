@@ -1,0 +1,17 @@
+{
+  "id": "DisjointSelectionKit",
+  "kind": "lean",
+  "stage": "iterate",
+  "summary": "Greedily choose pairwise disjoint finite sets from countably many families with fixed or varying size bounds.",
+  "path": "lean/GoldbachCircleToolkit/DisjointSelectionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DisjointSelection.disjoint_selection_of_sum",
+    "GoldbachCircleToolkit.DisjointSelection.disjoint_selection"
+  ],
+  "references": [
+    "docs/attribution.d/DisjointSelectionKit.md",
+    "lean/Examples/DisjointSelectionKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.DisjointSelectionKit",
+  "imports": ["Mathlib"]
+}

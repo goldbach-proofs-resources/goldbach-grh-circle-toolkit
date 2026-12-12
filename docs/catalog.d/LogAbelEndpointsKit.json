@@ -1,0 +1,22 @@
+{
+  "id": "LogAbelEndpointsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Shifted logarithmic Abel summation retaining exact lower and upper prefix counts, with E log(u/b) integral error and arbitrary finite signed combinations.",
+  "path": "lean/GoldbachCircleToolkit/LogAbelEndpointsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LogAbelEndpoints.count",
+    "GoldbachCircleToolkit.LogAbelEndpoints.weighted",
+    "GoldbachCircleToolkit.LogAbelEndpoints.signedRows"
+  ],
+  "references": [
+    "docs/attribution.d/LogAbelEndpointsKit.md",
+    "lean/Examples/LogAbelEndpointsKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.LogAbelEndpointsKit",
+  "imports": [
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

@@ -59,7 +59,29 @@ The only axioms used are `propext`, `Classical.choice`, `Quot.sound`: a declarat
 
 ## Relation to nearest kits
 
-The nearest declaration in main is `factor_inner_divisor` at `lean/GoldbachCircleToolkit/AnalyticDiskDivisorLogDerivKit.lean:72-76`: from `DiffContOnCl ℂ f (Metric.ball c R)` and an arbitrary finite set `Z` of zeros inside `Metric.ball c R`, it returns a `DiffContOnCl` cofactor `g` with `f z = (∏ ρ ∈ Z, (z - ρ)) * g z` for every `z : ℂ`, peeling one simple factor per zero through `factor_linear_zero` at `:44-47`. That file already carries the multiplicity-weighted polynomial `divisorPoly` (`:27-28`, exponent map `m : ℂ → ℕ`) and both of its multiplicity-aware consumers, `jensen_diskDivisor_product_bound` at `:163-169` and `logDeriv_mul_exists_analytic_remainder` at `:321-328`, but each of those takes a factorization `f = divisorPoly Z m * g` as the input hypothesis `hfac`; `factor_inner_divisor` is the only construction from analytic data in that file, and it is multiplicity-free. This kit supplies exactly that construction: `exists_prod_factor` (`DivisorMultiplicityFactorKit.lean:38-43`) returns the cofactor with `f z = (∏ ρ ∈ Z, (z - ρ) ^ analyticOrderNatAt f ρ) * g z`, and `exists_divisorPoly_factor` (`:125-133`) additionally produces `Z` as the exact zero set of `f` in `Metric.closedBall c r` (`r < R`) instead of taking it as an argument. Three further differences are exact: the cofactor is `AnalyticOnNhd ℂ g (Metric.ball c R)` rather than `DiffContOnCl ℂ g (Metric.ball c R)`; it carries `∀ ρ ∈ Z, g ρ ≠ 0`, which `:72-76` does not assert; and the hypotheses are `AnalyticOnNhd ℂ f (Metric.ball c R)` together with `∃ z ∈ Metric.ball c R, f z ≠ 0`, where `:72` assumes `DiffContOnCl ℂ f (Metric.ball c R)` and needs no non-vanishing point. The overlap is the shape "finite zero product times analytic cofactor", and it is not a duplication because the multiplicities `analyticOrderNatAt f ρ` may exceed `1` while `factor_inner_divisor` can only peel each zero once, because the cofactor here is certified nonzero at every zero, and because `Z` is derived from `f` rather than supplied — at the cost of asserting the identity only on `Metric.ball c R`, where `:75-76` asserts it on all of `ℂ`.
+The nearest declaration in main is `factor_inner_divisor` at
+`lean/GoldbachCircleToolkit/AnalyticDiskDivisorLogDerivKit.lean:72-76`: from
+`DiffContOnCl ℂ f (Metric.ball c R)` and an arbitrary finite set `Z` of zeros inside
+`Metric.ball c R`, it returns a `DiffContOnCl` cofactor `g` with `f z = (∏ ρ ∈ Z, (z - ρ)) * g z`
+for every `z : ℂ`, peeling one simple factor per zero through `factor_linear_zero` at `:44-47`. That
+file already carries the multiplicity-weighted polynomial `divisorPoly` (`:27-28`, exponent map
+`m : ℂ → ℕ`) and both of its multiplicity-aware consumers, `jensen_diskDivisor_product_bound` at
+`:163-169` and `logDeriv_mul_exists_analytic_remainder` at `:321-328`, but each of those takes a
+factorization `f = divisorPoly Z m * g` as the input hypothesis `hfac`; `factor_inner_divisor` is
+the only construction from analytic data in that file, and it is multiplicity-free. This kit
+supplies exactly that construction: `exists_prod_factor` (`DivisorMultiplicityFactorKit.lean:38-43`)
+returns the cofactor with `f z = (∏ ρ ∈ Z, (z - ρ) ^ analyticOrderNatAt f ρ) * g z`, and
+`exists_divisorPoly_factor` (`:125-133`) additionally produces `Z` as the exact zero set of `f` in
+`Metric.closedBall c r` (`r < R`) instead of taking it as an argument. Three further differences are
+exact: the cofactor is `AnalyticOnNhd ℂ g (Metric.ball c R)` rather than
+`DiffContOnCl ℂ g (Metric.ball c R)`; it carries `∀ ρ ∈ Z, g ρ ≠ 0`, which `:72-76` does not assert;
+and the hypotheses are `AnalyticOnNhd ℂ f (Metric.ball c R)` together with
+`∃ z ∈ Metric.ball c R, f z ≠ 0`, where `:72` assumes `DiffContOnCl ℂ f (Metric.ball c R)` and needs
+no non-vanishing point. The overlap is the shape "finite zero product times analytic cofactor", and
+it is not a duplication because the multiplicities `analyticOrderNatAt f ρ` may exceed `1` while
+`factor_inner_divisor` can only peel each zero once, because the cofactor here is certified nonzero
+at every zero, and because `Z` is derived from `f` rather than supplied — at the cost of asserting
+the identity only on `Metric.ball c R`, where `:75-76` asserts it on all of `ℂ`.
 
 The import surface is `Mathlib` only, so the proof here uses neither `dslope` nor `DiffContOnCl` and has no in-repository dependency.
 

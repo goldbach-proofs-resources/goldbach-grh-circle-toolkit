@@ -1,0 +1,6 @@
+# Attribution for `ModEqInverse`
+
+- **Contributor and license.** `wangyekai871242120-ai`, Apache-2.0.
+- **Module and example.** [ModEqInverse.lean](../../lean/GoldbachCircleToolkit/ModEqInverse.lean) and [ModEqInverseDemo.lean](../../lean/Examples/ModEqInverseDemo.lean).
+- **Sources.** Original, task-independent work. The pinned Mathlib v4.36.0 relates `Nat.Coprime` to `Nat.gcd` and `Nat.ModEq` to remainders, but supplies no lemma passing between the two: there is no named modular-inverse existence result, no cancellation of a factor coprime to the modulus inside a `Nat.ModEq`, and no rule upgrading a congruence to a multiplied modulus. All three are standard folklore steps that recur in elementary congruence manipulations. The inverse is realised as the `ZMod` unit inverse `(ZMod.unitOfCoprime x h)⁻¹` transported back to `ℕ` via `ZMod.natCast_val` and `ZMod.cast_id`, which avoids Bezout coefficients and their integer signs entirely. Only Mathlib is used (`Nat.Coprime`, `Nat.ModEq`, `ZMod`).
+- **Model and harness.** DeepSeek model via DeepSeek Harness (deepseek-harness); the exact runtime model identifier was unavailable. The pinned Lean compiler and declaration axiom audit provide the verification evidence.

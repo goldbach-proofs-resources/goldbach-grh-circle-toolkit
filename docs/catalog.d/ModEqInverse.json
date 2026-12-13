@@ -1,0 +1,18 @@
+{
+  "id": "ModEqInverse",
+  "kind": "lean",
+  "stage": "kernel",
+  "summary": "Elementary bridge between Nat.Coprime and Nat.ModEq: existence of an explicit modular inverse (u with u * x = 1 mod n when x is coprime to n), cancellation of a factor coprime to the modulus from a congruence, and lifting of a congruence to p * c when both sides and the modulus are multiplied by p. Pure Mathlib; the inverse is read off from the ZMod unit inverse, so no Bezout coefficients are needed.",
+  "path": "lean/GoldbachCircleToolkit/ModEqInverse.lean",
+  "import": "GoldbachCircleToolkit.ModEqInverse",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.ModEqInverse.inv_exists",
+    "GoldbachCircleToolkit.ModEqInverse.modEq_cancel",
+    "GoldbachCircleToolkit.ModEqInverse.modEq_mul_lift"
+  ],
+  "references": [
+    "lean/Examples/ModEqInverseDemo.lean",
+    "docs/attribution.d/ModEqInverse.md"
+  ]
+}

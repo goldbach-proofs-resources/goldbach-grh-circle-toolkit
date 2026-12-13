@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "harper-2013-sharp-zeta-moments",
+  "track": "classic",
+  "resource_type": "preprint",
+  "title": "Sharp conditional bounds for moments of the Riemann zeta function",
+  "title_alt": [
+    "黎曼 ζ 函数矩的尖锐条件上界（RH 下去除 Soundararajan 的 +ε）"
+  ],
+  "authors": [
+    "Adam J. Harper"
+  ],
+  "year": 2013,
+  "language": "en",
+  "venue": "arXiv:1305.4618v1 (2013-05-20, 20 pp., landmark unrefereed preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "1305.4618",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "additive-combinatorics-moments",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "zero-density-large-values",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures",
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "ZetaGlobalZerosGrowthKit",
+      "LargeValuesRankinSieveKit",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "里程碑预印本：在 RH 下通过多尺度迭代频率切分与直接矩估计，彻底去除 Soundararajan (2009) 的 +eps 损失，证得任意 k >= 0 的尖锐阶界 int_T^(2T) |zeta(1/2+it)|^(2k) dt <<_k T (log T)^(k^2)。",
+  "key_results": [
+    "Assuming the Riemann Hypothesis, proves int_T^(2T) |zeta(1/2+it)|^(2k) dt <<_k T (log T)^(k^2) for every fixed real k >= 0 and all sufficiently large T, matching the conjectured order up to the implicit constant.",
+    "Removes the +eps exponent loss in Soundararajan (2009)'s conditional bound <<_{k,eps} T (log T)^(k^2+eps) by decomposing log|zeta(1/2+it)| into a sum of many Dirichlet polynomials over rapidly growing prime ranges and tracking their joint distribution directly in moments.",
+    "Establishes the canonical iterative truncation paradigm subsequently adapted to L-function families, character sums, and random multiplicative functions."
+  ],
+  "digest_path": "docs/literature/digests/harper-2013-sharp-zeta-moments.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + arXiv:1305.4618v1 metadata + Chourasiya-Simonic 2025 citation cross-check + verify_batch_10b.py §2)",
+    "summary": "解析数论公认的里程碑文献（虽从未正式刊载于期刊而保持为 arXiv:1305.4618v1，但已被领域广泛检验并作为标准定理引用）；已在 verify_batch_10b.py §2 复核 k^2 指数链、迭代截断网格 beta_j 的 Mertens 方差叠缩及高精度 Decimal 比值。核心注意在于其依赖完整 RH、隐含常数非有效且起始高度门槛极高。",
+    "caveats": [
+      "未正式刊载的经典预印本状态：本文保留在 arXiv:1305.4618v1（2013-05-20，20 页），未曾正式发表于期刊（unrefereed: true），但十余年来已获解析数论学界充分审验并成为标准方法论支柱。",
+      "严格依赖 RH 且常数非有效：结果给出阶最优上界 <<_k T (log T)^(k^2)，并未给出 Keating-Snaith 随机矩阵理论预测的精确首项常数，且依赖 k 的隐含常数与起始阈值 T >= T_0(k) 极其庞大（迭代切分需 log log T 远超 sqrt(C_k)）。",
+      "与无条件范围区分：无条件阶最优上界目前仅知 0 < k <= 2（Heap-Radziwill-Soundararajan 2019），k > 2 的阶最优界仍强依赖 RH。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1305.4618",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:1305.4618v1）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1305.4618.pdf",
+        "notes": "arXiv 官方开放 PDF（20 页）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:1305.4618v1）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:1305.4618v1",
+    "versions": [
+      {
+        "version": "arXiv:1305.4618v1",
+        "date": "2013-05-20",
+        "note": "Landmark arXiv preprint (20 pp.); never formally published in a journal"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "gallagher-1975-primes-powers-two",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Primes and powers of 2",
+  "title_alt": [
+    "素数与 2 的幂（Gallagher 1975：哥德巴赫–林尼克问题的无条件定量指数衰减与极简证明）"
+  ],
+  "authors": [
+    "Patrick X. Gallagher"
+  ],
+  "year": 1975,
+  "language": "en",
+  "venue": "Inventiones mathematicae 29(2) (1975), 125–142",
+  "identifiers": {
+    "doi": "10.1007/bf01390190",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1972958674",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "linnik-binary-shifts",
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "large-sieve",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "LINNIK_GRH_ROADMAP",
+      "LinnikMechanism2Mod3Kit",
+      "LinnikZeroDiagMajorantKit",
+      "RieszLinnikGRHKit",
+      "ROMANOFF_2ADIC_CORE_GRH_BARRIERS"
+    ]
+  },
+  "one_line_takeaway": "连接 Linnik (1953) 与 Heath-Brown–Puchta (2002) 的核心桥梁：借 Gallagher (1970) 大筛法零点密度重构并大幅简化哥德巴赫–林尼克定理的无条件证明，同时证明表为 p + 2^{v_1} + ... + 2^{v_K} 的奇数下密度以 1 - O(e^{-cK}) 随 K 指数逼近 1。",
+  "key_results": [
+    "Proves unconditionally that the lower asymptotic density of odd integers representable as p + 2^{v_1} + ... + 2^{v_K} approaches 1 as K -> infinity with quantitative exponential decay of the exceptional density (1 - eps(K) with eps(K) -> 0 rapidly in K), dramatically sharpening Romanoff's positive-density theorem (K = 1).",
+    "Gives a dramatically shorter and more transparent unconditional proof of Linnik's theorem (2N = p_1 + p_2 + 2^{v_1} + ... + 2^{v_K} for every sufficiently large even 2N) by replacing Linnik's 1953 dispersion/zero-density machinery with Gallagher's 1970 large-sieve prime-sum theorem and L-function zero-density bounds.",
+    "Establishes quantitative minor-arc measure bounds for large values of the lacunary exponential sum G(alpha) = sum_{v <= L} e(2^v alpha), showing exponential attenuation in K that directly inspires Heath-Brown-Puchta (2002) and Pintz-Ruzsa (2003/2020) explicit K-optimization."
+  ],
+  "digest_path": "docs/literature/digests/gallagher-1975-primes-powers-two.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1007/bf01390190 / OpenAlex W1972958674 + cross-check with linnik-1953 & heath-brown-puchta-2002 + verify_batch_10a.py §2 Romanoff/Gallagher K-decay checks)",
+    "summary": "哥德巴赫–林尼克谱系承上启下的经典杰作：把 Linnik (1953) 冗长的 58 页无条件论证浓缩为 18 页清晰的大筛法–圆法框架，并首次建立奇数表为 p + sum_{j=1}^K 2^{v_j} 覆盖密度的定量渐近逼近 1；注意事项为原文仍未计算显式数值 K（constants_effective: false），且现代显式压榨已借 Heath-Brown–Puchta 复矩技术推进至 K=8（无条件）与 K=6（GRH）。",
+    "caveats": [
+      "非显式常数 K 与后续显式压榨：本文虽大幅简化证明并给出随 K 快速衰减的定量结构，但未算出具体数值 K（首次显式数值由刘建亚–刘明炽–王天泽 1998 给出 K=54000，随后经 Heath-Brown–Puchta 2002、Pintz–Ruzsa 2003/2020 与 Li–Liu 2026 压缩至 8 无条件 / 6 GRH）。",
+      "无条件版本的 Siegel 零点处理：去掉 GRH 后须按 Deuring–Heilbronn 排斥现象与 Gallagher (1970) 的例外特征分解处理可能存在的实 Siegel 零点，因此相关主弧常数非有效。",
+      "K = 1 处 Erdős 覆盖系障碍：当 K = 1 时（Romanoff 问题 n = p + 2^k），由于 Erdős (1950) 构造的剩余系覆盖（模 2, 3, 5, 7, 13, 17, 241 等），存在正密度的奇数永不可表为 p + 2^k，故密度逼近 1 严格需要 K -> infinity。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01390190",
+        "notes": "Springer Inventiones mathematicae 官方 DOI（Invent. Math. 29(2) (1975), 125–142）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W1972958674",
+        "notes": "OpenAlex 权威书目索引（W1972958674，2026-12 实时核验被引 82 次）。"
+      }
+    ],
+    "copyright_note": "1975 年 Inventiones mathematicae（Springer）版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1975-published",
+    "versions": [
+      {
+        "version": "1975-published",
+        "date": "1975",
+        "note": "Inventiones mathematicae 29(2) (1975), 125-142"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

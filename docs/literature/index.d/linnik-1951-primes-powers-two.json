@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "linnik-1951-primes-powers-two",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Prime numbers and powers of two",
+  "title_alt": [
+    "Простые числа и степени двойки",
+    "素数与 2 的幂（林尼克 1951：GRH 条件下首次建立哥德巴赫–林尼克定理）"
+  ],
+  "authors": [
+    "Yu. V. Linnik"
+  ],
+  "year": 1951,
+  "language": "ru",
+  "venue": "Trudy Matematicheskogo Instituta imeni V. A. Steklova 38 (1951), 152–169",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "linnik-binary-shifts",
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "LINNIK_GRH_ROADMAP",
+      "LinnikMechanism2Mod3Kit",
+      "LinnikZeroDiagMajorantKit",
+      "RieszLinnikGRHKit",
+      "TruncatedLinnikDirichletKit"
+    ]
+  },
+  "one_line_takeaway": "哥德巴赫–林尼克问题的开山奠基论文：首次在广义黎曼猜想（GRH）下证明存在绝对常数 K 使一切充分大偶数可表为 2N = p_1 + p_2 + 2^{v_1} + ... + 2^{v_K}，为两年后无条件去 GRH 版（linnik-1953）及当代 K=6（GRH）压榨竞赛奠定总框架。",
+  "key_results": [
+    "Establishes the founding Goldbach-Linnik theorem under GRH: there exists an absolute constant K in N such that every sufficiently large even integer 2N is representable as 2N = p_1 + p_2 + 2^{v_1} + ... + 2^{v_K}.",
+    "Introduces the circle-method convolution coupling the binary prime exponential sum S(alpha)^2 with K copies of the lacunary power-of-two generating sum G(alpha) = sum_{v<=L} e(2^v alpha), showing that GRH major-arc control plus minor-arc attenuation of |G(alpha)|^K overcomes the binary Goldbach single-log gap (B09) once K is large enough.",
+    "Initiates the 75-year K-compression lineage spanning Linnik (1953, unconditional), Gallagher (1975), Heath-Brown-Puchta (2002, K=7 GRH / 13 uncond.), Pintz-Ruzsa (2003/2020, K=7 GRH / 8 uncond.), and Li-Liu (2026, K=6 GRH)."
+  ],
+  "digest_path": "docs/literature/digests/linnik-1951-primes-powers-two.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (Trudy Steklov 38 pp. 152-169 bibliographic cross-check + LINNIK_GRH_ROADMAP & linnik-1953 cross-audit + verify_batch_10a.py §2 small-scale K=2 & Romanoff checks)",
+    "summary": "哥德巴赫–林尼克问题的开创性原始论文，在 GRH 下以两素数加 K 个 2 的幂成功击穿单对数二元哥猜瓶颈（B09）；注意事项为：本文依赖 GRH 且仅给出非显式存在性常数 K，两年后已被 Linnik (1953) 去条件化，数值 K 亦已被推进至 K=6（GRH）与 K=8（无条件）。",
+    "caveats": [
+      "条件性与非显式常数：本文严格假定广义黎曼猜想（GRH）且未计算具体常数 K（constants_effective: false）；去 GRH 无条件版本见 Linnik 两年后的续作 `linnik-1953-primes-powers-of-two`。",
+      "现代 K 值已大幅压缩：现代显式纪录已将 K 压缩至 K = 7 / 6（GRH：`heath-brown-puchta-2002-powers-of-two`、`pintz-ruzsa-2003-linnik-goldbach-i`、`li-liu-2026-linnik-six-powers`）与 K = 8（无条件），阅读本文主要用于溯源圆法卷积架构与 GRH 角色。",
+      "主弧模 3 奇偶变号机制：2^v 模 3 交替取 2, 1 导致 G_L(1/3) = -L/2，进入奇异级数后产生 (-1/2)^K 因子，这是本仓 `LinnikMechanism2Mod3Kit` 在压榨小 K（尤其 K=5, 6, 7）时必须显式核算的关键障碍。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://www.mathnet.ru/eng/tm",
+        "notes": "Math-Net.Ru 斯捷克洛夫数学研究所集刊（Trudy Mat. Inst. Steklova）官方期刊门户（Vol. 38, 1951, pp. 152–169）。"
+      }
+    ],
+    "copyright_note": "1951 年苏联科学院斯捷克洛夫数学研究所集刊（Trudy Mat. Inst. Steklova 38）历史俄文文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方期刊门户指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1951-published",
+    "versions": [
+      {
+        "version": "1951-published",
+        "date": "1951",
+        "note": "Trudy Mat. Inst. Steklova 38 (1951), 152-169 (GRH conditional founding paper; unconditional sequel published in Mat. Sb. 1953)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

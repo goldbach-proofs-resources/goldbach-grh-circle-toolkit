@@ -1,0 +1,25 @@
+{
+  "id": "TripleCharacterMeanKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "在模 q 的单位群上，三组权的非主角色矩分别由 A、B、C 控制，测试函数模长至多 1，则三重卷积扣除主角色后的平方和至多为 φ(q)(ABC)²。",
+  "path": "lean/GoldbachCircleToolkit/TripleCharacterMeanKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.UnitsAt",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.CharactersAt",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.coefficient",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.moment",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.triple_projection",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.averaged_nonprincipal_bound",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.triplePhase",
+    "GoldbachCircleToolkit.TripleCharacterMeanKit.triple_mean_square"
+  ],
+  "references": [
+    "docs/attribution.d/TripleCharacterMeanKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.TripleCharacterMeanKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FiberGaussCircleKit"
+  ]
+}

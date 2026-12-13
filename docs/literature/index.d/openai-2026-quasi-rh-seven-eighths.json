@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-quasi-rh-seven-eighths",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8",
+  "title_alt": [
+    "拟黎曼猜想：Dirichlet L-函数与 Q(sqrt(-3)) 有限阶 Hecke L-函数的 Re(s) > 7/8 无零半平面（含 Re(s) > 11/12 另一证明）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprints 2026-09-30 / 2026-10-05; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "zero-density-large-values",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "DirichletLRightHalfPlaneKit",
+      "ZetaZeroDensityKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 003a 预印本及 2,926 文件 Lean 4 形式化：宣称证明黎曼 zeta 函数、全部正模 Dirichlet L-函数与 Q(sqrt(-3)) 上有限阶 Hecke L-函数在 Re(s) > 7/8 无零点（另附 Re(s) > 11/12 姊妹证明）；已被 Perelli–Pintz (2026) 与 ACPP (2026) 引用用于清空广义例外零点集，且后续被 GRH 形式化加强至 Re(s) > 1/2。",
+  "key_results": [
+    "Proves the quasi-Riemann hypothesis with explicit zero-free half-plane Re(s) > 7/8 uniformly for the Riemann zeta function, every Dirichlet L-function of every positive modulus and character, and every finite-order Hecke L-function over Q(sqrt(-3)) (excluding principal-character poles at s = 1).",
+    "Companion preprint (October 5, 2026, paper2.pdf) provides an alternate proof of the zero-free half-plane Re(s) > 11/12 for the same classes of L-functions, independently ruling out Landau-Siegel zeros (not separately formalized in formalization.yaml).",
+    "Lean 4 formalization under OAI/NumberTheory/DirichletL/ (2,926 .lean files, Lean v4.34.1) pairs ComparatorChallenges.QuasiRiemannHypothesis (OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re), ComparatorChallenges.DirichletSevenEighths (OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re), and ComparatorChallenges.HeckeSevenEighths against standard three Lean axioms [propext, Quot.sound, Classical.choice]; paper's later applications are excluded from Comparator."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-quasi-rh-seven-eighths.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-003/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 仓库目录、预印本 README、CONTENTS.md 摘要、lean/docs/003.md 边界说明及 cfg_QRH/cfg_Dir78 Comparator 配置；主结论为 Re(s) > 7/8 无零半平面并附 2,926 文件 Lean 4.34.1 形式化，但属 AI 产出的未同行评审预印本，formalization.yaml 标为 review: status: unchecked 且 Comparator 关闭了 nanoda（enable_nanoda: false），论文后续应用未纳入形式化，且本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），且上游仓库 formalization.yaml 明确标记 review: status: unchecked，Comparator 配置均设 enable_nanoda: false（未启用独立第三方 nanoda 内核复验）。",
+      "形式化覆盖边界：lean/docs/003.md 明确声明仅覆盖 Re(s) > 7/8 无零半平面（排除 s = 1 主特征极点），论文后半段的应用推论未纳入 Comparator 形式化；2026-10-05 的 Re(s) > 11/12 另一证明（paper2.pdf）亦未列入 formalization.yaml。",
+      "工具链版本与结果强弱定位：外部 Lean 工具链锁定 v4.34.1（早于本仓 v4.36.0）；同时 Re(s) > 7/8 在数学强度上已被后续 Re(s) > 1/2 的 GRH / ERH 形式化（如 sernau-alpoge-2026-grh-lean 与 openai-2026-erh-dedekind-zeta）严格超越，但在 2026 年 10–11 月哥猜文献（Perelli–Pintz、ACPP）中具有直接历史引用价值。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/003.md 形式化边界与 Comparator JSON 配置，未通读 paper.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "主预印本 PDF（2026-09-30，Re(s) > 7/8，Apache-2.0）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "姊妹预印本 PDF（2026-10-05，alternate 11/12 proof，未纳入 formalization.yaml）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/003.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 003 Lean 形式化范围说明与 Comparator 链接（OAI/NumberTheory/DirichletL/，2,926 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-30",
+        "date": "2026-09-30",
+        "note": "Primary Quasi-RH preprint establishing Re(s) > 7/8 zero-free half-plane"
+      },
+      {
+        "version": "preprint-2026-10-05-paper2",
+        "date": "2026-10-05",
+        "note": "Companion alternate proof establishing Re(s) > 11/12 zero-free half-plane"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/DirichletL (2,926 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

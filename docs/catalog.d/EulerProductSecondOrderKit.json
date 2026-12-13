@@ -2,18 +2,23 @@
   "id": "EulerProductSecondOrderKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Second-order two-sided exponential bounds for finite products of complement factors, together with a quadratic bound on the logarithmic error against the summed weights.",
+  "summary": "Second-order two-sided exponential bounds for finite products of complement factors, a quadratic bound on the logarithmic error against the summed weights, and explicit prime-reciprocal constants (sum 1/p^2 <= 1) collapsing the sandwich to exp (-(1 + sum 1/p)) <= prod (1 - 1/p) <= exp (-sum 1/p).",
   "path": "lean/GoldbachCircleToolkit/EulerProductSecondOrderKit.lean",
   "import": "GoldbachCircleToolkit.EulerProductSecondOrderKit",
   "imports": [
     "Mathlib",
-    "GoldbachCircleToolkit.FiniteProductBoundsKit"
+    "GoldbachCircleToolkit.FiniteProductBoundsKit",
+    "GoldbachCircleToolkit.FareySobolevKit"
   ],
   "symbols": [
     "GoldbachCircleToolkit.EulerProductSecondOrder.exp_neg_sub_sq_le_one_sub",
     "GoldbachCircleToolkit.EulerProductSecondOrder.exp_neg_sum_add_sq_le_prod_one_sub",
     "GoldbachCircleToolkit.EulerProductSecondOrder.exp_sandwich",
-    "GoldbachCircleToolkit.EulerProductSecondOrder.abs_log_prod_one_sub_add_sum_le_sum_sq"
+    "GoldbachCircleToolkit.EulerProductSecondOrder.abs_log_prod_one_sub_add_sum_le_sum_sq",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.sum_one_div_sq_le_one",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.sum_one_div_prime_sq_le_one",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.prod_one_sub_inv_sandwich",
+    "GoldbachCircleToolkit.EulerProductSecondOrder.abs_log_prod_one_sub_inv_add_sum_le_one"
   ],
   "references": [
     "lean/Examples/EulerProductSecondOrderKitDemo.lean",

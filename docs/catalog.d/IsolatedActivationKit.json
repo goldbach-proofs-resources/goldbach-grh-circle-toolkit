@@ -1,0 +1,18 @@
+{
+  "id": "IsolatedActivationKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "任意指标集上给定有限邻域 N(i) 及 0 ≤ xᵢ ≤ 1/2。若每个邻域内的 x 之和至多为 1/4，则存在 xᵢ ≤ tᵢ ≤ 2xᵢ，使 tᵢ ∏ⱼ∈N(i) (1 − tⱼ) = xᵢ。",
+  "path": "lean/GoldbachCircleToolkit/IsolatedActivationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.IsolatedActivationKit.product_bounds",
+    "GoldbachCircleToolkit.IsolatedActivationKit.calibrate"
+  ],
+  "references": [
+    "docs/attribution.d/IsolatedActivationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.IsolatedActivationKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

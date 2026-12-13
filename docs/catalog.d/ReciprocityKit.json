@@ -1,0 +1,22 @@
+{
+  "id": "ReciprocityKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Local special cases of quadratic reciprocity at -1, 3 and -3, plus the odd-perfect-number Phi3 application: legendreSym q (-1) = 1 iff q = 1 mod 4; the local quadratic-reciprocity form legendreSym q 3 = (-1)^(q/2) * legendreSym 3 q; legendreSym 3 q = 1 iff q = 1 mod 3; legendreSym q (-3) = 1 iff q = 1 mod 3; and a prime q != 3 dividing p^2 + p + 1 is 1 mod 3 (via the discriminant (2p+1)^2 = -3 mod q).",
+  "path": "lean/GoldbachCircleToolkit/ReciprocityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReciprocityKit.legendreSym_neg_one_eq_one_iff",
+    "GoldbachCircleToolkit.ReciprocityKit.legendreSym_q_three_local",
+    "GoldbachCircleToolkit.ReciprocityKit.legendreSym_three_eq_one_iff_mod_three",
+    "GoldbachCircleToolkit.ReciprocityKit.legendreSym_neg_three_eq_one_iff",
+    "GoldbachCircleToolkit.ReciprocityKit.dvd_phi3_imp_mod_three_one_of_QR"
+  ],
+  "references": [
+    "lean/Examples/ReciprocityKitDemo.lean",
+    "docs/attribution.d/ReciprocityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ReciprocityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

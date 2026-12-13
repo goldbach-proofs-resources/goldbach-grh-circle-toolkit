@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-vojta-strong-bombieri-lang",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Vojta's conjecture and strong Bombieri–Lang",
+  "title_alt": [
+    "Vojta 猜想与强 Bombieri–Lang 猜想（OpenAI 2026-12-11 版 / 2026-12-12 公开预印本，Family 383-2，113 页，附 Lean 4.34.1 形式化）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (openai/math, December 11, 2026 edition, released December 12, 2026, Apache-2.0)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "computational-verification",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B14-frey-curves-redei-theta3-walsh",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "SmoothMoebiusKit",
+      "SquarefreeMobiusSieveKit",
+      "DirichletLRealNonvanishingKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "未同行评审 AI 生成预印本（Family 383-2，113 页）及 Lean 4.34.1 形式化（Vojta 569 文件 + EffectiveVojta 234 文件 = 803 文件，0 sorry）：结合 Gödel 完备性/紧致性/Herbrand 证明搜索与单目标算术张量障碍证明有效截断 Vojta 不等式（Theorem A）、几何 Lang 猜想（Theorem B）及零特征有限生成域强 Bombieri–Lang（Theorem C），并经 Appendix A Theorem A.1 直接支撑 383-1 的有效 abc 显式界。",
+  "key_results": [
+    "Theorem A (thm:vojta, Effective truncated Vojta inequality): for smooth proper integral X/K over a number field K, reduced geometric normal-crossings divisor D, big line bundle A, degree bound r >= 1, and rational eps > 0, claims an algorithm (via proof search in ZFC with Sigma_1000-Replacement plus an arithmetic obstruction axiom) computing a proper closed Z containing D and integer C > 0 such that h_{K_X+D}(x) <= d(F) + N^(1)_S(D, x) + eps * h_A(x) + C for all x in (X \\ Z)(Kbar) with [K(x):K] <= r (with no running-time bound).",
+    "Corollary 1.1 (thm:abc) & Appendix A Theorem A.1 (thm:tower): specialize Theorem A to P^1 with D = [0]+[1]+[infty] to obtain computable bounded-degree number-field abc (with field-extension monotonicity N^(1)_E + d_E >= N^(1)_F + d_F) and an explicit 6-level tower bound c_0 <= max{tow_6(10^15 * N), rad(a_0 b_0 c_0)^(1+eta)} for integer triples (N = 1 + ceil(1/eta)), directly feeding openai-2026-abc-conjecture Theorem A.",
+    "Theorem B (thm:open, Height on the geometric open) & Theorem C (thm:lang, Strong Bombieri-Lang and integral points): prove Lang's geometric conjecture (properness/closedness of E(X, D) and positive slope threshold tau > 0 via Theorem 14.1 / thm:geometric-bound), ample height bounds on U = X \\ E(X, D), and finiteness of rational/integral points off E(X, D) over finitely generated fields and rings of characteristic zero (non-effective).",
+    "Lean 4.34.1 archive (lean/OAI/NumberTheory/Vojta/: 569 files + EffectiveVojta/: 234 files = 803 .lean files, 0 sorry in static search): formalizes TruncatedVojta (truncated_height_inequality, height_bound_on_open, strong_bombieri_lang) and EffectiveVojta (Solvers.coverage, solve_correct, prescribed_correct via Partrec proof search)."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-vojta-strong-bombieri-lang.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave7-batch-7b-audit (Antigravity + openai/math@0a7d702ba75d primary main.tex/README/TruncatedVojta & EffectiveVojta Lean inspection + verify_batch_7b_openai_abc_padic.py)",
+    "summary": "已直接审读锁定提交 0a7d702ba75db81ba09de7600adeefcd637588c1 下的 383-2 LaTeX 源码（9,427 行）、README 及 Vojta/Main.lean、EffectiveVojta/SolverTheorems.lean 与两个 Comparator JSON 配置，并通过纯标准库 Python 独立验证了 P^1 三标记特化（1,965 组互素三元组）、扩域分歧单调性、曲线亏格阈值 2g-2+#D > 0 与 Appendix A 指数塔及增益预算链。因属未同行评审 AI 生成预印本、强依赖未评审前作 openai-2026-adelic-tensor-comparison（Theorem A.1(1)–(3)）与 383-1、且 Lean 4.34.1 证明树未经本地编译复核，定级为 VERIFIED_WITH_CAVEATS。",
+    "caveats": [
+      "未经同行评审的 AI 生成预印本，核心障碍论证依赖同批未评审前作：第 5 节（sec:adelic）显式调用 openai-2026-adelic-tensor-comparison 的 Theorem A.1(1)–(3)，并与 openai-2026-abc-conjecture（引用其算术引理）形成交叉依赖（383-2 声明所用 383-1 引理独立于有效 abc 结论，但该无循环性仍需人类专家逐层核验）。",
+      "证明搜索仅给出无运行时间上界的部分递归算法，且定理 B/C 完全非有效：Theorem A 借助一阶逻辑完备性、紧致性与 Herbrand 证明搜索（ZFC 限缩 Sigma_1000 替换公理 + 算术障碍公理）得到 Partrec 求解器，不给时间或高度上界；正文明确说明 Theorem B 与 Theorem C 既不给计算 E(X, D) 的算法也不给有限性的有效界。",
+      "Lean 形式化未经本仓本地编译且存在上游复核缺失：Vojta（569 文件）与 EffectiveVojta（234 文件）合计 803 个 Lean v4.34.1 文件；PR #8 明示未运行 Lean 与 Comparator，lean/formalization.yaml 标注 review.status: unchecked，SolverTheorems.lean 含元编程清缓存语句 run_cmd Lean.modifyEnv，且 TruncatedVojta.json / EffectiveVojta.json 未显式启用 nanoda 独立校验。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "主 LaTeX 源码（9,427 行，16 节 + Appendices A–C，December 11, 2026 edition，Apache-2.0）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "官方编译 PDF（113 页，1,160,615 字节）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Lean 4.34.1 形式化目录 Vojta（569 文件）；另见同提交下 EffectiveVojta（234 文件）与 ComparatorChallenges/{TruncatedVojta,EffectiveVojta}.json。"
+      }
+    ],
+    "copyright_note": "OpenAI github.com/openai/math 采用 Apache-2.0 开源协议，与本仓 Apache-2.0 / MIT 边界兼容；本仓仅维护独立审计元数据、中文精华摘要与纯标准库验算脚本，绝不镜像上游 PDF、TeX 或 .lean 源码。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Initial OpenAI math release of Family 383-2 (December 11, 2026 edition) with TruncatedVojta & EffectiveVojta Lean 4.34.1 formalizations (PR #8; Lean/Comparator not run at PR time)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

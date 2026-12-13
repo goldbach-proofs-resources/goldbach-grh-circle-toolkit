@@ -1,0 +1,21 @@
+{
+  "id": "OddPerfectUnitEdgeKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "d = 3 cyclotomic output: unit-edge monotonicity and termination of unit-edge chains through exact exponent-2 components, plus a weak (non-exclusive) output trichotomy.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectUnitEdgeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectUnitEdgeKit.C3",
+    "GoldbachCircleToolkit.OddPerfectUnitEdgeKit.unitEdge",
+    "GoldbachCircleToolkit.OddPerfectUnitEdgeKit.no_infinite_unit_edge_chain",
+    "GoldbachCircleToolkit.OddPerfectUnitEdgeKit.C3_trichotomy"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectUnitEdgeKitDemo.lean",
+    "docs/attribution.d/OddPerfectUnitEdgeKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddPerfectUnitEdgeKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

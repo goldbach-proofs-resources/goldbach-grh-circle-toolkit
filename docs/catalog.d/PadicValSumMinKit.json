@@ -1,0 +1,22 @@
+{
+  "id": "PadicValSumMinKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Valuation of a finite rational sum whose p-adic minimum is attained at a single index: the valuation of the sum equals that minimum, with a form stated only through the strict comparison with every other term, an interval version over Finset.Icc, and numerator-divisibility consequences.",
+  "path": "lean/GoldbachCircleToolkit/PadicValSumMinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PadicValSumMin.padicValRat_finset_sum_ge_of_forall_le",
+    "GoldbachCircleToolkit.PadicValSumMin.padicValRat_finset_sum_eq_min",
+    "GoldbachCircleToolkit.PadicValSumMin.padicValRat_finset_sum_eq_min'",
+    "GoldbachCircleToolkit.PadicValSumMin.padicValRat_Icc_sum_eq_min",
+    "GoldbachCircleToolkit.PadicValSumMin.padicValRat_num_den_of_nonneg",
+    "GoldbachCircleToolkit.PadicValSumMin.padicValSumMin_dvd_num"
+  ],
+  "references": [
+    "docs/attribution.d/PadicValSumMinKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PadicValSumMinKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

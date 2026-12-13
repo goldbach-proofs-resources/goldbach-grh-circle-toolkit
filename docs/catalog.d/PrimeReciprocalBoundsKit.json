@@ -1,0 +1,24 @@
+{
+  "id": "PrimeReciprocalBoundsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Explicit upper bounds for prime reciprocal sums: a dyadic block estimate bounding the mass on (2^k, 2^(k+1)] by 2 log 4 / (k log 2) through Chebyshev's theta, and the logarithmic bound sum 1/p <= 1 + log (N+1).",
+  "path": "lean/GoldbachCircleToolkit/PrimeReciprocalBoundsKit.lean",
+  "import": "GoldbachCircleToolkit.PrimeReciprocalBoundsKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.primeWeight",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.primeRecipUpTo",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.primeWeight_nonneg",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.block_le",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.primeRecipUpTo_mono",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.block_weight_le",
+    "GoldbachCircleToolkit.PrimeReciprocalBounds.primeRecipUpTo_le_log_add_one"
+  ],
+  "references": [
+    "lean/Examples/PrimeReciprocalBoundsKitDemo.lean",
+    "docs/attribution.d/PrimeReciprocalBoundsKit.md"
+  ]
+}

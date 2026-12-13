@@ -29,6 +29,7 @@ Mathlib only.
 -/
 import Mathlib
 import GoldbachCircleToolkit.FiniteProductBoundsKit
+import GoldbachCircleToolkit.FareySobolevKit
 
 namespace GoldbachCircleToolkit.EulerProductSecondOrder
 
@@ -119,5 +120,105 @@ theorem abs_log_prod_one_sub_add_sum_le_sum_sq (s : Finset α) (a : α → ℝ)
   rw [Finset.sum_add_distrib] at hlo
   rw [abs_le]
   constructor <;> linarith
+
+/-! ### Prime reciprocals: an explicit constant
+
+For a finite set of primes the reciprocal square sum is at most one, so the
+second-order sandwich above collapses to the clean two-sided bound
+`exp (-(1 + sum 1/p)) <= prod (1 - 1/p) <= exp (-sum 1/p)` with a universal
+constant in place of `sum 1/p^2`.  The square sum is compared with the
+telescoping series `sum 1/(k (k-1)) = 1 - 1/M`, which is already packaged in
+`GoldbachCircleToolkit.FareySobolevKit`.
+-/
+
+/-- **Reciprocal square sum over integers `>= 2`.** For any finite set of
+integers all at least two, `sum 1/n^2 <= 1`. -/
+theorem sum_one_div_sq_le_one (s : Finset ℕ) (hs : ∀ n ∈ s, 2 ≤ n) :
+    ∑ n ∈ s, (1 / (n : ℝ)) ^ 2 ≤ 1 := by
+  classical
+  have hterm : ∀ n ∈ s, (1 / (n : ℝ)) ^ 2 ≤ 1 / ((n : ℝ) * ((n : ℝ) - 1)) := by
+    intro n hn
+    have h2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hs n hn
+    have hx : (0 : ℝ) < (n : ℝ) := by linarith
+    have hy : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+    have heq : (1 : ℝ) / ((n : ℝ) * ((n : ℝ) - 1)) - (1 / (n : ℝ)) ^ 2
+        = 1 / ((n : ℝ) * (n : ℝ) * ((n : ℝ) - 1)) := by
+      field_simp
+      ring
+    have hpos : (0 : ℝ) < 1 / ((n : ℝ) * (n : ℝ) * ((n : ℝ) - 1)) :=
+      div_pos one_pos (mul_pos (mul_pos hx hx) hy)
+    linarith
+  have hsub : s ⊆ Finset.Icc 2 (∑ n ∈ s, n) := by
+    intro n hn
+    have h2 : 2 ≤ n := hs n hn
+    have hle : n ≤ ∑ k ∈ s, k :=
+      Finset.single_le_sum (f := fun k => k) (fun i _ => Nat.zero_le i) hn
+    exact Finset.mem_Icc.mpr ⟨h2, hle⟩
+  have hnonneg : ∀ n ∈ Finset.Icc 2 (∑ n ∈ s, n), (0 : ℝ) ≤ 1 / ((n : ℝ) * ((n : ℝ) - 1)) := by
+    intro n hn
+    have h2 : (2 : ℝ) ≤ (n : ℝ) := by
+      have h : 2 ≤ n := (Finset.mem_Icc.mp hn).1
+      exact_mod_cast h
+    have hx : (0 : ℝ) < (n : ℝ) := by linarith
+    have hy : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+    exact (div_pos one_pos (mul_pos hx hy)).le
+  calc ∑ n ∈ s, (1 / (n : ℝ)) ^ 2
+      ≤ ∑ n ∈ s, (1 : ℝ) / ((n : ℝ) * ((n : ℝ) - 1)) := Finset.sum_le_sum hterm
+    _ ≤ ∑ n ∈ Finset.Icc 2 (∑ n ∈ s, n), (1 : ℝ) / ((n : ℝ) * ((n : ℝ) - 1)) :=
+        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun x hx _ => hnonneg x hx)
+    _ ≤ 1 := sum_telescoping_inv_mul_pred _
+
+/-- **Reciprocal square sum over primes.** For a finite set of primes,
+`sum 1/p^2 <= 1`. -/
+theorem sum_one_div_prime_sq_le_one (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :
+    ∑ p ∈ s, (1 / (p : ℝ)) ^ 2 ≤ 1 :=
+  sum_one_div_sq_le_one s fun p hp => (hs p hp).two_le
+
+/-- **Two-sided Mertens product bound with constant `1`.** For a finite set of
+primes, `exp (-(1 + sum 1/p)) <= prod (1 - 1/p) <= exp (-sum 1/p)`. -/
+theorem prod_one_sub_inv_sandwich (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :
+    Real.exp (-(1 + ∑ p ∈ s, 1 / (p : ℝ))) ≤ ∏ p ∈ s, (1 - 1 / (p : ℝ))
+      ∧ ∏ p ∈ s, (1 - 1 / (p : ℝ)) ≤ Real.exp (-∑ p ∈ s, 1 / (p : ℝ)) := by
+  classical
+  have hp2 : ∀ p ∈ s, 2 ≤ p := fun p hp => (hs p hp).two_le
+  have hsq : ∑ p ∈ s, (1 / (p : ℝ)) ^ 2 ≤ 1 := sum_one_div_prime_sq_le_one s hs
+  have h0 : ∀ p ∈ s, (0 : ℝ) ≤ 1 / (p : ℝ) := fun p hp => by
+    have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp2 p hp
+    exact div_pos one_pos (by linarith) |>.le
+  have h12 : ∀ p ∈ s, 1 / (p : ℝ) ≤ 1 / 2 := fun p hp => by
+    have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp2 p hp
+    have hpos : (0 : ℝ) < (p : ℝ) := by linarith
+    rw [div_le_iff₀ hpos]
+    linarith
+  have hlow := exp_neg_sum_add_sq_le_prod_one_sub s (fun p => 1 / (p : ℝ)) h0 h12
+  have hlow' : Real.exp (-((∑ p ∈ s, 1 / (p : ℝ)) + ∑ p ∈ s, (1 / (p : ℝ)) ^ 2))
+      ≤ ∏ p ∈ s, (1 - 1 / (p : ℝ)) := by
+    rw [← Finset.sum_add_distrib]
+    exact hlow
+  refine ⟨?_, ?_⟩
+  · calc Real.exp (-(1 + ∑ p ∈ s, 1 / (p : ℝ)))
+        ≤ Real.exp (-((∑ p ∈ s, 1 / (p : ℝ)) + ∑ p ∈ s, (1 / (p : ℝ)) ^ 2)) := by
+          apply Real.exp_le_exp.mpr
+          linarith
+      _ ≤ ∏ p ∈ s, (1 - 1 / (p : ℝ)) := hlow'
+  · exact FiniteProductBounds.prod_one_sub_le_exp_neg_sum s (fun p => 1 / (p : ℝ))
+      (fun p hp => by linarith [h12 p hp])
+
+/-- **Logarithmic error of the Mertens product.** For a finite set of primes,
+`|log (prod (1 - 1/p)) + sum 1/p| <= 1`. -/
+theorem abs_log_prod_one_sub_inv_add_sum_le_one (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :
+    |Real.log (∏ p ∈ s, (1 - 1 / (p : ℝ))) + ∑ p ∈ s, 1 / (p : ℝ)| ≤ 1 := by
+  classical
+  have hp2 : ∀ p ∈ s, 2 ≤ p := fun p hp => (hs p hp).two_le
+  have h0 : ∀ p ∈ s, (0 : ℝ) ≤ 1 / (p : ℝ) := fun p hp => by
+    have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp2 p hp
+    exact div_pos one_pos (by linarith) |>.le
+  have h12 : ∀ p ∈ s, 1 / (p : ℝ) ≤ 1 / 2 := fun p hp => by
+    have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp2 p hp
+    have hpos : (0 : ℝ) < (p : ℝ) := by linarith
+    rw [div_le_iff₀ hpos]
+    linarith
+  exact le_trans (abs_log_prod_one_sub_add_sum_le_sum_sq s (fun p => 1 / (p : ℝ)) h0 h12)
+    (sum_one_div_prime_sq_le_one s hs)
 
 end GoldbachCircleToolkit.EulerProductSecondOrder

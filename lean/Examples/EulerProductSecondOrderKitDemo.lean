@@ -33,4 +33,31 @@ theorem eulerProductSecondOrderLogDemo :
   exact EulerProductSecondOrder.abs_log_prod_one_sub_add_sum_le_sum_sq _ _
     (by intro i _; norm_num) (by intro i _; norm_num)
 
+/-- `sum 1/n^2 <= 1` for the index set `{2, 3}`. -/
+theorem eulerProductSecondOrderSqDemo :
+    ∑ n ∈ ({2, 3} : Finset ℕ), (1 / (n : ℝ)) ^ 2 ≤ 1 := by
+  exact EulerProductSecondOrder.sum_one_div_sq_le_one _
+    (by intro n hn; simp only [Finset.mem_insert, Finset.mem_singleton] at hn
+        rcases hn with rfl | rfl <;> norm_num)
+
+/-- The prime sandwich with the universal constant `1` at `{2, 3, 5}`. -/
+theorem eulerProductSecondOrderPrimeSandwichDemo :
+    Real.exp (-(1 + ∑ p ∈ ({2, 3, 5} : Finset ℕ), 1 / (p : ℝ))) ≤
+        ∏ p ∈ ({2, 3, 5} : Finset ℕ), (1 - 1 / (p : ℝ)) ∧
+      ∏ p ∈ ({2, 3, 5} : Finset ℕ), (1 - 1 / (p : ℝ)) ≤
+        Real.exp (-∑ p ∈ ({2, 3, 5} : Finset ℕ), 1 / (p : ℝ)) := by
+  refine EulerProductSecondOrder.prod_one_sub_inv_sandwich _ ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl | rfl <;> norm_num
+
+/-- `|log ((1 - 1/2)(1 - 1/3)(1 - 1/5)) + (1/2 + 1/3 + 1/5)| <= 1`. -/
+theorem eulerProductSecondOrderPrimeLogDemo :
+    |Real.log (∏ p ∈ ({2, 3, 5} : Finset ℕ), (1 - 1 / (p : ℝ)))
+        + ∑ p ∈ ({2, 3, 5} : Finset ℕ), 1 / (p : ℝ)| ≤ 1 := by
+  refine EulerProductSecondOrder.abs_log_prod_one_sub_inv_add_sum_le_one _ ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl | rfl <;> norm_num
+
 end GoldbachCircleToolkitExamples

@@ -1,0 +1,20 @@
+{
+  "id": "ZsqrtdQuadraticAlgebraKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "The ring bridge between the two Mathlib encodings of Z[sqrt d]: Zsqrtd d and QuadraticAlgebra Z d 0 are isomorphic by the identity on coordinates. Primality, irreducibility, unit-ness and the norm all transfer across it, so the QuadraticNormPrimeKit / QuadraticInertPrimeKit criteria apply verbatim to elements of Zsqrtd d. Mathlib states no relation between the two encodings.",
+  "path": "lean/GoldbachCircleToolkit/ZsqrtdQuadraticAlgebraKit.lean",
+  "import": "GoldbachCircleToolkit.ZsqrtdQuadraticAlgebraKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.ZsqrtdBridge.zsqrtdEquivQuadraticAlgebra",
+    "GoldbachCircleToolkit.ZsqrtdBridge.zsqrtdEquivQuadraticAlgebra_norm",
+    "GoldbachCircleToolkit.ZsqrtdBridge.zsqrtd_prime_iff",
+    "GoldbachCircleToolkit.ZsqrtdBridge.zsqrtd_irreducible_iff",
+    "GoldbachCircleToolkit.ZsqrtdBridge.zsqrtd_isUnit_iff"
+  ],
+  "references": [
+    "lean/Examples/ZsqrtdQuadraticAlgebraKitDemo.lean",
+    "docs/attribution.d/ZsqrtdQuadraticAlgebraKit.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-12-cross-conjecture-stage",
+  "kind": "document",
+  "stage": "iterate",
+  "summary": "审计 2026 年 12 月 11--12 日证明与 Jacobian、Green72、ABC/BSD、奇完全数等著名猜想的关系，并记录编译边界",
+  "path": "docs/audits/2026-12-12-cross-conjecture-stage.md",
+  "references": [
+    "docs/attribution.d/2026-12-12-cross-conjecture-stage.md",
+    "docs/audits/2026-12-12-cross-conjecture-stage-evidence.json"
+  ]
+}

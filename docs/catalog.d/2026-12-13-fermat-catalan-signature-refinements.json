@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-fermat-catalan-signature-refinements",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "Proves a divisor-minimal reduction for hyperbolic exponent signatures containing a square and derives smaller effective-ABC height bounds for the remaining Fermat–Catalan signatures under explicit preprint premises.",
+  "path": "docs/attempts/2026-12-13-fermat-catalan-signature-refinements.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-13-fermat-catalan-signature-refinements.md",
+    "docs/attribution.d/2026-12-13-fermat-catalan-signature-refinements.md"
+  ]
+}

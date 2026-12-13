@@ -1,0 +1,32 @@
+{
+  "id": "CenteredMobiusMomentKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Centered Möbius divisor moments with an all-order even-index recurrence, a lower bound by von Mangoldt convolution powers, and the exact fourth-order correction for coprime products.",
+  "path": "lean/GoldbachCircleToolkit/CenteredMobiusMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.logMangoldt",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_apply",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_zero",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_succ",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.pow_vonMangoldt_le_moment",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_four",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.logMangoldt_convolution_coprime",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_four_sub_coprime",
+    "GoldbachCircleToolkit.CenteredMobiusMoment.moment_four_strict_iff"
+  ],
+  "references": [
+    "docs/attribution.d/CenteredMobiusMomentKit.md",
+    "lean/Examples/CenteredMobiusMomentKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredMobiusMomentKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ]
+}

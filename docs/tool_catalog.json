@@ -1276,6 +1276,8 @@
         "psiAP_two_mul_error_upper_of_odd",
         "psiAP_two_mul_error_of_odd",
         "dirichletChar_odd_orthogonality",
+        "oddChar_crossMoment",
+        "oddChar_crossMoment_of_disjoint",
         "oddChar_symmetric_window_vanish",
         "prime_dirichletPoly_even_moment_le",
         "iteratedBoxKernel_exp_decay",

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "maynard-pandey-radziwill-2026-exponential-sums-primes",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Exponential sums over primes",
+  "title_alt": [
+    "素数指数和突破（将 Vinogradov 1937 年 4/5 指数推进至 19/24）"
+  ],
+  "authors": [
+    "James Maynard",
+    "Mayank Pandey",
+    "Maksym Radziwiłł"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2608.14777v1 (2026-08-14; preprint, 17 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2608.14777",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "circle-method",
+      "goldbach-binary",
+      "goldbach-ternary",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "heath-brown-identity",
+      "zero-density-large-values",
+      "bilinear-type-ii",
+      "mellin-plancherel",
+      "hardy-littlewood-circle"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "TwistedPrimeSumGRH",
+      "ZetaZeroDensityKit",
+      "OscillatoryIntegralSmoothingKit"
+    ]
+  },
+  "one_line_takeaway": "89 年来首次无条件突破 Vinogradov (1937) 泛型次弧素数指数和 N^(4/5) 瓶颈：对任意 alpha = a/q + eps（q <= N^(1/2), |eps| <= 1/(q N^(1/2)), B = max(q, qN|eps|)），证得 |sum_{n<N} Lambda(n) e(n*alpha)| <= N^(o(1)) (N/B^(1/2) + N^(19/24))，省去 4/5 - 19/24 = 1/120。",
+  "key_results": [
+    "Theorem 1.1 (Breakthrough minor-arc prime exponential sum bound): For N >= 1, alpha = a/q + eps with (a, q) = 1, q <= N^(1/2), |eps| <= 1/(q N^(1/2)), and B = max(q, qN|eps|), proves |sum_{n<N} Lambda(n) e(n*alpha)| <= N^(o(1)) * (N / B^(1/2) + N^(19/24)), improving Vinogradov (1937) / Vaughan (1977)'s N^(4/5) by 1/120 in the exponent.",
+    "Sharpens Kumchev (2006)'s B^(1/2) N^(11/20) throughout the generic full-measure regime B in (N^(29/60), N^(1/2)] (exact crossover at B = N^(29/60) = N^(1/2 - 1/60)), sitting between Vinogradov's 4/5 (0.8000) and GRH's 3/4 (0.7500) at 19/24 (~0.7917).",
+    "Direct Dirichlet-polynomial engine (§§2-3): Shows q-aspect Guth-Maynard zero-density alone gives 67/84 (~0.7976, crossing Ingham at sigma = 5/7), while working directly with K = 5 Heath-Brown factorizations, combinatorial partition Lemma 3.2, Easy Type II Lemma 3.5 (M_1, M_2 >= x^(5/12)), q-aspect Large Values Lemma 3.6, and an 8-case weighted geometric-mean Type II bound Lemma 3.7 ((qT)^(7/8) x^(29/48)) achieves the full 19/24."
+  ],
+  "digest_path": "docs/literature/digests/maynard-pandey-radziwill-2026-exponential-sums-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + full-text HTML audit of arXiv:2608.14777v1 §§1-3.8 + exact Q-arithmetic verification of all 8 cases of Lemma 3.7 in verify_batch_9b.py)",
+    "summary": "对 arXiv:2608.14777v1 §§1-3（至 Lemma 3.8）进行了逐引理 HTML 纸笔审计，并用 Python 精确有理分数逐一复核了 §2 零点密度界 67/84、Lemma 3.2 组合划分、Lemma 3.5、以及 Lemma 3.7 全部 8 种几何平均情形与 19/24 收口，全部 100% 精确自洽；但仍属未同行评审预印本，核心输入 Lemma 3.6 依赖外部 q-aspect Guth-Maynard 大值估计文献 [1]，且 N^(o(1)) 常数非有效。",
+    "caveats": [
+      "未同行评审的 2026-08 预印本，且核心引理 Lemma 3.6 调用了将 Guth-Maynard (2024) 推广至 Dirichlet 特征 q-aspect 的外部文献 [1]（截断 HTML 未含文末参考文献页，独立引用时须连同复核 [1] 的发表与审核状态）。",
+      "常数与 o(1) 因子均非有效（constants_effective: false），且在稀疏区间 B <= N^(29/60) 上 Kumchev (2006) 的 B^(1/2) N^(11/20) 依然更强；此外在有 GRH 的情形下标准界为 N^(3/4 + o(1))（已由 sernau-alpoge-2026-grh-lean 在 Lean 4 中覆盖 GRH 底座），故本文的核心不可替代价值在于「完全无条件」地突破 1937 年 4/5 经典壁垒。",
+      "本次 HTML 文本截断于 Lemma 3.8 中段，完整核查了 Theorem 1.1、§2 与 Lemmas 3.1-3.7 的核心组合与几何平均机制，未审读 Proposition 3.11 终证与 §4 的二进拼接细节。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2608.14777",
+        "notes": "arXiv:2608.14777v1 原生 LaTeX 源码（2026-08-14，17 页；HTML §§1-3.8 已逐式核查）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2608.14777.pdf",
+        "notes": "arXiv:2608.14777v1 官方开放获取 PDF。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓严格遵守非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立核查摘要与精确有理算术复核脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2608.14777v1",
+    "versions": [
+      {
+        "version": "arXiv:2608.14777v1",
+        "date": "2026-08-14",
+        "note": "Initial preprint improving Vinogradov's 1937 prime exponential sum exponent from 4/5 to 19/24"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

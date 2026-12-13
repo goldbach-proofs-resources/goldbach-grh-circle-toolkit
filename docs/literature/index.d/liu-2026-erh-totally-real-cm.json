@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "liu-2026-erh-totally-real-cm",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "On the Extended Riemann Hypothesis for Totally Real and CM Fields",
+  "title_alt": [
+    "全实数域与 CM 数域上的推广黎曼猜想（ERH）"
+  ],
+  "authors": [
+    "Baiying Liu"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.00545v2 (2026-12-03; v1 posted 2026-11-30; Hexagon initial version 2026-11-29)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.00545",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "DirichletLRightHalfPlaneKit",
+      "ZetaCriticalLineHadamardKit",
+      "MontgomeryExplicitFormulaKit"
+    ]
+  },
+  "one_line_takeaway": "AI 辅助撰写的长篇高风险预印本（arXiv:2612.00545v2），沿用辅助 CM 域上同一自守族的上下余体积比较路线宣称证明全部全实域与 CM 域的 Dedekind zeta ERH 及相关 Artin/Hecke/Weil/循环自守诱导 L-函数临界线定理，强依赖未审前置文献与 DKSW 新版，须保持审慎隔离评级。",
+  "key_results": [
+    "Theorem 1.1 (Claimed ERH for totally real & CM Dedekind zeta functions): Claims every zero of zeta_F(s) in 0 < Re s < 1 lies on Re s = 1/2 for every totally real or CM number field F, via upper/lower covolume bounds Cov(y) <= n(A - m R_chi + L) and D(A - 3L) <= Cov(y) + 2 Ind(y) on an automorphic family over an auxiliary CM field E = K Q(zeta_M, sqrt(-d)) yielding R_{zeta_K}(x) <= C_{K,eps} x^(-1/2 + eps).",
+    "Theorem 1.2 (Artin factors, cyclic Hecke criteria & nonabelian S_3 example): Deduces zero- and pole-freeness off Re s = 1/2 in 0 < Re s < 1 for Artin L-functions with totally real or CM splitting field (explicitly NOT excluding Artin poles ON Re s = 1/2), gives exact real-sign / CM norm-pullback criteria for finite-order Hecke characters and imaginary norm twists, and treats all Dirichlet twists of the totally real S_3 splitting field K_0 of X^3 - 4X + 2.",
+    "Theorems 1.3 & 1.4 (Unitary Hecke/Weil & GL_n cyclic automorphic induction): Covers all continuous unitary Hecke characters over Q (via Dirichlet GRH [20] and norm shifts), unitary Weil representations with finite projective image under determinant & totally-real/CM conditions, and unitary cuspidal standard L-functions pi = AI_{E/F}(eta) on GL_n(A_F) in every rank n >= 1."
+  ],
+  "digest_path": "docs/literature/digests/liu-2026-erh-totally-real-cm.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + full-text HTML audit of arXiv:2612.00545v2 §§1-3.4 + numerical factorization & S_3 verification in verify_batch_9b.py)",
+    "summary": "通读了 arXiv:2612.00545v2 §§1-3 完整导论、主定理陈述、符号表与证明纲要，并用 Python 独立验算了全实二次域 Dedekind zeta 分解、范数复合扭转与 Theorem 1.2(c) 三次多项式 X^3 - 4X + 2 的全实 S_3 性质；核心排雷为：未经同行评审、致谢明示多模型 AI（Codex / Claude）深度参与推理与审计、强依赖前置未审 Dirichlet 余体积论文 [20]（§§8-45）与 DKSW 新版修订、且 HTML 目录与交叉引用存在多处缺失断号，故严格按 HIGH_RISK_PREPRINT_OR_AI 审慎定级。",
+    "caveats": [
+      "高风险未审 AI 辅助重大猜想预印本：作者在 §1 Acknowledgment 明确披露 OpenAI Codex（GPT 6.2 Sol, Astra, Medium-Ultra）与 Anthropic Claude（Opus 5.5 Medium）参与了起草、参考文献核查、推理与审计；v2 备注亦标明系根据 DKSW 新版本紧急修订，尚无同行评审与独立人工逐章核验。",
+      "深度耦合未审前置论文 [20] 与配套 Lean 架构差异：§2.5 明示主定理核心比较输入大量直接调用前置 Dirichlet 余体积论文 [20] 的 §§8-9, 13.5-13.7, 16-23, 24-32, 33-45 与 Appendices A-E；此外 §1 Acknowledgment 说明书面证明采用 étale 特殊值公式，而配套 Lean 4 开发则改用两条 Brumer-Stark 文献公理（对比 axiommath-2026-erh-totally-real-lean）。",
+      "适用范围严格限定于全实域与 CM 域（非一般数域），且存在 HTML 文本交叉引用断号：本文不覆盖非 CM 混合实复嵌入数域（如 Q(2^(1/3))），不排除 Artin L-函数在临界线 Re s = 1/2 上的极点，亦不覆盖具混合实符号或高维阿基米德分量的 Hecke 特征；HTML 版本中出现节号跳跃（3->5, 7->8.2, 9.6->11, 13->14.2, 18.2->20, 22->24）与空白交叉引用（'Mellin criterion of Section ', 'Part '）；即便 ERH 成立也不突破二元哥德巴赫 B09-B11 屏障。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.00545",
+        "notes": "arXiv:2612.00545v2 原生 LaTeX 源码（2026-12-03；HTML §§1-3.4 已逐节核查）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.00545.pdf",
+        "notes": "arXiv:2612.00545v2 官方开放获取 PDF。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓严格遵守非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立元数据、高风险审慎摘要与可复现验证脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.00545v2",
+    "versions": [
+      {
+        "version": "Hexagon-2026-11-29",
+        "date": "2026-11-29",
+        "note": "First version posted to Hexagon (cited as [22] in arXiv comment)"
+      },
+      {
+        "version": "arXiv:2612.00545v1",
+        "date": "2026-11-30",
+        "note": "Initial arXiv posting"
+      },
+      {
+        "version": "arXiv:2612.00545v2",
+        "date": "2026-12-03",
+        "note": "Revision based on the updated version of the DKSW paper"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

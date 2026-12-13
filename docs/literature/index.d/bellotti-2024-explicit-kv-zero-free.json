@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "bellotti-2024-explicit-kv-zero-free",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Explicit bounds for the Riemann zeta function and a new zero-free region",
+  "title_alt": [
+    "黎曼 zeta 函数的显式 Richert 型增长界与新 Korobov-Vinogradov 无零点区域"
+  ],
+  "authors": [
+    "Chiara Bellotti"
+  ],
+  "year": 2024,
+  "language": "en",
+  "venue": "Journal of Mathematical Analysis and Applications 536 (2024), no. 2, 128249 (arXiv:2306.10680v1)",
+  "identifiers": {
+    "doi": "10.1016/j.jmaa.2024.128249",
+    "arxiv_base": "2306.10680",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W4392104289",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "exponential-sums-dispersion",
+      "computational-verification"
+    ],
+    "methods": [
+      "weyl-hua-differencing",
+      "explicit-formula-zeros",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZeroFreeLogDerivBoundKit",
+      "ZetaGlobalZerosGrowthKit",
+      "WeylDifferencingHuaKit"
+    ]
+  },
+  "one_line_takeaway": "借优化 Vinogradov 均值积分与 Tyrina/Preobrazhenskii 显式界，将 Richert 增长界改进至 |zeta(sigma+it)| <= 70.6995 |t|^(4.43795 (1-sigma)^(3/2)) (log|t|)^(2/3)，从而把显式 Korobov-Vinogradov 无零点区常数刷新至 54.004 (arXiv v1) / 53.989 (JMAA 正式版) 与渐近 48.0718。",
+  "key_results": [
+    "Theorem 1.1 (Record explicit Richert-type bound for zeta and Hurwitz zeta): For |t| >= 3, 1/2 <= sigma <= 1, and 0 < u <= 1, both |zeta(sigma + it)| and |zeta(sigma + it, u) - u^(-s)| are bounded by A * |t|^(B * (1 - sigma)^(3/2)) * (log|t|)^(2/3) with A = 70.6995 and B = 4.43795 (abstract rounds to 70.7 and 4.438), improving Ford (2002)'s A = 76.2, B = 4.45.",
+    "Theorems 1.2 & 1.3 (Record explicit KV zero-free region): Proves zeta(sigma + it) != 0 for |t| >= 3 and sigma >= 1 - 1 / (C_2 * (log|t|)^(2/3) * (log log|t|)^(1/3)) with C_2 = 54.004 in arXiv:2306.10680v1 (tightened to C_2 = 53.989 in the published JMAA 536(2) version), improving Mossinghoff-Trudgian-Yang (2024)'s 55.241; asymptotically C_2 = 48.0718 (improving 48.1588), yielding asymptotic PNT exponent d = 0.212579.",
+    "Theorem 1.5 & Corollary 1.6 (Explicit zeta & character exponential-sum bounds): Establishes S(N, t) <= 8.7979 * N^(1 - 1 / (132.94357 * lambda^2)) (lambda = log t / log N), directly yielding B = (2/9)*sqrt(3*132.94357) = 4.437944 < 4.43795, plus the Dirichlet character twist Corollary 1.6 for q <= N <= qt."
+  ],
+  "digest_path": "docs/literature/digests/bellotti-2024-explicit-kv-zero-free.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + full-text HTML audit of arXiv:2306.10680v1 + DOI 10.1016/j.jmaa.2024.128249 + verify_batch_9b.py)",
+    "summary": "全文 HTML 核查了 arXiv:2306.10680v1 §§1-3 全部主定理、Vinogradov 均值积分递归与 Ford Lemma 2.12 推导，并通过 Python 精确复核 B = (2/9)*sqrt(3*132.94357) = 4.437944 < 4.43795、渐近 PNT 常数 d = 0.212579 以及与 MTY 经典区 5.558691 的精确穿越高度（log|t| = 8271.7 / 8264.0）；同时明确记录 arXiv v1（54.004）与 JMAA 正式发表版（53.989）之间的小数位版本微调。",
+    "caveats": [
+      "arXiv v1 与 JMAA 正式发表版常数微调（citation_and_errata 重点标注）：直接通读的 arXiv:2306.10680v1 HTML 原文 Theorem 1.2 为 C_2 = 54.004（摘要亦同），而 JMAA 536(2) (2024) 128249 正式出版版经后续细化报道为 C_2 = 53.989；两者均严格优于 MTY 的 55.241，但形式化引用必须锁死所采纳的确切版本与常数。",
+      "经典区与 KV 区的极大高度穿越门槛：verify_batch_9b.py 精确算得 Bellotti 的 KV 无零点区直到 log|t| = 8271.7（按 54.004）或 8264.0（按 53.989）才首次超过 MTY 经典区 1/(5.558691 log|t|)，在较小高度（如 |t| <= exp(50000)）还需与 MTY 中段区比较，不可在中小高度盲目套用 KV 界。",
+      "现代高效同余法（Wooley / Steiner 2019）虽给出最优指数但显式前置常数高达 k^(k^(O(log k/log lambda))) 无法在 1/(2rs) 次方根下受控，故本文仍基于 Ford/Preobrazhenskii/Tyrina 经典 p-adic 迭代路线；且本次 HTML 核查止于 §3 末段，未在本地重跑 §9 代码清单的数值参数优化。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2306.10680",
+        "notes": "arXiv:2306.10680v1 原生 LaTeX 源码（2023-06-19，37 页，含 §9 代码清单；HTML §§1-3 已逐式核查）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2306.10680.pdf",
+        "notes": "arXiv:2306.10680v1 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1016/j.jmaa.2024.128249",
+        "notes": "JMAA 536 (2024), no. 2, 128249 正式出版 DOI（OpenAlex W4392104289；C_2 常数微调至 53.989）。"
+      }
+    ],
+    "copyright_note": "arXiv 开放预印本 + JMAA 正式出版指针；本仓坚持严格非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立核查摘要与可复现数值脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "JMAA.536.2024-arXiv:2306.10680v1",
+    "versions": [
+      {
+        "version": "arXiv:2306.10680v1",
+        "date": "2023-06-19",
+        "note": "Initial preprint (37 pp.) with A = 70.6995, B = 4.43795, C_2 = 54.004, asymptotic 48.0718"
+      },
+      {
+        "version": "JMAA.536.128249",
+        "date": "2024-08",
+        "note": "Published in Journal of Mathematical Analysis and Applications 536(2), 128249 (C_2 tightened to 53.989)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

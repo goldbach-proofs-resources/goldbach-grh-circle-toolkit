@@ -1,0 +1,9 @@
+# Attribution: GOLDBACH_CROSS_CONJECTURE_FOLLOWUP_A463E952_20261210
+
+- Artifact: `docs/audits/2026-12-10-goldbach-cross-conjecture-followup-a463e952.md`.
+- This is a source-grounded incremental research audit, not a new mathematical proof and not a claim that the upstream repository authors' results originated in this toolkit.
+- Upstream: `CGandGameEngineLearner/goldbach-proofs`, fixed at `a463e952cff21605eeea8d1c4ffaa816952df9fb`; comparison base `08392168f420cf88f9412d7c19bd0c7c828a5151`.
+- Main cross-conjecture finding: the Tao (2016) logarithmically averaged two-point Chowla statement is an explicit averaged Chowla result; it does not imply fixed-shift unweighted Chowla, prime-sampled Liouville cancellation, or Goldbach, and no new Goldbach endpoint consumer was found. The increment also contains an Erdős P1100 growth claim flagged for independent review.
+- Verification scope: GitHub compare manifest has 222 added files; 221 source blobs were obtained and hash checked, with one missing Tijdeman support file. Top-level statements and closing proof calls for selected entries were read. No upstream Lean build, recursive axiom closure, complete proof reconstruction, or novelty/priority review was performed. A zero lexical count for `sorry`/`admit`/`axiom`/`unsafe`/`native_decide` in available source is only a text scan.
+- Parallel review: the user explicitly requested subagents. Their summaries were requested for analytic, geometric, and Diophantine groups; those summaries are not mathematical certification and are not cited as evidence unless included in the saved audit workspace.
+- License: this audit, catalog shard, and attribution shard are contributed under the toolkit repository's Apache-2.0 license. Upstream theorem attribution and licenses remain with their authors.

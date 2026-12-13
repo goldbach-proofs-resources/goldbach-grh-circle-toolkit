@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-abc-to-fermat-catalan",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "Derives conditional finiteness of primitive Fermat–Catalan power triples from ABC and explains why this does not establish the sharp ten-solution classification.",
+  "path": "docs/attempts/2026-12-13-abc-to-fermat-catalan.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-13-abc-to-fermat-catalan.md",
+    "docs/attribution.d/2026-12-13-abc-to-fermat-catalan.md"
+  ]
+}

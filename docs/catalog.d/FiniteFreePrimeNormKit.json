@@ -1,0 +1,18 @@
+{
+  "id": "FiniteFreePrimeNormKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "An element of a nontrivial commutative ring finite free over ℤ is prime if its algebra norm has prime absolute value. The criterion also applies to rings with zero divisors.",
+  "path": "lean/GoldbachCircleToolkit/FiniteFreePrimeNormKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteFreePrimeNormKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteFreePrimeNorm.prime_of_prime_norm"
+  ],
+  "references": [
+    "lean/Examples/FiniteFreePrimeNormKitDemo.lean",
+    "docs/attribution.d/FiniteFreePrimeNormKit.md"
+  ]
+}

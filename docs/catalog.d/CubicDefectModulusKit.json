@@ -1,0 +1,24 @@
+{
+  "id": "CubicDefectModulusKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "The linear defect of an equal-sum-of-three-cubes pair is a multiple of 6, and 6 is the largest universal modulus: (forall x, q | x^3 - x) iff q | 6, with the sharpness witness (1,2,10) vs (4,6,9) of defect -6 and an empty-half-open-band lemma for defect-restricted counts.",
+  "path": "lean/GoldbachCircleToolkit/CubicDefectModulusKit.lean",
+  "import": "GoldbachCircleToolkit.CubicDefectModulusKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CubicDefectModulus.six_dvd_cube_sub_self",
+    "GoldbachCircleToolkit.CubicDefectModulus.dvd_cube_sub_self_iff",
+    "GoldbachCircleToolkit.CubicDefectModulus.dvd_defect_of_dvd_six",
+    "GoldbachCircleToolkit.CubicDefectModulus.six_dvd_defect",
+    "GoldbachCircleToolkit.CubicDefectModulus.defect_six_attained",
+    "GoldbachCircleToolkit.CubicDefectModulus.eq_cubes_defect_mem_six",
+    "GoldbachCircleToolkit.CubicDefectModulus.no_six_multiple_in_band"
+  ],
+  "references": [
+    "lean/Examples/CubicDefectModulusKitDemo.lean",
+    "docs/attribution.d/CubicDefectModulusKit.md"
+  ]
+}

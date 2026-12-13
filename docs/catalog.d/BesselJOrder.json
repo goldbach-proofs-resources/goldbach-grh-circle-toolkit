@@ -1,0 +1,22 @@
+{
+  "id": "BesselJOrder",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Bessel J 阶数在零处可微与 Maass J 核在谱参数零处的可去奇点",
+  "path": "lean/GoldbachCircleToolkit/BesselJOrder.lean",
+  "symbols": [
+    "differentiableAt_besselJ_order_zero",
+    "tendsto_maassJ_normalized_difference_zero"
+  ],
+  "references": [
+    "docs/attribution.d/BesselJOrder.md",
+    "docs/BESSEL_KUZNETSOV_DI.md"
+  ],
+  "import": "GoldbachCircleToolkit.BesselJOrder",
+  "imports": [
+    "GoldbachCircleToolkit.KuznetsovBesselTransformsKit",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp"
+  ]
+}

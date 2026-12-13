@@ -1,0 +1,25 @@
+{
+  "id": "SquarefreeArithmeticDerivativeJacobiKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "平方自由奇素数积的算术导数 Jacobi 符号恒等式及全体素因子为 1 mod 4 的推论。",
+  "path": "lean/GoldbachCircleToolkit/SquarefreeArithmeticDerivativeJacobiKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquarefreeArithmeticDerivativeJacobi.sqfArithDeriv",
+    "GoldbachCircleToolkit.SquarefreeArithmeticDerivativeJacobi.lagarias_derivative_jacobi",
+    "GoldbachCircleToolkit.SquarefreeArithmeticDerivativeJacobi.lagarias_derivative_jacobi_one_mod_four"
+  ],
+  "references": [
+    "docs/attribution.d/SquarefreeArithmeticDerivativeJacobiKit.md",
+    "lean/Examples/SquarefreeArithmeticDerivativeJacobiKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SquarefreeArithmeticDerivativeJacobiKit",
+  "imports": [
+    "Mathlib.Data.Int.GCD",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol",
+    "Mathlib.Tactic"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "KuznetsovJPositiveAxisRZeroKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "正半轴 Maass J 变换在谱参数 r = 0 处的可去值：φ 连续且 Function.support φ ⊆ Icc a b、0 < a 时，maassJPositiveAxisTransform r hr φ 在 r → 0（r ≠ 0）时趋于 ∫ x in Ioi (0 : ℝ), (2 * deriv (fun ν : ℂ ↦ besselJ ν (x : ℂ)) 0) * φ x * ((x⁻¹ : ℝ) : ℂ)。上游 KuznetsovJTransformRZeroKit 只证窗口形式 maassJTransform r hr φ a b 的可去值，其范围说明写明正半轴变换未延拓；本模块补上这一步。证明路线：正半轴被积函数在窗口外恒为零（它是 φ x 的倍数），于是用 Mathlib 的 setIntegral_congr_fun 与 setIntegral_indicator 把正半轴积分改写成 Ioi (0 : ℝ) ∩ Icc a b 上的积分，再由 0 < a 得 Ioi (0 : ℝ) ∩ Icc a b = Icc a b；两个集合积分恒等式都不需要可积性假设，随后调用上游的窗口极限。第二条公开定理把假设换成 φ 连续、有紧支撑且其拓扑支撑上每点为正：非空紧拓扑支撑取到最小点与最大点，两者由假设为正，于是归约到第一条；拓扑支撑为空时 φ = 0，两侧均为零。本模块不证 Kuznetsov 迹公式与任一条 Kuznetsov 恒等式，不涉及 K 变换，也不涉及 Deshouillers–Iwaniec 的任何估计或混合大筛的任何一步。支撑与 0 相交的测试函数未覆盖",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovJPositiveAxisRZeroKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KuznetsovJPositiveAxisRZero.tendsto_maassJPositiveAxisTransform_zero_of_support_subset",
+    "GoldbachCircleToolkit.KuznetsovJPositiveAxisRZero.tendsto_maassJPositiveAxisTransform_zero"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovJPositiveAxisRZeroKitDemo.lean",
+    "docs/attribution.d/KuznetsovJPositiveAxisRZeroKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovJPositiveAxisRZeroKit",
+  "imports": [
+    "GoldbachCircleToolkit.KuznetsovJTransformRZeroKit"
+  ]
+}

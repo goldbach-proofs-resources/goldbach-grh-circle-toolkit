@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generic multi-file Lean assembler: merges modular local .lean files into a single strict-LF file.
 
-Strips leading `import` headers from appended layer files, preserves the header of the first
-file, normalizes line endings to LF, and optionally validates statement SHA-256 hash.
+Strips the leading header (copyright comments and imports) from appended layer files,
+hoists any imports the base file does not already declare to the top of the assembled
+file, normalizes line endings to LF, and optionally checks a reference statement file's SHA-256.
 
 Independently authored.
 """
@@ -11,14 +12,172 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import re
+
+
+def _scan_header(text: str) -> tuple[list[str], str, str]:
+    """Return (import lines, header comments, body) for a Lean file header.
+
+    The header may interleave blank lines, line comments starting with two
+    dashes, block comments delimited by ``/-`` and ``-/`` (including
+    nested blocks and doc comments), and import commands. Scanning stops at the
+    first other token, even when it follows a block comment on the same line.
+    Each module in an import command is returned separately. Comments between
+    modules are preserved as header comments. A leading UTF-8 BOM is ignored.
+    """
+    text = normalize_lf(text)
+    imports: list[str] = []
+    comments: list[str] = []
+    i = 0
+    while i < len(text):
+        if text[i].isspace():
+            comments.append(text[i])
+            i += 1
+            continue
+        if text.startswith("--", i):
+            end = text.find("\n", i)
+            end = len(text) if end == -1 else end
+            comments.append(text[i:end])
+            i = end
+            continue
+        if text.startswith("/-", i):
+            start = i
+            depth = 1
+            i += 2
+            while i < len(text) and depth:
+                if text.startswith("/-", i):
+                    depth += 1
+                    i += 2
+                elif text.startswith("-/", i):
+                    depth -= 1
+                    i += 2
+                else:
+                    i += 1
+            if depth:
+                raise ValueError("Unterminated block comment in Lean file header")
+            comments.append(text[start:i])
+            continue
+        if text.startswith("import", i) and (i + 6 == len(text) or text[i + 6].isspace()):
+            i += 6
+            count = 0
+            while i < len(text) and text[i] != "\n":
+                if text[i].isspace():
+                    i += 1
+                elif text.startswith("--", i):
+                    break  # let the outer scanner preserve the comment
+                elif text.startswith("/-", i):
+                    start, depth = i, 1
+                    i += 2
+                    while i < len(text) and depth:
+                        if text.startswith("/-", i):
+                            depth, i = depth + 1, i + 2
+                        elif text.startswith("-/", i):
+                            depth, i = depth - 1, i + 2
+                        else:
+                            i += 1
+                    if depth:
+                        raise ValueError("Unterminated block comment in Lean file header")
+                    comments.append(text[start:i])
+                else:
+                    name = re.match(r"(?:«[^»]+»|[\w']+)(?:\.(?:«[^»]+»|[\w']+))*", text[i:])
+                    if name is None:
+                        raise ValueError("Unsupported Lean import syntax")
+                    imports.append("import " + name.group())
+                    count += 1
+                    i += name.end()
+            if not count:
+                raise ValueError("Expected a module name after import")
+            continue
+        break
+    # Keep indentation when the first body token starts on its own line.
+    line_start = text.rfind("\n", 0, i) + 1
+    body_start = line_start if not text[line_start:i].strip() else i
+    return imports, "".join(comments).strip(), text[body_start:].strip("\n")
 
 
 def strip_leading_imports(text: str) -> str:
-    lines = text.splitlines()
-    i = 0
-    while i < len(lines) and (lines[i].strip() == "" or lines[i].startswith("import ")):
-        i += 1
-    return "\n".join(lines[i:])
+    """Drop the BOM, leading comments, blank lines and import block from a layer file."""
+    _, _, body = _scan_header(text)
+    return body
+
+
+def normalize_lf(text: str) -> str:
+    """Drop a leading BOM and convert CRLF/CR line endings to LF."""
+    return text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def module_name_from_path(path: Path) -> str:
+    """Derive the Lean module name from a file path (lean/<Module>.lean style)."""
+    parts = list(path.with_suffix("").parts)
+    if "lean" in parts:
+        start = len(parts) - 1 - parts[::-1].index("lean")
+        return ".".join(parts[start + 1 :])
+    return path.stem
+
+
+def local_module_names(paths: list[Path]) -> set[str]:
+    """Every name under which the inlined files may be imported.
+
+    The module name depends on the `-R` root the file was compiled with, which the
+    path alone does not tell (`lean/work/MyBase.lean` is `MyBase` under
+    `compile_fast`'s default root but `work.MyBase` under `lean/`). Every dotted
+    suffix of the resolved path counts, so relative and absolute paths agree.
+    """
+    names = set()
+    for path in paths:
+        parts = path.resolve().with_suffix("").parts
+        names.update(".".join(parts[i:]) for i in range(1, len(parts)))
+    return names
+
+
+def assemble(
+    base_text: str,
+    layer_texts: list[str],
+    footer_text: str | None = None,
+    local_modules: set[str] | None = None,
+) -> str:
+    """Assemble one base file, zero or more layer files and an optional footer.
+
+    The base keeps its own header. All imports come first: the base's, then imports
+    declared only by layers, hoisted in first-seen order -- except imports of modules
+    that are themselves being inlined (those would duplicate declarations). The base's
+    header comments (copyright, module docstring) follow the imports, because upstream
+    `local_check_proof` ends the import header at the first non-import line and refuses
+    any later `import`, even in comments. As in the original assembler, comment
+    lines spelling exactly a base import (after whitespace normalization) are
+    removed. This is not a general comment sanitizer: validate the assembled
+    file with `local_check_proof` before submission. Layer bodies keep their
+    original order.
+    """
+    inlined = local_modules or set()
+    base = normalize_lf(base_text)
+    base_imports, comments, base_body = _scan_header(base)
+    # Preserve the legacy compatibility filter, but only on scanned comments.
+    # Upstream checks raw text after the import header, including comment lines.
+    base_import_set = set(base_imports)
+    comments = "\n".join(
+        line for line in comments.splitlines()
+        if " ".join(line.split()) not in base_import_set
+    )
+    seen = set(base_imports)
+    hoisted: list[str] = []
+
+    body_chunks: list[str] = [base_body]
+    for layer_text in layer_texts:
+        layer = normalize_lf(layer_text)
+        imports, _, layer_body = _scan_header(layer)
+        for imp in imports:
+            module = imp.split(None, 1)[1] if " " in imp else imp
+            if imp in seen or module in inlined:
+                continue
+            seen.add(imp)
+            hoisted.append(imp)
+        body_chunks.append(layer_body)
+
+    chunks = ["\n".join(base_imports + hoisted), comments] + [chunk for chunk in body_chunks if chunk]
+    if footer_text is not None:
+        chunks.append(normalize_lf(footer_text).strip("\n"))
+    return "\n\n".join(chunk for chunk in chunks if chunk) + "\n"
 
 
 def main() -> int:
@@ -27,25 +186,32 @@ def main() -> int:
     ap.add_argument("--layers", nargs="*", type=Path, default=[], help="Additional .lean files (leading imports stripped)")
     ap.add_argument("--footer", type=Path, default=None, help="Optional trailing Lean snippet (e.g., final theorem wrapper)")
     ap.add_argument("--out", required=True, type=Path, help="Output .lean file path")
-    ap.add_argument("--check-stmt-file", type=Path, default=None, help="Optional text file containing exact target statement")
-    ap.add_argument("--expected-sha256", default=None, help="Expected SHA-256 of --check-stmt-file (UTF-8, LF)")
+    ap.add_argument("--check-stmt-file", type=Path,
+                    help="Reference statement file to hash with --expected-sha256. "
+                         "Use checklemma to verify the assembled module against the target statement.")
+    ap.add_argument("--expected-sha256", help="Expected SHA-256 of --check-stmt-file only (UTF-8, LF)")
     args = ap.parse_args()
 
-    if args.check_stmt_file and args.expected_sha256:
+    if (args.check_stmt_file is None) != (args.expected_sha256 is None):
+        ap.error("--check-stmt-file and --expected-sha256 must be used together")
+    if args.check_stmt_file is not None:
         stmt_text = args.check_stmt_file.read_text(encoding="utf-8").replace("\r\n", "\n")
         actual = hashlib.sha256(stmt_text.encode("utf-8")).hexdigest()
         if actual != args.expected_sha256.lower():
             raise SystemExit(f"Statement SHA-256 mismatch: expected {args.expected_sha256}, got {actual}")
-        print(f"Statement SHA-256 verified: {actual}")
+        print(f"Statement SHA-256 verified: {actual} (reference file only). "
+              "Use checklemma to verify the assembled module against the target statement.")
 
-    chunks = [args.base.read_text(encoding="utf-8")]
-    for layer in args.layers:
-        chunks.append(strip_leading_imports(layer.read_text(encoding="utf-8")))
-    if args.footer:
-        chunks.append(args.footer.read_text(encoding="utf-8"))
-
-    merged = "\n\n".join(c.strip("\r\n") for c in chunks) + "\n"
-    merged = merged.replace("\r\n", "\n").replace("\r", "\n")
+    all_paths = [args.base, *args.layers]
+    try:
+        merged = assemble(
+            args.base.read_text(encoding="utf-8"),
+            [layer.read_text(encoding="utf-8") for layer in args.layers],
+            args.footer.read_text(encoding="utf-8") if args.footer else None,
+            local_modules=local_module_names(all_paths),
+        )
+    except ValueError as exc:
+        ap.error(str(exc))
     raw = merged.encode("utf-8")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

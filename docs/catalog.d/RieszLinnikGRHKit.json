@@ -1,0 +1,36 @@
+{
+  "id": "RieszLinnikGRHKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib critical-strip growth and Re s = 2 lower bounds for Dirichlet L-functions and (s - 1)ζ(s), zero-free disk Borel-Caratheodory log-derivative bound, residue-free Riesz inverse Mellin pole evaluation and Re s = 2 -> 3/4 vertical contour shift, explicit Riesz-weighted von Mangoldt estimates under GRH, and Linnik's theorem under GRH.",
+  "path": "lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean",
+  "import": "GoldbachCircleToolkit.RieszLinnikGRHKit",
+  "imports": [
+    "GoldbachCircleToolkit.RegularizedLSeriesMellinKit",
+    "GoldbachCircleToolkit.VonMangoldtNoncoprimeAndLogSeriesKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RieszLinnikGRH.LFunction_eq_regularizedLSeries",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_LFunction_le_of_re_ge",
+    "GoldbachCircleToolkit.RieszLinnikGRH.holoZeta",
+    "GoldbachCircleToolkit.RieszLinnikGRH.holoZeta_one",
+    "GoldbachCircleToolkit.RieszLinnikGRH.holoZeta_differentiableAt",
+    "GoldbachCircleToolkit.RieszLinnikGRH.holoZeta_eq",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_holoZeta_le_of_re_ge",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_LSeries_re_two_ge",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_LFunction_re_two_ge",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_holoZeta_re_two_ge",
+    "GoldbachCircleToolkit.RieszLinnikGRH.exists_holo_log_on_ball",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_logDeriv_le_of_ball",
+    "GoldbachCircleToolkit.RieszLinnikGRH.mellinInv_pole_term",
+    "GoldbachCircleToolkit.RieszLinnikGRH.norm_mellinInv_shift_le",
+    "GoldbachCircleToolkit.RieszLinnikGRH.rieszMeanSum_vonMangoldt_bound",
+    "GoldbachCircleToolkit.RieszLinnikGRH.rieszMeanSum_twist_vonMangoldt_bound",
+    "GoldbachCircleToolkit.RieszLinnikGRH.exists_prime_modEq_le_pow_six_of_grh",
+    "GoldbachCircleToolkit.RieszLinnikGRH.linnik_of_grh"
+  ],
+  "references": [
+    "lean/Examples/RieszLinnikGRHKitDemo.lean",
+    "docs/attribution.d/RieszLinnikGRHKit.md"
+  ]
+}

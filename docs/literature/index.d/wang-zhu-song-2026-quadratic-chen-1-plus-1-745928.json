@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "wang-zhu-song-2026-quadratic-chen-1-plus-1-745928",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The (1 + 1.745928) Bound in Goldbach's Problem via a Quadratic Refinement of Chen's Weight",
+  "title_alt": [
+    "通过陈氏权的二次精化证明哥德巴赫问题中的 (1+1.745928) 界"
+  ],
+  "authors": [
+    "Jianzhao Wang",
+    "Taoyu Zhu",
+    "Xidan Song"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.04863v1 (2026-12-03)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.04863",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "sieve-theory",
+      "parity-barrier",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "weighted-sieve",
+      "linear-sieve",
+      "chen-switching",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B02-chebyshev-product-log"
+    ],
+    "related_toolkit_modules": [
+      "BuchstabLevelKit",
+      "SelbergSieveKit",
+      "Red2SwitchingAndAnalyticToolsKit"
+    ]
+  },
+  "one_line_takeaway": "在陈氏权中加入中段素因子个数的二次项 C(v₂, 2) 并用欧拉数卷积与四标记 Buchstab 展开，无条件证得至少 1.98819 H_N 个 Chen 表示与 (1+1.745928) 界，主定理在 Lean 4 中相对经典解析输入完成形式化验证。",
+  "key_results": [
+    "For every sufficiently large even N, at least 1.98819 * H_N primes p < N have N - p >= 2 with at most two prime factors counted with multiplicity (where H_N = C(N) N / (log N)^2).",
+    "At least (1/400000) * H_N prime summands satisfy N = p + r*q with q prime, r = 1 or prime, and r <= q^0.745928 (i.e. Li-Liu bound 1 + 1.745928).",
+    "Adds the quadratic refinement C(v_2, 2) over prime factors with log_N(l) in [31/200, 25/128), computes signed sieve contribution L > 5.20025515, correction mass J < 0.473563690 via Eulerian-number convolution, and four-mark Buchstab upper coefficient K = 6.78273257; main theorem is formally verified in Lean 4 relative to classical analytic inputs."
+  ],
+  "digest_path": "docs/literature/digests/wang-zhu-song-2026-quadratic-chen-1-plus-1-745928.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-09",
+    "auditor": "ClaydenPyridine-antigravity (arXiv:2612.04863v1 metadata + abstract audit + Python exact margin verification)",
+    "summary": "核验了 arXiv:2612.04863v1（2026-12-03）元数据与摘要，并精确复算了核心组合余量：L - K*J = 1.98819929 >= 1.98819 与 L - K*(J + ln(1/0.745928)) = 2.67e-6 > 2.5e-6 = 1/400000，完全自洽。属未评审预印本且 Lean 4 形式化以经典解析结果为前提假设，尚未独立编译其 Lean 源码。",
+    "caveats": [
+      "2026-12-03 提交的未同行评审预印本（v1），本次仅核验官方摘要与最终组合不等式，未下载并独立重编译其 Lean 4 代码或逐项核查四标记 Buchstab 积分界。",
+      "摘要明确声明主定理在 Lean 4 中是“相对既有经典数学结果（relative to well-established mathematical results）”验证的，并非端到端零假设从 Mathlib 推导 Bombieri–Vinogradov / 线性筛主项。",
+      "充分大偶数门槛非有效（constants_effective: false），且 (1+1.745928) 略弱于同期 arXiv:2612.04463 的 (1+1.699998)，但其二次权 C(v₂, 2) + 欧拉数卷积 + Lean 4 形式化路线具有独立方法论价值。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.04863.pdf",
+        "notes": "arXiv 官方 PDF（v1，2026-12-03）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.04863",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓不镜像原文 PDF/TeX，仅保存官方书目索引与独立纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.04863v1",
+    "versions": [
+      {
+        "version": "arXiv:2612.04863v1",
+        "date": "2026-12-03",
+        "note": "Initial preprint"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-09",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-09"
+  }
+}

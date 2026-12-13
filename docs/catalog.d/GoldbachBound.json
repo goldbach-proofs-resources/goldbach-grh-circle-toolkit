@@ -1,0 +1,41 @@
+{
+  "id": "GoldbachBound",
+  "kind": "lean",
+  "stage": "sieve",
+  "summary": "An explicit counting bound for Goldbach representations of odd n: the number of u <= n with u and n - u both prime is at most n * prod over odd p <= z of (1 - 2/p), plus tau(M)^2 and 2(z+1), where M is the product of the odd primes up to z. The local densities of the singular series are established from scratch (modulo p fibres, and the CRT product formula pairCountZ M b = prod over p dividing M of (p - 2) or (p - 1)).",
+  "path": "lean/GoldbachCircleToolkit/GoldbachBound.lean",
+  "import": "GoldbachCircleToolkit.GoldbachBound",
+  "imports": [
+    "GoldbachCircleToolkit.PairSieve"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GoldbachBound.goldbach_reps_le",
+    "GoldbachCircleToolkit.GoldbachBound.oddPrimesProd",
+    "GoldbachCircleToolkit.GoldbachBound.coprime_oddPrimesProd_of_lt",
+    "GoldbachCircleToolkit.GoldbachBound.squarefree_oddPrimesProd",
+    "GoldbachCircleToolkit.GoldbachBound.filter_goldbach_subset",
+    "GoldbachCircleToolkit.GoldbachBound.ite_mul_ite",
+    "GoldbachCircleToolkit.GoldbachBound.coprime_two_oddPrimesProd",
+    "GoldbachCircleToolkit.GoldbachBound.coprime_two_mul_prime_oddPrimesProd",
+    "GoldbachCircleToolkit.GoldbachBound.dvd_sub_iff_dvd_of_dvd",
+    "GoldbachCircleToolkit.GoldbachBound.card_filter_not_dvd_of_dvd",
+    "GoldbachCircleToolkit.GoldbachBound.dvd_sub_iff_eq_mod_of_not_dvd",
+    "GoldbachCircleToolkit.GoldbachBound.card_filter_not_dvd_of_not_dvd",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_mul",
+    "GoldbachCircleToolkit.GoldbachBound.zmod_natCast_eq_zero_iff_dvd",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_prime",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_one",
+    "GoldbachCircleToolkit.GoldbachBound.squarefree_coprime_div",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_prod_primeFactors",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_le_prod_sub_one",
+    "GoldbachCircleToolkit.GoldbachBound.prod_sub_two_le_pairCountZ",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_between_prod",
+    "GoldbachCircleToolkit.GoldbachBound.pairCountZ_eq_prod_sub_two_of_coprime",
+    "GoldbachCircleToolkit.GoldbachBound.sum_mul_pairCountZ_le"
+  ],
+  "references": [
+    "lean/Examples/GoldbachBoundDemo.lean",
+    "docs/attribution.d/GoldbachBound.md"
+  ]
+}

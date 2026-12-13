@@ -1,0 +1,20 @@
+{
+  "id": "PeriodicIntervalDiscrepancyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "任意自然数周期标记在平移半开区间中的精确整周期计数与最优一致误差界，含达到等号的例子。",
+  "path": "lean/GoldbachCircleToolkit/PeriodicIntervalDiscrepancyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PeriodicInterval.countOn",
+    "GoldbachCircleToolkit.PeriodicInterval.countOn_periods",
+    "GoldbachCircleToolkit.PeriodicInterval.sharp_interval_discrepancy"
+  ],
+  "references": [
+    "docs/attribution.d/PeriodicIntervalDiscrepancyKit.md",
+    "lean/Examples/PeriodicIntervalDiscrepancyKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.PeriodicIntervalDiscrepancyKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

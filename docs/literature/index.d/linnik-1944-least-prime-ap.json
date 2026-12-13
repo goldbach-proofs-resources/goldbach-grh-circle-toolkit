@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "linnik-1944-least-prime-ap",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the least prime in an arithmetic progression. I: The basic theorem",
+  "title_alt": [
+    "林尼克（1944）等差数列中的最小素数 I：基本定理（含配套 Part II Deuring-Heilbronn 排斥现象）"
+  ],
+  "authors": [
+    "Yuri V. Linnik"
+  ],
+  "year": 1944,
+  "language": "en",
+  "venue": "Matematicheskii Sbornik (N.S.) 15(57), No. 2 (1944), 139-178 (companion Part II: The Deuring-Heilbronn phenomenon, ibid. 347-368)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "0063.03584",
+    "mr": "0012111",
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "DirichletLRealNonvanishingKit",
+      "DirichletLRightHalfPlaneKit",
+      "ZetaZeroDensityKit"
+    ]
+  },
+  "one_line_takeaway": "林尼克定理奠基论文：首次无条件且常数有效地证明等差数列最小素数满足 p(q, a) <= c q^L，靠「无对数零点密度（Part I）+ Deuring-Heilbronn 异常零点排斥（Part II）」双支柱彻底绕开 Siegel 零点的非有效性陷阱。",
+  "key_results": [
+    "Linnik's theorem: there exist EFFECTIVE absolute constants c > 0 and L > 0 such that for every modulus q >= 1 and every residue class (a, q) = 1, the least prime p == a (mod q) satisfies p(q, a) <= c q^L.",
+    "Pillar 1 (Part I, log-free zero density near sigma = 1): bounds the number of zeros of all Dirichlet L(s, chi) mod q in [1 - lambda/log q, 1] x [-T, T] by O(exp(c_1 lambda)) without any logarithmic blow-up factor.",
+    "Pillar 2 (companion Part II, Deuring-Heilbronn phenomenon): if an exceptional real Siegel zero beta_1 = 1 - eta/log q exists, all other zeros rho = beta + i gamma of all L(s, chi) mod q are repelled from sigma = 1 by 1 - beta >> log(1/eta) / log(q(|gamma|+2)), making c and L strictly effective (unlike Siegel-Walfisz)."
+  ],
+  "digest_path": "docs/literature/digests/linnik-1944-least-prime-ap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (Zbl 0063.03584 + MR0012111 + Iwaniec-Kowalski Ch. 18 cross-check + verify_batch_6a.py exhaustive p(q,a) scan on 3<=q<=50 & Linnik exponent ladder)",
+    "summary": "解析数论中完全有效化处理 Siegel 零点的典范里程碑：无对数零点密度与 Deuring-Heilbronn 排斥双支柱机制经后世 Turán 幂和法、Gallagher、Heath-Brown 与 Xylouris 多次独立重证并把指数 L 一路压低至 5；注意事项为 1944 原文未给出具体数值 L，且 Part I 须与同卷 Part II 联用方闭合。",
+    "caveats": [
+      "常数有效但原文未计算具体数值 L：与 Siegel-Walfisz 根本不同，Linnik 定理的全部常数 (c, L) 原则上完全有效（constants_effective: true），因为潜在 Siegel 零点越大、Deuring-Heilbronn 排斥反而越强；但 1944 原文未给出显式数值 L（后续经 Pan 1957 5448 -> Chen 1965 777 -> Jutila 1977 80 -> Heath-Brown 1992 5.5 -> Xylouris 2009 5.18 -> Xylouris 2011 L <= 5；GRH 下为 L = 2 + eps）。",
+      "Part I 与 Part II 不可分割：Part I（pp. 139-178）建立无对数零点密度与主体框架，但在存在 Siegel 零点时必须调用同卷 Part II（pp. 347-368, The Deuring-Heilbronn phenomenon）方可完成无条件闭合。",
+      "与现代简化证法的衔接：Linnik 1944 原证明极为繁复，现代学习与 Lean 形式化通常采用 Gallagher (1970) 筛法+大筛简证或 Iwaniec-Kowalski Ch. 18 的现代呈现。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0063.03584",
+        "notes": "zbMATH 书目记录（Zbl 0063.03584，Mat. Sb. (N.S.) 15(57):2 (1944), 139-178）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://mathscinet.ams.org/mathscinet-getitem?mr=0012111",
+        "notes": "MathSciNet 书目记录（MR0012111）。"
+      }
+    ],
+    "copyright_note": "Matematicheskii Sbornik 1944 历史期刊文献（Zbl 0063.03584, MR0012111）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、核查记录与官方书目指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1944-published",
+    "versions": [
+      {
+        "version": "1944-published",
+        "date": "1944",
+        "note": "Mat. Sb. (N.S.) 15(57), No. 2 (1944), 139-178 (paired with Part II, ibid. 347-368)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

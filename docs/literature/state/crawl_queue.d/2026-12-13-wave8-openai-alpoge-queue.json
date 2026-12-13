@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-13-wave8-openai-alpoge-queue",
+  "created_at_utc": "2026-12-12T18:55:00Z",
+  "notes": "Wave 8 curated expansion of 15 Goldbach-relevant works from OpenAI (openai/math@0a7d702ba75d, 13 Lean-formalized analytic-NT/parity/sieve/additive-combinatorics families + Family 011 weighted dilation graphs on shifted primes) and Levent Alpoge (Dec 7, 2026 41-statement Lean archive announcement). Per user instruction, manual pen-and-paper re-derivation and Python math scripts were skipped; entries record verified metadata, Lean Comparator declarations/scope, and honest caveats.",
+  "candidates": [
+    {
+      "id": "openai-2026-quasi-rh-seven-eighths",
+      "track": "frontier",
+      "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-landau-siegel-zeros-exclusion",
+      "track": "frontier",
+      "title": "Uniform exclusion of Landau-Siegel zeros",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-ordinary-two-point-chowla-elliott",
+      "track": "frontier",
+      "title": "Ordinary two-point correlations of multiplicative functions",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-weighted-dilation-shifted-primes",
+      "track": "frontier",
+      "title": "Weighted dilation graphs, smooth shifted primes and totient fibers",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-joint-dickman-consecutive",
+      "track": "frontier",
+      "title": "The joint Dickman law for consecutive integers",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-ostmann-inverse-goldbach",
+      "track": "frontier",
+      "title": "The additive indecomposability of the primes",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-squarefree-quartics-power-free",
+      "track": "frontier",
+      "title": "Squarefree values of quartics and power-free values of polynomials",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-jacobsthal-quadratic-bound",
+      "track": "frontier",
+      "title": "A quadratic bound for Jacobsthal's function",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-patterson-cubic-gauss-sums",
+      "track": "frontier",
+      "title": "An unconditional first moment for cubic Gauss sums",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-totient-count-asymptotic",
+      "track": "frontier",
+      "title": "An asymptotic formula for the number of totients",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-large-prime-gaps-density",
+      "track": "frontier",
+      "title": "Positive lower density of large prime gaps",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-gaussian-moat-bounded-walks",
+      "track": "frontier",
+      "title": "Bounded-Step Walks on Gaussian Primes",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-erdos-reciprocal-quasipoly-ap",
+      "track": "frontier",
+      "title": "Quasipolynomial Bounds for Arithmetic Progressions",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "openai-2026-square-difference-prime-polynomials",
+      "track": "frontier",
+      "title": "Power savings for intersective polynomial differences and prime arguments (Square-difference-free sets & prime polynomial differences)",
+      "authors": ["OpenAI"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    },
+    {
+      "id": "alpoge-2026-41-lean-statements-announcement",
+      "track": "frontier",
+      "title": "Statements Only: 41 Lean 4 Formal Statements (ERH, Artin, Dedekind, abc, Vojta, Bombieri-Lang, Class Groups, Erdos-Szemeredi)",
+      "authors": ["Levent Alpoge", "Anthropic Claude"],
+      "year": 2026,
+      "identifiers": {},
+      "status": "processed"
+    }
+  ]
+}

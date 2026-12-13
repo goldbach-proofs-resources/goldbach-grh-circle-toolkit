@@ -1,0 +1,25 @@
+{
+  "id": "CoveringSystemKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "覆盖系统（有限个同余类 a i mod m i 覆盖全体整数）的初等周期性、计数与密度工具：覆盖条件以 lcm m 为周期、完整周期内剩余类计数、并集界给出 1 <= sum i, 1 / m i、以及 range 分解双射与未覆盖计数沿 Q = p^e * Q' 的分解。",
+  "path": "lean/GoldbachCircleToolkit/CoveringSystemKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CoveringSystem.dvd_lcm_univ",
+    "GoldbachCircleToolkit.CoveringSystem.lcm_univ_pos",
+    "GoldbachCircleToolkit.CoveringSystem.dvd_sub_emod",
+    "GoldbachCircleToolkit.CoveringSystem.covering_periodic",
+    "GoldbachCircleToolkit.CoveringSystem.card_class",
+    "GoldbachCircleToolkit.CoveringSystem.sum_range_mul_bij",
+    "GoldbachCircleToolkit.CoveringSystem.density_ge_one",
+    "GoldbachCircleToolkit.CoveringSystem.counting_decomp"
+  ],
+  "references": [
+    "docs/attribution.d/CoveringSystemKit.md",
+    "lean/Examples/CoveringSystemKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.CoveringSystemKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

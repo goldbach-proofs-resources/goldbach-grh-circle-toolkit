@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "nathanson-1996-additive-classical-bases",
+  "track": "classic",
+  "resource_type": "monograph",
+  "title": "Additive Number Theory: The Classical Bases",
+  "title_alt": [
+    "加性数论：经典基（Springer GTM 164，含 Schnirelmann、Vinogradov 三素数与陈景润 1+2 完整自包含证明）"
+  ],
+  "authors": [
+    "Melvyn B. Nathanson"
+  ],
+  "year": 1996,
+  "language": "en",
+  "venue": "Graduate Texts in Mathematics 164, Springer-Verlag New York (xiv + 342 pp.)",
+  "identifiers": {
+    "doi": "10.1007/978-1-4757-3845-2",
+    "arxiv_base": null,
+    "zbl": "0859.11002",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": "978-0-387-94656-6",
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "goldbach-ternary",
+      "circle-method",
+      "sieve-theory"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "weyl-hua-differencing",
+      "vaughan-identity",
+      "selberg-sieve",
+      "linear-sieve",
+      "chen-switching"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "WeylDifferencingHuaKit",
+      "SelbergSieveKit",
+      "PrescribedResiduePacketsAC",
+      "FareySobolevKit"
+    ]
+  },
+  "one_line_takeaway": "加性数论最自包含的研究生教材（342 页）：从 Waring/Hua 引理（Ch.1-6）与 Schnirelmann 密度（Ch.7），一直讲到 Vaughan 恒等式证 Vinogradov 三素数定理（Ch.8）及线性筛证陈景润 2N = p + P_2（Ch.9-10）。",
+  "key_results": [
+    "Ch. 1-6: Complete proofs of Lagrange's four-square theorem, Cauchy's polygonal number theorem, Hilbert-Waring theorem via elementary/analytic methods, Weyl's inequality, and Hua's lemma (mapping to WeylDifferencingHuaKit and FareySobolevKit).",
+    "Ch. 7-8: Schnirelmann density, Mann's theorem, Schnirelmann's theorem on sums of boundedly many primes, and a self-contained circle-method proof of Vinogradov's three-primes theorem via Vaughan's identity and Siegel-Walfisz with explicit ternary singular series S_3(n) > 1 for odd n (mapping to PrescribedResiduePacketsAC).",
+    "Ch. 9-10: Selberg's upper-bound sieve, Rosser-Iwaniec/Jurkat-Richert linear sieve, Bombieri-Vinogradov input, and a complete textbook proof of Chen's theorem 2N = p + P_2 via switching (mapping to SelbergSieveKit)."
+  ],
+  "digest_path": "docs/literature/digests/nathanson-1996-additive-classical-bases.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + zbMATH Zbl 0859.11002 + ISBN 978-0-387-94656-6 / Springer DOI 10.1007/978-1-4757-3845-2 + Python verification of Ch. 8 ternary singular series S_3(n) with tail bound and Ch. 10 Chen p+P_2 counts)",
+    "summary": "唯一在一本研究生教科书中同时完整自包含讲授 Waring-Hua、Schnirelmann、Vinogradov 三素数与陈景润定理的权威专著，我们已用 Python 独立验证 Ch. 8 三素数奇异级数 S_3(n)（含截断尾界）在奇数 7,9,15,105 处严格 > 1、偶数恒为 0，以及 Ch. 10 陈氏表法在 [4, 2000] 零例外；注意事项为 Ch. 8/10 依赖非有效 Siegel-Walfisz 与 Bombieri-Vinogradov，且属 Springer 版权专著严守零镜像红线。",
+    "caveats": [
+      "非有效渐近阈值：Ch. 8 Vinogradov 三素数定理与 Ch. 10 陈景润定理分别以 Siegel-Walfisz 与 Bombieri-Vinogradov 为黑盒输入，故充分大阈值 N_0 非有效（constants_effective: false）；显式无条件全区间版请转接 Helfgott (2013)、Yamada (2015) 或 Bordignon-Johnston-Starichkova (2022/2025)。",
+      "与陈氏常数纪录的区分：Ch. 10 为教学清晰采用简化权值参数，不追求 Chen/Wu 的最优下界常数 C_x；如需最新显式下界系数（如 0.899）应查阅 Wu (2004)。",
+      "版权红线声明：Springer-Verlag GTM 164 版权专著（ISBN 978-0-387-94656-6，DOI 10.1007/978-1-4757-3845-2）；本仓仅收录严格非营利、MIT/Apache-2.0 兼容的独立章节导航与官方书目指针，绝不镜像原文 PDF 或链接盗版站点。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/978-1-4757-3845-2",
+        "notes": "Springer-Verlag GTM 164 官方 DOI（ISBN 978-0-387-94656-6）。"
+      },
+      {
+        "kind": "publisher_catalog",
+        "url": "https://zbmath.org/0859.11002",
+        "notes": "zbMATH 权威书目索引（Zbl 0859.11002）。"
+      }
+    ],
+    "copyright_note": "Springer-Verlag 版权专著（GTM 164，1996，ISBN 978-0-387-94656-6）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的章节导航、核查记录与官方书目指针，绝不镜像原文或链接盗版站点。"
+  },
+  "lifecycle": {
+    "latest_version": "1996-published",
+    "versions": [
+      {
+        "version": "1996-published",
+        "date": "1996",
+        "note": "Graduate Texts in Mathematics 164, Springer-Verlag New York (xiv + 342 pp.)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

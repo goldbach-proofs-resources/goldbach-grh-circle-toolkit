@@ -1,0 +1,25 @@
+{
+  "id": "PairSieve",
+  "kind": "lean",
+  "stage": "sieve",
+  "summary": "The two dimensional Selberg sieve for counting pairs of simultaneous integers: the pair Möbius weights, the explicit main term prod over p dividing M of (1 - 2/p), the upper and lower bounds for the sifted sum with the divisor count squared as the error term, and the elementary CRT count of solutions of u + v = n in reduced residue classes.",
+  "path": "lean/GoldbachCircleToolkit/PairSieve.lean",
+  "import": "GoldbachCircleToolkit.PairSieve",
+  "imports": [
+    "GoldbachCircleToolkit.SelbergSieveKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PairSieve.pair_siftedSum_eq_main_add_error",
+    "GoldbachCircleToolkit.PairSieve.abs_pairError_le",
+    "GoldbachCircleToolkit.PairSieve.pair_sift_bound",
+    "GoldbachCircleToolkit.PairSieve.pair_sift_lower",
+    "GoldbachCircleToolkit.PairSieve.coprime_of_gcd_dvd",
+    "GoldbachCircleToolkit.PairSieve.card_pair_count_eq_zero_of_not_coprime",
+    "GoldbachCircleToolkit.PairSieve.card_pair_count_le_real",
+    "GoldbachCircleToolkit.PairSieve.card_pair_count_ge_real"
+  ],
+  "references": [
+    "lean/Examples/PairSieveDemo.lean",
+    "docs/attribution.d/PairSieve.md"
+  ]
+}

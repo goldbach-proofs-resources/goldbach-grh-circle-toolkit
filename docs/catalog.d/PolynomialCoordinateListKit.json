@@ -1,0 +1,17 @@
+{
+  "id": "PolynomialCoordinateListKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Cover the zeros of a multivariate polynomial over an integral domain by coordinate lists depending only on later coordinates. A single support monomial controls all widths, giving a Schwartz–Zippel type bound by projection sizes on arbitrary finite samples.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialCoordinateListKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialCoordinateList.exists_support_lists",
+    "GoldbachCircleToolkit.PolynomialCoordinateList.card_le_sum_projections"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialCoordinateListKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/PolynomialCoordinateListKitDemo.lean",
+    "docs/attribution.d/PolynomialCoordinateListKit.md"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "guo-li-luo-shen-yan-2026-explicit-1-plus-1-70",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "An explicit threshold for (1+1.70) in Goldbach's problem and a bound for all even integers",
+  "title_alt": [
+    "哥德巴赫问题中 (1+1.70) 的显式阈值与全体偶数一致界"
+  ],
+  "authors": [
+    "Zihao Guo",
+    "Nero Ziyu Li",
+    "Zhengwang Luo",
+    "Zihao Shen",
+    "Ziang Yan"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.04463v1 (2026-12-02)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.04463",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "parity-barrier"
+    ],
+    "methods": [
+      "weighted-sieve",
+      "linear-sieve",
+      "chen-switching",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B02-chebyshev-product-log",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "BuchstabLevelKit",
+      "SelbergSieveKit",
+      "Red2SwitchingAndAnalyticToolsKit"
+    ]
+  },
+  "one_line_takeaway": "将 Li–Liu 形式 (1+α)（N=p+rq, r≤q^(α-1)）的无条件渐近指数压低至 1.699998 并给出首个显式阈值 N₀ = E₇(14000)；同时结合全局 Chen 定理证明所有偶数 N ≥ 4 一致满足 (1+1.9996)。",
+  "key_results": [
+    "Lowers the unconditional asymptotic exponent in the Li-Liu (1+alpha) Goldbach-Chen formulation (N = p + r*q with r = 1 or prime and r <= q^(alpha - 1)) from 1.9 (arXiv:2606.05224) to 1.699998 (forcing r <= (N-p)^0.411764).",
+    "Gives the first explicit threshold N_0 = E_7(14000) for a specified exponent alpha < 2 (namely alpha = 1.699998 < 1.70).",
+    "Building on the global Chen theorem, proves that every even integer N >= 4 satisfies (1 + 1.9996) uniformly (an explicit uniform exponent strictly below 2 for all even N >= 4)."
+  ],
+  "digest_path": "docs/literature/digests/guo-li-luo-shen-yan-2026-explicit-1-plus-1-70.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-09",
+    "auditor": "ClaydenPyridine-antigravity (arXiv:2612.04463v1 Atom API metadata + abstract audit + exact exponent arithmetic check)",
+    "summary": "核验了 arXiv:2612.04463v1（2026-12-02）官方元数据与摘要，并复算了 1+1.699998 与 1+1.9996 对应的半素数因子幂次转换 (α-1)/α ≈ 0.411764 与 0.499900。属未评审预印本，依赖全局 Chen 定理及显式大数阈值 E₇(14000)，仍位于奇偶屏障 B01/B04 之上。",
+    "caveats": [
+      "2026-12-02 提交的未同行评审预印本（v1），本次仅基于官方 arXiv 元数据与摘要核验，未逐页复核其显式加权筛误差常数与 N₀ = E₇(14000) 推导细节。",
+      "全体偶数一致界 1+1.9996 依赖于外部引用的全局 Chen 定理（摘要中记为 \\cite{lishen}），引用时须连同其依赖链一并核查。",
+      "虽将 α 从 1.9 显著压缩至 1.699998 并实现显式化，但 α > 1 仍无法跨越筛选奇偶屏障 B01/B04 到达二元哥猜 (1+1)。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.04463.pdf",
+        "notes": "arXiv 官方 PDF（v1，2026-12-02）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.04463",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓不镜像原文 PDF/TeX，仅保存官方书目索引与独立纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.04463v1",
+    "versions": [
+      {
+        "version": "arXiv:2612.04463v1",
+        "date": "2026-12-02",
+        "note": "Initial preprint"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-09",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-09"
+  }
+}

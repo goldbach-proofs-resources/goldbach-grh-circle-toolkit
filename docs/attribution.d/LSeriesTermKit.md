@@ -115,8 +115,9 @@ on `main` about the abscissa of absolute convergence, and nothing about `LSeries
 
 ## How often upstream re-proves these
 
-`python locate_upstream.py …` on `lean/Conjectures` at `1e0dc60e`, files defining the name
-outside `Cuts/` and the `Refuted*` files: `LSeries_two_re_ge_one` 39,
+A read-only scan of `lean/Conjectures` at `1e0dc60e` for declaration lines `theorem NAME` at
+the start of a line (indentation allowed), outside `Cuts/` and the `Refuted*` files:
+`LSeries_two_re_ge_one` 39,
 `LSeries_zeta_complex_summable` 39, `term_norm_vertical` 31, `term_continuous_vertical` 30,
 `continuous_LSeries_vertical` 17, `norm_LSeries_term_le_of_re_le_re` 8.  The scan matches names;
 it is a guide to what recurs, not evidence of correctness.  I compared the proofs in the copies

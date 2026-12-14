@@ -1,0 +1,24 @@
+{
+  "id": "CoprimeApCountKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Concrete arithmetic-progression and coprime predicate hit q P a n = (n % q = a and n.Coprime P) with its counting function apCount, the P-periodicity of hit under q | P, the single-period additivity and multi-period linearisation of apCount (the concrete instance of the generic periodic-predicate count of ResidueClassCountKit), and the bridges of apCount to the filtered finset range n and to the real-endpoint interval Icc 1 floor t. Pure elementary number theory; imports Mathlib only.",
+  "path": "lean/GoldbachCircleToolkit/CoprimeApCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CoprimeApCount.hit",
+    "GoldbachCircleToolkit.CoprimeApCount.apCount",
+    "GoldbachCircleToolkit.CoprimeApCount.hit_periodic",
+    "GoldbachCircleToolkit.CoprimeApCount.apCount_periodic",
+    "GoldbachCircleToolkit.CoprimeApCount.apCount_cycles",
+    "GoldbachCircleToolkit.CoprimeApCount.apCount_eq_card_filter_range",
+    "GoldbachCircleToolkit.CoprimeApCount.apCount_eq_card_Icc"
+  ],
+  "import": "GoldbachCircleToolkit.CoprimeApCountKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/CoprimeApCountKitDemo.lean",
+    "docs/attribution.d/CoprimeApCountKit.md"
+  ]
+}

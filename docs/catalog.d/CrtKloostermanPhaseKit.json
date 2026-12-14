@@ -1,0 +1,24 @@
+{
+  "id": "CrtKloostermanPhaseKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Exact CRT phase splitting into pairs of Kloosterman-fraction phases over NormalisedExpKit, plus short-interval hit uniqueness for simultaneous invertible linear congruences modulo coprime moduli.",
+  "path": "lean/GoldbachCircleToolkit/CrtKloostermanPhaseKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CrtKloostermanPhase.crt_phase_split_int",
+    "GoldbachCircleToolkit.CrtKloostermanPhase.crt_phase_split_rat",
+    "GoldbachCircleToolkit.CrtKloostermanPhase.crt_kloosterman_phase_split_rat",
+    "GoldbachCircleToolkit.CrtKloostermanPhase.e_crt_phase_split",
+    "GoldbachCircleToolkit.CrtKloostermanPhase.e_crt_kloosterman_phase_split",
+    "GoldbachCircleToolkit.CrtKloostermanPhase.crt_unique_hit_in_short_interval"
+  ],
+  "import": "GoldbachCircleToolkit.CrtKloostermanPhaseKit",
+  "imports": [
+    "GoldbachCircleToolkit.NormalisedExpKit",
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/CrtKloostermanPhaseKitDemo.lean",
+    "docs/attribution.d/CrtKloostermanPhaseKit.md"
+  ]
+}

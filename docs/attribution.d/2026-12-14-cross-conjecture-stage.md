@@ -1,6 +1,6 @@
 # 归属：2026-12-14 跨猜想阶段审计
 
-- 组件：[阶段报告](../audits/2026-12-14-cross-conjecture-stage.md)、[证据包](../audits/2026-12-14-cross-conjecture-stage-evidence.json)。
+- 组件：[阶段报告](../audits/goldbach-proofs/2026-12-14-cross-conjecture-stage.md)、[证据包](../audits/goldbach-proofs/2026-12-14-cross-conjecture-stage-evidence.json)。
 - 性质：由 Codex 与并行子代理辅助完成的公开源码阅读、命题量词与实际调用链审计，以及报告中明确标出的数学推导。没有复制或改编 Lean 源代码，没有新增可导入的证明模块。
 - 主要来源：`CGandGameEngineLearner/goldbach-proofs` 固定提交 `c8b17f62498809b6253d0336401b942360b878d3`，以及报告所链的固定研究参考文件、合并提交与公开 PR 头。源码定理属于其原作者和贡献者，本报告不主张这些证明的原创归属。
 - 手稿归属：`OurGoldbachProofs/anon-manuscript@75590405a91ea48d3ace18177d47649ecce30220`；`OurGoldbachProofs/abelian-surface-uniform-torsion@06b888500756a25e94f4f8ad4b43a9bbd278800c`。手稿仅用作来源与假设范围对照，不声称已获同行评议。

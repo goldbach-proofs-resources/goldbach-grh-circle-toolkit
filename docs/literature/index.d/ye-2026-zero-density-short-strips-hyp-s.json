@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "ye-2026-zero-density-short-strips-hyp-s",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Zero density in short strips and short-interval bounds toward Hypothesis S",
+  "title_alt": [
+    "短竖直带零点密度估计与面向 Iwaniec-Luo-Sarnak 假设 S 的短区间素数指数和界"
+  ],
+  "authors": [
+    "Yangbo Ye"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2610.15989v2 (preprint, 2026-10-14; formatted for Journal of Number Theory)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2610.15989",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "LargeValuesRankinSieveKit",
+      "OscillatoryIntegralSmoothingKit",
+      "PlancherelMellinPrimeKit"
+    ]
+  },
+  "one_line_takeaway": "将 Guth-Maynard 大值估计与 Maynard-Pratt Type II 论证据本地化到短竖直带，无条件改进 zeta 短带零点密度至 T^(15a(1-sigma)/(3+5sigma)+eps)（7/10<=sigma<=4/5），并结合未评审准 RH（Re s > 7/8）给出面向 ILS 假设 S 的短区间素数指数和幂次节省。",
+  "key_results": [
+    "Theorem 1.1 & Theorem 1.2 (Unconditional): Adapts Guth-Maynard (2024/2026) and Maynard-Pratt (2024) to short strips [T, T+T^a], proving N_zeta(sigma; T, T+T^a) << T^(15a(1-sigma)/(3+5sigma)+eps) for 2/3 <= a <= 1 and 7/10 <= sigma <= 4/5 (strictly beating Ye-Zhang 2013 on (7/10, 4/5); at sigma=3/4 reduces 3a/5 to 5a/9; at a=1 recovers Guth-Maynard's 30/13 at sigma=7/10).",
+    "Theorem 1.3 & Corollary 1.1 (Conditional on unrefereed Quasi-RH Re s > 7/8): For smoothed sums S_zeta(m*alpha, beta; K, K^delta) with phase exp(2*pi*i*m*alpha*n^beta), proves strict power saving whenever 0 < beta < 13/20 and max{17/30, 1-beta} < delta < 1; at beta=1/2, delta=3/5 gives K^(15/26+eps) uniformly for 1 <= m <= K^(1/10) (saving omega = 3/130).",
+    "Theorems 1.4 & 1.5 (Unconditional, without Ramanujan or Quasi-RH): Proves short-interval power savings for self-dual GL(2) twists (min threshold d_2(1/2) = 3/4) and self-dual GL(3) Maass forms (min threshold d_3(1/3) = 5/6) with explicit uniform frequency factor m^(1/2)."
+  ],
+  "digest_path": "docs/literature/digests/ye-2026-zero-density-short-strips-hyp-s.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + arXiv:2610.15989v2 full-text HTML §§1-6 + verify_batch_11b.py §3)",
+    "summary": "已逐节精读 arXiv:2610.15989v2 全文 HTML 并在 verify_batch_11b.py §3 以精确有理数核验了式 (2.15) 恒等式、Theorem 1.2 四段连续性、Q(x) 与 Table 1-3 全部行以及 Liu 三次方程根 theta_L = 0.874957...；重大审计警示：(1) Theorem 1.3 与 Corollary 1.1 实质依赖未评审的 OpenAI 准 RH（Re s > 7/8），而 Theorems 1.1/1.2/1.4/1.5 独立于准 RH；(2) 本文 Hypothesis S 系 Iwaniec-Luo-Sarnak (2000) 素数指数和假设，切勿与 Li-Liu (2026) 二元哥猜谱算子假设 S 混淆；(3) 原文文末声明使用了 GPT-6 Astra 辅助证明策略与计算。",
+    "caveats": [
+      "Theorem 1.3 与 Corollary 1.1 强依赖未同行评审的 OpenAI 准黎曼猜想（Re s > 7/8，见 openai-2026-quasi-rh-seven-eighths；§4 亦引用 B. Liu arXiv:2610.12234v2 的 0.874957...）；若不采纳准 RH 零点自由半平面，则 max_{1/2<=s<=1}{s + x B(s)} >= 1，Theorem 1.3 的 17/30 门槛立即失效（但 Theorems 1.1, 1.2, 1.4, 1.5 完全不依赖准 RH）。",
+      "同名概念排雷：本文标题中的 'Hypothesis S' 指 Iwaniec-Luo-Sarnak (2000, Eq. 1.62) 关于 sum_{p<=X, p=b(c)} e(2 sqrt(p)/c) << X^(1/2+eps) 的素数平方根相位假设，与本仓收录的 li-liu-2026-conditional-goldbach-spectral 中的哥猜谱算子零点假设 S 完全不是同一命题，引用时严禁混为一谈。",
+      "生成式 AI 参与声明：原文文末明确披露在证明策略、计算、文献检索与排版阶段使用了 OpenAI GPT-6 Astra（虽由作者审校担责，但属未评审预印本，全证需独立同行复核），且全篇隐含常数均非有效。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2610.15989",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2610.15989v2）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2610.15989.pdf",
+        "notes": "arXiv 官方开放 PDF（arXiv:2610.15989v2，2026-10-14）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2610.15989v2）；本仓仅保存独立撰写的核查摘要、验算脚本与官方指针，不镜像原文 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2610.15989v2",
+    "versions": [
+      {
+        "version": "arXiv:2610.15989v1",
+        "date": "2026-10-11",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "arXiv:2610.15989v2",
+        "date": "2026-10-14",
+        "note": "Revised arXiv preprint incorporating Liu boundary & frequency uniformity (full HTML audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

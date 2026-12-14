@@ -20,7 +20,7 @@ Theorems at the upstream scale `2 * q` with `1 ≤ q`: `log_tail_step`, `log_tai
 `weighted_log_tail_Ico_le`, `log_tail_Ioc_le`, `weighted_log_tail_Ioc_le`, which need no
 ordering of the end points.
 
-Attribution.  Adapted from the repository goldbach-proofs (CGandGameEngineLearner), commit
+Attribution.  Adapted from the repository goldbach-proofs (CGAndGameEngineLearner), commit
 `1e0dc60e`, Apache-2.0: file `lean/Conjectures/Goldbach/GrhProgressionError.lean`, lines
 2490 to 2588, where `log_tail_step` (there private), `log_tail_Icc_le` and
 `weighted_log_tail_Icc_le` carry the statements and proofs adapted here.  That file carries no

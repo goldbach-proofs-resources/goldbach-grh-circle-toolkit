@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "jutila-1977-zero-density-l-functions",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Zero-density estimates for L-functions",
+  "title_alt": [
+    "尤蒂拉（1977）L-函数的零点密度估计（首次在 σ ≥ 11/14 确立密度猜想 N(σ, T) ≪ T^{(2+ε)(1-σ)}）"
+  ],
+  "authors": [
+    "Matti Jutila"
+  ],
+  "year": 1977,
+  "language": "en",
+  "venue": "Acta Arithmetica 32 (1977), no. 1, 55–62",
+  "identifiers": {
+    "doi": "10.4064/aa-32-1-55-62",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W343820166",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "large-sieve",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "LargeValuesRankinSieveKit",
+      "ZetaHadamardClosureKit"
+    ]
+  },
+  "one_line_takeaway": "近 σ=1 零点密度理论的经典里程碑：借 Halász–Montgomery 大值法与高次幂 Dirichlet 多项式估计无条件将密度猜想 N(σ, T) << T^{(2+ε)(1-σ)} 的成立区间推进至 σ >= 11/14（在 [11/14, 5/6) 上严格击败 Huxley 3/(3σ-1)，与 Guth–Maynard 2024 在不同 σ 区间精确互补）。",
+  "key_results": [
+    "Proves unconditionally the Density Hypothesis N(sigma, T) << T^{(2 + eps)(1 - sigma)} for the Riemann zeta function throughout the range sigma >= 11/14 (= 0.785714...), improving Montgomery (9/10), Huxley (5/6 = 0.8333...), and 4/5 = 0.80 near sigma = 1.",
+    "Strictly beats Huxley's (1972) curve A_Huxley(sigma) = 3 / (3*sigma - 1) across the entire interval [11/14, 5/6) of exact width 1/21, delivering an exact saving of 42/19 - 2 = 4/19 (~0.2105) in the density exponent at sigma = 11/14.",
+    "Establishes parallel q-aspect / character-averaged zero-density estimates for Dirichlet L-functions via k-th power Halász-Montgomery large-value bounds, complementing Ingham (1940), Huxley (1972), and Guth-Maynard (2024, which improves the global peak on (7/10, 23/30) to 30/13 while Jutila holds exact 2 on [11/14, 1))."
+  ],
+  "digest_path": "docs/literature/digests/jutila-1977-zero-density-l-functions.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.4064/aa-32-1-55-62 / OpenAlex W343820166 + cross-check with ingham-1940, huxley-1972 & guth-maynard-2024 + verify_batch_11a.py §3 exact rational zero-density curves)",
+    "summary": "8 页短小精悍的零点密度经典，以高次幂 Halász–Montgomery 大值法将黎曼 ζ 函数的密度猜想推进至 σ >= 11/14 并给出 Dirichlet L-函数对应界；须注意：σ >= 11/14 远高于 3/4 峰值区（故不直接改善短区间素数定理的全局最坏指数，后者由 Guth–Maynard 2024 推进至 30/13）、常数含非显式 T^eps，且 11/14 已于 2000 年由 Bourgain 略微推进至 25/32（差 1/224）。",
+    "caveats": [
+      "临界带分段互补定位（不直接降低 3/4 全局最坏指数）：短区间素数定理与无条件例外集瓶颈由临界带中段 σ = 3/4 附近的全局峰值 A_max 控制（Ingham–Huxley 12/5 -> Guth–Maynard 30/13，改进窗口 (7/10, 23/30)）；本文的 σ >= 11/14（> 23/30）主攻近 1 区间，在 [11/14, 5/6) 上严格压倒 Huxley 3/(3σ-1)，但单独使用不能把短区间素数定理推过 7/12 或 17/30。",
+      "后续小幅超越：Bourgain (2000) 将黎曼 ζ 函数密度猜想的成立下界从 11/14 = 0.78571... 小幅推进至 25/32 = 0.78125（精确净推进 11/14 - 25/32 = 1/224 ~ 0.00446）；极靠近 σ -> 1 时 Vinogradov–Korobov 型零点密度进一步给出 o(1-σ) 指数。",
+      "非显式渐近常数与 ε 损失：原文结果含 T^eps 与非显式隐含常数（constants_effective: false），工程显式零点密度拼接需转向 `kadiri-lumley-ng-2018-explicit-zero-density`、`bellotti-2024-log-free-zero-density` 或 `chourasiya-simonic-2025-explicit-ingham`。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4064/aa-32-1-55-62",
+        "notes": "IMPAN Acta Arithmetica 官方 DOI（Acta Arith. 32 (1977), no. 1, 55–62）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W343820166",
+        "notes": "OpenAlex 权威书目索引（W343820166，2026-12 实时核验被引 76 次）。"
+      }
+    ],
+    "copyright_note": "1977 年 Acta Arithmetica (IMPAN) 期刊经典论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、纸笔核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1977-published",
+    "versions": [
+      {
+        "version": "1977-published",
+        "date": "1977",
+        "note": "Acta Arithmetica 32 (1977), no. 1, 55-62"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

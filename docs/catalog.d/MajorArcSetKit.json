@@ -1,0 +1,44 @@
+{
+  "id": "MajorArcSetKit",
+  "kind": "lean",
+  "stage": "major-arcs",
+  "summary": "The major arcs of the real line (neighbourhoods of reduced fractions with bounded denominator) are measurable, lie in the unit interval and have small Lebesgue measure: upstream's two arc sets, the same facts for the sets written out in full, and a measure bound for the block arcs.",
+  "path": "lean/GoldbachCircleToolkit/MajorArcSetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_biUnion_closedBall",
+    "GoldbachCircleToolkit.MajorArcSet.measure_biUnion_closedBall_le",
+    "GoldbachCircleToolkit.MajorArcSet.closedBall_eq_setOf",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_pred_closedBall",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_exists_closedBall",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_coprimeArcs",
+    "GoldbachCircleToolkit.MajorArcSet.blockArcs",
+    "GoldbachCircleToolkit.MajorArcSet.measurable_block_arcs",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_blockArcs",
+    "GoldbachCircleToolkit.MajorArcSet.blockArcs_eq_biUnion",
+    "GoldbachCircleToolkit.MajorArcSet.volume_blockArcs_le",
+    "GoldbachCircleToolkit.MajorArcSet.volume_blockArcs_le_of_le",
+    "GoldbachCircleToolkit.MajorArcSet.arcs",
+    "GoldbachCircleToolkit.MajorArcSet.arcs_subset_Icc",
+    "GoldbachCircleToolkit.MajorArcSet.arcs_eq_empty_of_lt_zero",
+    "GoldbachCircleToolkit.MajorArcSet.reducedNumerators",
+    "GoldbachCircleToolkit.MajorArcSet.arcInterval",
+    "GoldbachCircleToolkit.MajorArcSet.arcs_eq_inter_biUnion",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_arcs",
+    "GoldbachCircleToolkit.MajorArcSet.card_reducedNumerators_le",
+    "GoldbachCircleToolkit.MajorArcSet.volume_arcInterval",
+    "GoldbachCircleToolkit.MajorArcSet.volume_arcs_le_sum",
+    "GoldbachCircleToolkit.MajorArcSet.volume_arcs_le",
+    "GoldbachCircleToolkit.MajorArcSet.major_arc_measurable_and_vol",
+    "GoldbachCircleToolkit.MajorArcSet.measurableSet_arcs_setOf",
+    "GoldbachCircleToolkit.MajorArcSet.arcs_setOf_subset_Icc",
+    "GoldbachCircleToolkit.MajorArcSet.volume_arcs_setOf_le"
+  ],
+  "import": "GoldbachCircleToolkit.MajorArcSetKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/MajorArcSetKitDemo.lean",
+    "docs/attribution.d/MajorArcSetKit.md"
+  ]
+}

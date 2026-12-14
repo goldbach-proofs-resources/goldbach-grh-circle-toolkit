@@ -6,7 +6,7 @@
 (whitespace apart) from the upstream repository.  The unit-scale corollary `contour_error_le` is
 new.
 
-Source: the namespace `Goldbach` of two files of `CGandGameEngineLearner/goldbach-proofs` at commit
+Source: the namespace `Goldbach` of two files of `CGAndGameEngineLearner/goldbach-proofs` at commit
 `1e0dc60e`, each carrying an identical copy:
 
 * `lean/Conjectures/Goldbach/GrhProgressionError.lean`, lines 3326–3365;

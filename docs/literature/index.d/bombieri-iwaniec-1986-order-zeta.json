@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "bombieri-iwaniec-1986-order-zeta",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the order of ζ(1/2 + it)",
+  "title_alt": [
+    "邦比里–伊万涅茨（1986）论 ζ(1/2 + it) 的增长阶（创立 Bombieri–Iwaniec 方法与双大筛法，首次突破 Kolesnik 瓶颈至 t^{9/56+ε}）"
+  ],
+  "authors": [
+    "Enrico Bombieri",
+    "Henryk Iwaniec"
+  ],
+  "year": 1986,
+  "language": "en",
+  "venue": "Annali della Scuola Normale Superiore di Pisa - Classe di Scienze (4) 13 (1986), no. 3, 449–472",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2604327308",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "van-der-corput",
+      "large-sieve",
+      "weyl-hua-differencing"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "DIPoissonSummationKit",
+      "DIHybridLargeSieveKit",
+      "SparseFourierSpacingKit"
+    ]
+  },
+  "one_line_takeaway": "指数和估计的世纪范式革命：创立融合局部有理逼近、Poisson 求和、双大筛法与间距问题的 Bombieri–Iwaniec 方法，将临界线黎曼 ζ 函数亚凸界一举压破经典 van der Corput/Kolesnik 僵局至 ζ(1/2+it) << t^{9/56+ε}（直接开启 Watt、Huxley 32/205 与 Bourgain 13/84 现代纪元）。",
+  "key_results": [
+    "Proves unconditionally the subconvexity bound zeta(1/2 + it) <<_eps (|t| + 1)^{9/56 + eps} (9/56 = 0.160714...), breaking decisively below the Weyl 1/6 = 0.166667... barrier (margin 1/168) and the Kolesnik 35/216 / 139/858 (~0.1620) van der Corput exponent-pair ceiling.",
+    "Introduces the Bombieri-Iwaniec method for oscillatory exponential sums: dissecting the summation interval around rational approximations a/q to f''(n)/2, applying local Poisson summation (B-process), separating dual variables via the Double Large Sieve, and bounding the resulting First and Second Spacing Problems via SL(2, Z) Farey geometry.",
+    "Launches the entire modern subconvexity trajectory for mu(1/2): Watt (1989, 89/560) -> Huxley (1993, 89/570; 2005, 32/205) -> Bourgain (2017, 13/84 = 0.154762..., via decoupling inside the BI architecture), while remaining far from Lindelöf (0)."
+  ],
+  "digest_path": "docs/literature/digests/bombieri-iwaniec-1986-order-zeta.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (OpenAlex W2604327308 + companion mean-value paper Ann. SNS Pisa 13(3) 473-486 + verify_batch_11a.py §5 mu(1/2) ladder & proved 1D Double Large Sieve checks)",
+    "summary": "二十世纪指数和与亚凸估计的划时代奠基长文，其双大筛法与间距问题架构统治了近四十年临界线 ζ(1/2+it) 研究；须明确记录三大事项：9/56 已被沿用同框架的 Watt/Huxley (32/205)/Bourgain (13/84) 刷新、本文须与同卷紧随的姊妹篇（pp. 473–486）配对且后续经 Huxley–Watt (1988) 修正/简化部分技术引理、原文常数非显式且原刊无官方 DOI。",
+    "caveats": [
+      "后续同框架记录刷新（切勿颠倒历史顺序）：本文 9/56 = 0.160714... 打破了此前的 Weyl 1/6 与 Kolesnik 35/216、139/858，之后沿用 Bombieri–Iwaniec 框架的 Watt (1989, 89/560)、Huxley (1993, 89/570; 2005, 32/205 = 0.156098...) 以及 Bourgain (2017, 13/84 = 0.154762...) 依次进一步压低了指数（净再降 1/168）。",
+      "姊妹篇配套与技术引理修正：本文关键的五阶均值输入依赖同卷紧随发表的姊妹篇 Bombieri–Iwaniec (1986), Some mean-value theorems for exponential sums, Ann. SNS Pisa (4) 13 (1986), 473–486（OpenAlex W2294362590）；后续 Huxley & Watt (1988) 简化并修补了原证明中若干技术细节，现代研读与形式化建议对照 Huxley (1996) 专著 Area, Lattice Points, and Exponential Sums。",
+      "非显式常数与原刊无 DOI：亚凸界含非显式 t^eps 常数（constants_effective: false）；1986 年比萨高师纪要（Ann. SNS Pisa）该卷未分配 Crossref DOI（doi 诚实置 null，仅记录实时核验之 OpenAlex W2604327308）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2604327308",
+        "notes": "OpenAlex 权威书目索引（W2604327308，Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 13 (1986), no. 3, 449–472；2026-12 实时核验被引 144 次，无官方 DOI）。"
+      }
+    ],
+    "copyright_note": "1986 年 Annali della Scuola Normale Superiore di Pisa 期刊经典论文（Numdam 合作归档）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1986-published",
+    "versions": [
+      {
+        "version": "1986-published",
+        "date": "1986",
+        "note": "Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 13 (1986), no. 3, 449-472 (paired with companion pp. 473-486)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

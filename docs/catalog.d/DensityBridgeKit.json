@@ -1,0 +1,18 @@
+{
+  "id": "DensityBridgeKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Density-to-mass bridge on weighted finite sets: if S is a subset of W of density at least sigma and every element of S carries weight at least c * log X with c = 132301/100000, then the total weight over W is at least sigma * c * |W| * log X; also the coefficient-1 shape, and the arithmetic showing a 1e-5 target needs only density 1/132301 < 1/1000. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/DensityBridgeKit.lean",
+  "import": "GoldbachCircleToolkit.DensityBridgeKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.DensityBridge.hbig_of_density",
+    "GoldbachCircleToolkit.DensityBridge.hbig_of_density_log",
+    "GoldbachCircleToolkit.DensityBridge.density_needed"
+  ],
+  "references": [
+    "lean/Examples/DensityBridgeKitDemo.lean",
+    "docs/attribution.d/DensityBridgeKit.md"
+  ]
+}

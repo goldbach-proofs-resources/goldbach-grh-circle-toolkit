@@ -1,0 +1,26 @@
+{
+  "id": "TwoRootSelbergLocalKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact prime-modulus root count for determinant-N pairs of linear forms, monotone local Selberg factor replacement inequalities, and uniform Rankin-Markov lower bounds for truncated multiplicative Euler sums.",
+  "path": "lean/GoldbachCircleToolkit/TwoRootSelbergLocalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.two_linear_form_root_count",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.replace_one_factor_lower",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.odd_prime_two_root_local_ratio",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.iterate_local_replacements",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.powerset_prod_eq_prod_one_add",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.powerset_rankin_moment_eq_prod",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.euler_truncation_tail_markov",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.euler_truncation_lower_bound",
+    "GoldbachCircleToolkit.TwoRootSelbergLocal.euler_truncation_ratio_lower_bound"
+  ],
+  "import": "GoldbachCircleToolkit.TwoRootSelbergLocalKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/TwoRootSelbergLocalKitDemo.lean",
+    "docs/attribution.d/TwoRootSelbergLocalKit.md"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "LogWeightedTailKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Tail sums of the logarithmically weighted inverse square: for a scale x with 2 ≤ x and a starting index N with 1 ≤ N, the sum of log (x * (k + 2)) / (k + 1) ^ 2 over k in Icc N M, over Ico N M, over Ioc N M or over any finite set of indices at least N is at most 6 * log (x * (N + 1)) / (N + 1), the same at the upstream scale 2 * q with 1 ≤ q, and the weighted form in which every weight is at most K times the logarithm.",
+  "path": "lean/GoldbachCircleToolkit/LogWeightedTailKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_summand_nonneg",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_step_of_one_le",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_Icc_le_of_two_le",
+    "GoldbachCircleToolkit.LogWeightedTail.weighted_log_tail_Icc_le_of_two_le",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_le_of_subset_of_two_le",
+    "GoldbachCircleToolkit.LogWeightedTail.weighted_log_tail_le_of_subset_of_two_le",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_step",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_Icc_le",
+    "GoldbachCircleToolkit.LogWeightedTail.weighted_log_tail_Icc_le",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_Ico_le",
+    "GoldbachCircleToolkit.LogWeightedTail.weighted_log_tail_Ico_le",
+    "GoldbachCircleToolkit.LogWeightedTail.log_tail_Ioc_le",
+    "GoldbachCircleToolkit.LogWeightedTail.weighted_log_tail_Ioc_le"
+  ],
+  "import": "GoldbachCircleToolkit.LogWeightedTailKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/LogWeightedTailKitDemo.lean",
+    "docs/attribution.d/LogWeightedTailKit.md"
+  ]
+}

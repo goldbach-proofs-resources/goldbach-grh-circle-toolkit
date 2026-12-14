@@ -1,0 +1,20 @@
+{
+  "id": "ContourErrorKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Abstract contour-closing bounds along a filter: scaled_contour_error_le turns an eventual family of rectangle identities R i = L i + scale * (main - Z i) + H i with L, Z bounded and H tending to zero into a bound on the main term, vertical_contour_error_le applies it to the full vertical integral when the endpoint heights diverge, and contour_error_le is the unit-scale case",
+  "path": "lean/GoldbachCircleToolkit/ContourErrorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ContourError.scaled_contour_error_le",
+    "GoldbachCircleToolkit.ContourError.vertical_contour_error_le",
+    "GoldbachCircleToolkit.ContourError.contour_error_le"
+  ],
+  "import": "GoldbachCircleToolkit.ContourErrorKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/ContourErrorKitDemo.lean",
+    "docs/attribution.d/ContourErrorKit.md"
+  ]
+}

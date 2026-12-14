@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "bettin-chandee-2018-trilinear-kloosterman",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Trilinear forms with Kloosterman fractions",
+  "title_alt": [
+    "贝廷–钱迪（2018）含 Kloosterman 分式的三线性形式（全面超越 DFI 1997 及小 A 区间 Cauchy–Schwarz + Weil 界，当代色散与除数关联的核心外部解析引擎）"
+  ],
+  "authors": [
+    "Sandro Bettin",
+    "Vorrapan Chandee"
+  ],
+  "year": 2018,
+  "language": "en",
+  "venue": "Advances in Mathematics 328 (2018), 1234–1262",
+  "identifiers": {
+    "doi": "10.1016/j.aim.2018.01.026",
+    "arxiv_base": "1502.00769",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1633102314",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "sieve-theory",
+      "parity-barrier"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half",
+      "B05-pan-double-moebius-region-Q"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "CrtKloostermanPhaseKit",
+      "DIProposition3Kit"
+    ]
+  },
+  "one_line_takeaway": "当代色散法与除数关联分析的关键外部解析引擎：对含任意复权重的三线性 Kloosterman 分式和 sum_{a,m,n} alpha_m beta_n nu_a e(theta a m_bar / n) 证得幂次节省界，全面改进 Duke–Friedlander–Iwaniec (1997) 并在小 A 区间严格击穿 Cauchy–Schwarz + Weil 瓶颈（直接支撑当代色散、移位除数与 2026 前沿）。",
+  "key_results": [
+    "Establishes Theorem 1 for the trilinear Kloosterman-fraction sum B(M, N, A) = sum_{a~A} sum_{m~M} sum_{n~N, (m,n)=1} alpha_m * beta_n * nu_a * e(vartheta * a * m_bar / n) with arbitrary complex coefficients: B(M, N, A) <<_eps ||alpha||_2 * ||beta||_2 * ||nu||_2 * (1 + |vartheta|*A/(MN))^{1/2} * ((AMN)^{7/20 + eps} * (M + N)^{1/4} + (AMN)^{3/8 + eps} * (AM + AN)^{1/8}).",
+    "Strictly improves the landmark bilinear bound of Duke-Friedlander-Iwaniec (1997) across ALL A = X^alpha (M = N = X, alpha >= 0), even at the bilinear endpoint A = 1 where the saving reaches (MN)^{1/40} (exponent 19/20 vs DFI's 23/24, exact margin 1/120), and strictly beats Cauchy-Schwarz + Weil throughout the critical small-to-moderate A regime 0 <= alpha < 1/7.",
+    "Provides direct applications to determinant equations ad - bc = h, equidistribution of solutions to linear congruences, and moments of zeta(s), and serves as a primary external analytic input for modern dispersion / shifted-divisor papers (including `pascadi-2026-kloosterman-fractions` and Wave 11B `bai-2026-unconditional-forcing-goldbach` & `bai-2026-super-sqrt-parity-reweighting-iii`)."
+  ],
+  "digest_path": "docs/literature/digests/bettin-chandee-2018-trilinear-kloosterman.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.1016/j.aim.2018.01.026 / arXiv:1502.00769 / OpenAlex W1633102314 + cross-check with pascadi-2026-kloosterman-fractions + verify_batch_11a.py §10 Theorem 1 exact rational comparison & direct B(25,25,10) evaluation)",
+    "summary": "当代解析数论中被高频援引的 Kloosterman 分式三线性界标准黑箱，精确弥补了 DFI (1997) 与 Cauchy–Schwarz + Weil 在小 A 区域的致命盲区；经我们独立精确有理分析须牢记两大定量边界：第一，在平衡盒 M = N = X 下其严格优于 CS+Weil 的窗口为 0 <= alpha < 1/7（大 A 区间应切换回 CS+Weil），且高度非平衡盒 M << N 下可退化（推动了 pascadi-2026-kloosterman-fractions 的进一步改进）；第二，不可误以为仅凭此界即可解决二元哥猜增长移位壁垒（B13 / B05）。",
+    "caveats": [
+      "适用尺度窗口精确边界（小 A 强于 CS+Weil、大 A 切换及非平衡退化）：经精确有理核算，在平衡情形 M = N = X, A = X^alpha 下，Bettin–Chandee 对全部 alpha >= 0 均严格优于 DFI (1997)，且在 0 <= alpha < 1/7（包括双线性端点 A = 1）严格击败 Cauchy–Schwarz + Weil；但当 alpha >= 1/7 时 CS+Weil（对 (m,n) 施 Cauchy–Schwarz 再对 m 用 Weil）反而更优，且当 M << N 严重失衡且 A 较小时第一项 (AMN)^{7/20} N^{1/4} 可弱于平凡界（这也是 `pascadi-2026-kloosterman-fractions` 进一步突破非平衡分式和的直接动因）。",
+      "二元哥猜移植警示（B13-kloosterman-fractions-and-level-gt-half / B05-pan-double-moebius-region-Q）：本定理中的额外因子 (1 + |vartheta|*A/(MN))^{1/2} 在哥猜大移位（|vartheta| 随主尺度 N 同步增长）或平衡四变量 SL(2, Z) 秩-1 扭转处会迅速抵消幂次节省，单靠本定理不能直接打破二元哥猜 1+1 奇偶壁垒或潘承洞区域 Q。",
+      "非显式 ε 常数与预印本/期刊版本：Theorem 1 含非显式 O_eps 常数（constants_effective: false）；原预印本 arXiv:1502.00769v1 (2015-02-03) 经同行评审正式发表于 Advances in Mathematics 328 (2018), 1234–1262。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/abs/1502.00769",
+        "notes": "arXiv 开放获取预印本（arXiv:1502.00769v1, 2015-02-03）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1016/j.aim.2018.01.026",
+        "notes": "Elsevier Advances in Mathematics 官方 DOI（Adv. Math. 328 (2018), 1234–1262，2022-04 起 Elsevier Open Archive 开放获取）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W1633102314",
+        "notes": "OpenAlex 权威书目索引（W1633102314，2026-12 实时核验被引 50 次）。"
+      }
+    ],
+    "copyright_note": "2018 年 Advances in Mathematics (Elsevier Open Archive) 及 arXiv:1502.00769 开放获取论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 arXiv/DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2018-published",
+    "versions": [
+      {
+        "version": "arXiv:1502.00769v1",
+        "date": "2015-02-03",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "2018-published",
+        "date": "2018-04",
+        "note": "Advances in Mathematics 328 (2018), 1234-1262 (DOI 10.1016/j.aim.2018.01.026)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

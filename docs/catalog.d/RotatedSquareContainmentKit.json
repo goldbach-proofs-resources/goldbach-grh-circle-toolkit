@@ -1,0 +1,23 @@
+{
+  "id": "RotatedSquareContainmentKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "二维旋转单位方块的容纳充要判据、内点投影半径严格界与单轴分离证书（scaled-box 单/双轴、rotated-square 容纳、projectionRadius、separation/axis-dot 证书）",
+  "path": "lean/GoldbachCircleToolkit/RotatedSquareContainmentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RotatedSquareContainment.inUnitSquare",
+    "GoldbachCircleToolkit.RotatedSquareContainment.projectionRadius",
+    "GoldbachCircleToolkit.RotatedSquareContainment.scaled_box_extrema",
+    "GoldbachCircleToolkit.RotatedSquareContainment.scaled_box_two_axes",
+    "GoldbachCircleToolkit.RotatedSquareContainment.rotated_square_containment",
+    "GoldbachCircleToolkit.RotatedSquareContainment.projection_interior_bound",
+    "GoldbachCircleToolkit.RotatedSquareContainment.separation_certificate",
+    "GoldbachCircleToolkit.RotatedSquareContainment.axis_dot_certificate"
+  ],
+  "references": [
+    "docs/attribution.d/RotatedSquareContainmentKit.md",
+    "lean/Examples/RotatedSquareContainmentKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.RotatedSquareContainmentKit",
+  "imports": ["Mathlib"]
+}

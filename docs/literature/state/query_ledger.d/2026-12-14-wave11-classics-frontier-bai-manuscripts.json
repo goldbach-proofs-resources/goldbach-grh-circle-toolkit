@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave11-classics-frontier-bai-manuscripts",
+  "executed_at_utc": "2026-12-14T09:07:00Z",
+  "queries": [
+    {
+      "source": "crossref_and_openalex",
+      "query": "Wave 11A 10 elite classic pillars: Hadamard 1896, Selberg 1943, Jutila 1977, Iwaniec 1978, Bombieri-Iwaniec 1986, Heath-Brown 1992, Perelli-Pintz 1993, Friedlander-Iwaniec 1998, Baker-Harman-Pintz 2001, Bettin-Chandee 2018",
+      "date_window": "1896-01-01..2018-12-31",
+      "results_reviewed": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    {
+      "source": "arxiv_api_and_html",
+      "query": "Wave 11B 4 fresh 2025-2026 frontier preprints via arXiv API + LaTeXML HTML: 2512.23534 (Chirre-Hagen), 2607.27282 (Bhowmik-Grimmelt), 2610.15989 (Yangbo Ye), 2612.15815 (Scott D. Hughes)",
+      "date_window": "2025-12-01..2026-12-14",
+      "results_reviewed": 4,
+      "accepted": 4,
+      "rejected": 0
+    },
+    {
+      "source": "github_research_archive",
+      "query": "Wave 11B 6 unrefereed Goldbach research manuscripts by Mengruan Bai (bmryggdrasil/goldbach-research): Paper A, Paper B, Paper D, Paper I, Paper II, Paper III (full PDF/TeX + Lean 4.36.0 + rational Python check audit)",
+      "date_window": "2026-12-13..2026-12-14",
+      "results_reviewed": 6,
+      "accepted": 6,
+      "rejected": 0
+    }
+  ]
+}

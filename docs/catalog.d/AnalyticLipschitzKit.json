@@ -1,0 +1,25 @@
+{
+  "id": "AnalyticLipschitzKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Lipschitz bounds on a closed disk inside a closed half-plane, from a bound on the derivative, in the upstream shape (1 ≤ re, ‖s‖ + 2 ≤ 4 * (|t| + 2), globally differentiable or differentiable on the horizontal line im = t only) and in parametrised forms, together with the identity theorem for two functions differentiable on the right half-plane that agree on a smaller half-plane.",
+  "path": "lean/GoldbachCircleToolkit/AnalyticLipschitzKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AnalyticLipschitz.line_growth_lipschitz",
+    "GoldbachCircleToolkit.AnalyticLipschitz.half_plane_lipschitz",
+    "GoldbachCircleToolkit.AnalyticLipschitz.half_plane_lipschitz_of_differentiableAt",
+    "GoldbachCircleToolkit.AnalyticLipschitz.horizontal_growth_lipschitz",
+    "GoldbachCircleToolkit.AnalyticLipschitz.horizontal_line_lipschitz",
+    "GoldbachCircleToolkit.AnalyticLipschitz.eq_on_right_halfPlane",
+    "GoldbachCircleToolkit.AnalyticLipschitz.eqOn_right_halfPlane",
+    "GoldbachCircleToolkit.AnalyticLipschitz.eq_on_halfPlane_re_gt"
+  ],
+  "references": [
+    "lean/Examples/AnalyticLipschitzKitDemo.lean",
+    "docs/attribution.d/AnalyticLipschitzKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.AnalyticLipschitzKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "OccupancyBinomKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Fibre counting for finite maps Fin n → Fin m: the fibre sizes sum to n, the collision count is the fibre sum of size·(size−1), the Cauchy–Schwarz lower bound q²(q−1) on Fin (q²) → Fin q with its equality criterion (all fibres equal to q), the two-level profile sum, the energy drop of a balance step, the Pascal tangent lower/upper bounds and their aggregate form over a finite index set, and over ZMod p the size p of an affine fibre a·x+b·y+c=v, the two-coordinate separation of a collision, and the value-preserving coordinate shift (x,y) ↦ (x+b, y−a). Pure finite combinatorics plus elementary field algebra; imports Mathlib only.",
+  "path": "lean/GoldbachCircleToolkit/OccupancyBinomKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OccupancyBinom.sum_fiber_card",
+    "GoldbachCircleToolkit.OccupancyBinom.collisionPairs_eq_sum_mul_pred",
+    "GoldbachCircleToolkit.OccupancyBinom.collisionPairs_lower_bound",
+    "GoldbachCircleToolkit.OccupancyBinom.balanced_iff_all_fibers_eq",
+    "GoldbachCircleToolkit.OccupancyBinom.fiber_profile_sum",
+    "GoldbachCircleToolkit.OccupancyBinom.balance_step_energy_lt",
+    "GoldbachCircleToolkit.OccupancyBinom.choose_tangent_lower",
+    "GoldbachCircleToolkit.OccupancyBinom.choose_tangent_upper",
+    "GoldbachCircleToolkit.OccupancyBinom.choose_tangent_aggregate",
+    "GoldbachCircleToolkit.OccupancyBinom.affineFibre_card",
+    "GoldbachCircleToolkit.OccupancyBinom.affineCollision_distinct_coords",
+    "GoldbachCircleToolkit.OccupancyBinom.affineShift_moves_and_preserves"
+  ],
+  "references": [
+    "docs/attribution.d/OccupancyBinomKit.md",
+    "lean/Examples/OccupancyBinomKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.OccupancyBinomKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

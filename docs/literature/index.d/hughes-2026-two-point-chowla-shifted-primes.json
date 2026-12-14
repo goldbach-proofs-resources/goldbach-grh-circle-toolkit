@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "hughes-2026-two-point-chowla-shifted-primes",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Two-point Chowla and multiplicative functions at shifted primes",
+  "title_alt": [
+    "两点 Chowla 猜想与移位素数上的乘性函数（算子矩框架与 Lean 4 双核验证）"
+  ],
+  "authors": [
+    "Scott D. Hughes"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.15815v1 (preprint, 2026-12-09; 45 pp., Lean 4.35.0 + nanoda_bin replay)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.15815",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "scottdhughes/chowla-shifted-primes-lean"
+  },
+  "taxonomy": {
+    "domains": [
+      "parity-barrier",
+      "sieve-theory",
+      "exponential-sums-dispersion",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "bilinear-type-ii",
+      "weighted-dilation-graph",
+      "large-sieve",
+      "bombieri-vinogradov",
+      "selberg-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B06-marked-unmarked-cancellation",
+      "C01-cofactor-prime-shifted-and-goldbach",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "RamareParityIdentityKit",
+      "KloostermanDilationCorrelationKit",
+      "ParityDilationObstructionKit",
+      "ReflectedParityLiterature"
+    ]
+  },
+  "one_line_takeaway": "以无幽灵算子的张量寄存器矩框架系统重构行列式奇偶破壁法：给出两点 Chowla 界 O(x L^(-1+eta))、移位素数一致 Cramér 比较 O(x L^(-1/2+eta)) 与高阶 Titchmarsh 除数渐近，并在标准经典文献假设下通过 Lean 4.35.0 与独立第二内核 nanoda_bin 验证。",
+  "key_results": [
+    "Theorems 1 & 2 (arXiv:2612.15815v1): For fixed non-proportional affine forms a_1 n + b_1, a_2 n + b_2 and 0 < eta < 1/2, sum_{n<=x} g(a_1 n + b_1) f(a_2 n + b_2) << x L^(-1/2+eta) uniformly over multiplicative |f| <= 1 when g(p) = -1 for p > exp(L^(1-eta)); when both f, g are Mobius-type, improves to O(x L^(-1+eta)) (Corollary 9 covers lambda*lambda and mu*mu).",
+    "Theorem 3 & Proposition 4: Uniformly over multiplicative |f| <= 1 and L^(B_0) <= w <= exp(L^(1/2)), sum_{p<=x} (log p) f(a*p + nu) = sum_{n<=x} Lambda_w(n) f(a*n + nu) + O(x L^(-1/2+eta)) for fixed nu != 0; Proposition 4 shows the supremum error over f is >> x (log L)/L (uniform parity lower bound).",
+    "Theorems 5, 7, 12, 36 & Corollaries 6, 8, 10, 13, 37: Extends to |f| <= d_C and general majorants F, proving higher-order Titchmarsh sum_{p<=x} (log p) d_k(p+h) = x Q_{k,h}(L) + O(x L^(k/2-1+eta)) (top ceil(k/2) coefficients), asymptotic for shifted primes as sums of two squares (Cor. 8), rough shifted-prime parity up to log Z_0 <= L^(1/2-2*eta) (Cor. 10), and almost-all-cofactor prime counts (Thm 12/36, Cor 13/37). Formal statements checked in Lean 4.35.0 + nanoda_bin 0.4.24 under classical literature hypotheses only (no unrefereed axioms)."
+  ],
+  "digest_path": "docs/literature/digests/hughes-2026-two-point-chowla-shifted-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + arXiv:2612.15815v1 full-text HTML §§1-2, 8-11 + verify_batch_11b.py §4)",
+    "summary": "已精读 arXiv:2612.15815v1 主体定理、放大器归约、双线性算子矩与 §§8-11 讨论，并在 verify_batch_11b.py §4 独立核验了 Corollary 6 系数计数、Remark 40 精确真空/存储寄存器分解、Lemma 35 四阶矩 Kloosterman 界及 x <= 30000 的两点 Chowla 与移位素数实测相消；本文方法极具突破性且附带 Lean 4.35.0 + nanoda_bin 独立双核验证，但仍属未同行评审预印本，须注意固定移位限制、非有效常数以及形式化陈述与正文手工对齐边界。",
+    "caveats": [
+      "未同行评审前沿预印本（2026-12-09）：作者在 §1 与 Remark 38 自身亦坦承 Theorem 12 与 Corollary 37 远超既有无条件结果，须结合未评审状态审慎权衡。",
+      "Lean 4.35.0 + nanoda_bin 0.4.24 双核核验边界：核验了主定理形式化版本从经典文献假设（Ford 2002 Thm 1、Khale 2024 Thm 1.1、Iwaniec-Kowalski (5.80) 及相应推论所需的 Pollack/Landau/MV Thm 7.17）推出的逻辑链条，未依赖 Lü-Wang-Wu 或 OpenAI 未评审稿；但形式化声明与印刷正文及外部文献的一致性靠人工阅读核对，且本仓未本地重放其外部 Lean 仓。",
+      "严格限于固定非零移位 nu（Remark 44 显式警示）：所有隐含常数与阈值 x_0 均依赖 nu，不能直接套用于随中心增长的哥猜反射移位 H - p（这也是白梦阮 Paper D bai-2026-parity-shifted-primes-overlap 需要另建移动反射行列式格的原因）；且全部常数因 Siegel-Walfisz / BV 而非有效（Remark 46）。",
+      "粗糙度与指数 1/2 混合时间天花板（Remarks 41-42）：路径长度 R 满足 R*L^theta << L 强制 2*theta < 1，将粗糙度锁定在 exp(L^(1/2-o(1)))，与 L. Wang 扩张-谱证书天花板同阶，且三点及以上相关性因 Cauchy 后出现额外 a-依赖仍不可达（Remark 43）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.15815",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2612.15815v1）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.15815.pdf",
+        "notes": "arXiv 官方开放 PDF（arXiv:2612.15815v1，2026-12-09，45 pp.）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/scottdhughes/chowla-shifted-primes-lean",
+        "notes": "作者公开的 Lean 4.35.0 形式化与 nanoda_bin 0.4.24 双核重放归档（release v1.0.0）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2612.15815v1）与公开 GitHub 形式化仓库；本仓坚持严格非营利公益学术边界，不镜像原 PDF 或第三方 Lean 源码，仅保留独立核查摘要与官方指针。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.15815v1",
+    "versions": [
+      {
+        "version": "arXiv:2612.15815v1",
+        "date": "2026-12-09",
+        "note": "Initial arXiv preprint with Lean 4.35.0 + nanoda_bin v1.0.0 archive (HTML audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -7,7 +7,7 @@ variants at a free scale, over an arbitrary finite index set and over the half-o
 `Ico` and `Ioc`, and the nonnegativity lemma, are new and are proved from the adapted ones.
 
 Source: `lean/Conjectures/Goldbach/GrhProgressionError.lean` in
-`CGandGameEngineLearner/goldbach-proofs`, lines 2490–2588 at commit `1e0dc60e`, in the namespace
+`CGAndGameEngineLearner/goldbach-proofs`, lines 2490–2588 at commit `1e0dc60e`, in the namespace
 `Goldbach` (opened at line 2488).  I read the same three lemmas a second time in
 `lean/Conjectures/Goldbach/BlueLinnikSubpowerTripleVariance/ArcMellinBase.lean`, lines 824–922.
 
@@ -47,7 +47,7 @@ What the upstream files say about these lemmas, checked line by line:
   `-- SPDX-License-Identifier: Apache-2.0` (line 48) and this comment (lines 49–53, verbatim):
 
   > The progression bound and its auxiliary proofs were contributed by
-  > dingpengcheng323-droid in CGandGameEngineLearner/goldbach-proofs PR 43.
+  > dingpengcheng323-droid in CGAndGameEngineLearner/goldbach-proofs PR 43.
   > The statement of the progression bound is unchanged and its name is private
   > here. The final section proves the uniform small-modulus corollary.
 

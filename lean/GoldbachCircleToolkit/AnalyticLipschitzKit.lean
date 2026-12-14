@@ -47,7 +47,7 @@ preconnected, so this is the identity theorem
 ## Attribution
 
 `line_growth_lipschitz`, `horizontal_growth_lipschitz`, `half_plane_lipschitz` and
-`eq_on_right_halfPlane` are taken from `CGandGameEngineLearner/goldbach-proofs` at commit
+`eq_on_right_halfPlane` are taken from `CGAndGameEngineLearner/goldbach-proofs` at commit
 `1e0dc60e` (Apache-2.0); the source files and their licence notices are listed in
 `docs/attribution.d/AnalyticLipschitzKit.md`.  Everything else is new.
 -/

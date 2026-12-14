@@ -7,7 +7,7 @@ the upstream repository, in one namespace. The changes are two cosmetic ones in
 `weightedPrefix_tail_bound` and one line in the proof of `first_typeI_sum_bound`, all listed
 below. No statement here is new.
 
-Source: `CGandGameEngineLearner/goldbach-proofs` at commit
+Source: `CGAndGameEngineLearner/goldbach-proofs` at commit
 `1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8`, Apache-2.0 (the licence of this repository).
 Two files were read, both outside `Cuts/` and not `Refuted*`:
 

@@ -1,0 +1,38 @@
+{
+  "id": "CubeFactorSplitKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Split rough composites below N by whether the least prime factor has cube at most N. In the other case the two prime factors form a unique sorted pair. Normalize weights over all six orders of three factors, retaining repeated positions.",
+  "path": "lean/GoldbachCircleToolkit/CubeFactorSplitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubeFactorSplitKit.RoughComp",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.HasSmall",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.LargePair",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.small_iff",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.rough_min",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.marked",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.cofactor_prime",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.ordered_eq",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.LargePair.eq_min_pair",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.LargePair.unordered",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.disjoint",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.large_iff",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.rough_factor_split",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.orders",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.hits",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.weight",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.weight_sum_of_hits_pos",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.hits_pos_of_product_le",
+    "GoldbachCircleToolkit.CubeFactorSplitKit.weight_sum_of_product_le"
+  ],
+  "references": [
+    "lean/Examples/CubeFactorSplitKitDemo.lean",
+    "docs/attribution.d/CubeFactorSplitKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CubeFactorSplitKit",
+  "imports": [
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Tactic.NormNum"
+  ]
+}

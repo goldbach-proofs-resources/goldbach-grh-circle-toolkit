@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "hadamard-1896-zeros-zeta-pnt",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques",
+  "title_alt": [
+    "阿达马（1896）论黎曼 ζ(s) 零点分布及其算术推论（首次证明 ζ(1+it) ≠ 0 与素数定理的奠基里程碑）"
+  ],
+  "authors": [
+    "Jacques Hadamard"
+  ],
+  "year": 1896,
+  "language": "fr",
+  "venue": "Bulletin de la Société Mathématique de France 24 (1896), 199–220",
+  "identifiers": {
+    "doi": "10.24033/bsmf.545",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1546795849",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZetaHadamardClosureKit",
+      "ZetaMultiplicityHadamardKit",
+      "ZeroFreeLogDerivBoundKit"
+    ]
+  },
+  "one_line_takeaway": "素数定理的诞生之作（与 de la Vallée Poussin 1896 独立并行）：结合 Hadamard 整函数典范乘积与 Re(s)=1 边界上的三角相消矛盾首次无条件证明 ζ(1+it) ≠ 0，从而导出 π(x) ~ x / log x（定量无零点区与显式余项由 dlvp-1899-zeta-zero-free 随后建立）。",
+  "key_results": [
+    "Establishes unconditionally that the Riemann zeta function has no zeros on the abscissa Re(s) = 1: zeta(1 + it) != 0 for all real t, using the genus-1 Hadamard product factorization of xi(s) combined with the Euler product and cosine-phase positivity contradiction between sigma, sigma + it, and sigma + 2it as sigma -> 1+.",
+    "Deduces the Prime Number Theorem pi(x) ~ x / log x (equivalently psi(x) ~ x) via complex-analytic contour integration of -zeta'(s)/zeta(s) (and simultaneously extends non-vanishing on Re(s) = 1 to Dirichlet L-functions L(1 + it, chi) != 0, yielding the PNT in arithmetic progressions).",
+    "Forms the historical origin of the Hadamard-product + trigonometric-positivity paradigm streamlined by Mertens (1898) into 3 + 4*cos(theta) + cos(2*theta) = 2*(1 + cos(theta))^2 >= 0 and upgraded to a quantitative zero-free region and effective PNT error term in de la Vallée Poussin (1899)."
+  ],
+  "digest_path": "docs/literature/digests/hadamard-1896-zeros-zeta-pnt.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.24033/bsmf.545 / OpenAlex W1546795849 + contrast with dlvp-1899-zeta-zero-free + verify_batch_11a.py §1 3-4-1 & Euler product checks)",
+    "summary": "解析数论历史最具奠基意义的 22 页法文经典之一，首次以整函数乘积与边界非零性机制严格证明素数定理；注意事项在于：1896 原文只证明定性非零 ζ(1+it) ≠ 0 与渐近 π(x) ~ x/log x 而未给定量无零点区域（由 dlvp-1899-zeta-zero-free 完成），3-4-1 极简形式系 Mertens (1898) 提炼，且 Crossref 元数据卷号字段存在截断伪影（实为第 24 卷而非第 2 卷）。",
+    "caveats": [
+      "定性非零 vs 定量无零点区域（对比 dlvp-1899-zeta-zero-free）：本文（1896）证明了 ζ(1+it) ≠ 0 及渐近式 π(x) ~ x / log x（constants_effective: false），但未给出显式无零点区域宽度 σ > 1 - 1/(R log|t|) 与素数定理误差项 O(x exp(-a sqrt(log x)))；定量版本应援引 `dlvp-1899-zeta-zero-free` 及现代最优显式界 `mossinghoff-trudgian-yang-2024-zero-free`。",
+      "历史方法归属辨析：Hadamard 1896 原文通过对比 σ+it 与 σ+2it 处 log|ζ| 的实部余弦行为推出矛盾，其最广为人知的精简代数组合 3 + 4 cos(theta) + cos(2*theta) = 2(1 + cos(theta))^2 >= 0 由 Mertens (1898) 提炼并由 de la Vallée Poussin (1899) 用于定量化。",
+      "Crossref 书目卷号伪影：Crossref 电子记录误将卷号截断为 volume=\"2\"，经核查原刊与 OpenAlex (W1546795849) 确认正式出处为 Bull. Soc. Math. France 24 (1896), 199–220。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "public_domain",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.24033/bsmf.545",
+        "notes": "Société Mathématique de France / Numdam 官方 DOI（Bull. Soc. Math. France 24 (1896), 199–220，1896 年公版经典文献）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W1546795849",
+        "notes": "OpenAlex 权威书目索引（W1546795849，2026-12 实时核验被引 491 次）。"
+      }
+    ],
+    "copyright_note": "1896 年公版历史文献（Jacques Hadamard, 1865–1963，Bull. Soc. Math. France 24, 199–220）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、纸笔核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1896-published",
+    "versions": [
+      {
+        "version": "1896-published",
+        "date": "1896",
+        "note": "Bull. Soc. Math. France 24 (1896), 199-220"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

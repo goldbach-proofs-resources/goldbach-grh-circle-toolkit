@@ -1,0 +1,21 @@
+{
+  "id": "LSeriesTermKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Elementary facts about LSeries.term and LSeries on vertical lines, each re-proved in 17 to 39 upstream files: the norm of the nth term depends on the real part only, each term is continuous along a vertical line, a Dirichlet series converging absolutely at a real point is continuous along the vertical line through it, and a Dirichlet series with nonnegative coefficients absolutely convergent strictly before 2 has real part at least 1 at 2. The absolute convergence of the LSeries of zeta right of 1, which upstream also re-proves, is Mathlib's ArithmeticFunction.LSeriesSummable_zeta_iff and is not restated.",
+  "path": "lean/GoldbachCircleToolkit/LSeriesTermKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LSeriesTerm.term_norm_vertical",
+    "GoldbachCircleToolkit.LSeriesTerm.term_continuous_vertical",
+    "GoldbachCircleToolkit.LSeriesTerm.continuous_LSeries_vertical",
+    "GoldbachCircleToolkit.LSeriesTerm.LSeries_two_re_ge_one"
+  ],
+  "import": "GoldbachCircleToolkit.LSeriesTermKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/LSeriesTermKitDemo.lean",
+    "docs/attribution.d/LSeriesTermKit.md"
+  ]
+}

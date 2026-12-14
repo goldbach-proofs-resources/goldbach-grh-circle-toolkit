@@ -81,13 +81,15 @@ reading side by side are named in the docstrings:
 ## How often upstream re-proves these
 
 A read-only text scan of `lean/Conjectures` in `goldbach-proofs` at `1e0dc60e`, outside
-`Cuts/` and the `Refuted*` files, counting the files that define each declaration name:
-`periodic_count_mul` 22, `periodic_count_div_mod` 21, `periodic_count_shift_period` 21,
-`periodic_count_discrepancy` 20, `filter_Ico_card_eq_count_shift` 20,
-`periodic_Ico_count_discrepancy` 20, `zmod_predicate_period_count` 20,
-`zmod_predicate_Ico_discrepancy` 20, `card_range_zmod_eq` 20, `card_range_zmod_mem` 20,
-`abs_card_range_zmod_mem_sub` 16.  The scan matches names; it is a guide to what recurs, not
-evidence of correctness.
+`Cuts/` and the `Refuted*` files, counting the files that have a declaration line `theorem NAME`
+at the start of a line (indentation allowed):
+`periodic_count_mul` 20, `periodic_count_div_mod` 20, `periodic_count_shift_period` 19,
+`periodic_count_discrepancy` 19, `filter_Ico_card_eq_count_shift` 19,
+`periodic_Ico_count_discrepancy` 19, `zmod_predicate_period_count` 19,
+`zmod_predicate_Ico_discrepancy` 19, `card_range_zmod_eq` 19, `card_range_zmod_mem` 19,
+`abs_card_range_zmod_mem_sub` 15.  (A first count of mine, 16 to 22, matched the text
+`theorem NAME` anywhere in a line, comment lines included; the numbers here are the stricter
+ones.)  The scan matches names; it is a guide to what recurs, not evidence of correctness.
 
 ## Key declarations
 

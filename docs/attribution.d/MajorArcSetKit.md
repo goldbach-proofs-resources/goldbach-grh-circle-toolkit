@@ -6,7 +6,7 @@
 the named sets, the statements written out in full, the measure bound for the block arcs and the
 general closed-ball lemmas are new.
 
-Source repository: `CGandGameEngineLearner/goldbach-proofs`, commit
+Source repository: `CGAndGameEngineLearner/goldbach-proofs`, commit
 `1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8` (2026-12-14), Apache-2.0, the licence of this
 repository too.  I read only the files named below, outside `Cuts/` and the `Refuted*` files, at
 that commit, which is the checked-out `HEAD` of the local clone.
@@ -140,20 +140,27 @@ types, centres, radii and guards.
 
 ## How this module relates to what is already on main
 
-I ran `scripts/lemma_index.py dupcheck` against `main` at `55e977b`.  Of the twenty-five public
-theorems, eight have a theorem on `main` scoring 0.45 or more outside their module, and the
-highest score is 0.79.  None reaches 0.80.  A first query with `related --statement` on the two
+I ran `scripts/lemma_index.py dupcheck` against `main` at `55e977b`.  Of the twenty-three public
+theorems, six have a theorem on `main` scoring 0.45 or more outside their module, and the
+highest score is 0.70.  None reaches 0.80.  A first query with `related --statement` on the two
 upstream statements before writing gave 0.43 for `major_arc_measurable_and_vol` (nothing
 relevant) and 0.82 for the raw text of `measurable_block_arcs`, the pair below.
 
 | New theorem | Score | Existing theorem | Relation |
 | --- | --- | --- | --- |
-| `mem_blockArcs_iff`, `measurableSet_coprimeArcs`, `measurable_block_arcs` | 0.79, 0.61, 0.61 (0.82 for the raw text) | `GoldbachCircleToolkit.not_exists_reduced_arc_near_zero` (module `GoldbachCircleToolkit.ReducedRationalArcGap`) | same arc predicate, other kind of statement: that an interval `[1/D, 2/D]` meets none of the arcs with its bounds.  Not a restatement; named in the docstrings. |
+| `measurableSet_coprimeArcs`, `measurable_block_arcs` | 0.61, 0.61 (0.82 for the raw text) | `GoldbachCircleToolkit.not_exists_reduced_arc_near_zero` (module `GoldbachCircleToolkit.ReducedRationalArcGap`) | same arc predicate, other kind of statement: that an interval `[1/D, 2/D]` meets none of the arcs with its bounds.  Not a restatement; named in the docstrings. |
 | `measurableSet_blockArcs` | 0.70 | `MajorArcGRH.measurableSet_deskArcs` (`TwistedPrimeSumGRH.MajorArcDesk`, conditional tier) | `deskArcs n Q` is the set `blockArcs Q n`; that module is Tier 2 and cannot be imported by a Tier 1 module, so the measurability is proved again here, from upstream's pure-Mathlib proof.  Named in the docstrings of `blockArcs` and `measurable_block_arcs`. |
 | `measurableSet_arcs` | 0.54 | `MajorArcGRH.measurableSet_deskArcs` | different set (`arcs` allows numerators in `[-q, 2q]` and is cut to `[0, 1]`).  Named in the docstring. |
 | `blockArcs_eq_biUnion` | 0.52 | `MajorArcGRH.deskArcs_eq` | same decomposition of the same set into intervals, in the conditional tier.  Named in the docstring of `blockArcs`. |
-| `mem_arcs_iff` | 0.48 | `MontgomeryPairCorrelation.mem_criticalLineZeros` | none; membership of zeros of zeta on the critical line. |
 | `measurableSet_pred_closedBall` | 0.46 | `GoldbachCircleToolkit.SelbergSieve.rem_abs_le_one` | none. |
+
+Two membership lemmas, `mem_arcs_iff` and `mem_blockArcs_iff`, are the defining property of the
+two sets and are `Iff.rfl`.  They were public in a first draft.  Run locally, the gate's Lean
+confirmation step then reported each of them as following by unfolding from whatever theorem it
+had been paired with (`MontgomeryPairCorrelation.mem_criticalLineZeros` for one, a statement about
+zeros of zeta): a statement that a simplifier closes on its own is "confirmed" against any
+neighbour.  So that no reader has to work that out, they are private here; the sets are
+definitions, and `simp only [arcs, Set.mem_ofPred_eq]` gives the same unfolding, as the demo does.
 
 `ArithProgCircleKit`, `FareySobolevKit` and `FareyKernelPackingKit` contain no measurability or
 measure statement about arcs (I searched `lean/` for `MeasurableSet`, `measurableSet_`,
@@ -194,8 +201,8 @@ guide to what recurs, not evidence of correctness.
 
 ## Axioms
 
-Zero external axioms.  All twenty-five public theorems depend on `propext`,
-`Classical.choice` and `Quot.sound`, and on nothing else: `25/25 axiom lines, 0 non-standard,
+Zero external axioms.  All twenty-three public theorems depend on `propext`,
+`Classical.choice` and `Quot.sound`, and on nothing else: `23/23 axiom lines, 0 non-standard,
 0 missing, sorryAx absent` on the module and again on the self-contained file that the delivery
 pipeline assembles, with one `#print axioms` line per theorem and no compiler warning.
 `scripts/verify_full_mathlib.py` on that file ends
@@ -219,6 +226,6 @@ table with the upstream blocks (`P014.lean` 757–832 and `ChowlaMinorArcDetermi
 1594–1669, which differ only by the `private` keyword; `BulkDensityOne.lean` 9316–9336) and every
 other copy by a whitespace-stripped text comparison; I read the two file headers and the section
 comment quoted above; I compiled the module and the demo with zero warnings; I read the
-`#print axioms` line of each of the twenty-five declarations; I ran the research-desk guard
+`#print axioms` line of each of the twenty-three declarations; I ran the research-desk guard
 (`total violations: 0` for both files), the fragment export (`PASS`), the statement audit, the
 tool-catalog check, the link check and `main_guard.py` on the worktree.

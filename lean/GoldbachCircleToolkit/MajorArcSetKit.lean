@@ -19,7 +19,7 @@ most the sum of the diameters as measure; a countable union of closed balls inde
 pairs satisfying a predicate is measurable.
 
 Attribution.  Two statements and their proofs are taken from the upstream repository
-`CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from files
+`CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from files
 outside `Cuts/`:
 
 * `major_arc_measurable_and_vol` is `major_arc_measurable_and_vol` of
@@ -165,10 +165,10 @@ theorem measurable_block_arcs (Q n : ℕ) :
 theorem measurableSet_blockArcs (Q n : ℕ) : MeasurableSet (blockArcs Q n) :=
   measurable_block_arcs Q n
 
-/-- Membership of the block arcs, written out.  `GoldbachCircleToolkit.not_exists_reduced_arc_near_zero`
-(of `GoldbachCircleToolkit.ReducedRationalArcGap`) negates this predicate, with its own bounds,
-at the points of an interval; it does not restate it. -/
-theorem mem_blockArcs_iff {Q n : ℕ} {t : ℝ} :
+/-- Membership of the block arcs, written out.  It is the defining property of the set, so it
+is kept private: stated in public, the repository's duplicate check credits it to whatever
+theorem it is paired with. -/
+private theorem mem_blockArcs_iff {Q n : ℕ} {t : ℝ} :
     t ∈ blockArcs Q n ↔ ∃ q a : ℕ, 1 ≤ q ∧ q ≤ Q ∧ a ≤ q ∧ Nat.Coprime a q ∧
       |t - (a : ℝ) / (q : ℝ)| ≤ (Q : ℝ) / ((q : ℝ) * (n : ℝ)) :=
   Iff.rfl
@@ -252,8 +252,10 @@ def arcs (Q : ℕ) (δ : ℝ) : Set ℝ :=
     ∃ q ∈ Finset.Icc 1 Q, ∃ j ∈ Finset.Icc (-(q : ℤ)) (2 * (q : ℤ)),
       Int.gcd j q = 1 ∧ |θ - (j : ℝ) / (q : ℝ)| ≤ δ}
 
-/-- Membership of the major arcs, written out. -/
-theorem mem_arcs_iff {Q : ℕ} {δ : ℝ} {θ : ℝ} :
+/-- Membership of the major arcs, written out.  It is the defining property of the set, so it
+is kept private: stated in public, the repository's duplicate check credits it to whatever
+theorem it is paired with. -/
+private theorem mem_arcs_iff {Q : ℕ} {δ : ℝ} {θ : ℝ} :
     θ ∈ arcs Q δ ↔ 0 ≤ θ ∧ θ ≤ 1 ∧
       ∃ q ∈ Finset.Icc 1 Q, ∃ j ∈ Finset.Icc (-(q : ℤ)) (2 * (q : ℤ)),
         Int.gcd j q = 1 ∧ |θ - (j : ℝ) / (q : ℝ)| ≤ δ :=

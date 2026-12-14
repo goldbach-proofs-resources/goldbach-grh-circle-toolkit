@@ -37,16 +37,16 @@ theorem majorArcSetMeasurableDemo :
 
 /-- `1 / 2` is the centre of the arc of denominator `2`, so it lies in the major arcs. -/
 theorem halfMemArcsDemo : (1 / 2 : ℝ) ∈ arcs 3 (1 / 100) := by
-  rw [mem_arcs_iff]
+  simp only [arcs, Set.mem_ofPred_eq]
   exact ⟨by norm_num, by norm_num, 2, by norm_num, 1, by norm_num, by decide, by norm_num⟩
 
 /-- Both endpoints of the unit interval lie in the major arcs: `0 = 0 / 1` and `1 = 1 / 1`,
 which is why the numerators range over `[-q, 2q]` rather than `[0, q]`. -/
 theorem endpointsMemArcsDemo : (0 : ℝ) ∈ arcs 3 (1 / 100) ∧ (1 : ℝ) ∈ arcs 3 (1 / 100) := by
   constructor
-  · rw [mem_arcs_iff]
+  · simp only [arcs, Set.mem_ofPred_eq]
     exact ⟨le_rfl, by norm_num, 1, by norm_num, 0, by norm_num, by decide, by norm_num⟩
-  · rw [mem_arcs_iff]
+  · simp only [arcs, Set.mem_ofPred_eq]
     exact ⟨by norm_num, le_rfl, 1, by norm_num, 1, by norm_num, by decide, by norm_num⟩
 
 /-- The block arcs of level `3` at scale `100` are measurable and have measure at most
@@ -66,7 +66,7 @@ theorem measurableBlockArcsDemo :
 
 /-- `1 / 2` lies in the block arcs: the radius `3 / 200` about `1 / 2` is one of them. -/
 theorem halfMemBlockArcsDemo : (1 / 2 : ℝ) ∈ blockArcs 3 100 := by
-  rw [mem_blockArcs_iff]
+  simp only [blockArcs, Set.mem_ofPred_eq]
   exact ⟨2, 1, by norm_num, by norm_num, by norm_num, by decide, by norm_num⟩
 
 end GoldbachCircleToolkit.MajorArcSetDemo

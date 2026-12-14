@@ -1,0 +1,23 @@
+{
+  "id": "HexCycleKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bipartite six-cycle counts and two algebraic identities: the ordered alternating six-tuple count C6 (each undirected six-cycle counted six times), the trace identity trace((A + vecMulVec x x)^3) = Z A + J x + 3 * (v A x + z x * w A x) with Z = sum A_ij A_jk A_ki, z = xᵀx, w = xᵀAx, v = xᵀA²x, J = z³, and the finite variance identity sum_t (L t - B)^2 = sum_t (L t)^2 - card α * B^2 + 2 * B * (card α * B - sum_t L t). Note the normalization gap: SimpleGraph.labelledCopyCount (cycleGraph 6) counts each undirected six-cycle 12 times, while C6 counts it 6 times. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/HexCycleKit.lean",
+  "import": "GoldbachCircleToolkit.HexCycleKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.HexCycle.C6",
+    "GoldbachCircleToolkit.HexCycle.Z",
+    "GoldbachCircleToolkit.HexCycle.z",
+    "GoldbachCircleToolkit.HexCycle.w",
+    "GoldbachCircleToolkit.HexCycle.v",
+    "GoldbachCircleToolkit.HexCycle.J",
+    "GoldbachCircleToolkit.HexCycle.trace_cube_add_rankOne",
+    "GoldbachCircleToolkit.HexCycle.variance_identity"
+  ],
+  "references": [
+    "lean/Examples/HexCycleKitDemo.lean",
+    "docs/attribution.d/HexCycleKit.md"
+  ]
+}

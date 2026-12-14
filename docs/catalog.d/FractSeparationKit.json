@@ -1,0 +1,21 @@
+{
+  "id": "FractSeparationKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "If a real α is within 1/q^2 of a reduced fraction a/q, then |α h - k| ≥ 1/(2q) for every integer k whenever 0 < 2|h| ≤ q, and the fractional parts of α m and α n are separated by the same bound when 0 < 2|m - n| ≤ q.",
+  "path": "lean/GoldbachCircleToolkit/FractSeparationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FractSeparation.separation_of_rational_approximation",
+    "GoldbachCircleToolkit.FractSeparation.fract_separation",
+    "GoldbachCircleToolkit.FractSeparation.fract_separation_from_zero",
+    "GoldbachCircleToolkit.FractSeparation.fract_separation_endpoints",
+    "GoldbachCircleToolkit.FractSeparation.fract_separation_adjacent"
+  ],
+  "references": [
+    "docs/attribution.d/FractSeparationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FractSeparationKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

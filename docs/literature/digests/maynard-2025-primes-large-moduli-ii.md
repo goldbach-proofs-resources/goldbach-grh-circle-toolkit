@@ -7,7 +7,7 @@
 - **作者与出处**：James Maynard，*Memoirs of the American Mathematical Society* **306**(1543) (2025)（`DOI: 10.1090/memo/1543` · `arXiv:2006.07088`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（将 BFI 1986 保持 34 年的良因子化分布水平 $4/7 - \varepsilon$ 推进至 $3/5 - \varepsilon$ 的前沿里程碑论文；Python 独立核验精确有理增益 $3/5 - 4/7 = 1/35$；下游引用须严核「三重良因子化」严格强于经典良因子化、固定剩余类 `B13` 及奇偶屏障 `B04`）
 - **核心假设**：无条件（`unconditional`）；常数与起始阈值**非有效**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B04-eh-parity-shrink`](../../route_barriers_2026.json)、[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)
+- **关联本仓障碍与模块**：[`B04-eh-parity-shrink`](../../route_barriers_2026.json)、[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)
 
 ## 2. 核心问题与一页导读
 
@@ -18,7 +18,7 @@
 1. **三重良因子化权重的 $3/5 - \varepsilon$ 分布水平定理**：对任意固定非零剩余类 $a$ 与任意支集在 $q \le Q = x^{3/5 - \varepsilon}$ 上的**三重良因子化**权函数 $\lambda(q)$（即对任意满足 $R S T = Q$ 的正参数组均可写成三个有界序列的 Dirichlet 卷积 $\alpha * \beta * \gamma$，分别支于 $R, S, T$），有
    $$\sum_{\substack{q \le Q \\ (q, a)=1}} \lambda(q) \left(\psi(x; q, a) - \frac{x}{\varphi(q)}\right) \ll_A \frac{x}{(\log x)^A}.$$
 2. **与线性筛权重的对接结构**：证明源自 Iwaniec 线性筛的组合权经适度重排/分解可归约为三重良因子化权，从而把线性筛在固定剩余类上的无条件分布水平由 $4/7$ 提升至 $3/5$。
-3. **三线性色散与谱估计架构**：延续 [`maynard-2025-primes-large-moduli-i`](./maynard-2025-primes-large-moduli-i.md) 的放大法与 BFI 色散框架，把多变量 Kloosterman 和接入 Deshouillers–Iwaniec 谱理论（[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)）。
+3. **三线性色散与谱估计架构**：延续 [`maynard-2025-primes-large-moduli-i`](./maynard-2025-primes-large-moduli-i.md) 的放大法与 BFI 色散框架，把多变量 Kloosterman 和接入 Deshouillers–Iwaniec 谱理论（[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)）。
 
 ## 4. 核心证明思路与形式化切入点
 

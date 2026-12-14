@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-totient-count-asymptotic",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "An asymptotic formula for the number of totients",
+  "title_alt": [
+    "欧拉函数值计数函数 V(x) 的渐近公式与 Erdős–Hall 正则变化问题"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math@0a7d702ba75d, Apache-2.0, 2026-09-25; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "TotientReciprocalSumKit",
+      "TotientReciprocalTailKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release（Family 024）宣称给出不超过 x 的不同欧拉函数值个数 V(x) 的显式相依渐近公式及 Erdős–Hall 缩放极限 V(cx)/V(x) -> c，并附 810 个 Lean 4 文件与两份 Comparator 挑战陈述；本次按约定仅核对仓内元数据与配置，未做纸笔重证与本地编译。",
+  "key_results": [
+    "Constructs an explicit positive bounded phase-dependent main term for V(x) (the count of distinct Euler totient values <= x) as a uniform limit of functions from finite arithmetic data, proving V(x) is asymptotic to this main term and deducing regular variation V(cx)/V(x) -> c for every fixed c > 0 (answering Erdős and Hall; OAI.TotientAsymptotic.totient_asymptotic_formula).",
+    "Establishes asymptotics for totients v <= x whose least preimage l(v) = min{n >= 1 : phi(n) = v} lies between k*x and (k+1)*x (weighted_totient_asymptotic, coefficient_nonnegative), proving positivity for k = 1, 2 (weighted_totient_one_two) and exact vanishing when no totient d satisfies k*d < l(d) (second Comparator challenge TotientCompanionZero.lean).",
+    "Accompanied at openai/math@0a7d702ba75d (Lean v4.34.1, Apache-2.0) by 810 .lean files in OAI/NumberTheory/TotientAsymptotic/, with ComparatorChallenges/TotientAsymptotic.{lean,json} targeting OAI.NumberTheory.TotientAsymptotic.UnconditionalMain under permitted_axioms [propext, Quot.sound, Classical.choice] and enable_nanoda: false."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-totient-count-asymptotic.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-b-metadata-audit (Antigravity; openai/math@0a7d702ba75d README, CONTENTS.md, lean/docs/024.md & ComparatorChallenges/TotientAsymptotic.json audit; pen-and-paper proof re-derivation, Python script, and local Lean compilation skipped per user instruction)",
+    "summary": "已核对 openai/math@0a7d702ba75d 中 Family 024 的 README、目录摘要、lean/docs/024.md 及 TotientAsymptotic.json，确认 4 条主定理与 TotientCompanionZero.lean 伴随挑战的范围边界；但属未经同行评审的 AI 预印本，未列入 lean/formalization.yaml（全仓 review.status 为 unchecked），关闭了 nanoda 核验，且本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/024.md 形式化边界与 Comparator JSON 配置，未在本地编译外部 Lean v4.34.1 源码，亦未审阅 PDF 正文证明。",
+      "未经同行评审的 AI 数学发布；Family 024 未列入 lean/formalization.yaml（全仓 review.status 为 unchecked），TotientAsymptotic.json 显式设置了 enable_nanoda: false，且本地元数据未单列 TotientCompanionZero.json 的详细配置。",
+      "主项系数虽构造为有限算术数据的均匀极限，但渐近比值收敛速率及误差界未在元数据中声明为显式有效常数（constants_effective: false），无法直接替代本仓 TotientReciprocalSumKit / TotientReciprocalTailKit 中的显式有限和不等式。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/An-asymptotic-formula-for-the-number-of-totients-September-25-2026/An-asymptotic-formula-for-the-number-of-totients-September-25-2026.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "OpenAI Math Release Family 024 原始预印本 PDF（2026-09-25，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/024.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 024 Lean 4 形式化范围说明文档。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TotientAsymptotic.lean",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 主挑战陈述文件（TotientAsymptotic.lean）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TotientCompanionZero.lean",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 伴随零系数情形陈述文件（TotientCompanionZero.lean）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TotientAsymptotic.json",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 配置文件（4 条主定理、标准三公理、enable_nanoda: false）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（openai/math）；本子系统坚持严格非营利学术定位，遵循 MIT/Apache-2.0 兼容边界与 CONTRIBUTING.md §7，不镜像任何第三方 PDF 或 .lean 源码，仅保存锁定提交 URL 与独立审计摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "2026-09-25 preprint (commit:0a7d702ba75db81ba09de7600adeefcd637588c1)",
+        "date": "2026-09-25",
+        "note": "OpenAI Math Release Family 024 preprint and 810-file Lean v4.34.1 formalization snapshot"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

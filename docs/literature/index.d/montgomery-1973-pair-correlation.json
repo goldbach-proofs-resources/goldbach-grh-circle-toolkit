@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "montgomery-1973-pair-correlation",
+  "track": "classic",
+  "resource_type": "book_chapter",
+  "title": "The pair correlation of zeros of the zeta function",
+  "title_alt": [
+    "蒙哥马利（1973）黎曼 ζ 函数零点的对关联（GUE 猜想与 RH 下至少 2/3 零点为单零点）"
+  ],
+  "authors": [
+    "Hugh L. Montgomery"
+  ],
+  "year": 1973,
+  "language": "en",
+  "venue": "Analytic Number Theory (Proc. Symp. Pure Math., Vol. XXIV), American Mathematical Society (1973), 181-193",
+  "identifiers": {
+    "doi": "10.1090/pspum/024/9944",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W4241324437",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "rh",
+      "pair-correlation"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures",
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "MontgomeryExplicitFormulaKit",
+      "ZetaCriticalLineHadamardKit",
+      "ZetaZeroDensityKit"
+    ]
+  },
+  "one_line_takeaway": "开启随机矩阵与解析数论世纪交汇的奠基名篇：在 RH 下严格计算 |alpha| < 1 区间内的对关联傅里叶变换 F(alpha, T)，推出至少 2/3 非平凡零点为单零点，并提出 GUE 对关联猜想 1 - (sin(pi u)/(pi u))^2。",
+  "key_results": [
+    "Assuming the Riemann Hypothesis (RH), proves that for |alpha| < 1 the pair-correlation form factor satisfies F(alpha, T) = (1 + o(1)) T^{-2|alpha|} log T + |alpha| + o(1) uniformly on compact subsets of (-1, 1).",
+    "Deduces via the Fejér kernel (1 - |alpha|) supported on [-1, 1] that under RH, (1/N(T)) sum_{0 < gamma <= T} m_rho <= 4/3 + o(1), and hence at least 2/3 of the nontrivial zeros of zeta(s) are simple.",
+    "Formulates the Pair Correlation Conjecture (matching Freeman Dyson's GUE random-matrix eigenvalue statistics): F(alpha, T) -> 1 for |alpha| >= 1, equivalently normalized zero spacings have pair correlation density 1 - (sin(pi u)/(pi u))^2."
+  ],
+  "digest_path": "docs/literature/digests/montgomery-1973-pair-correlation.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.1090/pspum/024/9944 + OpenAlex W4241324437 + Goldston 1992 / B11 cross-check + verify_batch_9a.py GUE Fourier & Fejér 2/3 exact check)",
+    "summary": "在 RH 下对 |alpha| < 1 区间严格求值 F(alpha, T) 并导出 >= 2/3 单零点比例的经典论文，逻辑严密且经半世纪检验；须严格区分「RH 下在 |alpha| < 1 已证部分」与「|alpha| >= 1 尚未证明的 GUE 对关联猜想」，后者属于强于 RH/GRH 的高阶零点统计假设（B11）。",
+    "caveats": [
+      "已证定理与未证猜想的严格分界：F(alpha, T) 的渐近公式仅在 RH 下对 |alpha| < 1 严格证明；|alpha| >= 1 时 F(alpha, T) = 1 + o(1) 及相应的 GUE 密度 1 - (sin(pi u)/(pi u))^2 为未证猜想（Pair Correlation Conjecture），严禁当作 RH 推论引用。",
+      "超越 RH/GRH 的障碍定位（B11-beyond-grh-zero-conjectures）：将 F(alpha, T) 推进超越 |alpha| = 1 需要控制素数对关联（本质等价于定量 Hardy-Littlewood 孪生素数型估计）；在哥德巴赫方差问题（goldston-1992-hl-goldbach）中，对关联猜想可将 GRH 例外集对数因子由 (log X)^3 压至 log X，但仍无法突破纯 L^2 的 X^(1/2) 与 B09 单点屏障。",
+      "条件依赖与后续改进：全文主定理与 2/3 单零点下界均严格假设 RH 且常数非显式；单零点比例在 RH 下后续已被进一步提升（但仍未证得 100% 单零点）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/pspum/024/9944",
+        "notes": "AMS Proceedings of Symposia in Pure Mathematics, Vol. 24 (1973), pp. 181-193 官方 DOI 落地页（OpenAlex W4241324437）。"
+      }
+    ],
+    "copyright_note": "American Mathematical Society 出版会议文集章节；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查单与官方 DOI 指针，不镜像或托管原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1973-published",
+    "versions": [
+      {
+        "version": "1973-published",
+        "date": "1973",
+        "note": "Proc. Symp. Pure Math. 24 (1973), 181-193"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

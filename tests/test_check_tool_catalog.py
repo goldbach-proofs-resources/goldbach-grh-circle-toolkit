@@ -109,6 +109,34 @@ class CatalogCheckerTest(unittest.TestCase):
         self.write_catalog(catalog)
         self.assert_issue(check_catalog(self.root), "duplicate-id", "helper", "id")
 
+    def test_duplicate_id_ignoring_case(self) -> None:
+        # Shards are files named <id>.json; on macOS and Windows "Helper.json"
+        # and "helper.json" are the same file, so ids must differ beyond case.
+        catalog = self.load_catalog()
+        clash = dict(catalog["entries"][2])
+        clash["id"] = "Helper"
+        catalog["entries"].append(clash)
+        self.write_catalog(catalog)
+        issue = self.assert_issue(check_catalog(self.root), "duplicate-id", "Helper", "id")
+        self.assertIn("ignoring case", issue)
+
+    def test_empty_monolith_with_shards_is_consistent(self) -> None:
+        catalog = self.load_catalog()
+        for entry in catalog["entries"]:
+            self.write(f"docs/catalog.d/{entry['id']}.json", json.dumps(entry, indent=2) + "\n")
+        catalog["entries"] = []
+        self.write_catalog(catalog)
+        self.assertEqual(check_catalog(self.root), [])
+
+    def test_empty_catalog_everywhere(self) -> None:
+        self.write_catalog({"schema_version": 1, "entries": []})
+        issues = check_catalog(self.root)
+        self.assert_issue(issues, "empty-catalog", "<catalog>", "entries")
+
+    def test_entries_must_be_a_list(self) -> None:
+        self.write_catalog({"schema_version": 1, "entries": {}})
+        self.assert_issue(check_catalog(self.root), "invalid-entries", "<catalog>", "entries")
+
     def test_missing_file_path(self) -> None:
         catalog = self.load_catalog()
         catalog["entries"][2]["path"] = "docs/missing.md"

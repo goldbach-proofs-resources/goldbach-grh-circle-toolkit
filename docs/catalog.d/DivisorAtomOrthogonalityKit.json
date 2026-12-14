@@ -1,0 +1,38 @@
+{
+  "id": "DivisorAtomOrthogonalityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "3-bit Boolean cube alternating functional, 5-point signed divisor atom annihilating small divisibility indicators, Möbius threshold-jump complement and prefix reversal, and order-blind 2-color detector minimax optimality with quadratic band collision.",
+  "path": "lean/GoldbachCircleToolkit/DivisorAtomOrthogonalityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.alt",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.ignoresOne",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.alt_ignoresOne",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.alt_shell",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.alt_selector",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.small_divisor",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.hit",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.atom",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.atom_hit",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.atom_shell",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.atom_selector",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.jump_complement",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.signed_prefix",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.prefix_le_cutoff",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.detect",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.mixed",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.least_hit_upper",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.mixed_cost_optimal",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.band_collision",
+    "GoldbachCircleToolkit.DivisorAtomOrthogonality.sum_le_of_least_hit_upper"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorAtomOrthogonalityKit",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/DivisorAtomOrthogonalityKitDemo.lean",
+    "docs/attribution.d/DivisorAtomOrthogonalityKit.md"
+  ]
+}

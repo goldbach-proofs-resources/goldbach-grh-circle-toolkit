@@ -14,7 +14,7 @@ Implements three deterministic, zero-LLM capabilities for `goldbach-proofs-resou
        method, sieve weights, Buchstab & parity barriers
      - `L3_CONDITIONAL_GRH_FRONTIER`: Conditional GRH explicit bounds & major-arc bridges
    Computes a composite `0-100` Value Score in `docs/knowledge_distillation_index.json`
-   while emitting a count-free SSOT Markdown navigation guide (`docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
+   while emitting a count-free SSOT Markdown navigation guide (`docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
 
 2. **Secondary Distillation & Signal-to-Noise Grading on Research Attempts (`distill`)**:
    Audits `docs/attempts/*.md` and `research_handoff/reports/*.md` alongside their
@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import sys
 import time
@@ -872,16 +873,37 @@ def build_distillation_index(
     }
 
 
-def render_distillation_markdown(data: dict[str, Any]) -> str:
+DEFAULT_MD_DIR = "docs/tooling"  # where docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md lives
+
+
+def md_dir_for(root: Path, md_out: Path | None) -> str:
+    """Repo-relative POSIX folder of ``md_out``; DEFAULT_MD_DIR when it is outside ``root``."""
+    if md_out is None:
+        return DEFAULT_MD_DIR
+    try:
+        rel = md_out.resolve().parent.relative_to(Path(root).resolve())
+    except ValueError:
+        return DEFAULT_MD_DIR
+    return rel.as_posix() or "."
+
+
+def render_distillation_markdown(data: dict[str, Any], *, md_dir: str = DEFAULT_MD_DIR) -> str:
     """Render an SSOT-compliant Markdown navigation guide WITHOUT hardcoded total module /
     declaration / example counts in prose, section headers, or table columns (all exact
     numeric counts and scores live in `docs/knowledge_distillation_index.json`).
+
+    ``md_dir`` is the repo-relative folder the guide is written to; every relative link
+    is computed from it, so the guide's links resolve wherever it is placed.
     """
+
+    def link(repo_path: str) -> str:
+        return posixpath.relpath(repo_path, md_dir)
+
     lines = [
         "# 工具总库四层分类导航与内部知识二次蒸馏总览",
         "",
         "> 本导览由 `python scripts/distill_knowledge.py distill --root .` 基于纯确定性规则生成（零大模型推理）。",
-        "> 遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定，本文档不写死模块总数或逐模块声明计数，所有定量指标、价值分与上游复用统计统一存放于机器可读索引 [`knowledge_distillation_index.json`](./knowledge_distillation_index.json)。",
+        f"> 遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定，本文档不写死模块总数或逐模块声明计数，所有定量指标、价值分与上游复用统计统一存放于机器可读索引 [`knowledge_distillation_index.json`]({link('docs/knowledge_distillation_index.json')})。",
         "",
         "## 一、组织级仓库定位与四层架构定义",
         "",
@@ -919,7 +941,7 @@ def render_distillation_markdown(data: dict[str, Any]) -> str:
             guide = str(m["when_to_use"]).replace("|", "\\|")
             syms = ", ".join(f"`{s.split('.')[-1]}`" for s in m["canonical_theorems"][:2]) or "—"
             lines.append(
-                f"| [`{m['id']}`](../{m['path']}) | {dom_zh} | `{m['ranking_tier']}` | {syms} | {guide} |"
+                f"| [`{m['id']}`]({link(m['path'])}) | {dom_zh} | `{m['ranking_tier']}` | {syms} | {guide} |"
             )
         lines.append("")
 
@@ -937,9 +959,9 @@ def render_distillation_markdown(data: dict[str, Any]) -> str:
         t_str = ", ".join(c["task_ids"][:2] or c["cut_refs"][:2]) or "通用专题"
         summary_line = (f"{c['takeaway']} → **{c['action_guidance']}**" if c["takeaway"] else c["action_guidance"]).replace("|", "\\|")
         doc_label = Path(c["path"]).parent.name if Path(c["path"]).name.upper() == "README.MD" else Path(c["path"]).name
-        file_cell = f"[`{doc_label}`](../{c['path']})"
+        file_cell = f"[`{doc_label}`]({link(c['path'])})"
         if c.get("index_shard") and c["index_shard"] != c["path"]:
-            file_cell += f" · [`index.d`](../{c['index_shard']})"
+            file_cell += f" · [`index.d`]({link(c['index_shard'])})"
         lines.append(
             f"| **`{c['grade']}`** | {file_cell} | "
             f"`{t_str}` | `{c['outcome']}` | {summary_line} |"
@@ -1221,7 +1243,7 @@ def main(argv: list[str] | None = None) -> int:
             upstream_root=args.upstream,
             include_commit=args.include_commit,
         )
-        md = render_distillation_markdown(data)
+        md = render_distillation_markdown(data, md_dir=md_dir_for(args.root, args.md_out))
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
             args.json_out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

@@ -1,7 +1,7 @@
 # 2-Adic Core, GRH Short-Interval Variance, Hypercube Spectral, and Local Weighted Cauchy–Schwarz Barriers for Romanoff Density
 
 - **ID**: `ROMANOFF_2ADIC_CORE_GRH_BARRIERS`
-- **Path**: `docs/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md`
+- **Path**: `docs/research/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md`
 - **Catalog Shard**: `docs/catalog.d/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.json`
 - **License**: Apache-2.0 (compatible with repository policy)
 - **Provenance**: Independent mathematical synthesis and quantitative barrier analysis by `@zhaojianqing93`, distilled into standalone, problem-independent theorems, counterexamples, and numerical ceilings (no open-task proof spoilers, no private local paths).

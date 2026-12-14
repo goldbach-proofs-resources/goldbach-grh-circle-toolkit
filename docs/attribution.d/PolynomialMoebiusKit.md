@@ -107,6 +107,17 @@ repository pin the same Lean and Mathlib, so the proofs compile as they are; rew
 look different would have made the attribution harder to check, not easier.  The diff against the
 upstream text is the five items listed under *What changed in the port*, and nothing else.
 
+## A follow-up fix on the header's wording
+
+The module merged in #604 with a header that `scripts/to_delivery_fragment.py` refused to
+export: its prose called the upstream text a "prefix", and that word is one the research desk's
+static guard rejects anywhere in a proof file, code or comment included.  A module that cannot be
+exported as a delivery fragment cannot be pasted into a desk submission, which is the point of
+the kit.  The PR body of #604 said the fragment export was "not run locally"; it had not been,
+and it would have failed.  The follow-up PR replaces the word by a synonym in the header only.
+No declaration or proof changed; the module and its demo were recompiled and the export now
+passes.
+
 ## Generation and review
 
 Generated with GLM-5.4 inside DeepSeek Harness, compiled against the pinned Lean 4.36.0

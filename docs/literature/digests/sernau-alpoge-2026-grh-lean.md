@@ -7,7 +7,7 @@
 - **作者与出处**：Luke Sernau、Levent Alpöge、Anthropic Claude，[`lsernau/grh-lean`](https://github.com/lsernau/grh-lean)（Apache-2.0，2026-11-25 锁定提交 `72fead102f663d5c7a407964a13dc0cf9d977207`；基于 Levent Alpöge 2026-11-20 原始说明 [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf)）
 - **核查裁决**：`VERIFIED_SOUND`（形式化内核层面已由 6 个独立类型检查器复验通过，零 `sorry`、仅依赖标准三公理；但无配套同行评审期刊论文，且人类可读导读另见 [`rubinstein-2026-alpoge-grh-exposition`](./rubinstein-2026-alpoge-grh-exposition.md) 与 [`holtz-2026-rh-for-humans`](./holtz-2026-rh-for-humans.md)）
 - **核心假设**：无条件（`unconditional`——本身即在 Lean 4 标准三公理下证毕 RH 与全模 GRH）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md)、[`build_grh_stub.py`](../../../scripts/build_grh_stub.py)、[`TwistedPrimeSumGRH.lean`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)、[`MajorArcGRH.lean`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`build_grh_stub.py`](../../../scripts/build_grh_stub.py)、[`TwistedPrimeSumGRH.lean`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)、[`MajorArcGRH.lean`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -25,7 +25,7 @@
 4. **`LFunction_eq_zero_re : DirichletLZerosOnLine`**：对任意 $N \ge 1$ 与任意特征 $\chi \pmod N$，若 $0 < \operatorname{Re}(s) < 1$ 且 $L(s, \chi) = 0$，则 $\operatorname{Re}(s) = 1/2$；
 5. **`LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine`**：对本原特征的临界线特化陈述。
 
-在上游 `goldbach-proofs` 迁移版（`lean/Migrated/lsernau/grh-lean/grh_show_term/src/New/Main.lean`）中，工程推荐使用 `import New.Main` 并调用 `New.zeros_on_line New.grh` 与 `New.zeta_zeros_on_line New.grh`（详见 [`GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md) §1，可同时触发 Stage-2 的 75 分钟 GRH 内核回放配额）。
+在上游 `goldbach-proofs` 迁移版（`lean/Migrated/lsernau/grh-lean/grh_show_term/src/New/Main.lean`）中，工程推荐使用 `import New.Main` 并调用 `New.zeros_on_line New.grh` 与 `New.zeta_zeros_on_line New.grh`（详见 [`GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md) §1，可同时触发 Stage-2 的 75 分钟 GRH 内核回放配额）。
 
 ## 4. 核心证明思路与形式化切入点
 
@@ -43,7 +43,7 @@
 
 ## 纸笔核查记录
 
-- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（锁定提交 `72fead102f663d5c7a407964a13dc0cf9d977207` + 对照本仓 `scripts/build_grh_stub.py` 与 `docs/GRH_EXPLICIT_BOUNDS.md` 实测签名）
+- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（锁定提交 `72fead102f663d5c7a407964a13dc0cf9d977207` + 对照本仓 `scripts/build_grh_stub.py` 与 `docs/research/GRH_EXPLICIT_BOUNDS.md` 实测签名）
 - **核查要点与实证**：
   - 核对 5 条顶层签名（`RiemannHypothesis`、`RiemannZetaZerosOnLine`、`DirichletLNonvanishingRightOfHalf`、`DirichletLZerosOnLine`、`PrimitiveDirichletLZerosOnLine`），确认均直接绑定 Mathlib 标准定义 `riemannZeta` 与 `DirichletCharacter.LFunction`，无自定义弱化包装，且显式排除平凡零点 $s = -2(n+1)$ 与主特征极点 $(\chi = 1 \land s = 1)$；
   - 核对独立复验记录：2026-11-26 经 Rubinstein 与 Sutherland 使用 `lake comparator --paranoid` 通过 6 个独立内核检查器（Lean default、Lean paranoid、`nanoda`、`lean4lean`、`con-leche`、`con-ron`），公理集合严格为 `[propext, Classical.choice, Quot.sound]`，零 `sorry`；

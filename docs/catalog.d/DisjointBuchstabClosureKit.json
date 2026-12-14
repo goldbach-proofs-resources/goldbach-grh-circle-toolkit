@@ -1,7 +1,7 @@
 {
   "id": "DisjointBuchstabClosureKit",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "Pure-Mathlib pairwise-disjoint Nat.minFac layer partition for rough composites, disjoint Buchstab L^2 energy bounds, and measure-theoretic Cauchy-Schwarz M_{2,4} support lower bounds.",
   "path": "lean/GoldbachCircleToolkit/DisjointBuchstabClosureKit.lean",
   "import": "GoldbachCircleToolkit.DisjointBuchstabClosureKit",

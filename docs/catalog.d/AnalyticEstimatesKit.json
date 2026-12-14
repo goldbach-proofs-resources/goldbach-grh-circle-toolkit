@@ -1,0 +1,24 @@
+{
+  "id": "AnalyticEstimatesKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Small analytic estimates that analytic number theory keeps re-proving: every positive power beats every power of the logarithm; a positive function on a finite set has a positive lower bound; the tail of a power series with geometrically bounded coefficients; an analytic function is smooth along an affine line and its derivatives along the line are powers of the direction times its own derivatives; Fourier decay from an integrable derivative",
+  "path": "lean/GoldbachCircleToolkit/AnalyticEstimatesKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AnalyticEstimates.eventually_log_rpow_le_rpow",
+    "GoldbachCircleToolkit.AnalyticEstimates.finite_positive_lower",
+    "GoldbachCircleToolkit.AnalyticEstimates.power_series_tail_bound",
+    "GoldbachCircleToolkit.AnalyticEstimates.analyticAt_iteratedDeriv_local",
+    "GoldbachCircleToolkit.AnalyticEstimates.vertical_contDiff",
+    "GoldbachCircleToolkit.AnalyticEstimates.vertical_iteratedDeriv",
+    "GoldbachCircleToolkit.AnalyticEstimates.fourierInv_decay"
+  ],
+  "import": "GoldbachCircleToolkit.AnalyticEstimatesKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/AnalyticEstimatesKitDemo.lean",
+    "docs/attribution.d/AnalyticEstimatesKit.md"
+  ]
+}

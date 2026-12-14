@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "iwaniec-1971-linear-sieve-error",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the error term in the linear sieve",
+  "title_alt": [
+    "论线性筛中的误差项（Iwaniec 1971 筛限处 Rosser–Iwaniec 线性筛先驱论文；含 [I71, Lemma 5] 已实证印刷符号勘误）"
+  ],
+  "authors": [
+    "Henryk Iwaniec"
+  ],
+  "year": 1971,
+  "language": "en",
+  "venue": "Acta Arithmetica 19(1) (1971), 1–30",
+  "identifiers": {
+    "doi": "10.4064/aa-19-1-1-30",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1576513656",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "linear-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "BuchstabLevelKit",
+      "DWellFactorizationKit",
+      "SelbergSieveKit",
+      "FiniteSelbergKernelKit"
+    ]
+  },
+  "one_line_takeaway": "Rosser–Iwaniec 线性筛余项理论的 1971 先驱长文：将筛限处相对余项锐化至 O(1/log y) 与支集规模 O(y/log^2 y)（为 iwaniec-1980 双线性余项铺路），但原文 [I71, Lemma 5] 在 [3, 5] 上的 F(s) 公式存在已由 Lean 4 与数值积分独立实证的印刷反号勘误。",
+  "key_results": [
+    "Develops the combinatorial Rosser-Iwaniec linear-sieve error-term decomposition at the sifting limit, sharpening the main-term relative error to O(1 / log y) (Theorem 4) and bounding the support cardinality of the sieve remainder by O(y / log^2 y) (Theorem 5).",
+    "Establishes the full delay-differential system for the residual linear-sieve functions F_{I71}(s) = s(F_std(s) - 1) and f_{I71}(s) = s(1 - f_std(s)), their Buchstab-Dickman asymptotic matching (omega(infinity) = e^{-gamma}), and an application to Jacobsthal-type covering bounds C_0(r) << r^2 log^2 r.",
+    "Formally verified in Lean 4 by jasondavies-2026-iwaniec-linear-sieve, which uncovered and repaired a real published sign erratum in [I71, Lemma 5] (where F_printed(s) on [3, 5] equals the reflection 4*e^gamma - 6 - F_correct(s) and has the wrong derivative sign +f(s-1)/(s-1) > 0)."
+  ],
+  "digest_path": "docs/literature/digests/iwaniec-1971-linear-sieve-error.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.4064/aa-19-1-1-30 / OpenAlex W1576513656 + jasondavies-2026-iwaniec-linear-sieve Lean 4 erratum audit + verify_batch_10a.py §5 ODE & Simpson refutation)",
+    "summary": "线性筛误差项理论的重要先驱长文，全套主定理已由 `jasondavies-2026-iwaniec-linear-sieve` 在 Lean 4 中零 sorry 形式化；但必须醒目标注原文 `[I71, Lemma 5]` 的真实印刷符号错误（F_printed 在 [3, 5] 上单调递增而非递减，导数完全反号），以及原文 Lemma 10 单调性缺口与奇偶壁垒 f(2) = 0。",
+    "caveats": [
+      "【关键实证勘误】[I71, Lemma 5] 区间 [3, 5] 上印刷符号错误：原文印作 F_printed(s) = s - 6 + 2*e^gamma*(1 - int_1^{s-2} (log t)/(t+1) dt)，正确公式应为 F_correct(s) = 2*e^gamma*(1 + int_1^{s-2} (log t)/(t+1) dt) - s；两者虽在 s=3 重合于 2*e^gamma - 3 ≈ 0.562145，但满足精确反射关系 F_correct + F_printed = 4*e^gamma - 6，导致 F_printed'(s) = +f(s-1)/(s-1) > 0（完全反号）且在 s=5 处错增至 1.115588（真值递减至 0.008702）。该勘误由 `jasondavies-2026-iwaniec-linear-sieve` 在 Lean 4 中捕获修复，并经本仓 `verify_batch_10a.py` §5 独立复验。",
+      "细节证明缺口与补全：据 `jasondavies-2026-iwaniec-linear-sieve` 的 Lean 形式化 BLUEPRINT 记录，原文 [I71, Lemma 10] 存在单调性论证缺口，且 Corollary 3 / Theorem 4 归纳松弛阶须微调为 (log L)^2 / L^2；主定理全部常数均为存在性非显式（constants_effective: false）。",
+      "奇偶壁垒与后续演进（B01 / B04）：本文仍属线性筛范式，严格受制于 f_std(2) = 0（即 f_{I71}(2) = 2）；本文尚未引入 (1+eta)-剖分下的良因子化双线性余项，后者由 Iwaniec 九年后的经典名作 `iwaniec-1980-linear-sieve-error` 完成。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4064/aa-19-1-1-30",
+        "notes": "IMPAN Acta Arithmetica 官方 DOI（Acta Arith. 19(1) (1971), 1–30，波兰数学研究所开放档案）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W1576513656",
+        "notes": "OpenAlex 权威书目索引（W1576513656，2026-12 实时核验被引 39 次）。"
+      }
+    ],
+    "copyright_note": "1971 年 Acta Arithmetica（IMPAN）开放档案经典论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、勘误核查单与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1971-published",
+    "versions": [
+      {
+        "version": "1971-published",
+        "date": "1971",
+        "note": "Acta Arithmetica 19(1) (1971), 1-30 (note published sign erratum in Lemma 5 repaired by jasondavies-2026-iwaniec-linear-sieve)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

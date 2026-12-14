@@ -1,0 +1,15 @@
+{
+  "id": "AnalyticTricksKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "相位回归、单位根间隙、倾斜 Dirichlet 核",
+  "path": "lean/GoldbachCircleToolkit/AnalyticTricksKit.lean",
+  "symbols": [
+    "simultaneous_phase_recurrence",
+    "tiltedDirichletKernel_norm_le"
+  ],
+  "import": "GoldbachCircleToolkit.AnalyticTricksKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

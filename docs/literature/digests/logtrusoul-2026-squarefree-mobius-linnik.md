@@ -19,7 +19,7 @@ LogTruSoul，2026 年独立研究归档，首版 `v1.0.0`。GitHub 的公开发�
 ## 4. 核心证明思路与形式化切入点
 
 - **二次移位**使用 CRT 筛给出平方自由密度，再用傅里叶正交性和平方差因式分解控制稀疏四阶矩。社区单点能量界给出坏参数数目 $o(M)$。工具库的 [PolynomialMomentBarrierKit](../../../lean/GoldbachCircleToolkit/PolynomialMomentBarrierKit.lean) 提供相关矩方法的阅读入口。
-- **莫比乌斯分类**对 $N-p>0$ 应用平方约数恒等式，截断后用素数等差数列估计与一致可求和的 Euler 乘积。乘积 $S_N$ 去掉所有整除 $N$ 的素数因子。对平方自由计数去权后，用社区的有符号抵消作加减分解。相关奇偶问题可参见 [反射奇偶文献笔记](../../ReflectedParityLiterature.md)。
+- **莫比乌斯分类**对 $N-p>0$ 应用平方约数恒等式，截断后用素数等差数列估计与一致可求和的 Euler 乘积。乘积 $S_N$ 去掉所有整除 $N$ 的素数因子。对平方自由计数去权后，用社区的有符号抵消作加减分解。相关奇偶问题可参见 [反射奇偶文献笔记](../surveys/ReflectedParityLiterature.md)。
 - **Linnik 分割**用上游加权质量和二阶能量预算，经 Cauchy–Schwarz 得到两支撑总和的下界。反射保持奇数区间，容斥把支撑余量变成分割点计数，有限集合差给出删除稳健性。相关能量方法可参见 [LinnikZeroDiagMajorantKit](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)。
 
 ## 5. 已知勘误、边界局限与排雷警示

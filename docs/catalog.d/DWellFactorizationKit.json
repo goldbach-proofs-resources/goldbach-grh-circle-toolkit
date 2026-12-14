@@ -1,7 +1,7 @@
 {
   "id": "DWellFactorizationKit",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "Combinatorial greedy 2/3-bucket well-factorable list factorization and Pascadi anatomy criteria, plus arithmetic optimization checks for explicitly written piecewise-linear exponent formulas (Lean checks the optimization arithmetic only, not the analytic derivation from Kuznetsov/Watt/primes)",
   "path": "lean/GoldbachCircleToolkit/DWellFactorizationKit.lean",
   "symbols": [

@@ -7,7 +7,7 @@
 - **作者与出处**：Ethan Simpson Lee, Paweł Nosal，*Journal of Number Theory* **283** (2026), 241–258（DOI: `10.1016/j.jnt.2025.12.003`，预印本 `arXiv:2312.05628v4`，2025-10-02）
 - **核查裁决**：`VERIFIED_SOUND`（JNT 同行评审正式发表论文；全常数显式有效，我们通过左右极限连续性扫描独立复验了全部实数 $x \in [101, 200{,}000]$ 上的 $\psi$ 与 $x \in [2{,}657, 200{,}000]$ 上的 $\vartheta$ 零违例，并实测验证了 $101^-$ 与 $2{,}657^-$ 处的精确阈值尖锐性）
 - **核心假设**：黎曼猜想 RH（`rh`）；全常数显式有效（`constants_effective: true`）
-- **关联障碍与模块**：无阻塞障碍；模块 [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevThetaKit`](../../../lean/GoldbachCircleToolkit/ChebyshevThetaKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)、[`MERTENS_PEER_LEARNING`](../../MERTENS_PEER_LEARNING.md)
+- **关联障碍与模块**：无阻塞障碍；模块 [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevThetaKit`](../../../lean/GoldbachCircleToolkit/ChebyshevThetaKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`MERTENS_PEER_LEARNING`](../../research/MERTENS_PEER_LEARNING.md)
 
 ## 2. 核心问题与一页导读
 
@@ -32,7 +32,7 @@
 ## 4. 关键方法机制与本仓工具库衔接
 
 - **双路线显式证明**：对 $x \le 10^{19}$ 接入 Büthe (2018) 显式计算范围；对 $x > 10^{19}$，Theorem 1.1 将 Goldston 的 $\psi_1(x) = \int_2^x \psi(t)\,dt$ 有限差分法显式化（Lemma 3.1 结合 Lehman 引理与 $H_1 = 10^7$ 零点数据库），Theorem 1.2 则使用 Rosser–Schoenfeld 平滑显式公式导出全区间简洁形式，最后通过分部求和推出 Corollary 1.3 的四条 Mertens 误差界。
-- **与本仓工具库衔接**：可直接作为 [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)（`schoenfeld_theta_transfer` 与 `mertens_absolute_limit_closure_of_tendsto`）及 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md) 显式常数层的升级参照；配合 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md) 在 Lean 4 生态中可消去 RH 假设。
+- **与本仓工具库衔接**：可直接作为 [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)（`schoenfeld_theta_transfer` 与 `mertens_absolute_limit_closure_of_tendsto`）及 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md) 显式常数层的升级参照；配合 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md) 在 Lean 4 生态中可消去 RH 假设。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

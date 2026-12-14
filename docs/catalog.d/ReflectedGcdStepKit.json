@@ -24,6 +24,6 @@
   "references": [
     "lean/Examples/ReflectedGcdStepKitDemo.lean",
     "docs/attribution.d/ReflectedGcdStepKit.md",
-    "docs/ReflectedParityLiterature.md"
+    "docs/literature/surveys/ReflectedParityLiterature.md"
   ]
 }

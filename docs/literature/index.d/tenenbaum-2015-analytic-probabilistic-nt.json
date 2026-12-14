@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "tenenbaum-2015-analytic-probabilistic-nt",
+  "track": "classic",
+  "resource_type": "monograph",
+  "title": "Introduction to Analytic and Probabilistic Number Theory",
+  "title_alt": [
+    "解析数论与概率数论导引（第 3 版，AMS 研究生数学丛书第 163 卷）"
+  ],
+  "authors": [
+    "Gérald Tenenbaum"
+  ],
+  "year": 2015,
+  "language": "en",
+  "venue": "AMS Graduate Studies in Mathematics Vol. 163 (3rd ed., translated from French by Patrick D. F. Ion), Providence, RI",
+  "identifiers": {
+    "doi": "10.1090/gsm/163",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1562455717",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "large-sieve",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "SmoothMoebiusKit",
+      "BuchstabLevelKit",
+      "LargeValuesRankinSieveKit",
+      "SelbergSieveKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "光滑（friable）与粗糙（rough）整数、Dickman rho(u)、Buchstab omega(u) 与概率数论的权威总纲（AMS GSM 163 第 3 版），严守版权红线仅作三篇章节-工具库导航索引。",
+  "key_results": [
+    "Part I (Elementary Methods): Chebyshev/Mertens estimates, Selberg's elementary PNT, Brun and Selberg sieves, and basic large sieve inequalities (mapping to ExplicitChebyshevMertensKit, SelbergSieveKit).",
+    "Part II (Complex Analytic Methods): Dirichlet series, Perron's formula, Riemann zeta zero-free regions, explicit PNT error terms, Dirichlet L-functions, and primes in arithmetic progressions.",
+    "Part III (Probabilistic Methods): Turan-Kubilius, Erdos-Kac, Halasz mean values, saddle-point method, Dickman's function rho(u) for friable integers Psi(x, y), and Buchstab's function omega(u) for rough integers Phi(x, y) (mapping directly to SmoothMoebiusKit, BuchstabLevelKit, LargeValuesRankinSieveKit)."
+  ],
+  "digest_path": "docs/literature/digests/tenenbaum-2015-analytic-probabilistic-nt.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + DOI 10.1090/gsm/163 / OpenAlex W1562455717 + chapter-to-toolkit navigation audit + verify_batch_10b.py §3)",
+    "summary": "解析与概率数论（尤其光滑数/粗糙数与鞍点法）最具权威性的研究生教材与工具书，已在 verify_batch_10b.py §3 独立数值验证 Dickman 函数 rho(u)（含次主项修正）、Buchstab 函数 omega(u) 超指数收敛至 e^(-gamma) 以及 X=20000 实证计数；严格遵守 AMS 出版版权红线，仅提供书目与章节-模块导航。",
+    "caveats": [
+      "严格 AMS 版权红线：AMS Graduate Studies in Mathematics Vol. 163 为受版权保护专著，本仓仅提供独立撰写的章节-模块导航与官方 DOI 指针，严禁任何原文镜像或扫描 PDF。",
+      "渐近常数与光滑数适用范围：Part III 中 Hildebrand-Tenenbaum 鞍点公式与 Dickman 渐近式在 u = log x / log y 很大时需注意主项与二次修正项的适用边界，多数隐含常数非显式。",
+      "译者书目口径提示：OpenAlex W1562455717 将英文第 3 版译者 Patrick D. F. Ion 并列为作者字段，规范引用仍以 Gérald Tenenbaum 为唯一著作人、Patrick D. F. Ion 为译者。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/gsm/163",
+        "notes": "AMS Graduate Studies in Mathematics Vol. 163 (3rd ed., 2015) 官方 DOI 页面。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://bookstore.ams.org/gsm-163",
+        "notes": "AMS Bookstore 官方出版商书目页面。"
+      }
+    ],
+    "copyright_note": "AMS 版权专著（GSM Vol. 163, DOI: 10.1090/gsm/163）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的章节-工具库导航地图与官方出版商指针，绝不镜像原文或扫描件。"
+  },
+  "lifecycle": {
+    "latest_version": "AMS-GSM-163-3rd-ed-2015",
+    "versions": [
+      {
+        "version": "AMS-GSM-163-3rd-ed-2015",
+        "date": "2015",
+        "note": "3rd English edition, AMS Graduate Studies in Mathematics Vol. 163"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

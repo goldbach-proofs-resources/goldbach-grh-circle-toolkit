@@ -7,7 +7,7 @@
 - **作者与出处**：nisbenz、eequaled，[`nisbenz/goldbach-grh-lean`](https://github.com/nisbenz/goldbach-grh-lean)（上游 PR [`#7068`](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/7068)，锁定提交 `06abbc6bee89b90a5b76ee52a9ce27caf7d64153`，2026-12-02）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（已实测核查双工具链架构与 97 个 `v4.36.0` 模块；**重大法律与工程提醒：仓库根目录缺少 `LICENSE` 文件（`license: null`），严禁拷贝代码，且旧层 `lean/` 含 7 条自定义公理**）
 - **核心假设**：广义黎曼猜想（`grh`）与无条件有限内核验证（`unconditional`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)、[`build_grh_stub`](../../../scripts/build_grh_stub.py)、[`MajorArcGRH`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`TwistedPrimeSumGRH`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`build_grh_stub`](../../../scripts/build_grh_stub.py)、[`MajorArcGRH`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`TwistedPrimeSumGRH`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)
 
 ## 2. 核心问题与一页导读
 

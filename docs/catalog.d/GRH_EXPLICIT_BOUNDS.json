@@ -1,0 +1,7 @@
+{
+  "id": "GRH_EXPLICIT_BOUNDS",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "RH/GRH 显式界入口、常数窗口、内核预算",
+  "path": "docs/research/GRH_EXPLICIT_BOUNDS.md"
+}

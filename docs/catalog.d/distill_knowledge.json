@@ -12,7 +12,7 @@
   ],
   "references": [
     "docs/tooling/KNOWLEDGE_DISTILLATION.md",
-    "docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md",
+    "docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md",
     "docs/knowledge_distillation_index.json",
     "docs/attribution.d/KNOWLEDGE_DISTILLATION.md"
   ]

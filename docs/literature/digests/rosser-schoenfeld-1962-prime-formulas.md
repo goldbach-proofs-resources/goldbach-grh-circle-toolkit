@@ -7,7 +7,7 @@
 - **作者与出处**：J. Barkley Rosser, Lowell Schoenfeld，*Illinois Journal of Mathematics* 6 (1962), 64–94（`Zbl 0122.05001`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（全部显式不等式经 Python 全跳点扫描核验成立，但分段起点阈值如 $17, 113, 285, 286$ 极度紧致且单双侧不对称）
 - **核心假设**：无条件（依赖早期有限高度黎曼零点检验 `finite-rh`），**全显式有效常数**（`constants_effective: true`）
-- **关联本仓模块**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`ArithmeticDivisorConstantsKit`](../../../lean/GoldbachCircleToolkit/ArithmeticDivisorConstantsKit.lean)、[`PartialSummationKit`](../../../lean/GoldbachCircleToolkit/PartialSummationKit.lean)、[`MERTENS_PEER_LEARNING`](../../MERTENS_PEER_LEARNING.md)
+- **关联本仓模块**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`ArithmeticDivisorConstantsKit`](../../../lean/GoldbachCircleToolkit/ArithmeticDivisorConstantsKit.lean)、[`PartialSummationKit`](../../../lean/GoldbachCircleToolkit/PartialSummationKit.lean)、[`MERTENS_PEER_LEARNING`](../../research/MERTENS_PEER_LEARNING.md)
 
 ## 2. 核心问题与一页导读
 
@@ -45,7 +45,7 @@ Rosser 与 Schoenfeld（1962）是显式素数分布（Explicit Prime Number The
   - $\sum_{p \le x} 1/p \le \log\log x + B + \frac{1}{2(\log x)^2}$ 在 $x = 285$ 处严格失败（`0.01584922 > 0.01564914`），精确穿越点位于 $x \approx 285.33$，因此整数起效点必须写 $x \ge 286$；
   - 对应 Mertens 乘积下界在 $x = 284$ 处失败（`-0.01608885 < -0.01566862`），起效于 $x \ge 285$。
 - **高危边界 2（$x = 113$ 处的刀尖裕度）**：`1.25506` 与 `1.03883` 分别仅比 $x = 113$ 处的真实值高出 `1.3e-6` 与 `9.4e-6`；在 Lean 数值封口中必须以足够高的区间精度（如 `ChebyshevKernelSieveKit` 的 64-bit 网格）处理 $x = 113$ 附近。
-- **现代高精度替代边界**：当任务目标为 $x \ge 10^{15}$ 上 $O(10^{-6}/\log x)$ 级 Mertens 误差（详见本仓 [`MERTENS_PEER_LEARNING`](../../MERTENS_PEER_LEARNING.md)）时，1962 的 $\frac{1}{2(\log x)^2}$ 常数过宽，须结合 `buthe-2018-analytic-psi-explicit`、Axler (2018)、BKLNW (2021) 或 `schoenfeld-1976-chebyshev-bounds`（RH）。
+- **现代高精度替代边界**：当任务目标为 $x \ge 10^{15}$ 上 $O(10^{-6}/\log x)$ 级 Mertens 误差（详见本仓 [`MERTENS_PEER_LEARNING`](../../research/MERTENS_PEER_LEARNING.md)）时，1962 的 $\frac{1}{2(\log x)^2}$ 常数过宽，须结合 `buthe-2018-analytic-psi-explicit`、Axler (2018)、BKLNW (2021) 或 `schoenfeld-1976-chebyshev-bounds`（RH）。
 
 ## 纸笔核查记录
 
@@ -70,4 +70,4 @@ Rosser 与 Schoenfeld（1962）是显式素数分布（Explicit Prime Number The
 
 - zbMATH 书目页：`https://zbmath.org/0122.05001`（*Illinois J. Math.* 6 (1962), 64–94）。
 - 查询获取计划：`python scripts/lit_fetch.py --id rosser-schoenfeld-1962-prime-formulas`（非营利 MIT/Apache-2.0 兼容独立摘要，不镜像原始 PDF）。
-- 本仓关联指南：[`docs/MERTENS_PEER_LEARNING.md`](../../MERTENS_PEER_LEARNING.md) 与 [`lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)。
+- 本仓关联指南：[`docs/research/MERTENS_PEER_LEARNING.md`](../../research/MERTENS_PEER_LEARNING.md) 与 [`lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)。

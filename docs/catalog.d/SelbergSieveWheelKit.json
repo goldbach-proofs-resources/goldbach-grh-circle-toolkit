@@ -1,0 +1,11 @@
+{
+  "id": "SelbergSieveWheelKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Selberg 筛权、无平方轮模、二幂移位桥",
+  "path": "lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean",
+  "import": "GoldbachCircleToolkit.SelbergSieveWheelKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

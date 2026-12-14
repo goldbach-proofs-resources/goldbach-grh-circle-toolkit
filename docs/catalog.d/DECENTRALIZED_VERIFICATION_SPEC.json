@@ -1,0 +1,10 @@
+{
+  "id": "DECENTRALIZED_VERIFICATION_SPEC",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "沙箱化分布式增量 Lean 内核验真协议规范：威胁模型、离线沙箱边界、防繁饰器伪造、签名者白名单与 RFC 6962 一致性证明",
+  "path": "docs/tooling/DECENTRALIZED_VERIFICATION_SPEC.md",
+  "references": [
+    "scripts/decentralized_verifier.py"
+  ]
+}

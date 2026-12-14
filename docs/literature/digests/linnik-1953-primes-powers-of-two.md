@@ -7,7 +7,7 @@
 - **作者与出处**：Yuri V. Linnik，*Matematicheskii Sbornik (N.S.)* 32(74), No. 1 (1953), 3–60（俄文题名：*О сложении простых чисел со степенями одного и того же числа*；承接 Linnik 1951 GRH 条件版 *Trudy Mat. Inst. Steklov.* 38, 152–169 · [`Zbl 0050.03001`](https://zbmath.org/0050.03001) · `MR0055767`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（哥德巴赫–林尼克问题的无条件奠基论文，开创了「二元圆法 + 2 的幂指数和 + 零点密度」范式；其未明示的绝对常数 $K$ 已被 [`heath-brown-puchta-2002-powers-of-two`](./heath-brown-puchta-2002-powers-of-two.md)、[`pintz-ruzsa-2003-linnik-goldbach-i`](./pintz-ruzsa-2003-linnik-goldbach-i.md) 与 [`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md) 压至 $K = 8$ 无条件 / $K = 6$ GRH）
 - **核心假设**：无条件（`unconditional`），阈值与 $K$ **非显式**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`RieszLinnikGRHKit`](../../../lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean)、[`TruncatedLinnikDirichletKit`](../../../lean/GoldbachCircleToolkit/TruncatedLinnikDirichletKit.lean)、[`LINNIK_GRH_ROADMAP`](../../LINNIK_GRH_ROADMAP.md)、[`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`RieszLinnikGRHKit`](../../../lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean)、[`TruncatedLinnikDirichletKit`](../../../lean/GoldbachCircleToolkit/TruncatedLinnikDirichletKit.lean)、[`LINNIK_GRH_ROADMAP`](../../research/LINNIK_GRH_ROADMAP.md)、[`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../research/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)
 
 ## 2. 核心问题与一页导读
 
@@ -32,11 +32,11 @@
 2. **本仓 Lean 4 完整工程生态**：
    - [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean) 形式化了无对角线 Parseval 恒等式与偶/奇二进制指数和 $G_0, G_1$；
    - [`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean) 专门刻画了 $\alpha = 1/3$ 处的精确模 $3$ 振荡（$\gamma_3(1) = -1/2$ 导致 $(-1/2)^K$ 随 $K$ 奇偶变号）；
-   - [`RieszLinnikGRHKit`](../../../lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean)、[`TruncatedLinnikDirichletKit`](../../../lean/GoldbachCircleToolkit/TruncatedLinnikDirichletKit.lean)、[`LINNIK_GRH_ROADMAP`](../../LINNIK_GRH_ROADMAP.md) 与 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md) 系统梳理了当前向 $K \le 5$ 及亚幂次移位推进的全部 Lean 4 模块与障碍。
+   - [`RieszLinnikGRHKit`](../../../lean/GoldbachCircleToolkit/RieszLinnikGRHKit.lean)、[`TruncatedLinnikDirichletKit`](../../../lean/GoldbachCircleToolkit/TruncatedLinnikDirichletKit.lean)、[`LINNIK_GRH_ROADMAP`](../../research/LINNIK_GRH_ROADMAP.md) 与 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../research/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md) 系统梳理了当前向 $K \le 5$ 及亚幂次移位推进的全部 Lean 4 模块与障碍。
 
 ## 5. 已知勘误、边界局限与排雷警示
 
-- **不能压低至 $K = 0$**：随着 $K$ 递减至 $K \le 5$，现有水平集测度界与 Romanoff 二进核障碍（见 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)）迅速收紧；特别地，当 $K = 0$ 时完全退化为二元哥猜与 `B09` 单对数缺口。
+- **不能压低至 $K = 0$**：随着 $K$ 递减至 $K \le 5$，现有水平集测度界与 Romanoff 二进核障碍（见 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS`](../../research/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)）迅速收紧；特别地，当 $K = 0$ 时完全退化为二元哥猜与 `B09` 单对数缺口。
 - **指数下界 $k_i \ge 0$ vs $k_i \ge 1$ 的小偶数边界**：对于 $K = 2$，若要求 $k_i \ge 1$，最小可表数为 $2 + 2 + 2^1 + 2^1 = 8$，故 $2N = 6$ 不在覆盖范围内；若允许 $k_i \ge 0$（即包含 $2^0 = 1$），则 $6 = 2 + 2 + 1 + 1$ 亦被覆盖。形式化小偶数初值区间时须明示 $k_i$ 下界。
 - **版权红线**：本仓仅维护非营利学术摘要、核查记录与官方书目指针，不镜像 1953 俄文原刊 PDF。
 
@@ -64,5 +64,5 @@
 ## 7. L3 正文与源码获取指引
 
 - 官方书目索引：zbMATH `https://zbmath.org/0050.03001` · MathSciNet `https://mathscinet.ams.org/mathscinet-getitem?mr=0055767`
-- 现代核心后续文献与本仓文档：[`heath-brown-puchta-2002-powers-of-two`](./heath-brown-puchta-2002-powers-of-two.md)、[`pintz-ruzsa-2003-linnik-goldbach-i`](./pintz-ruzsa-2003-linnik-goldbach-i.md)、[`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md)、[`LINNIK_GRH_ROADMAP`](../../LINNIK_GRH_ROADMAP.md)。
+- 现代核心后续文献与本仓文档：[`heath-brown-puchta-2002-powers-of-two`](./heath-brown-puchta-2002-powers-of-two.md)、[`pintz-ruzsa-2003-linnik-goldbach-i`](./pintz-ruzsa-2003-linnik-goldbach-i.md)、[`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md)、[`LINNIK_GRH_ROADMAP`](../../research/LINNIK_GRH_ROADMAP.md)。
 - 版权提示：请通过机构图书馆或正版渠道查阅原文，本仓仅提供非营利学术导航。

@@ -1,0 +1,24 @@
+{
+  "id": "SignedPolynomialTripleKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound ordered triples with prescribed a + b - c and P(a) + P(b) - P(c) for any integer polynomial of degree at least two, excluding a = c and b = c. Gives a linear divisor bound off the zero residual, a uniform bound at zero, and an arbitrary positive power bound on boxes.",
+  "path": "lean/GoldbachCircleToolkit/SignedPolynomialTripleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedPolynomialTriple.IsFiber",
+    "GoldbachCircleToolkit.SignedPolynomialTriple.pair_rigidity",
+    "GoldbachCircleToolkit.SignedPolynomialTriple.bounded_of_eq",
+    "GoldbachCircleToolkit.SignedPolynomialTriple.card_le_of_ne",
+    "GoldbachCircleToolkit.SignedPolynomialTriple.card_le_rpow"
+  ],
+  "import": "GoldbachCircleToolkit.SignedPolynomialTripleKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ArithmeticDivisorConstantsKit",
+    "GoldbachCircleToolkit.PolynomialEnergyKit"
+  ],
+  "references": [
+    "lean/Examples/SignedPolynomialTripleKitDemo.lean",
+    "docs/attribution.d/SignedPolynomialTripleKit.md"
+  ]
+}

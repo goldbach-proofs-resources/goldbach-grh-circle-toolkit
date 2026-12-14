@@ -1,7 +1,7 @@
 {
   "id": "GoldbachBound",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "An explicit counting bound for Goldbach representations of odd n: the number of u <= n with u and n - u both prime is at most n * prod over odd p <= z of (1 - 2/p), plus tau(M)^2 and 2(z+1), where M is the product of the odd primes up to z. The local densities of the singular series are established from scratch (modulo p fibres, and the CRT product formula pairCountZ M b = prod over p dividing M of (p - 2) or (p - 1)).",
   "path": "lean/GoldbachCircleToolkit/GoldbachBound.lean",
   "import": "GoldbachCircleToolkit.GoldbachBound",

@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-fermat-catalan-signature-refinements",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "Records the ABC-to-finiteness argument, an elementary classification of divisor-minimal hyperbolic signatures containing exponent 2, fixed-signature reciprocal-sum cutoffs, and explicitly conditional effective-height bounds. The sharp Fermat–Catalan list remains unproved and no Lean formalization is claimed.",
+  "path": "docs/attempts/2026-12-13-fermat-catalan-signature-refinements.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-13-fermat-catalan-signature-refinements.md",
+    "docs/attribution.d/2026-12-13-fermat-catalan-signature-refinements.md"
+  ]
+}

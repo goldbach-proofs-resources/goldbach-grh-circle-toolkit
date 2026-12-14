@@ -1,0 +1,41 @@
+{
+  "id": "Gap2DCubicCountingKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Pure-Mathlib 1D arithmetic-progression cubic counting, exact cubic congruence modulus lifting, 2D generalized arithmetic progression (GAP) cubic intersection O(M^ε (min(L₁,L₂) + M^(1/3))) ≤ O(M^(1/2+ε)) bounds, universal I₄ doubling cubic preimage bound, exact equivalence between breaking the M^(1/2) threshold for 2D GAP cubes and cube differences, and quantitative moment sharpness barriers.",
+  "path": "lean/GoldbachCircleToolkit/Gap2DCubicCountingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Gap2DCubicCounting.phaseExp",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.evalPhase",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.Q4",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.ell",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.rDefect",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.maxDivisor",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.cubic_fourth_moment_le",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.ap_cubes_interval_card_le",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.ap_cubes_card_le",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.ap_cubes_range_card_le",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.gap2D",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.cubic_cong_modulus_lower_bound",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.gap2d_cubes_bound",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.gap2d_cubes_sqrt_bound",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.doubling_cubic_preimage_bound",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.gap2d_cube_diffs_bound",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.Gap2DCubicPowerSaving",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.Gap2DCubeDiffPowerSaving",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.gap2d_cubes_iff_diffs",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.meta_barrier_c1_squares_explicit",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.meta_barrier_c1_squares",
+    "GoldbachCircleToolkit.Gap2DCubicCounting.meta_barrier_c2_full_interval_lower"
+  ],
+  "references": [
+    "lean/Examples/Gap2DCubicCountingKitDemo.lean",
+    "docs/attribution.d/Gap2DCubicCountingKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.Gap2DCubicCountingKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ArithmeticDivisorConstantsKit",
+    "GoldbachCircleToolkit.CubicPairSumFiberKit"
+  ]
+}

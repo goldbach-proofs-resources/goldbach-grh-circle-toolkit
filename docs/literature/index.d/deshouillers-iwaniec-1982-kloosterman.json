@@ -79,7 +79,7 @@
     "caveats": [
       "已机器证伪的印刷版勘误（p. 257，case u = A，对应本仓 DIZeroFrequencyPrintRefuteKit）：原文印刷版声称系数 1 零频界 |S_{aa}(0, m_1 - m_2; c)| <= (m_1 - m_2, c)，在 Gamma_0(49) 尖点 a = 1/7（q=49, w=7, u=1, gamma=7, c_K=49, 14 个允许类 delta === +-1 mod 7）与 n = 7 处实测和为 14*cos(2*pi/7) ~ 8.728857 > 7 = (7, 49)，直接证伪！本仓 DIZeroFrequencyKit 已正式证明修正界 <= 2^{omega(gcd(w, q/w))} * (n, c_K)（该反例处为 14）；因 2^{omega(gcd(w,q/w))} <= tau(q) << q^eps，该修补不破坏 (1.27) 的最终 c^{1/2+eps} 渐近形式，但 Lean 形式化严禁照抄印刷版系数 1 中间引理。",
       "例外特征值与 Selberg 特征值猜想：Kuznetsov 谱大筛与 Kloosterman 多重和的最终指数依赖于 Gamma_0(q) 上 Maass 尖点形式最小正特征值 lambda_1 >= 1/4 - theta_S^2（无条件当时用 Selberg 3/16，现代用 Kim-Sarnak theta_S = 7/64；若假定 Selberg 特征值猜想 theta_S = 0 则更强）。",
-      "二元哥猜大移位壁垒（B13 / B05）与本仓形式化边界：本文谱估计用于 BFI/Pascadi 时对固定移位极为强力，但在二元哥猜区域 Q（a = N）处受阻于 B13；此外据 docs/BESSEL_KUZNETSOV_DI.md，本仓已形式化 Bessel 核、DI (5.1) 混合大筛（显式常数 6*e*sqrt(pi) + 8*e*pi）、尖点 Kloosterman 局部分解、Proposition 3 (1.26) 与零频修正界，但完整 Kuznetsov 迹公式与 (1.27) 振荡/Poisson 步骤在 Lean 中仍待完成。"
+      "二元哥猜大移位壁垒（B13 / B05）与本仓形式化边界：本文谱估计用于 BFI/Pascadi 时对固定移位极为强力，但在二元哥猜区域 Q（a = N）处受阻于 B13；此外据 docs/research/BESSEL_KUZNETSOV_DI.md，本仓已形式化 Bessel 核、DI (5.1) 混合大筛（显式常数 6*e*sqrt(pi) + 8*e*pi）、尖点 Kloosterman 局部分解、Proposition 3 (1.26) 与零频修正界，但完整 Kuznetsov 迹公式与 (1.27) 振荡/Poisson 步骤在 Lean 中仍待完成。"
     ],
     "checklist": {
       "quantifiers_uniformity": "PASS",

@@ -433,10 +433,25 @@ class DistillKnowledgeTest(unittest.TestCase):
         self.assertGreaterEqual(data["summary"]["attempt_index_shards_linked"], 5)
         md = DK.render_distillation_markdown(data)
         self.assertIn("L1 · 全 Lean 社区通用纯 Mathlib 数学层", md)
-        self.assertIn("docs/attempts/index.d/", md)
+        self.assertIn("](../attempts/index.d/", md)  # links are relative to docs/tooling/
         self.assertIsNone(re.search(r"共\s*`?\d+`?\s*个模块", md))
         self.assertNotIn("已收录形式化模块总数", md)
 
+
+    def test_markdown_links_follow_the_output_folder(self) -> None:
+        # The guide lives in docs/tooling/ (#666); links must resolve from there,
+        # and from any other folder --md-out points to.
+        data = DK.build_distillation_index(REPO_ROOT, upstream_root=None)
+        md = DK.render_distillation_markdown(data)
+        self.assertIn("](../../lean/GoldbachCircleToolkit/", md)
+        self.assertIn("](../knowledge_distillation_index.json)", md)
+        self.assertNotRegex(md, r"\]\(\.\./lean/")
+        md_docs = DK.render_distillation_markdown(data, md_dir="docs")
+        self.assertIn("](../lean/GoldbachCircleToolkit/", md_docs)
+        self.assertIn("](knowledge_distillation_index.json)", md_docs)
+        self.assertEqual(DK.md_dir_for(REPO_ROOT, REPO_ROOT / "docs" / "tooling" / "X.md"), "docs/tooling")
+        self.assertEqual(DK.md_dir_for(REPO_ROOT, Path("/elsewhere/X.md")), DK.DEFAULT_MD_DIR)
+        self.assertEqual(DK.md_dir_for(REPO_ROOT, None), DK.DEFAULT_MD_DIR)
 
 if __name__ == "__main__":
     unittest.main()

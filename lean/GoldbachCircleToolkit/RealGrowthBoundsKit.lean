@@ -27,7 +27,7 @@ result on main for each theorem.
 
 ## Attribution
 
-Source repository CGAndGameEngineLearner/goldbach-proofs at commit `1e0dc60e`
+Source repository CGandGameEngineLearner/goldbach-proofs at commit `1e0dc60e`
 (Apache-2.0). The statements and proofs are taken from it; the notice carried
 by each source file is reproduced verbatim below. The full attribution card
 is `docs/attribution.d/RealGrowthBoundsKit.md`.

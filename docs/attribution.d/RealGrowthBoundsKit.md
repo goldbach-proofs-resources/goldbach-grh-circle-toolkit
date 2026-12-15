@@ -9,7 +9,7 @@ or proof here is new, and no definition is introduced. One further upstream help
 standard-library theorem and is only recorded in the module header (name map); it is not
 restated.
 
-Source repository: `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
+Source repository: `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
 (Apache-2.0, the repository licence). All files are under `lean/Conjectures/`. I read no file
 under `Cuts/` and no file named `Refuted*`.
 

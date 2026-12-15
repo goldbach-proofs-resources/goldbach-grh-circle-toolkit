@@ -1,0 +1,20 @@
+{
+  "id": "FinitePackingKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Greedy partition of a real-weighted list into two capacity-limited lists and a remainder. Tail excess bounds the unused space. Ordered interval lengths sum to at most the enclosing length.",
+  "path": "lean/GoldbachCircleToolkit/FinitePackingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FinitePacking.tailExcess",
+    "GoldbachCircleToolkit.FinitePacking.exists_partition_with_tail_bounds",
+    "GoldbachCircleToolkit.FinitePacking.sum_lengths_le_of_ordered"
+  ],
+  "references": [
+    "docs/attribution.d/FinitePackingKit.md",
+    "lean/Examples/FinitePackingKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.FinitePackingKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

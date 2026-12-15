@@ -17,7 +17,7 @@ Main theorems:
 Attribution and provenance.  The three headline statements, the auxiliary lemmas
 `ordered_separated_lower` and `finite_positive_inverse_squares`, and the core of their proofs
 are adapted from `lean/Conjectures/Goldbach/CosetBlockModelL1.lean`, lines 4757–4885, of the
-repository CGAndGameEngineLearner/goldbach-proofs at commit 1e0dc60e (Apache-2.0), where they
+repository CGandGameEngineLearner/goldbach-proofs at commit 1e0dc60e (Apache-2.0), where they
 sit in the namespace `OAI.Ostmann` behind the markers `-- Upstream module SeparatedInverseSquares`
 and `-- Upstream module SeparatedSetSquares`.  Those lines carry no notice of their own; the
 section of the upstream file that contains them opens with the notice, reproduced verbatim:

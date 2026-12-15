@@ -9,7 +9,7 @@ the new ones are extractions of steps that were inline in the upstream proofs, a
 which.
 
 Source: `lean/Conjectures/Goldbach/CosetBlockModelL1.lean` in
-`CGAndGameEngineLearner/goldbach-proofs`, lines 4757–4885 at commit `1e0dc60e`, in the
+`CGandGameEngineLearner/goldbach-proofs`, lines 4757–4885 at commit `1e0dc60e`, in the
 namespace `OAI.Ostmann`.  I read that file only.  Nine other non-Cut files carry the same two
 blocks, `SeparatedInverseSquares` and `SeparatedSetSquares`, text for text (see the count
 below).

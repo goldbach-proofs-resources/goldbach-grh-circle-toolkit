@@ -193,4 +193,170 @@ theorem pair_balanced_edge_family_with_leaves
     simpa [ringColor, hgleaf] using h
   exact ⟨g, hvertex, hgleaf, hcolors⟩
 
+/-- The two ring neighbors and one chord obstruction improve the six-cycle
+leaf threshold to eight neighbors of each tagged color. -/
+theorem six_cycle_with_leaves_of_eight
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (d : ℕ) (hd : 8 ≤ d) (c : Sym2 V → Fin 6 × Bool)
+    (hc : twoTagBalanced 6 d c)
+    (f : Fin 6 → V) (hf : Function.Injective f)
+    (hcycle : Function.Injective
+      (fun i : Fin 6 => (c (Sym2.mk (f i) (f (i + 1)))).1)) :
+    ∃ g : Fin 6 → V,
+      Function.Injective (Sum.elim f g) ∧
+      (∀ i, c (Sym2.mk (f i) (g i)) =
+        ((c (Sym2.mk (f i) (f (i + 1)))).1,
+          !((c (Sym2.mk (f i) (f (i + 1)))).2))) ∧
+      Function.Injective (Sum.elim
+        (fun i => c (Sym2.mk (f i) (f (i + 1))))
+        (fun i => c (Sym2.mk (f i) (g i)))) := by
+  classical
+  let ringColor : Fin 6 → Fin 6 × Bool := fun i =>
+    c (Sym2.mk (f i) (f (i + 1)))
+  let core : Finset V := Finset.univ.image f
+  let candidates : Fin 6 → Finset V := fun i =>
+    Finset.univ.filter (fun w => w ≠ f i ∧
+      c (Sym2.mk (f i) w) = ((ringColor i).1, !((ringColor i).2)))
+  let available : Fin 6 → Finset V := fun i => candidates i \ core
+  let allowed : Fin 6 → Finset (Fin 6) := fun i =>
+    Finset.univ.filter (fun j => j ≠ i ∧ j ≠ i + 1 ∧ j ≠ i + 5)
+  have hallowed : ∀ i, (allowed i).card = 3 := by
+    intro i
+    fin_cases i <;> decide
+  have hcandidates : ∀ i, (candidates i).card = d := by
+    intro i
+    exact hc (f i) (ringColor i).1 (!((ringColor i).2))
+  have hbasic : ∀ i j, f j ∈ candidates i → j ∈ allowed i := by
+    intro i j hj
+    have hm := (Finset.mem_filter.mp hj).2
+    have hself : j ≠ i := by
+      intro h
+      exact hm.1 (congrArg f h)
+    have hnext : j ≠ i + 1 := by
+      intro h
+      subst j
+      have hb : (ringColor i).2 = !((ringColor i).2) := congrArg Prod.snd hm.2
+      cases ht : (ringColor i).2 <;> simp [ht] at hb
+    have hprev : j ≠ i + 5 := by
+      intro h
+      subst j
+      have hp : (i + 5 : Fin 6) + 1 = i := by fin_cases i <;> decide
+      have hcol : c (Sym2.mk (f i) (f (i + 5))) = ringColor (i + 5) := by
+        dsimp [ringColor]
+        rw [hp, Sym2.eq_swap]
+      have heq : (ringColor (i + 5)).1 = (ringColor i).1 := by
+        rw [← hcol]
+        have hp := congrArg Prod.fst hm.2
+        exact hp
+      have hidx := hcycle heq
+      have hne : (i + 5 : Fin 6) ≠ i := by fin_cases i <;> decide
+      exact hne hidx
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hself, hnext, hprev⟩
+  have hsub : ∀ i, candidates i ∩ core ⊆ (allowed i).image f := by
+    intro i w hw
+    obtain ⟨j, _, hj⟩ := Finset.mem_image.mp (Finset.mem_inter.mp hw).2
+    subst w
+    exact Finset.mem_image.mpr ⟨j, hbasic i j (Finset.mem_inter.mp hw).1, rfl⟩
+  have havailable : ∀ i, 5 ≤ (available i).card := by
+    intro i
+    have hcount := (Finset.card_le_card (hsub i)).trans (Finset.card_image_le)
+    rw [hallowed] at hcount
+    have hcard := Finset.card_sdiff_add_card_inter (candidates i) core
+    rw [hcandidates] at hcard
+    change 5 ≤ (candidates i \ core).card
+    omega
+  have hextra : ∃ i j : Fin 6, j ∈ allowed i ∧ f j ∉ candidates i := by
+    by_cases h02 : f 2 ∈ candidates 0
+    · refine ⟨2, 0, by decide, ?_⟩
+      intro h20
+      have hm02 := (Finset.mem_filter.mp h02).2.2
+      have hm20 := (Finset.mem_filter.mp h20).2.2
+      have hswap : c (Sym2.mk (f 2) (f 0)) = c (Sym2.mk (f 0) (f 2)) := by
+        rw [Sym2.eq_swap]
+      have heq : (ringColor 0).1 = (ringColor 2).1 := by
+        have h0 := congrArg Prod.fst hm02
+        have h2 := congrArg Prod.fst hm20
+        have hs := congrArg Prod.fst hswap
+        exact h0.symm.trans (hs.symm.trans h2)
+      have hbad : (0 : Fin 6) = 2 := hcycle heq
+      exact (by decide : (0 : Fin 6) ≠ 2) hbad
+    · exact ⟨0, 2, by decide, h02⟩
+  have hlarge : ∃ i, 6 ≤ (available i).card := by
+    obtain ⟨i, j, hj, hnot⟩ := hextra
+    refine ⟨i, ?_⟩
+    have hsub' : candidates i ∩ core ⊆ ((allowed i).erase j).image f := by
+      intro w hw
+      obtain ⟨l, _, hl⟩ := Finset.mem_image.mp (Finset.mem_inter.mp hw).2
+      subst w
+      have hlc := (Finset.mem_inter.mp hw).1
+      have hne : l ≠ j := by
+        intro h
+        subst l
+        exact hnot hlc
+      exact Finset.mem_image.mpr ⟨l,
+        Finset.mem_erase.mpr ⟨hne, hbasic i l hlc⟩, rfl⟩
+    have hcount := (Finset.card_le_card hsub').trans (Finset.card_image_le)
+    rw [Finset.card_erase_of_mem hj, hallowed] at hcount
+    have hcard := Finset.card_sdiff_add_card_inter (candidates i) core
+    rw [hcandidates] at hcard
+    change 6 ≤ (candidates i \ core).card
+    omega
+  have hhall : ∀ s : Finset (Fin 6), s.card ≤ (s.biUnion available).card := by
+    intro s
+    by_cases hempty : s = ∅
+    · simp [hempty]
+    by_cases hfull : s = Finset.univ
+    · obtain ⟨i, hi⟩ := hlarge
+      have hsub' : available i ⊆ s.biUnion available := by
+        intro w hw
+        exact Finset.mem_biUnion.mpr ⟨i, by simp [hfull], hw⟩
+      have hbig := hi.trans (Finset.card_le_card hsub')
+      simpa [hfull] using hbig
+    · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+      have hsub' : available i ⊆ s.biUnion available := by
+        intro w hw
+        exact Finset.mem_biUnion.mpr ⟨i, hi, hw⟩
+      have hbig := (havailable i).trans (Finset.card_le_card hsub')
+      have hsmall : s.card < 6 := by
+        have hlt := Finset.card_lt_card
+          (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ s, hfull⟩)
+        simpa using hlt
+      omega
+  obtain ⟨g, hg, hgm⟩ :=
+    (Finset.all_card_le_biUnion_card_iff_exists_injective available).mp hhall
+  have hgoutside : ∀ i, g i ∉ core := by
+    intro i hi
+    exact (Finset.mem_sdiff.mp (hgm i)).2 hi
+  have hgleaf : ∀ i, c (Sym2.mk (f i) (g i)) =
+      ((ringColor i).1, !((ringColor i).2)) := by
+    intro i
+    have hm := (Finset.mem_sdiff.mp (hgm i)).1
+    exact (Finset.mem_filter.mp hm).2.2
+  have hvertex : Function.Injective (Sum.elim f g) := by
+    intro x y h
+    cases x with
+    | inl i =>
+      cases y with
+      | inl j =>
+        simp only [Sum.elim_inl] at h
+        exact congrArg Sum.inl (hf h)
+      | inr j =>
+        simp only [Sum.elim_inl, Sum.elim_inr] at h
+        exact (hgoutside j (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, h⟩)).elim
+    | inr i =>
+      cases y with
+      | inl j =>
+        simp only [Sum.elim_inl, Sum.elim_inr] at h
+        exact (hgoutside i (Finset.mem_image.mpr ⟨j, Finset.mem_univ _, h.symm⟩)).elim
+      | inr j =>
+        simp only [Sum.elim_inr] at h
+        exact congrArg Sum.inr (hg h)
+  have hcolors : Function.Injective (Sum.elim
+      (fun i => c (Sym2.mk (f i) (f (i + 1))))
+      (fun i => c (Sym2.mk (f i) (g i)))) := by
+    have h := injective_sum_complement
+      (fun i : Fin 6 => (ringColor i).1) (fun i => (ringColor i).2) hcycle
+    simpa [ringColor, hgleaf] using h
+  exact ⟨g, hvertex, hgleaf, hcolors⟩
+
 end GoldbachCircleToolkit.PairBalancedLeaf

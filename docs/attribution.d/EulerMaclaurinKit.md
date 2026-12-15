@@ -3,7 +3,7 @@
 ## Nature of the contribution
 
 **Adapted, in part.**  The definitions and the statements of this module are, with the exceptions
-listed below, those of three files of the upstream repository `CGAndGameEngineLearner/goldbach-proofs`
+listed below, those of three files of the upstream repository `CGandGameEngineLearner/goldbach-proofs`
 (commit `1e0dc60e`, Apache-2.0), under `lean/Conjectures/EmberEdisonNumberTheory/`.  The proofs of
 the `B1` family and of the elementary properties of the kernels are upstream's proofs, ported.
 The first-order formulas in sawtooth form and the integration by parts for the periodised

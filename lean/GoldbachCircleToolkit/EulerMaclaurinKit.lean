@@ -2,7 +2,7 @@
 Copyright (c) 2026 contributors to goldbach-grh-circle-toolkit.
 Released under Apache 2.0 license as described in the file LICENSE.
 
-Adapted from three files of CGAndGameEngineLearner/goldbach-proofs at commit 1e0dc60e
+Adapted from three files of CGandGameEngineLearner/goldbach-proofs at commit 1e0dc60e
 (Apache-2.0), all under lean/Conjectures/EmberEdisonNumberTheory/:
 
 (1) OaiDickmanMertensInputs/PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean

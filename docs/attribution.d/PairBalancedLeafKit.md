@@ -30,14 +30,18 @@ endpoint of its own core edge, so at most `k-2` candidates lie in the core;
 at least `k` remain. Every nonempty set of at most `k` indices then satisfies
 Hall's union bound. The general bound is sufficient; no optimality claim is made.
 
-For a six-cycle, the specialized theorem improves the sufficient bound to
-`8 ≤ d`. Its predecessor is also excluded, leaving at least five outside
-candidates at each vertex. The chord between indices 0 and 2 cannot belong
-to both complementary candidate sets, because their projected colors differ.
-At least one set therefore has at most two candidates inside the core and
-at least six outside. Every proper index subset has size at most five, and
-the full index set has a union of size at least six. Hall's theorem applies.
-The demo calls this specialized theorem. No optimality claim is made.
+For a six-cycle, the specialized sufficient bound is d ≥ 7. At each core
+vertex, only the three non-neighbor vertices can be leaf candidates inside the
+core. Across all six vertices these possible directed chord incidences number
+at most 9: choosing both directions of one chord would force two projected
+cycle colors to agree. For Hall subsets of size at most four, each row already
+has at least four outside candidates. If five rows had a union of size at most
+four, each would use at least three core candidates, for at least 15 directed
+incidences. If all six rows had a union of size at most five, each would use
+at least two core candidates, for at least 12 incidences. Both contradict the
+bound of 9. Hall theorem supplies the six distinct leaves. The earlier
+d ≥ 8 theorem remains available, and the demo now calls the stronger result.
+No optimality claim is made.
 
 This module does not prove a rainbow core exists, solve the full Erdős #811
 problem, or instantiate the upstream trace certificate. Those are distinct

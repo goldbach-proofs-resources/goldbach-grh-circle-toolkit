@@ -1,0 +1,25 @@
+{
+  "id": "GridLinearRoundingKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "在每个坐标的相邻网格点之间选择新值，精确保留给定的线性等式，未落在格点的坐标数至多为等式数。附一般盒约束下的线性无关性定理，以及保持总和的全格点取整示例。",
+  "path": "lean/GoldbachCircleToolkit/GridLinearRoundingKit.lean",
+  "symbols": [
+    "exists_box_vertex",
+    "fixed_of_onGrid",
+    "exists_rounding"
+  ],
+  "import": "GoldbachCircleToolkit.GridLinearRoundingKit",
+  "imports": [
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.LinearAlgebra.Dimension.Finite",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "references": [
+    "lean/Examples/GridLinearRoundingKitDemo.lean",
+    "docs/attribution.d/GridLinearRoundingKit.md"
+  ]
+}

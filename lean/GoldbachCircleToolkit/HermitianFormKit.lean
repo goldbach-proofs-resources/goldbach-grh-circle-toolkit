@@ -22,7 +22,7 @@ Throughout, the norm of a matrix is the L2 operator norm of the scoped
 `Matrix.Norms.L2Operator` namespace (`Matrix.instL2OpNormedAddCommGroup`).
 
 Attribution. Items 1, 2, 3, 4 (matrix form), 5, 6, 7, 8 are adapted from the repository
-CGAndGameEngineLearner/goldbach-proofs, commit 1e0dc60e, Apache-2.0, file
+CGandGameEngineLearner/goldbach-proofs, commit 1e0dc60e, Apache-2.0, file
 lean/Conjectures/Goldbach/CosetBlockModelL1.lean, whose header reads:
 The general finite estimates below are from DFQDZZ, goldbach-proofs PR #316,
 revision e4ab24712555ae8c2c926adf19d368a9fb392c35 (Apache-2.0).

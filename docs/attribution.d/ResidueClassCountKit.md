@@ -7,7 +7,7 @@ repository; the shifted interval versions, the sharp bound for a set of residue 
 instance bridges are new.
 
 Source: `lean/Conjectures/Goldbach/CentralPositiveDensity.lean` in
-`CGAndGameEngineLearner/goldbach-proofs`, lines 1050–1230 at commit `1e0dc60e`, in the namespace
+`CGandGameEngineLearner/goldbach-proofs`, lines 1050–1230 at commit `1e0dc60e`, in the namespace
 `OAI.Problem337`.  That part of the file carries two comments naming its own source,
 `Upstream module OAI.NumberTheory.EgyptianFractions.ResidueIntervalCount` and
 `Upstream module OAI.NumberTheory.EgyptianFractions.PeriodicResidueCount`, and the file header

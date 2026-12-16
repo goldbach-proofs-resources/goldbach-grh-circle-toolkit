@@ -26,6 +26,7 @@
 | 2026-12-12 | [12 月 11–12 日证明的跨猜想审计](./goldbach-proofs/2026-12-12-cross-conjecture-stage.md) | 这两天的证明能否组成其他著名猜想；[证据](./goldbach-proofs/2026-12-12-cross-conjecture-stage-evidence.json) |
 | 2026-12-13 | [12 月 12–13 日跨猜想阶段审计](./goldbach-proofs/2026-12-13-cross-conjecture-stage.md) | 按命题量词、实际导入依赖与外部形式核验边界审计这两天的派生结果；[证据](./goldbach-proofs/2026-12-13-cross-conjecture-stage-evidence.json) |
 | 2026-12-14 | [12 月 13–14 日跨猜想阶段审计](./goldbach-proofs/2026-12-14-cross-conjecture-stage.md) | 审计 Morton–Silverman、动力系统 Lang、一般 Skolem 与 Artin 相关端点；[证据](./goldbach-proofs/2026-12-14-cross-conjecture-stage-evidence.json) |
+| 2026-12-15 | [12 月 14–15 日跨猜想阶段审计](./goldbach-proofs/2026-12-15-cross-conjecture-stage.md) | 覆盖冻结窗口内全部相关模块族，记录对猜想与著名问题有帮助的候选、条件结论、形式化和辅助结果；[证据](./goldbach-proofs/2026-12-15-cross-conjecture-stage-evidence.json) |
 
 ### 快照（[`goldbach-proofs/snapshots/`](./goldbach-proofs/snapshots/)）
 

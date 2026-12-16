@@ -5,7 +5,7 @@
 **Adapted, in part.**  Four statements and their proofs are taken from the upstream repository;
 the four remaining statements are new corollaries of, or parametrised forms of, those four.
 
-Upstream repository: `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
+Upstream repository: `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
 (`1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8`), licensed under Apache-2.0, the same licence as
 this repository.  All files read are under `lean/Conjectures/`, outside `Cuts/` and the
 `Refuted*` files.  I did not open `openai/math`; I reproduce the notices that the

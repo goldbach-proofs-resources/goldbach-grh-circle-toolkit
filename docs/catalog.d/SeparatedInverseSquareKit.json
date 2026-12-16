@@ -1,0 +1,36 @@
+{
+  "id": "SeparatedInverseSquareKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Inverse-square sums over separated real points: ordered points with x i >= delta and gaps >= delta satisfy sum 1 / x i^2 <= pi^2 / (6 delta^2), a finite delta-separated set inside [delta, infinity) satisfies the same bound, and a finite delta-separated set avoiding (-delta, delta) satisfies sum 1 / x^2 <= pi^2 / (3 delta^2); with constant-pluggable forms, elementary-constant forms (2 and 4 in place of pi^2 / 6 and pi^2 / 3) and forms with weights in [0, 1].",
+  "path": "lean/GoldbachCircleToolkit/SeparatedInverseSquareKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SeparatedInverseSquare.ordered_separated_lower",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.finite_positive_inverse_squares_eq",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.finite_positive_inverse_squares",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.one_div_sq_le_of_ordered_separated",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.ordered_separated_inverse_squares_of_bound",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.ordered_separated_inverse_squares",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.ordered_separated_inverse_squares_le_two",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.ordered_separated_inverse_squares_weighted",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.sum_orderEmbOfFin",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.orderEmbOfFin_first",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.orderEmbOfFin_gap",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.positive_set_inverse_squares_of_bound",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.positive_set_inverse_squares",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.positive_set_inverse_squares_le_two",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.positive_set_inverse_squares_weighted",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.separated_set_inverse_squares_of_bound",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.separated_set_inverse_squares",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.separated_set_inverse_squares_le_four",
+    "GoldbachCircleToolkit.SeparatedInverseSquare.separated_set_inverse_squares_weighted"
+  ],
+  "references": [
+    "lean/Examples/SeparatedInverseSquareKitDemo.lean",
+    "docs/attribution.d/SeparatedInverseSquareKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SeparatedInverseSquareKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

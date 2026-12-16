@@ -1,0 +1,27 @@
+{
+  "id": "HeathBrownIdentityKitCore",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib Heath-Brown identity core for the von Mangoldt function on the Dirichlet convolution ring ArithmeticFunction Real: the general K >= 1 decomposition of Lambda into the truncated Mobius powers M_U^j * zeta^(j-1) * log plus the remainder (mu - M_U)^K * zeta^(K-1) * log, explicit K = 2 and K = 3 expansions, support vanishing of the remainder below (U + 1)^K, and the weighted finite-sum decomposition with and without the remainder. The truncated Mobius function is the public trunc of VaughanHeathBrownKitCore; the remainder is the log form (the Lambda form with the factor (-1)^K is false; a numeric counterexample and the correction are documented in the module and attribution shards).",
+  "path": "lean/GoldbachCircleToolkit/HeathBrownIdentityKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_identity",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_k2_identity",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_k3_identity",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_remainder_zero_of_lt",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_remainder_zero_of_lt_log",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_finite_sum",
+    "GoldbachCircleToolkit.HeathBrownIdentity.heath_brown_finite_sum_of_lt"
+  ],
+  "references": [
+    "lean/Examples/HeathBrownIdentityKitCoreDemo.lean",
+    "docs/attribution.d/HeathBrownIdentityKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.HeathBrownIdentityKitCore",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Tactic",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore"
+  ]
+}

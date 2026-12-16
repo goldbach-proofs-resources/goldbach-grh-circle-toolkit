@@ -1,0 +1,44 @@
+{
+  "id": "HarmanBuchstabSieveKitCore",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib finite weighted Harman-Buchstab sieve kit: the rough sieve sum sieveSum A w z, the exact finite Buchstab identity partitioning newly sifted elements by unique minimal prime factor, its explicit two-step expansion S(A,w,z2) = S(A,w,z1) - sum_p S(A_p,w,z1) + sum_{z1 <= q < p < z2} S(A_{pq},w,q), the Harman role split by an arbitrary decidable predicate with an explicitly nonnegative discarded remainder, the role-decomposition lower bound obtained by discarding that remainder, and the comparison principle S(A,w,z2) >= S(A,w*,z2) - discarded(w*) - E from controlled good-role/base errors. All statements are finite and unconditional with standard axioms only.",
+  "path": "lean/GoldbachCircleToolkit/HarmanBuchstabSieveKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.rough",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sieveSum",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.siftedPart",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.multiplesPart",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.rough_iff",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.rough_mono",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sieveSum_eq_sum_filter",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sieveSum_sub_sieveSum",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.rough_sdiff_iff",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sum_rough_diff_eq_prime_fibers",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sieveSum_multiplesPart_prime",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.buchstab_identity_finset",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.multiplesPart_multiplesPart",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sum_step_expand",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.two_step_double_sum_reindex",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.buchstab_two_step_identity",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.goodPrimes",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.badPrimes",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.harmanDiscarded",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sum_over_primes_split",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.harman_role_split_identity",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.sieveSum_nonneg",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.harmanDiscarded_nonneg",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.harman_role_decomposition_lower_bound",
+    "GoldbachCircleToolkit.HarmanBuchstabSieve.harman_comparison_lower_bound"
+  ],
+  "references": [
+    "lean/Examples/HarmanBuchstabSieveKitCoreDemo.lean",
+    "docs/attribution.d/HarmanBuchstabSieveKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.HarmanBuchstabSieveKitCore",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Tactic"
+  ]
+}

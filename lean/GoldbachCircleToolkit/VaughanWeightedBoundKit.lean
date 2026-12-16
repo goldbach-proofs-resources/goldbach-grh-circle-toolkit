@@ -10,7 +10,7 @@ Main theorems: weighted_difference_sum, weighted_sum_norm_le_partial_sum_bound,
 log_weighted_sum_norm_le, norm_log_bilinear_sum_le, norm_bilinear_sum_le_log,
 first_typeI_sum_bound and weightedPrefix_tail_bound.
 
-Adapted from the goldbach-proofs repository (CGAndGameEngineLearner), commit
+Adapted from the goldbach-proofs repository (CGandGameEngineLearner), commit
 1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8, Apache-2.0. The upstream files carry no
 file-level copyright line; their licence is Apache License, Version 2.0, January 2004,
 https://www.apache.org/licenses/. The statements and proofs of weighted_difference_sum,

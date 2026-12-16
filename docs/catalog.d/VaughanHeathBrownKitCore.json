@@ -1,0 +1,33 @@
+{
+  "id": "VaughanHeathBrownKitCore",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Pure-Mathlib unconditional Vaughan identity and finite weighted-sum machinery: arithmetic-function Dirichlet-convolution identity, truncation support, finite short/Type I/Type II decomposition, and explicit double-sum reindexings of the Type I divisor sum and the Type II bilinear convolution sum for direct Cauchy-Schwarz / large-sieve use.",
+  "path": "lean/GoldbachCircleToolkit/VaughanHeathBrownKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.trunc",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.trunc_apply_of_le",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.trunc_apply_of_gt",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughan_identity",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanShortTerm",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeISum",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeI2Sum",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeIISum",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanShortTerm_eq",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeI_eq",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeI2_eq",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughanTypeII_eq",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughan_typeI_double_sum",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughan_typeII_double_sum",
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore.vaughan_finite_sum"
+  ],
+  "references": [
+    "docs/attribution.d/VaughanHeathBrownKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.VaughanHeathBrownKitCore",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Tactic"
+  ]
+}

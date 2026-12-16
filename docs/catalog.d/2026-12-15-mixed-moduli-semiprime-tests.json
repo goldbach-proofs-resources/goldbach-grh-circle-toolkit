@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-15-mixed-moduli-semiprime-tests",
+  "kind": "document",
+  "stage": "residue",
+  "summary": "对混合模数的剩余类估计和预先指定的半素数加权计数给出零配对反例模型。研究草稿，尚未形式化。",
+  "path": "docs/attempts/2026-12-15-mixed-moduli-semiprime-tests.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-15-mixed-moduli-semiprime-tests.md",
+    "docs/attribution.d/2026-12-15-mixed-moduli-semiprime-tests.md"
+  ]
+}

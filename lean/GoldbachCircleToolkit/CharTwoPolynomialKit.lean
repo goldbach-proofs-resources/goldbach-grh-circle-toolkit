@@ -4,7 +4,7 @@ import GoldbachCircleToolkit.MonicPolynomialParamKit
 /-!
 # Elementary algebra over the field with two elements and in characteristic two
 
-The characteristic-two tasks of `CGAndGameEngineLearner/goldbach-proofs` re-prove a handful of
+The characteristic-two tasks of `CGandGameEngineLearner/goldbach-proofs` re-prove a handful of
 elementary identities in file after file.  This module states them once, under the names the
 upstream files use.  A read-only scan of `lean/Conjectures` there (tasks outside `Cuts/`, commit
 `1e0dc60e`) counts, for each declaration, the tasks that define it privately:
@@ -45,7 +45,7 @@ dropped) are new; the specialised statements are those of the upstream files.
 
 ## Attribution
 
-**Adapted** from `CGAndGameEngineLearner/goldbach-proofs` (Apache License 2.0), commit
+**Adapted** from `CGandGameEngineLearner/goldbach-proofs` (Apache License 2.0), commit
 `1e0dc60e`.  The statements and proofs are taken from these upstream files, whose header notices
 are quoted verbatim:
 

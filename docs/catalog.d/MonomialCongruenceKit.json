@@ -1,0 +1,49 @@
+{
+  "id": "MonomialCongruenceKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Classify the nonzero integer solutions of a monomial congruence in a multiplicative height window. A lower bound for one additive order forces all solutions onto one integral parametrization and bounds the number of values of any statistic of the solutions. A dyadic count at smaller order thresholds adds a term proportional to the height divided by the threshold.",
+  "path": "lean/GoldbachCircleToolkit/MonomialCongruenceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MonomialCongruence.decompose",
+    "GoldbachCircleToolkit.MonomialCongruence.admissible",
+    "GoldbachCircleToolkit.MonomialCongruence.size",
+    "GoldbachCircleToolkit.MonomialCongruence.determinant",
+    "GoldbachCircleToolkit.MonomialCongruence.split_solution",
+    "GoldbachCircleToolkit.MonomialCongruence.stretch_condition",
+    "GoldbachCircleToolkit.MonomialCongruence.strip_both",
+    "GoldbachCircleToolkit.MonomialCongruence.product_height",
+    "GoldbachCircleToolkit.MonomialCongruence.primitive_pair",
+    "GoldbachCircleToolkit.MonomialCongruence.classify",
+    "GoldbachCircleToolkit.MonomialCongruence.image_count",
+    "GoldbachCircleToolkit.MonomialCongruence.common",
+    "GoldbachCircleToolkit.MonomialCongruence.compressed",
+    "GoldbachCircleToolkit.MonomialCongruence.line_count",
+    "GoldbachCircleToolkit.MonomialCongruence.interval_packing",
+    "GoldbachCircleToolkit.MonomialCongruence.separated_det",
+    "GoldbachCircleToolkit.MonomialCongruence.band_product",
+    "GoldbachCircleToolkit.MonomialCongruence.band_equal",
+    "GoldbachCircleToolkit.MonomialCongruence.fixed_column",
+    "GoldbachCircleToolkit.MonomialCongruence.narrow_columns",
+    "GoldbachCircleToolkit.MonomialCongruence.band_count",
+    "GoldbachCircleToolkit.MonomialCongruence.log_cover",
+    "GoldbachCircleToolkit.MonomialCongruence.order_bound"
+  ],
+  "import": "GoldbachCircleToolkit.MonomialCongruenceKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.RingTheory.Coprime.Lemmas",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "references": [
+    "lean/Examples/MonomialCongruenceKitDemo.lean",
+    "docs/attribution.d/MonomialCongruenceKit.md"
+  ]
+}

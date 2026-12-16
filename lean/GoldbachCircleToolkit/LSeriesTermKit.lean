@@ -6,7 +6,7 @@ import Mathlib
 Upstream proofs that integrate a Dirichlet series along a vertical line keep re-proving the same
 four elementary facts about the `n`th term `LSeries.term a s n` of a Dirichlet series and about
 the series `LSeries a s` itself.  A read-only text scan of `lean/Conjectures` in
-`CGAndGameEngineLearner/goldbach-proofs` finds each of them proved independently in 17 to 39
+`CGandGameEngineLearner/goldbach-proofs` finds each of them proved independently in 17 to 39
 files outside `Cuts/`.
 
 * `term_norm_vertical`: the norm of the `n`th term is the same at every point of a vertical
@@ -28,7 +28,7 @@ docstring.  `docs/attribution.d/LSeriesTermKit.md` has the declaration-by-declar
 
 ## Attribution
 
-**Adapted.**  The repository is `CGAndGameEngineLearner/goldbach-proofs` (Apache-2.0) at commit
+**Adapted.**  The repository is `CGandGameEngineLearner/goldbach-proofs` (Apache-2.0) at commit
 `1e0dc60e`.  The notices at the head of the upstream files that statements or proofs are taken
 from are, verbatim:
 

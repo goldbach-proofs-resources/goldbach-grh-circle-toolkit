@@ -1,0 +1,28 @@
+{
+  "id": "EnergyCorrelationKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "The bound of a finite bilinear energy by absolute correlations, the symmetry of a correlation's norm, the Type-II Cauchy-Schwarz bound with the correlation sum explicit, the real symmetric-kernel Schur bound, and the interval van der Corput inequality for a sequence supported on Icc 1 N in exact, simplified and normalized form, with the shifted-sum and conjugation identities and the averaged column-correlation bound behind it. Builds on CrossSchurKit.",
+  "path": "lean/GoldbachCircleToolkit/EnergyCorrelationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EnergyCorrelation.energy_le_correlations",
+    "GoldbachCircleToolkit.EnergyCorrelation.correlation_norm_symm",
+    "GoldbachCircleToolkit.EnergyCorrelation.norm_bilinear_sq_le",
+    "GoldbachCircleToolkit.EnergyCorrelation.symmetric_weighted_sum_le",
+    "GoldbachCircleToolkit.EnergyCorrelation.averaged_columns_correlation_bound",
+    "GoldbachCircleToolkit.EnergyCorrelation.sum_shift_supported",
+    "GoldbachCircleToolkit.EnergyCorrelation.interval_correlation_neg",
+    "GoldbachCircleToolkit.EnergyCorrelation.van_der_corput_interval_exact",
+    "GoldbachCircleToolkit.EnergyCorrelation.van_der_corput_interval",
+    "GoldbachCircleToolkit.EnergyCorrelation.van_der_corput_interval_normalized"
+  ],
+  "import": "GoldbachCircleToolkit.EnergyCorrelationKit",
+  "imports": [
+    "GoldbachCircleToolkit.CrossSchurKit",
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/EnergyCorrelationKitDemo.lean",
+    "docs/attribution.d/EnergyCorrelationKit.md"
+  ]
+}

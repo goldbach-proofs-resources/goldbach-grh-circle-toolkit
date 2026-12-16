@@ -1,0 +1,22 @@
+{
+  "id": "ChebyshevPrimePropagation",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Exact 2-adic rigidity and general odd-index prime propagation for Chebyshev/Pell orbits, including arbitrary powers 2^e and the mod-16 non-residue law; built on the shared ChebyshevPolyPrimeLawKit core.",
+  "path": "lean/GoldbachCircleToolkit/ChebyshevPrimePropagation.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ChebyshevPrimePropagation.chebT_even_is_odd",
+    "GoldbachCircleToolkit.ChebyshevPrimePropagation.chebT_odd_two_pow_dvd_iff",
+    "GoldbachCircleToolkit.ChebyshevPrimePropagation.chebT_no_mod16_eight_of_dvd16",
+    "GoldbachCircleToolkit.ChebyshevPrimePropagation.chebT_prime_propagation",
+    "GoldbachCircleToolkit.ChebyshevPrimePropagation.chebT_powerful_prime_propagation"
+  ],
+  "references": [
+    "lean/Examples/ChebyshevPrimePropagationDemo.lean",
+    "docs/attribution.d/ChebyshevPrimePropagation.md"
+  ],
+  "import": "GoldbachCircleToolkit.ChebyshevPrimePropagation",
+  "imports": [
+    "GoldbachCircleToolkit.ChebyshevPolyPrimeLawKit"
+  ]
+}

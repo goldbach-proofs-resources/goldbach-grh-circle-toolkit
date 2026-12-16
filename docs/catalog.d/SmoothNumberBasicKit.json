@@ -1,0 +1,23 @@
+{
+  "id": "SmoothNumberBasicKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Elementary facts about smooth numbers and multiplicative functions: a nonnegative sum over a finite set of N-smooth numbers for a function multiplicative on coprime pairs with summable local prime-power series is at most the finite Euler product over the primes below N; the product of a finite family of pairwise distinct primes is squarefree with exactly those prime factors; the ordered k-tuple divisor count as the k-th Dirichlet power of zeta, its value k ^ (number of prime factors) on squarefree numbers, and its summatory bounds N * H_N ^ k and N * (1 + log N) ^ k, giving sum of k ^ omega(n) over squarefree n at most N below N at most N * (1 + log N) ^ k.",
+  "path": "lean/GoldbachCircleToolkit/SmoothNumberBasicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SmoothNumberBasic.squarefree_prod_distinct_primes",
+    "GoldbachCircleToolkit.SmoothNumberBasic.smooth_sum_le_euler_product",
+    "GoldbachCircleToolkit.SmoothNumberBasic.divisorTupleCount",
+    "GoldbachCircleToolkit.SmoothNumberBasic.divisorTuple_harmonic_le",
+    "GoldbachCircleToolkit.SmoothNumberBasic.divisorTuple_sum_le",
+    "GoldbachCircleToolkit.SmoothNumberBasic.divisorTupleCount_squarefree",
+    "GoldbachCircleToolkit.SmoothNumberBasic.divisorTuple_sum_le_log",
+    "GoldbachCircleToolkit.SmoothNumberBasic.sum_squarefree_pow_le"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothNumberBasicKit",
+  "imports": ["Mathlib", "GoldbachCircleToolkit.DivisorHyperbolaKit"],
+  "references": [
+    "lean/Examples/SmoothNumberBasicKitDemo.lean",
+    "docs/attribution.d/SmoothNumberBasicKit.md"
+  ]
+}

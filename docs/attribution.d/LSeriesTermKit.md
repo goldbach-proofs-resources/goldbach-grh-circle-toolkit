@@ -8,7 +8,7 @@ proof.  The proof of the fourth (`continuous_LSeries_vertical`) is not the proof
 files that state it; it is the three-line argument that another upstream file inlines.  No
 statement is new.
 
-Source: `lean/Conjectures` in `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`,
+Source: `lean/Conjectures` in `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`,
 Apache-2.0, the same licence as this repository.  I read only the `goldbach-proofs` files named
 below; I did not open `openai/math` or the `AnalyticNumberTheory` repository, so I cannot say
 whether either carries a copyright line of its own, and I reproduce the notices that

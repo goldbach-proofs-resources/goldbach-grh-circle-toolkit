@@ -19,7 +19,7 @@ most the sum of the diameters as measure; a countable union of closed balls inde
 pairs satisfying a predicate is measurable.
 
 Attribution.  Two statements and their proofs are taken from the upstream repository
-`CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from files
+`CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from files
 outside `Cuts/`:
 
 * `major_arc_measurable_and_vol` is `major_arc_measurable_and_vol` of

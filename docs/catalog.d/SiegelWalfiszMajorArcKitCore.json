@@ -1,0 +1,39 @@
+{
+  "id": "SiegelWalfiszMajorArcKitCore",
+  "kind": "lean",
+  "stage": "major-arcs",
+  "summary": "Pure-Mathlib unconditional finite Siegel-Walfisz major-arc kit: the local model (mu(q)/phi(q)) v(beta) with explicit pointwise error on a finite frequency set, major/minor Finset partition and quadratic product replacement bounds, reduced-residue Ramanujan-sum orthogonality, conjugate symmetry, reality and totient bound built on CoprimeRamanujan.ramanujanSum, the singular-factor split of the local model, an unconditional Abel-summation transfer from arithmetic-progression errors plus a non-reduced tail bound to ||S(a/q + beta) - model|| <= phi(q) E (1 + X B) + T (1 + X B), and finite L2 energy comparison and reverse-triangle bounds. All statements are finite, unconditional, and use standard kernel foundations only.",
+  "path": "lean/GoldbachCircleToolkit/SiegelWalfiszMajorArcKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.arcPhase",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.expSum",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.archimedeanSum",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.apCount",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.apExpSum",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.majorArcLocalModel",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.majorArcLocalDiff",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.majorSet",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.minorSet",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.arcEnergy",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.major_minor_exact_partition",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.major_minor_triangle_bound",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.ramanujan_sum_orthogonality_mod_q",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.major_arc_singular_factor_split",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.siegel_walfisz_ap_to_exp_sum_transfer",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.major_arc_l2_energy_comparison",
+    "GoldbachCircleToolkit.SiegelWalfiszMajorArc.major_arc_l2_energy_comparison_reverse"
+  ],
+  "references": [
+    "lean/Examples/SiegelWalfiszMajorArcKitCoreDemo.lean",
+    "docs/attribution.d/SiegelWalfiszMajorArcKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.SiegelWalfiszMajorArcKitCore",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Module",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "GoldbachCircleToolkit.CoprimeRamanujanExponentialKit"
+  ]
+}

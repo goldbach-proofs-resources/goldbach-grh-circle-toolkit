@@ -1,0 +1,25 @@
+{
+  "id": "AbelSummationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Discrete summation by parts on an arbitrary interval of naturals and the bounds it gives for a real weight: the sum of bseq k * f k over Ioc a b or Icc a b written through the sums of bseq over the initial segments Ioc a k or Icc a k of the interval, the same with any antiderivative S of the coefficients over any ring and module, Abel's inequality for a nonincreasing weight with its remainder form, the norm bound for an arbitrary weight in terms of the sums over Ioc lo y and the total change of the weight (for complex coefficients and for a real normed space), and the aggregation of an estimate on blocks of fixed length over any number of consecutive blocks.",
+  "path": "lean/GoldbachCircleToolkit/AbelSummationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AbelSummation.abel_discrete_by_parts",
+    "GoldbachCircleToolkit.AbelSummation.abel_discrete_Ioc_from",
+    "GoldbachCircleToolkit.AbelSummation.abel_discrete_Icc",
+    "GoldbachCircleToolkit.AbelSummation.abel_bound_Icc_remainder",
+    "GoldbachCircleToolkit.AbelSummation.abel_bound_Icc",
+    "GoldbachCircleToolkit.AbelSummation.abel_variation_bound_Ioc",
+    "GoldbachCircleToolkit.AbelSummation.abel_variation_bound_Ioc_smul",
+    "GoldbachCircleToolkit.AbelSummation.sum_int_Ico_le_blocks"
+  ],
+  "import": "GoldbachCircleToolkit.AbelSummationKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/AbelSummationKitDemo.lean",
+    "docs/attribution.d/AbelSummationKit.md"
+  ]
+}

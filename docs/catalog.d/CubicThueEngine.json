@@ -1,0 +1,24 @@
+{
+  "id": "CubicThueEngine",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Reusable two-parameter cubic ring T^3 = P + Q T with norm multiplicativity, weighted positive-definite ternary form, well-founded height descent, and cubic-form modular obstruction templates for cubic Thue workflows.",
+  "path": "lean/GoldbachCircleToolkit/CubicThueEngine.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubicThueEngine.Cubic",
+    "GoldbachCircleToolkit.CubicThueEngine.Cubic.mul_comm",
+    "GoldbachCircleToolkit.CubicThueEngine.Cubic.norm_mul",
+    "GoldbachCircleToolkit.CubicThueEngine.Cubic.theta_cube",
+    "GoldbachCircleToolkit.CubicThueEngine.WeightedSos3.nonneg",
+    "GoldbachCircleToolkit.CubicThueEngine.exists_small_of_descent",
+    "GoldbachCircleToolkit.CubicThueEngine.cubicForm",
+    "GoldbachCircleToolkit.CubicThueEngine.cubicForm_emod",
+    "GoldbachCircleToolkit.CubicThueEngine.cubicForm_no_value_of_residue_check"
+  ],
+  "references": [
+    "lean/Examples/CubicThueEngineDemo.lean",
+    "docs/attribution.d/CubicThueEngine.md"
+  ],
+  "import": "GoldbachCircleToolkit.CubicThueEngine",
+  "imports": []
+}

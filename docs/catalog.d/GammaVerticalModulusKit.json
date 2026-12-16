@@ -1,0 +1,32 @@
+{
+  "id": "GammaVerticalModulusKit",
+  "kind": "lean",
+  "stage": "zeta",
+  "summary": "Exact vertical-line modulus identities for the Gamma function and elementary hyperbolic estimates: ‖Γ(iw)‖² = π / (w sinh(π w)), ‖Γ(1 - it)‖² = π |t| / sinh(π |t|), ‖Γ(1/2 + iz)‖² = π / cosh(π z), ‖Γ(-1/2 + iz)‖² = π / ((1/4 + z²) cosh(π z)); the hyperbolic bounds sinh x ≤ exp x / 2, exp |x| / 2 ≤ cosh x, 1 / cosh x ≤ 2 exp(-|x|), w sinh(π w) = |w| sinh(π |w|), and the square-root estimates √(|t| / sinh(π |t|)) ≤ √2 √(1 + |t|) exp(-π |t| / 2) and √(|w| sinh(π |w|)) ≤ √|w| exp(π |w| / 2); and the nonpositivity and four-interval values of the phase |2r + t|/2 - |t|/2 - |r + t|. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/GammaVerticalModulusKit.lean",
+  "import": "GoldbachCircleToolkit.GammaVerticalModulusKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GammaVerticalModulus.sinh_le_exp_div_two",
+    "GoldbachCircleToolkit.GammaVerticalModulus.cosh_ge_exp_abs_div_two",
+    "GoldbachCircleToolkit.GammaVerticalModulus.inv_cosh_le",
+    "GoldbachCircleToolkit.GammaVerticalModulus.mul_sinh_pi_eq_abs",
+    "GoldbachCircleToolkit.GammaVerticalModulus.norm_Gamma_I_sq",
+    "GoldbachCircleToolkit.GammaVerticalModulus.norm_Gamma_one_sub_I_sq",
+    "GoldbachCircleToolkit.GammaVerticalModulus.norm_Gamma_half_add_I_sq",
+    "GoldbachCircleToolkit.GammaVerticalModulus.norm_Gamma_neg_half_add_I_sq",
+    "GoldbachCircleToolkit.GammaVerticalModulus.sqrt_abs_div_sinh_le",
+    "GoldbachCircleToolkit.GammaVerticalModulus.sqrt_abs_mul_sinh_le",
+    "GoldbachCircleToolkit.GammaVerticalModulus.phi_nonpos",
+    "GoldbachCircleToolkit.GammaVerticalModulus.phi_eq_pos",
+    "GoldbachCircleToolkit.GammaVerticalModulus.phi_eq_mid",
+    "GoldbachCircleToolkit.GammaVerticalModulus.phi_eq_left",
+    "GoldbachCircleToolkit.GammaVerticalModulus.phi_eq_far_left"
+  ],
+  "references": [
+    "lean/Examples/GammaVerticalModulusKitDemo.lean",
+    "docs/attribution.d/GammaVerticalModulusKit.md"
+  ]
+}

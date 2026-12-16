@@ -1,0 +1,37 @@
+{
+  "id": "MertensElementaryKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Elementary Mertens-type estimates with no input from the prime number theorem: the integral bound for log over a..b, the identity sum_{n <= x} log n = sum_{d <= x} Lambda(d) floor(x/d), the two-sided bound log x - 2 <= sum_{d <= x} Lambda(d)/d <= log x + log 4 + 4, convergence and the explicit bound E1 <= (5 log 2 + 3)/4 for the prime series E1 = sum log p / (p (p-1)), Mertens' second theorem |sum_{p <= x} log p / p - log x| <= log 4 + 4, partial summation of f n / log n against its initial segment sums, and the tail integral of c / (t log t^2).",
+  "path": "lean/GoldbachCircleToolkit/MertensElementaryKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MertensElementary.integral_log_le",
+    "GoldbachCircleToolkit.MertensElementary.sum_log_eq_sum_mangoldt",
+    "GoldbachCircleToolkit.MertensElementary.sum_mangoldt_div_ge",
+    "GoldbachCircleToolkit.MertensElementary.sum_mangoldt_div_le",
+    "GoldbachCircleToolkit.MertensElementary.sum_mangoldt_div_eq_log",
+    "GoldbachCircleToolkit.MertensElementary.E₁",
+    "GoldbachCircleToolkit.MertensElementary.E₁_summand_nonneg",
+    "GoldbachCircleToolkit.MertensElementary.E₁_summable",
+    "GoldbachCircleToolkit.MertensElementary.E₁_nonneg",
+    "GoldbachCircleToolkit.MertensElementary.E₁_le",
+    "GoldbachCircleToolkit.MertensElementary.sum_mangoldt_div_le_sum_log_prime_div_add_E₁",
+    "GoldbachCircleToolkit.MertensElementary.sum_log_prime_div_le_vonMangoldt",
+    "GoldbachCircleToolkit.MertensElementary.sum_log_prime_div_le",
+    "GoldbachCircleToolkit.MertensElementary.sum_log_prime_div_ge",
+    "GoldbachCircleToolkit.MertensElementary.sum_log_prime_div_eq_log",
+    "GoldbachCircleToolkit.MertensElementary.deriv_log_log",
+    "GoldbachCircleToolkit.MertensElementary.integral_one_div_mul_log",
+    "GoldbachCircleToolkit.MertensElementary.sum_div_log_eq",
+    "GoldbachCircleToolkit.MertensElementary.integrable_const_div_mul_log_sq",
+    "GoldbachCircleToolkit.MertensElementary.integ_div_mul_log_sq"
+  ],
+  "import": "GoldbachCircleToolkit.MertensElementaryKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/MertensElementaryKitDemo.lean",
+    "docs/attribution.d/MertensElementaryKit.md"
+  ]
+}

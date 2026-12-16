@@ -1,0 +1,22 @@
+{
+  "id": "SynchronizedGramKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Finite entrywise Gram products preserve quadratic nonnegativity and increase total mass. A cover and second moment bound count simultaneous events.",
+  "path": "lean/GoldbachCircleToolkit/SynchronizedGramKit.lean",
+  "import": "GoldbachCircleToolkit.SynchronizedGramKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.SynchronizedGram.gram",
+    "GoldbachCircleToolkit.SynchronizedGram.QuadNonneg",
+    "GoldbachCircleToolkit.SynchronizedGram.mass",
+    "GoldbachCircleToolkit.SynchronizedGram.ones",
+    "GoldbachCircleToolkit.SynchronizedGram.QuadNonneg.mass_nonneg",
+    "GoldbachCircleToolkit.SynchronizedGram.QuadNonneg.times_gram",
+    "GoldbachCircleToolkit.SynchronizedGram.tilt",
+    "GoldbachCircleToolkit.SynchronizedGram.tilt_list",
+    "GoldbachCircleToolkit.SynchronizedGram.common_mass",
+    "GoldbachCircleToolkit.SynchronizedGram.common_count"
+  ],
+  "references": ["lean/Examples/SynchronizedGramKitDemo.lean", "docs/attribution.d/SynchronizedGramKit.md"]
+}

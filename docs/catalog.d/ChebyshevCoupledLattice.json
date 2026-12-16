@@ -1,0 +1,29 @@
+{
+  "id": "ChebyshevCoupledLattice",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Endpoint and middle-term coupled divisor-lattice theorems for consecutive powerful triples (T_m(a)-1, T_m(a), T_m(a)+1), including exact endpoint factorization and defect-prime descent; built on the shared ChebyshevPolyPrimeLawKit core.",
+  "path": "lean/GoldbachCircleToolkit/ChebyshevCoupledLattice.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebS",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebR",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebT_odd_sub_one_eq_mul_sq",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebT_odd_add_one_eq_mul_sq",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebS_mod_sub_one",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.chebR_mod_add_one",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_divisor_projection",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_coprime_divisor_descent",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_coprime_seed_descent",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_defect_prime_dvd_quotient",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_nonpowerful_divisor_witness",
+    "GoldbachCircleToolkit.ChebyshevCoupledLattice.powerful_triple_prime_power_seed_witness"
+  ],
+  "references": [
+    "lean/Examples/ChebyshevCoupledLatticeDemo.lean",
+    "docs/attribution.d/ChebyshevCoupledLattice.md"
+  ],
+  "import": "GoldbachCircleToolkit.ChebyshevCoupledLattice",
+  "imports": [
+    "GoldbachCircleToolkit.ChebyshevPolyPrimeLawKit"
+  ]
+}

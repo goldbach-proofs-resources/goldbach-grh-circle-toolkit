@@ -1,0 +1,29 @@
+{
+  "id": "TapeFrontierKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Bound the cost of leftward motion on a blank half-line for a finite-state head with a halting continuation. A family of countdown machines attains the state-dependent bound.",
+  "path": "lean/GoldbachCircleToolkit/TapeFrontierKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TapeLocality.Frontier.append",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.stopped_append",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.Stops",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.Record",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.start",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.extend",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.drift",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.Live",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.fresh",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.count",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.frontier_cost",
+    "GoldbachCircleToolkit.TapeLocality.Frontier.halt_cost"
+  ],
+  "import": "GoldbachCircleToolkit.TapeFrontierKit",
+  "imports": [
+    "GoldbachCircleToolkit.TapeLocalityKit"
+  ],
+  "references": [
+    "lean/Examples/TapeFrontierKitDemo.lean",
+    "docs/attribution.d/TapeFrontierKit.md"
+  ]
+}

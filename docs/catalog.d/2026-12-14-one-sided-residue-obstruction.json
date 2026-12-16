@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-14-one-sided-residue-obstruction",
+  "kind": "document",
+  "stage": "residue",
+  "summary": "对单边剩余类分布推断互补配对的定量反例模型。构造分箱匹配素数加权总量且没有互补配对的合数集合。研究草稿，尚未形式化。",
+  "path": "docs/attempts/2026-12-14-one-sided-residue-obstruction.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-14-one-sided-residue-obstruction.md",
+    "docs/attribution.d/2026-12-14-one-sided-residue-obstruction.md"
+  ]
+}

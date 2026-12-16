@@ -1,0 +1,33 @@
+{
+  "id": "CutoffKernelMellinKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "The Mellin transform of the piecewise linear triangle and of the averaged sharp cutoff: exact transform 1/(s(s+1)) and kernel x h s for Re s > 0 including convergence, the interval-mean form and the value x + h/2 at s = 1, the norm bounds (x+h)^Re s/|s| and ((x+h)^(Re s+1)+x^(Re s+1))/(h|s||s+1|), integrability on every vertical line Re s = sigma > 0, analyticity on Re s > 0, the inverse Mellin formula mellinInv sigma (kernel x h) y = cutoff x h y, the cutoff identities (1 up to x, 0 from x+h, continuous, norm at most 1), the bound h*M for the difference between the smoothed and the sharp sum, and the inversion formula that writes the smoothed sum as the inverse Mellin integral of LSeries a s * kernel x h s along any vertical line of absolute convergence. Builds on LSeriesTermKit.",
+  "path": "lean/GoldbachCircleToolkit/CutoffKernelMellinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CutoffKernelMellin.triangle_hasMellin",
+    "GoldbachCircleToolkit.CutoffKernelMellin.cutoff_hasMellin",
+    "GoldbachCircleToolkit.CutoffKernelMellin.kernel_eq_interval",
+    "GoldbachCircleToolkit.CutoffKernelMellin.norm_kernel_le",
+    "GoldbachCircleToolkit.CutoffKernelMellin.norm_kernel_le_tail",
+    "GoldbachCircleToolkit.CutoffKernelMellin.cutoff_continuous",
+    "GoldbachCircleToolkit.CutoffKernelMellin.kernel_verticalIntegrable",
+    "GoldbachCircleToolkit.CutoffKernelMellin.mellinInv_kernel_eq",
+    "GoldbachCircleToolkit.CutoffKernelMellin.cutoff_eq_one",
+    "GoldbachCircleToolkit.CutoffKernelMellin.cutoff_eq_zero",
+    "GoldbachCircleToolkit.CutoffKernelMellin.norm_cutoff_le_one",
+    "GoldbachCircleToolkit.CutoffKernelMellin.kernel_at_one",
+    "GoldbachCircleToolkit.CutoffKernelMellin.kernel_analytic",
+    "GoldbachCircleToolkit.CutoffKernelMellin.norm_cutoff_sub_sharp",
+    "GoldbachCircleToolkit.CutoffKernelMellin.integrable_LSeries_mul_kernel",
+    "GoldbachCircleToolkit.CutoffKernelMellin.cutoff_tsum_eq_vertical"
+  ],
+  "import": "GoldbachCircleToolkit.CutoffKernelMellinKit",
+  "imports": [
+    "GoldbachCircleToolkit.LSeriesTermKit"
+  ],
+  "references": [
+    "lean/Examples/CutoffKernelMellinKitDemo.lean",
+    "docs/attribution.d/CutoffKernelMellinKit.md"
+  ]
+}

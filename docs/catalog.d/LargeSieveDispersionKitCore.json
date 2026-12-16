@@ -1,0 +1,32 @@
+{
+  "id": "LargeSieveDispersionKitCore",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib finite-dimensional analytic engines for the large sieve and dispersion method: the L2 duality principle for a finite complex matrix and its conjugate transpose, the Schur test with row and column absolute-sum bounds, the Halasz-Montgomery large-values inequality with diagonal/off-diagonal and max-row-sum scalar corollaries, and the bilinear dispersion Cauchy-Schwarz bound with an exact row-energy identity. All statements are finite-sum, unconditional, and assume no analytic hypothesis.",
+  "path": "lean/GoldbachCircleToolkit/LargeSieveDispersionKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LargeSieveDispersion.gramEntry",
+    "GoldbachCircleToolkit.LargeSieveDispersion.largeValueSet",
+    "GoldbachCircleToolkit.LargeSieveDispersion.gramEntry_apply",
+    "GoldbachCircleToolkit.LargeSieveDispersion.mem_largeValueSet",
+    "GoldbachCircleToolkit.LargeSieveDispersion.duality_principle_l2",
+    "GoldbachCircleToolkit.LargeSieveDispersion.schur_test_l2",
+    "GoldbachCircleToolkit.LargeSieveDispersion.halasz_montgomery_large_values",
+    "GoldbachCircleToolkit.LargeSieveDispersion.halasz_montgomery_offdiag_split",
+    "GoldbachCircleToolkit.LargeSieveDispersion.halasz_montgomery_row_max",
+    "GoldbachCircleToolkit.LargeSieveDispersion.halasz_montgomery_diag_offdiag",
+    "GoldbachCircleToolkit.LargeSieveDispersion.bilinear_dispersion_energy_eq",
+    "GoldbachCircleToolkit.LargeSieveDispersion.bilinear_dispersion_bound"
+  ],
+  "references": [
+    "lean/Examples/LargeSieveDispersionKitCoreDemo.lean",
+    "docs/attribution.d/LargeSieveDispersionKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.LargeSieveDispersionKitCore",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic"
+  ]
+}

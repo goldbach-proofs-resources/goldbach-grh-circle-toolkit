@@ -1,0 +1,43 @@
+{
+  "id": "CompleteHomogeneousBoundsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound a complete homogeneous symmetric polynomial on a list over a linearly ordered commutative ring. Even degrees dominate the corresponding power of each absolute entry up to 2^(length−1), independent of the degree. Includes permutation invariance, strict positivity and an upper bound in all degrees.",
+  "path": "lean/GoldbachCircleToolkit/CompleteHomogeneousBoundsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.hom",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.zero",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.nil",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.step",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.one_var",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.extra",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.swap",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.perm",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.remove",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.negate",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.Lower",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.nonnegative",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.one_sign",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.other_sign",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.deletion",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.retain",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.even_lower",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.even_bound",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.even_pos",
+    "GoldbachCircleToolkit.CompleteHomogeneousBounds.upper"
+  ],
+  "import": "GoldbachCircleToolkit.CompleteHomogeneousBoundsKit",
+  "imports": [
+    "Mathlib.Algebra.Order.Ring.Abs",
+    "Mathlib.Algebra.Order.Ring.Basic",
+    "Mathlib.Data.List.Perm.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/CompleteHomogeneousBoundsKitDemo.lean",
+    "docs/attribution.d/CompleteHomogeneousBoundsKit.md"
+  ]
+}

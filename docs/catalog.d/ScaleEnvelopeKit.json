@@ -1,0 +1,10 @@
+{
+  "id": "ScaleEnvelopeKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "尺度迭代与几何尾项 geometric cutoff iteration, nonlinear recurrence, integer extinction, dominated shell sums and uniform window limits. See ScaleTransfer for assumptions and examples.",
+  "path": "lean/GoldbachCircleToolkit/ScaleEnvelopeKit.lean",
+  "symbols": ["ScaleTools.powered_envelope", "ScaleTools.envelope", "ScaleTools.count_zero", "ScaleTools.inner_zero", "ScaleTools.shell_limit", "ScaleTools.uniform_limit"],
+  "import": "GoldbachCircleToolkit.ScaleEnvelopeKit",
+  "imports": ["Mathlib.Analysis.Normed.Group.Tannery", "Mathlib.Analysis.SpecificLimits.Basic", "Mathlib.Tactic.GCongr", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Positivity", "Mathlib.Tactic.Ring"]
+}

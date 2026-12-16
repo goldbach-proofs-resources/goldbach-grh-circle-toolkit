@@ -1,0 +1,41 @@
+{
+  "id": "GreedyPriorityKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Choose at most one edge per key in a weighted bipartite multigraph. Control the total weight at each site and the tail above every edge not dominated at its own key.",
+  "path": "lean/GoldbachCircleToolkit/GreedyPriorityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GreedyPriority.volume",
+    "GoldbachCircleToolkit.GreedyPriority.upper",
+    "GoldbachCircleToolkit.GreedyPriority.missed",
+    "GoldbachCircleToolkit.GreedyPriority.Plan",
+    "GoldbachCircleToolkit.GreedyPriority.upper_nn",
+    "GoldbachCircleToolkit.GreedyPriority.debit",
+    "GoldbachCircleToolkit.GreedyPriority.limit_insert",
+    "GoldbachCircleToolkit.GreedyPriority.upper_insert",
+    "GoldbachCircleToolkit.GreedyPriority.rest",
+    "GoldbachCircleToolkit.GreedyPriority.rest_lt",
+    "GoldbachCircleToolkit.GreedyPriority.Plan.extend",
+    "GoldbachCircleToolkit.GreedyPriority.build",
+    "GoldbachCircleToolkit.GreedyPriority.price",
+    "GoldbachCircleToolkit.GreedyPriority.volume_sum",
+    "GoldbachCircleToolkit.GreedyPriority.price_nn",
+    "GoldbachCircleToolkit.GreedyPriority.Plan.price_of",
+    "GoldbachCircleToolkit.GreedyPriority.Plan.visible",
+    "GoldbachCircleToolkit.GreedyPriority.Plan.spend",
+    "GoldbachCircleToolkit.GreedyPriority.batch",
+    "GoldbachCircleToolkit.GreedyPriority.batch_sum",
+    "GoldbachCircleToolkit.GreedyPriority.Plan.away"
+  ],
+  "import": "GoldbachCircleToolkit.GreedyPriorityKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "references": [
+    "lean/Examples/GreedyPriorityKitDemo.lean",
+    "docs/attribution.d/GreedyPriorityKit.md"
+  ]
+}

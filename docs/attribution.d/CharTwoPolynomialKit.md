@@ -6,7 +6,7 @@
 file was copied, and no `simp` set or attribute is redeclared.
 
 The sixteen public theorems are the private lemmas that the characteristic-two tasks of
-`lean/Conjectures` in `CGAndGameEngineLearner/goldbach-proofs` carry (Apache-2.0, the same licence
+`lean/Conjectures` in `CGandGameEngineLearner/goldbach-proofs` carry (Apache-2.0, the same licence
 as this repository), at commit `1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8`.  Eleven of them are the
 ones the recurrence scan flagged first; five more (`sum_range_two_pow_eq`, `coeff_finset_sum`,
 `not_X_dvd_X_sub_C`, `isUnit_eq_one`, `abs_moebius_le_one`) turned up while reading the same

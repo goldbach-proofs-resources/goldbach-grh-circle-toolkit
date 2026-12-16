@@ -1,0 +1,23 @@
+{
+  "id": "QuadRingDescentEngine",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Generic pure-integer class-number-2 descent engine for Z[sqrt D]: ring/conjugation/norm, primitive two-generator ideals, inIdeal_gen, unit reduction modulo cubes, and modulo-9 cubic-form helpers.",
+  "path": "lean/GoldbachCircleToolkit/QuadRingDescentEngine.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.QR.Zs",
+    "GoldbachCircleToolkit.QR.Zs.mul_comm",
+    "GoldbachCircleToolkit.QR.Zs.mul_conj",
+    "GoldbachCircleToolkit.QR.inIdeal_gen",
+    "GoldbachCircleToolkit.QR.unit_mod_cubes",
+    "GoldbachCircleToolkit.QR.M9",
+    "GoldbachCircleToolkit.QR.cubic9",
+    "GoldbachCircleToolkit.QR.cubic9_mod9"
+  ],
+  "references": [
+    "lean/Examples/QuadRingDescentEngineDemo.lean",
+    "docs/attribution.d/QuadRingDescentEngine.md"
+  ],
+  "import": "GoldbachCircleToolkit.QuadRingDescentEngine",
+  "imports": []
+}

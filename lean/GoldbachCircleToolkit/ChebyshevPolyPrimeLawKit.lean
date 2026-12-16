@@ -2248,4 +2248,241 @@ theorem chebW_even_cube_kernel_lower_bound_of_mod8_35 {p : Nat} (hp : IsPrime p)
     (fun q hq hqp hqW => chebW_prime_factor_mod4p (q := q) hp hpodd hq hqp hqW) heq
 
 
+/-! ### Reusable auxiliaries shared by the Chebyshev extension kits -/
+
+def IsPowerfulInt (x : Int) : Prop :=
+  ∀ p : Nat, IsPrime p → (p : Int) ∣ x → ((p * p : Nat) : Int) ∣ x
+
+/-- `x` is powerful at every prime `p` not dividing `S`. -/
+def IsPowerfulAwayFrom (S : Nat) (x : Int) : Prop :=
+  ∀ p : Nat, IsPrime p → ¬ (p ∣ S) → (p : Int) ∣ x → ((p * p : Nat) : Int) ∣ x
+
+theorem int_sq (z : Int) : z ^ 2 = z * z := by
+  simp [Int.pow_succ, Int.pow_zero]
+
+theorem prime_dvd_pow_nat {p q : Nat} (hp : IsPrime p) : ∀ e : Nat, p ∣ q ^ e → p ∣ q
+  | 0, h => by
+    rw [Nat.pow_zero] at h
+    have := Nat.le_of_dvd (by decide) h; have := hp.1; omega
+  | e + 1, h => by
+    rw [Nat.pow_succ] at h
+    rcases prime_dvd_mul_nat hp h with h1 | h2
+    · exact prime_dvd_pow_nat hp e h1
+    · exact h2
+
+theorem prime_sq_dvd_mul_of_not_dvd {p : Nat} (hp : IsPrime p) {x y : Int}
+    (h : ((p * p : Nat) : Int) ∣ x * y) (hny : ¬ (p : Int) ∣ y) :
+    ((p * p : Nat) : Int) ∣ x := by
+  have hnat : p * p ∣ x.natAbs * y.natAbs := by
+    have := Int.ofNat_dvd_left.mp h
+    rwa [Int.natAbs_mul] at this
+  have hny_nat : ¬ p ∣ y.natAbs := fun hd => hny (Int.ofNat_dvd_left.mpr hd)
+  have hcop : Nat.gcd p y.natAbs = 1 := by
+    rcases hp.2 _ (Nat.gcd_dvd_left p y.natAbs) with h1 | heq
+    · exact h1
+    · exfalso; exact hny_nat (by rw [← heq]; exact Nat.gcd_dvd_right p y.natAbs)
+  have hp_dvd_x : p ∣ x.natAbs := by
+    have h1 : p ∣ y.natAbs * x.natAbs := by
+      rw [Nat.mul_comm]
+      exact Nat.dvd_trans (Nat.dvd_mul_right p p) hnat
+    exact dvd_mul_of_coprime_nat hcop h1
+  rcases hp_dvd_x with ⟨x', hx'⟩
+  rw [hx'] at hnat
+  have hp_pos : 0 < p := by have := hp.1; omega
+  have hnat2 : p ∣ y.natAbs * x' := by
+    rcases hnat with ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    have h1 : p * (y.natAbs * x') = p * (p * k) := by
+      have : p * x' * y.natAbs = p * (y.natAbs * x') := by rw [Nat.mul_assoc, Nat.mul_comm x' y.natAbs]
+      rw [← this, hk, Nat.mul_assoc]
+    exact Nat.eq_of_mul_eq_mul_left hp_pos h1
+  have hp_dvd_x' : p ∣ x' := dvd_mul_of_coprime_nat hcop hnat2
+  rcases hp_dvd_x' with ⟨x'', hx''⟩
+  exact Int.ofNat_dvd_left.mpr ⟨x'', by rw [hx', hx'', Nat.mul_assoc]⟩
+
+theorem isPowerfulAwayFrom_of_dvd {S1 S2 : Nat} {x : Int}
+    (hd : S1 ∣ S2) (h : IsPowerfulAwayFrom S1 x) : IsPowerfulAwayFrom S2 x :=
+  fun p hp hnd2 hpx => h p hp (fun h1 => hnd2 (Nat.dvd_trans h1 hd)) hpx
+
+theorem isPowerfulAwayFrom_pow_iff {q e : Nat} {x : Int} (h : IsPowerfulAwayFrom (q ^ e) x) :
+    IsPowerfulAwayFrom q x :=
+  fun p hp hndq hpx => h p hp (fun hpe => hndq (prime_dvd_pow_nat hp e hpe)) hpx
+
+theorem neg_one_pow_sq (k : Nat) : (-1 : Int) ^ k * (-1 : Int) ^ k = 1 := by
+  induction k with
+  | zero => decide
+  | succ n ih =>
+    rw [Int.pow_succ]
+    have : (-1 : Int) ^ n * -1 * ((-1 : Int) ^ n * -1) = (-1 : Int) ^ n * (-1 : Int) ^ n := by grind
+    rw [this, ih]
+
+theorem chebW_mod_sq (a : Int) :
+    ∀ k : Nat, (a * a) ∣ (chebWk k a - (-1 : Int) ^ k * ((2 * k + 1 : Nat) : Int))
+  | 0 => by
+    refine ⟨0, ?_⟩
+    simp [chebWk]
+  | 1 => by
+    refine ⟨4, ?_⟩
+    simp only [chebWk, Int.pow_one]
+    grind
+  | k + 2 => by
+    rcases chebW_mod_sq a (k + 1) with ⟨q1, hq1⟩
+    rcases chebW_mod_sq a k with ⟨q0, hq0⟩
+    have hw1 : chebWk (k + 1) a = a * a * q1 + (-1 : Int) ^ (k + 1) * ((2 * (k + 1) + 1 : Nat) : Int) := by omega
+    have hw0 : chebWk k a = a * a * q0 + (-1 : Int) ^ k * ((2 * k + 1 : Nat) : Int) := by omega
+    have hs1 : (-1 : Int) ^ (k + 1) = -((-1 : Int) ^ k) := by rw [Int.pow_succ]; omega
+    have hs2 : (-1 : Int) ^ (k + 2) = (-1 : Int) ^ k := by rw [Int.pow_succ, hs1]; omega
+    refine ⟨4 * chebWk (k + 1) a - 2 * q1 - q0, ?_⟩
+    simp only [chebWk]
+    rw [hs2]
+    have hsq : a ^ 2 = a * a := by rw [Int.pow_succ, Int.pow_one]
+    rw [hsq]
+    have hsub : (4 * (a * a) - 2) * chebWk (k + 1) a - chebWk k a =
+                4 * a * a * chebWk (k + 1) a - 2 * chebWk (k + 1) a - chebWk k a := by grind
+    rw [hsub]
+    have hlin : 2 * chebWk (k + 1) a + chebWk k a =
+                a * a * (2 * q1 + q0) - (-1 : Int) ^ k * ((2 * (k + 2) + 1 : Nat) : Int) := by
+      rw [hw1, hw0, hs1]; grind
+    grind
+
+theorem chebT_add_sub (a : Int) :
+    ∀ n m : Nat, m ≤ n →
+      chebT (n + m) a + chebT (n - m) a = 2 * chebT n a * chebT m a := by
+  intro n m
+  induction m using Nat.strongRecOn generalizing n with
+  | ind m ih =>
+    intro hle
+    match m with
+    | 0 => simp [chebT]; omega
+    | 1 =>
+      cases n with
+      | zero => omega
+      | succ n' =>
+        have h1 : chebT (n' + 2) a = 2 * a * chebT (n' + 1) a - chebT n' a := rfl
+        have h2 : n' + 1 + 1 = n' + 2 := by omega
+        have h3 : n' + 1 - 1 = n' := by omega
+        rw [h2, h3]; simp only [chebT]; grind
+    | m' + 2 =>
+      have hrec : chebT (m' + 2) a = 2 * a * chebT (m' + 1) a - chebT m' a := rfl
+      have h1 := ih (m' + 1) (by omega) (n + 1) (by omega)
+      have h2 := ih (m' + 1) (by omega) (n - 1) (by omega)
+      have h3 := ih m' (by omega) n (by omega)
+      have hn1 : chebT (n + 1) a + chebT (n - 1) a = 2 * chebT n a * chebT 1 a :=
+        ih 1 (by omega) n (by omega)
+      have he1 : (n + 1) + (m' + 1) = n + (m' + 2) := by omega
+      have he2 : (n + 1) - (m' + 1) = n - m' := by omega
+      have he3 : (n - 1) + (m' + 1) = n + m' := by omega
+      have he4 : (n - 1) - (m' + 1) = n - (m' + 2) := by omega
+      rw [he1, he2] at h1
+      rw [he3, he4] at h2
+      have hT1 : chebT 1 a = a := rfl
+      rw [hT1] at hn1
+      rw [hrec]; grind
+
+theorem chebT_mul_compose (a : Int) (r : Nat) :
+    ∀ q : Nat, chebT (q * r) a = chebT q (chebT r a)
+  | 0 => by simp [chebT]
+  | 1 => by simp [chebT]
+  | q + 2 => by
+    have ih1 := chebT_mul_compose a r (q + 1)
+    have ih0 := chebT_mul_compose a r q
+    have hadd := chebT_add_sub a ((q + 1) * r) r (by
+      have : (q + 1) * r = q * r + r := Nat.succ_mul q r
+      omega)
+    have h1 : (q + 1) * r + r = (q + 2) * r := by
+      rw [Nat.succ_mul (q + 1) r]
+    have h2 : (q + 1) * r - r = q * r := by
+      rw [Nat.succ_mul q r, Nat.add_sub_cancel]
+    rw [h1, h2] at hadd
+    simp only [chebT]
+    rw [← ih1, ← ih0]
+    grind
+
+/-- Any common divisor `d` of `y` and `W_k(y)` divides `2k + 1`. -/
+theorem common_dvd_y_chebW_dvd_odd {d y : Int} {k : Nat}
+    (h1 : d ∣ y) (h2 : d ∣ chebWk k y) : d ∣ ((2 * k + 1 : Nat) : Int) := by
+  rcases h1 with ⟨c1, hc1⟩
+  rcases h2 with ⟨c2, hc2⟩
+  rcases chebW_mod_sq y k with ⟨q, hq⟩
+  have hsign : (-1 : Int) ^ k * (-1 : Int) ^ k = 1 := by
+    clear hq hc2 hc1 c2 c1 d y
+    induction k with
+    | zero => decide
+    | succ n ih =>
+      rw [Int.pow_succ]
+      have : (-1 : Int) ^ n * -1 * ((-1 : Int) ^ n * -1) = (-1 : Int) ^ n * (-1 : Int) ^ n := by grind
+      rw [this, ih]
+  have hval : (-1 : Int) ^ k * ((2 * k + 1 : Nat) : Int) = chebWk k y - y * y * q := by omega
+  have hdiv_signed : d ∣ ((-1 : Int) ^ k * ((2 * k + 1 : Nat) : Int)) := by
+    refine ⟨c2 - c1 * y * q, ?_⟩
+    rw [hval, hc2, hc1]; grind
+  rcases hdiv_signed with ⟨m, hm⟩
+  refine ⟨(-1 : Int) ^ k * m, ?_⟩
+  have : ((2 * k + 1 : Nat) : Int) = (-1 : Int) ^ k * ((-1 : Int) ^ k * ((2 * k + 1 : Nat) : Int)) := by
+    rw [← Int.mul_assoc, hsign, Int.one_mul]
+  rw [this, hm]; grind
+
+/-- Helper: if `w` is odd and `2^e ∣ a * w`, then `2^e ∣ a`. -/
+theorem two_pow_dvd_of_mul_odd {a w : Int} (hw : w % 2 = 1) :
+    ∀ e : Nat, ((2 : Int) ^ e) ∣ (a * w) → ((2 : Int) ^ e) ∣ a := by
+  intro e
+  induction e generalizing a with
+  | zero =>
+    intro _; exact ⟨a, by simp⟩
+  | succ e ih =>
+    intro hdvd
+    -- First show 2 ∣ a
+    have h2aw : (2 : Int) ∣ (a * w) := by
+      rcases hdvd with ⟨q, hq⟩
+      refine ⟨(2 : Int) ^ e * q, ?_⟩
+      rw [Int.pow_succ] at hq
+      grind
+    have h2a : (2 : Int) ∣ a := by
+      rcases (by omega : a % 2 = 0 ∨ a % 2 = 1) with h0 | h1
+      · exact ⟨a / 2, by omega⟩
+      · exfalso
+        have hmod : (a * w) % 2 = 1 := by rw [Int.mul_emod, h1, hw]; rfl
+        rcases h2aw with ⟨q, hq⟩
+        rw [hq, Int.mul_emod_right] at hmod
+        omega
+    rcases h2a with ⟨a', ha'⟩
+    have hdvd' : ((2 : Int) ^ e) ∣ (a' * w) := by
+      rcases hdvd with ⟨q, hq⟩
+      refine ⟨q, ?_⟩
+      rw [ha', Int.pow_succ] at hq
+      grind
+    rcases ih hdvd' with ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    rw [ha', hk, Int.pow_succ]; grind
+
+theorem two_pow_dvd_of_mul_odd_nat {a w : Int} (hw : w % 2 = 1) :
+    ∀ e : Nat, ((2 ^ e : Nat) : Int) ∣ (a * w) → ((2 ^ e : Nat) : Int) ∣ a
+  | 0, _ => ⟨a, by simp⟩
+  | e + 1, hdvd => by
+    have h2_aw : (2 : Int) ∣ (a * w) := by
+      rcases hdvd with ⟨k, hk⟩
+      refine ⟨((2 ^ e : Nat) : Int) * k, ?_⟩
+      rw [hk, Nat.pow_succ, Int.natCast_mul]; grind
+    have h2_a : (2 : Int) ∣ a := by
+      have hp2 : IsPrime 2 := ⟨by decide, fun d hd => by
+        have hle := Nat.le_of_dvd (by decide) hd
+        have hpos : 0 < d := Nat.pos_of_ne_zero (fun h0 => by rw [h0] at hd; rcases hd with ⟨k, hk⟩; simp at hk)
+        omega⟩
+      rcases prime_dvd_mul_int hp2 h2_aw with ha | hw2
+      · exact ha
+      · exfalso
+        rcases hw2 with ⟨k, hk⟩
+        have : w % 2 = 0 := by rw [hk]; exact Int.mul_emod_right 2 k
+        omega
+    rcases h2_a with ⟨a', ha'⟩
+    have hprev : ((2 ^ e : Nat) : Int) ∣ (a' * w) := by
+      rcases hdvd with ⟨k, hk⟩
+      refine ⟨k, ?_⟩
+      rw [ha', Nat.pow_succ, Int.natCast_mul] at hk
+      have hmul : (2 : Int) * (a' * w) = (2 : Int) * (((2 ^ e : Nat) : Int) * k) := by grind
+      omega
+    rcases two_pow_dvd_of_mul_odd hw e hprev with ⟨c, hc⟩
+    refine ⟨c, ?_⟩
+    rw [ha', hc, Nat.pow_succ, Int.natCast_mul]; grind
+
 end GoldbachCircleToolkit.ChebyshevPolyPrimeLaw

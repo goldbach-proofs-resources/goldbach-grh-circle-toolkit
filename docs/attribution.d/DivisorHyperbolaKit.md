@@ -7,7 +7,7 @@ upstream repository, and for twelve of them the body is upstream's as well.  The
 adapted theorems keep upstream's statement with a new proof, and seven further theorems are new,
 among them the two strip lemmas through which the hyperbola method is proved.
 
-Source: the repository `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
+Source: the repository `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e`
 (`1e0dc60e5`, merge of PR #10893), licence Apache-2.0, directory `lean/Conjectures/`.  I read
 only files outside `Cuts/` and the `Refuted*` files.  Every line number below is in that
 revision.  The upstream repository is Apache-2.0, the same licence as this one.

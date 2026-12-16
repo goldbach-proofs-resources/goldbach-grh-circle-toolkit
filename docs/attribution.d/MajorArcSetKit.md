@@ -6,7 +6,7 @@
 the named sets, the statements written out in full, the measure bound for the block arcs and the
 general closed-ball lemmas are new.
 
-Source repository: `CGAndGameEngineLearner/goldbach-proofs`, commit
+Source repository: `CGandGameEngineLearner/goldbach-proofs`, commit
 `1e0dc60e5bc64dbdfb38f1774c72b0ea4f41ada8` (2026-12-14), Apache-2.0, the licence of this
 repository too.  I read only the files named below, outside `Cuts/` and the `Refuted*` files, at
 that commit, which is the checked-out `HEAD` of the local clone.

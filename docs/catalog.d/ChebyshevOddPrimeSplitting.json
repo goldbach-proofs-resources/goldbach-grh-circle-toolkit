@@ -1,0 +1,21 @@
+{
+  "id": "ChebyshevOddPrimeSplitting",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unified coprime powerful splitting and recursive descent for prime-index Chebyshev quotients T_q(y) = y * W_{(q-1)/2}(y) at every odd prime q = 2k+1, including the composite-index step-down; built on the shared ChebyshevPolyPrimeLawKit core.",
+  "path": "lean/GoldbachCircleToolkit/ChebyshevOddPrimeSplitting.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ChebyshevOddPrimeSplitting.powerful_chebT_prime_not_dvd",
+    "GoldbachCircleToolkit.ChebyshevOddPrimeSplitting.chebW_div_odd_of_dvd",
+    "GoldbachCircleToolkit.ChebyshevOddPrimeSplitting.powerful_chebT_odd_dvd",
+    "GoldbachCircleToolkit.ChebyshevOddPrimeSplitting.powerful_chebT_composite_step_down"
+  ],
+  "references": [
+    "lean/Examples/ChebyshevOddPrimeSplittingDemo.lean",
+    "docs/attribution.d/ChebyshevOddPrimeSplitting.md"
+  ],
+  "import": "GoldbachCircleToolkit.ChebyshevOddPrimeSplitting",
+  "imports": [
+    "GoldbachCircleToolkit.ChebyshevPolyPrimeLawKit"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "SubgroupListProductKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Products of a list of subgroups of a finite abelian group and the iterated subgroup Cauchy-Schwarz inequality: membership in the product set of a list of subgroups, its cardinality as the product of the orders, the normalisation of the uniform probability measure on it, the stepwise union bound under that measure, and the difference (van der Corput) form of Cauchy-Schwarz along one subgroup, iterated along a list of subgroups with or without a bounded invariant weight.",
+  "path": "lean/GoldbachCircleToolkit/SubgroupListProductKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SubgroupListProduct.subgroupCard_pos",
+    "GoldbachCircleToolkit.SubgroupListProduct.sum_listProd_cons",
+    "GoldbachCircleToolkit.SubgroupListProduct.card_listProd_nat",
+    "GoldbachCircleToolkit.SubgroupListProduct.card_listProd",
+    "GoldbachCircleToolkit.SubgroupListProduct.mem_listProd_length",
+    "GoldbachCircleToolkit.SubgroupListProduct.mem_listProd_getElem",
+    "GoldbachCircleToolkit.SubgroupListProduct.mem_listProd_of_mem",
+    "GoldbachCircleToolkit.SubgroupListProduct.listProd_weight_mul_card",
+    "GoldbachCircleToolkit.SubgroupListProduct.listProd_prefix_prob_le",
+    "GoldbachCircleToolkit.SubgroupListProduct.listProd_union_prob_le",
+    "GoldbachCircleToolkit.SubgroupListProduct.weightedSubgroupCS_step",
+    "GoldbachCircleToolkit.SubgroupListProduct.iteratedSubgroupCS",
+    "GoldbachCircleToolkit.SubgroupListProduct.weightedIteratedSubgroupCS"
+  ],
+  "import": "GoldbachCircleToolkit.SubgroupListProductKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/SubgroupListProductKitDemo.lean",
+    "docs/attribution.d/SubgroupListProductKit.md"
+  ]
+}

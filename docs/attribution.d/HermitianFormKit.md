@@ -3,7 +3,7 @@
 ## Nature of the contribution
 
 **Adapted.**  Every statement and every proof in this module is taken from the upstream
-repository `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0, the
+repository `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0, the
 same licence as this one).  Nothing in the module is a new statement or a new proof.  What
 changed is the namespace, the module header and documentation, one bound variable name
 (`R` instead of `K` for the coefficient ring of `skew_kernel_square_entry`, to avoid a

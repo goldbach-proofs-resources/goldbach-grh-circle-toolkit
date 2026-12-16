@@ -14,7 +14,7 @@ identity reads `R i = L i + scale • (main - Z i) + H i`, where `L` and `Z` are
 * `contour_error_le`: the unit-scale case of the first shape (new).
 
 The two main statements and their proofs are adapted from the repository
-CGAndGameEngineLearner/goldbach-proofs (Apache-2.0, commit 1e0dc60e): the namespace `Goldbach` of
+CGandGameEngineLearner/goldbach-proofs (Apache-2.0, commit 1e0dc60e): the namespace `Goldbach` of
 `lean/Conjectures/Goldbach/GrhProgressionError.lean` (lines 3326-3365), which carries no notice of
 its own, and the identical copy in
 `lean/Conjectures/Goldbach/BlueLinnikSubpowerTripleVariance/ArcMellinBase.lean` (lines 1268-1307),

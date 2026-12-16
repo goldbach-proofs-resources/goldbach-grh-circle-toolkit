@@ -1,0 +1,21 @@
+{
+  "id": "GeometricSumBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Norm bounds for the geometric sum of a point on the unit circle (by the length, by 2 / the chord distance from 1, and by 1 / |sin pi x| for the phase exp (2 pi i x)) and for the initial-segment sums of a q-periodic sequence with zero sum over a period (at most q), in the shapes upstream task files cite",
+  "path": "lean/GoldbachCircleToolkit/GeometricSumBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GeometricSumBound.norm_geometric_sum_le_card",
+    "GoldbachCircleToolkit.GeometricSumBound.norm_geometric_sum_le_two_div",
+    "GoldbachCircleToolkit.GeometricSumBound.norm_geometric_phase_sum_le",
+    "GoldbachCircleToolkit.GeometricSumBound.periodic_sum_norm_le"
+  ],
+  "import": "GoldbachCircleToolkit.GeometricSumBoundKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/GeometricSumBoundKitDemo.lean",
+    "docs/attribution.d/GeometricSumBoundKit.md"
+  ]
+}

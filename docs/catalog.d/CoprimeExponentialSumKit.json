@@ -1,0 +1,24 @@
+{
+  "id": "CoprimeExponentialSumKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Elementary exponential sums over the integers below a modulus, in the form in which the upstream certificates restate them (natural-number frequency, exponent (2 * pi * a * b / q : R) * I, index set range q filtered by coprimality or divisibility): the phase as a power of a root of unity, one period of it at a coprime frequency (1 when the modulus is 1, else 0), the multiples of a divisor of q below q reindexed by range (q / d), the exponential sum over those multiples, the Ramanujan sum at a coprime frequency as the Moebius function of q, and its prime case.",
+  "path": "lean/GoldbachCircleToolkit/CoprimeExponentialSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CoprimeExponentialSum.exp_two_pi_phase_eq_pow",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.geom_sum_coprime_eq_ite",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.range_filter_dvd_eq_image_range_mul",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.sum_range_filter_dvd",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.divisor_slice_eq_ite",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.ramanujan_sum_coprime_eq_moebius",
+    "GoldbachCircleToolkit.CoprimeExponentialSum.ramanujan_sum_prime_eq_neg_one"
+  ],
+  "import": "GoldbachCircleToolkit.CoprimeExponentialSumKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/CoprimeExponentialSumKitDemo.lean",
+    "docs/attribution.d/CoprimeExponentialSumKit.md"
+  ]
+}

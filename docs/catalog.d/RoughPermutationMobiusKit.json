@@ -1,0 +1,41 @@
+{
+  "id": "RoughPermutationMobiusKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Exact closed-form identity a_m(d) = e_m(d) - e_{m-1}(d) = -e_{m-d-1}(d)/m < 0 linking signed rough-permutation Mobius cycle-index densities to the discrete Dickman smooth-permutation recurrence, with explicit 1/(m*(m-d-1)!) bounds and PowerSeries differential equation.",
+  "path": "lean/GoldbachCircleToolkit/RoughPermutationMobiusKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_zero",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity_zero",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_succ_mul",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity_succ_mul",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_eq_one_of_le",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_ge_inv_factorial",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_pos",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_le_one",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_diff_eq_zero_of_le",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickman_diff_eq_neg_div",
+    "GoldbachCircleToolkit.RoughPermutationMobius.sum_roughMobiusDensity_eq_discreteDickman",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity_eq_zero_of_le",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity_eq_neg_discreteDickman_div",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusDensity_le_neg_inv_mul_factorial",
+    "GoldbachCircleToolkit.RoughPermutationMobius.perFibreDrift_strictly_neg",
+    "GoldbachCircleToolkit.RoughPermutationMobius.discreteDickmanSeries",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusSeries",
+    "GoldbachCircleToolkit.RoughPermutationMobius.roughMobiusSeries_eq_one_sub_X_mul",
+    "GoldbachCircleToolkit.RoughPermutationMobius.one_sub_X_mul_derivative_discreteDickmanSeries"
+  ],
+  "import": "GoldbachCircleToolkit.RoughPermutationMobiusKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.RingTheory.PowerSeries.Derivative",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/RoughPermutationMobiusKitDemo.lean",
+    "docs/attribution.d/RoughPermutationMobiusKit.md"
+  ]
+}

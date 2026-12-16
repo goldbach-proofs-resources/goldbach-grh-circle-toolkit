@@ -23,7 +23,7 @@ The first two items and the class counts on initial intervals are adapted from O
 openai/math (Apache License 2.0), revision 3344da59991ed94f9ba711217b29c1d760badfa6, modules
 `OAI.NumberTheory.EgyptianFractions.PeriodicResidueCount` and
 `OAI.NumberTheory.EgyptianFractions.ResidueIntervalCount`, as merged in the file
-`lean/Conjectures/Goldbach/CentralPositiveDensity.lean` of CGAndGameEngineLearner/goldbach-proofs.
+`lean/Conjectures/Goldbach/CentralPositiveDensity.lean` of CGandGameEngineLearner/goldbach-proofs.
 The shifted versions, the sharp bound for a set of classes and the bridging lemmas are new.
 See `docs/attribution.d/ResidueClassCountKit.md`.
 -/

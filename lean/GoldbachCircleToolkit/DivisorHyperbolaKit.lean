@@ -21,7 +21,7 @@ below pass between four descriptions of a divisor sum truncated at `N`: the anti
   `sum_Icc_convolution_hyperbola`, `sum_Icc_convolution_hyperbola_ring` and
   `sum_card_divisors_add_sqrt_sq` are the Dirichlet hyperbola method.
 
-Adapted from `CGAndGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from
+Adapted from `CGandGameEngineLearner/goldbach-proofs` at commit `1e0dc60e` (Apache-2.0), from
 `lean/Conjectures/Goldbach/B12SecondaryVaughanMixed.lean` and
 `lean/Conjectures/Goldbach/BeaumontCentralGapDensity.lean` (both carry the comment
 `Upstream module OAI.NumberTheory.EgyptianFractions.VaughanHyperbola`), from

@@ -1,0 +1,27 @@
+{
+  "id": "PrimeRowCutoffKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Transfer fixed grid bounds to moving row endpoints using a sparse remainder, then impose coprimality on prime sums at a cost controlled by the interval lower bound. Includes a Dirichlet character example.",
+  "path": "lean/GoldbachCircleToolkit/PrimeRowCutoffKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeRowCutoff.card_omitted_le",
+    "GoldbachCircleToolkit.PrimeRowCutoff.norm_coprime_sub_le",
+    "GoldbachCircleToolkit.PrimeRowCutoff.row",
+    "GoldbachCircleToolkit.PrimeRowCutoff.roundDown",
+    "GoldbachCircleToolkit.PrimeRowCutoff.roundDown_spec",
+    "GoldbachCircleToolkit.PrimeRowCutoff.norm_row_cut",
+    "GoldbachCircleToolkit.PrimeRowCutoff.grid_rows_le",
+    "GoldbachCircleToolkit.PrimeRowCutoff.trailing_rows_le",
+    "GoldbachCircleToolkit.PrimeRowCutoff.moving_rows_le",
+    "GoldbachCircleToolkit.PrimeRowCutoff.moving_coprime_primes_le"
+  ],
+  "references": [
+    "docs/attribution.d/PrimeRowCutoffKit.md",
+    "lean/Examples/PrimeRowCutoffKitDemo.lean"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.PrimeRowCutoffKit"
+}

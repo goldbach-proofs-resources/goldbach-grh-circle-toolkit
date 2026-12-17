@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -18,16 +20,23 @@ import narrow_mathlib_imports as NMI  # noqa: E402
 
 
 FAKE_LEAN_STUB = """\
+import os
 import sys
 from pathlib import Path
 
-src = Path(sys.argv[-1]).read_text(encoding="utf-8")
+args = sys.argv[1:]
+src_path = Path(args[-1])
+src = src_path.read_text(encoding="utf-8")
 if "#min_imports" in src:
     print("import Init.Core")
     print("import Mathlib.Data.Nat.Basic")
     print("import Mathlib.Algebra.BigOperators.Group.Finset.Basic")
     print("import Mathlib.Data.Nat.Basic")
     sys.exit(0)
+if "REQUIRE_GATE5_FLAGS" in src:
+    if "-DautoImplicit=false" not in args or "-DrelaxedAutoImplicit=false" not in args or "-R" not in args:
+        print(f"error: missing Gate-5 flags in {args!r}", file=sys.stderr)
+        sys.exit(1)
 if "FAIL_VERIFY" in src:
     print("error: synthetic verify failure", file=sys.stderr)
     sys.exit(1)
@@ -83,11 +92,46 @@ class NarrowMathlibImportsTest(unittest.TestCase):
         )
         cands = report["candidates"]
         self.assertEqual(len(cands), report["monolithic_mathlib_count"])
-        # Verify deterministic ascending sort key.
         keys = [(len(c["monolithic_local_deps"]), c["local_dep_count"], c["lines"], c["id"]) for c in cands]
         self.assertEqual(keys, sorted(keys))
 
-    def test_narrow_dry_run_apply_verify_failure_and_catalog_sync(self) -> None:
+    def test_build_lean_invocation_uses_lean_project_and_build_dirs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            tk = base / "toolkit"
+            (tk / "lean").mkdir(parents=True)
+            proj = base / "upstream" / "lean"
+            proj.mkdir(parents=True)
+            (proj / "lean-toolchain").write_text("leanprover/lean4:v4.36.0\n", encoding="utf-8", newline="\n")
+            extra_build = base / "kit_build"
+            extra_build.mkdir()
+
+            with mock.patch.object(NMI.LP, "lake_lean_path", return_value="/fake/mathlib"):
+                cmd, env, cwd = NMI.build_lean_invocation(
+                    root=tk,
+                    project=base / "upstream",
+                    build_dirs=[extra_build],
+                )
+            self.assertEqual(cmd, ["lean"])
+            self.assertEqual(cwd, proj.resolve())
+            self.assertEqual(env["ELAN_TOOLCHAIN"], "leanprover/lean4:v4.36.0")
+            parts = env["LEAN_PATH"].split(os.pathsep)
+            self.assertEqual(parts[0], str(extra_build.resolve()))
+            self.assertEqual(parts[1], str((tk / "lean").resolve()))
+            self.assertEqual(parts[2], "/fake/mathlib")
+
+    def test_narrow_missing_project_returns_clear_error(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            kit_dir = root / "lean" / "GoldbachCircleToolkit"
+            kit_dir.mkdir(parents=True)
+            kit = kit_dir / "NoProjKit.lean"
+            kit.write_text("import Mathlib\ntheorem t : True := trivial\n", encoding="utf-8", newline="\n")
+            res = NMI.narrow_file(kit, root=root)
+            self.assertEqual(res["status"], "PROBE_FAILED")
+            self.assertIn("--project", "\n".join(res["stderr_tail"]))
+
+    def test_narrow_dry_run_gate5_flags_apply_and_catalog_sync(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             kit_dir = root / "lean" / "GoldbachCircleToolkit"
@@ -100,7 +144,11 @@ class NarrowMathlibImportsTest(unittest.TestCase):
             lean_cmd = [sys.executable, str(stub)]
 
             kit = kit_dir / "DemoKit.lean"
-            kit.write_text("import Mathlib\n\ntheorem demo : True := trivial\n", encoding="utf-8", newline="\n")
+            kit.write_text(
+                "import Mathlib\n-- REQUIRE_GATE5_FLAGS\ntheorem demo : True := trivial\n",
+                encoding="utf-8",
+                newline="\n",
+            )
             shard = shard_dir / "DemoKit.json"
             shard.write_text(
                 json.dumps(
@@ -120,7 +168,7 @@ class NarrowMathlibImportsTest(unittest.TestCase):
                 newline="\n",
             )
 
-            # 1. Dry-run verifies without mutating disk.
+            # 1. Dry-run verifies with Gate-5 flags without mutating disk.
             res_dry = NMI.narrow_file(kit, root=root, lean_cmd=lean_cmd, apply=False)
             self.assertEqual(res_dry["status"], "VERIFIED_DRY_RUN")
             self.assertEqual(
@@ -136,7 +184,7 @@ class NarrowMathlibImportsTest(unittest.TestCase):
             self.assertEqual(res_bad["status"], "VERIFY_FAILED")
             self.assertIn("import Mathlib\n", bad_kit.read_text(encoding="utf-8"))
 
-            # 3. Apply + update_catalog rewrites file and syncs shard.
+            # 3. Apply + update_catalog rewrites file and syncs docs/catalog.d shard.
             res_apply = NMI.narrow_file(kit, root=root, lean_cmd=lean_cmd, apply=True, update_catalog=True)
             self.assertEqual(res_apply["status"], "APPLIED")
             self.assertEqual(res_apply["updated_catalog_shard"], "docs/catalog.d/DemoKit.json")
@@ -149,6 +197,48 @@ class NarrowMathlibImportsTest(unittest.TestCase):
                 shard_obj["imports"],
                 ["Mathlib.Algebra.BigOperators.Group.Finset.Basic", "Mathlib.Data.Nat.Basic"],
             )
+
+            # 4. Legacy monolith docs/tool_catalog.json fallback + warning for uncatalogued files.
+            legacy_kit = kit_dir / "LegacyKit.lean"
+            legacy_kit.write_text("import Mathlib\ntheorem legacy : True := trivial\n", encoding="utf-8", newline="\n")
+            monolith = root / "docs" / "tool_catalog.json"
+            monolith.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "entries": [
+                            {
+                                "id": "LegacyKit",
+                                "kind": "lean",
+                                "stage": "verify",
+                                "summary": "legacy kit",
+                                "path": "lean/GoldbachCircleToolkit/LegacyKit.lean",
+                                "import": "GoldbachCircleToolkit.LegacyKit",
+                                "imports": ["Mathlib"],
+                            }
+                        ],
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            res_legacy = NMI.narrow_file(legacy_kit, root=root, lean_cmd=lean_cmd, apply=True, update_catalog=True)
+            self.assertEqual(res_legacy["status"], "APPLIED")
+            self.assertEqual(res_legacy["updated_catalog_shard"], "docs/tool_catalog.json")
+            mono_obj = json.loads(monolith.read_text(encoding="utf-8"))
+            self.assertEqual(
+                mono_obj["entries"][0]["imports"],
+                ["Mathlib.Algebra.BigOperators.Group.Finset.Basic", "Mathlib.Data.Nat.Basic"],
+            )
+
+            orphan_kit = kit_dir / "OrphanKit.lean"
+            orphan_kit.write_text("import Mathlib\ntheorem orphan : True := trivial\n", encoding="utf-8", newline="\n")
+            res_orphan = NMI.narrow_file(orphan_kit, root=root, lean_cmd=lean_cmd, apply=True, update_catalog=True)
+            self.assertEqual(res_orphan["status"], "APPLIED")
+            self.assertIsNone(res_orphan["updated_catalog_shard"])
+            self.assertIn("no catalog entry found", res_orphan["catalog_warning"])
 
 
 if __name__ == "__main__":

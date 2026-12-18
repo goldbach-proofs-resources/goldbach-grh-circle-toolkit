@@ -43,7 +43,7 @@ import Mathlib
 open Finset Filter
 open scoped RealInnerProductSpace Topology
 
-namespace GoldbachCircleToolkit
+namespace GoldbachCircleToolkit.BlockAverage
 
 variable {E : Type*} [NormedAddCommGroup E]
 
@@ -159,4 +159,4 @@ theorem tendsto_blockAverage_of_lag (n : ℕ → ℕ) (hn : Tendsto n atTop atTo
   dsimp only [b] at hsmall hbound
   linarith
 
-end GoldbachCircleToolkit
+end GoldbachCircleToolkit.BlockAverage

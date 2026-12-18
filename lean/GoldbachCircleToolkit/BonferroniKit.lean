@@ -6,7 +6,11 @@ sums of the inclusion–exclusion expansion of the indicator of `{j}` bound that
 indicator from below when truncated at an odd level and from above when
 truncated at an even level.  Rewritten with descending factorials, the
 truncations become the Bonferroni inequalities used in rare-event bounds and in
-sieve-theoretic estimates.
+sieve-theoretic estimates.  At `j = 0`, `bonferroni_odd_le_indicator` and
+`indicator_le_bonferroni_even` give the signed form of the absolute-value bound
+`GoldbachCircleToolkit.BrunPureSieve.bonferroni_choose` (in
+`BrunPureSieveKit`); this module covers arbitrary `j` and records the
+descending-factorial expansion `bonferroni_eq_sum_descFactorial`.
 
 Adapted from the public MIT-licensed formalization of Erdős problem 1002 by
 Shouqiao Wang (`goldbach-proofs`, `lean/Conjectures/Erdos/P1002.lean`, commit
@@ -39,11 +43,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
 import Mathlib
+import GoldbachCircleToolkit.BrunPureSieveKit
 
 open Finset
 open scoped Nat
 
-namespace GoldbachCircleToolkit
+namespace GoldbachCircleToolkit.Bonferroni
 
 /-- The product of two binomial coefficients is a descending factorial divided
 by two factorials. -/
@@ -70,13 +75,14 @@ theorem choose_mul_choose_sub_eq_descFactorial_div (x j k : ℕ) :
   field_simp
   nlinarith
 
-/-- The alternating binomial sum identity behind the Bonferroni truncations. -/
-theorem alternating_sum_choose_eq (y K : ℕ) (hy : 0 < y) :
+/-- Wrapper around `GoldbachCircleToolkit.BrunPureSieve.alternating_choose_sum`
+parameterized by `y > 0`. -/
+private theorem alternating_sum_choose_eq (y K : ℕ) (hy : 0 < y) :
     (∑ k ∈ range (K + 1), (-1 : ℝ) ^ k * (y.choose k : ℝ)) =
       (-1 : ℝ) ^ K * ((y - 1).choose K : ℝ) := by
-  have h := Int.alternating_sum_range_choose_eq_choose (n := y - 1) (m := K)
+  have h := GoldbachCircleToolkit.BrunPureSieve.alternating_choose_sum (y - 1) K
   rw [Nat.sub_add_cancel hy] at h
-  exact_mod_cast h
+  exact h
 
 /-- The degenerate case `y = 0`: the alternating sum over `[0, K]` is `1`. -/
 theorem alternating_sum_choose_zero (K : ℕ) :
@@ -134,4 +140,4 @@ theorem bonferroni_eq_sum_descFactorial (j K x : ℕ) :
       rw [choose_mul_choose_sub_eq_descFactorial_div]
       ring
 
-end GoldbachCircleToolkit
+end GoldbachCircleToolkit.Bonferroni

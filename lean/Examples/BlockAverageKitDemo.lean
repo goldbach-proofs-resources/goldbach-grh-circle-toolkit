@@ -18,6 +18,6 @@ theorem blockAverageKitDemo {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
     (hf : ∀ i < h, ‖f i‖ ≤ 1)
     (hc : ∀ i < h, ∀ k < h, i < k → |⟪f i, f k⟫| ≤ δ) :
     ‖∑ i ∈ Finset.range h, f i‖ ^ 2 ≤ (h : ℝ) + h ^ 2 * δ :=
-  GoldbachCircleToolkit.inner_block_sq_le f hδ hf hc
+  GoldbachCircleToolkit.BlockAverage.inner_block_sq_le f hδ hf hc
 
 end GoldbachCircleToolkitExamples

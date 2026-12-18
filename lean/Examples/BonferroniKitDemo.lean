@@ -12,9 +12,9 @@ namespace GoldbachCircleToolkitExamples
 /-- Odd Bonferroni truncations bound the singleton indicator from below, even
 truncations from above. -/
 theorem bonferroniKitDemo (j q x : ℕ) :
-    GoldbachCircleToolkit.bonferroni j (2 * q + 1) x ≤ (if x = j then 1 else 0) ∧
-      (if x = j then 1 else 0) ≤ GoldbachCircleToolkit.bonferroni j (2 * q) x :=
-  ⟨GoldbachCircleToolkit.bonferroni_odd_le_indicator j q x,
-   GoldbachCircleToolkit.indicator_le_bonferroni_even j q x⟩
+    GoldbachCircleToolkit.Bonferroni.bonferroni j (2 * q + 1) x ≤ (if x = j then 1 else 0) ∧
+      (if x = j then 1 else 0) ≤ GoldbachCircleToolkit.Bonferroni.bonferroni j (2 * q) x :=
+  ⟨GoldbachCircleToolkit.Bonferroni.bonferroni_odd_le_indicator j q x,
+   GoldbachCircleToolkit.Bonferroni.indicator_le_bonferroni_even j q x⟩
 
 end GoldbachCircleToolkitExamples

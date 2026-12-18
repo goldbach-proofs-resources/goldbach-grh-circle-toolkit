@@ -7,7 +7,7 @@
 
 ## 0. 核心结论
 
-1. **二进 Riesz 乘积工具（已形式化，纯 Mathlib）**：见 [`DyadicRieszProductKit`](../../lean/GoldbachCircleToolkit/DyadicRieszProductKit.lean)。
+1. **二进 Riesz 乘积工具（已形式化，纯 Mathlib）**：见 `DyadicRieszProductKit`。
    - 取 `c = 1/2`，在掩模事件 `∑_{j<J} cos(2π 2^j u) > J/2` 上有 `1 ≤ e^{-γJ} P_J(u)`，其中 `γ = (3/4)log 3 − log 2 ≈ 0.1308`（`mask_le`）。
    - lag 恒等式：`∫₀¹ P_J(2t)|S(t)|² = ∑_r A(2r)·coeff_J(r)`（`lag_sum_autocorr`）。
    - 它只是确定性的系数 / 掩模工具，**不能替代**对素数指数和的解析上界。

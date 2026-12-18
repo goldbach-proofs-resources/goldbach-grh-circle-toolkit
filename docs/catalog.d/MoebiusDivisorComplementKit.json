@@ -1,0 +1,22 @@
+{
+  "id": "MoebiusDivisorComplementKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact Moebius-weighted divisor complementation over any commutative ring, with arbitrary predicates and reduction to the radical for nonsquarefree inputs.",
+  "path": "lean/GoldbachCircleToolkit/MoebiusDivisorComplementKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.radical",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.squarefree_dvd_radical",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.sum_moebius_filter_radical",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.moebius_div_of_squarefree",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.sum_moebius_filter_complement_squarefree",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.sum_moebius_filter_complement",
+    "GoldbachCircleToolkit.MoebiusDivisorComplement.sum_moebius_tail_complement"
+  ],
+  "references": [
+    "docs/attribution.d/MoebiusDivisorComplementKit.md",
+    "lean/Examples/MoebiusDivisorComplementKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.MoebiusDivisorComplementKit",
+  "imports": ["Mathlib"]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "DIProposition3AssemblyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "DI (1.27) 行和中间量的组合部分：四个纯有限和不等式。shifted_energy_row_sum_le 对任意族 S : ℕ → Finset ℕ、有限集 R 与满足 ∀ r ∈ R, ∀ m ∈ S r, m + r ∈ T 的环境块 T 给出 ∑_{r ∈ R} w r · ∑_{m ∈ S r} ‖b (m + r)‖² ≤ (∑_{r ∈ R} w r) · ∑_{n ∈ T} ‖b n‖²（w ≥ 0）；shifted_product_row_sum_le 是同一形状的乘积形式，另需 ∀ r ∈ R, ∀ m ∈ S r, m ∈ T；shifted_product_row_sum_le_of_subset 取 S r = {m ∈ s | m + r ∈ s}、T = s；shifted_product_row_sum_le_of_weight_sum 再把 ∑_{r ∈ R} w r 换成调用者给出的任意上界 W。四个定理都不涉及 c、N、θ 或尖点参数，不界 ∑_r w r，不用 gcd 的算术，也不组装 proposition3Estimate127",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3AssemblyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIProposition3Assembly.shifted_energy_row_sum_le",
+    "GoldbachCircleToolkit.DIProposition3Assembly.shifted_product_row_sum_le",
+    "GoldbachCircleToolkit.DIProposition3Assembly.shifted_product_row_sum_le_of_subset",
+    "GoldbachCircleToolkit.DIProposition3Assembly.shifted_product_row_sum_le_of_weight_sum"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3AssemblyKitDemo.lean",
+    "docs/attribution.d/DIProposition3AssemblyKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3AssemblyKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

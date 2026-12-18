@@ -1,0 +1,19 @@
+{
+  "id": "UnitSumKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Existence of unit-sum decompositions: every element of ZMod n for odd n is a sum of two units, and every n x n matrix over a field (2 <= n) is a sum of two matrices with unit determinant.",
+  "path": "lean/GoldbachCircleToolkit/UnitSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.UnitSumKit.zmod_unit_sum_odd",
+    "GoldbachCircleToolkit.UnitSumKit.matrix_unit_sum_field"
+  ],
+  "references": [
+    "lean/Examples/UnitSumKitDemo.lean",
+    "docs/attribution.d/UnitSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.UnitSumKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "OneSidedAbelKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限区间上单侧前缀界与非负递减权检验的等价、保留末端余项的分部求和、调和权尾和比较。",
+  "path": "lean/GoldbachCircleToolkit/OneSidedAbelKit.lean",
+  "symbols": ["weighted_le_with_remainder", "prefix_iff_weighted", "harmonic_tail_le"],
+  "references": ["docs/attribution.d/OneSidedAbelKit.md"],
+  "import": "GoldbachCircleToolkit.OneSidedAbelKit",
+  "imports": ["Mathlib.Basic.Real.Basic", "Mathlib.Algebra.BigOperators.Intervals", "Mathlib.Algebra.Order.Field.Basic", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Positivity", "Mathlib.Tactic.Ring"]
+}

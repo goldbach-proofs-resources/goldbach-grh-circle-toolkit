@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "vaughan-1975-mean-value-primes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Mean Value Theorems in Prime Number Theory",
+  "title_alt": [
+    "素数理论中的均值定理（Vaughan 1975：双线性素数拆分原型与初等化 Bombieri–Vinogradov 证明）"
+  ],
+  "authors": [
+    "Robert C. Vaughan"
+  ],
+  "year": 1975,
+  "language": "en",
+  "venue": "Journal of the London Mathematical Society (2) 10(2) (1975), 153–162",
+  "identifiers": {
+    "doi": "10.1112/jlms/s2-10.2.153",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2037982437",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "exponential-sums-dispersion",
+      "sieve-theory"
+    ],
+    "methods": [
+      "vaughan-identity",
+      "bombieri-vinogradov",
+      "large-sieve",
+      "bilinear-type-ii"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "VaughanSumRegroupKit",
+      "PrescribedResiduePacketsAC",
+      "MixedLargeSieveKit"
+    ]
+  },
+  "one_line_takeaway": "Vaughan 恒等式（vaughan-1977）的直接母体：首次以极简的 Dirichlet 级数双线性拆分绕过零点密度定理，仅联用乘法大筛法与 Siegel–Walfisz 即给出 Bombieri–Vinogradov 定理（及 Barban–Davenport–Halberstam 均值定理）的 10 页革新短证明。",
+  "key_results": [
+    "Introduces Vaughan's precursor bilinear Type-I / Type-II decomposition of von Mangoldt's function Lambda(n) via truncated Mobius/Dirichlet series identity (the direct ancestor of the 3-page Vaughan 1977 identity), completely eliminating zero-density estimates for L(s, chi) from the proof of Bombieri-Vinogradov.",
+    "Proves the Bombieri-Vinogradov mean-value theorem sum_{q <= Q} max_{y <= x} max_{(a,q)=1} |psi(y; q, a) - y/phi(q)| <<_A x (log x)^{-A} for Q = x^{1/2} (log x)^{-B(A)} directly by combining the bilinear decomposition, the multiplicative large sieve, and the Siegel-Walfisz theorem.",
+    "Establishes sharp accompanying prime-distribution mean-value bounds (including refined Barban-Davenport-Halberstam-type variance estimates) and directly informs the bilinear regrouping architecture in `VaughanSumRegroupKit`."
+  ],
+  "digest_path": "docs/literature/digests/vaughan-1975-mean-value-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1112/jlms/s2-10.2.153 / OpenAlex W2037982437 + Davenport Ch. 24 & 28 cross-check + verify_batch_10a.py §8 exact Vaughan Lambda(n) identity check)",
+    "summary": "彻底改写 Bombieri–Vinogradov 教科书证明史的 10 页典范之作，把原本重度依赖零点密度定理的论证转化为纯双线性卷积加乘法大筛法；注意事项为：小模区间仍须调用 Siegel–Walfisz 导致隐含常数非有效（constants_effective: false），且经典大筛法在双线性结构下天然止步于 Q = x^{1/2}。",
+    "caveats": [
+      "Siegel–Walfisz 非有效性：尽管本文完全去除了零点密度定理，但处理小模 q <= (log x)^C 的主项仍须依赖 Siegel–Walfisz 定理（从而受 Siegel 1935 非有效常数制约，constants_effective: false）。",
+      "与 vaughan-1977 的演进关系：本文（1975, JLMS）首先引入面向特征和与等差数列均值的双线性拆分原型并精简了 Bombieri–Vinogradov 证明；两年后 `vaughan-1977-trigonometric-sums` 将该卷积代数进一步提纯为今日标准的四项点态 Vaughan 恒等式，并推广至加法三角和。",
+      "大筛法 x^{1/2} 天花板：纯粹依靠乘法大筛法 (N + Q^2) 平衡双线性 Type-II 和自然锁死在 Q = x^{1/2} (log x)^{-B}；要对固定剩余类突破 1/2，必须转入 Kloosterman 色散法（见 `fouvry-iwaniec-1983-primes-ap` 与 `fouvry-1984-bombieri-vinogradov`）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/jlms/s2-10.2.153",
+        "notes": "London Mathematical Society / Wiley JLMS 官方 DOI（J. London Math. Soc. (2) 10(2) (1975), 153–162）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2037982437",
+        "notes": "OpenAlex 权威书目索引（W2037982437，2026-12 实时核验被引 72 次）。"
+      }
+    ],
+    "copyright_note": "1975 年 Journal of the London Mathematical Society（LMS / Wiley）版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1975-published",
+    "versions": [
+      {
+        "version": "1975-published",
+        "date": "1975",
+        "note": "J. London Math. Soc. (2) 10(2) (1975), 153-162 (precursor to Vaughan 1977 identity)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

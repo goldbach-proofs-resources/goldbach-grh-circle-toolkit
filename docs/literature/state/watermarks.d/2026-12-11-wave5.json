@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-11-wave5",
+  "sources": {
+    "arxiv": "2026-12-11T08:20:00Z",
+    "eudml_numdam": "2026-12-11T08:20:00Z",
+    "github": "2026-12-11T08:20:00Z",
+    "openalex": "2026-12-11T08:20:00Z",
+    "zbmath": "2026-12-11T08:20:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 5 (22 entries promoted: 11 classic sieve/zero-density/dispersion pillars + Polymath8b + 2 monographs + Maynard large moduli I-II + FKS 2022/2023 + 5 Apache-2.0 Lean 4 repos)."
+}

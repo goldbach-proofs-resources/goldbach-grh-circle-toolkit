@@ -1,0 +1,19 @@
+{
+  "id": "build_catalog_index",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "按需即时生成全仓 8 大标准战区检索视图与研究尝试记录摘要（默认输出 Markdown 到 stdout 或 --json，免除提交生成单体文件的并发冲突；自动标注 import 前缀范围与目录内局部闭包行数档位 Light/Medium/Heavy）",
+  "path": "scripts/build_catalog_index.py",
+  "argv": [
+    "python",
+    "scripts/build_catalog_index.py",
+    "--json"
+  ],
+  "requires": [
+    "Python 3.10+"
+  ],
+  "output": "Unified 8-category Markdown index on stdout (or JSON with --json; optional local file write via --out PATH)",
+  "references": [
+    "docs/attribution.d/build_catalog_index.md"
+  ]
+}

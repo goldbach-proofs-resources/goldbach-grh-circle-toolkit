@@ -1,0 +1,7 @@
+{
+  "id": "JUNK_VALUES",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "垃圾值陷阱指南：桌面事件（Li–Liu 反证、Ratios 空真结案）、审计规则、陈述撰写守卫清单",
+  "path": "docs/guides/JUNK_VALUES.md"
+}

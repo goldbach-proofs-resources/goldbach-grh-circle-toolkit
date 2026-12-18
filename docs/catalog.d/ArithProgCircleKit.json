@@ -1,0 +1,18 @@
+{
+  "id": "ArithProgCircleKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "指定剩余类 Type-I、素数对桥、坏模计数",
+  "path": "lean/GoldbachCircleToolkit/ArithProgCircleKit.lean",
+  "symbols": [
+    "apTypeISum_norm_le_vinogradov",
+    "ap_exists_prime_pair_of_mangoldtConv_gt"
+  ],
+  "import": "GoldbachCircleToolkit.ArithProgCircleKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticTricksKit",
+    "GoldbachCircleToolkit.VinogradovReciprocalKit",
+    "GoldbachCircleToolkit.PlancherelMellinPrimeKit"
+  ]
+}

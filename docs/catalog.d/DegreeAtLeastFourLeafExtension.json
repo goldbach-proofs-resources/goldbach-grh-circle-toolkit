@@ -1,0 +1,21 @@
+{
+  "id": "DegreeAtLeastFourLeafExtension",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "For every exact degree d >= 4, extend a given projected-rainbow six-cycle in an exactly balanced paired coloring by six distinct outside leaves after reassigning complementary tags.",
+  "path": "lean/GoldbachCircleToolkit/DegreeAtLeastFourLeafExtension.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairBalancedLeaf.six_cycle_with_reassigned_leaves_of_degree_at_least_four",
+    "GoldbachCircleToolkit.DegreeAtLeastFour.exists_assignment_score_le_six_mul",
+    "GoldbachCircleToolkit.DegreeAtLeastFour.exists_sdr_of_score_le_six_mul"
+  ],
+  "references": [
+    "lean/GoldbachCircleToolkit/DegreeFourLeafExtension.lean",
+    "lean/Examples/DegreeAtLeastFourLeafExtensionDemo.lean",
+    "docs/attribution.d/DegreeAtLeastFourLeafExtension.md"
+  ],
+  "import": "GoldbachCircleToolkit.DegreeAtLeastFourLeafExtension",
+  "imports": [
+    "GoldbachCircleToolkit.DegreeFourLeafExtension"
+  ]
+}

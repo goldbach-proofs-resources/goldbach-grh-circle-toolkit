@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "bai-2026-same-quotient-parity-overlap-i",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "同一余商上的奇偶交叠与短区间均分",
+  "title_alt": [
+    "Same-Quotient Parity Overlap and Short-Interval Equidistribution (Paper I)"
+  ],
+  "authors": [
+    "Mengruan Bai (白梦阮)"
+  ],
+  "year": 2026,
+  "language": "zh",
+  "venue": "Independent Research Archive (bmryggdrasil/goldbach-research; contact: zhuyf58@mail2.sysu.edu.cn)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "parity-barrier",
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "bombieri-vinogradov",
+      "mellin-plancherel",
+      "van-der-corput",
+      "heath-brown-identity",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B03-gpy-symmetric-truncation",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "RamareParityIdentityKit",
+      "ReflectionParityGramKit",
+      "ReflectedSupportSurplusKit",
+      "RoughHarmonicKit"
+    ]
+  },
+  "one_line_takeaway": "不调用 GRH，在同一余商 h 上对照双素数乘子 pq 与单素数乘子 d 的连续密度配平，给出短段长度 T >= V_X^(11/5) 除去 O_B(T L^(-B)) 例外后粗糙合数补数奇偶占比均超过 98/9075 - o(1) > 0.01079 的解析推导，并配套 Lean 4.36.0 有限代数定理（RoughOverlap.lean）与精确有理数证书，但真素数对推论仍需未证的反射项下界 Z_* >= -0.45 M_H 且二元哥猜仍开放。",
+  "key_results": [
+    "Theorem 1 (I:main, Short-segment parity overlap, unconditional): With L = log X, ell = log L, v = sqrt(L)/ell^3, V = exp(v), for every fixed B > 0 and V^(11/5) <= T <= X, outside O_B(T L^(-B)) exceptional even H in (X, X+T], the D_H-weighted rough complement sum satisfies min(W, A - W)/A >= 98/9075 - o(1) > 0.01079 via same-quotient pairing of d = pq in (V^2, Y_1] (V < p < q) against single primes d weighted by rho_1(t_d) = log(t_d - 1).",
+    "Theorem 2 (I:half, Equidistribution on longer short segments, unconditional): For exp(L^(2/3) ell^12) <= T <= X, outside O_B(T L^(-B)) exceptions, |S|/A << L^(2/3) ell^10 / log T and W/A = 1/2 + O(L^(2/3) ell^10 / log T), with identical asymptotics when restricted to fixed marked layers N_{V_H} = j or N_{V_H} >= j (fixed j >= 1).",
+    "Section 8 (Reflection branch & machine-checked finite certificate): Under the unproved reflection lower bound Z_* >= -0.45 M_H (using G = M_H + Z_* - A + 2W + o(M_H), A ~ e^(-gamma) M_H), critical threshold w_c = (1 - 0.55 e^gamma)/2 = 0.010205085... < 0.01079 gives G/M_H > 0.0006563 - o(1) > 0.00065 outside exceptions, and pointwise E_+(H) <= 0.00058 A(H) together with Z_* >= -0.45 M_H would imply G(H) > 0; Lean 4.36.0 (RoughOverlap.lean, 6 finite theorems) + Python exact Fraction checks certify only the finite row/constant algebra."
+  ],
+  "digest_path": "docs/literature/digests/bai-2026-same-quotient-parity-overlap-i.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + I.tex + scope.tex + VERIFICATION.md + RoughOverlap.lean + check_constants.py + verify_batch_11b.py §8)",
+    "summary": "已逐行审读 I.tex 全文 306 行、RoughOverlap.lean（SHA-256 a4d9dd...c5d，Lean 4.36.0 6 条有限定理仅用标准三公理）、check_constants.py、scope.tex 及 VERIFICATION.md，并在 verify_batch_11b.py §8 用纯 Python Fraction 独立复证了全部 13 组有理与代数断言（e^(-gamma) < 0.56146、98/9075 > 0.01079、(4+x)/(2+x) >= 21/11、ownWeight < 1、branch 余量 > 0.0006563、单边目标余量 > 0.000015 及密度积分恒等式）。关键审计结论：(1) 机器形式化严格限于有限逐行代数与有理常数，核心解析步骤（引理 I:dil 伸缩算子、式 I:phase 三阶 van der Corput 平移对数相位、式 I:pnt 依赖 Khale 2210.06457 的一致扭转素数定理及 §8 反射展开）均为未同行评审纸笔推导；(2) 因 W 仅统计带标记的合数补数，且反射下界 Z_* >= -0.45 M_H 未证，定理 1 并未改进 Grimmelt 2019 短区间哥猜界，也不排除单个 H 的 E_+(H) ~ A(H)，二元哥猜仍完全开放。",
+    "caveats": [
+      "二元哥德巴赫猜想仍完全开放，且定理 1 不自动改进短区间哥猜例外集纪录：D_H(n) 仅在补数 n 含 (V_H, V_H^2] 内素因子（即严格合数）时非零；§8 推导出 G(H) > 0 依赖尚未证明的反射项下界 Z_* >= -0.45 M_H 以及逐点误差界 E_+(H) <= 0.00058 A(H)，而式 (I:E) 允许单个例外中心满足 E_+(H) ~ A(H)。",
+      "严格区分机器验证与未评审纸笔解析推导：RoughOverlap.lean（Lean 4.36.0，6 条定理：select, both, ownWeight, momentRatio, mass, branch）与 check_constants.py 仅验证有限行的代数转移、配重界与精确有理常数，绝不覆盖引理 I:dil 的小弧/大弧伸缩估计、§5 的三阶差分平移对数相位（式 I:phase）、§6 依赖 Khale (arXiv:2210.06457) 与 Siegel 界的一致扭转素数定理（式 I:pnt）以及 §7 唯一小因子分解的纸笔论证。",
+      "§8 反射桥接依赖未同行评审的内部引用：式 (I:bridge) 的主项与有符号余项引用内部核查稿 [R, §2]（辅以普通 BV 与 Shao 2017 Liouville 等差数列分布）；作者已将其与 §§2-7 的短段交叠估计分开陈述。",
+      "常量与起算阈值非有效：§6 扭转素数定理对可能实零点调用非有效的 Siegel 界，且例外集常数与充分大起点均依赖参数 B，无显式数值门槛。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/I.tex",
+        "notes": "中文稿 Paper I 完整 LaTeX 源码（306 行）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/papers/chinese/paper-I.pdf",
+        "notes": "中文稿 Paper I 公开归档编译版 PDF。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/verification/lean/RoughOverlap.lean",
+        "notes": "Lean 4.36.0 有限代数与常数证明文件（6 条定理，SHA-256: a4d9ddabeede2a202e5647e03821030d14f45a438b3f2b9454c9453996fabc5d）。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/verification/python/check_constants.py",
+        "notes": "Python 标准库精确 Fraction 常数与有限行证书脚本。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/scope.tex",
+        "notes": "量词、外部输入与英文稿对比附录源码。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/VERIFICATION.md",
+        "notes": "作者公开的机器核验与外部依赖边界总表。"
+      }
+    ],
+    "copyright_note": "作者公开归档于 bmryggdrasil/goldbach-research 的中文独立研究稿（联系邮箱：zhuyf58@mail2.sysu.edu.cn）；本仓不镜像原 PDF 或源码，仅收录独立纸笔核查摘要、明确边界声明与公开指针。"
+  },
+  "lifecycle": {
+    "latest_version": "draft-I-2026-12-14",
+    "versions": [
+      {
+        "version": "draft-I-2026-12-14",
+        "date": "2026-12-14",
+        "note": "Publicly archived Chinese manuscript Paper I (I.tex + Lean 4.36.0 RoughOverlap.lean + exact Fraction certificate audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bundle_packager",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "对齐上游 goldbach-proofs#8181 与 goldbach-web#26 的多文件证明目录离线预检 CLI（validate）：校验 lean/Conjectures/<C>/<L>.lean 与同名辅助目录布局、单文件 2 MiB / 总计 8 MiB / 64 文件上限、顶层纯 import 规则、包内 DAG 可达波次及 <= 32 社区依赖闭包",
+  "path": "scripts/bundle_packager.py",
+  "argv": [
+    "python",
+    "scripts/bundle_packager.py",
+    "validate",
+    "--help"
+  ],
+  "requires": "Python 3.10+（仅标准库）",
+  "output": "stdout 输出校验报告、构建波次与 canonical source_sha256（或 --json）；实际 GBDL v2 打包上传由官方 goldbach-web CLI 执行",
+  "references": [
+    "docs/tooling/MULTI_FILE_BUNDLE_GUIDE.md",
+    "docs/attribution.d/bundle_packager.md",
+    "tests/test_bundle_packager.py"
+  ]
+}

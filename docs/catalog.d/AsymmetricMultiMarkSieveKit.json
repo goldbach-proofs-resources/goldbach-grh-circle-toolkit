@@ -1,0 +1,30 @@
+{
+  "id": "AsymmetricMultiMarkSieveKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib 0/1/2/3-mark rational Buchstab-Chen sieve certificate verifier (`decide`-audited across 5 distribution regimes: pure BV 1/2, Fouvry-Grupp, Lichtman Prop 6.6, BFI 4/7, Pascadi Thm 3.10) and pointwise combinatorial P2(eta) lower-bound reduction.",
+  "path": "lean/GoldbachCircleToolkit/AsymmetricMultiMarkSieveKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.auditTierSpec",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.tier1_kernel_audited",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.tier2_kernel_audited",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.tier3_kernel_audited",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.tier4_kernel_audited",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.tier5_kernel_audited",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.asymmetric_semiprime_of_bin_lt_beta",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.pointwise_asymmetric_multimark_sieve_bound",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.goldbach_one_plus_1887_of_pure_bv",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.goldbach_one_plus_1884_of_fouvry_wu",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.goldbach_one_plus_1842_of_lichtman_wu",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.shifted_twin_one_minus_1743_of_classical_wu",
+    "GoldbachCircleToolkit.AsymmetricMultiMarkSieve.shifted_twin_one_minus_1725_of_pascadi_wu"
+  ],
+  "references": [
+    "lean/Examples/AsymmetricMultiMarkSieveKitDemo.lean",
+    "docs/attribution.d/AsymmetricMultiMarkSieveKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.AsymmetricMultiMarkSieveKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

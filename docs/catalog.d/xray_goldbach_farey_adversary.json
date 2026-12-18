@@ -1,0 +1,16 @@
+{
+  "id": "xray_goldbach_farey_adversary",
+  "kind": "experiment",
+  "stage": "sieve-linnik",
+  "summary": "Farey 分壳 FFT 与 Liouville 压力探测",
+  "path": "research_handoff/tools/xray_goldbach_farey_adversary.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/xray_goldbach_farey_adversary.py"
+  ],
+  "requires": "NumPy",
+  "output": "研究计算日志。证据范围见报告",
+  "references": [
+    "docs/archive/SESSION_HANDOFF_2026-12-01.md"
+  ]
+}

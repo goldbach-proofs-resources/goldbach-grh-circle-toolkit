@@ -1,0 +1,16 @@
+{
+  "id": "VinogradovReciprocalKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有理点分离、Vinogradov 倒数和",
+  "path": "lean/GoldbachCircleToolkit/VinogradovReciprocalKit.lean",
+  "symbols": [
+    "addCircle_rational_norm_ge",
+    "vinogradov_reciprocal_sum"
+  ],
+  "import": "GoldbachCircleToolkit.VinogradovReciprocalKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticTricksKit"
+  ]
+}

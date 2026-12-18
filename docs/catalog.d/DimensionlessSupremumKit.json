@@ -1,0 +1,16 @@
+{
+  "id": "DimensionlessSupremumKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "rpow/sqrt 桥接与倒数平稳相误差形态的两个上确界界（25/3 与 10）",
+  "path": "lean/GoldbachCircleToolkit/DimensionlessSupremumKit.lean",
+  "import": "GoldbachCircleToolkit.DimensionlessSupremumKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "mul_sqrt_eq_rpow",
+    "mul_sqrt_le_mul_sqrt",
+    "mul_sqrt_div_mul_sqrt",
+    "hstat_sup_bound",
+    "hstat_sup_crude"
+  ]
+}

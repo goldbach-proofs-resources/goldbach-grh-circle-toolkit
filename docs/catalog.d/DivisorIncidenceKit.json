@@ -1,0 +1,19 @@
+{
+  "id": "DivisorIncidenceKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "对互异素数 a、b、c 和素数 p、q、r、s，当 d 小于 ab、ac、bc、p、q、r、s 时，多重集 {abc,s,s} 和 {ap,bq,cr} 中 d 的倍数个数相同。",
+  "path": "lean/GoldbachCircleToolkit/DivisorIncidenceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorIncidenceKit.small_divisor_of_triple",
+    "GoldbachCircleToolkit.DivisorIncidenceKit.hit",
+    "GoldbachCircleToolkit.DivisorIncidenceKit.preserve_divisor_mass"
+  ],
+  "references": [
+    "docs/attribution.d/DivisorIncidenceKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorIncidenceKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

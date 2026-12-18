@@ -1,0 +1,43 @@
+{
+  "id": "SubsetMomentKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound moments and tails of labelled support counts in fixed-size samples, then avoid many exceptional families by one permutation.",
+  "path": "lean/GoldbachCircleToolkit/SubsetMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SubsetMoment.extensions",
+    "GoldbachCircleToolkit.SubsetMoment.mem_extensions",
+    "GoldbachCircleToolkit.SubsetMoment.extensions_empty",
+    "GoldbachCircleToolkit.SubsetMoment.extensions_card",
+    "GoldbachCircleToolkit.SubsetMoment.extension_bound",
+    "GoldbachCircleToolkit.SubsetMoment.hits",
+    "GoldbachCircleToolkit.SubsetMoment.charge",
+    "GoldbachCircleToolkit.SubsetMoment.conditional_moment",
+    "GoldbachCircleToolkit.SubsetMoment.moment",
+    "GoldbachCircleToolkit.SubsetMoment.tail",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.move",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.move_card",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.move_sub",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.transitive",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.avoidable",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.uniform",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.union_estimate",
+    "GoldbachCircleToolkit.SubsetMoment.Shuffle.simultaneously"
+  ],
+  "import": "GoldbachCircleToolkit.SubsetMomentKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/SubsetMomentKitDemo.lean",
+    "docs/attribution.d/SubsetMomentKit.md"
+  ]
+}

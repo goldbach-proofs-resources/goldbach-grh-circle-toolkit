@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "richert-1969-selberg-sieve-weights",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Selberg's sieve with weights",
+  "title_alt": [
+    "带权的塞尔伯格筛（Richert 对数加权筛奠基论文：n^2+1 = P_3 与陈景润 1+2 的权重引擎）"
+  ],
+  "authors": [
+    "Hans-Egon Richert"
+  ],
+  "year": 1969,
+  "language": "en",
+  "venue": "Mathematika 16(1) (1969), 1–22",
+  "identifiers": {
+    "doi": "10.1112/s0025579300004563",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2031967080",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "goldbach-binary",
+      "parity-barrier"
+    ],
+    "methods": [
+      "weighted-sieve",
+      "selberg-sieve",
+      "linear-sieve",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "SelbergSieveWheelKit",
+      "FiniteSelbergKernelKit",
+      "BuchstabLevelKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES"
+    ]
+  },
+  "one_line_takeaway": "Richert 对数加权筛的奠基之作：用光滑对数权重 w(n) = 1 - lambda * sum_{p|n, z<=p<y} (1 - log p / log y) 取代 Kuhn 阶梯权，无条件证出 n^2 + 1 = P_3 与 N - p = P_3，并构建了陈景润 (1973) 1+2 证明中不可或缺的加权筛骨架。",
+  "key_results": [
+    "Introduces Richert's logarithmic sieve weight w(n) = 1 - (1/Lambda) * sum_{p|n, z<=p<y} (1 - log p / log y), proving that every squarefree z-rough integer n <= x with w(n) > 0 automatically satisfies Omega(n) < Lambda + log(x)/log(y), cleanly certifying almost-primes P_r.",
+    "Combines Jurkat-Richert linear-sieve bounds F(s), f(s) with Bombieri-Vinogradov (theta = 1/2) to establish unconditionally that n^2 + 1 = P_3 infinitely often, p + 2 = P_3 infinitely often, and 2N = p + P_3 for all sufficiently large even integers, with explicit positivity criterion r > 2 + log(4)/log(3) ~ 3.2619 at theta = 1/2 (without switching).",
+    "Supplies the exact logarithmic weighted-sieve apparatus subsequently augmented by Chen's switching principle (chen-1973-large-even-integer) to cross the 3.2619 barrier down to 2N = p + P_2 (1+2) and generalized to Greaves/Iwaniec weighted sieves."
+  ],
+  "digest_path": "docs/literature/digests/richert-1969-selberg-sieve-weights.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1112/s0025579300004563 / OpenAlex W2031967080 + Halberstam-Richert Ch. 9 cross-check + verify_batch_10a.py §4 weight P_r & analytical threshold checks)",
+    "summary": "加权筛法里程碑论文，对数权重 P_r 判别不等式与 theta=1/2 处临界阈值 2 + log 4 / log 3 ≈ 3.2619 经精确微积分与有限尺度全量校验无误；重要排雷提示：仅靠 Richert 1969 加权筛在 theta=1/2 下只能到达 P_3（3.2619 > 3），达到哥猜 1+2（P_2）必须叠加陈氏转换（Chen 1973），且无平方因子过滤项须单独处理。",
+    "caveats": [
+      "P_3 与 1+2（P_2）的精确边界：在 Bombieri–Vinogradov 分布水平 theta = 1/2 下，纯 Richert 对数加权筛的临界值为 2 + log(4)/log(3) ≈ 3.2619 ∈ (3, 4)，因此本文证明的是 n^2+1 = P_3、p+2 = P_3 与 2N = p + P_3；要压过 3 得到陈景润 1+2（P_2），必须额外引入陈氏转换扣除三素数项 p_1 p_2 p_3。",
+      "即使在全强度 Elliott–Halberstam（theta = 1）下仍受奇偶壁垒约束（B01 / B04）：此时临界值降至 1 + log(4)/log(3) ≈ 2.2619 ∈ (2, 3)，仍只能证得 P_2 而绝无法触及素数 P_1。",
+      "无平方因子例外与非显式常数：权值判别式 Omega(n) < Lambda + log x / log y 须先扣除可被大素数平方 p^2 >= z^2 整除的整数（其总数 O(x/z) 可吸收进余项）；同时因调用 Bombieri–Vinogradov（依赖 Siegel–Walfisz），原文常数非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/s0025579300004563",
+        "notes": "London Mathematical Society / Wiley Mathematika 官方 DOI（Mathematika 16(1) (1969), 1–22）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2031967080",
+        "notes": "OpenAlex 权威书目索引（W2031967080，2026-12 实时核验被引 85 次）。"
+      }
+    ],
+    "copyright_note": "1969 年 Mathematika（University College London / LMS）版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1969-published",
+    "versions": [
+      {
+        "version": "1969-published",
+        "date": "1969",
+        "note": "Mathematika 16(1) (1969), 1-22 (expanded in Halberstam-Richert 1974 Sieve Methods Ch. 9)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

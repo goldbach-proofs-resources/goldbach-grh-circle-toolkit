@@ -1,0 +1,29 @@
+{
+  "id": "PairBalancedLeafKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Extend a given projected-rainbow edge family in a balanced paired-coloring by distinct outside complementary-tag leaves when 2*k <= d+2; a six-cycle admits the stronger sufficient threshold d >= 7.",
+  "path": "lean/GoldbachCircleToolkit/PairBalancedLeafKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairBalancedLeaf.twoTagBalanced",
+    "GoldbachCircleToolkit.PairBalancedLeaf.injective_sum_complement",
+    "GoldbachCircleToolkit.PairBalancedLeaf.pair_balanced_edge_family_with_leaves",
+    "GoldbachCircleToolkit.PairBalancedLeaf.six_cycle_with_leaves_of_eight",
+    "GoldbachCircleToolkit.PairBalancedLeaf.six_cycle_with_leaves_of_seven"
+  ],
+  "references": [
+    "lean/Examples/PairBalancedLeafKitDemo.lean",
+    "docs/attribution.d/PairBalancedLeafKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PairBalancedLeafKit",
+  "imports": [
+    "Mathlib.Combinatorics.Hall.Basic",
+    "Mathlib.Data.Sym.Sym2",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.Fin",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Tactic.FinCases"
+  ]
+}

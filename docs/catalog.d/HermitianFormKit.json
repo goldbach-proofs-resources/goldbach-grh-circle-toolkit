@@ -1,0 +1,29 @@
+{
+  "id": "HermitianFormKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Exact diagonal quadratic forms, the symmetric-kernel row-sum bound, sum-form Cauchy-Schwarz, finite matrix and finite-set duality, the eigenvalue bound for the L2 operator norm of a Hermitian matrix, eigenvector cancellations and the skew-kernel square identity.",
+  "path": "lean/GoldbachCircleToolkit/HermitianFormKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HermitianForm.skew_kernel_square_entry",
+    "GoldbachCircleToolkit.HermitianForm.complex_self_quadratic",
+    "GoldbachCircleToolkit.HermitianForm.complex_diagonal_quadratic",
+    "GoldbachCircleToolkit.HermitianForm.real_symmetric_quadratic_upper",
+    "GoldbachCircleToolkit.HermitianForm.finite_complex_cauchy_schwarz",
+    "GoldbachCircleToolkit.HermitianForm.finite_matrix_duality",
+    "GoldbachCircleToolkit.HermitianForm.norm_sum_mul_sq_le",
+    "GoldbachCircleToolkit.HermitianForm.finite_finset_duality",
+    "GoldbachCircleToolkit.HermitianForm.hermitian_eigenvector_left",
+    "GoldbachCircleToolkit.HermitianForm.hermitian_eigenvector_commutator",
+    "GoldbachCircleToolkit.HermitianForm.hermitian_norm_bound",
+    "GoldbachCircleToolkit.HermitianForm.matrix_quadratic_norm_bound"
+  ],
+  "import": "GoldbachCircleToolkit.HermitianFormKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/HermitianFormKitDemo.lean",
+    "docs/attribution.d/HermitianFormKit.md"
+  ]
+}

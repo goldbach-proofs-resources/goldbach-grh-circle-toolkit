@@ -1,0 +1,22 @@
+{
+  "id": "FiniteConductorTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限加权狄利克雷特征和从本原特征提升到任意模数时的精确修正项，以及两个加权有限集之间的误差界。",
+  "path": "lean/GoldbachCircleToolkit/FiniteConductorTransferKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteConductorTransfer.lostUnits",
+    "GoldbachCircleToolkit.FiniteConductorTransfer.weightedSum",
+    "GoldbachCircleToolkit.FiniteConductorTransfer.weightedSum_sub_primitive",
+    "GoldbachCircleToolkit.FiniteConductorTransfer.norm_sub_primitive_le",
+    "GoldbachCircleToolkit.FiniteConductorTransfer.norm_sub_le_primitive_and_losses"
+  ],
+  "references": [
+    "docs/attribution.d/FiniteConductorTransferKit.md",
+    "lean/Examples/FiniteConductorTransferKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteConductorTransferKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

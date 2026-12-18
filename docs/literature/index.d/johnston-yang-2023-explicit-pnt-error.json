@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "johnston-yang-2023-explicit-pnt-error",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Some explicit estimates for the error term in the prime number theorem",
+  "title_alt": [
+    "素数定理误差项的若干显式估计（经典型与 Korobov-Vinogradov 型）"
+  ],
+  "authors": [
+    "Daniel R. Johnston",
+    "Andrew Yang"
+  ],
+  "year": 2023,
+  "language": "en",
+  "venue": "Journal of Mathematical Analysis and Applications 527 (2023), no. 2, 127460 (arXiv:2204.01980v2)",
+  "identifiers": {
+    "doi": "10.1016/j.jmaa.2023.127460",
+    "arxiv_base": "2204.01980",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W4378977547",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "computational-verification"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "zero-density-large-values",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "ZetaZeroDensityKit",
+      "ZeroFreeLogDerivBoundKit"
+    ]
+  },
+  "one_line_takeaway": "同时给出无条件经典型（|psi(x)-x| <= 9.39 x (log x)^1.515 exp(-0.8274 sqrt(log x)) 及至 X=10^10 的分段 Table 1）与首个现代显式 Korobov-Vinogradov 型 PNT 误差界（0.026 x (log x)^1.801 exp(-0.1853 (log x)^(3/5) (log log x)^(-1/5))，x >= 23），并将 Ramanujan 不等式门槛压至 exp(3361)。",
+  "key_results": [
+    "Theorem 1.1 & Table 1 (Classical-shape explicit PNT): For all x >= 2, |psi(x) - x| <= 9.39 * x * (log x)^1.515 * exp(-0.8274 * sqrt(log x)), plus a 15-row Table 1 for log x >= X up to X = 10^10 (where A = 45.17, B = 1.501, C = 1.0903, epsilon_0 = 3.45e-47335) and Corollaries 1.2-1.3 for |theta(x) - x| (A_1 = A + 0.01) and |pi(x) - li(x)| (9.59 * x * (log x)^0.515 * exp(-0.8274 * sqrt(log x))).",
+    "Theorem 1.4 (Explicit Korobov-Vinogradov PNT): For all x >= 23, |psi(x) - x| <= 0.026 * x * (log x)^1.801 * exp(-0.1853 * (log x)^(3/5) * (log log x)^(-1/5)), with coefficients 0.027 for |theta(x) - x| and 0.028 (exponent 0.801) for |pi(x) - li(x)|; beats Table 1 only for x > exp(2.885e10) (and beats the global Theorem 1.1 row for x > exp(1.397e9)).",
+    "Theorem 1.5 & upstream repairs: Improves Ramanujan's prime inequality threshold from exp(3915) to x >= exp(3361); in §1.4 & Lemma 2.6 catches Hiary (2016)'s Cheng-Graham flaw and recalibrates Kadiri-Lumley-Ng (2018) with |zeta(1/2+it)| <= 0.77 * t^(1/6) * log t."
+  ],
+  "digest_path": "docs/literature/digests/johnston-yang-2023-explicit-pnt-error.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + full-text HTML audit of arXiv:2204.01980v2 + DOI 10.1016/j.jmaa.2023.127460 + verify_batch_9b.py)",
+    "summary": "全文 HTML 逐节核查了 arXiv:2204.01980v2 的 Theorem 1.1-1.5、Table 1、Lemmas 2.1-2.10 及 §§3-5 推导，并以 Python 精确验证全部跳点至 50,000、x=23 左端点锐度、Table 1 公式 (3.10) 及经典-KV 穿越点；抓出 v2 原文式 (1.9) 漏印 li(x)（误印为 |pi(x) - x|）的排印笔误，且标注全局闭式在 log x < 137.37 (x < 10^59.66) 上宽于平凡界 x。",
+    "caveats": [
+      "arXiv:2204.01980v2 式 (1.9) 排印笔误：Theorem 1.4 第三式误将 |pi(x) - li(x)| 印成 |pi(x) - x|（实际按上文叙述与 (1.6) 口径必为 |pi(x) - li(x)|，因 pi(x) ~ x/log x 远小于 x）；形式化或引用时须对照 JMAA 527 (2023) 终稿并写清 li(x)。",
+      "中小 x 区间全局闭式极松且左端点锐利：verify_batch_9b.py 实测表明 Theorem 1.1 全局包络 9.39*(log x)^1.515*exp(-0.8274*sqrt(log x)) 直到 log x = 137.37（x ~ 10^59.66）才首次跌破平凡界 1；Theorem 1.4 在 x = 23^- 处 |psi(23^-) - 23| = 3.7343 > 3.2734（严格在 x = 23 处才成立），且在 exp(59) <= x <= exp(2.885e10) 上 Table 1 经典型严格优于 KV 型 (1.7)。",
+      "在低 X 区间（X <= 10000），Fiori-Kadiri-Swidinsky (2023, arXiv:2204.02588) 给出的显式 psi(x) 常数更紧（如 9.22106 & 0.8476836 vs 9.39 & 0.8274，作者 §1.4 亦已坦诚说明）；此外 JMAA 正式版（2023）相较 2022-04 的 arXiv v2 可能有微小参数更新，落地工程代码前应复核终稿。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2204.01980",
+        "notes": "arXiv:2204.01980v2 原生 LaTeX 源码（2022-04-20，22 页；HTML 全文已逐节核查）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2204.01980.pdf",
+        "notes": "arXiv:2204.01980v2 官方开放获取 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1016/j.jmaa.2023.127460",
+        "notes": "JMAA 527 (2023), no. 2, 127460 正式出版 DOI（OpenAlex W4378977547）。"
+      }
+    ],
+    "copyright_note": "arXiv 开放预印本 + JMAA 正式出版指针；本仓严格遵守非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立核查摘要与可复现验证脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "JMAA.527.2023-arXiv:2204.01980v2",
+    "versions": [
+      {
+        "version": "arXiv:2204.01980v1",
+        "date": "2022-04-05",
+        "note": "Initial preprint"
+      },
+      {
+        "version": "arXiv:2204.01980v2",
+        "date": "2022-04-20",
+        "note": "Revised preprint replacing Hiary (2016) with Patel's |zeta(1/2+it)| <= 0.77 t^(1/6) log t"
+      },
+      {
+        "version": "JMAA.527.127460",
+        "date": "2023-11",
+        "note": "Published in Journal of Mathematical Analysis and Applications 527(2), 127460"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

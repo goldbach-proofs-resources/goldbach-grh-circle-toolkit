@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "baker-harman-pintz-2001-consecutive-primes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The Difference Between Consecutive Primes, II",
+  "title_alt": [
+    "贝克–哈曼–平茨（2001）相邻素数之差 II（无条件短区间素数世界纪录 [x - x^{0.525}, x] 与 Harman 筛法巅峰）"
+  ],
+  "authors": [
+    "R. C. Baker",
+    "G. Harman",
+    "J. Pintz"
+  ],
+  "year": 2001,
+  "language": "en",
+  "venue": "Proceedings of the London Mathematical Society (3) 83 (2001), no. 3, 532–562",
+  "identifiers": {
+    "doi": "10.1112/plms/83.3.532",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2094054391",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "sieve-theory",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "linear-sieve",
+      "bilinear-type-ii",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "BuchstabLevelKit",
+      "ZetaZeroDensityKit",
+      "ElementaryWindowBoundsKit"
+    ]
+  },
+  "one_line_takeaway": "矗立逾二十五年的无条件相邻素数间隙世界纪录：联用 Harman 组合筛法、Watt 均值定理与精细 Type-I/II Dirichlet 多项式估计，证明对一切充分大 x，短区间 [x - x^{0.525}, x] 必含至少 (9/100) * x^{0.525} / log x 个素数（仅距 RH/Legendre 1/2 门槛差 1/40，且为非渐近下界而非短区间素数定理）。",
+  "key_results": [
+    "Proves unconditionally that for all sufficiently large x, the short interval [x - x^{0.525}, x] contains at least (9/100) * x^{0.525} / log x primes (0.525 = 21/40 = 1/2 + 1/40), immediately implying p_{n+1} - p_n << p_n^{0.525} and standing as the longest-lived unconditional consecutive prime-gap record.",
+    "Breaks far below the asymptotic short-interval PNT ceiling (Huxley 1972: 7/12 = 0.5833..., Guth-Maynard 2024: 17/30 = 0.5667..., and Teräväinen 2026 Gowers uniformity: 5/8 = 0.625) by replacing an asymptotic count with Harman's lower-bound sieve (iterated Buchstab decompositions discarding intractable ranges via nonnegativity) coupled with Watt's mean-value theorem and Type-I/II estimates.",
+    "Non-effective sufficiently-large quantifier caveat: holds for x >= x_0 with x_0 uncomputed (indeed our empirical scan identifies x = 126, inside the gap 127 - 113 = 14 > 126^{0.525} ~ 12.66, as the unique empty interval (x - x^{0.525}, x] in [2, 100000]), motivating conditional explicitization such as Wave 11B `visser-2026-primes-short-intervals-rh`."
+  ],
+  "digest_path": "docs/literature/digests/baker-harman-pintz-2001-consecutive-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.1112/plms/83.3.532 / OpenAlex W2094054391 + contrast with huxley-1972, guth-maynard-2024 & teravainen-2026 + verify_batch_11a.py §9 exponent ladder & [2, 100000] exhaustive scan)",
+    "summary": "解析数论最具传奇色彩的无条件短区间素数里程碑（被引 714 次），以 Harman 筛法把素数间隙指数一路压到仅高于 1/2 的 0.525 = 21/40；须牢记三大边界警示：第一，本文只给正比例下界 (9/100)x^{0.525}/log x 而非渐近公式（故不能替代 Huxley 7/12 或 Guth–Maynard 17/30 的短区间 PNT）；第二，x >= x_0 门槛非有效且 x = 126 处确为空区间；第三，未能跨越 1/2 解决 Legendre 猜想。",
+    "caveats": [
+      "正比例下界 ≠ 渐近素数定理（关键区分）：Harman 筛法通过非负性舍弃部分双线性区间以压低指数至 0.525，因此本文只得到下界 >= (9/100) x^{0.525} / log x，**不提供** ~ x^{0.525} / log x 的渐近公式；凡需短区间素数渐近公式或高阶一致性时，须分别援引 `huxley-1972-consecutive-primes` (7/12)、`guth-maynard-2024-large-values` (17/30) 或 `teravainen-2026-gowers-primes-5-8` (5/8)。",
+      "充分大阈值 x_0 非有效及小 x 反例见证：原文仅证对充分大 x >= x_0 成立（constants_effective: false），未计算显式 x_0（后续如 Wave 11B `visser-2026-primes-short-intervals-rh` 为使其显式化被迫付出假设 RH 且 x >= 3.5e90 的代价）；我们的全量扫描更精确发现 x = 126（处于素数间隙 127 - 113 = 14 > 126^{0.525} ~ 12.66 内）是 [2, 100000] 中唯一使 (x - x^{0.525}, x] 为空的反例！",
+      "距 1/2 与 Legendre 猜想的最后 1/40 鸿沟：0.525 仍严格大于 1/2（净差 1/40 = 0.025），无条件证明 Legendre 猜想（每个 [n^2, (n+1)^2] 含素数）仍需把指数压至 1/2 以下且同时控制前导常数与显式阈值。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/plms/83.3.532",
+        "notes": "London Mathematical Society / Wiley 官方 DOI（Proc. London Math. Soc. (3) 83 (2001), no. 3, 532–562）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2094054391",
+        "notes": "OpenAlex 权威书目索引（W2094054391，2026-12 实时核验被引 714 次）。"
+      }
+    ],
+    "copyright_note": "2001 年 Proceedings of the London Mathematical Society (LMS / Wiley) 版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2001-published",
+    "versions": [
+      {
+        "version": "2001-published",
+        "date": "2001",
+        "note": "Proc. London Math. Soc. (3) 83 (2001), no. 3, 532-562"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

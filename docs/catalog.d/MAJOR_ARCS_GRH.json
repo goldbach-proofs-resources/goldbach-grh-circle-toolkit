@@ -1,0 +1,7 @@
+{
+  "id": "MAJOR_ARCS_GRH",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "GRH 主弧积分声明、用法（任意有界权 Φ、二元主项）与局限",
+  "path": "docs/research/MAJOR_ARCS_GRH.md"
+}

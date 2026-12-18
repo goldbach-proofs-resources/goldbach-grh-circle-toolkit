@@ -1,0 +1,35 @@
+{
+  "id": "CayleyCompressionObstructionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib exact mod-H Cayley compression identities unifying two-sided prime-dilation operators on I = [1, H/Y_hi) with Dirichlet character sums, prime-ratio injectivity and triangle disjointness yielding the exact Cayley dual Parseval wall, exact UPF prime-tuple collision polynomials (m = 1..4) and zero-error centered 4th Dirichlet moment <= 9 P^4 phi(H), elementary Holder off-diagonal PSD split obstruction, exact even/odd PSD trace identity, and multiplicative Fourier l^1 obstruction.",
+  "path": "lean/GoldbachCircleToolkit/CayleyCompressionObstructionKit.lean",
+  "import": "GoldbachCircleToolkit.CayleyCompressionObstructionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.mod_eq_exact_sum_of_lt_two_mul",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.prime_diag_impossible_of_not_dvd",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.exact_compression_identity_on_interval",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.cayley_offdiag_dirichlet_unification",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.compressed_quadratic_form_dirichlet_unification",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.prime_ratio_injOn_offDiag",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.prime_ratio_disjoint_triangle",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.triangle_cayley_vanishes_on_interval",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.cayley_dual_parseval_wall",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.prime_prod_eq_iff_multiset_eq",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.primeCollisionCard",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.upf_moment_card_exact_1_2_3_4",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.dirichlet_centered_fourth_moment_exact",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.sum_sq_cube_le_sum_sq_mul_sum_pow_four",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.offdiag_psd_split_holder_wall",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.full_even_odd_psd_trace_exact",
+    "GoldbachCircleToolkit.CayleyCompressionObstruction.dirichlet_fourier_l1_ge_pointwise"
+  ],
+  "references": [
+    "lean/Examples/CayleyCompressionObstructionKitDemo.lean",
+    "docs/attribution.d/CayleyCompressionObstructionKit.md",
+    "docs/attempts/2026-12-08-cayley-compression-nonmoment-barriers.md"
+  ]
+}

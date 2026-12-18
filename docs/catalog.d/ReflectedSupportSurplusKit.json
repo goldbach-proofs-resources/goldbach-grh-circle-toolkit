@@ -1,0 +1,19 @@
+{
+  "id": "ReflectedSupportSurplusKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "在任意有限载体上对合反射，证明支撑交点的容斥下界和任意禁集删减后的基数界。",
+  "path": "lean/GoldbachCircleToolkit/ReflectedSupportSurplusKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedSupportSurplus.meetings",
+    "GoldbachCircleToolkit.ReflectedSupportSurplus.meetings_eq_inter_image",
+    "GoldbachCircleToolkit.ReflectedSupportSurplus.card_add_card_le_carrier_add_meetings",
+    "GoldbachCircleToolkit.ReflectedSupportSurplus.card_add_card_le_carrier_add_remaining_add_forbidden"
+  ],
+  "references": [
+    "docs/attribution.d/ReflectedSupportSurplusKit.md",
+    "lean/Examples/ReflectedSupportSurplusKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.ReflectedSupportSurplusKit",
+  "imports": ["Mathlib.Data.Finset.Card"]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "salmensuu-2022-goldbach-ap",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "The Goldbach conjecture with summands in arithmetic progressions",
+  "title_alt": [
+    "等差数列中加数受限的哥德巴赫猜想（几乎所有模数推进至平方根尺度 N^(1/2)/log^{O(1)} N）"
+  ],
+  "authors": [
+    "Juho Salmensuu"
+  ],
+  "year": 2022,
+  "language": "en",
+  "venue": "The Quarterly Journal of Mathematics 73(4) (2022), 1375-1401 (arXiv:2106.00778)",
+  "identifiers": {
+    "doi": "10.1093/qmath/haac008",
+    "arxiv_base": "2106.00778",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "large-sieve",
+      "bombieri-vinogradov",
+      "vaughan-identity"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "ArithProgCircleKit",
+      "FiberGaussCircleKit",
+      "PrescribedResiduePacketsAC",
+      "CongruenceVarianceCircleKit",
+      "WeilDispersionKit"
+    ]
+  },
+  "one_line_takeaway": "将几乎所有模数 r 与几乎所有互素剩余类 b_2 下二元哥德巴赫例外集界 E_{b_1,b_2,r}(N) = o(N/r) 的模长壁垒从 N^{1/3}/log^{O(1)}N 推进至完整平方根尺度 N^{1/2}/log^{O(1)}N，并把仅有 O(log^D N) 坏素模时的双固定/单平均指数分别推进至 5/24（GRH 下 1/4）与 5/12。",
+  "key_results": [
+    "Theorem 1.1 (Square-root modulus barrier): For any A, B > 0 (A sufficiently large in terms of B) and R <= N^(1/2) / (log N)^A, for all but O(R / (log N)^B) integers 3 <= r <= R, every fixed coprime b_1 mod r, and all but O(r / (log r)^B) coprime b_2 mod r, E_{b_1,b_2,r}(N) = o(N/r), improving Bauer (2017)'s prime-only N^(1/3)/(log N)^O(1) barrier.",
+    "Theorem 1.2 (Very small exceptional modulus set, fixed b_1, b_2): For all but O((log N)^D) primes r <= N^(5/24 - eps) and ANY fixed coprime b_1, b_2 mod r, E_{b_1,b_2,r}(N) = o(N/r), improving Bauer (2012)'s 5/48; under GRH, the exceptional modulus set disappears and 5/24 improves to 1/4.",
+    "Theorem 1.3 (Very small exceptional modulus set, almost all b_2): For all but O((log N)^D) primes r <= N^(5/12 - eps), any fixed coprime b_1 mod r, and all but O(r / (log r)^B) coprime b_2 mod r, E_{b_1,b_2,r}(N) = o(N/r), doubling the 5/24 exponent of corrected Bauer-Wang."
+  ],
+  "digest_path": "docs/literature/digests/salmensuu-2022-goldbach-ap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + Crossref DOI 10.1093/qmath/haac008 + arXiv:2106.00778v1 HTML full-statement inspection + verify_batch_6b.py)",
+    "summary": "The Quarterly Journal of Mathematics 同行评审正式论文，直接为本仓 ATTRIBUTION.md 首条参考文献及 ArithProgCircleKit / FiberGaussCircleKit / PrescribedResiduePacketsAC / CongruenceVarianceCircleKit 的解析母本。核查重点澄清三重「几乎所有」量词嵌套边界（模数 r、第二剩余类 b_2 与目标偶数 2n 均允许例外集）、非有效常数，以及文中对 Bauer (2017) Theorem 2 次弧误算的勘误说明。",
+    "caveats": [
+      "三重「几乎所有」量词边界不可误用为逐模/逐点定理：Theorem 1.1 仅对除 O(R/(log N)^B) 外的模数 r、除 O(r/(log r)^B) 外的剩余类 b_2，以及除 o(N/r) 外的相容偶数 2n 成立；即使在 GRH 下也仅消去坏模例外集并把双固定类指数推进至 1/4，仍无法处理固定单偶数 2n（受 B09/B13 制约）。",
+      "非有效隐含常数与 Siegel 零点依赖：主弧零点密度与 Bombieri-Vinogradov 型均值步骤引入非有效常数（constants_effective: false），无法直接读取显式小偶数阈值。",
+      "文献链勘误警示：原文 §1.1 明确指出 Bauer (2017, Theorem 2) 的 5/24 次弧计算存在错误，经 Bauer-Wang (2013) 修正后仅能恢复为对 b_2 取平均的 Theorem A（5/24），再由本文 Theorem 1.2 与 1.3 分别严格证明双固定 5/24 与 b_2-平均 5/12。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "mixed",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2106.00778.pdf",
+        "notes": "arXiv:2106.00778v1 开放获取预印本（2021-06-01），HTML 正文已核查。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1093/qmath/haac008",
+        "notes": "The Quarterly Journal of Mathematics 73(4) (2022), 1375-1401 正式发表版 DOI。"
+      }
+    ],
+    "copyright_note": "正式期刊版归 Oxford University Press 版权所有，作者在 arXiv 提供开放获取预印本；本仓严格遵守非营利学术边界与 MIT/Apache-2.0 兼容原则，绝不镜像 PDF/源码，仅保存原创中文核查摘要与官方链接。"
+  },
+  "lifecycle": {
+    "latest_version": "QJM.2022-arXiv:2106.00778v1",
+    "versions": [
+      {
+        "version": "arXiv:2106.00778v1",
+        "date": "2021-06-01",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "QJM.73.4.1375",
+        "date": "2022-12-10",
+        "note": "Published in The Quarterly Journal of Mathematics 73(4), 1375-1401 (DOI 10.1093/qmath/haac008)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

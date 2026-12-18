@@ -1,0 +1,19 @@
+{
+  "id": "kit_card",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "一个工具包的使用卡片：主声明逐条列出假设（needs）与结论（gives）、文档注释与行号，lean/Examples 中真正用到它的示例，依赖与被依赖模块，plan_fragments 交付导出顺序，提到它的尝试记录与归属说明；按需从源码生成，不在目录中存储；--check-symbols 列出目录 symbols 中找不到声明的条目",
+  "path": "scripts/kit_card.py",
+  "argv": [
+    "python",
+    "scripts/kit_card.py",
+    "TaylorClassBoundKit"
+  ],
+  "requires": "Python 3.9+；仅标准库，离线运行",
+  "output": "stdout: the card as text, or --json; exit 2 for an unknown kit or ambiguous name; --check-symbols: unmatched catalog symbols, exit 1 if any",
+  "references": [
+    "docs/tooling/KIT_CARD.md",
+    "docs/attribution.d/kit_card.md",
+    "tests/test_kit_card.py"
+  ]
+}

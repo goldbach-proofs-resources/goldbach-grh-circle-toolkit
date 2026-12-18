@@ -1,0 +1,24 @@
+{
+  "id": "PartialMealyBounds",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Certify state lower bounds for partial Mealy machines using bounded input tests, and prove forced assignments when the bound is tight.",
+  "path": "lean/GoldbachCircleToolkit/PartialMealyBounds.lean",
+  "import": "GoldbachCircleToolkit.PartialMealyBounds",
+  "imports": [
+    "Mathlib.Data.Fintype.EquivFin"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PartialMealyBounds.Realizes",
+    "GoldbachCircleToolkit.PartialMealyBounds.compatible",
+    "GoldbachCircleToolkit.PartialMealyBounds.Separated",
+    "GoldbachCircleToolkit.PartialMealyBounds.compatible_of_equal",
+    "GoldbachCircleToolkit.PartialMealyBounds.injective_of_separated",
+    "GoldbachCircleToolkit.PartialMealyBounds.card_le_of_separated",
+    "GoldbachCircleToolkit.PartialMealyBounds.forced_at_bound"
+  ],
+  "references": [
+    "lean/Examples/PartialMealyBoundsDemo.lean",
+    "docs/attribution.d/PartialMealyBounds.md"
+  ]
+}

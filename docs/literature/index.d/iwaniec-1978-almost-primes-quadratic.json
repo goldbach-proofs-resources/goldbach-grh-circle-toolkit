@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "iwaniec-1978-almost-primes-quadratic",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Almost-primes represented by quadratic polynomials",
+  "title_alt": [
+    "伊万涅茨（1978）二次多项式表出的殆素数（双线性线性筛误差项与 Kloosterman 根分布突破 n²+1 = P₂）"
+  ],
+  "authors": [
+    "Henryk Iwaniec"
+  ],
+  "year": 1978,
+  "language": "en",
+  "venue": "Inventiones Mathematicae 47 (1978), no. 2, 171–188",
+  "identifiers": {
+    "doi": "10.1007/bf01578070",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2109655006",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "linear-sieve",
+      "weighted-sieve",
+      "bilinear-type-ii",
+      "kloosterman-dispersion"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "DWellFactorizationKit",
+      "KloostermanDispersionKit",
+      "PolynomialSquareCongruenceKit"
+    ]
+  },
+  "one_line_takeaway": "Landau 第四问题迄今最强的无条件逼近：将线性筛误差项改写为双线性良因子化形式并结合二次同余根的指数和/Kloosterman 抵消，把 n^2 + 1 的有效分布水平推过平凡平方根壁垒 D = x 至 x^{1+1/15-ε}，一举突破 Richert P_3 瓶颈证出无穷多 n^2 + 1 = P_2。",
+  "key_results": [
+    "Proves unconditionally that there are infinitely many integers n such that n^2 + 1 is a P_2 almost-prime (having at most two prime factors counted with multiplicity), with lower bound #{n <= x : n^2 + 1 = P_2} >> x / log x, and extends the P_2 theorem to any irreducible quadratic polynomial a*n^2 + b*n + c (a > 0, no fixed prime divisor).",
+    "Breaks the classical square-root distribution wall D = x (level theta = 1/2 relative to n^2 + 1 ~ x^2, where Richert's 1969 weighted sieve hits 2 + log(4)/log(3) = 3.2619 > 3 and stops at P_3) by deploying the bilinear remainder form of the linear sieve (crystallized in iwaniec-1980-linear-sieve-error) to reach effective modulus level D = x^{1 + 1/15 - eps} (level theta = 8/15 > 1/2).",
+    "Controls the resulting bilinear sum over roots of nu^2 + 1 == 0 (mod d) via Gauss binary-quadratic parameterization and Weil/Kloosterman exponential-sum cancellation, inaugurating the modern super-1/2 bilinear-sieve paradigm later applied to primes in arithmetic progressions (Fouvry-Iwaniec 1983, BFI 1986)."
+  ],
+  "digest_path": "docs/literature/digests/iwaniec-1978-almost-primes-quadratic.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.1007/bf01578070 / OpenAlex W2109655006 + cross-check with richert-1969 & iwaniec-1980-linear-sieve-error + verify_batch_11a.py §4 n^2+1 exact factorization <= 5000)",
+    "summary": "二十世纪筛法理论的分水岭论文：借双线性线性筛余项与二次同余根 Kloosterman 相消首次将单变量二次多项式推进至 P_2，迄今近半个世纪仍为 n^2+1 问题的无条件最高里程碑；须牢记两大本质边界——线性筛奇偶性障碍封死 P_2 -> P_1（B01/B04），且二次同余根的 Gauss 参数化结构不可直接移植至增长移位二元哥猜（B13）。",
+    "caveats": [
+      "奇偶性障碍封堵 P_2 -> P_1（B01-rough-pigeonhole / B04-eh-parity-shrink）：尽管本文利用双线性余项将 n^2 + 1 的有效分布水平推过 1/2（达 theta = 8/15），加权线性筛本质上仍受 Selberg 奇偶壁垒制约，无法区分素数 P_1 与半素数 P_2；Landau 第四问题（无穷多素数 n^2 + 1）迄今完全开放，破奇偶需如 Friedlander–Iwaniec (1998) 对二元 X^2 + Y^4 那样引入额外变量的双重振荡机制。",
+      "与二元哥德巴赫问题的结构鸿沟（B13-kloosterman-fractions-and-level-gt-half）：本文处理 n^2 + 1 == 0 (mod mn) 的关键依赖固定二次多项式判别式对应的 Gauss 二元二次型/Farey 分数根参数化；在二元哥猜 p_1 + p_2 = 2N 中移位 2N 随尺度同步增长，无法照搬此结构实现超 1/2 色散。",
+      "局部固定素因子与非显式常数：一般二次多项式 a n^2 + b n + c 必须排除固定素因子（例如 n^2 + n + 2 恒为偶数），且文中双线性剖分与权函数含非显式隐含常数（constants_effective: false）；Merikoski (2020) 等后续工作进一步推进了 n^2 + 1 最大素因子下界，但仍未触及 P_1。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01578070",
+        "notes": "Springer Inventiones Mathematicae 官方 DOI（Invent. Math. 47 (1978), no. 2, 171–188）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2109655006",
+        "notes": "OpenAlex 权威书目索引（W2109655006，2026-12 实时核验被引 153 次）。"
+      }
+    ],
+    "copyright_note": "1978 年 Inventiones Mathematicae (Springer) 版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1978-published",
+    "versions": [
+      {
+        "version": "1978-published",
+        "date": "1978",
+        "note": "Invent. Math. 47 (1978), no. 2, 171-188"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

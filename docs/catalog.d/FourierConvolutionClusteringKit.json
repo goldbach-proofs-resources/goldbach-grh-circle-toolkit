@@ -1,0 +1,20 @@
+{
+  "id": "FourierConvolutionClusteringKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "A Rudin–Shapiro construction with a small global Fourier norm and a square-root-length run of large negative linear convolution coefficients.",
+  "path": "lean/GoldbachCircleToolkit/FourierConvolutionClusteringKit.lean",
+  "import": "GoldbachCircleToolkit.FourierConvolutionClusteringKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FourierConvolutionClustering.polynomial_energy",
+    "GoldbachCircleToolkit.FourierConvolutionClustering.repeatedSpectrum_normSq_le",
+    "GoldbachCircleToolkit.FourierConvolutionClustering.clustering_example_unit_constant"
+  ],
+  "references": [
+    "lean/Examples/FourierConvolutionClusteringKitDemo.lean",
+    "docs/attribution.d/FourierConvolutionClusteringKit.md"
+  ]
+}

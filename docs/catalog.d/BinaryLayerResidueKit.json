@@ -1,0 +1,24 @@
+{
+  "id": "BinaryLayerResidueKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Fixed Hamming weight binary layers covering all classes modulo odd integers. Two prescribed weights with compatible residues and low words, via complementary blocks. 二进制汉明层剩余类覆盖及定权双加数。",
+  "path": "lean/GoldbachCircleToolkit/BinaryLayerResidueKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BinaryLayerResidue.weight",
+    "GoldbachCircleToolkit.BinaryLayerResidue.balancedBase",
+    "GoldbachCircleToolkit.BinaryLayerResidue.fullLayer",
+    "GoldbachCircleToolkit.BinaryLayerResidue.dyadicPair",
+    "GoldbachCircleToolkit.BinaryLayerResidue.pairAtWeights"
+  ],
+  "references": [
+    "lean/Examples/BinaryLayerResidueKitDemo.lean",
+    "docs/attribution.d/BinaryLayerResidueKit.md"
+  ],
+  "imports": [
+    "Mathlib.Data.Nat.Digits.Lemmas",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.BinaryLayerResidueKit"
+}

@@ -80,6 +80,6 @@ barriers: [B01-rough-pigeonhole]
 
 ## Output
 
-Text output shows, per hit, the id, trust label and kind, a title and summary line, and the path to read. `--json` gives the same as an object: `sources.<name>.hits[]` with `id`, `title`, `summary`, `path`, `trust`, `score` and the source's own fields (attempts: `date`, `task`, `status`, `outcome`, `kits`, `barriers`, `files`; lemmas: `module`, `line`, `tags`, `shared`; literature: `year`, `audit`; barriers: `status`, `source`; catalog: `kind`, `stage`, `heading`).
+Text output shows, per hit, the id, trust label and kind, a title and summary line, and the path to read. Each kit also gets a `card:` line with the [`kit_card`](KIT_CARD.md) command that shows how to apply it. `--json` gives the same as an object: `sources.<name>.hits[]` with `id`, `title`, `summary`, `path`, `trust`, `score` and the source's own fields (attempts: `date`, `task`, `status`, `outcome`, `kits`, `barriers`, `files`; lemmas: `module`, `line`, `tags`, `shared`; literature: `year`, `audit`; barriers: `status`, `source`; catalog: `kind`, `stage`, `heading`).
 
 `--stats` counts the items and trust labels in each source, and how many attempts have a metadata block.

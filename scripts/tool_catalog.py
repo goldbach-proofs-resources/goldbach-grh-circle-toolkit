@@ -121,6 +121,8 @@ def main(argv: list[str] | None = None) -> None:
     for field in ("kind", "stage"):
         parser.add_argument("--" + field, help=f"exact catalog {field}")
     parser.add_argument("--id", help="exact, case-sensitive catalog id")
+    parser.add_argument("--family", help="exact, case-sensitive optional catalog family")
+    parser.add_argument("--layer", help="exact, case-sensitive optional catalog layer")
     parser.add_argument("--query", default="", help="case-insensitive substring across record fields")
     args = parser.parse_args(argv)
     try:
@@ -134,10 +136,10 @@ def main(argv: list[str] | None = None) -> None:
         choices = sorted({row[field] for row in entries})
         if value is not None and value not in choices:
             parser.error(f"argument --{field}: invalid choice: {value!r} (choose from {', '.join(choices)})")
-    filters = {"kind": args.kind, "stage": args.stage, "id": args.id}
+    filters = {"kind": args.kind, "stage": args.stage, "id": args.id, "family": args.family, "layer": args.layer}
     matches = [
         row for row in entries
-        if all(value is None or row[field] == value for field, value in filters.items())
+        if all(value is None or row.get(field) == value for field, value in filters.items())
         and args.query.casefold() in json.dumps(row, ensure_ascii=False).casefold()
     ]
     print(json.dumps(matches, indent=2))

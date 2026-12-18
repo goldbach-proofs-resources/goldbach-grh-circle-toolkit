@@ -31,7 +31,7 @@ In the file’s notation, an oriented graph has 3n vertices and no induced direc
 
 Taking complementary triples yields at least
 
-**(inom{3n}{3} - n²(5n − 3)/2 = n(n − 1)(2n − 1)).**
+**(\binom{3n}{3} - n²(5n − 3)/2 = n(n − 1)(2n − 1)).**
 
 edges, whose density tends to 4/9. This establishes the conjectured bound for the Fon-der-Flaass construction class. It does **not** prove the general Turán (3,4) conjecture for every K₄⁽³⁾-free 3-graph.
 

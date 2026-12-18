@@ -232,6 +232,8 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 0)
         heads = [ln.split(":")[0] for ln in out.splitlines() if ln.startswith("== ")]
         self.assertEqual(heads, [f"== {s}" for s in NO_LEMMAS])
+        self.assertIn("card: python scripts/kit_card.py FooSieveKit", out)
+        self.assertNotIn("kit_card.py verify", out)  # only kits get a card line
 
     def test_no_hits_exits_1(self):
         code, _, _ = self.run_main("zzzzqqq", "--source", "catalog")

@@ -149,7 +149,7 @@ theorem sigma_div_mul (s : Finset ℕ) (e : ℕ → ℕ) (p : ℕ) (hp : p ∈ s
     sigma_mul_coprime (hcopP.pow_left (e p))]
   exact Nat.eq_of_mul_eq_mul_right hp1 key
 
-/-- Bernoulli 型下界（ℚ 版本）：∏(1-x) ≥ 1 - Σx，当 0 ≤ x ≤ 1。 -/
+/-- Bernoulli 型下界（ℚ 版本，对应 `GoldbachCircleToolkit.FiniteProductBounds.one_sub_sum_le_prod_one_sub` 的有理数版本）：∏(1-x) ≥ 1 - Σx，当 0 ≤ x ≤ 1。 -/
 theorem prod_one_sub_ge (s : Finset ℕ) (x : ℕ → ℚ)
     (h0 : ∀ i ∈ s, 0 ≤ x i) (h1 : ∀ i ∈ s, x i ≤ 1) :
     1 - ∑ i ∈ s, x i ≤ ∏ i ∈ s, (1 - x i) := by
@@ -378,12 +378,12 @@ theorem B_bound {p a R : ℕ} (hp : 2 ≤ p) (ha : 1 ≤ a) (hR : 2 * R ≤ p ^ 
   nlinarith [hkey, hX, hp0, hR0, hden]
 
 /-- 纯代数收尾：夹逼式 ⇒ Δ 的上界。 -/
-theorem delta_algebra {R Phi k p : ℚ} (hR : 0 < R) (hPhi : 0 < Phi) (hp : 1 < p)
+theorem delta_algebra {R Phi k p : ℚ} (hR : 0 < R) (hPhi : 0 < Phi) (_hp : 1 < p)
     (h : (R / Phi) * (1 - k / (2 * R)) < 2 + 2 * (p - 1) / R) :
     R - 2 * Phi < k / 2 + 2 * (p - 1) * Phi / R := by
   have h' := h
   field_simp at h' ⊢
-  nlinarith [h', hR, hPhi, hp]
+  nlinarith [h', hR, hPhi]
 
 /-- h_lower 的 n 形式。 -/
 theorem h_lower_n (n : ℕ) (hn : 0 < n)
@@ -527,13 +527,13 @@ theorem f_pair_bound {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
   · have hq8 : 8 ≤ q := by omega
     have hq11 : 11 ≤ q := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       interval_cases q <;> norm_num at hq
     exact mul_le_mul (f_le_seven hp7) (f_le_eleven hq11) hqn (by norm_num)
   · have hp8 : 8 ≤ p := by omega
     have hp11 : 11 ≤ p := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       interval_cases p <;> norm_num at hp
     rw [mul_comm]
     exact mul_le_mul (f_le_seven hq7) (f_le_eleven hp11) hpn (by norm_num)
@@ -570,7 +570,7 @@ theorem prod_split {s : Finset ℕ} {f : ℕ → ℚ} {a : ℕ} (ha : a ∈ s) :
   rw [Finset.prod_insert (Finset.notMem_erase a s)]
 
 /-- 奇数素数 p ∉ {2,3} 且 p ≥ 3 ⇒ p ≥ 5。 -/
-theorem five_le_of_prime {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) (h3 : p ≠ 3) (h3m : 3 ≤ p) : 5 ≤ p := by
+theorem five_le_of_prime {p : ℕ} (hp : p.Prime) (_h2 : p ≠ 2) (h3 : p ≠ 3) (h3m : 3 ≤ p) : 5 ≤ p := by
   have h4 : p ≠ 4 := by intro h; rw [h] at hp; exact absurd hp (by decide)
   omega
 
@@ -668,7 +668,7 @@ theorem h_lt_H (n : ℕ) (hn : 2 ≤ n) :
   exact hstep
 
 /-- 逐项 ≤ 时的乘积单调性（自写，避免 MulLeftMono 依赖）。 -/
-theorem prod_le_prod_nonneg {α : Type*} {s : Finset α} {f g : α → ℚ}
+private theorem prod_le_prod_nonneg {α : Type*} {s : Finset α} {f g : α → ℚ}
     (h0 : ∀ i ∈ s, 0 ≤ f i) (h : ∀ i ∈ s, f i ≤ g i) :
     ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
   classical
@@ -686,7 +686,7 @@ theorem prod_le_prod_nonneg {α : Type*} {s : Finset α} {f g : α → ℚ}
     exact mul_le_mul ha1 ih' ht0 hta
 
 /-- f(x) = x/(x-1) 在 [2,∞) 上单调递减。 -/
-theorem f_antitone {x y : ℚ} (hy : 2 ≤ y) (hxy : y ≤ x) :
+private theorem f_antitone {x y : ℚ} (hy : 2 ≤ y) (hxy : y ≤ x) :
     x / (x - 1) ≤ y / (y - 1) := by
   have hx : 2 ≤ x := le_trans hy hxy
   have hx1 : (0 : ℚ) < x - 1 := by linarith
@@ -715,7 +715,7 @@ theorem min_prime_le_card (n : ℕ) (hn : 0 < n) (hnd : 2 * n ≤ n.divisors.sum
       exact_mod_cast hnd
     exact lt_of_le_of_lt h2 (h_lt_H n hn2)
   have hkpos : 0 < k := Finset.card_pos.mpr hne
-  haveI : NeZero k := ⟨hkpos.ne'⟩
+  have : NeZero k := ⟨hkpos.ne'⟩
   have hp1mem : p1 ∈ s := Finset.min'_mem s hne
   have hp1two : 2 ≤ p1 := (Nat.prime_of_mem_primeFactors hp1mem).two_le
   set e := s.orderEmbOfFin hk.symm with he
@@ -783,7 +783,7 @@ theorem min_prime_le_card (n : ℕ) (hn : 0 < n) (hnd : 2 * n ≤ n.divisors.sum
     rw [hprod_eq]
     exact le_trans hprod_le (le_of_eq (telescoping_prod hp1two k))
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have h1 : (0 : ℚ) < (p1 : ℚ) - 1 := by
     have h2 : (2 : ℚ) ≤ (p1 : ℚ) := by exact_mod_cast hp1two
     linarith
@@ -812,7 +812,7 @@ theorem zelinsky_thm2_even (n : ℕ) (hn : 0 < n)
     Finset.prod_pos fun r hr => (Nat.prime_of_mem_primeFactors hr).pos
   have hex : ∃ q ∈ n.primeFactors, q ≠ 2 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have hsub : n.primeFactors ⊆ {2} := fun q hq => Finset.mem_singleton.mpr (hall q hq)
     have hle : n.primeFactors.card ≤ 1 := by
       have hc := Finset.card_le_card hsub
@@ -968,7 +968,7 @@ theorem zelinsky_theorem_2 (n : ℕ) (hn : 0 < n)
       omega
     -- 反设：所有 p^(a+1) ≥ 2kR
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hno' : ∀ p ∈ s, 2 * k * R ≤ p ^ (n.factorization p + 1) := hno
     -- Σ u_p ≤ 1/(2R)
     have hsum_le : ∑ p ∈ s, ((p : ℚ) ^ (n.factorization p + 1))⁻¹ ≤ 1 / (2 * (R : ℚ)) := by

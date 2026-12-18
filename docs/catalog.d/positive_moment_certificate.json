@@ -7,5 +7,5 @@
   "argv": ["python", "scripts/positive_moment_certificate.py", "--help"],
   "requires": "Python 3.10+ standard library",
   "output": "JSON certificate; exit 0 if certified, 1 if inconclusive, 2 for invalid input.",
-  "references": ["docs/attribution.d/PositiveMomentCertificate.md"]
+  "references": ["docs/attribution.d/positive_moment_certificate.md"]
 }

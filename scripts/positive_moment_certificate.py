@@ -44,7 +44,23 @@ def sandwich(a, h):
             u*y*y + 2*v*y*z + w*z*z)
 
 
+def _exact_triple(name: str, values):
+    items = tuple(values)
+    if len(items) != 3:
+        raise ValueError(f"{name} must have 3 entries")
+    out = []
+    for v in items:
+        if isinstance(v, (bool, float)):
+            raise TypeError(f"{name} requires exact rational/int entries, got {type(v).__name__}")
+        out.append(v if isinstance(v, Fraction) else Fraction(v))
+    return tuple(out)
+
+
 def completion(q, m, g, s):
+    q = _exact_triple("q", q)
+    m = _exact_triple("m", m)
+    g = _exact_triple("g", g)
+    s = _exact_triple("s", s)
     if not positive(q):
         return {"certified": False, "reason": "Q must be positive definite"}
     if not positive(s):

@@ -11,7 +11,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "positive_moment_cert
 class MomentCertificates(unittest.TestCase):
     def check_cli(self, arguments, code):
         proc = subprocess.run([sys.executable, str(SCRIPT), *arguments.split()],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(proc.returncode, code, proc.stderr)
         return json.loads(proc.stdout) if code != 2 else proc.stderr
 
@@ -44,3 +44,16 @@ class MomentCertificates(unittest.TestCase):
         for q,m,s in (("1,1,1","0,0,0","1,0,1"), ("1,0,1","0,0,0","0,0,1"),
                       ("1,0,1","1,1,1","1,0,1")):
             self.check_cli(form.format(q,m,s), 1)
+
+    def test_completion_direct_int_and_reject_float(self):
+        scripts_dir = str(SCRIPT.parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import positive_moment_certificate as pmc
+        n = 2 ** 28
+        res = pmc.completion((2, 0, 2), (n, 0, n), (n * n - 1, 0, n * n - 1), (n, 0, n))
+        self.assertFalse(res["certified"])
+        self.assertEqual(res["slack"], ["-1", "0", "-1"])
+        with self.assertRaises(TypeError):
+            pmc.completion((2.0, 0, 2), (0, 0, 0), (4, 0, 4), (1, 0, 1))
+

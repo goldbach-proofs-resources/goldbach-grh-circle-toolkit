@@ -33,7 +33,7 @@
 ## 4. 核心证明思路与形式化切入点
 
 1. **计算契约分层模式（Contract / Core / Sound / Full / Assumed）**：该项目为大型数值解析数论形式化总结了一套清晰的「计算提供者」接口模式，用 `PhalaEvidenceBoundary.lean` 证明只要填满 110 项类型化回执包即可仅靠标准三公理推出主定理，避免把编译时 `native_decide` 伪装成内核证明。
-2. **AI 辅助形式化的诚实防幻觉经验**：README 坦诚记录了早期自主 AI 流水线频繁编造引理与空真陈述的教训，强调必须以干净源重建、可满足性核查与最新 `#print axioms` 作为唯一准绳，这与本仓 [`JUNK_VALUES`](../../JUNK_VALUES.md) / [`audit_statements`](../../../scripts/audit_statements.py) 审计理念高度一致。
+2. **AI 辅助形式化的诚实防幻觉经验**：README 坦诚记录了早期自主 AI 流水线频繁编造引理与空真陈述的教训，强调必须以干净源重建、可满足性核查与最新 `#print axioms` 作为唯一准绳，这与本仓 [`JUNK_VALUES`](../../guides/JUNK_VALUES.md) / [`audit_statements`](../../../scripts/audit_statements.py) 审计理念高度一致。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

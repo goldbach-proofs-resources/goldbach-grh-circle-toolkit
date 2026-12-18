@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-cross-conjecture-stage",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "按命题量词、实际导入依赖和外部形式核验边界审计 2026-12-12 至 13 日的 GRH/ERH、Corradi-Katai、Schanuel、四指数、向日葵及 ABC 派生结果",
+  "path": "docs/audits/goldbach-proofs/2026-12-13-cross-conjecture-stage.md",
+  "references": [
+    "docs/attribution.d/2026-12-13-cross-conjecture-stage.md",
+    "docs/audits/goldbach-proofs/2026-12-13-cross-conjecture-stage-evidence.json"
+  ]
+}

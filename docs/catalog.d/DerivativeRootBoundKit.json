@@ -1,0 +1,41 @@
+{
+  "id": "DerivativeRootBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound the number of polynomial root classes modulo n by d^ω(n) gcd(n,z), where d is any positive degree bound and z is a common multiple of the derivative gcds at the roots. Includes prime-power separation, a Bézout criterion and the specialization x^d ≡ c mod n.",
+  "path": "lean/GoldbachCircleToolkit/DerivativeRootBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DerivativeRootBound.local_separation",
+    "GoldbachCircleToolkit.DerivativeRootBound.bounded",
+    "GoldbachCircleToolkit.DerivativeRootBound.mark",
+    "GoldbachCircleToolkit.DerivativeRootBound.bounded.of_dvd",
+    "GoldbachCircleToolkit.DerivativeRootBound.bounded.read",
+    "GoldbachCircleToolkit.DerivativeRootBound.labels",
+    "GoldbachCircleToolkit.DerivativeRootBound.root_count",
+    "GoldbachCircleToolkit.DerivativeRootBound.root_residues",
+    "GoldbachCircleToolkit.DerivativeRootBound.bounded_of_identity",
+    "GoldbachCircleToolkit.DerivativeRootBound.bezout_residues",
+    "GoldbachCircleToolkit.DerivativeRootBound.binomial",
+    "GoldbachCircleToolkit.DerivativeRootBound.power_residues",
+    "GoldbachCircleToolkit.DerivativeRootBound.divisor_power",
+    "GoldbachCircleToolkit.DerivativeRootBound.reduced"
+  ],
+  "import": "GoldbachCircleToolkit.DerivativeRootBoundKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.Data.Nat.Factorization.Induction",
+    "Mathlib.LinearAlgebra.Dimension.Finite",
+    "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+    "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+    "Mathlib.RingTheory.Coprime.Lemmas",
+    "Mathlib.RingTheory.Polynomial.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "references": [
+    "lean/Examples/DerivativeRootBoundKitDemo.lean",
+    "docs/attribution.d/DerivativeRootBoundKit.md"
+  ]
+}

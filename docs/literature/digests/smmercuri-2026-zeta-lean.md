@@ -7,7 +7,7 @@
 - **作者与出处**：Salvatore Mercuri, Bhavik Mehta，[`smmercuri/zeta`](https://github.com/smmercuri/zeta)（Apache-2.0，Lean `v4.35.0`，`main` 分支 346 个 `.lean` 文件 + 28 个 `.py` 文件，锁定提交 `4704234df2d97563936adcaf0b89e2f8955389f9`，2026-11-24）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（Apache-2.0 许可完全兼容，Kernel 层仅依赖标准三公理、零 `native_decide`，最高已在 Cirrus 超算达成 $T = 100{,}000{,}300$ / $248{,}008{,}818$ 个零点的纯内核认证，且 `v1-1.8956e6` 直接供 [`garald1-2026-rsbounds-lean`](./garald1-2026-rsbounds-lean.md) 桥接使用；须明确 `1e7`/`1e8` 标签不含生成证书源码、`Native` 层引入 `native_decide`、工具链为 `v4.35.0`，且本次未本地编译）
 - **核心假设**：无条件（`unconditional`）导出有限高度 RH 与单零点定理（`finite-rh`）；全常数显式有效（`constants_effective: true`）
-- **关联障碍与模块**：无阻塞障碍；模块 [`ZetaCriticalLineHadamardKit`](../../../lean/GoldbachCircleToolkit/ZetaCriticalLineHadamardKit.lean)、[`ZetaGlobalZerosGrowthKit`](../../../lean/GoldbachCircleToolkit/ZetaGlobalZerosGrowthKit.lean)、[`RectangularResidueContourKit`](../../../lean/GoldbachCircleToolkit/RectangularResidueContourKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)
+- **关联障碍与模块**：无阻塞障碍；模块 [`ZetaCriticalLineHadamardKit`](../../../lean/GoldbachCircleToolkit/ZetaCriticalLineHadamardKit.lean)、[`ZetaGlobalZerosGrowthKit`](../../../lean/GoldbachCircleToolkit/ZetaGlobalZerosGrowthKit.lean)、[`RectangularResidueContourKit`](../../../lean/GoldbachCircleToolkit/RectangularResidueContourKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)
 
 ## 2. 核心问题与一页导读
 

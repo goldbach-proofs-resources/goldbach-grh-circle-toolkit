@@ -7,7 +7,7 @@
 - **作者与出处**：OpenAI，[`openai/math`](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) 家族 003b（Apache-2.0，锁定提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`；预印本 `2026-10-01` `paper.pdf`；Lean `v4.34.1`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（`HIGH_RISK_PREPRINT_OR_AI`，`unrefereed: true`；上游 `formalization.yaml` 标记 `review: status: unchecked`，Comparator 配置设 `enable_nanoda: false`；常数 $c > 0$ 非显式；本次按约定免做纸笔重证与本地 Lean 编译）
 - **核心假设**：无条件（`unconditional`）；常数 $c > 0$ **非显式**（`constants_effective: false`）
-- **关联障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRealNonvanishingKit`](../../../lean/GoldbachCircleToolkit/DirichletLRealNonvanishingKit.lean)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
+- **关联障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRealNonvanishingKit`](../../../lean/GoldbachCircleToolkit/DirichletLRealNonvanishingKit.lean)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
 
 ## 2. 核心问题与一页导读
 
@@ -36,7 +36,7 @@ Landau–Siegel 零点问题是解析数论中困扰近一个世纪的核心障�
 - **与实非零性及显式算术级数素数分布的关系**：在经典解析数论中，消除 Landau–Siegel 零点可直接移除 Siegel–Walfisz、Bombieri–Vinogradov 有效常数与算术级数主弧余项中的例外模数 $q_1$ 分支（避免 Deuring–Heilbronn 补偿带来的非有效常数污染）；但请注意本定理本身的绝对常数 $c > 0$ 尚未显式提取，因此无法直接代入全显式数值界。
 - **与本仓工具库衔接**：
   - 对应本仓 [`DirichletLRealNonvanishingKit`](../../../lean/GoldbachCircleToolkit/DirichletLRealNonvanishingKit.lean)（实轴与实特征 $L$-函数非零性基础设施）与 [`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)；
-  - 在需要无条件排除 $\operatorname{Re}(s) > 1/2$ 全部零点（自动涵盖所有 $\beta \in (1/2, 1)$ 实零点）的本仓形式化任务中，工程上仍以 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md) 衔接的 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md) 为主底座；
+  - 在需要无条件排除 $\operatorname{Re}(s) > 1/2$ 全部零点（自动涵盖所有 $\beta \in (1/2, 1)$ 实零点）的本仓形式化任务中，工程上仍以 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md) 衔接的 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md) 为主底座；
   - 同样须警惕：即使彻底消除 Landau–Siegel 零点乃至假定全模 GRH，二元哥德巴赫猜想的 [`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) 与 [`B10-even-odd-character-covariance`](../../route_barriers_2026.json) 障碍依然存在。
 
 ## 5. 已知勘误、边界局限与排雷警示

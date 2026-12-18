@@ -1,0 +1,29 @@
+{
+  "id": "DegreeFourLeafExtension",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Extend a given projected-rainbow six-cycle in an exactly balanced paired coloring of degree four by six distinct outside leaves after reassigning complementary tags.",
+  "path": "lean/GoldbachCircleToolkit/DegreeFourLeafExtension.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairBalancedLeaf.six_cycle_with_reassigned_leaves_of_four",
+    "GoldbachCircleToolkit.PairBalancedLeaf.complementaryAssignmentScore",
+    "GoldbachCircleToolkit.DegreeFourHall.exists_assignment_score_le_twenty_four"
+  ],
+  "references": [
+    "lean/Examples/DegreeFourLeafExtensionDemo.lean",
+    "docs/attribution.d/DegreeFourLeafExtension.md"
+  ],
+  "import": "GoldbachCircleToolkit.DegreeFourLeafExtension",
+  "imports": [
+    "GoldbachCircleToolkit.PairBalancedLeafKit",
+    "Mathlib.Combinatorics.Hall.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Combinatorics.Enumerative.DoubleCounting",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Fintype.BigOperators"
+  ]
+}

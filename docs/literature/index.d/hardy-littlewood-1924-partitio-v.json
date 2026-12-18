@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "hardy-littlewood-1924-partitio-v",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Some Problems of “Partitio Numerorum”(V): A Further Contribution to the Study of Goldbach's Problem",
+  "title_alt": [
+    "哈代–利特尔伍德（1924）《数的分拆》第五篇：GRH 下二元哥德巴赫例外集 X^(1/2+eps) 经典基准"
+  ],
+  "authors": [
+    "G. H. Hardy",
+    "J. E. Littlewood"
+  ],
+  "year": 1924,
+  "language": "en",
+  "venue": "Proceedings of the London Mathematical Society, Series 2, Vol. 22, Issue 1 (1924), 46-56",
+  "identifiers": {
+    "doi": "10.1112/plms/s2-22.1.46",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1965564252",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros",
+      "farey-sobolev"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "MajorArcGRH",
+      "TwistedPrimeSumGRH",
+      "FareySobolevKit",
+      "CongruenceVarianceCircleKit"
+    ]
+  },
+  "one_line_takeaway": "二元哥德巴赫例外集研究的百年起点：在广义黎曼猜想（GRH）下首次证明几乎所有偶数都是两素数之和，并确立经典的 L^2 圆法基准界 E(X) <<_eps X^(1/2+eps)。",
+  "key_results": [
+    "Assuming the Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions, proves that the binary Goldbach exceptional set satisfies E(X) = #{even n <= X : n != p_1 + p_2} <<_eps X^{1/2 + eps} for every eps > 0.",
+    "Establishes the canonical L^2 Parseval / Bessel circle-method framework linking minor-arc mean-square error of exponential sums over primes to the counting of exceptional even integers.",
+    "Sets the historical GRH exponent-1/2 benchmark later sharpened logarithmically by Goldston (1992) to X^{1/2} (log X)^3 and bypassed beyond pure L^2 in 2026 (e.g., X^{0.345+eps} under GRH)."
+  ],
+  "digest_path": "docs/literature/digests/hardy-littlewood-1924-partitio-v.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.1112/plms/s2-22.1.46 + OpenAlex W1965564252 + Goldston 1992 / Vaughan 1997 cross-check + verify_batch_9a.py Goldbach ladder & L^2 variance checks)",
+    "summary": "圆法二元哥德巴赫例外集研究的奠基经典，在 GRH 下以 L^2 均方误差首次证得 E(X) <<_eps X^{1/2+eps}，逻辑严密且为后续百年研究（Montgomery-Vaughan 1975、Goldston 1992 等）的直接标杆；注意事项为强条件依赖于 GRH、常数非显式、受困于纯 L^2 地板与逐点单对数缺口 B09，且定量界已被后续工作改进。",
+    "caveats": [
+      "强条件依赖：本文主定理 E(X) <<_eps X^{1/2+eps} 严格依赖全部 Dirichlet L-函数的 GRH；无条件几乎所有偶数定理须待 van der Corput (1937)、Estermann (1938) 与 Montgomery-Vaughan (1975) 方才建立。",
+      "定量超越与纯 L^2 天花板：对数因子已由 Goldston (1992, goldston-1992-hl-goldbach) 锐化为 X^{1/2}(log X)^3；纯 L^2 指数 1/2 地板本身已于 2026 年被非纯 L^2 的格点堆积/标记比较路线在 GRH 下推进至 X^{0.345+eps}（alpha-squared-2026-lean-goldbach-0345）。",
+      "逐点单对数缺口（B09-grh-pointwise-single-log-gap）：均方 Parseval 机制本质上只控制例外集大小，无法排除有限或稀疏无穷多例外，故即使在 GRH 下也不能直接推出全体大偶数的二元强哥猜。",
+      "隐含常数非显式（constants_effective: false），且原文沿用 Part III 的指数生成函数 f(z) = sum Lambda(n) z^n 记号而非现代有限截断指数和。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/plms/s2-22.1.46",
+        "notes": "Proceedings of the London Mathematical Society, Series 2, Vol. 22, Issue 1 (1924), pp. 46-56 官方 DOI 落地页（OpenAlex W1965564252）。"
+      }
+    ],
+    "copyright_note": "London Mathematical Society 经典期刊文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查单与官方 DOI 指针，不镜像或托管原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1924-published",
+    "versions": [
+      {
+        "version": "1924-published",
+        "date": "1924",
+        "note": "Proc. London Math. Soc. (2) 22 (1924), 46-56"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

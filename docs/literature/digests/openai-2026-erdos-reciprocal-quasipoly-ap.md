@@ -7,7 +7,7 @@
 - **作者与出处**：OpenAI，`openai/math` Family 159（2026-09-23，Apache-2.0，锁定提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`，Lean `v4.34.1`；附公开推理轨迹 `reasoning_traces/quasipolynomial-arithmetic-progressions.pdf`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（`provenance_tier: "HIGH_RISK_PREPRINT_OR_AI"`，`unrefereed: true`；**重要范围边界**：`lean/docs/159.md` 明示定量 $r_k(N)$ 上界位于 Comparator 陈述范围之外，仅形式化了定性的 Erdős 倒数和猜想推论）
 - **核心假设**：无条件（`unconditional`）
-- **关联本仓障碍与模块**：[`B12-green-tao-and-moments`](../../route_barriers_2026.json) · [`PrimeReciprocalBoundsKit.lean`](../../../lean/GoldbachCircleToolkit/PrimeReciprocalBoundsKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)、[`COMMUNITY_TOOLS_CATALOG.md`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
+- **关联本仓障碍与模块**：[`B12-green-tao-and-moments`](../../route_barriers_2026.json) · [`PrimeReciprocalBoundsKit.lean`](../../../lean/GoldbachCircleToolkit/PrimeReciprocalBoundsKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)、[`COMMUNITY_TOOLS_CATALOG.md`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
 
 ## 2. 核心问题与一页导读
 
@@ -32,7 +32,7 @@ OpenAI Math Release 的 **Family 159**（2026-09-23）宣称对每个固定 $k \
 
 - **直接衔接 [`B12-green-tao-and-moments`](../../route_barriers_2026.json) 屏障**：
   - 结合本仓 [`PrimeReciprocalBoundsKit.lean`](../../../lean/GoldbachCircleToolkit/PrimeReciprocalBoundsKit.lean) 给出的素数倒数和显式下界（$\sum_{p \le x} 1/p \to \infty$），Erdős 倒数和猜想自动覆盖素数中的任意长等差数列（Green–Tao 情形）；
-  - **关键结构边界**：正如 [`B12-green-tao-and-moments`](../../route_barriers_2026.json) 与 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 所系统论证，等差数列属于**有限复杂度**线性型，而二元哥德巴赫方程 $p + p' = N$ 的线性部 $(n, N-n)$ 成比例，属于**无穷复杂度**二元相关性问题；即便在所有 $k \ge 3$ 上均拥有拟多项式 Szemerédi 密度界，仍无法绕开高阶矩与稠密模型转移对单个目标偶数 $N$ 无能为力的根本障碍（不可排除密度为零的例外集）。
+  - **关键结构边界**：正如 [`B12-green-tao-and-moments`](../../route_barriers_2026.json) 与 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 所系统论证，等差数列属于**有限复杂度**线性型，而二元哥德巴赫方程 $p + p' = N$ 的线性部 $(n, N-n)$ 成比例，属于**无穷复杂度**二元相关性问题；即便在所有 $k \ge 3$ 上均拥有拟多项式 Szemerédi 密度界，仍无法绕开高阶矩与稠密模型转移对单个目标偶数 $N$ 无能为力的根本障碍（不可排除密度为零的例外集）。
 - **推理轨迹资源**：本条目是 `openai/math` 少数公开配套 `reasoning_traces/quasipolynomial-arithmetic-progressions.pdf` 的项目之一，便于人类研究者后续追踪其高阶加性组合架构。
 
 ## 5. 已知勘误、边界局限与排雷警示

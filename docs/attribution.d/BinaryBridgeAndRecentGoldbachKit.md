@@ -13,7 +13,7 @@ All Lean definitions and proofs in this module are newly written pure-Mathlib
 formalizations under the repository's Apache-2.0 license (no upstream proof code
 or third-party Lean files were copied). The mathematical formulations are
 motivated by the following public arXiv preprints (full 16-paper survey in
-[RECENT_NT_PAPERS_2025_2026_GOLDBACH.md](../RECENT_NT_PAPERS_2025_2026_GOLDBACH.md)):
+[RECENT_NT_PAPERS_2025_2026_GOLDBACH.md](../literature/surveys/RECENT_NT_PAPERS_2025_2026_GOLDBACH.md)):
 
 - **Parameterized binary bridge (`H_18`) and `sin^2(pi*x/N)` weighted reflection reduction**:
   Zhengwang Luo, Xidan Song et al., *An Explicit All-Range Reduction for the Linnik--Goldbach Problem with Eighteen Powers of Two*, [arXiv:2611.38910](https://arxiv.org/abs/2611.38910) (Nov 2026).

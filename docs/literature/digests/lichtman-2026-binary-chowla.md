@@ -13,7 +13,7 @@
 
 本文针对无权二点 Chowla 猜想 $\sum_{n \le x} \mu(n)\mu(n+1) = o(x)$ 推进量化节省速率：对任意固定 $0 < \varepsilon < 1$ 给出
 $$\sum_{n \le x} \mu(n)\mu(n+1) \ll_\varepsilon \frac{x}{(\log x)^{1-\varepsilon}},$$
-在 Helfgott–Radziwiłł–Pilatte 图扩张框架与 Matomäki–Radziwiłł–Tao 傅里叶解析方法基础上大幅强化了早期 $x/(\log x)^c$ 级别的常数幂节省。对哥德巴赫研究而言，本文最核心的启发在于其加权伸缩图 + Ramaré 拆分下的余因子 $L^2$ Type-II 归约结构（见本仓 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) §2）。
+在 Helfgott–Radziwiłł–Pilatte 图扩张框架与 Matomäki–Radziwiłł–Tao 傅里叶解析方法基础上大幅强化了早期 $x/(\log x)^c$ 级别的常数幂节省。对哥德巴赫研究而言，本文最核心的启发在于其加权伸缩图 + Ramaré 拆分下的余因子 $L^2$ Type-II 归约结构（见本仓 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) §2）。
 
 ## 3. 可复用定理与引理清单
 
@@ -38,7 +38,7 @@ $$\sum_{n \le x} \mu(n)\mu(n+1) \ll_\varepsilon \frac{x}{(\log x)^{1-\varepsilon
 
 ## 纸笔核查记录
 
-- **核查日期 / 审校者**：`2026-12-04` · Phase 1 试点核查（arXiv API `2611.28392v1` 核实 + 对照本仓 `docs/PARITY_BARRIERS_AND_2026_ROUTES.md` 与 `route_barriers_2026.json`）
+- **核查日期 / 审校者**：`2026-12-04` · Phase 1 试点核查（arXiv API `2611.28392v1` 核实 + 对照本仓 `docs/research/PARITY_BARRIERS_AND_2026_ROUTES.md` 与 `route_barriers_2026.json`）
 - **8 项必检结论**：
   - `quantifiers_uniformity`: `CAVEAT` — 主定理针对固定位移 $h=1$ 且隐含常数依赖 $\varepsilon$，对大移位 $h=N$ 不一致；
   - `log_and_boundary_terms`: `PASS` — 节省上限 $x/(\log x)^{1-\varepsilon}$ 严格位于平方根消去之下，量级合理；

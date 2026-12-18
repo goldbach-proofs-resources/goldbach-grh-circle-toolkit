@@ -1,7 +1,11 @@
 # CenteredSignCoupling
 
-Prepared in ZanyDReam’s mathematics workspace with OpenAI Codex assistance. The local Lean proof and its independent three-point example implement classical finite identities for the positive and negative parts of a real signed weight. The contribution is the Lean interface, the class-by-class assembly and the checked example. The mathematical identities are classical.
+Original finite signed-weight identities, classwise assembly and three-point example by ZanyDReam with OpenAI Codex assistance, Apache-2.0. The original implementation uses Mathlib’s `posPart_sub_negPart`, `Finset.sum_comm` and `Finset.sum_fiberwise_of_maps_to`.
 
-The underlying workspace version was named `LateProgress.CenteredSignCoupling`. Its source SHA-256 was `c522e16e8199bfd5b6ee367b7b01e50e6485ed5de26ed529cfab5ea0faabe6da`. The public-facing namespace is `GoldbachCircleToolkit.CenteredSignCoupling`. The only library import is Mathlib. The proof uses Mathlib’s `posPart_sub_negPart`, `Finset.sum_comm`, and `Finset.sum_fiberwise_of_maps_to` among other lemmas.
+## Vector tests and transport costs
 
-License: Apache-2.0. AI assistance: OpenAI Codex (GPT-6 family) for implementation, example and packaging.
+This extends the real tests introduced in [PR #288](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/288). The difference identities use scalar multiplication in a real module. For normed targets, `norm_sum_signed_smul_le_transport_of_le` needs a distance bound only where transported mass is positive. The balanced-class corollary assembles the costs without cross-class transport.
+
+The same coupling can be reused for a family of complex tests, as in `centeredSignComplexFamilyDemo`. These are standard coupling and triangle inequalities. This extension supplies the vector and support-sensitive interfaces and does not optimize over couplings.
+
+The extension and its example are independent Mathlib implementations by ZanyDReam, released under Apache-2.0. OpenAI Codex (GPT-6 family) assisted with the Lean code, examples, packaging and checks. No claim of mathematical priority or independent human review is made.

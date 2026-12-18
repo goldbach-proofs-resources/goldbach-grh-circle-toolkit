@@ -7,7 +7,7 @@
 - **作者与出处**：OpenAI，[`openai/math`](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) 家族 012（Apache-2.0，锁定提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`；预印本 `2026-09-24` `paper.pdf`；Lean `v4.34.1`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（`HIGH_RISK_PREPRINT_OR_AI`，`unrefereed: true`；上游 `formalization.yaml` 标记 `review: status: unchecked`，Comparator 配置设 `enable_nanoda: false`；定性自然密度无显式收敛速率；本次按约定免做纸笔重证与本地 Lean 编译）
 - **核心假设**：无条件（`unconditional`）；无显式收敛速率常数（`constants_effective: false`）
-- **关联障碍与模块**：[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)、[`LargeValuesRankinSieveKit`](../../../lean/GoldbachCircleToolkit/LargeValuesRankinSieveKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
+- **关联障碍与模块**：[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)、[`LargeValuesRankinSieveKit`](../../../lean/GoldbachCircleToolkit/LargeValuesRankinSieveKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
 
 ## 2. 核心问题与一页导读
 
@@ -35,7 +35,7 @@ OpenAI Math Release 家族 012 预印本（2026 年 9 月 24 日）宣称在常�
 - **二元光滑性相关性与常平均技术**：将相邻光滑性关联从对数密度推进至常自然密度，与常二点 Chowla（[`openai-2026-ordinary-two-point-chowla-elliott`](./openai-2026-ordinary-two-point-chowla-elliott.md)）共享固定位移二元乘性解耦的核心难题；而在单变量 Dickman 渐近与延迟微分方程基础设施侧，可对照已形式化 Dickman $\varrho$ 渐近的 [`jasondavies-2026-iwaniec-linear-sieve`](./jasondavies-2026-iwaniec-linear-sieve.md)。
 - **与本仓工具库衔接**：
   - 对应本仓 [`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)（光滑数分解与 Möbius 截断）与 [`LargeValuesRankinSieveKit`](../../../lean/GoldbachCircleToolkit/LargeValuesRankinSieveKit.lean)（光滑尾界与 Rankin 技巧）；
-  - 与 [`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 及 [`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) 互参：须注意本定理处理的是**固定相邻位移 $(n, n+1)$** 的光滑事件，而非哥德巴赫反射对 $(n, N - n)$（位移随目标 $N$ 同步增长）。
+  - 与 [`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 及 [`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) 互参：须注意本定理处理的是**固定相邻位移 $(n, n+1)$** 的光滑事件，而非哥德巴赫反射对 $(n, N - n)$（位移随目标 $N$ 同步增长）。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

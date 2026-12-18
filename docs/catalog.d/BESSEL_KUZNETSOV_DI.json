@@ -3,5 +3,5 @@
   "kind": "document",
   "stage": "harmonic",
   "summary": "Bessel J/K、Kuznetsov 与 DI 混合大筛的已证和未证边界",
-  "path": "docs/BESSEL_KUZNETSOV_DI.md"
+  "path": "docs/research/BESSEL_KUZNETSOV_DI.md"
 }

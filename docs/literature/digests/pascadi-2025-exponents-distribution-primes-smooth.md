@@ -21,7 +21,7 @@ Bombieri–Vinogradov 定理给出素数在等差数列中的一般分布指数 
 ## 4. 核心证明思路与工具库关联
 
 - **谱大筛分工**：对加性结构序列采用 Pascadi 自己的例外 Maass 形式大筛不等式，对乘性结构序列调用 Watt 的对应结果，从而在不使用 Selberg 特征值猜想的情况下控制谱理论例外特征值贡献。
-- **与本仓模块的联系**：可直接对照 [`KloostermanDispersionKit.lean`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`DIHybridLargeSieveKit.lean`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`SelbergSieveKit.lean`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean) 以及 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md`](../../ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)（Part V）。
+- **与本仓模块的联系**：可直接对照 [`KloostermanDispersionKit.lean`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`DIHybridLargeSieveKit.lean`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`SelbergSieveKit.lean`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean) 以及 [`ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md`](../../research/ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md)（Part V）。
 
 ## 5. 已知边界与排雷警示
 

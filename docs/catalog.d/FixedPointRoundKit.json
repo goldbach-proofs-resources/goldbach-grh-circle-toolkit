@@ -1,0 +1,23 @@
+{
+  "id": "FixedPointRoundKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "纯 Mathlib 定点 ties-away 舍入与复蝶形/Horner 迭代误差传播：roundQuot 舍入误差≤1/2、mulRound 乘误差≤1/(2q)、QComplex 复乘误差≤2/q、蝶形双输出误差、交替 Horner 递推预算、q40 数值常数",
+  "path": "lean/GoldbachCircleToolkit/FixedPointRoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FixedPointRound.abs_roundQuot_sub",
+    "GoldbachCircleToolkit.FixedPointRound.mulRound_error",
+    "GoldbachCircleToolkit.FixedPointRound.QComplex.decode_add",
+    "GoldbachCircleToolkit.FixedPointRound.QComplex.decode_sub",
+    "GoldbachCircleToolkit.FixedPointRound.QComplex.mul_error",
+    "GoldbachCircleToolkit.FixedPointRound.QComplex.butterfly_error",
+    "GoldbachCircleToolkit.FixedPointRound.alternating_horner_error",
+    "GoldbachCircleToolkit.FixedPointRound.q40_horner_rounding_budget"
+  ],
+  "references": [
+    "lean/Examples/FixedPointRoundKitDemo.lean",
+    "docs/attribution.d/FixedPointRoundKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FixedPointRoundKit",
+  "imports": ["Mathlib"]
+}

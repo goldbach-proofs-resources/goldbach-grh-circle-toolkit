@@ -1,0 +1,16 @@
+{
+  "id": "FiberGaussCircleKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "单位纤维、Gauss 和、GRH 逐点配平",
+  "path": "lean/GoldbachCircleToolkit/FiberGaussCircleKit.lean",
+  "symbols": [
+    "fiberGaussSum_sq_sum_eq",
+    "qScaled_grh_cubeRoot_margin"
+  ],
+  "import": "GoldbachCircleToolkit.FiberGaussCircleKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticTricksKit"
+  ]
+}

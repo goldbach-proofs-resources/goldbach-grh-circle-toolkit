@@ -1,0 +1,19 @@
+{
+  "id": "kb_search",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "一次检索全仓知识：任务尝试记录（docs/attempts，含状态、一句话结论、用到的工具包与障碍）、路线障碍（含外部失败路线账本）、工具目录（工具包标题取自 Lean 模块文档）、公开 Lean 定理与文献库；按来源分别以 BM25 排名，中英文均可（中文按字对匹配），每条结果标注可信度（lean / audited / tool / notes / unrefereed）；--goal 按 Lean 陈述形状排定理；--check-attempts 校验尝试记录可选的元数据块",
+  "path": "scripts/kb_search.py",
+  "argv": [
+    "python",
+    "scripts/kb_search.py",
+    "large sieve"
+  ],
+  "requires": "Python 3.9+；仅标准库，离线运行",
+  "output": "stdout: per source (attempts, barriers, catalog, lemmas, literature) the top hits with id, trust label, title, summary and the path to read; --json: the same as an object; exit 0 when anything matched, 1 when nothing did; --check-attempts: problems in attempt metadata blocks, exit 1 on any",
+  "references": [
+    "docs/tooling/KB_SEARCH.md",
+    "docs/attribution.d/kb_search.md",
+    "tests/test_kb_search.py"
+  ]
+}

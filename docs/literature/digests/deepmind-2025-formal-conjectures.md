@@ -7,7 +7,7 @@
 - **作者与出处**：Moritz Firsching、Paul Lezeau、Salvatore Mercuri、Miklós Z. Horváth、Yaël Dillies、Calle Sönne、Eric Wieser、Fred Zhang、Thomas Hubert、Blaise Agüera y Arcas、Pushmeet Kohli，[`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures)（Apache-2.0，锁定提交 `9eff2f0c9a99a20a3509096edee655025c1c44f1`，2026-12-04）及配套论文 [`arXiv:2605.13171v2`](https://arxiv.org/abs/2605.13171)（2026-11-11，24 页，NeurIPS 2026 Datasets and Benchmarks Track 录用）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（Apache-2.0 开放猜想形式化基准库，NeurIPS 2026 录用；**关键警示：库内命题有意带 `sorry`（绝非已证定理！）、存在无证明形式化偏差风险，且工具链为 `v4.33.1` 落后于本仓 `v4.36.0`**）
 - **核心假设**：无条件（`unconditional`）
-- **关联本仓模块**：[`audit_statements`](../../../scripts/audit_statements.py)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`TASK_VERDICT_CHECKLIST`](../../TASK_VERDICT_CHECKLIST.md)
+- **关联本仓模块**：[`audit_statements`](../../../scripts/audit_statements.py)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)、[`TASK_VERDICT_CHECKLIST`](../../guides/TASK_VERDICT_CHECKLIST.md)
 
 ## 2. 核心问题与一页导读
 
@@ -28,7 +28,7 @@
 
 ## 4. 核心证明思路与形式化切入点
 
-1. **命题审计与防空真对照**：在向 `goldbach-proofs` 或本仓引入新命题陈述时，可参照 `formal-conjectures` 的陈述规范与本仓 [`scripts/audit_statements.py`](../../../scripts/audit_statements.py) 及 [`docs/TASK_VERDICT_CHECKLIST.md`](../../TASK_VERDICT_CHECKLIST.md)，排查自然数截断减法、空范围量化、奇偶条件遗漏等常见形式化失真。
+1. **命题审计与防空真对照**：在向 `goldbach-proofs` 或本仓引入新命题陈述时，可参照 `formal-conjectures` 的陈述规范与本仓 [`scripts/audit_statements.py`](../../../scripts/audit_statements.py) 及 [`docs/guides/TASK_VERDICT_CHECKLIST.md`](../../guides/TASK_VERDICT_CHECKLIST.md)，排查自然数截断减法、空范围量化、奇偶条件遗漏等常见形式化失真。
 2. **跨工具链移植注意**：仓库在 `2026-12-04` 锁定于 `leanprover/lean4:v4.33.1`，若需在本仓 `v4.36.0` 环境参照其中某个猜想陈述，须人工重审签名并适配 Mathlib 4.33 → 4.36 API 变动，严禁整文件照搬（亦符合 `CONTRIBUTING.md` §7）。
 
 ## 5. 已知勘误、边界局限与排雷警示

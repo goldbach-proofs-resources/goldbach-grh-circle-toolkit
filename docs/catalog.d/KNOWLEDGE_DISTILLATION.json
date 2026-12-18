@@ -6,7 +6,7 @@
   "path": "docs/tooling/KNOWLEDGE_DISTILLATION.md",
   "references": [
     "scripts/distill_knowledge.py",
-    "docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md",
+    "docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md",
     "docs/attribution.d/KNOWLEDGE_DISTILLATION.md"
   ]
 }

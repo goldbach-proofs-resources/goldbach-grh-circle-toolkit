@@ -7,7 +7,7 @@
 - **作者与出处**：James Maynard，*Memoirs of the American Mathematical Society* **306**(1544) (2025)（DOI: `10.1090/memo/1544`，2025-01-24；预印本 `arXiv:2006.08250v1`，2020-06-15，79 页）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（AMS Memoirs 同行评审专论，首次在超 $x^{1/2}$ 模长实现关于全部互素剩余类 $a$ 的完全一致均值估计；须严格注意其便利因子结构限制、微小 $\delta$ 与非有效常数）
 - **核心假设**：无条件成立（`unconditional`）；隐含常数因潜在 Siegel 零点而非有效（`constants_effective: false`）
-- **关联障碍与模块**：障碍 `B13-kloosterman-fractions-and-level-gt-half`；模块 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)、[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`ArithProgCircleKit`](../../../lean/GoldbachCircleToolkit/ArithProgCircleKit.lean)
+- **关联障碍与模块**：障碍 `B13-kloosterman-fractions-and-level-gt-half`；模块 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)、[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`ArithProgCircleKit`](../../../lean/GoldbachCircleToolkit/ArithProgCircleKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -25,7 +25,7 @@
 ## 4. 关键方法机制与本仓工具库衔接
 
 - **组合分解 + 多分支 Type-II 估计**：以 Heath-Brown 恒等式分解素数后，对不同卷积形态分别施用三套 Type-II 估计（§11 Main Type II、§12 Second Type II、§13 Zhang-style Type II）及三元除数函数估计（§14），全程回避对 $a$ 敏感的自守谱 Kuznetsov 通道，改用对剩余类天然一致的代数几何完备指数和。
-- **与本仓模块的衔接**：本仓 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean) 与 [`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean) 形式化了完备/不完全 Kloosterman 和及跨模色散核心；[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean) 覆盖因子区间拆分逻辑；[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md) 对照了自守谱通道（如 [`lichtman-2023-primes-ap-goldbach`](./lichtman-2023-primes-ap-goldbach.md)）与本文代数几何一致通道的根本权衡。
+- **与本仓模块的衔接**：本仓 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean) 与 [`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean) 形式化了完备/不完全 Kloosterman 和及跨模色散核心；[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean) 覆盖因子区间拆分逻辑；[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md) 对照了自守谱通道（如 [`lichtman-2023-primes-ap-goldbach`](./lichtman-2023-primes-ap-goldbach.md)）与本文代数几何一致通道的根本权衡。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

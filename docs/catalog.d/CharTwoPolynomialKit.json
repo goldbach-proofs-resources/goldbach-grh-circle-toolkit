@@ -1,0 +1,34 @@
+{
+  "id": "CharTwoPolynomialKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "The elementary characteristic-two algebra that the F_2[T] tasks re-prove file after file, under the upstream names: a product of powers x ^ 2 ^ j is x ^ (sum of 2 ^ j) and the sum of the first powers of two is 2 ^ s - 1, the Frobenius power of a finite sum is the sum of the Frobenius powers, the sign-vector sum over Fin s -> Bool is the product of the entries for a surjective index map and 0 otherwise, the Moebius sum over the square divisors of a polynomial vanishes when an irreducible square divides it and the Moebius function of F[X] is bounded by 1, the truncated sum sum C (d j) * X ^ j has coefficients d and degree below ts and is additive (coefficients of a finite sum), X divides J - C b exactly when J(0) = b (with the divisibility corollaries), and the facts about ZMod 2 (every element is 0 or 1, x + x = 0, a unit of F_2[X] is 1). Builds on MonicPolynomialParamKit.",
+  "path": "lean/GoldbachCircleToolkit/CharTwoPolynomialKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CharTwoPolynomial.prod_pow_two_pow",
+    "GoldbachCircleToolkit.CharTwoPolynomial.pow_two_pow_sum",
+    "GoldbachCircleToolkit.CharTwoPolynomial.sum_range_two_pow_eq",
+    "GoldbachCircleToolkit.CharTwoPolynomial.sum_eps_prod",
+    "GoldbachCircleToolkit.CharTwoPolynomial.sum_moebius_sq_dvd",
+    "GoldbachCircleToolkit.CharTwoPolynomial.abs_moebius_le_one",
+    "GoldbachCircleToolkit.CharTwoPolynomial.coeff_finset_sum",
+    "GoldbachCircleToolkit.CharTwoPolynomial.coeff_truncation",
+    "GoldbachCircleToolkit.CharTwoPolynomial.truncation_sub",
+    "GoldbachCircleToolkit.CharTwoPolynomial.not_X_dvd_C_mul_X_sub_C",
+    "GoldbachCircleToolkit.CharTwoPolynomial.not_X_dvd_X_sub_C",
+    "GoldbachCircleToolkit.CharTwoPolynomial.X_dvd_sub_C_iff",
+    "GoldbachCircleToolkit.CharTwoPolynomial.not_dvd_mul_of_not_dvd",
+    "GoldbachCircleToolkit.CharTwoPolynomial.zmod2_eq_zero_or_one",
+    "GoldbachCircleToolkit.CharTwoPolynomial.zmod2_add_self",
+    "GoldbachCircleToolkit.CharTwoPolynomial.isUnit_eq_one"
+  ],
+  "import": "GoldbachCircleToolkit.CharTwoPolynomialKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.MonicPolynomialParamKit"
+  ],
+  "references": [
+    "lean/Examples/CharTwoPolynomialKitDemo.lean",
+    "docs/attribution.d/CharTwoPolynomialKit.md"
+  ]
+}

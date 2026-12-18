@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave9",
+  "sources": {
+    "arxiv": "2026-12-13T18:30:00Z",
+    "github": "2026-12-13T18:30:00Z",
+    "openalex": "2026-12-13T18:30:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 9: 20 elite classic & frontier papers/tools (10 immortal analytic-NT/Goldbach classics + 9 high-impact 2016-2026 explicit/zero-density/exponential-sum/Goldbach/ERH papers + AxiomMath/erh-totally-real Lean 4.36.0 repository) audited by fresh dual parallel subagents with verify_batch_9a.py and verify_batch_9b.py."
+}

@@ -7,7 +7,7 @@
 - **作者与出处**：OpenAI，[`openai/math`](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) 家族 003a（Apache-2.0，锁定提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`；主预印本 `2026-09-30` `paper.pdf`，姊妹 $11/12$ 证明 `2026-10-05` `paper2.pdf`；Lean `v4.34.1`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（`HIGH_RISK_PREPRINT_OR_AI`，`unrefereed: true`；上游 `formalization.yaml` 标记 `review: status: unchecked`，Comparator 配置设 `enable_nanoda: false`；本次按约定免做纸笔重证与本地 Lean 编译）
 - **核心假设**：无条件（`unconditional`）；半平面边界 $\theta = 7/8$（姊妹篇 $\theta = 11/12$）显式给出（`constants_effective: true`）
-- **关联障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`ZetaZeroDensityKit`](../../../lean/GoldbachCircleToolkit/ZetaZeroDensityKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
+- **关联障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`ZetaZeroDensityKit`](../../../lean/GoldbachCircleToolkit/ZetaZeroDensityKit.lean)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md)
 
 ## 2. 核心问题与一页导读
 
@@ -37,7 +37,7 @@
 - **在圆法主弧中的作用**：在 Hardy–Littlewood 圆法与 Pintz 显式公式主弧框架下，只要在某个固定半平面 $\operatorname{Re}(s) > \theta$（$\theta < 1$，例如 $\theta = 7/8$）上排除全部 Dirichlet $L$-函数零点，即可在主弧高度 $P_0 \le X^{4/9-\varepsilon}$ 范围内直接清空广义例外零点集，这也是 [`perelli-pintz-2026-goldbach-squares`](./perelli-pintz-2026-goldbach-squares.md) 与 [`althoefer-chen-perelli-pintz-2026-goldbach-polynomials`](./althoefer-chen-perelli-pintz-2026-goldbach-polynomials.md) 调用本结果的精确接口。
 - **与本仓工具库衔接**：
   - 本仓 [`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean) 与 [`ZetaZeroDensityKit`](../../../lean/GoldbachCircleToolkit/ZetaZeroDensityKit.lean) 提供右半平面解析延拓与零点密度工具；
-  - 对需要无零半平面的下游 Lean 证明，工程上应优先通过 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md) 对接已完成 6 内核复验的 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)（$\operatorname{Re}(s) > 1/2$），同时保留本条目以准确溯源 2026 年秋末哥猜论文中对 `Re(s) > 7/8` 的外部引用链。
+  - 对需要无零半平面的下游 Lean 证明，工程上应优先通过 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md) 对接已完成 6 内核复验的 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)（$\operatorname{Re}(s) > 1/2$），同时保留本条目以准确溯源 2026 年秋末哥猜论文中对 `Re(s) > 7/8` 的外部引用链。
   - 注意即便将 $\theta = 7/8$ 加强到 GRH 的 $\theta = 1/2$，二元强哥德巴赫猜想仍受阻于 [`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B10-even-odd-character-covariance`](../../route_barriers_2026.json) 与 [`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json)。
 
 ## 5. 已知勘误、边界局限与排雷警示

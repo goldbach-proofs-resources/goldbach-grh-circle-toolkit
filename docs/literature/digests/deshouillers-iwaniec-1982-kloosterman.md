@@ -7,7 +7,7 @@
 - **作者与出处**：Jean-Marc Deshouillers, Henryk Iwaniec，*Inventiones Mathematicae* 70(2) (1982), 219–288（`DOI: 10.1007/bf01390728` · `Zbl 0502.10021` · `EuDML 142975`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（现代自守谱理论与 Kloosterman 和相消的 70 页里程碑圣经；**特别记录本仓 PR #519 的机器核查勘误**：印刷版 p. 257 的系数 1 零频界 $|S_{\mathfrak{a}\mathfrak{a}}(0, m_1 - m_2; c)| \le (m_1 - m_2, c)$ 已由本仓 [`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean) 正式证伪，并由 [`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean) 修正为 $\le 2^{\omega(\gcd(w, q/w))} (n, c_K)$）
 - **核心假设**：无条件（`unconditional`，含例外特征值 $\lambda_j < 1/4$ 处理；亦含 Selberg 特征值猜想条件分支），主定理常数**非有效**（`constants_effective: false`，但本仓 [`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean) 对式 `(5.1)` 给出显式常数 $6e\sqrt{\pi} + 8e\pi$）
-- **关联本仓障碍与模块**：[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json)、[`B05-pan-double-moebius-region-Q`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)、[`DICuspKloostermanKit`](../../../lean/GoldbachCircleToolkit/DICuspKloostermanKit.lean)、[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`DIProposition3Kit`](../../../lean/GoldbachCircleToolkit/DIProposition3Kit.lean)、[`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean)、[`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean)、[`KuznetsovBesselTransformsKit`](../../../lean/GoldbachCircleToolkit/KuznetsovBesselTransformsKit.lean)、[`KuznetsovHeckeAbstractKit`](../../../lean/GoldbachCircleToolkit/KuznetsovHeckeAbstractKit.lean)、[`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)
+- **关联本仓障碍与模块**：[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json)、[`B05-pan-double-moebius-region-Q`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)、[`DICuspKloostermanKit`](../../../lean/GoldbachCircleToolkit/DICuspKloostermanKit.lean)、[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`DIProposition3Kit`](../../../lean/GoldbachCircleToolkit/DIProposition3Kit.lean)、[`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean)、[`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean)、[`KuznetsovBesselTransformsKit`](../../../lean/GoldbachCircleToolkit/KuznetsovBesselTransformsKit.lean)、[`KuznetsovHeckeAbstractKit`](../../../lean/GoldbachCircleToolkit/KuznetsovHeckeAbstractKit.lean)、[`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -25,7 +25,7 @@ Weil 逐点界 $|S(m, n; c)| \le \tau(c)(m, n, c)^{1/2} c^{1/2}$ 对单个 Kloos
 
 ## 4. 核心证明思路与形式化切入点
 
-1. **本仓 9 模块形式化版图（详见 [`docs/BESSEL_KUZNETSOV_DI.md`](../../BESSEL_KUZNETSOV_DI.md)）**：
+1. **本仓 9 模块形式化版图（详见 [`docs/research/BESSEL_KUZNETSOV_DI.md`](../../research/BESSEL_KUZNETSOV_DI.md)）**：
    - **Bessel 与变换核层**：`BesselJ*` / `BesselK*` / [`KuznetsovBesselTransformsKit`](../../../lean/GoldbachCircleToolkit/KuznetsovBesselTransformsKit.lean)（完整形式化 `(1.21)–(1.23)` 变换、奇偶性与 `KuznetsovJDecayAllRKit` 谱衰减）；
    - **尖点 Kloosterman 与零频修正层**：[`DICuspKloostermanKit`](../../../lean/GoldbachCircleToolkit/DICuspKloostermanKit.lean)（`(2.14)–(2.16)` 允许剩余类、CRT 局部分解、`(1.26)` 证明）、[`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean)（修正后的零频界 $\le 2^{\omega(\gcd(w, q/w))} (n, c_K)$）与 [`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean)（p. 257 原印刷行机器证伪）；
    - **混合大筛与 Proposition 3 归约层**：[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)（eq. `(5.1)` 显式常数 `6e√π + 8eπ` 证明）与 [`DIProposition3Kit`](../../../lean/GoldbachCircleToolkit/DIProposition3Kit.lean) / [`KuznetsovHeckeAbstractKit`](../../../lean/GoldbachCircleToolkit/KuznetsovHeckeAbstractKit.lean) / [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)。
@@ -47,7 +47,7 @@ Weil 逐点界 $|S(m, n; c)| \le \tau(c)(m, n, c)^{1/2} c^{1/2}$ 对单个 Kloos
 ## 纸笔核查记录
 
 - **核查日期 / 审校者**：`2026-12-11` · Wave 5A 经典支柱审计（`DOI: 10.1007/bf01390728` · `Zbl 0502.10021` · `EuDML 142975` + 本地审阅 `DIZeroFrequencyPrintRefuteKit.lean` / `DIZeroFrequencyKit.lean` / `DICuspKloostermanKit.lean` / `BESSEL_KUZNETSOV_DI.md` + [`verify_batch_5a.py`](../checks/verify_batch_5a.py) §9 独立复算）
-- **核查范围声明**：已核验官方书目标识符（DOI / Zbl / EuDML）、直接审阅本仓 `DIZeroFrequencyPrintRefuteKit.lean`、`DIZeroFrequencyKit.lean`、`DICuspKloostermanKit.lean` 与 `docs/BESSEL_KUZNETSOV_DI.md` 源码，并在 Python stdlib 中严格按照 `deltaAdmissible` 三条同余定义独立重建反例见证并复算精确复和与显式常数；**未**下载或 OCR 70 页印刷原 PDF 逐定理重审 Theorems 1–12，亦未本地重新编译 Lean 工程。
+- **核查范围声明**：已核验官方书目标识符（DOI / Zbl / EuDML）、直接审阅本仓 `DIZeroFrequencyPrintRefuteKit.lean`、`DIZeroFrequencyKit.lean`、`DICuspKloostermanKit.lean` 与 `docs/research/BESSEL_KUZNETSOV_DI.md` 源码，并在 Python stdlib 中严格按照 `deltaAdmissible` 三条同余定义独立重建反例见证并复算精确复和与显式常数；**未**下载或 OCR 70 页印刷原 PDF 逐定理重审 Theorems 1–12，亦未本地重新编译 Lean 工程。
 - **8 项必检结论**：
   - `quantifiers_uniformity`: `PASS` — 尖点宽度、双陪集模长 $c_K = \gamma q / (w, q/w)$ 与谱参数量词体系严谨；
   - `log_and_boundary_terms`: `PASS` — Bessel 变换核端点与谱截断清晰；
@@ -67,5 +67,5 @@ Weil 逐点界 $|S(m, n; c)| \le \tau(c)(m, n, c)^{1/2} c^{1/2}$ 对单个 Kloos
 
 - EuDML / GDZ 开放获取全文：`https://eudml.org/doc/142975`
 - 官方 DOI：`https://doi.org/10.1007/bf01390728` · zbMATH：`https://zbmath.org/0502.10021`
-- 本仓勘误证伪、修正定理与形式化路线图：[`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean)、[`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)。
+- 本仓勘误证伪、修正定理与形式化路线图：[`DIZeroFrequencyPrintRefuteKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyPrintRefuteKit.lean)、[`DIZeroFrequencyKit`](../../../lean/GoldbachCircleToolkit/DIZeroFrequencyKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)。
 - 版权提示：本仓仅提供严格非营利公益学术摘要、机器验证勘误记录与官方书目指针，绝不镜像原 PDF。

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "riemann-1859-primzahlen",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse",
+  "title_alt": [
+    "论小于给定数值的素数个数（黎曼 1859 奠基论文：解析延拓、函数方程、显式公式与黎曼猜想）",
+    "On the Number of Prime Numbers Less Than a Given Quantity"
+  ],
+  "authors": [
+    "Bernhard Riemann"
+  ],
+  "year": 1859,
+  "language": "de",
+  "venue": "Monatsberichte der Königlichen Preußischen Akademie der Wissenschaften zu Berlin (Nov. 1859), 671-680",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaCriticalLineHadamardKit",
+      "ZetaGlobalZerosGrowthKit",
+      "ZetaHadamardClosureKit",
+      "MontgomeryExplicitFormulaKit"
+    ]
+  },
+  "one_line_takeaway": "解析数论的诞生宣言：首次对黎曼 ζ 函数作全平面亚纯解析延拓、证明完备函数方程 xi(s) = xi(1-s)、提出联系素数幂计数 J(x) 与非平凡零点的显式公式并写下黎曼猜想（RH）。",
+  "key_results": [
+    "Analytic continuation of zeta(s) to C \\ {1} via Hankel contour integral and theta-function Mellin transform, establishing the functional equation xi(s) = xi(1-s) for xi(s) = (1/2) s(s-1) pi^{-s/2} Gamma(s/2) zeta(s).",
+    "Formulation of Riemann's explicit formula for the weighted prime-power counting function J(x) = sum_{k>=1} (1/k) pi(x^{1/k}) as J(x) = Li(x) - sum_rho Li(x^rho) - log 2 + int_x^infty dt / (t(t^2-1) log t) (rigorously proved later by von Mangoldt 1895).",
+    "Statement of the Riemann Hypothesis (that all nontrivial zeros of xi(1/2 + it) are real, i.e. Re(rho) = 1/2) alongside the zero-counting asymptotic N(T) ~ (T/(2 pi)) log(T/(2 pi e)) and Hadamard-type product heuristic for xi(s)."
+  ],
+  "digest_path": "docs/literature/digests/riemann-1859-primzahlen.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (public-domain CMI/Wilkins transcription metadata + Titchmarsh/Edwards cross-check + verify_batch_9a.py numerical xi(s)=xi(1-s) & J(x) vs li(x) checks)",
+    "summary": "解析数论无可争议的奠基之作，其解析延拓与函数方程在 1859 原文中已基本严谨，而 Hadamard 乘积、零点计数 N(T) 与显式公式的条件收敛性在 1859 原文中属启发式步骤，分别由 Hadamard (1893) 与 von Mangoldt (1895, 1905) 完成严格证明；RH 至今未在主流同行评审下定论。",
+    "caveats": [
+      "1859 原文的严格性边界：Riemann 对 xi(s) 整函数乘积展开、零点密度 N(T) 以及显式公式中级数 sum_rho Li(x^rho) 的条件收敛顺序均给出了纲领性推导而非完全严格证明，这些关键环节分别由 Hadamard (1893) 和 von Mangoldt (1895, 1905) 补全严格化。",
+      "黎曼猜想（RH）在本文中仅作为猜想提出（「Es ist sehr wahrscheinlich, dass alle Wurzeln reell sind」），且显式公式主项 Li(x) 为主值对数积分 li(x)（在 t=1 处取柯西主值），数值复算时切勿与以 2 为下限的 int_2^x dt/log t 混淆（两者相差 li(2) ~ 1.04516378）。",
+      "J(x) 在素数幂跳点处采用半值归一化 J*(x) = (1/2)(J(x+0)+J(x-0))，且复原 pi(x) 需经 Möbius 反演 pi(x) = sum_{k>=1} (mu(k)/k) J(x^{1/k})。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "public_domain",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf",
+        "notes": "Clay Mathematics Institute 托管的 David R. Wilkins 英译公版 PDF（基于 1859 柏林科学院公报原文）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/",
+        "notes": "Trinity College Dublin (David R. Wilkins) 维护的 1859 德文排版转录与英译公版档案页。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.claymath.org/millennium-problems/riemann-hypothesis/",
+        "notes": "Clay Mathematics Institute 黎曼猜想专题页（附 1859 原始手稿与历史评注链接）。"
+      }
+    ],
+    "copyright_note": "1859 年公版历史文献（Bernhard Riemann, 1826-1866）；本仓仅收录独立撰写的数学摘要、核查单与官方公版链接，不镜像原始扫描件或译文 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1859-published",
+    "versions": [
+      {
+        "version": "1859-published",
+        "date": "1859-11",
+        "note": "Monatsberichte der Königlichen Preußischen Akademie der Wissenschaften zu Berlin, Nov. 1859, pp. 671-680"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

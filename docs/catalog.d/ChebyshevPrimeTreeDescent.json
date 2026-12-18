@@ -1,0 +1,24 @@
+{
+  "id": "ChebyshevPrimeTreeDescent",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Divisor-lattice and prime-power tree descent for powerful Chebyshev middle terms at arbitrary odd indices, with away-from-prime and completely powerful factorizations; built on the shared ChebyshevPolyPrimeLawKit core.",
+  "path": "lean/GoldbachCircleToolkit/ChebyshevPrimeTreeDescent.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_divisor_away",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_seed_single_prime_dvd_index",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_coprime_divisor_both_powerful",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_coprime_seed_powerful",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.chebT_divisor_two_pow_dvd_iff",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_even_seed_four_dvd_all_divisors",
+    "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent.powerful_chebT_prime_power_tower"
+  ],
+  "references": [
+    "lean/Examples/ChebyshevPrimeTreeDescentDemo.lean",
+    "docs/attribution.d/ChebyshevPrimeTreeDescent.md"
+  ],
+  "import": "GoldbachCircleToolkit.ChebyshevPrimeTreeDescent",
+  "imports": [
+    "GoldbachCircleToolkit.ChebyshevPolyPrimeLawKit"
+  ]
+}

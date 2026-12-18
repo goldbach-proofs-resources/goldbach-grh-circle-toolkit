@@ -180,6 +180,29 @@ class MainCliTest(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.run_cli(root, "--kind", "nope")
 
+    def test_filters_by_optional_family_and_layer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root)
+            write(
+                root,
+                "docs/catalog.d/Bessel.json",
+                entry(
+                    id="Bessel",
+                    kind="lean",
+                    stage="alpha",
+                    summary="bessel shard",
+                    family="Bessel",
+                    layer="L1_GENERAL_MATHLIB",
+                ),
+            )
+            self.assertEqual([row["id"] for row in self.run_cli(root, "--family", "Bessel")], ["Bessel"])
+            self.assertEqual(
+                [row["id"] for row in self.run_cli(root, "--layer", "L1_GENERAL_MATHLIB")],
+                ["Bessel"],
+            )
+            self.assertEqual(self.run_cli(root, "--family", "Zeta"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

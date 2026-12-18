@@ -7,7 +7,7 @@
 - **作者与出处**：COH2357，[`COH2357/goldbach-094-cert`](https://github.com/COH2357/goldbach-094-cert)（上游讨论 [`#7183`](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7183)，锁定提交 `3c17521b165798b495b47bba7ff8b19382e1c415`，2026-12-02）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（关于 Büthe `0.94` 墙在 $[10^{10}, 10^{19}]$ 上 Lean 内核可行性的重要工程实测与 MVA 档案；属未评审研究笔记，GitHub 元数据许可为 `NOASSERTION`、正文 `LICENSE.md` 声明原创部分 CC BY 4.0，零第三方 PDF 分发）
 - **核心假设**：有限高度 RH 计算验证（`finite-rh`）与无条件内核基准（`unconditional`）
-- **关联本仓模块与文献**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`MERTENS_PEER_LEARNING`](../../MERTENS_PEER_LEARNING.md)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md) · 配套文献 [`buthe-2018-analytic-psi-explicit`](./buthe-2018-analytic-psi-explicit.md) 与 [`buthe-table1-audit-2026`](./buthe-table1-audit-2026.md)
+- **关联本仓模块与文献**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`MERTENS_PEER_LEARNING`](../../research/MERTENS_PEER_LEARNING.md)、[`COMMUNITY_TOOLS_CATALOG`](../../tooling/COMMUNITY_TOOLS_CATALOG.md) · 配套文献 [`buthe-2018-analytic-psi-explicit`](./buthe-2018-analytic-psi-explicit.md) 与 [`buthe-table1-audit-2026`](./buthe-table1-audit-2026.md)
 
 ## 2. 核心问题与一页导读
 

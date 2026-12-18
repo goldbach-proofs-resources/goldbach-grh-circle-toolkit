@@ -10,6 +10,48 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_SHARD_STR_FIELDS = ("id", "kind", "stage", "summary", "path")
 
+# The allowed `stage` values. Lean kits and mathematical documents use a topic; CLIs and
+# workflow documents use the step of an agent's work they serve. `tests/test_catalog_stages.py`
+# rejects any other value, and `build_catalog_index.py` maps each one to its index category.
+STAGES: dict[str, str] = {
+    # topics
+    "major-arcs": "major arcs, Dirichlet characters and L-functions, explicit formulas",
+    "zeta": "zeta zeros, pair correlation, contour integrals",
+    "harmonic": "minor arcs, exponential sums, Fourier and harmonic analysis",
+    "sieve-linnik": "sieves, Buchstab switching, prime counting, Linnik-type arguments",
+    "residue": "residue classes, congruences, fibres",
+    "polynomial": "polynomial energy, moments, polynomial identities",
+    "combinatorics": "finite and additive combinatorics, graphs, coverings",
+    "algebra": "elementary and multiplicative number theory: divisor sums, factorisation, perfect numbers",
+    "explicit-bounds": "explicit numerical bounds and certificates",
+    # steps of the work
+    "orient": "entry points and overviews: read first",
+    "discover": "search and triage: lemmas, tasks, literature, related results",
+    "prove": "generators of proof text",
+    "assemble": "packaging a delivery: inlining, minifying, pruning",
+    "verify": "checks and audits before submitting or merging",
+    "iterate": "conventions and collaboration for the repair loop",
+    # documents
+    "literature": "literature digests and surveys",
+    "research-audit": "audits of results in other repositories",
+}
+
+# Spellings that were in use, and the allowed value each one became.
+STAGE_ALIASES: dict[str, str] = {
+    "major-arc": "major-arcs",
+    "minor-arc": "harmonic",
+    "sieve": "sieve-linnik",
+    "polynomial-energy": "polynomial",
+    "research-survey": "literature",
+    "cross-conjecture-audit": "research-audit",
+}
+
+
+def canonical_stage(stage: str) -> str:
+    """The allowed value for `stage`, resolving a retired alias; unknown values are returned as is."""
+    key = stage.strip().lower().replace(" ", "-")
+    return STAGE_ALIASES.get(key, key)
+
 
 def load_valid_shard(shard_path: Path) -> dict | None:
     """Parse and minimally validate one docs/catalog.d/*.json shard.
@@ -79,21 +121,25 @@ def main(argv: list[str] | None = None) -> None:
     for field in ("kind", "stage"):
         parser.add_argument("--" + field, help=f"exact catalog {field}")
     parser.add_argument("--id", help="exact, case-sensitive catalog id")
+    parser.add_argument("--family", help="exact, case-sensitive optional catalog family")
+    parser.add_argument("--layer", help="exact, case-sensitive optional catalog layer")
     parser.add_argument("--query", default="", help="case-insensitive substring across record fields")
     args = parser.parse_args(argv)
     try:
         entries = load_merged_entries(args.root.resolve())
     except (OSError, ValueError) as exc:
         parser.error(f"cannot load tool catalog: {exc}")
+    if args.stage is not None:
+        args.stage = canonical_stage(args.stage)
     for field in ("kind", "stage"):
         value = getattr(args, field)
         choices = sorted({row[field] for row in entries})
         if value is not None and value not in choices:
             parser.error(f"argument --{field}: invalid choice: {value!r} (choose from {', '.join(choices)})")
-    filters = {"kind": args.kind, "stage": args.stage, "id": args.id}
+    filters = {"kind": args.kind, "stage": args.stage, "id": args.id, "family": args.family, "layer": args.layer}
     matches = [
         row for row in entries
-        if all(value is None or row[field] == value for field, value in filters.items())
+        if all(value is None or row.get(field) == value for field, value in filters.items())
         and args.query.casefold() in json.dumps(row, ensure_ascii=False).casefold()
     ]
     print(json.dumps(matches, indent=2))

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "fgkmt-2018-long-gaps-primes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Long gaps between primes",
+  "title_alt": [
+    "素数间的长间隙（解决 Erdős 10,000 美元悬赏问题）"
+  ],
+  "authors": [
+    "Kevin Ford",
+    "Ben Green",
+    "Sergei Konyagin",
+    "James Maynard",
+    "Terence Tao"
+  ],
+  "year": 2018,
+  "language": "en",
+  "venue": "Journal of the American Mathematical Society 31 (2018), no. 1, 65-105 (arXiv:1412.5029)",
+  "identifiers": {
+    "doi": "10.1090/jams/876",
+    "arxiv_base": "1412.5029",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2964307401",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "weighted-sieve",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B03-gpy-symmetric-truncation"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "SmoothMoebiusKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "融合 Maynard-Tao 多维筛与 Rödl 啃食法超图覆盖定理，将 Rankin (1938) 保持 76 年的素数最大间隙下界整整提升一个 log_3 X 因子，一举解决 Erdős 10,000 美元悬赏问题。",
+  "key_results": [
+    "Proves unconditionally for sufficiently large X that max_{p_{n+1} <= X} (p_{n+1} - p_n) >> (log X * log_2 X * log_4 X) / log_3 X, saving a full factor of log_3 X over Rankin (1938) and resolving Erdos's $10,000 prize problem.",
+    "Combines the Maynard-Tao multidimensional sieve (for primes in smooth-modulus arithmetic progressions) with a generalization of the Pippenger-Spencer hypergraph covering theorem proved via the Rodl nibble method.",
+    "Yields corresponding lower bounds for the Jacobsthal function and (in v3 / JAMS) a corollary on the least prime in an arithmetic progression, serving as direct ancestor to 2026 large-gap density and Jacobsthal breakthroughs."
+  ],
+  "digest_path": "docs/literature/digests/fgkmt-2018-long-gaps-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + DOI 10.1090/jams/876 / arXiv:1412.5029v3 / OpenAlex W2964307401 + verify_batch_10b.py §4)",
+    "summary": "已核对 JAMS 2018 与 arXiv:1412.5029v3 元数据及主定理，并在 verify_batch_10b.py §4 验证了相对 Rankin (1938) 精确省下 log_3 X 因子的对数尺度比值以及 10^5 内精确最大素数间隙（p=31397 后间隙 72）；须注意隐含常数非有效且依赖光滑数/超图覆盖极高渐近门槛。",
+    "caveats": [
+      "非有效极高门槛常数：证明同时调用 Bombieri-Vinogradov / Matomäki 素数分布界与 Rödl 啃食概率超图覆盖，隐含常数与起始位置 X_0 极度庞大且非有效（实际数值中 log_4 X 在天文尺度前甚至小于 2）。",
+      "极值间隙与正密度间隙的区分：本文给出极值最大间隙 G(X) 的下界，而非正下密度素数指标的间隙比例；后者由 2026 年前沿条目 openai-2026-large-prime-gaps-density 进一步推进。",
+      "与二元哥猜的距离：本文核心机制是通过剩余类覆盖制造长连续合数区间（负向素数缺口），与二元哥猜所需的正向对称素数对表示结构相反。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1412.5029",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:1412.5029v3）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1412.5029.pdf",
+        "notes": "arXiv 官方开放 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/jams/876",
+        "notes": "Journal of the American Mathematical Society 31 (2018), no. 1, 65-105 官方 DOI 页面。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 J. Amer. Math. Soc. 31 (2018), 65-105）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "JAMS-2018-arXiv:1412.5029v3",
+    "versions": [
+      {
+        "version": "arXiv:1412.5029v1",
+        "date": "2014-12-16",
+        "note": "Initial arXiv posting"
+      },
+      {
+        "version": "arXiv:1412.5029v3",
+        "date": "2016-07-14",
+        "note": "Revised preprint adding least-prime-in-AP corollary and generalized Cor. 4"
+      },
+      {
+        "version": "JAMS-2018",
+        "date": "2018-01",
+        "note": "Published in J. Amer. Math. Soc. 31 (2018), no. 1, 65-105 (online 2017)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "DirectedGramDeletionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Control signed complex Gram sums after row-dependent directed deletions. Choose the smaller of an edge-count loss and a degree-weighted endpoint loss in each row.",
+  "path": "lean/GoldbachCircleToolkit/DirectedGramDeletionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DirectedGramDeletion.energy",
+    "GoldbachCircleToolkit.DirectedGramDeletion.endpointEnergy",
+    "GoldbachCircleToolkit.DirectedGramDeletion.cost",
+    "GoldbachCircleToolkit.DirectedGramDeletion.retained",
+    "GoldbachCircleToolkit.DirectedGramDeletion.deleted_le_cost",
+    "GoldbachCircleToolkit.DirectedGramDeletion.endpointEnergy_eq",
+    "GoldbachCircleToolkit.DirectedGramDeletion.cost_le_degree",
+    "GoldbachCircleToolkit.DirectedGramDeletion.row_sq_le",
+    "GoldbachCircleToolkit.DirectedGramDeletion.pairing_sq_le"
+  ],
+  "import": "GoldbachCircleToolkit.DirectedGramDeletionKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/DirectedGramDeletionKitDemo.lean",
+    "docs/attribution.d/DirectedGramDeletionKit.md"
+  ]
+}

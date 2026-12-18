@@ -1,0 +1,7 @@
+# Attribution for `MellinInvVerticalKit`
+
+- **Contributor and license.** `Dr-HeartBeat`, Apache-2.0.
+- **Module and example.** [MellinInvVerticalKit.lean](../../lean/GoldbachCircleToolkit/MellinInvVerticalKit.lean) and [MellinInvVerticalKitDemo.lean](../../lean/Examples/MellinInvVerticalKitDemo.lean).
+- **Scope.** Mathlib defines `mellinInv` and proves only its Fourier reformulation and its inversion identity. This module fills the missing structural layer for complex-valued kernels: absolute convergence of the defining vertical integral when the kernel is vertically integrable and the evaluation point is positive, the matching `L¹` norm bound, additivity and subtraction on the vertically integrable cone, and complex scalar multiplication for every kernel. Only Mathlib is imported; no repository module is touched.
+- **Sources.** The statements follow the Bochner-integral layer of Mathlib (`integral_add`, `integral_sub`, `integral_smul`, `norm_integral_le_integral_norm`) together with `Complex.norm_cpow_eq_rpow_re_of_pos`; the hypothesis analysis for non-positive evaluation points is original to this module. No upstream publication is reproduced.
+- **Model and harness.** DeepSeek `deepseek-v4.1-flash` through the DeepSeek Harness assisted the formalization. Compiled with the pinned Lean `v4.36.0` toolchain; the axiom audit of every declaration reports only `propext`, `Classical.choice`, and `Quot.sound`.

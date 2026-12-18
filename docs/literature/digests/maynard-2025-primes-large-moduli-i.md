@@ -7,7 +7,7 @@
 - **作者与出处**：James Maynard，*Memoirs of the American Mathematical Society* **306**(1542) (2025)（`DOI: 10.1090/memo/1542` · `arXiv:2006.06572`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（突破 Bombieri–Vinogradov $x^{1/2}$ 障碍的现代三部曲首篇，正式刊于 *Memoirs AMS* 2025；Python 独立验证有理分布水平阶梯 $1/2 < 11/21 < 4/7 < 3/5$ 与 `B13` 边界；面向二元哥猜须严守固定剩余类 `B13` 屏障、因子条件与非有效常数）
 - **核心假设**：无条件（`unconditional`）；常数与起始阈值**非有效**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)、[`KuznetsovHeckeAbstractKit`](../../../lean/GoldbachCircleToolkit/KuznetsovHeckeAbstractKit.lean)
+- **关联本仓障碍与模块**：[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`WeilDispersionKit`](../../../lean/GoldbachCircleToolkit/WeilDispersionKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)、[`KuznetsovHeckeAbstractKit`](../../../lean/GoldbachCircleToolkit/KuznetsovHeckeAbstractKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -17,7 +17,7 @@ Bombieri–Vinogradov 定理给出了素数在等差数列中模数直至 $Q = x
 
 1. **固定剩余类超 $1/2$ 等分布主定理（至 $x^{11/21 - \varepsilon}$）**：对固定非零整数 $a$ 与 $q \sim Q = x^{1/2+\delta} \le x^{11/21 - \varepsilon}$，只要 $q$ 含落于指定区间的因子，素数在 $a \pmod q$ 中的误差在 $q$ 上平均满足任意对数幂节省 $O_A(x(\log x)^{-A})$。
 2. **几乎所有模的渐近推论（$O(\delta Q)$ 例外模）**：由此直接推得对 $Q = x^{1/2+\delta} \le x^{11/21 - \varepsilon}$，除至多 $O(\delta Q)$ 个例外模外，$\pi(x; q, a) = (1 + o(1)) \frac{\pi(x)}{\varphi(q)}$ 成立（不再需要像张益唐/Polymath8a 那样把模数限制为光滑数）。
-3. **色散—放大—谱/代数几何双通道工具链**：将 BFI Linnik 色散法与新式**放大法（amplification）**及张益唐/Polymath 组合拆分融合，在最终非对角指数和上按变量尺度分流调用 Deshouillers–Iwaniec（Kuznetsov 迹公式，对应 [`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)）与 Weil–Deligne 代数几何界。
+3. **色散—放大—谱/代数几何双通道工具链**：将 BFI Linnik 色散法与新式**放大法（amplification）**及张益唐/Polymath 组合拆分融合，在最终非对角指数和上按变量尺度分流调用 Deshouillers–Iwaniec（Kuznetsov 迹公式，对应 [`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)）与 Weil–Deligne 代数几何界。
 
 ## 4. 核心证明思路与形式化切入点
 

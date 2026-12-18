@@ -4,7 +4,7 @@
 
 1. **四层架构 × 六大领域分类引导（`L0–L3 × 6 Domains`）**：
    - 将仓库全部形式化模块划分为 `L0_HYGIENE_GUARD`（退化值与守卫）、`L1_GENERAL_MATHLIB`（**零哥猜耦合、全 Lean 4 社区通用的分析/谱论/凸优化/组合引理**）、`L2_NUMBER_THEORY_CIRCLE_SIEVE`（解析数论、圆法与筛法）与 `L3_CONDITIONAL_GRH_FRONTIER`（GRH 条件显式界）；
-   - 严格遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定：定量指标、声明计数与 `0–100` 价值分仅写入机器可读索引 [`knowledge_distillation_index.json`](../knowledge_distillation_index.json)（仓库内提交的基线默认不传 `--upstream`，确保仅凭本仓即可确定性复现），而人类与 Agent 导航页 [`TOOLKIT_TAXONOMY_AND_DISTILLATION.md`](../TOOLKIT_TAXONOMY_AND_DISTILLATION.md) 保持无硬编码计数的选型引导表，彻底避免并发 PR 数字漂移。
+   - 严格遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定：定量指标、声明计数与 `0–100` 价值分仅写入机器可读索引 [`knowledge_distillation_index.json`](../knowledge_distillation_index.json)（仓库内提交的基线默认不传 `--upstream`，确保仅凭本仓即可确定性复现），而人类与 Agent 导航页 [`TOOLKIT_TAXONOMY_AND_DISTILLATION.md`](TOOLKIT_TAXONOMY_AND_DISTILLATION.md) 保持无硬编码计数的选型引导表，彻底避免并发 PR 数字漂移。
 
 2. **内部探索记录二次蒸馏与信噪比分级**：
    - 自动扫描 `docs/attempts/*.md` 与 `research_handoff/reports/*.md` 及其配套子目录中的 `.lean` / `.py` 复现文件；
@@ -37,7 +37,7 @@
 python scripts/distill_knowledge.py distill \
   --root . \
   --json-out docs/knowledge_distillation_index.json \
-  --md-out docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md
+  --md-out docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md
 
 # 2. 离线挖掘上游非切题模块跨 >= 4 个不同文件重复手证的纯 Mathlib 引理簇
 python scripts/distill_knowledge.py mine-upstream \

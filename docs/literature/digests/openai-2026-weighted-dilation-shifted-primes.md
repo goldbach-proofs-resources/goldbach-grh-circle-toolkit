@@ -7,13 +7,13 @@
 - **作者与出处**：OpenAI，[`openai/math`](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) 家族 011（Apache-2.0，锁定提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`；主预印本 `2026-09-24` + 两篇姊妹预印本 `2026-09-24` / `2026-09-17`；**无 Lean Comparator 形式化**）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（`HIGH_RISK_PREPRINT_OR_AI`，`unrefereed: true`，`text_provenance: metadata_and_secondary_verified`；**最高风险警示**：本条目为 Batch 8A 唯一没有 Lean 形式化与 Comparator 校验的家族，仅核对了 `CONTENTS.md` 摘要与 `README` 元数据）
 - **核心假设**：无条件（`unconditional`）；全部渐近常数**非显式**（`constants_effective: false`）
-- **关联障碍与模块**：[`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)、[`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`LiouvillePrimeMultiplierKit`](../../../lean/GoldbachCircleToolkit/LiouvillePrimeMultiplierKit.lean)、[`TotientReciprocalSumKit`](../../../lean/GoldbachCircleToolkit/TotientReciprocalSumKit.lean)、[`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)
+- **关联障碍与模块**：[`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)、[`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`LiouvillePrimeMultiplierKit`](../../../lean/GoldbachCircleToolkit/LiouvillePrimeMultiplierKit.lean)、[`TotientReciprocalSumKit`](../../../lean/GoldbachCircleToolkit/TotientReciprocalSumKit.lean)、[`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)
 
 ## 2. 核心问题与一页导读
 
 移位素数 $p - 1$ 的素因子统计——包括光滑移位素数（$P^+(p-1) \le x^\delta$）、欧拉函数 $\varphi$ 的最大原像纤维、有序归一化对数素因子的 Poisson–Dirichlet 极限定律，以及 $p - 1$ 素因子个数的奇偶性（$\mu(p-1) = 1$）——长期处于算术级数分布水平与筛法奇偶障碍的交汇地带。OpenAI Math Release 家族 011 将三篇围绕 $p - 1$ 乘性结构的预印本归并为一族，以**加权伸缩图（weighted dilation graphs）**为核心机制，宣称一举解决 Erdős 欧拉函数大纤维猜想、Ford–Konyagin–Luca 猜想及 $\mu(p-1) = 1$ 无穷多素数问题。
 
-对本仓哥德巴赫路线地图而言，本家族直接对应 [`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 中重点剖析的加权伸缩图破奇偶框架与候选靶点 [`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json) / [`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)。但**务必高度警惕**：与同批其余 7 个 OpenAI 条目不同，家族 011 在锁定提交 `0a7d702ba75d` 中**尚无任何 Lean 4 形式化或 Comparator 校验**，目前纯粹是未经审稿的 AI 预印本，必须以最高审慎级别使用。
+对本仓哥德巴赫路线地图而言，本家族直接对应 [`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 中重点剖析的加权伸缩图破奇偶框架与候选靶点 [`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json) / [`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)。但**务必高度警惕**：与同批其余 7 个 OpenAI 条目不同，家族 011 在锁定提交 `0a7d702ba75d` 中**尚无任何 Lean 4 形式化或 Comparator 校验**，目前纯粹是未经审稿的 AI 预印本，必须以最高审慎级别使用。
 
 ## 3. 核心定理、边界与定量结果
 
@@ -32,7 +32,7 @@
 
 - **加权伸缩图与本仓破奇偶靶点**：本家族标题直接点明 `weighted-dilation-graph` 机制，与 [`openai-2026-ordinary-two-point-chowla-elliott`](./openai-2026-ordinary-two-point-chowla-elliott.md)（家族 007）及 [`lichtman-2026-binary-chowla`](./lichtman-2026-binary-chowla.md) 处于同一 2026 破奇偶方法脉络。其中「无穷多素数使 $\mu(p-1) = 1$」直观展示了在**固定移位 $p - 1$** 场景下如何借助小素因子伸缩自由度突破奇偶盲区。
 - **与本仓模块衔接**：
-  - 路线与障碍对照：[`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 及 [`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json)；
+  - 路线与障碍对照：[`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 及 [`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P01-lemma-M-liouville-prime-multipliers`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json)；
   - 初等代数与算术工具对照：[`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`LiouvillePrimeMultiplierKit`](../../../lean/GoldbachCircleToolkit/LiouvillePrimeMultiplierKit.lean)、[`TotientReciprocalSumKit`](../../../lean/GoldbachCircleToolkit/TotientReciprocalSumKit.lean)（欧拉函数倒数和基础设施）与 [`SmoothMoebiusKit`](../../../lean/GoldbachCircleToolkit/SmoothMoebiusKit.lean)（光滑数与 Möbius 工具）。
 - **面向哥猜 $N - p$ 的精确鸿沟**：三篇预印本均围绕固定前驱 $p - 1$（固定平移 $-1$）；一旦替换为给定偶数 $N$ 下的 $N - p$ 并要求同时控制双素数 $N = p + q$，共享余因子同余升级为模 $N$ 方程，且素数集合缺乏小块素因子退化问题（本仓 `B06`/`C01`/`P04`）仍未解决。
 

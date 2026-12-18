@@ -7,7 +7,7 @@
 - **作者与出处**：Jared Duker Lichtman（附录与 Sary Drappeau 合写），`arXiv:2309.08522v1`（2023-08-30，预印本）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（大模数等差数列素数分布与二元哥猜上界的突破性预印本；核查精确区分了小剩余类 $66/107$ 与增长剩余类 $153/256$ 两档分布水平，并标注其为未评审 v1、非有效常数且属上界筛法未破奇偶屏障）
 - **核心假设**：$66/107$、$153/256$ 及定理 1.1–1.2 均无条件成立（`unconditional`，使用 Kim–Sarnak 界 $\theta \le 7/32$）；$5/8$ 扩展条件依赖于 Selberg 特征值猜想 / Ramanujan–Petersson 猜想 $\theta = 0$（`conditional-other`）；常数非有效（`constants_effective: false`）
-- **关联障碍与模块**：障碍 `B13-kloosterman-fractions-and-level-gt-half`、`B04-eh-parity-shrink`；模块 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean)、[`TwinBound`](../../../lean/GoldbachCircleToolkit/TwinBound.lean)、[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)
+- **关联障碍与模块**：障碍 `B13-kloosterman-fractions-and-level-gt-half`、`B04-eh-parity-shrink`；模块 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean)、[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean)、[`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean)、[`TwinBound`](../../../lean/GoldbachCircleToolkit/TwinBound.lean)、[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -29,7 +29,7 @@
 ## 4. 关键方法机制与本仓工具库衔接
 
 - **五线性 Kloosterman 形式与谱大筛优化（Theorem 1.8 & §§8–10）**：在色散法后得到形如 $\sum b_{n,r,s}\sum g(c,d,n,r,s)\,e(an\overline{rd}/(sc))$ 的五线性 Kloosterman 分数和，经由优化例外特征值对 Hecke 系数因子分解（§9.3）与对 $|a|$ 的精细追踪（式 1.9 中 $(an'')^\theta$ 仅挂在主项），同时改进了 Drappeau–Pratt–Radziwiłł 与 Assing–Blomer–Li 的谱大筛界，并与作者 2022/2025 改良线性筛结合导入双素数问题。
-- **与本仓模块的衔接**：本仓 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean) 形式化了素模离散双线性色散突破 $X^{1/2}$ 至 $X^{4/7}$ 的初等核，[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean) 与 [`BESSEL_KUZNETSOV_DI`](../../BESSEL_KUZNETSOV_DI.md) 梳理了 DI 混合大筛与 Kuznetsov 通道，[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean) 与 [`TwinBound`](../../../lean/GoldbachCircleToolkit/TwinBound.lean) 对应上界筛法与因子分解接口；另见 `ATTRIBUTION.md` 第 8 条（$C_1 = 6.7814$）。
+- **与本仓模块的衔接**：本仓 [`KloostermanDispersionKit`](../../../lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean) 形式化了素模离散双线性色散突破 $X^{1/2}$ 至 $X^{4/7}$ 的初等核，[`DIHybridLargeSieveKit`](../../../lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean) 与 [`BESSEL_KUZNETSOV_DI`](../../research/BESSEL_KUZNETSOV_DI.md) 梳理了 DI 混合大筛与 Kuznetsov 通道，[`DWellFactorizationKit`](../../../lean/GoldbachCircleToolkit/DWellFactorizationKit.lean)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean) 与 [`TwinBound`](../../../lean/GoldbachCircleToolkit/TwinBound.lean) 对应上界筛法与因子分解接口；另见 `ATTRIBUTION.md` 第 8 条（$C_1 = 6.7814$）。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

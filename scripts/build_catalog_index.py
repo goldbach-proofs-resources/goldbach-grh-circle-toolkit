@@ -132,6 +132,7 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "additive-combinatorics": "polynomial_combinatorics_finite",
     "residue": "polynomial_combinatorics_finite",
     "finite": "polynomial_combinatorics_finite",
+    "algebra": "polynomial_combinatorics_finite",
     # Category 6: Explicit Bounds, Certificates & Junk-Value Guards
     "explicit-bounds": "explicit_bounds_certs_guards",
     "certificates": "explicit_bounds_certs_guards",
@@ -152,6 +153,8 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "dead-ends": "literature_dead_ends",
     "attempts": "literature_dead_ends",
     "barriers": "literature_dead_ends",
+    "research-audit": "literature_dead_ends",
+    "cross-conjecture-audit": "literature_dead_ends",
 }
 
 ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
@@ -761,7 +764,7 @@ def render_catalog_index_markdown(
         "",
         f"> **On-Demand Agent Navigation View** — generated deterministically by {_link_if_exists(root, '`scripts/build_catalog_index.py`', 'scripts/build_catalog_index.py', base_dir=base_dir)} (zero LLM calls; run locally to `stdout` or `--out <path>`, do **not** commit generated monolith copies to Git).",
         f"> **Methodological Scope**: **Import Scope** (`Pure-Mathlib (import-prefix)` vs `GRH-Conditional (import-prefix)`) is inferred statically from Lean `import` prefixes (not a kernel `#print axioms` check; run `verify.py` for kernel axiom audits). **Weight Tier** (`Light (<250L)` / `Medium (250-800L)` / `Heavy (>800L)`) sums line counts across **catalogued local** `GoldbachCircleToolkit.*` / `TwistedPrimeSumGRH.*` dependencies.",
-        f"> **Pre-Flight Checks**: Audit statements with `python3 scripts/audit_statements.py --fail-on high file <target.lean>` ({_link_if_exists(root, '`docs/JUNK_VALUES.md`', 'docs/JUNK_VALUES.md', base_dir=base_dir)}) and check `.olean` budgets with {_link_if_exists(root, '`scripts/olean_budget.py`', 'scripts/olean_budget.py', base_dir=base_dir)} (see {_link_if_exists(root, '`skills/goldbach-toolkit/SKILL.md`', 'skills/goldbach-toolkit/SKILL.md', base_dir=base_dir)}).",
+        f"> **Pre-Flight Checks**: Audit statements with `python3 scripts/audit_statements.py --fail-on high file <target.lean>` ({_link_if_exists(root, '`docs/guides/JUNK_VALUES.md`', 'docs/guides/JUNK_VALUES.md', base_dir=base_dir)}) and check `.olean` budgets with {_link_if_exists(root, '`scripts/olean_budget.py`', 'scripts/olean_budget.py', base_dir=base_dir)} (see {_link_if_exists(root, '`skills/goldbach-toolkit/SKILL.md`', 'skills/goldbach-toolkit/SKILL.md', base_dir=base_dir)}).",
         "",
         "## Battlespace Category Directory",
         "",

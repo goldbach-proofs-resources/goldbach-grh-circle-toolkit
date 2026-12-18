@@ -1,0 +1,25 @@
+{
+  "id": "MellinInverseBasicKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "The part of the basic layer around the inverse Mellin transform on a vertical line that MellinInvVerticalKit and RegularizedLSeriesMellinKit do not yet hold: the pole Riesz kernel as the inverse Mellin transform of 1/((s-1)s(s+1)) for Re s > 1 (Mellin transform, vertical integrability, inversion at every y > 0, closed form at 1/x) and an integrability criterion on Ioi c for f(x) x^(-s) against power growth, in complex and real exponents.",
+  "path": "lean/GoldbachCircleToolkit/MellinInverseBasicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MellinInverseBasic.poleRieszKernel",
+    "GoldbachCircleToolkit.MellinInverseBasic.hasMellin_poleRieszKernel",
+    "GoldbachCircleToolkit.MellinInverseBasic.poleRiesz_verticalIntegrable",
+    "GoldbachCircleToolkit.MellinInverseBasic.poleRiesz_mellinInv",
+    "GoldbachCircleToolkit.MellinInverseBasic.poleRieszKernel_continuousAt",
+    "GoldbachCircleToolkit.MellinInverseBasic.poleRieszKernel_inv",
+    "GoldbachCircleToolkit.MellinInverseBasic.integrableOn_Ioi_mul_cpow_of_norm_le",
+    "GoldbachCircleToolkit.MellinInverseBasic.integrableOn_Ioi_mul_rpow_neg_of_abs_le"
+  ],
+  "import": "GoldbachCircleToolkit.MellinInverseBasicKit",
+  "imports": [
+    "GoldbachCircleToolkit.RegularizedLSeriesMellinKit"
+  ],
+  "references": [
+    "lean/Examples/MellinInverseBasicKitDemo.lean",
+    "docs/attribution.d/MellinInverseBasicKit.md"
+  ]
+}

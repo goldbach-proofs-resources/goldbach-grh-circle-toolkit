@@ -1,7 +1,7 @@
 {
   "id": "CollisionEntropyUncertaintyKit",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "Pure-Mathlib Rényi-2 collision energy and two-sided collision entropy bounds under multiplicative convolution with fiber multiplicity ceiling.",
   "path": "lean/GoldbachCircleToolkit/CollisionEntropyUncertaintyKit.lean",
   "import": "GoldbachCircleToolkit.CollisionEntropyUncertaintyKit",

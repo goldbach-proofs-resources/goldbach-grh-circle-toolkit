@@ -243,6 +243,15 @@ class CatalogCheckerTest(unittest.TestCase):
         problems = check_catalog(self.root)
         self.assertTrue(any("[invalid-kind] ID=shared_lib" in line for line in problems))
 
+    def test_optional_family_and_layer_validation(self) -> None:
+        self.mutate(family="Bessel", layer="L1_GENERAL_MATHLIB")
+        self.assertEqual(check_catalog(self.root), [])
+
+        self.mutate(family="bad family!", layer="L9_UNKNOWN")
+        issues = check_catalog(self.root)
+        self.assert_issue(issues, "invalid-family", "Kit", "family")
+        self.assert_issue(issues, "invalid-layer", "Kit", "layer")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,27 @@
+{
+  "id": "BinaryWeightSplitKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Binary Hamming weight (popcount): split a natural sum with prescribed weights at zero or one carry. Characterize trailing divisibility in dyadic sums, and exclude primality of even affine images under a common-period condition. 二进制汉明权重分拆、进位、二幂整除和仿射合数判据。",
+  "path": "lean/GoldbachCircleToolkit/BinaryWeightSplitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BinaryWeightSplit.w",
+    "GoldbachCircleToolkit.BinaryWeightSplit.wDouble",
+    "GoldbachCircleToolkit.BinaryWeightSplit.wOdd",
+    "GoldbachCircleToolkit.BinaryWeightSplit.Split",
+    "GoldbachCircleToolkit.BinaryWeightSplit.splitZero",
+    "GoldbachCircleToolkit.BinaryWeightSplit.splitOne",
+    "GoldbachCircleToolkit.BinaryWeightSplit.trailingIff",
+    "GoldbachCircleToolkit.BinaryWeightSplit.commonPeriod",
+    "GoldbachCircleToolkit.BinaryWeightSplit.affineComposite"
+  ],
+  "references": [
+    "lean/Examples/BinaryWeightSplitKitDemo.lean",
+    "docs/attribution.d/BinaryWeightSplitKit.md"
+  ],
+  "imports": [
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Data.Nat.Digits.Lemmas"
+  ],
+  "import": "GoldbachCircleToolkit.BinaryWeightSplitKit"
+}

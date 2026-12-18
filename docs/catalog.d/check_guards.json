@@ -1,0 +1,20 @@
+{
+  "id": "check_guards",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "运行上游 local_check_proof、imports 和 closure 守卫",
+  "path": "scripts/check_guards.py",
+  "argv": [
+    "python",
+    "scripts/check_guards.py",
+    "Final.lean",
+    "--repo",
+    "UPSTREAM",
+    "--module",
+    "Conjectures.Goldbach.Final",
+    "--rel-path",
+    "lean/Conjectures/Goldbach/Final.lean"
+  ],
+  "requires": "匹配上游 revision 的守卫、Node.js 及 Python",
+  "output": "三道平台静态守卫结果与退出码"
+}

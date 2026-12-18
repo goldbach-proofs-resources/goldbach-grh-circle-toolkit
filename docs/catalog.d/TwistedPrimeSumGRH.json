@@ -1,0 +1,22 @@
+{
+  "id": "TwistedPrimeSumGRH",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "GRH 扭曲素数和、剩余类、主弧、显式常数 K=825000",
+  "path": "lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean",
+  "symbols": [
+    "sharp_twisted_bound",
+    "residue_twisted_bound",
+    "twisted_prim_explicit"
+  ],
+  "references": [
+    "docs/TWISTED_PRIME_SUMS.md",
+    "docs/twisted_prime_sums_api.json",
+    "skills/twisted-prime-sums/SKILL.md"
+  ],
+  "import": "TwistedPrimeSumGRH.TwistedPrimeSumGRH",
+  "imports": [
+    "Mathlib",
+    "Conjectures.Goldbach.GmSmoothedExplicitFormula"
+  ]
+}

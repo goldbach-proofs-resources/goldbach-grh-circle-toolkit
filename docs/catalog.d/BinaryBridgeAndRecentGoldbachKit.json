@@ -28,7 +28,7 @@
   ],
   "references": [
     "docs/attribution.d/BinaryBridgeAndRecentGoldbachKit.md",
-    "docs/RECENT_NT_PAPERS_2025_2026_GOLDBACH.md"
+    "docs/literature/surveys/RECENT_NT_PAPERS_2025_2026_GOLDBACH.md"
   ],
   "import": "GoldbachCircleToolkit.BinaryBridgeAndRecentGoldbachKit",
   "imports": [

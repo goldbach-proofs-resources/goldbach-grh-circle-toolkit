@@ -1,0 +1,33 @@
+{
+  "id": "BuchstabK2Kit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Conditional two-sided rational bounds for the kappa=2 Buchstab (delay-equation) pair under 4.2664 < beta < 4.2665 (beta_2 = 4.266450 has no defining equation in the sources, so the statements stay conditional): 0.539 < (2/25) * integral(kappa=2 integrand over (beta-1)..4) < 0.631 at s=5 (slab 2, proof gives the tighter 0.55696 < ... < 0.60376), and 0.874 < (1/18) * integral(integrand6 over (beta-1)..5) < 0.897 at s=6 (slabs 2 and 3, via C3 and integrand6). Reuses the `ChenSections.EulerGamma` enclosures from BuchstabSquareKit.",
+  "path": "lean/GoldbachCircleToolkit/BuchstabK2Kit.lean",
+  "import": "GoldbachCircleToolkit.BuchstabK2Kit",
+  "imports": ["Mathlib", "GoldbachCircleToolkit.BuchstabSquareKit"],
+  "symbols": [
+    "GoldbachCircleToolkit.BuchstabK2.A2_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.log_16332_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.log_9_5_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_antitoneOn_A",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_antitoneOn_B",
+    "GoldbachCircleToolkit.BuchstabK2.f2_five_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.g3",
+    "GoldbachCircleToolkit.BuchstabK2.C3",
+    "GoldbachCircleToolkit.BuchstabK2.integrand3",
+    "GoldbachCircleToolkit.BuchstabK2.integrand6",
+    "GoldbachCircleToolkit.BuchstabK2.upperEnv",
+    "GoldbachCircleToolkit.BuchstabK2.lowerEnv",
+    "GoldbachCircleToolkit.BuchstabK2.f2_six_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.delay_identity_k2",
+    "GoldbachCircleToolkit.BuchstabK2.F2",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_eq_shift",
+    "GoldbachCircleToolkit.BuchstabK2.integral_shift_eq",
+    "GoldbachCircleToolkit.BuchstabK2.f2_five_bounds_orig"
+  ],
+  "references": [
+    "lean/Examples/BuchstabK2KitDemo.lean",
+    "docs/attribution.d/BuchstabK2Kit.md"
+  ]
+}

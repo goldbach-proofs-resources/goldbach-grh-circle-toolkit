@@ -1,0 +1,32 @@
+{
+  "id": "MobiusTotientConvolutionKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact Dirichlet convolution factorization of 1_{(n,m)=1} * mu(n) / phi(n) against mu(n)/n via an explicit multiplicative kernel, its local Euler-factor partial sums and infinite series limits, and smooth-rough truncated divisor-sum decoupling.",
+  "path": "lean/GoldbachCircleToolkit/MobiusTotientConvolutionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MobiusTotientConvolution.localKernelFactor",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.coprimeMobiusDivTotient",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusDivId",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_one",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_prime_pow",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_isMultiplicative",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.coprimeMobiusDivTotient_eq_mul",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.coprime_mobius_div_totient_eq_sum_divisors",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.abs_mobiusTotientKernel_prime_pow_le",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_prime_power_partial_sum_dvd",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_prime_power_partial_sum_not_dvd",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_prime_power_hasSum_dvd",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.mobiusTotientKernel_prime_power_hasSum_not_dvd",
+    "GoldbachCircleToolkit.MobiusTotientConvolution.smooth_rough_divisor_sum_eq_left"
+  ],
+  "import": "GoldbachCircleToolkit.MobiusTotientConvolutionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/MobiusTotientConvolutionKitDemo.lean",
+    "docs/attribution.d/MobiusTotientConvolutionKit.md"
+  ]
+}

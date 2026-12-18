@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "kadiri-lumley-ng-2018-explicit-zero-density",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Explicit zero density for the Riemann zeta function",
+  "title_alt": [
+    "黎曼 zeta 函数的显式零点密度估计"
+  ],
+  "authors": [
+    "Habiba Kadiri",
+    "Allysa Lumley",
+    "Nathan Ng"
+  ],
+  "year": 2018,
+  "language": "en",
+  "venue": "Journal of Mathematical Analysis and Applications 465 (2018), no. 1, 22-46 (arXiv:2101.12263v1)",
+  "identifiers": {
+    "doi": "10.1016/j.jmaa.2018.04.071",
+    "arxiv_base": "2101.12263",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2801998207",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "computational-verification"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "mellin-plancherel",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZetaGlobalZerosGrowthKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "推广 Ingham (1937) 与 Ramaré (2016) 方法，建立现代显式素数定理的核心零点密度引擎 N(sigma, T) <= c_1(sigma) T^(8(1-sigma)/3) (log T)^(5-2*sigma) + c_2(sigma) (log T)^2；但原 2018 版常数表因依赖 Hiary (2016) 临界线界中的 Cheng-Graham 缺陷，后续应用须采用重算后的修正表。",
+  "key_results": [
+    "Explicit Ingham-type zero-density estimate: For sigma in [0.75, 1) (and parametrized tables across sigma), establishes N(sigma, T) <= C_1(sigma) * T^(8(1-sigma)/3) * (log T)^(5 - 2*sigma) + C_2(sigma) * (log T)^2 with fully explicit computable constants C_1(sigma), C_2(sigma).",
+    "Improves the logarithmic exponent from Ingham's classical 5 down to 5 - 2*sigma (at most 3.5 for sigma >= 0.75 and approaching 3 as sigma -> 1) while sharpening the leading constants over Ramaré (2016).",
+    "Exponent 8(1-sigma)/3 strictly beats Ingham's 3(1-sigma)/(2-sigma) precisely for sigma > 7/8, making this bound the standard workhorse for modern explicit PNT papers (Broadbent-Kadiri-Lumley-Ng-Wilk 2021, Fiori-Kadiri-Swidinsky 2023, Johnston-Yang 2023) where sigma is optimized near 0.98-0.9999."
+  ],
+  "digest_path": "docs/literature/digests/kadiri-lumley-ng-2018-explicit-zero-density.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + DOI 10.1016/j.jmaa.2018.04.071 & arXiv:2101.12263v1 metadata + Johnston-Yang 2023 Sec. 1.4/Lemma 2.6 cross-audit + verify_batch_9b.py)",
+    "summary": "同行评审的现代显式零点密度奠基工作，其解析框架与 8(1-sigma)/3 指数优势已成显式 PNT 标配；但跨文献溯源核查捕获一项关键上游依赖排雷：2018 原版式 (3.2) 调用了 Hiary (2016) 临界线次凸界（受 Cheng-Graham 2004 缺陷污染），下游形式化或数值调用切忌直接照抄 2018 原始常数表，而必须采用替换 Patel 修正界（a_1 = 0.77, a_2 = 3.161）及新 RH 验证高度后重算的常数表（如 Johnston-Yang 2023 Table 3 / FKS 2023）。",
+    "caveats": [
+      "上游 Hiary (2016) / Cheng-Graham (2004) 临界线界缺陷波及原始常数表（高优先排雷）：Johnston-Yang (2023, §1.4 & Lemma 2.6) 在与 H. Kadiri 及 G. Hiary 通信后明确指出，KLN (2018) 式 (3.2) 所用 Hiary (2016, Thm 1.1) 依赖 Cheng-Graham (2004) 中的错误；修正方案是在 KLN (2018) 第 27 页将临界线界替换为 |zeta(1/2+it)| <= 0.77 t^(1/6) log t（取 a_1 = 0.77, a_2 = 3.161）并结合 Platt-Trudgian H_0 = 3e12 重新计算 C_1(sigma), C_2(sigma)。",
+      "指数优势区间边界：有理算术表明 8(1-sigma)/3 < 3(1-sigma)/(2-sigma) 当且仅当 sigma > 7/8 = 0.875；在 1/2 < sigma < 7/8 区间 8/3 系数反而弱于经典 Ingham 指数，因此本文最适用于显式 PNT 所需的高 sigma 窄带（sigma >= 0.95）。",
+      "本次核查基于 JMAA/OpenAlex 正式元数据、arXiv:2101.12263v1 摘要、Johnston-Yang (2023) 原文 §1.4/§2 直接引用以及 Python 指数比较校验，未逐页重跑 2018 原文数值优化表脚本。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2101.12263.pdf",
+        "notes": "arXiv:2101.12263v1 官方开放获取 PDF（24 页，2021-01-28 追溯上传，对应 JMAA 465 (2018), no. 1, 22-46）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2101.12263",
+        "notes": "arXiv:2101.12263 原生 LaTeX 源码。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1016/j.jmaa.2018.04.071",
+        "notes": "Journal of Mathematical Analysis and Applications 465 (2018), no. 1, 22-46 正式发表 DOI（OpenAlex W2801998207）。"
+      }
+    ],
+    "copyright_note": "JMAA 正式出版论文及作者开放上传的 arXiv:2101.12263 副本；本仓坚持严格非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立元数据、跨文献排雷与可复现校验。"
+  },
+  "lifecycle": {
+    "latest_version": "JMAA.465.2018-arXiv:2101.12263v1",
+    "versions": [
+      {
+        "version": "JMAA.465.2018",
+        "date": "2018-09",
+        "note": "Published in Journal of Mathematical Analysis and Applications 465(1), 22-46"
+      },
+      {
+        "version": "arXiv:2101.12263v1",
+        "date": "2021-01-28",
+        "note": "Retroactive open-access arXiv posting (24 pp.); subsequent PNT papers recalibrate tables with corrected Hiary/Patel critical-line bound"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

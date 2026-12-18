@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave10-elite-classics-monographs-frontier-queue",
+  "created_at_utc": "2026-12-13T18:55:00Z",
+  "notes": "20 elite primary-source verified Wave 10 entries (10 immortal sieve/Linnik/large-sieve/dispersion classics + 2 definitive AMS monographs + 8 high-impact 2012-2026 modern/frontier breakthroughs) audited by fresh rotated dual parallel subagents with verify_batch_10a.py & verify_batch_10b.py.",
+  "candidates": [
+    {"id": "selberg-1950-general-sieve-parity", "track": "classic", "title": "The general sieve-method and its place in prime number theory", "authors": ["Atle Selberg"], "year": 1952, "identifiers": {}, "status": "processed"},
+    {"id": "linnik-1951-primes-powers-two", "track": "classic", "title": "Prime numbers and powers of two", "authors": ["Yu. V. Linnik"], "year": 1951, "identifiers": {}, "status": "processed"},
+    {"id": "halasz-1968-multiplicative-mean", "track": "classic", "title": "Über die Mittelwerte multiplikativer zahlentheoretischer Funktionen", "authors": ["Gábor Halász"], "year": 1968, "identifiers": {"doi": "10.1007/bf01894515"}, "status": "processed"},
+    {"id": "richert-1969-selberg-sieve-weights", "track": "classic", "title": "Selberg's sieve with weights", "authors": ["Hans-Egon Richert"], "year": 1969, "identifiers": {"doi": "10.1112/s0025579300004563"}, "status": "processed"},
+    {"id": "iwaniec-1971-linear-sieve-error", "track": "classic", "title": "On the error term in the linear sieve", "authors": ["Henryk Iwaniec"], "year": 1971, "identifiers": {"doi": "10.4064/aa-19-1-1-30"}, "status": "processed"},
+    {"id": "montgomery-vaughan-1973-large-sieve", "track": "classic", "title": "The large sieve", "authors": ["Hugh L. Montgomery", "Robert C. Vaughan"], "year": 1973, "identifiers": {"doi": "10.1112/s0025579300004708"}, "status": "processed"},
+    {"id": "montgomery-vaughan-1974-hilbert-inequality", "track": "classic", "title": "Hilbert's inequality", "authors": ["Hugh L. Montgomery", "Robert C. Vaughan"], "year": 1974, "identifiers": {"doi": "10.1112/jlms/s2-8.1.73"}, "status": "processed"},
+    {"id": "gallagher-1975-primes-powers-two", "track": "classic", "title": "Primes and powers of 2", "authors": ["Patrick X. Gallagher"], "year": 1975, "identifiers": {"doi": "10.1007/bf01390190"}, "status": "processed"},
+    {"id": "vaughan-1975-mean-value-primes", "track": "classic", "title": "Mean value theorems in prime number theory", "authors": ["Robert C. Vaughan"], "year": 1975, "identifiers": {"doi": "10.1112/jlms/s2-10.2.153"}, "status": "processed"},
+    {"id": "fouvry-1984-bombieri-vinogradov", "track": "classic", "title": "Autour du théorème de Bombieri-Vinogradov", "authors": ["Étienne Fouvry"], "year": 1984, "identifiers": {"doi": "10.1007/bf02392198"}, "status": "processed"},
+    {"id": "languasco-zaccagnini-2012-goldbach-cesaro", "track": "classic", "title": "The number of Goldbach representations of an integer", "authors": ["Alessandro Languasco", "Alessandro Zaccagnini"], "year": 2012, "identifiers": {"doi": "10.1090/s0002-9939-2011-10957-2", "arxiv_base": "1011.3198"}, "status": "processed"},
+    {"id": "harper-2013-sharp-zeta-moments", "track": "classic", "title": "Sharp conditional bounds for moments of the Riemann zeta function", "authors": ["Adam J. Harper"], "year": 2013, "identifiers": {"arxiv_base": "1305.4618"}, "status": "processed"},
+    {"id": "tenenbaum-2015-analytic-probabilistic-nt", "track": "classic", "title": "Introduction to Analytic and Probabilistic Number Theory (3rd ed.)", "authors": ["Gérald Tenenbaum"], "year": 2015, "identifiers": {"doi": "10.1090/gsm/163"}, "status": "processed"},
+    {"id": "maynard-2016-dense-clusters-primes", "track": "classic", "title": "Dense clusters of primes in subsets", "authors": ["James Maynard"], "year": 2016, "identifiers": {"doi": "10.1112/s0010437x16007296", "arxiv_base": "1405.2593"}, "status": "processed"},
+    {"id": "fgkmt-2018-long-gaps-primes", "track": "classic", "title": "Long gaps between primes", "authors": ["Kevin Ford", "Ben Green", "Sergei Konyagin", "James Maynard", "Terence Tao"], "year": 2018, "identifiers": {"doi": "10.1090/jams/876", "arxiv_base": "1412.5029"}, "status": "processed"},
+    {"id": "koukoulopoulos-2019-distribution-primes", "track": "classic", "title": "The Distribution of Prime Numbers", "authors": ["Dimitris Koukoulopoulos"], "year": 2019, "identifiers": {"doi": "10.1090/gsm/203"}, "status": "processed"},
+    {"id": "bellotti-2024-log-free-zero-density", "track": "frontier", "title": "An explicit log-free zero density estimate for the Riemann zeta-function", "authors": ["Chiara Bellotti"], "year": 2024, "identifiers": {"arxiv_base": "2405.12545"}, "status": "processed"},
+    {"id": "chourasiya-simonic-2025-explicit-ingham", "track": "frontier", "title": "An explicit form of Ingham's zero density estimate", "authors": ["Shashi Chourasiya", "Aleksander Simonič"], "year": 2025, "identifiers": {"arxiv_base": "2507.15184"}, "status": "processed"},
+    {"id": "chirre-helfgott-2025-optimal-arithmetic-sums", "track": "frontier", "title": "Optimal bounds for sums of non-negative arithmetic functions", "authors": ["Andrés Chirre", "Harald Andrés Helfgott"], "year": 2025, "identifiers": {"arxiv_base": "2512.15709"}, "status": "processed"},
+    {"id": "teravainen-2026-gowers-primes-5-8", "track": "frontier", "title": "Quantitative Gowers uniformity of the primes in intervals of length X^{5/8+epsilon}", "authors": ["Joni Teräväinen"], "year": 2026, "identifiers": {"arxiv_base": "2610.03707"}, "status": "processed"}
+  ]
+}

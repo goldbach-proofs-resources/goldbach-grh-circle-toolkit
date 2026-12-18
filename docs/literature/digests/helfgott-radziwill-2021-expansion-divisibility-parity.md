@@ -7,7 +7,7 @@
 - **作者与出处**：Harald Andrés Helfgott、Maksym Radziwiłł，[`arXiv:2103.06853v2`](https://arxiv.org/abs/2103.06853)（v1 2021-03-11，v2 2021-04-13，101 页，3 图；单人导读版见 Helfgott, CANT 2021, *Springer PROMS* 395 (2022), 199–237, `arXiv:2201.00799`, `Zbl 1508.11095`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（素数整除局部 Ramanujan 扩张图范式的奠基巨著，直接催生 2026 年加权伸缩图破奇偶浪潮；须注意系未评审预印本、量化节省为 $O(1/\sqrt{\log\log x})$ 且必须剔除高次例外顶点集 $V\setminus\mathscr{X}$，无法直接越过哥猜大移位 `B06`/`P04`）
 - **核心假设**：无条件（`unconditional`），常数**非有效**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`B08-orbit-sum-inversion`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)、[`TriangularMobiusCancellationKit`](../../../lean/GoldbachCircleToolkit/TriangularMobiusCancellationKit.lean)
+- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`B08-orbit-sum-inversion`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)、[`TriangularMobiusCancellationKit`](../../../lean/GoldbachCircleToolkit/TriangularMobiusCancellationKit.lean)
 
 ## 2. 核心问题与一页导读
 
@@ -29,7 +29,7 @@
 
 1. **严格自伴性与高次点剔除**：注意 $p \mid n \iff p \mid (n \pm p)$，因此整除图是**无向图**，中心化算子 $A|_{\mathscr{X}}$ **严格自伴**（所有特征值为实数）。必须剔除含超过 $K\mathscr{L}$ 个 $\mathbf{P}$-素因子的异常顶点，否则单点度数可达 $\gg \frac{\log N}{\log\log N}$ 破坏局部 Ramanujan 界。
 2. **高阶非回溯闭路迹法（Trace Method）**：借鉴 Friedman / Bordenave 证明随机图 Ramanujan 性的高阶矩阵迹法，统计中心化算子 $A|_{\mathscr{X}}^{2\ell}$ 上的加权闭路；通过精细的同余模长分析与混合素数筛计数控制闭路重合结构，把特征值上界压到 $O(\sqrt{K\mathscr{L}})$，无需借助熵递减即可接入极大素数范围 $\log H \le (\log N)^{1/2-\varepsilon}$。
-3. **本仓对接定位**：本文直接开创了 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 中追踪的 `weighted-dilation-graph` 路线；但要转向二元哥猜反射问题（`P04`），仍须跨越大移位 $h = N$ 与 `B06`/`B08` 标记对消障碍。
+3. **本仓对接定位**：本文直接开创了 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 中追踪的 `weighted-dilation-graph` 路线；但要转向二元哥猜反射问题（`P04`），仍须跨越大移位 $h = N$ 与 `B06`/`B08` 标记对消障碍。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

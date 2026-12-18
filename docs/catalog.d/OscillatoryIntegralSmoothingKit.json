@@ -1,0 +1,11 @@
+{
+  "id": "OscillatoryIntegralSmoothingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "van der Corput 振荡积分、Bartlett 核、Type-II 近对角",
+  "path": "lean/GoldbachCircleToolkit/OscillatoryIntegralSmoothingKit.lean",
+  "import": "GoldbachCircleToolkit.OscillatoryIntegralSmoothingKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

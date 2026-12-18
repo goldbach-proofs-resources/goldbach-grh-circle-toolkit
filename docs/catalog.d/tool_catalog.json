@@ -1,0 +1,17 @@
+{
+  "id": "tool_catalog",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "离线检索本仓工具目录",
+  "path": "scripts/tool_catalog.py",
+  "argv": [
+    "python",
+    "scripts/tool_catalog.py",
+    "--kind",
+    "lean",
+    "--query",
+    "Linnik"
+  ],
+  "requires": "Python 3.10+",
+  "output": "JSON array on stdout"
+}

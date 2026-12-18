@@ -7,7 +7,7 @@
 - **作者与出处**：Jiamin Li（李嘉敏）、Jianya Liu（刘建亚），山东大学数学研究中心官网预印本页面 [`mrc.sdu.edu.cn/english/info/1018/1514.htm`](https://mrc.sdu.edu.cn/english/info/1018/1514.htm)（2026-11-13；已接入上游 `goldbach-proofs` PR `#6142`、`#7206`、`#7212`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（Lemma 3.1 无条件奇特征恒等式与单因子零点-谱范数字典已通过手算与 Python 数值精确验证；但 **Hypothesis S/R 仍完全开放**，且上游 Lean 编码曾触发 J1D/J3 垃圾值事故）
 - **核心假设**：广义黎曼猜想 + 谱假设 Hypothesis S / Hypothesis R（`grh`, `conditional-other`）；**非有效常数**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`PositiveSpectralExcessKit.lean`](../../../lean/GoldbachCircleToolkit/PositiveSpectralExcessKit.lean)、[`WeightedCovarianceKit.lean`](../../../lean/GoldbachCircleToolkit/WeightedCovarianceKit.lean)、[`DirichletMomentParityReductionKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletMomentParityReductionKit.lean)、[`RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)、[`JUNK_VALUES.md`](../../JUNK_VALUES.md)
+- **关联本仓障碍与模块**：[`B10-even-odd-character-covariance`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`PositiveSpectralExcessKit.lean`](../../../lean/GoldbachCircleToolkit/PositiveSpectralExcessKit.lean)、[`WeightedCovarianceKit.lean`](../../../lean/GoldbachCircleToolkit/WeightedCovarianceKit.lean)、[`DirichletMomentParityReductionKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletMomentParityReductionKit.lean)、[`RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)、[`JUNK_VALUES.md`](../../guides/JUNK_VALUES.md)
 
 ## 2. 核心问题与一页导读
 
@@ -45,14 +45,14 @@
 ## 5. 已知勘误、边界局限与排雷警示
 
 - **核心数学警告——Hypothesis S 绝非 GRH 的容易推论**：观察无条件恒等式 $G(N) = D(N) - P(N)$，对未平滑 von Mangoldt 权有 $D(N) \sim N \log N$ 而 $G(N) \sim \mathfrak{S}(N)N$，这意味着 $P(N)$ 必须与 $D(N)$ 精确抵消整个 $N \log N$ 级主项并保留 $o(N)$ 误差。这与 [`B10-even-odd-character-covariance`](../../route_barriers_2026.json) 揭示的「类 $a$ 与 $-a$ 相关系数需严格超过 $-1/\log N$」本质同源；Hypothesis S 将这一巨大困难重新表述为算子范数界 $\|T_N\| \le \frac{\delta_N}{2\sqrt{\eta_N(1-\eta_N)}}$，目前尚无任何证明迹象。
-- **形式化垃圾值重大事故警示（`docs/JUNK_VALUES.md` 真实案例）**：上游冻结命题 `L-goldbach-li-liu-spectral-norm-region` 于提交 `96a5ffa5c`（`Refute3b538edaab3251e40f95b467`）被形式化反驳，但该反驳完全利用了两个 Mathlib 垃圾值编码漏洞（详见 [`JUNK_VALUES.md`](../../JUNK_VALUES.md) 与 [`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)）：
+- **形式化垃圾值重大事故警示（`docs/guides/JUNK_VALUES.md` 真实案例）**：上游冻结命题 `L-goldbach-li-liu-spectral-norm-region` 于提交 `96a5ffa5c`（`Refute3b538edaab3251e40f95b467`）被形式化反驳，但该反驳完全利用了两个 Mathlib 垃圾值编码漏洞（详见 [`JUNK_VALUES.md`](../../guides/JUNK_VALUES.md) 与 [`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)）：
   1. 模型核中的 `Sser w = ∑' k, 𝔖(kN)/k^w` 在所用直线 $\operatorname{Re} w \le 1$ 上发散，Lean `tsum_eq_zero_of_not_summable` 自动将其赋值为 `0`，使模型项凭空消失（规则 `J1D`）；
   2. 算子 $L^2$ 范数界对所有满足 `∑ ∫ ‖g‖² ≤ 1` 的函数量化却漏写 `MemLp g 2 volume` 守卫：取测试函数 $g(t) = a \cdot t^{-1/2}$ 在 $(0, \delta)$ 上可积（$L^1$ 有限）但**不平方可积**（$L^2$ 发散），Mathlib `integral_undef` 将 `∫ ‖a·g‖²` 判为 `0 ≤ 1`，令 $a \to \infty$ 瞬间击穿范数上界（规则 `J3`）。
   - **结论**：上述反驳仅推翻了缺陷编码，**并未否定数学意义上的 Hypothesis S**；重新形式化必须显式加上解析延拓定义与 `eLpNorm g 2 volume ≤ 1`（或 `MemLp`）守卫。
 
 ## 纸笔核查记录
 
-- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（SDU MRC 官方发布页 + 独立 Python 脚本 `verify_batch_b.py` §2 全面代数与数值复核 + 本仓 `docs/JUNK_VALUES.md` / `2026-12-02-junk-value-audit.md` 交叉核验）
+- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（SDU MRC 官方发布页 + 独立 Python 脚本 `verify_batch_b.py` §2 全面代数与数值复核 + 本仓 `docs/guides/JUNK_VALUES.md` / `2026-12-02-junk-value-audit.md` 交叉核验）
 - **Python 独立验证实测输出（`verify_batch_b.py` §2）**：
   1. **单因子零点-谱范数字典（$\delta = 1$）**：
      - $\eta = 0.01$：临界值 $M_{\mathrm{crit}} = |\mu|/\delta = 5.025189$（$4\mu^2/\delta^2 = 101.010101$），精确两根 $(0.01, 0.99)$；
@@ -87,4 +87,4 @@
 python scripts/lit_fetch.py --id li-liu-2026-conditional-goldbach-spectral
 ```
 - 官方发布页面：`https://mrc.sdu.edu.cn/english/info/1018/1514.htm`
-- 上游形式化参考：`goldbach-proofs` PR `#6142`、`#7206`、`#7212`（及本仓 [`docs/JUNK_VALUES.md`](../../JUNK_VALUES.md) 对 `L-goldbach-li-liu-spectral-norm-region` 的编码审计）。
+- 上游形式化参考：`goldbach-proofs` PR `#6142`、`#7206`、`#7212`（及本仓 [`docs/guides/JUNK_VALUES.md`](../../guides/JUNK_VALUES.md) 对 `L-goldbach-li-liu-spectral-norm-region` 的编码审计）。

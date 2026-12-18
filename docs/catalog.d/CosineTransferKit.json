@@ -1,0 +1,38 @@
+{
+  "id": "CosineTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Certify two-sided exponential moments of expanding circle maps from a positive trigonometric weight and a full Fourier residual.",
+  "path": "lean/GoldbachCircleToolkit/CosineTransferKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CosineTransfer.moment_bounds",
+    "GoldbachCircleToolkit.CosineTransfer.moment_upper",
+    "GoldbachCircleToolkit.CosineTransfer.moment_bounds_of_taylor",
+    "GoldbachCircleToolkit.CosineTransfer.sampleS_coeff",
+    "GoldbachCircleToolkit.CosineTransfer.residualS_coeff",
+    "GoldbachCircleToolkit.CosineTransfer.moment_bounds_of_spectrum",
+    "GoldbachCircleToolkit.CosineTransfer.moment_upper_of_spectrum",
+    "GoldbachCircleToolkit.CosineTransfer.Dense.certified",
+    "GoldbachCircleToolkit.CosineTransfer.Dense.mixed_one",
+    "GoldbachCircleToolkit.CosineTransfer.Dense.mixed_two"
+  ],
+  "import": "GoldbachCircleToolkit.CosineTransferKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.RingTheory.RootsOfUnity.Complex",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.Complex.Norm",
+    "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+  ],
+  "references": [
+    "lean/Examples/CosineTransferKitDemo.lean",
+    "docs/attribution.d/CosineTransferKit.md"
+  ]
+}

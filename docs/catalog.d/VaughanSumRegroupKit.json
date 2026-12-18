@@ -1,0 +1,19 @@
+{
+  "id": "VaughanSumRegroupKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Regroup Vaughan-type coefficient sums: four-binder double-sum factorization and the truncated Moebius complement duality over any commutative ring.",
+  "path": "lean/GoldbachCircleToolkit/VaughanSumRegroupKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.VaughanSumRegroupKit.SumFactor.sum4_factor",
+    "GoldbachCircleToolkit.VaughanSumRegroupKit.MobiusTruncation.sum_moebius_truncated_complement"
+  ],
+  "references": [
+    "docs/attribution.d/VaughanSumRegroupKit.md",
+    "lean/Examples/VaughanSumRegroupKitDemo.lean"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.VaughanSumRegroupKit"
+}

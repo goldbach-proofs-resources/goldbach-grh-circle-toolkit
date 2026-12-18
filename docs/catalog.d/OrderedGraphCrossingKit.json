@@ -1,0 +1,29 @@
+{
+  "id": "OrderedGraphCrossingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bounds edges of a simple graph on ordered vertices by sampled crossing counts. Crossings use only comparisons of two heights in their common interval. The bound accounts separately for pairs sharing an endpoint and pairs with four distinct endpoints.",
+  "path": "lean/GoldbachCircleToolkit/OrderedGraphCrossingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OrderedGraphCrossing.Layout",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.Cross",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.noncrossing_bound",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.crossings",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.ends",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.adjacent",
+    "GoldbachCircleToolkit.OrderedGraphCrossing.crossing_bound"
+  ],
+  "import": "GoldbachCircleToolkit.OrderedGraphCrossingKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Order.Prod.Lex.Basic",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/OrderedGraphCrossingKitDemo.lean",
+    "docs/attribution.d/OrderedGraphCrossingKit.md"
+  ]
+}

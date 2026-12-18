@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "languasco-zaccagnini-2012-goldbach-cesaro",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The number of Goldbach representations of an integer",
+  "title_alt": [
+    "整数的哥德巴赫表示数（RH 下平均表示数的零点显式公式）"
+  ],
+  "authors": [
+    "Alessandro Languasco",
+    "Alessandro Zaccagnini"
+  ],
+  "year": 2012,
+  "language": "en",
+  "venue": "Proceedings of the American Mathematical Society 140 (2012), no. 3, 795-804 (arXiv:1011.3198)",
+  "identifiers": {
+    "doi": "10.1090/s0002-9939-2011-10957-2",
+    "arxiv_base": "1011.3198",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2164447510",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "zero-density-grh",
+      "circle-method"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "hardy-littlewood-circle",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "MontgomeryExplicitFormulaKit",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "在 RH 下建立二元哥德巴赫 von Mangoldt 表示数累计和的尖锐零点显式公式 sum_{n<=N} R(n) = N^2/2 - 2 sum_rho N^(rho+1)/(rho(rho+1)) + O(N log^3 N)，并开启后续 Cesaro 平均显式公式谱系。",
+  "key_results": [
+    "Assuming RH, proves for N >= 2 that sum_{n=1}^N R(n) = N^2/2 - 2 sum_rho N^(rho+1)/(rho(rho+1)) + O(N log^3 N), where R(n) = sum_{h+k=n} Lambda(h)Lambda(k) and rho = 1/2 + i*gamma runs over non-trivial zeros of zeta(s).",
+    "Improves the RH error term over Fujii (1991)'s O((N log N)^(4/3)) and Granville (2007/2008)'s O(N^(1+eps)) down to O(N log^3 N), sharply isolating the O(N^(3/2)) zeta-zero oscillation.",
+    "Forms the k=0 base case of the Cesaro Goldbach explicit-formula family (1/Gamma(k+1)) sum_{n<=N} R(n)(N-n)^k ~ N^(k+2)/Gamma(k+3), where higher Cesaro weights k>=1 damp zero terms by |rho|^(-k)."
+  ],
+  "digest_path": "docs/literature/digests/languasco-zaccagnini-2012-goldbach-cesaro.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + DOI 10.1090/s0002-9939-2011-10957-2 / arXiv:1011.3198v1 / OpenAlex W2164447510 + verify_batch_10b.py §1)",
+    "summary": "已核对 PAMS 2012 与 arXiv:1011.3198v1 核心定理表述，并在 verify_batch_10b.py §1 对 k=0,1,2 与 N=500,1000,2000 完成了精确数值与显式次主项复验；关键排雷在于 R(n) 必须使用含素数幂的 von Mangoldt 卷积（否则将多出同阶 -(4/3)N^(3/2) 偏差），且平均公式无法直接推出单点二元哥猜（B09）。",
+    "caveats": [
+      "定义排雷（必须含素数幂）：公式中的 R(n) 必须定义为 von Mangoldt 卷积 sum_{h+k=n} Lambda(h)Lambda(k)；若仅对素数求和 sum_{p1+p2=n} log(p1)log(p2)，剔除素数平方项会产生约 (4/3)N^(3/2) 量级的系统缺失，与 RH 零点主振荡 O(N^(3/2)) 同阶且远超 O(N log^3 N) 余项。",
+      "条件依赖与非显式常数：2012 年 PAMS 原文严格依赖黎曼猜想（RH），且 O(N log^3 N) 隐含常数未显式化（仅在后续 k>=1 的 Cesaro 推广中才可实现无条件版本）。",
+      "平均与单点壁垒（B09）：累计和与 Cesaro 平均仅刻画表示数的全局/光滑均值，对单个固定偶数 2N 的二元哥猜下界仍受制于经典单点圆法屏障 B09。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1011.3198",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:1011.3198v1）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1011.3198.pdf",
+        "notes": "arXiv 官方开放 PDF。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/s0002-9939-2011-10957-2",
+        "notes": "Proc. Amer. Math. Soc. 140 (2012), no. 3, 795-804 官方 DOI 页面。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 Proc. Amer. Math. Soc. 140 (2012), 795-804）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "PAMS-2012-arXiv:1011.3198v1",
+    "versions": [
+      {
+        "version": "arXiv:1011.3198v1",
+        "date": "2010-11-14",
+        "note": "Initial arXiv posting"
+      },
+      {
+        "version": "PAMS-2012",
+        "date": "2012-03",
+        "note": "Published in Proc. Amer. Math. Soc. 140 (2012), no. 3, 795-804 (online 2011)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

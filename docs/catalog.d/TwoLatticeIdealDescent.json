@@ -1,0 +1,20 @@
+{
+  "id": "TwoLatticeIdealDescent",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unconditional two-lattice principalization and d=2 parity criterion for powerful pairs (n, n+d), packaged as a generic algebraic number theory descent engine for quadratic orders Z[sqrt(-B)] with no endpoint closure claimed.",
+  "path": "lean/GoldbachCircleToolkit/TwoLatticeIdealDescent.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoLatticeIdealDescent.QElem",
+    "GoldbachCircleToolkit.TwoLatticeIdealDescent.QElem.mul_comm",
+    "GoldbachCircleToolkit.TwoLatticeIdealDescent.ideal_product_full",
+    "GoldbachCircleToolkit.TwoLatticeIdealDescent.ideal_of_reduced_param_full",
+    "GoldbachCircleToolkit.TwoLatticeIdealDescent.two_lattice_factorization"
+  ],
+  "references": [
+    "lean/Examples/TwoLatticeIdealDescentDemo.lean",
+    "docs/attribution.d/TwoLatticeIdealDescent.md"
+  ],
+  "import": "GoldbachCircleToolkit.TwoLatticeIdealDescent",
+  "imports": []
+}

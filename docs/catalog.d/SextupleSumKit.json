@@ -1,0 +1,28 @@
+{
+  "id": "SextupleSumKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Finite-sum rearrangements for six- and seven-fold sums (moving the outermost index inside, expanding a product of two three-fold sums, termwise difference, triangle inequality), the exact cutoff correlation identity for two hyperbolic columns m·n₁ ≤ X and m·n₂ ≤ X meeting in an ordinary interval, a Type-II bilinear energy bound with one constant cap on every correlation row, the elementary second moment of the von Mangoldt function over an interval, the first logarithmic moment of a finite Euler product over the powerset, a two-sided tangent bound for binomial coefficients valid at every index, and the split of an interval integral along an arbitrary measurable set. Pure finite algebra plus elementary estimates; builds on LargeValuesRankinSieveKit.",
+  "path": "lean/GoldbachCircleToolkit/SextupleSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SextupleSum.sum_comm7",
+    "GoldbachCircleToolkit.SextupleSum.sum3_mul_sum3",
+    "GoldbachCircleToolkit.SextupleSum.norm_sum6_le",
+    "GoldbachCircleToolkit.SextupleSum.filter_common_support",
+    "GoldbachCircleToolkit.SextupleSum.cutoff_correlation",
+    "GoldbachCircleToolkit.SextupleSum.norm_bilinear_sq_le_energy",
+    "GoldbachCircleToolkit.SextupleSum.mangoldt_column_energy_le",
+    "GoldbachCircleToolkit.SextupleSum.powerset_moment",
+    "GoldbachCircleToolkit.SextupleSum.choose_key_pointwise",
+    "GoldbachCircleToolkit.SextupleSum.indicator_integral_split"
+  ],
+  "references": [
+    "docs/attribution.d/SextupleSumKit.md",
+    "lean/Examples/SextupleSumKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SextupleSumKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.LargeValuesRankinSieveKit"
+  ]
+}

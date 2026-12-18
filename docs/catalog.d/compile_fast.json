@@ -1,0 +1,18 @@
+{
+  "id": "compile_fast",
+  "kind": "cli",
+  "stage": "iterate",
+  "summary": "增量类型检查及分层 olean 生成",
+  "path": "scripts/compile_fast.py",
+  "argv": [
+    "python",
+    "scripts/compile_fast.py",
+    "Proof.lean",
+    "--repo",
+    "UPSTREAM",
+    "--olean-out",
+    "Proof.olean"
+  ],
+  "requires": "已构建上游 Lean 项目。可选桩和缓存",
+  "output": "Lean 诊断、退出码及可选 olean"
+}

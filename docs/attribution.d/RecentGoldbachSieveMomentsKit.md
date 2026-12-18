@@ -14,7 +14,7 @@ All Lean definitions and proofs in this module are newly written pure-Mathlib
 formalizations under the repository's Apache-2.0 license (no third-party Lean files or
 upstream proof code were copied). Every paper below was verified against the official
 arXiv Atom API (`export.arxiv.org`) on 2026-12-08 (literature summary in
-[RECENT_NT_PAPERS_2026Q4_ADDENDUM.md](../RECENT_NT_PAPERS_2026Q4_ADDENDUM.md)):
+[RECENT_NT_PAPERS_2026Q4_ADDENDUM.md](../literature/surveys/RECENT_NT_PAPERS_2026Q4_ADDENDUM.md)):
 
 - **`(1 + α)` notation, factor-power conversion, and all-range gluing helpers**:
   motivated by Zihao Guo, Nero Ziyu Li, Zhengwang Luo, Zihao Shen, Ziang Yan,

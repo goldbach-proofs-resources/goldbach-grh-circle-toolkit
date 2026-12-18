@@ -1,0 +1,35 @@
+{
+  "id": "SubsetDensityKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "A maximizing subset for subadditive size and superadditive mass. A bound on one substantial part controls the whole family, with explicit factors for arbitrary positive exponents up to one and natural power versions.",
+  "path": "lean/GoldbachCircleToolkit/SubsetDensityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SubsetDensity.Data",
+    "GoldbachCircleToolkit.SubsetDensity.Peak",
+    "GoldbachCircleToolkit.SubsetDensity.Data.select",
+    "GoldbachCircleToolkit.SubsetDensity.Peak.cap",
+    "GoldbachCircleToolkit.SubsetDensity.Peak.loss",
+    "GoldbachCircleToolkit.SubsetDensity.power_loss",
+    "GoldbachCircleToolkit.SubsetDensity.Peak.share",
+    "GoldbachCircleToolkit.SubsetDensity.compare_powers",
+    "GoldbachCircleToolkit.SubsetDensity.Peak.test",
+    "GoldbachCircleToolkit.SubsetDensity.Peak.bound",
+    "GoldbachCircleToolkit.SubsetDensity.density_eq",
+    "GoldbachCircleToolkit.SubsetDensity.density_share",
+    "GoldbachCircleToolkit.SubsetDensity.density_test"
+  ],
+  "import": "GoldbachCircleToolkit.SubsetDensityKit",
+  "imports": [
+    "Mathlib.Analysis.MeanInequalities",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/SubsetDensityKitDemo.lean",
+    "docs/attribution.d/SubsetDensityKit.md"
+  ]
+}

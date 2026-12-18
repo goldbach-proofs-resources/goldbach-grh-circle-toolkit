@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "montgomery-vaughan-1973-large-sieve",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The large sieve",
+  "title_alt": [
+    "大筛法（Montgomery–Vaughan 1973：精确无 o(1) 的 Brun–Titchmarsh 不等式与常数 1 锐利加权大筛法）"
+  ],
+  "authors": [
+    "Hugh L. Montgomery",
+    "Robert C. Vaughan"
+  ],
+  "year": 1973,
+  "language": "en",
+  "venue": "Mathematika 20(2) (1973), 119–134",
+  "identifiers": {
+    "doi": "10.1112/s0025579300004708",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2050744533",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "large-sieve",
+      "selberg-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B01-rough-pigeonhole"
+    ],
+    "related_toolkit_modules": [
+      "MixedLargeSieveKit",
+      "DIHybridLargeSieveKit",
+      "SelbergSieveKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "大筛法与显式素数上界的黄金标杆：证明局部间距加权大筛法与常数 1 锐利大筛法 (N + delta^{-1})（及 Selberg 精化 N - 1 + delta^{-1}），并导出对一切 y > q 无任何 o(1) 误差的绝对显式 Brun–Titchmarsh 不等式 pi(x+y; q, a) - pi(x; q, a) < 2y / (phi(q) log(y/q))。",
+  "key_results": [
+    "Proves the sharp weighted large sieve inequality with local spacing delta_r = min_{s != r} ||alpha_r - alpha_s||: sum_r (N + (3/2) delta_r^{-1})^{-1} |S(alpha_r)|^2 <= sum |a_n|^2, together with the uniform-spacing sharp constant-1 bound sum_r |S(alpha_r)|^2 <= (N + delta^{-1}) sum |a_n|^2 (and notes Selberg's optimal N - 1 + delta^{-1}).",
+    "Derives the sharp multiplicative large sieve sum_{q <= Q} sum_{chi* mod q} |sum_{n=M+1}^{M+N} a_n chi(n)|^2 <= (N - 1 + Q^2) sum |a_n|^2 (sharp up to the -1 refinement) via Gauss sums and Farey spacing delta = Q^{-2}.",
+    "Proves the completely explicit, o(1)-free Brun-Titchmarsh theorem (Theorem 2): for EVERY x >= 0, y > q >= 1, and gcd(a, q) = 1, pi(x + y; q, a) - pi(x; q, a) < 2 * y / (phi(q) * log(y / q)), with zero hidden exceptions or asymptotic thresholds."
+  ],
+  "digest_path": "docs/literature/digests/montgomery-vaughan-1973-large-sieve.md",
+  "audit": {
+    "status": "VERIFIED_SOUND",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1112/s0025579300004708 / OpenAlex W2050744533 + Montgomery-Vaughan MNT I Ch. 7 cross-check + verify_batch_10a.py §6 exhaustive Brun-Titchmarsh & large-sieve checks)",
+    "summary": "解析数论中引用率最高且常数最干净的显式支柱论文之一：Brun–Titchmarsh 无 o(1) 显式上界在 1,956 组 (x, q, a) 全量穷举与移位区间 277 组检验中零例外通过，加法 Farey 与乘法 17 个本原特征大筛法均严格满足 N - 1 + Q^2 锐利上界。",
+    "caveats": [
+      "局部间距系数 3/2 与后续精化：本文加权大筛法（非均匀局部间距 delta_r）给出系数 3/2（N + (3/2) delta_r^{-1}），其背后的非均匀 Hilbert 不等式在姊妹篇 `montgomery-vaughan-1974-hilbert-inequality` 中系统展开（均匀间距常数锐化至 pi，非均匀常数 3*pi/2 后由 Preissmann 1984 改进）。",
+      "Brun–Titchmarsh 常数 2 与奇偶性联系：常数 2 对应线性筛上界函数在筛限处的因子 2；在 q 较小区域（如 q < x^{1/2-eps}）可用 Motohashi / Iwaniec (1982) 略压过 2（与避免 Siegel 零点深刻关联），但本文的 < 2y/(phi(q) log(y/q)) 对所有 y > q 一致无条件成立且无任何 o(1) 余项，仍是显式计算的首选标准界。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/s0025579300004708",
+        "notes": "London Mathematical Society / Wiley Mathematika 官方 DOI（Mathematika 20(2) (1973), 119–134）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2050744533",
+        "notes": "OpenAlex 权威书目索引（W2050744533，2026-12 实时核验被引 461 次）。"
+      }
+    ],
+    "copyright_note": "1973 年 Mathematika（University College London / LMS）版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1973-published",
+    "versions": [
+      {
+        "version": "1973-published",
+        "date": "1973",
+        "note": "Mathematika 20(2) (1973), 119-134 (absorbed into Montgomery-Vaughan 2007 MNT I Ch. 7)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "CosQuarticBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Quartic cosine bound on the nonnegative half-line: for 0 ≤ x, Real.cos x ≤ 1 - x^2/2 + x^4/24, together with the two-sided remainder |Real.cos x - (1 - x^2/2)| ≤ x^4/24 and the pure quadratic majorant Real.cos x ≤ 1 - 11*x^2/24 on 0 ≤ x ≤ 1. The constant 1/24 is sharper than Mathlib's Real.cos_bound (5/96, only |x| ≤ 1) and the statement holds for every x ≥ 0. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/CosQuarticBoundKit.lean",
+  "import": "GoldbachCircleToolkit.CosQuarticBoundKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.CosQuarticBound.one_le_quartic_poly_of_four_le",
+    "GoldbachCircleToolkit.CosQuarticBound.cos_le_quartic_of_le_four",
+    "GoldbachCircleToolkit.CosQuarticBound.cos_le_quartic_of_four_le",
+    "GoldbachCircleToolkit.CosQuarticBound.cos_le_one_sub_sq_div_two_add_pow_four_div",
+    "GoldbachCircleToolkit.CosQuarticBound.abs_cos_sub_one_sub_sq_div_two_le",
+    "GoldbachCircleToolkit.CosQuarticBound.cos_le_one_sub_eleven_div_twenty_four_mul_sq"
+  ],
+  "references": [
+    "lean/Examples/CosQuarticBoundKitDemo.lean",
+    "docs/attribution.d/CosQuarticBoundKit.md"
+  ]
+}

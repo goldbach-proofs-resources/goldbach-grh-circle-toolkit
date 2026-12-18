@@ -1,0 +1,18 @@
+{
+  "id": "NearLineDenominatorKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Near-line denominator bound for a complex point constrained to a disk of radius at most 1/4 around a point with real part at least 1: such a point and its translate by 1 are nonzero, and the product of their norms dominates (|z.im| + 2)^2 with constant 16. The proof reduces the disk hypothesis to one real-part estimate and one imaginary-part estimate, then closes by the two cases |z.im| <= 1 and |z.im| >= 1; the factorization 16 * (M - 1/4)^2 - (M + 2)^2 = 3 * (5 * M + 1) * (M - 1) records why the constants 16 and 1/4 cannot be improved.",
+  "path": "lean/GoldbachCircleToolkit/NearLineDenominatorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NearLineDenominator.near_line_denominator"
+  ],
+  "references": [
+    "lean/Examples/NearLineDenominatorKitDemo.lean",
+    "docs/attribution.d/NearLineDenominatorKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.NearLineDenominatorKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

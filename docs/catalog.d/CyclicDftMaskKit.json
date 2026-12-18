@@ -1,0 +1,24 @@
+{
+  "id": "CyclicDftMaskKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Unnormalized cyclic DFT convolution, Plancherel/Parseval identities, exact spectral frequency-mask witness, and Chebyshev/Parseval exceptional-set cardinality bound on ZMod m.",
+  "path": "lean/GoldbachCircleToolkit/CyclicDftMaskKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclicDftMask.conv",
+    "GoldbachCircleToolkit.CyclicDftMask.dft_conv",
+    "GoldbachCircleToolkit.CyclicDftMask.parseval_pair",
+    "GoldbachCircleToolkit.CyclicDftMask.parseval",
+    "GoldbachCircleToolkit.CyclicDftMask.dft_mask_witness",
+    "GoldbachCircleToolkit.CyclicDftMask.exceptional_energy"
+  ],
+  "import": "GoldbachCircleToolkit.CyclicDftMaskKit",
+  "imports": [
+    "Mathlib.Analysis.Fourier.ZMod",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/CyclicDftMaskKitDemo.lean",
+    "docs/attribution.d/CyclicDftMaskKit.md"
+  ]
+}

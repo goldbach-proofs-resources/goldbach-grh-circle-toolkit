@@ -1,0 +1,40 @@
+{
+  "id": "SectionMomentKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound weighted incidence moments and row-dependent minima of two powers using pairwise intersections.",
+  "path": "lean/GoldbachCircleToolkit/SectionMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SectionMoment.loadAt",
+    "GoldbachCircleToolkit.SectionMoment.mass",
+    "GoldbachCircleToolkit.SectionMoment.SmallIntersections",
+    "GoldbachCircleToolkit.SectionMoment.load_range",
+    "GoldbachCircleToolkit.SectionMoment.disintegrate",
+    "GoldbachCircleToolkit.SectionMoment.other_section",
+    "GoldbachCircleToolkit.SectionMoment.inside_section",
+    "GoldbachCircleToolkit.SectionMoment.moment",
+    "GoldbachCircleToolkit.SectionMoment.moment_le",
+    "GoldbachCircleToolkit.SectionMoment.Defect",
+    "GoldbachCircleToolkit.SectionMoment.Defect.sum",
+    "GoldbachCircleToolkit.SectionMoment.Defect.rows",
+    "GoldbachCircleToolkit.SectionMoment.moment_of_defect",
+    "GoldbachCircleToolkit.SectionMoment.pure_bound",
+    "GoldbachCircleToolkit.SectionMoment.cutPower",
+    "GoldbachCircleToolkit.SectionMoment.difference",
+    "GoldbachCircleToolkit.SectionMoment.power_defect",
+    "GoldbachCircleToolkit.SectionMoment.cut_moment"
+  ],
+  "import": "GoldbachCircleToolkit.SectionMomentKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/SectionMomentKitDemo.lean",
+    "docs/attribution.d/SectionMomentKit.md"
+  ]
+}

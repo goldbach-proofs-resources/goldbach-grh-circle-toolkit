@@ -1,0 +1,25 @@
+{
+  "id": "FunctionFieldGoldbachReductionKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Elementary reduction of the function-field Goldbach statement over a finite field to a counting inequality: subtracting a degree-(n-1) polynomial from a monic degree-n polynomial stays monic of degree n, a pigeonhole principle for candidate sets whose bad part is strictly smaller, and the resulting conditional decomposition into a monic irreducible of degree n-1 plus a monic irreducible of degree n. Also packages the prime-power peeling step (a prime power that is not irreducible is a proper prime power; a covering pigeonhole then yields an irreducible pair) and the different-degree interface: for monic `C`, the map `B ↦ f - C * B` produces monic `b` of degree `n` with `b ≡ f [MOD C]` and second-highest coefficient lowered by one.",
+  "path": "lean/GoldbachCircleToolkit/FunctionFieldGoldbachReductionKit.lean",
+  "import": "GoldbachCircleToolkit.FunctionFieldGoldbachReductionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.sub_monic_of_natDegree_pred",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.exists_irreducible_pair_of_card_lt",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.exists_pair_of_counting_bound",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.IsPrimePower",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.IsProperPrimePower",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.isProperPrimePower_of_isPrimePower_of_not_irreducible",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.exists_irreducible_pair_of_cover_card_lt",
+    "GoldbachCircleToolkit.FunctionFieldGoldbachReduction.sub_mul_monic_shift"
+  ],
+  "references": [
+    "lean/Examples/FunctionFieldGoldbachReductionKitDemo.lean",
+    "docs/attribution.d/FunctionFieldGoldbachReductionKit.md"
+  ]
+}

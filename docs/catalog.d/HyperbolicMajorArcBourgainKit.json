@@ -1,0 +1,46 @@
+{
+  "id": "HyperbolicMajorArcBourgainKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib TT* large-values duality, hyperbolic major-arc clique and Fejér-smoothed separated large-sieve edge bounds, general γ ∈ (0,1) and Bourgain critical γ = 1/3 weighted hyperbolic major-arc kernels, Bourgain critical L⁶ large-value estimate, complete-interval cubic Weyl global hyperbolic envelope, and odd/even grid max-sampling continuous-to-discrete L⁶ bridge.",
+  "path": "lean/GoldbachCircleToolkit/HyperbolicMajorArcBourgainKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.phaseExp",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.evalPhase",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.inHypArc",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.maxDivisor",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.hypArcEdges",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.hypArcWeight",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.tt_star_bound",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.hyperbolic_major_arc_clique_bound",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.cubic_weyl_twice_diff",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.linCap_rational_sum_bound",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.cubic_weyl_fourth_pow",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.cubic_weyl_outside_hypArc",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.cubic_weyl_minor_arc",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.uniform_maxDivisor",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.hyperbolic_major_arc_edge_bound",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.hyperbolic_major_arc_edge_bound_eps",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.weighted_major_arc_kernel_general",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.weighted_major_arc_kernel_cubic",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.weighted_major_arc_kernel_cubic_small_set",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.weighted_major_arc_kernel_cubic_eps",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.tt_star_bourgain_large_values",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.cubic_weyl_hypArcWeight_envelope",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.tt_star_weyl_large_values",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.odd_even_grid_max_sampling",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.dyadic_l6_sum_le",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.continuous_high_amp_l6_bridge",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.continuous_high_amp_bourgain_z5",
+    "GoldbachCircleToolkit.HyperbolicMajorArcBourgain.continuous_high_amp_bourgain_z5_eps"
+  ],
+  "references": [
+    "lean/Examples/HyperbolicMajorArcBourgainKitDemo.lean",
+    "docs/attribution.d/HyperbolicMajorArcBourgainKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.HyperbolicMajorArcBourgainKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ArithmeticDivisorConstantsKit"
+  ]
+}

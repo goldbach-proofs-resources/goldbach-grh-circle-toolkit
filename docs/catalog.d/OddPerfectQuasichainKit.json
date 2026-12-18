@@ -1,0 +1,19 @@
+{
+  "id": "OddPerfectQuasichainKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Quasisolution characterization 5*p*q = p^2+q^2+p+q+1, descent/ascent (Vieta) steps, and realization of every quasisolution as a consecutive pair of the sequence tseq.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectQuasichainKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectQuasichainKit.quasisolution_iff_eq",
+    "GoldbachCircleToolkit.OddPerfectQuasichainKit.quasisolutions_from_sequence"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectQuasichainKitDemo.lean",
+    "docs/attribution.d/OddPerfectQuasichainKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddPerfectQuasichainKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

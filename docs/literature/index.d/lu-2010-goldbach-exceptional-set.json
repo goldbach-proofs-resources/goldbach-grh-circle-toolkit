@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "lu-2010-goldbach-exceptional-set",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Exceptional set of Goldbach number",
+  "title_alt": [
+    "卢文超（2010）哥德巴赫数的例外集（无条件二元哥猜例外集 E(X) << X^0.879 经典世界纪录）"
+  ],
+  "authors": [
+    "Wen Chao Lu"
+  ],
+  "year": 2010,
+  "language": "en",
+  "venue": "Journal of Number Theory 130(10) (2010), 2359-2392",
+  "identifiers": {
+    "doi": "10.1016/j.jnt.2010.03.017",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1968608665",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "FareySobolevKit",
+      "CongruenceVarianceCircleKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "2010–2018 年间保持近十年的无条件二元哥德巴赫例外集世界纪录：综合改进的零点密度估计与主弧精细分拆，将 Li (2000) 的 E(X) << X^0.914 实质推进至 E(X) << X^0.879。",
+  "key_results": [
+    "Proves unconditionally that the binary Goldbach exceptional set satisfies E(X) = #{even n <= X : n != p_1 + p_2} << X^{0.879}, breaking the 0.9 barrier for the first time and improving H. Z. Li's (2000) record X^{0.914}.",
+    "Combines refined log-free / near-1 zero-density estimates for Dirichlet L-functions with Montgomery-Vaughan's circle-method exceptional-set framework and careful treatment of a potential Landau-Siegel zero.",
+    "Forms the decisive bridge on the unconditional Goldbach exceptional-set ladder between Montgomery-Vaughan (1975, X^{1-delta}) / Li (2000, X^{0.914}) and Pintz (2018, X^{0.72})."
+  ],
+  "digest_path": "docs/literature/digests/lu-2010-goldbach-exceptional-set.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.1016/j.jnt.2010.03.017 + OpenAlex W1968608665 + Pintz 2018 / Montgomery-Vaughan 1975 ladder cross-check + verify_batch_9a.py Goldbach exponent & r_2(2n)>0 check)",
+    "summary": "无条件二元哥德巴赫例外集突破 0.9 门槛（推进至 X^0.879）的经典同行评审里程碑，圆法与零点密度耦合架构可靠；注意事项在于隐含常数非显式，且该无条件指数 0.879 已被 Pintz (2018, X^{0.72}) 及 2026 年新进展（如拟 GRH 7/12 与 GRH 0.345）定量超越。",
+    "caveats": [
+      "定量纪录已被后续超越：本文无条件纪录 E(X) << X^{0.879} 已于 2018 年被 Pintz（pintz-2018-explicit-formula-ii-exceptional-set）借显式公式主弧技术大幅改进至 E(X) << X^{0.72}，并在 2026 年出现进一步推进（如拟 GRH 下 7/12 及 GRH 下 0.345）；现代定量引用应以最新无条件/条件纪录为准。",
+      "常数非显式性（constants_effective: false）：证明涉及精细的 Dirichlet L-函数零点密度分区域估计与潜在 Siegel 零点情形分治，仅给出渐近大 O 界，未给出显式常数 C 与阈值 X_0。",
+      "例外集框架的本质上限：与 Montgomery-Vaughan (1975) 一样，本文以均方与零点密度控制例外集上界，不能直接消除所有大偶数例外（B09）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1016/j.jnt.2010.03.017",
+        "notes": "Journal of Number Theory 130(10) (2010), 2359-2392 官方 DOI 落地页（OpenAlex W1968608665）。"
+      }
+    ],
+    "copyright_note": "Elsevier Journal of Number Theory 版权期刊文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查单与官方 DOI 指针，不镜像或托管原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2010-published",
+    "versions": [
+      {
+        "version": "2010-published",
+        "date": "2010",
+        "note": "J. Number Theory 130(10) (2010), 2359-2392"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

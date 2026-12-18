@@ -1,0 +1,33 @@
+{
+  "id": "A3APKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Combinatorial kernel of the three-wire diagonal argument: for a three-AP-free set B contained in {1, ..., floor(n/3)} the triples of edge labels (i, j, k) in {1, ..., n}^3 with j - i in B, k - j in B and k - i in 2 * B are exactly the diagonal triples (i, i + u, i + 2u); they number sum over u in B of (n - 2u), hence at least floor(n/3) * card B, and each surviving triple is determined by any one of its three pairs. A nonnegative quantity delta that is restriction-monotone on that diagonal therefore satisfies delta * log2 (floor(n/3) * card B) <= S * log2 n, and 3 * delta <= 2 * S once (floor(n/3) * card B)^2 >= n^3. No spectral, tensor or analytic input is used or claimed: the price step is one explicit hypothesis.",
+  "path": "lean/GoldbachCircleToolkit/A3APKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.A3AP.ThreeAPFree",
+    "GoldbachCircleToolkit.A3AP.threeAPFree_iff_root",
+    "GoldbachCircleToolkit.A3AP.restrictedTriples",
+    "GoldbachCircleToolkit.A3AP.diagonalTriples",
+    "GoldbachCircleToolkit.A3AP.restrictedTriples_eq_diagonalTriples",
+    "GoldbachCircleToolkit.A3AP.card_restrictedTriples",
+    "GoldbachCircleToolkit.A3AP.le_card_restrictedTriples",
+    "GoldbachCircleToolkit.A3AP.determined_by_first_two",
+    "GoldbachCircleToolkit.A3AP.determined_by_last_two",
+    "GoldbachCircleToolkit.A3AP.determined_by_first_and_last",
+    "GoldbachCircleToolkit.A3AP.semiperimeter_bound'",
+    "GoldbachCircleToolkit.A3AP.semiperimeter_bound",
+    "GoldbachCircleToolkit.A3AP.three_delta_le_two_mul_of_sq_ge_cube"
+  ],
+  "references": [
+    "docs/attribution.d/A3APKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.A3APKit",
+  "imports": [
+    "Mathlib.Data.Finset.Interval",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Base",
+    "Mathlib.Combinatorics.Additive.AP.Three.Defs",
+    "Mathlib.Tactic"
+  ]
+}

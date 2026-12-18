@@ -7,7 +7,7 @@
 - **作者与出处**：Lowell Schoenfeld，*Mathematics of Computation* 30 (1976), no. 134, 337–360（**Corrigendum**：*Math. Comp.* 30 (1976), no. 136, p. 900；`DOI: 10.2307/2005976` · `Zbl 0326.10037`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（RH 下的 $\frac{1}{8\pi}\sqrt{x}(\log x)^2$ 显式 $\psi/\theta$ 界严谨可靠且直连本仓与上游 Lean 证明链；但论文存在同卷 p. 900 勘误且同时含条件与无条件两类定理）
 - **核心假设**：黎曼猜想 `rh`（经典 $\frac{1}{8\pi}$ 显式界）；另有无条件（`unconditional` + `finite-rh`）分支；**全显式有效常数**（`constants_effective: true`）
-- **关联本仓模块与指南**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)
+- **关联本仓模块与指南**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)
 
 ## 2. 核心问题与一页导读
 
@@ -19,7 +19,7 @@
 
 - **RH 条件显式 $\psi(x)$ 界**：假定 RH，则对一切 $x \ge 73.2$ 成立
   $$|\psi(x) - x| < \frac{1}{8\pi}\,\sqrt{x}\,(\log x)^2.$$
-  （对应上游已合并 Lean 声明 `Conjectures.Goldbach.RhSchoenfeldPsi`，详见本仓 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)。）
+  （对应上游已合并 Lean 声明 `Conjectures.Goldbach.RhSchoenfeldPsi`，详见本仓 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)。）
 - **RH 条件显式 $\theta(x)$ 界**：假定 RH，则对一切 $x \ge 599$ 成立
   $$|\theta(x) - x| < \frac{1}{8\pi}\,\sqrt{x}\,(\log x)^2.$$
   （阈值 `599` 紧贴左极限失效点 $599^-$。）
@@ -41,7 +41,7 @@
 - **强制勘误提示（Corrigendum, p. 900）**：作者在同卷第 136 期（1976 年 10 月）第 900 页发表了 *Corrigendum*，更正了 Part II 正文公式及附表中的若干排版与常数错误。**凡抄录正文无条件附表或 Theorem 11/12 常数前，必须先核对 p. 900 勘误表**。
 - **RH 条件性不可混淆**：本文同时包含无条件定理与 RH 条件定理；$\frac{1}{8\pi}\sqrt{x}(\log x)^2$ 界严格依赖 RH，在任何无条件证明上下文中均不得误用。
 - **$x = 599$ 左极限刀尖边界**：Python 实测表明在 $x = 598.9999$（即 $599^-$）处 $|\theta(x) - x| = 42.4140 > 39.8281 = \frac{\sqrt{x}\log^2 x}{8\pi}$ 严格不成立，恰好在素数 $599$ 跳变后变为 $36.0189 \le 39.8282$。形式化时切勿误把区间写成 $x > 598$ 或忽略左极限。
-- **常数窗口陷阱**：在将 `schoenfeld_theta_transfer` 对接双向 Mertens 命题时，切勿误用 `6605e-9`（详见 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md) 第 3 节）。
+- **常数窗口陷阱**：在将 `schoenfeld_theta_transfer` 对接双向 Mertens 命题时，切勿误用 `6605e-9`（详见 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md) 第 3 节）。
 
 ## 纸笔核查记录
 
@@ -57,11 +57,11 @@
   - `empirical_or_formal_check`: `PASS` — `verify_batch_a.py` 独立复算实测结果：
     - $|\psi(x) - x| \le \frac{1}{8\pi}\sqrt{x}(\log x)^2$（$[2, 300{,}000]$ 全跳点扫描）：最后失败点在 $x = 59^-$（`|53.4557 - 59| = 5.5443 > 5.0814`）；$x = 73.2$ 处 $|\psi(73.2)-73.2| = 1.8951 \le 6.2745$；$x \ge 73.2$ 违例数 `0`，最大比值 `0.918094`（取于 $x = 97^-$）；
     - $|\theta(x) - x| \le \frac{1}{8\pi}\sqrt{x}(\log x)^2$（$[2, 300{,}000]$ 全跳点扫描）：在 $x = 598.9999$（$599^-$）处 $|\theta-x| = 42.4140 > 39.8281$ 严格失败，在 $x = 599.0$ 处 $36.0189 \le 39.8282$ 通过；$x \ge 599$ 违例数 `0`，最大比值 `0.983576`（取于 $x = 809^-$）；
-    - 本仓 `ExplicitChebyshevMertensKit.schoenfeld_theta_transfer` 在 $x = 10^{19}$ 处复算：$E_\theta(10^{19}) = 2.453958 \times 10^{11}$，等效系数 $C_{\mathrm{eff}} = 1073.58 \times 10^{-9}$，与 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md) 实测记录 `1073.6e-9` 吻合至 5 位有效数字。
+    - 本仓 `ExplicitChebyshevMertensKit.schoenfeld_theta_transfer` 在 $x = 10^{19}$ 处复算：$E_\theta(10^{19}) = 2.453958 \times 10^{11}$，等效系数 $C_{\mathrm{eff}} = 1073.58 \times 10^{-9}$，与 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md) 实测记录 `1073.6e-9` 吻合至 5 位有效数字。
 
 ## 7. L3 正文与源码获取指引
 
 - 官方 DOI 落地页：`https://doi.org/10.2307/2005976`（*Math. Comp.* 30 (1976), 337–360；阅读时务必同检同卷 p. 900 Corrigendum）。
 - zbMATH 书目页：`https://zbmath.org/0326.10037`。
 - 查询获取计划：`python scripts/lit_fetch.py --id schoenfeld-1976-chebyshev-bounds`（非营利 MIT/Apache-2.0 兼容独立摘要，不镜像原始 PDF）。
-- 本仓配套实现与指南：[`lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`docs/GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md)。
+- 本仓配套实现与指南：[`lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`docs/research/GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md)。

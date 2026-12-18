@@ -7,7 +7,7 @@
 - **作者与出处**：Terence Tao，*Forum of Mathematics, Pi* 4 (2016), Paper No. e8, 36 pp.（`DOI: 10.1017/fmp.2016.6` · `Zbl 1383.11116` · [`arXiv:1509.05422v4`](https://arxiv.org/abs/1509.05422)，32 页）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（首创「熵递减论证」无条件打破固定移位二点关联奇偶屏障的里程碑；须严格区分对数平均密度 vs 无权自然密度、乘性函数 $\lambda$ vs 素数指示函数、以及固定移位 vs 哥猜大移位 $h = N$）
 - **核心假设**：无条件（`unconditional`），定性 $o(\log\omega(x))$ 界且常数**非有效**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)
+- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)
 
 ## 2. 核心问题与一页导读
 
@@ -25,7 +25,7 @@
 
 1. **对数平均的伸缩不变性**：反证假设 $\sum_{n\le x}\frac{\lambda(n)\lambda(n+1)}{n}$ 显著偏离零。利用 $\lambda(pn) = -\lambda(n)$ 作变量替换 $n \mapsto pn$，**借助 $1/n$ 权重的近似伸缩不变性**，$\sum_{n\le x}\frac{\lambda(n)\lambda(n+p)\mathbf{1}_{p\mid n}}{n}$ 对中等素数 $p \in \mathcal{P}$ 保持同样的大幅偏差。
 2. **熵递减解耦 + 圆法/MRT 收口**：对 $p \in \mathcal{P}$ 求和并切到长 $H$ 的短窗后，应用熵递减论证选出低互信息尺度 $H$，经集中不等式将 $\sum_{p\in\mathcal{P}}\lambda(n+j)\lambda(n+p+j)\mathbf{1}_{p\mid n+j}$ 近似为 $\sum_{p\in\mathcal{P}}\frac{\lambda(n+j)\lambda(n+p+j)}{p}$；再以 Hardy–Littlewood 圆法 + 素数限制定理 + [`matomaki-radziwill-tao-2015-averaged-chowla`](./matomaki-radziwill-tao-2015-averaged-chowla.md) Theorem 1.3 导出矛盾。
-3. **本仓对接定位**：本文是整个「小素数整除图破奇偶」谱系的源头（参见本仓 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)）；后续 [`helfgott-radziwill-2021-expansion-divisibility-parity`](./helfgott-radziwill-2021-expansion-divisibility-parity.md) 用直接图谱扩张取代熵递减大幅提升速率，而 2026 年 [`lichtman-2026-binary-chowla`](./lichtman-2026-binary-chowla.md) 与 [`lu-wang-wu-2026-hl-chowla`](./lu-wang-wu-2026-hl-chowla.md) 进一步转向加权伸缩图。
+3. **本仓对接定位**：本文是整个「小素数整除图破奇偶」谱系的源头（参见本仓 [`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)）；后续 [`helfgott-radziwill-2021-expansion-divisibility-parity`](./helfgott-radziwill-2021-expansion-divisibility-parity.md) 用直接图谱扩张取代熵递减大幅提升速率，而 2026 年 [`lichtman-2026-binary-chowla`](./lichtman-2026-binary-chowla.md) 与 [`lu-wang-wu-2026-hl-chowla`](./lu-wang-wu-2026-hl-chowla.md) 进一步转向加权伸缩图。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

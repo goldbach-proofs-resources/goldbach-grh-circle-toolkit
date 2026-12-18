@@ -1,7 +1,7 @@
 {
   "id": "SelbergApp",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "The Selberg Lambda squared sieve as an instance of Mathlib's abstract framework. Instantiates BoundingSieve with the Lambda squared weight family lambdaSquared w, proves the explicit main term identity mainSum (lambdaSquared w) = 1/G, the Euler product form 1/G = product over p dividing M of (1 - 1/p), the bound |wStar d| <= 1 on the normalised weights of a squarefree modulus, the divisor-count error term tau(M) of the Lambda squared sieve inequality, and a concrete Chebyshev-type bound for pi(N).",
   "path": "lean/GoldbachCircleToolkit/SelbergApp.lean",
   "import": "GoldbachCircleToolkit.SelbergApp",

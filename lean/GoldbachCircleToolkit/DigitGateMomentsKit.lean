@@ -1231,3 +1231,118 @@ theorem transfer_kernel {v : ℝ} (hv : |v| ≤ 1) :
 end BlockTilt
 end
 end GoldbachCircleToolkit.DigitGateMomentsKit
+
+namespace GoldbachCircleToolkit.DigitGateMomentsKit
+section
+namespace IntervalTilt
+
+open MeasureTheory ProbabilityTheory Real Filter
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {D : Ω → ℝ}
+  {u h a b : ℝ}
+
+/-- The two shifted moments cover the closed tails. Any nonnegative integrable
+envelope on the middle interval can pay for the rest, including a sum of
+piecewise constant bounds on overlapping sets. -/
+theorem mgf_le_shifted_add_integral {W : Ω → ℝ} (hh : 0 ≤ h)
+    (hl : Integrable (fun x => exp ((u - h) * D x)) μ)
+    (hr : Integrable (fun x => exp ((u + h) * D x)) μ)
+    (hW : Integrable W μ) (hw : ∀ᵐ x ∂μ, 0 ≤ W x)
+    (hmid : ∀ᵐ x ∂μ, a < D x → D x < b → exp (u * D x) ≤ W x) :
+    mgf D μ u ≤ exp (h * a) * mgf D μ (u - h) +
+      exp (-h * b) * mgf D μ (u + h) + ∫ x, W x ∂μ := by
+  have hc := integrable_exp_mul_of_le_of_le (t := u) hl hr (by linarith) (by linarith)
+  have h₁ := hl.const_mul (exp (h * a))
+  have h₂ := hr.const_mul (exp (-h * b))
+  have hsum : Integrable (fun x => exp (h * a) * exp ((u - h) * D x) +
+      exp (-h * b) * exp ((u + h) * D x)) μ := h₁.add h₂
+  unfold mgf
+  rw [← integral_const_mul, ← integral_const_mul, ← integral_add h₁ h₂,
+    ← integral_add hsum hW]
+  refine integral_mono_ae hc ?_ ?_
+  · exact hsum.add hW
+  filter_upwards [hw, hmid] with x hx hm
+  simp only [← Real.exp_add]
+  rcases le_or_gt (D x) a with ha | ha
+  · apply le_add_of_le_of_nonneg _ hx
+    apply le_add_of_le_of_nonneg _ (exp_pos _).le
+    exact exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_left ha hh])
+  rcases le_or_gt b (D x) with hb | hb
+  · apply le_add_of_le_of_nonneg _ hx
+    apply le_add_of_nonneg_of_le (exp_pos _).le
+    exact exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_left hb hh])
+  exact le_add_of_nonneg_of_le (add_nonneg (exp_pos _).le (exp_pos _).le) (hm ha hb)
+
+/-- Exponential Markov bound for a measurable subset of the upper tail.
+The ambient measure need not be finite. -/
+theorem measure_le_mgf_div {s : Set Ω} (hs : MeasurableSet s)
+    (hsub : ∀ x ∈ s, a ≤ D x) (hu : 0 ≤ u)
+    (hc : Integrable (fun x => exp (u * D x)) μ) :
+    μ.real s ≤ mgf D μ u / exp (u * a) := by
+  have hbound : ∀ x, s.indicator (fun _ => exp (u * a)) x ≤ exp (u * D x) := by
+    intro x
+    by_cases hx : x ∈ s
+    · rw [Set.indicator_of_mem hx]
+      exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hsub x hx) hu)
+    rw [Set.indicator_of_notMem hx]
+    exact (exp_pos _).le
+  have hi : Integrable (s.indicator (fun _ => exp (u * a))) μ := by
+    refine hc.mono' (measurable_const.indicator hs).aestronglyMeasurable (ae_of_all _ fun x => ?_)
+    rw [Real.norm_of_nonneg (Set.indicator_nonneg (fun _ _ => (exp_pos _).le) x)]
+    exact hbound x
+  rw [le_div_iff₀ (exp_pos _), ← smul_eq_mul, ← integral_indicator_const _ hs]
+  exact integral_mono hi hc hbound
+
+/-- The open interval excludes both endpoints, even for atomic measures.
+The shifted integrability hypotheses imply integrability at the center. -/
+theorem mgf_le_shifted_add_measure (hD : Measurable D) (hu : 0 ≤ u) (hh : 0 ≤ h)
+    (hl : Integrable (fun x => exp ((u - h) * D x)) μ)
+    (hr : Integrable (fun x => exp ((u + h) * D x)) μ) (a b : ℝ) :
+    mgf D μ u ≤ exp (h * a) * mgf D μ (u - h) +
+      exp (-h * b) * mgf D μ (u + h) + exp (u * b) * μ.real {x | a < D x ∧ D x < b} := by
+  let s := {x | a < D x ∧ D x < b}
+  have hs : MeasurableSet s := hD measurableSet_Ioo
+  have hc := integrable_exp_mul_of_le_of_le (t := u) hl hr (by linarith) (by linarith)
+  have hi : Integrable (s.indicator (fun _ => exp (u * b))) μ := by
+    refine (hc.const_mul (exp (u * b - u * a))).mono'
+      (measurable_const.indicator hs).aestronglyMeasurable (ae_of_all _ fun x => ?_)
+    by_cases hx : x ∈ s
+    · rw [Set.indicator_of_mem hx, Real.norm_of_nonneg (exp_pos _).le, ← Real.exp_add]
+      exact exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_left hx.1.le hu])
+    rw [Set.indicator_of_notMem hx, norm_zero]
+    exact mul_nonneg (exp_pos _).le (exp_pos _).le
+  rw [mul_comm (exp (u * b)), ← smul_eq_mul (μ.real s) (exp (u * b)),
+     ← integral_indicator_const _ hs]
+  apply mgf_le_shifted_add_integral hh hl hr hi
+  · exact ae_of_all _ (Set.indicator_nonneg fun _ _ => (exp_pos _).le)
+  refine ae_of_all _ fun x ha hb => ?_
+  rw [Set.indicator_of_mem (show x ∈ s from ⟨ha, hb⟩)]
+  exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left hb.le hu)
+
+/-- A lower bound for the central moment and two upper bounds for its neighbors
+give an explicit lower bound on interval mass. No normalizing constant is needed. -/
+theorem lower_le_measure_of_three_moments (hD : Measurable D) (hu : 0 ≤ u) (hh : 0 ≤ h)
+    (hl : Integrable (fun x => exp ((u - h) * D x)) μ)
+    (hr : Integrable (fun x => exp ((u + h) * D x)) μ)
+    {L C R : ℝ} (hL : mgf D μ (u - h) ≤ L) (hC : C ≤ mgf D μ u)
+    (hR : mgf D μ (u + h) ≤ R) (a b : ℝ) :
+    (C - (exp (h * a) * L + exp (-h * b) * R)) / exp (u * b) ≤
+      μ.real {x | a < D x ∧ D x < b} := by
+  rw [div_le_iff₀ (exp_pos _), mul_comm _ (exp (u * b))]
+  linarith only [hC, mgf_le_shifted_add_measure hD hu hh hl hr a b,
+    mul_le_mul_of_nonneg_left hL (exp_pos (h * a)).le,
+    mul_le_mul_of_nonneg_left hR (exp_pos (-h * b)).le]
+
+/-- A strictly positive certified surplus forces positive mass in the open interval. -/
+theorem measure_pos_of_three_moments (hD : Measurable D) (hu : 0 ≤ u) (hh : 0 ≤ h)
+    (hl : Integrable (fun x => exp ((u - h) * D x)) μ)
+    (hr : Integrable (fun x => exp ((u + h) * D x)) μ)
+    {L C R : ℝ} (hL : mgf D μ (u - h) ≤ L) (hC : C ≤ mgf D μ u)
+    (hR : mgf D μ (u + h) ≤ R) (hgap : exp (h * a) * L + exp (-h * b) * R < C) :
+    0 < μ.real {x | a < D x ∧ D x < b} :=
+  lt_of_lt_of_le (div_pos (sub_pos.mpr hgap) (exp_pos _))
+    (lower_le_measure_of_three_moments hD hu hh hl hr hL hC hR a b)
+
+end IntervalTilt
+end
+end GoldbachCircleToolkit.DigitGateMomentsKit

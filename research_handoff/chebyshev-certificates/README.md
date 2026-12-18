@@ -9,12 +9,12 @@ Büthe 对 $x$ 两侧的邻域做 Logan 核平滑，使用 FFT 和带限插值�
 ## 怎样接到 `0.94` 的题目
 
 1. 先确定父题实际需要哪一侧。证明 $x-\psi(x)$ 的上界时，可用被阶跃权逐点控制的平滑权给 $\psi(x)$ 做下界。对另一侧选相应的上包络。分别核对平滑主项、阶跃端点和显式公式的余项。
-2. 取高度 $T$，把较高零点的贡献用零点计数和核衰减控制。对选出的较低零点用符号变化认证区间，并检查区间互不相交。未列零点和额外重数也要计入预算。适用的已验收显式公式与 RH 入口见仓库指南。 [显式界入口](../../docs/GRH_EXPLICIT_BOUNDS.md)
+2. 取高度 $T$，把较高零点的贡献用零点计数和核衰减控制。对选出的较低零点用符号变化认证区间，并检查区间互不相交。未列零点和额外重数也要计入预算。适用的已验收显式公式与 RH 入口见仓库指南。 [显式界入口](../../docs/research/GRH_EXPLICIT_BOUNDS.md)
 3. 在 $t=\log x$ 网格上计算带符号的零点和。固定 Riemann–Siegel 截断长度时，可以用一次打包卷积产生一整段有限 Dirichlet 和，再插值到各个括区端点。先单独验证对数、相位、修正项和截断误差，合到端点 Hardy $Z$ 的符号检查里。低位或难以定号的行可以单独回退到 Euler–Maclaurin。 [Riemann–Siegel 与 Euler–Maclaurin 源码](https://github.com/smmercuri/zeta)
 4. 对于已核验的零点区间，每个半宽可独立选取。`sum_phase_error` 把系数扰动和相位扰动按项相加，因而可以给难定号、谱权又小的零点留较宽的区间。需要在原题的整个 $\log x$ 窗口重核总误差。
 5. 在相位网格的每个单元上检查四个样点构造的 Bernstein 控制值。`upper_on_cell` 把控制值上界、样点误差和四阶导数界合成整个单元的上界。完成各带后，可把同一批已核验零点复用于相邻题目。素数倒数和的收口见本仓的显式界模块。 [Mertens Abel 与端点工具](../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)
 
-针对 $0.94$，还需为目标区间核定平滑与尾项参数，完成全量零点区间和网格输入的认证，并让该侧的总误差界落到 $0.94\sqrt{x}$ 以内。Mertens 的较宽单侧预算可以用来练通这条链，紧界或长区间需要独立的误差预算。 [Büthe 论文](https://arxiv.org/html/1511.02032v2) · [同行 Mertens 路线](../../docs/MERTENS_PEER_LEARNING.md)
+针对 $0.94$，还需为目标区间核定平滑与尾项参数，完成全量零点区间和网格输入的认证，并让该侧的总误差界落到 $0.94\sqrt{x}$ 以内。Mertens 的较宽单侧预算可以用来练通这条链，紧界或长区间需要独立的误差预算。 [Büthe 论文](https://arxiv.org/html/1511.02032v2) · [同行 Mertens 路线](../../docs/research/MERTENS_PEER_LEARNING.md)
 
 ## Lean 核验
 

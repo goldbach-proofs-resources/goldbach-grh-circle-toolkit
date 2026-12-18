@@ -1,0 +1,18 @@
+{
+  "id": "CyclicResiduePairEnergyKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact gcd reduction of centered cyclic residue neighborhoods and weighted pair-energy bounds, including arbitrary signed pair masks",
+  "path": "lean/GoldbachCircleToolkit/CyclicResiduePairEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.scaled_minAbs",
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.fiber_card",
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.degree_pair_abs",
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.gcd_close_iff",
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.gcd_pair_abs",
+    "GoldbachCircleToolkit.CyclicResiduePairEnergy.masked_gcd_pair_abs"
+  ],
+  "references": ["docs/attribution.d/CyclicResiduePairEnergyKit.md"],
+  "import": "GoldbachCircleToolkit.CyclicResiduePairEnergyKit",
+  "imports": ["Mathlib"]
+}

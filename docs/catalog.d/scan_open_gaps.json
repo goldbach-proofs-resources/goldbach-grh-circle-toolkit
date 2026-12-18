@@ -1,0 +1,15 @@
+{
+  "id": "scan_open_gaps",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "扫描本地题库或计算社区传递导入闭包",
+  "path": "scripts/scan_open_gaps.py",
+  "argv": [
+    "python",
+    "scripts/scan_open_gaps.py",
+    "--repo",
+    "UPSTREAM"
+  ],
+  "requires": "本地上游 checkout（gaps 元数据自动探测 gaps.json / research/gaps.json，可用 --gaps 覆盖）",
+  "output": "stdout"
+}

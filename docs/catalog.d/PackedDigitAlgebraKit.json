@@ -1,0 +1,26 @@
+{
+  "id": "PackedDigitAlgebraKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "纯 Mathlib base-B 打包字逐位算术恒等式与无解包卷积系数提取：除法/取余窗口（pack_ediv_split/pack_emod_split/pack_window）、守卫单 digit（digit_pack/guarded_eval_digit/guarded_convolution_digit）、Bernstein 控制值（bernsteinLeft18_pack）、bit-select Hadamard（packed_hadamard）、定点舍入右移（packed_round_right）",
+  "path": "lean/GoldbachCircleToolkit/PackedDigitAlgebraKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PackedDigitAlgebra.pack_ediv_split",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.pack_emod_split",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.pack_window",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.digit_pack",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.guarded_eval_digit",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.guarded_convolution_digit",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.bernsteinLeft18_pack",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.packed_hadamard",
+    "GoldbachCircleToolkit.PackedDigitAlgebra.packed_round_right"
+  ],
+  "references": [
+    "lean/Examples/PackedDigitAlgebraKitDemo.lean",
+    "docs/attribution.d/PackedDigitAlgebraKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PackedDigitAlgebraKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -7,7 +7,7 @@
 - **作者与出处**：Michael Rubinstein（University of Waterloo），官方项目主页 [`math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/`](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)（`zeta-paper_v2` 265 页，2026-11-22，自 11-21 的 164 页 v1 扩写；`rh-outline` v1.5 共 45 页，2026-11-27，均开放 PDF 与 LaTeX 源码）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（权威解析数论学者编写的实时拆解学习指南，但作者明示为 AI 辅助 work-in-progress 草稿，正文尚未逐条补全全部核心引理，最终数学效力依托 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)）
 - **核心假设**：无条件（`unconditional`——对已内核证毕之 RH 形式化证明的阐释）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`PlancherelMellinPrimeKit.lean`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`PlancherelMellinPrimeKit.lean`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)
 
 ## 2. 核心问题与一页导读
 

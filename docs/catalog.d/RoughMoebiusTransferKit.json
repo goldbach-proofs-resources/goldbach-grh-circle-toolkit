@@ -1,0 +1,24 @@
+{
+  "id": "RoughMoebiusTransferKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Factor a rough Möbius sum by its least prime and transfer weighted prime interval estimates with a truncated harmonic loss. Impose coprimality at a cost from the large prime factors of the modulus.",
+  "path": "lean/GoldbachCircleToolkit/RoughMoebiusTransferKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.rough",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.cutoff",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.peel",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.norm_rough_le",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.card_removed_le",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.norm_removed_le",
+    "GoldbachCircleToolkit.RoughMoebiusTransfer.norm_coprime_rough_le"
+  ],
+  "references": [
+    "docs/attribution.d/RoughMoebiusTransferKit.md",
+    "lean/Examples/RoughMoebiusTransferKitDemo.lean"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.RoughMoebiusTransferKit"
+}

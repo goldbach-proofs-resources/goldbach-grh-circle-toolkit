@@ -1,0 +1,25 @@
+{
+  "id": "SequentialObservationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Count points using finite observations that reveal earlier tuple coordinates in order. Bound the fibres left after each next coordinate is supplied, with a separate estimate for subsets of a fixed ambient set.",
+  "path": "lean/GoldbachCircleToolkit/SequentialObservationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.tuple",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.same_tuple",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.diminish",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.reveals",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.chain",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.log_bound",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.product_bound",
+    "GoldbachCircleToolkit.ProjectionEntropy.SideInformation.subset_bound"
+  ],
+  "import": "GoldbachCircleToolkit.SequentialObservationKit",
+  "imports": [
+    "GoldbachCircleToolkit.ProjectionEntropyKit"
+  ],
+  "references": [
+    "lean/Examples/SequentialObservationKitDemo.lean",
+    "docs/attribution.d/SequentialObservationKit.md"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "bhowmik-grimmelt-2026-goldbach-exceptional-set",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The exceptional set of the Goldbach problem",
+  "title_alt": [
+    "哥德巴赫问题例外集综述、全显式主弧公式与稀疏 Hardy-Littlewood 排除 Siegel 零点"
+  ],
+  "authors": [
+    "Gautami Bhowmik",
+    "Lasse Grimmelt"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2607.27282v2 (preprint, 2026-08-13; to appear in Analysis Mathematica)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2607.27282",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures",
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "MajorArcSingular",
+      "GallagherMeanSquareKit",
+      "ZetaZeroDensityKit",
+      "BinaryBridgeAndRecentGoldbachKit"
+    ]
+  },
+  "one_line_takeaway": "致敬 Pintz 75 岁寿辰的哥猜例外集权威综述加两项新结果：光滑主弧全零点显式均方公式（0 < theta < 4/9，Prop. 7.5）及稀疏双边 Hardy-Littlewood 界在低尺度 X = r^A (A > 5/2) 下排除 Siegel 零点（Theorem 8.2）。",
+  "key_results": [
+    "Sections 1-6 (Survey): Unified exposition of Goldbach exceptional set bounds from Hardy-Littlewood conditional X^(2*Theta - 1/2 + eps), Van der Corput-Chudakov-Estermann, and Montgomery-Vaughan X^(1-delta) to Pintz's X^0.72 via generalized singular series.",
+    "Proposition 7.5 & Lemma 7.6 (New smooth fully explicit major-arc formula): Using b_R(n) = sum_{q<=R} c_q(n) G_{T_q}(n) with R = X^theta (0 < theta < 4/9), eta = R^(-1/4), T_q = eta*X*q/R, proves sum_{N<=X} |r_phi(N) - N*S(N) - M(N;R) - Z(N;R)|^2 << (X^(3-theta) + X^(13/5)) (log X)^5 keeping every trivial and non-trivial zero of L(s, chi) (cond <= R) explicit.",
+    "Theorem 8.2 (New sparse HL => no Siegel zeros): Fix A > 5/2 and delta in (0,1); if delta*S(N)*N <= r_2(N) <= (2-delta)*S(N)*N holds for all but <= X^(3/5) even N in [X/2, X] divisible by r_tilde (X = r_tilde^A), then no primitive real character mod r_tilde has a real zero beta_tilde > 1 - c(delta)/log X."
+  ],
+  "digest_path": "docs/literature/digests/bhowmik-grimmelt-2026-goldbach-exceptional-set.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + arXiv:2607.27282v2 full-text HTML §§1-8 + verify_batch_11b.py §2)",
+    "summary": "已逐节精读 arXiv:2607.27282v2 全文 HTML §§1-8 并在 verify_batch_11b.py §2 独立复核全部主弧与例外集指数（theta < 4/9, minor-arc 13/5, A > 5/2 <=> 1-1/A > 3/5）；审计捕获三处原文技术笔误（§7.5 误将零点衰减阈值 N/T_q 倒印为 T_q/N；Lemma 7.6 残留未定义符号 c_phi；Lemma 7.2/7.3 中 T_q 写含 N 而 Parseval 需改为 Prop. 7.5 的 T_q = eta X q / R），并指出定理 8.2 依赖双边界且常数非有效。",
+    "caveats": [
+      "原文 §7.5 倒置笔误实测排雷：在解释 Lemma 7.6 式 (7.19) 的衰减因子 (1 + (|Im rho_1| + |Im rho_2|) T_q/N)^(-A) 时，正文误印为 'zeros with |Im rho_i| somewhat larger than T_q/N negligible'，实应为 N/T_q（因 T_q/N << 1 而 N/T_q = R/(eta q) >> 1）。",
+      "§7.2-§7.5 两处轻微记号遗留：(a) Lemma 7.6 称 B_phi(1,1) = c_phi，但式 (7.1) 已归一为 1 且全文未定义 c_phi；(b) Lemma 7.2-7.3 将 T_q 写作 eta N q/R，但在 Lemma 7.3 对 N <= X 施用 Parseval 时要求核 b_R_hat 不依赖 N，正确取法为 Prop. 7.5 中的 T_q = eta X q/R；此外 §6.2 与 Theorem 6.3 对 Pintz [20]/[21] 的引用标号有两处互换。",
+      "定理 8.2 排除 Siegel 零点必须同时假定 r_2(N) 的下界 delta*S(N)*N 与上界 (2-delta)*S(N)*N（因偶二次特征 chi(-1)=+1 会使 r_2(N) 翻倍至 ~2 S(N)N 而奇特征 chi(-1)=-1 使其趋近 0），且阈值 r_0(A, delta) 因调用 Pintz 非有效常数而不可计算。",
+      "综述止步于 Pintz 2018 的 X^0.72（未涵盖更新的 Pintz-Althoefer 2026 X^(7/12+eps)），且 Prop. 7.5 在 minor arc 端受 Vinogradov 界限制于 X^(13/5)（对应例外集 3/5 天花板），同时因引入 eta = R^(-1/4) 缩短了平均窗 T_q。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2607.27282",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2607.27282v2）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2607.27282.pdf",
+        "notes": "arXiv 官方开放 PDF（arXiv:2607.27282v2，2026-08-13）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2607.27282v2，arXiv 永久非独占许可）；本仓仅保留独立撰写的摘要、勘误记录与官方指针，不镜像原文 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2607.27282v2",
+    "versions": [
+      {
+        "version": "arXiv:2607.27282v1",
+        "date": "2026-07-29",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "arXiv:2607.27282v2",
+        "date": "2026-08-13",
+        "note": "Typographic errors corrected; to appear in Analysis Mathematica (full HTML audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

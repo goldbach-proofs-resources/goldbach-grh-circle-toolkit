@@ -1,0 +1,25 @@
+{
+  "id": "PolynomialMultiplicityKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Bound binomial moments of polynomial vanishing orders on arbitrary weighted finite samples over any field.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialMultiplicityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolyHits.mult",
+    "GoldbachCircleToolkit.PolyHits.degrees",
+    "GoldbachCircleToolkit.PolyHits.exists_predictor",
+    "GoldbachCircleToolkit.Replica.moment_le",
+    "GoldbachCircleToolkit.PolyHits.weightedMoment_le",
+    "GoldbachCircleToolkit.PolyHits.weightedTail_le",
+    "GoldbachCircleToolkit.PolyHits.gridPolyMoment_eq",
+    "GoldbachCircleToolkit.PolyHits.resetPolyMoment_eq"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialMultiplicityKit",
+  "imports": [
+    "GoldbachCircleToolkit.MultiplicityProjectionKit"
+  ],
+  "references": [
+    "lean/Examples/PolynomialMultiplicityKitDemo.lean",
+    "docs/attribution.d/PolynomialMultiplicityKit.md"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "SharedTargetRoundingKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Preserve one positive target energy by a single vector while simultaneously bounding every complex-linear test in a normed target space.",
+  "path": "lean/GoldbachCircleToolkit/SharedTargetRoundingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SharedTargetRoundingKit.roundTarget"
+  ],
+  "references": [
+    "docs/attribution.d/SharedTargetRoundingKit.md",
+    "lean/Examples/SharedTargetRoundingKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SharedTargetRoundingKit",
+  "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Basic"
+  ]
+}

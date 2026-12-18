@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "gersh-2026-ternary-goldbach-lean",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "ternary-goldbach-lean: A Lean 4 formalization of the ternary (weak) Goldbach theorem",
+  "title_alt": [
+    "gersh/ternary-goldbach-lean：带显式计算信任边界与 LeanCompCert 回执账本的 Helfgott 三素数定理 Lean 4 形式化"
+  ],
+  "authors": [
+    "Gershon Bialer"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (gersh/ternary-goldbach-lean, Apache-2.0, Lean v4.32.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "gersh/ternary-goldbach-lean"
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-ternary",
+      "circle-method",
+      "prime-distribution-explicit",
+      "computational-verification",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "vaughan-identity",
+      "large-sieve",
+      "explicit-formula-zeros",
+      "interval-arithmetic-cert",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "finite-rh",
+      "conditional-other"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "ChebyshevKernelSieveKit",
+      "FareySobolevKit",
+      "OscillatoryIntegralSmoothingKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "Helfgott 三素数定理的早期大规模 Lean 4.32.1 工程（16,267 个 .lean 文件，Apache-2.0，零 sorry / 零 native_decide）：以 93 条命名外部计算原子显式刻画信任边界并配 13 个 ext/ 工具包与 Phala/LeanCompCert 迁移账本；体量与公理数显著重于 calr3/ternary-goldbach。",
+  "key_results": [
+    "Formalizes Math.Problems.TernaryGoldbach.ternary_goldbach : forall n : Nat, Odd n -> 7 <= n -> IsThreePrimeSum n without sorry or native_decide, exposing a transparently audited trust boundary of 96 atoms in FULL mode (3 Lean foundations + 93 named external/source atoms covering bounded zero verifications, finite tables, and the Helfgott-Platt range; 105 atoms in FAST mode with 9 HeavyCertificateStub placeholders).",
+    "Constructs a parameterized PhalaEvidenceBoundary / TGPhalaEvidence bundle (70 empirical + 40 finite-certificate = 110 fields) whose foundation-only theorems ternary_goldbach_of_evidence / ternary_goldbach_of_phala_evidence use only the 3 standard Lean axioms; the 2026-08-31 route ledger classifies 10 fields as Lean-proved, 25 as receipt-ready, and 75 as proof-incomplete.",
+    "Organizes 13 separately buildable extension packages under ext/ (including interval_arith, quadrature_engine, saddle_point, analytic_nt, kernel_certificates) and an explicitly axiomatized fast development profile (Axiomatized/Statement.lean with 2 explicit development hypotheses)."
+  ],
+  "digest_path": "docs/literature/digests/gersh-2026-ternary-goldbach-lean.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + GitHub API commit 27df23af6a71 inspection of README/Axiomatized Statement/lean-toolchain + Python verification of ternary Goldbach on odd [7, 5000] and trust-atom ledger arithmetic)",
+    "summary": "透明审计计算信任边界的 Helfgott 三素数 Lean 4 工程（16,267 个 .lean 文件 + 305 个 .py 文件，Apache-2.0），在治理规范与 ext/ 数值积分/区间算术基础设施上颇具工程参考价值；核心注意事项为全构建仍留存 93 条命名外部计算原子（对比 calr3/ternary-goldbach 仅留 2 条显式 Prop 假设且仅 459 文件）、Phala 回执迁移仍有 75/110 项未完、工具链旧至 v4.32.1 且全构建需 22 GiB 内存限制，本次离线核查未在本地编译 16,267 个文件。",
+    "caveats": [
+      "93 条命名外部计算原子与 Phala 迁移现状：尽管无 sorry 且已彻底剔除 native_decide，FULL 模式主定理仍依赖 93 条命名外部/文献计算原子（FAST 模式另增 9 条 HeavyCertificateStub 占位公理）；110 项 PhalaEvidence 迁移账本截至 2026-08-31 仅 10 项纯 Lean 证毕、25 项回执就绪，余 75 项处于 proof-incomplete（且 1 项 Ramaré 先驱程序尚未端到端执行声明谓词）。",
+      "与 calr3/ternary-goldbach 的横向定位差异：calr3/ternary-goldbach（v4.35.0，459 文件 + Garald1/RSBounds）已将全部外部前提压缩为仅 2 项纯 Prop 参数（PlattGRH 与 BinaryGoldbachInput）且零自定义公理；若追求极简公理内核与现代工具链，应优先参照 calr3 路线，而 gersh 仓库的主要复用价值在 ext/ 区间算术、求积与信任边界审计框架。",
+      "旧版工具链与极重构建负载：锁定 leanprover/lean4:v4.32.1（远落后于本仓 v4.36.0），共 16,267 个 .lean 文件，默认并发 lake build 曾在 119 GiB 主机触发 OOM，全量 21,957 作业需 TG_JOBS=1 与 22 GiB cgroup 限额耗时约 2 小时 23 分钟；且 README 声明部分历史 parabolic_cylinder 接口因与原文公式不符已被隔离。",
+      "核查范围限制：本次仅通过 GitHub API 核实了锁定提交 27df23af6a712895f22204d0d81102baa74f0ebe、Apache-2.0 许可、lean-toolchain、README.md 与 Axiomatized/Statement.lean，并用 Python 独立验证了 [7, 5000] 全部 2,497 个奇数的三素数表法及信任原子账本加总，未在本地克隆编译 16,267 个 .lean 文件。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/gersh/ternary-goldbach-lean",
+        "pinned_commit": "27df23af6a712895f22204d0d81102baa74f0ebe",
+        "notes": "Apache-2.0，Lean v4.32.1，16,267 个 .lean 文件 + 305 个 .py 文件 + 278 个 .md 文件；内含 13 个 ext/ 包与 Blueprint。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（含保留原始归属声明的 PrimeNumberTheoremAnd 派生分叉），与本仓 Apache-2.0 / MIT 边界兼容；本仓严格不镜像任何第三方 .lean 源码，仅保留独立审校摘要与元数据指针。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:27df23af6a712895f22204d0d81102baa74f0ebe",
+    "versions": [
+      {
+        "version": "commit:27df23af6a712895f22204d0d81102baa74f0ebe",
+        "date": "2026-09-02",
+        "note": "Remove ripgrep dependency from profile audit (16,267 .lean files, Lean v4.32.1)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

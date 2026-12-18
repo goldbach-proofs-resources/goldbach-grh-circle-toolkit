@@ -1,0 +1,24 @@
+{
+  "id": "LinnikK6WheelTailKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "K=6 轮模 Ramanujan 和欧拉积、模 3 立方根轨道矩、全模尾界与双圆盘上半圆盘归约",
+  "path": "lean/GoldbachCircleToolkit/LinnikK6WheelTailKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LinnikK6WheelTail.wheel_ramanujan_sum_eq",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.orbitMoment_four_eq",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.orbitMoment_six_eq",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.mod3_orbit_homogBivPoly_sum",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.omitted_numerator_tail_bound",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.bidisk_pointwise_reduction_upperHalfDisk",
+    "GoldbachCircleToolkit.LinnikK6WheelTail.poly_taylor_box_bound"
+  ],
+  "references": [
+    "lean/Examples/LinnikK6WheelTailKitDemo.lean",
+    "docs/attribution.d/LinnikK6WheelTailKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LinnikK6WheelTailKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

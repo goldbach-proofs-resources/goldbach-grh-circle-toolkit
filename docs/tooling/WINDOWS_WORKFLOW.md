@@ -2,17 +2,19 @@
 
 在 Windows + PowerShell 环境下配合 `CGandGameEngineLearner/goldbach-proofs` 使用本工具包时踩过的工程坑与稳定解法：
 
-## 1. `gh` / `goldbach.py` 在本地代理下的 HTTP/2 断流问题
-如果系统设置了全局代理（如 `127.0.0.1:7890`），`gh` 与 `tools/goldbach.py` 调用 API 时可能出现 `EOF` / `HTTP/2 stream error`。在 PowerShell 中调用前显式清空代理并关闭 Go HTTP/2 client 可稳定解决：
+## 1. 确认当前 CLI 和提交回执
+
+按 [Goldbach CLI v2.12.0](https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0) 说明从 wheel 安装。若 `gh` 出现 HTTP/2 连接中断，可在当前 PowerShell 会话关闭 Go 的 HTTP/2 客户端重试。先确认账号和站点，遇到上传超时先查询原回执，避免重复上传。
 
 ```powershell
 $env:GODEBUG = "http2client=0"
-$env:HTTP_PROXY = ""
-$env:HTTPS_PROXY = ""
-$env:http_proxy = ""
-$env:https_proxy = ""
-python tools/goldbach.py status
+gh auth status
+goldbach-cli --version
+goldbach-cli doctor
+goldbach-cli skills list
 ```
+
+Git 直交请在同一提交运行 `goldbach-cli status --gap ID --problem DESK --wait`。文件直交保留原路径，使用 `goldbach-cli submit proof.lean --gap ID --problem DESK --status`。已有认领在原分支用 `goldbach-cli status --wait`。替换 ID 与 DESK，正式反驳保留 `--kind refute`。优先沿用私密回执的 `status_cmd`。
 
 ## 2. 多工作区快速复用（避免每次从 GitHub 重新克隆与重新编译 `.lake`）
 同时维护主干缓存仓与多个任务工作区时，直接本地克隆干净主干再重设 `origin` 比远端克隆快一个数量级，且不会触发远端断流：
@@ -64,7 +66,7 @@ task.lean:2:0: error: invalid 'import' command, it must be used in the beginning
 UnicodeDecodeError: 'gbk' codec can't decode byte 0xa0 in position 2: illegal multibyte sequence
 ```
 
-调用侧显式指定编码即可（`goldbach.py` 的 `try_export_local_kproof()` 在近期版本已加 `encoding="utf-8", errors="replace"`；自己写的脚本同样要加）：
+在调用侧显式指定解码方式。
 
 ```python
 subprocess.run([...], text=True, encoding="utf-8", errors="replace")
@@ -92,16 +94,9 @@ $env:GH_CONFIG_DIR   = "$ws\.ghconfig"    # gh 的 hosts.yml
 $env:TEMP = "$ws\.tmp"; $env:TMP = "$ws\.tmp"
 ```
 
-### 4.4 临时目录不可写 → KProof 导出失败，退回慢速队列
+### 4.4 确认临时目录可写
 
-`checklemma --export-kproof` 会把 KProof 写到 `tempfile` 默认目录（`%TEMP%`）。沙箱里 `%TEMP%` 不可写时：
-
-```
-checker fault: permission denied (error code: 13)
-  file: C:\Users\<u>\AppData\Local\Temp\test.kproof
-```
-
-`goldbach.py submit` 会因此打印 `checklemma --export-kproof unavailable` 并退回 2 槽慢速队列。把 `TEMP`/`TMP` 指到 workspace 内可写目录后，同一条命令即可正常导出（本机实测：导出产物 1072 字节，并进入 12 槽 Fast-Track、`kernel_verified_at` 立即锁定）。
+本地 Lean 编译或归档检查需要可写的临时目录。若当前会话的 `TEMP`、`TMP` 不可写，可将它们指向工作树外本人可写的私有目录。预检通过仍需正式核验。新 CLI 的源码提交流程见[研究指南](../guides/AGENT_RESEARCH_GUIDE.md)。
 
 ### 4.5 工具安装与 PATH
 

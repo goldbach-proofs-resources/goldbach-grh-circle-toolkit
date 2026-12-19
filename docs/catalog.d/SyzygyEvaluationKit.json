@@ -1,0 +1,48 @@
+{
+  "id": "SyzygyEvaluationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Turn the absence of low-degree polynomial syzygies into lower bounds for integer and rational relations between values at large natural arguments.",
+  "path": "lean/GoldbachCircleToolkit/SyzygyEvaluationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SyzygyEvaluation.Box",
+    "GoldbachCircleToolkit.SyzygyEvaluation.digits",
+    "GoldbachCircleToolkit.SyzygyEvaluation.finite_box",
+    "GoldbachCircleToolkit.SyzygyEvaluation.weight",
+    "GoldbachCircleToolkit.SyzygyEvaluation.width",
+    "GoldbachCircleToolkit.SyzygyEvaluation.order",
+    "GoldbachCircleToolkit.SyzygyEvaluation.Box.product",
+    "GoldbachCircleToolkit.SyzygyEvaluation.combination",
+    "GoldbachCircleToolkit.SyzygyEvaluation.carry_step",
+    "GoldbachCircleToolkit.SyzygyEvaluation.carry_box",
+    "GoldbachCircleToolkit.SyzygyEvaluation.AtCarry",
+    "GoldbachCircleToolkit.SyzygyEvaluation.IsShort",
+    "GoldbachCircleToolkit.SyzygyEvaluation.carry_exists",
+    "GoldbachCircleToolkit.SyzygyEvaluation.NoSyzygy",
+    "GoldbachCircleToolkit.SyzygyEvaluation.NoSyzygy.unique",
+    "GoldbachCircleToolkit.SyzygyEvaluation.NoSyzygy.excludes",
+    "GoldbachCircleToolkit.SyzygyEvaluation.scale",
+    "GoldbachCircleToolkit.SyzygyEvaluation.maxSize",
+    "GoldbachCircleToolkit.SyzygyEvaluation.cleared",
+    "GoldbachCircleToolkit.SyzygyEvaluation.scale_pos",
+    "GoldbachCircleToolkit.SyzygyEvaluation.scale_mul",
+    "GoldbachCircleToolkit.SyzygyEvaluation.cleared_size",
+    "GoldbachCircleToolkit.SyzygyEvaluation.short_of_rational",
+    "GoldbachCircleToolkit.SyzygyEvaluation.primitive",
+    "GoldbachCircleToolkit.SyzygyEvaluation.primitive_size",
+    "GoldbachCircleToolkit.SyzygyEvaluation.from_projective",
+    "GoldbachCircleToolkit.SyzygyEvaluation.NoSyzygy.projective"
+  ],
+  "import": "GoldbachCircleToolkit.SyzygyEvaluationKit",
+  "imports": [
+    "Mathlib.Algebra.GCDMonoid.Finset",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.NumberTheory.Height.NumberField",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/SyzygyEvaluationKitDemo.lean",
+    "docs/attribution.d/SyzygyEvaluationKit.md"
+  ]
+}

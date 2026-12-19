@@ -1,0 +1,31 @@
+{
+  "id": "ModularImageKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "A nonzero integer polynomial simultaneously annihilates all polynomial images of modular roots, independently of the modulus and without monicity assumptions.",
+  "path": "lean/GoldbachCircleToolkit/ModularImageKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ModularImage.Scalable",
+    "GoldbachCircleToolkit.ModularImage.root_scalable",
+    "GoldbachCircleToolkit.ModularImage.scalable_add",
+    "GoldbachCircleToolkit.ModularImage.scalable_mul",
+    "GoldbachCircleToolkit.ModularImage.annihilator",
+    "GoldbachCircleToolkit.ModularImage.residue",
+    "GoldbachCircleToolkit.ModularImage.at_residue",
+    "GoldbachCircleToolkit.ModularImage.family",
+    "GoldbachCircleToolkit.ModularImage.eliminate"
+  ],
+  "import": "GoldbachCircleToolkit.ModularImageKit",
+  "imports": [
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Algebra.Polynomial.Eval.Degree",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic",
+    "Mathlib.RingTheory.Polynomial.ScaleRoots",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/ModularImageKitDemo.lean",
+    "docs/attribution.d/ModularImageKit.md"
+  ]
+}

@@ -10,7 +10,7 @@ arithmetic progressions.
 
 Adapted and formalized in Lean 4 from the mathematical lemmas and appendix
 identities of `fchvvjchvccj-cmyk / -goldbach-ap-prime-error-bounds`
-(commit `a7ba2a5`, Apache-2.0):
+(commit `f186bc4ccbb570a432b17b4dfa50499c00955044`, MIT):
 
 1. **Logarithmic error-bound comparison & monotonicity** (§3, Lemma 3.1, eqs. (10)–(15)):
    - `logBound d x = x / (d * Real.log x)`
@@ -38,6 +38,28 @@ identities of `fchvvjchvccj-cmyk / -goldbach-ap-prime-error-bounds`
      `logDeriv_pow`, `pow_eq_zero_of_support_ge`,
      `truncated_linnik_conv_identity`, `truncated_linnik_conv_identity_37_8`,
      `log_binning_prod_bounds`
+
+MIT License
+
+Copyright (c) 2026 fchvvjchvccj-cmyk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 -/
 
 namespace GoldbachCircleToolkit.ExplicitApBoundsAnalytic

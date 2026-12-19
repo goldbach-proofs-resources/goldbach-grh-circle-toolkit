@@ -1,0 +1,21 @@
+{
+  "id": "DIZeroFrequencyEpsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "把上游 GoldbachCircleToolkit.DIZeroFrequency.norm_cuspKloostermanSum_zero_le 中的尖点相关因子 2^ω(gcd(w,q/w)) 一致地吸收为 c^ε。exists_two_pow_card_primeFactors_le_rpow 证明对每个 ε>0 存在只依赖 ε 的 C>0，使 2^n.primeFactors.card ≤ C·n^ε 对所有 n≥1 成立（阈值 y 取 2^(1/ε) 之上的自然数，y 以上的素因子之积整除 n，故 2^k₂ ≤ n^ε；y 以下的素因子至多 y+1 个）。norm_cuspKloostermanSum_zero_le_eps 结合 gcdWQ ∣ modulusC 给出 ‖cuspKloostermanSum P A 0 n‖ ≤ C·c^ε·(n,c)，norm_cuspKloostermanSum_zero_le_eps_of_le 给出 c ≤ N 时的 C·N^ε·(n,c) 形式。本模块不证 (1.27)，也不形式化 cuspKloostermanSum P A 0 n 与印刷 S_aa(0,n;c) 的等同；常数未优化；n≥1 的假设是必要的，因为 Nat.primeFactors 0 为空而 0^ε=0",
+  "path": "lean/GoldbachCircleToolkit/DIZeroFrequencyEpsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIZeroFrequencyEps.two_pow_card_primeFactors_le_rpow_of_threshold",
+    "GoldbachCircleToolkit.DIZeroFrequencyEps.exists_two_pow_card_primeFactors_le_rpow",
+    "GoldbachCircleToolkit.DIZeroFrequencyEps.norm_cuspKloostermanSum_zero_le_eps",
+    "GoldbachCircleToolkit.DIZeroFrequencyEps.norm_cuspKloostermanSum_zero_le_eps_of_le"
+  ],
+  "references": [
+    "lean/Examples/DIZeroFrequencyEpsKitDemo.lean",
+    "docs/attribution.d/DIZeroFrequencyEpsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIZeroFrequencyEpsKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIZeroFrequencyKit"
+  ]
+}

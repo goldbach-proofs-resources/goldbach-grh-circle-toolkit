@@ -1,0 +1,53 @@
+{
+  "id": "PolynomialMoebiusKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "The Moebius function of F[X] and the Moebius sums over the monic polynomials of a fixed degree, split by constant term: the divisor identity sum over d dividing p of mu(d) = [p = 1], the double-counting identity it yields, the counts of monic polynomials with a given constant term, and the closed forms of the coset sums (-1 away from the zero constant term, q - 1 at it from degree two on) and of the total sum (0 from degree two on). Builds on MonicPolynomialParamKit.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialMoebiusKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialMoebius.ite_inst",
+    "GoldbachCircleToolkit.PolynomialMoebius.moeb",
+    "GoldbachCircleToolkit.PolynomialMoebius.moeb_one",
+    "GoldbachCircleToolkit.PolynomialMoebius.moeb_mul_irreducible",
+    "GoldbachCircleToolkit.PolynomialMoebius.exists_monic_irreducible_dvd",
+    "GoldbachCircleToolkit.PolynomialMoebius.monic_irreducible_natDegree_pos",
+    "GoldbachCircleToolkit.PolynomialMoebius.dvd_X_pow_one",
+    "GoldbachCircleToolkit.PolynomialMoebius.dvd_X_pow_of_le",
+    "GoldbachCircleToolkit.PolynomialMoebius.moeb_mul",
+    "GoldbachCircleToolkit.PolynomialMoebius.moeb_linear",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_filter_dvd_eq",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_moebius_peel",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_moebius_divisors",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_moebius_main",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum",
+    "GoldbachCircleToolkit.PolynomialMoebius.nonZeroSum",
+    "GoldbachCircleToolkit.PolynomialMoebius.totalSum",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_MD_eval",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_MD_eval_mul",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum_recursion",
+    "GoldbachCircleToolkit.PolynomialMoebius.nonZeroSum_eq_sum_coset",
+    "GoldbachCircleToolkit.PolynomialMoebius.nonZeroSum_zero",
+    "GoldbachCircleToolkit.PolynomialMoebius.nonZeroSum_of_coset",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum_eq_neg_one",
+    "GoldbachCircleToolkit.PolynomialMoebius.totalSum_recursion",
+    "GoldbachCircleToolkit.PolynomialMoebius.totalSum_zero",
+    "GoldbachCircleToolkit.PolynomialMoebius.totalSum_one",
+    "GoldbachCircleToolkit.PolynomialMoebius.totalSum_eq_zero",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum_zero",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum_eq_sum_filter",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_filter_dvd_MD_eq",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_MD_filter_bridge_gen",
+    "GoldbachCircleToolkit.PolynomialMoebius.sum_MD_filter_bridge",
+    "GoldbachCircleToolkit.PolynomialMoebius.cosetSum_one",
+    "GoldbachCircleToolkit.PolynomialMoebius.nonZeroSum_eq"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialMoebiusKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.MonicPolynomialParamKit"
+  ],
+  "references": [
+    "lean/Examples/PolynomialMoebiusKitDemo.lean",
+    "docs/attribution.d/PolynomialMoebiusKit.md"
+  ]
+}

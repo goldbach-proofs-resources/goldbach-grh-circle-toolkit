@@ -1,0 +1,13 @@
+{
+  "id": "PolynomialEnergyKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "多项式差分能量、Eisenstein 整数、E2/E3",
+  "path": "lean/GoldbachCircleToolkit/PolynomialEnergyKit.lean",
+  "import": "GoldbachCircleToolkit.PolynomialEnergyKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.PolynomialMomentBarrierKit",
+    "GoldbachCircleToolkit.QuadraticStructuralDecompKit"
+  ]
+}

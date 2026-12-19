@@ -1,0 +1,23 @@
+{
+  "id": "PsiAPWindowKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Assemble Chebyshev psi bounds in reduced residue classes over two families of moduli with independent split points, then transfer to doubled odd moduli at a logarithmic cost.",
+  "path": "lean/GoldbachCircleToolkit/PsiAPWindowKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PsiAPWindow.BoundOn",
+    "GoldbachCircleToolkit.PsiAPWindow.boundOn_iff_range",
+    "GoldbachCircleToolkit.PsiAPWindow.split_iff",
+    "GoldbachCircleToolkit.PsiAPWindow.of_partition",
+    "GoldbachCircleToolkit.PsiAPWindow.BoundOn.representative",
+    "GoldbachCircleToolkit.PsiAPWindow.BoundOn.doubled"
+  ],
+  "references": [
+    "docs/attribution.d/PsiAPWindowKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PsiAPWindowKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.DirichletMomentParityReductionKit"
+  ]
+}

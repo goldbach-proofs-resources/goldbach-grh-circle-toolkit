@@ -1,0 +1,17 @@
+{
+  "id": "cluster_tasks",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "按结论中的数值常量寻找相似任务，候选仍需逐条检查",
+  "path": "scripts/cluster_tasks.py",
+  "argv": [
+    "python",
+    "scripts/cluster_tasks.py",
+    "--help"
+  ],
+  "requires": "Python 3.10+",
+  "output": "human table on stdout; --json for machine-readable clusters",
+  "references": [
+    "docs/attribution.d/cluster_tasks.md"
+  ]
+}

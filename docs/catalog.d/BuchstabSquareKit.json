@@ -1,0 +1,20 @@
+{
+  "id": "BuchstabSquareKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Rational two-sided bound on the squared Buchstab layer constant B = exp(gamma) * (1 + log 2) / 3: 1.01017 < B^2 < 1.01070, closed from an explicit harmonic enclosure of the Euler-Mascheroni constant plus Mathlib's dyadic log 2 bounds. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/BuchstabSquareKit.lean",
+  "import": "GoldbachCircleToolkit.BuchstabSquareKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "ChenSections.EulerGamma.harmonic_enclosure",
+    "ChenSections.EulerGamma.gamma_bounds",
+    "ChenSections.EulerGamma.exp_gamma_bounds",
+    "GoldbachCircleToolkit.BuchstabSquare.buchstab_sq_gt",
+    "GoldbachCircleToolkit.BuchstabSquare.buchstab_sq_lt"
+  ],
+  "references": [
+    "lean/Examples/BuchstabSquareKitDemo.lean",
+    "docs/attribution.d/BuchstabSquareKit.md"
+  ]
+}

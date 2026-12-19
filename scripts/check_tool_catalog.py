@@ -5,8 +5,10 @@ The catalog declares agent-facing Lean modules, CLIs, experiments, and documents
 (schema_version 1). This checker validates the declarations against the repository
 without importing, executing, or otherwise starting any indexed tool:
 
-* schema_version is the integer 1 and entries is a non-empty list;
-* entry ids are unique non-empty strings;
+* schema_version is the integer 1 and entries is a list (empty once every entry
+  lives in a docs/catalog.d/<id>.json shard), and the merged catalog is non-empty;
+* entry ids are unique non-empty strings, compared ignoring case, because each
+  shard is a file named after its id and macOS / Windows file names ignore case;
 * every path (and references item) is a repo-relative file that exists and stays
   inside the repository root;
 * kind is lean/cli/experiment/document and stage/summary are non-empty strings;
@@ -29,8 +31,16 @@ from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_RELPATH = "docs/tool_catalog.json"
+CATALOG_SHARDS_DIR = "docs/catalog.d"
 SCHEMA_VERSION = 1
 KINDS = ("lean", "cli", "experiment", "document")
+LAYERS = (
+    "L0_HYGIENE_GUARD",
+    "L1_GENERAL_MATHLIB",
+    "L2_NUMBER_THEORY_CIRCLE_SIEVE",
+    "L3_CONDITIONAL_GRH_FRONTIER",
+)
+_FAMILY_RE = re.compile(r"\A[A-Za-z][A-Za-z0-9_-]*\Z")
 _WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
 
 
@@ -206,18 +216,21 @@ def _check_script_entry(entry: dict, entry_id: str, problems: list[str]) -> None
         )
 
 
-def _check_entry(root: Path, index: int, entry: object, seen: dict[str, int], problems: list[str]) -> None:
+def _check_entry(root: Path, source_label: str, entry: object, seen: dict[str, str], problems: list[str]) -> None:
     if not isinstance(entry, dict):
-        problems.append(_problem("invalid-entry", f"#{index}", "entries", "entry must be a JSON object"))
+        problems.append(_problem("invalid-entry", source_label, "entries", "entry must be a JSON object"))
         return
     raw_id = entry.get("id")
-    entry_id = raw_id.strip() if _is_nonempty_str(raw_id) else f"#{index}"
+    entry_id = raw_id.strip() if _is_nonempty_str(raw_id) else source_label
+    id_key = raw_id.casefold() if isinstance(raw_id, str) else None
     if not _is_nonempty_str(raw_id):
         problems.append(_problem("invalid-id", entry_id, "id", "must be a non-empty string"))
-    elif raw_id in seen:
-        problems.append(_problem("duplicate-id", entry_id, "id", f"id already declared by entry #{seen[raw_id]}"))
+    elif id_key in seen:
+        problems.append(
+            _problem("duplicate-id", entry_id, "id", f"id already declared (ignoring case) by entry {seen[id_key]}")
+        )
     else:
-        seen[raw_id] = index
+        seen[id_key] = source_label
 
     kind = entry.get("kind")
     if kind not in KINDS:
@@ -225,6 +238,24 @@ def _check_entry(root: Path, index: int, entry: object, seen: dict[str, int], pr
     for field in ("stage", "summary"):
         if not _is_nonempty_str(entry.get(field)):
             problems.append(_problem("invalid-field", entry_id, field, "must be a non-empty string"))
+
+    if "layer" in entry:
+        layer = entry.get("layer")
+        if not isinstance(layer, str) or layer not in LAYERS:
+            problems.append(
+                _problem("invalid-layer", entry_id, "layer", f"must be one of: {', '.join(LAYERS)}; found {layer!r}")
+            )
+    if "family" in entry:
+        family = entry.get("family")
+        if not isinstance(family, str) or not _FAMILY_RE.fullmatch(family):
+            problems.append(
+                _problem(
+                    "invalid-family",
+                    entry_id,
+                    "family",
+                    f"must match ^[A-Za-z][A-Za-z0-9_-]*$; found {family!r}",
+                )
+            )
 
     target = _repo_file(root, entry.get("path"), entry_id, "path", problems)
     references = entry.get("references")
@@ -266,13 +297,96 @@ def check_catalog(root: Path | str) -> list[str]:
     else:
         problems = []
     entries = payload.get("entries")
-    if not isinstance(entries, list) or not entries:
-        problems.append(_problem("invalid-entries", "<catalog>", "entries", "must be a non-empty list"))
+    if not isinstance(entries, list):
+        problems.append(_problem("invalid-entries", "<catalog>", "entries", "must be a list"))
         return problems
 
-    seen: dict[str, int] = {}
+    seen: dict[str, str] = {}
     for index, entry in enumerate(entries):
-        _check_entry(root, index, entry, seen, problems)
+        _check_entry(root, f"#{index}", entry, seen, problems)
+
+    shard_dir = root / CATALOG_SHARDS_DIR
+    if shard_dir.is_dir():
+        for shard_path in sorted(shard_dir.glob("*.json")):
+            if not shard_path.is_file():
+                continue
+            rel_shard = f"{CATALOG_SHARDS_DIR}/{shard_path.name}"
+            try:
+                shard_obj = json.loads(shard_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError) as exc:
+                problems.append(_problem("unreadable-shard", rel_shard, "shard", f"cannot read {rel_shard!r}: {exc}"))
+                continue
+            except json.JSONDecodeError as exc:
+                problems.append(_problem("invalid-json", rel_shard, "shard", f"{rel_shard!r} is not valid JSON: {exc}"))
+                continue
+            if not isinstance(shard_obj, dict) or "entries" in shard_obj:
+                problems.append(
+                    _problem(
+                        "invalid-shard",
+                        rel_shard,
+                        "shard",
+                        "each docs/catalog.d/<id>.json file must be a single catalog entry object",
+                    )
+                )
+                continue
+            raw_id = shard_obj.get("id")
+            if _is_nonempty_str(raw_id) and raw_id.strip() != shard_path.stem:
+                problems.append(
+                    _problem(
+                        "shard-filename-mismatch",
+                        raw_id.strip(),
+                        "id",
+                        f"shard filename {shard_path.name!r} must match entry id {raw_id.strip()!r}.json",
+                    )
+                )
+            _check_entry(root, rel_shard, shard_obj, seen, problems)
+
+    if not entries and not (shard_dir.is_dir() and any(shard_dir.glob("*.json"))):
+        problems.append(
+            _problem("empty-catalog", "<catalog>", "entries", f"no entries in {CATALOG_RELPATH} or {CATALOG_SHARDS_DIR}/")
+        )
+
+    # Reverse completeness check (#164): ensure every file in tracked catalog scopes
+    # (`scripts/*.py`, `docs/tooling/*.md`, `lean/GoldbachCircleToolkit/*.lean`,
+    # `lean/TwistedPrimeSumGRH/*.lean` excluding `Examples.lean`) is registered.
+    registered_paths: set[str] = set()
+    for entry in entries:
+        if isinstance(entry, dict) and _is_nonempty_str(entry.get("path")):
+            registered_paths.add(str(_posix_path(entry["path"].strip())))
+    if shard_dir.is_dir():
+        for shard_path in sorted(shard_dir.glob("*.json")):
+            if not shard_path.is_file():
+                continue
+            try:
+                shard_obj = json.loads(shard_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                continue
+            if isinstance(shard_obj, dict) and _is_nonempty_str(shard_obj.get("path")):
+                registered_paths.add(str(_posix_path(shard_obj["path"].strip())))
+
+    tracked_scopes = (
+        ("scripts", "*.py", {"__init__.py"}),
+        ("docs/tooling", "*.md", set()),
+        ("lean/GoldbachCircleToolkit", "*.lean", {"Examples.lean"}),
+        ("lean/TwistedPrimeSumGRH", "*.lean", {"Examples.lean"}),
+    )
+    for sub_dir, pattern, excluded_names in tracked_scopes:
+        scope_path = root / sub_dir
+        if not scope_path.is_dir():
+            continue
+        for disk_file in sorted(scope_path.glob(pattern)):
+            if not disk_file.is_file() or disk_file.name in excluded_names:
+                continue
+            rel_posix = disk_file.relative_to(root).as_posix()
+            if rel_posix not in registered_paths:
+                problems.append(
+                    _problem(
+                        "unregistered-path",
+                        "<catalog>",
+                        "path",
+                        f"{rel_posix!r} exists on disk but is missing a catalog entry in {CATALOG_RELPATH} or {CATALOG_SHARDS_DIR}/",
+                    )
+                )
     return problems
 
 

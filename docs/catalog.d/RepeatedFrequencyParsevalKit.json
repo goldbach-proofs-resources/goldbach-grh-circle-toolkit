@@ -1,0 +1,17 @@
+{
+  "id": "RepeatedFrequencyParsevalKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "整数频率允许重复的有限指数和：单位区间平方积分等于按频率合并系数后的能量；若每个频率最多出现 M 次，平方积分至多为 M 倍原系数能量。",
+  "path": "lean/GoldbachCircleToolkit/RepeatedFrequencyParsevalKit.lean",
+  "import": "GoldbachCircleToolkit.RepeatedFrequencyParsevalKit",
+  "imports": ["GoldbachCircleToolkit.ContinuousParsevalTrigKit"],
+  "symbols": [
+    "GoldbachCircleToolkit.RepeatedFrequencyParseval.integral_sq_eq_sum_fibers",
+    "GoldbachCircleToolkit.RepeatedFrequencyParseval.integral_sq_le_multiplicity"
+  ],
+  "references": [
+    "lean/Examples/RepeatedFrequencyParsevalKitDemo.lean",
+    "docs/attribution.d/RepeatedFrequencyParsevalKit.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "test_grh_k6_enhanced_and_uncond",
+  "kind": "experiment",
+  "stage": "sieve-linnik",
+  "summary": "K=6 增强模型与无条件常数扫描",
+  "path": "research_handoff/tools/test_grh_k6_enhanced_and_uncond.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/test_grh_k6_enhanced_and_uncond.py"
+  ],
+  "requires": "NumPy、SciPy",
+  "output": "研究计算日志。证据范围见报告",
+  "references": [
+    "docs/archive/SESSION_HANDOFF_2026-12-01.md"
+  ]
+}

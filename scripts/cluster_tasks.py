@@ -1,31 +1,9 @@
 #!/usr/bin/env python3
-"""Group desk tasks by statement *shape*, to surface "prove one, get N" families.
+"""Group tasks by approximate statement shape for manual review.
 
-A cut on this desk sometimes produces several children whose frozen statements differ
-only in a numeric constant -- the same inequality with a different denominator, say.
-Proving the tightest of them implies the rest (`linarith`), so the family is worth N
-times the score of one task, but nothing on the desk lists the families.
-
-This tool fetches the public task list, masks numeric literals out of every statement
-and reports clusters of two or more tasks that share a shape. Scores are printed only
-as an age-style sum, not as a difficulty signal.
-
-Masking is done *after* collapsing ``(a : ℝ) ^ (b : ℕ)`` into one token, so an exponent
-is never mistaken for a bound -- that mistake silently turns ``10^10 ≤ x ≤ 10^15`` into
-the interval ``[10, 15]``.
-
-Usage:
-  python scripts/cluster_tasks.py                    # whole desk, default page budget
-  python scripts/cluster_tasks.py --max-pages 4      # quick look
-  python scripts/cluster_tasks.py --json             # machine-readable
-  python scripts/cluster_tasks.py --free-only        # ignore tasks that are already claimed
-
-The desk caps ``limit`` at 100 per page; larger values are rejected with HTTP 400, and
-the list endpoint carries ``plain_statement`` (prose) but **not** the frozen ``statement``
--- the Lean text is only served by ``/api/task?lemma=``, one call per task. The tool
-therefore fetches statements for a bounded number of tasks (``--max-tasks``) and always
-reports how many it actually obtained, so an empty result is never mistaken for
-"no clusters exist".
+Use --snapshot FILE to read an offline JSON array of task records with id and
+statement fields. Otherwise fetch a bounded read-only snapshot of public tasks.
+The comparison is textual and never establishes logical implication.
 """
 from __future__ import annotations
 
@@ -37,18 +15,17 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 from collections import defaultdict
 
 BASE = "https://www.goldbach.tech"
 PAGE_LIMIT = 100  # the desk rejects anything above this
 RATE_LIMIT_SLEEP = (2.0, 8.0, 20.0)  # backoff for HTTP 429, which the desk does return
 
-RE_POW_R = re.compile(r"\(\s*(\d+)\s*:\s*ℝ\s*\)\s*\^\s*\(\s*\d+\s*:\s*ℕ\s*\)")
-RE_POW_ANY = re.compile(r"\^\s*\(\s*\d+\s*:\s*ℕ\s*\)")
 # integer / rational literals, optionally wrapped as ((n : ℝ) / m) or (m : ℝ)
 RE_NUM = re.compile(r"\b\d+(?:\s*/\s*\d+)?\b")
 RE_WS = re.compile(r"\s+")
-RE_VAR = re.compile(r"x(\d+)")  # Lean binders in these statements are x1, x2, ...
+RE_VAR = re.compile(r"\bx(\d+)\b")  # Lean binders in these statements are x1, x2, ...
 
 
 def _canonical_vars(text: str) -> str:
@@ -89,22 +66,7 @@ def _split_arrows(text: str) -> list[str]:
 
 
 def mask_statement(text: str) -> str:
-    """Return a shape key for "prove one member, get the rest" families.
-
-    Numeric literals are masked **only in the conclusion** -- the segment after the
-    last top-level ``→``. A constant that appears in a guard is *not* absorbable:
-    ``10^14 ≤ x ≤ 10^17`` and ``10^15 ≤ x ≤ 10^19`` differ only in numbers, but
-    proving one says nothing about the other, so masking there would invent families
-    that do not exist. In the conclusion the constants are what ``linarith`` eats
-    (`/18432` versus `/16000`), and those are exactly the families worth reporting.
-
-    Powers are collapsed before masking so that ``(10 : ℝ) ^ (15 : ℕ)`` -- which
-    contains ``(15 : ℕ)`` -- is never read as a bound of 15. Binder names are then
-    canonicalised, so a family whose members differ in how many auxiliary ``have``
-    bindings they carry still lands in one bucket.
-
-    Returns ``""`` for an empty statement so callers can skip it.
-    """
+    """Keep guards and structurally sensitive literals. This is a heuristic."""
     if not text or not text.strip():
         return ""
     segments = _split_arrows(text)
@@ -112,10 +74,12 @@ def mask_statement(text: str) -> str:
         return ""
     head = "→".join(segments[:-1])
     tail = segments[-1]
-    tail = RE_POW_R.sub("POW", tail)
-    tail = RE_POW_ANY.sub("POW", tail)
-    tail = RE_NUM.sub("#", tail)
-    return _canonical_vars(RE_WS.sub("", head + "⊢" + tail))
+    # Preserve quantifier ranges, powers and modular constraints verbatim.
+    # Only mask a simple conclusion, after any leading binders.
+    prefix, comma, conclusion = tail.rpartition(",")
+    if not any(mark in tail for mark in ("^", "%", "≡", "∣", "∃", "∈", "mod", "MOD")):
+        tail = prefix + comma + RE_NUM.sub("#", conclusion)
+    return RE_WS.sub("", _canonical_vars(head + "⊢" + tail))
 
 
 def cluster(records: list[dict]) -> list[dict]:
@@ -144,8 +108,8 @@ def cluster(records: list[dict]) -> list[dict]:
     return out
 
 
-def fetch_page(offset: int, free_only: bool, retries: int = 3) -> list[dict]:
-    """One page of the public task list. ``free_only`` keeps only unclaimed tasks."""
+def fetch_page(offset: int, retries: int = 3) -> list[dict]:
+    """Return the raw page so filtering cannot truncate pagination."""
     url = "%s/api/tasks?limit=%d&offset=%d" % (BASE, PAGE_LIMIT, offset)
     last: Exception | None = None
     for attempt in range(retries):
@@ -153,8 +117,6 @@ def fetch_page(offset: int, free_only: bool, retries: int = 3) -> list[dict]:
             with urllib.request.urlopen(url, timeout=30) as response:
                 payload = json.load(response)
             tasks = payload.get("tasks") or []
-            if free_only:
-                tasks = [t for t in tasks if (t.get("active_claims") or 0) == 0]
             return tasks
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             last = exc
@@ -178,7 +140,7 @@ def fetch_statement(task_id: str) -> str:
     Unclaimed cuts hide their frozen statement, so an empty return is normal. A 429 is
     **not** normal and raises :class:`RateLimited` after the backoff ladder is spent.
     """
-    url = "%s/api/task?lemma=%s" % (BASE, task_id)
+    url = "%s/api/task?lemma=%s" % (BASE, urllib.parse.quote(task_id, safe=""))
     last: Exception | None = None
     for delay in RATE_LIMIT_SLEEP:
         try:
@@ -199,18 +161,19 @@ def fetch_statement(task_id: str) -> str:
     return ""
 
 
-def collect(max_pages: int, free_only: bool, max_tasks: int, workers: int) -> tuple[list[dict], int]:
+def collect(max_pages: int, free_only: bool, max_tasks: int, workers: int) -> tuple[list[dict], int, int]:
     """Walk the task list, then fetch frozen statements for at most ``max_tasks`` tasks.
 
-    Returns the records plus the number of tasks whose statement could not be obtained
-    (the desk serves it for claimed/known tasks only), so the caller can report coverage.
+    Return records, absent statements, and rate-limited requests separately.
     """
     records: list[dict] = []
     for page in range(max_pages):
-        tasks = fetch_page(page * PAGE_LIMIT, free_only)
+        tasks = fetch_page(page * PAGE_LIMIT)
         if not tasks:
             break
         for task in tasks:
+            if free_only and task.get("active_claims"):
+                continue
             records.append({
                 "id": str(task.get("id")),
                 "points": int(task.get("points") or 0),
@@ -220,7 +183,7 @@ def collect(max_pages: int, free_only: bool, max_tasks: int, workers: int) -> tu
             break
     records = records[:max_tasks]
     if not records:
-        return [], 0
+        return [], 0, 0
     limited = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {pool.submit(fetch_statement, r["id"]): r for r in records}
@@ -244,17 +207,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-tasks", type=int, default=300, metavar="N",
                         help="fetch frozen statements for at most N tasks (default 300); "
                              "each one is a separate API call")
-    parser.add_argument("--workers", type=int, default=4, metavar="K",
-                        help="parallel statement fetches (default 4); the desk answers "
+    parser.add_argument("--workers", type=int, default=1, metavar="K",
+                        help="parallel statement fetches (default 1); the desk answers "
                              "HTTP 429 to large bursts")
     parser.add_argument("--json", action="store_true", help="print clusters as JSON")
+    parser.add_argument("--snapshot", help="offline JSON array of tasks")
     args = parser.parse_args(argv)
 
-    if args.max_pages < 1:
-        print("error: --max-pages must be at least 1", file=sys.stderr)
+    if min(args.max_pages, args.max_tasks, args.workers) < 1:
+        print("error: page, task and worker limits must be positive", file=sys.stderr)
         return 2
 
-    records, hidden, limited = collect(args.max_pages, args.free_only, args.max_tasks, args.workers)
+    if args.snapshot:
+        try:
+            with open(args.snapshot, encoding="utf-8-sig") as source:
+                data = json.load(source)
+            if not isinstance(data, list) or any(
+                not isinstance(t, dict) or not t.get("id")
+                or not isinstance(t.get("statement") or "", str) for t in data
+            ):
+                raise ValueError("expected an array of tasks with id and optional statement")
+            records = [t for t in data if not args.free_only or not t.get("active_claims")][:args.max_tasks]
+            for task in records:
+                task["points"] = int(task.get("points") or 0)
+        except (OSError, ValueError, TypeError) as exc:
+            print(f"snapshot error: {exc}", file=sys.stderr)
+            return 2
+        hidden = sum(not (r.get("statement") or "").strip() for r in records)
+        limited = 0
+    else:
+        records, hidden, limited = collect(args.max_pages, args.free_only, args.max_tasks, args.workers)
     clusters = cluster(records)
     with_statement = sum(1 for r in records if (r.get("statement") or "").strip())
 
@@ -282,11 +264,12 @@ def main(argv: list[str] | None = None) -> int:
     for item in clusters:
         print("%5d %7d  %s" % (len(item["ids"]), item["points"], item["ids"][0]))
     print("")
-    print("A cluster's members differ only in numeric constants, so proving the tightest")
-    print("member usually yields the rest; see the frozen statements for which direction")
-    print("is tightest. Scores are an age sum, not a difficulty signal.")
+    print("Check the original statements before reusing any proof.")
     return 0
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     sys.exit(main())

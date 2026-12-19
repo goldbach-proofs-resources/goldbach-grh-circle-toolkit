@@ -1,0 +1,42 @@
+{
+  "id": "QuaternionBlockKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Use Hamilton products to bound the squared sum of paired four-dimensional inner products. Retain selected same-side correlations and bound omitted pairs or rectangular blocks by row energies.",
+  "path": "lean/GoldbachCircleToolkit/QuaternionBlockKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.QuaternionBlockKit.Vec",
+    "GoldbachCircleToolkit.QuaternionBlockKit.axes",
+    "GoldbachCircleToolkit.QuaternionBlockKit.dot",
+    "GoldbachCircleToolkit.QuaternionBlockKit.conj",
+    "GoldbachCircleToolkit.QuaternionBlockKit.mul",
+    "GoldbachCircleToolkit.QuaternionBlockKit.corr",
+    "GoldbachCircleToolkit.QuaternionBlockKit.mix",
+    "GoldbachCircleToolkit.QuaternionBlockKit.dot_expand",
+    "GoldbachCircleToolkit.QuaternionBlockKit.scalar_mix",
+    "GoldbachCircleToolkit.QuaternionBlockKit.same_side",
+    "GoldbachCircleToolkit.QuaternionBlockKit.norm_mix",
+    "GoldbachCircleToolkit.QuaternionBlockKit.energy",
+    "GoldbachCircleToolkit.QuaternionBlockKit.dot_nonneg",
+    "GoldbachCircleToolkit.QuaternionBlockKit.energy_bound",
+    "GoldbachCircleToolkit.QuaternionBlockKit.pair_bound",
+    "GoldbachCircleToolkit.QuaternionBlockKit.score",
+    "GoldbachCircleToolkit.QuaternionBlockKit.sum_scores",
+    "GoldbachCircleToolkit.QuaternionBlockKit.square_bound",
+    "GoldbachCircleToolkit.QuaternionBlockKit.masked_bound",
+    "GoldbachCircleToolkit.QuaternionBlockKit.rectangle_bound"
+  ],
+  "references": [
+    "lean/Examples/QuaternionBlockKitDemo.lean",
+    "docs/attribution.d/QuaternionBlockKit.md"
+  ],
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.QuaternionBlockKit"
+}

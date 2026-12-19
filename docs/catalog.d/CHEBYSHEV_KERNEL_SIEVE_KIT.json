@@ -1,0 +1,11 @@
+{
+  "id": "CHEBYSHEV_KERNEL_SIEVE_KIT",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "ChebyshevKernelSieveKit 架构、与 MIDSEG_EXTENSION_NOTES 四个结构性阻碍的对照及用法",
+  "path": "docs/research/CHEBYSHEV_KERNEL_SIEVE_KIT.md",
+  "references": [
+    "docs/research/MIDSEG_EXTENSION_NOTES.md",
+    "lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean"
+  ]
+}

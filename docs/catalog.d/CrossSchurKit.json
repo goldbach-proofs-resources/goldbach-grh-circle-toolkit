@@ -1,0 +1,19 @@
+{
+  "id": "CrossSchurKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限复矩阵的 Gram 核有对称逐项上界 C 时，以 ∑ᵢ ‖fᵢ‖² ∑ⱼ Cᵢⱼ ‖gⱼ‖² 控制点乘权 f g 的平方和，并给出与第三组系数配对的估计。",
+  "path": "lean/GoldbachCircleToolkit/CrossSchurKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CrossSchurKit.cross_nonneg",
+    "GoldbachCircleToolkit.CrossSchurKit.cross_gram",
+    "GoldbachCircleToolkit.CrossSchurKit.cross_pairing"
+  ],
+  "references": [
+    "docs/attribution.d/CrossSchurKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CrossSchurKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

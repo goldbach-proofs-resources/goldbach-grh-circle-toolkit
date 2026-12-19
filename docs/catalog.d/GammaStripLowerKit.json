@@ -1,0 +1,11 @@
+{
+  "id": "GammaStripLowerKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Gamma 在避开极点的紧竖条上的正下界（与 GammaStripDecayKit 的上界配套）",
+  "path": "lean/GoldbachCircleToolkit/GammaStripLowerKit.lean",
+  "import": "GoldbachCircleToolkit.GammaStripLowerKit",
+  "imports": ["Mathlib"],
+  "symbols": ["isCompact_stripSet", "mem_stripSet_iff", "Gamma_norm_ge_on_compact",
+              "Gamma_normSq_ge_on_compact"]
+}

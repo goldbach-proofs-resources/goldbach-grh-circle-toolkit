@@ -1,0 +1,26 @@
+{
+  "id": "FareyKernelPackingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "用圆周上的变宽区间同时处理所有分母。对既约分数上的单边狄利克雷核加权和，给出逐点平方界，把最多一个近点的贡献计入各项平方和。",
+  "path": "lean/GoldbachCircleToolkit/FareyKernelPackingKit.lean",
+  "import": "GoldbachCircleToolkit.FareyKernelPackingKit",
+  "imports": [
+    "GoldbachCircleToolkit.FejerSamplingKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FareyKernelPacking.sum_relative_widths_le",
+    "GoldbachCircleToolkit.FareyKernelPacking.norm_sum_sq_le_of_separated",
+    "GoldbachCircleToolkit.FareyKernelPacking.offset",
+    "GoldbachCircleToolkit.FareyKernelPacking.offset_spacing",
+    "GoldbachCircleToolkit.FareyKernelPacking.sharpKernel",
+    "GoldbachCircleToolkit.FareyKernelPacking.norm_sharpKernel_le",
+    "GoldbachCircleToolkit.FareyKernelPacking.reduced",
+    "GoldbachCircleToolkit.FareyKernelPacking.packet",
+    "GoldbachCircleToolkit.FareyKernelPacking.packet_sq_le"
+  ],
+  "references": [
+    "lean/Examples/FareyKernelPackingKitDemo.lean",
+    "docs/attribution.d/FareyKernelPackingKit.md"
+  ]
+}

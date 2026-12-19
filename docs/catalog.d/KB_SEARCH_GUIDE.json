@@ -1,0 +1,12 @@
+{
+  "id": "KB_SEARCH_GUIDE",
+  "kind": "document",
+  "stage": "discover",
+  "summary": "全仓知识检索说明：五个来源（尝试记录、路线障碍、工具目录、Lean 定理、文献）各自读哪些文件、可信度标签的含义、BM25 排名与中英文切词、--goal 按陈述形状排定理、尝试记录可选元数据块的键与 outcome 取值、输出字段与局限（只做字面匹配，不识同义词）",
+  "path": "docs/tooling/KB_SEARCH.md",
+  "references": [
+    "scripts/kb_search.py",
+    "docs/attempts/index.d/README.md",
+    "docs/attribution.d/kb_search.md"
+  ]
+}

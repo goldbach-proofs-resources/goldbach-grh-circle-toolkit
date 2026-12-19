@@ -2,7 +2,7 @@
 
 > **给谁看**：准备在 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) 或独立 Lean 4.36.0 仓库里推进**弱哥猜（`1+1+1`）、显式陈氏/筛选、圆法例外集、Linnik 二幂移位、多项式能量或公共工具模块**的开发者与 AI Agent。
 >
-> **配合阅读**：完整工具条目、作者与 PR 链接请查 **[`COMMUNITY_TOOLS_CATALOG.md`](./COMMUNITY_TOOLS_CATALOG.md)**；底层主干大佬技巧精读请查 **[`MASTER_TECHNIQUES_HANDBOOK.md`](../MASTER_TECHNIQUES_HANDBOOK.md)**。
+> **配合阅读**：完整工具条目、作者与 PR 链接请查 **[`COMMUNITY_TOOLS_CATALOG.md`](./COMMUNITY_TOOLS_CATALOG.md)**；底层主干大佬技巧精读请查 **[`MASTER_TECHNIQUES_HANDBOOK.md`](../guides/MASTER_TECHNIQUES_HANDBOOK.md)**。
 
 ---
 
@@ -20,9 +20,9 @@ flowchart TD
     A --> A1["GRH -> Platt/FiniteRH: Migrated/Adapter/GRH.lean<br/>小偶数桥: SmallEvenInputBinaryGoldbach.lean<br/>百万偶数内核证: PR #7068 FiniteMillion<br/>无枚举有限轮筛至 2.59e19: buchstab-switching PR #27"]
     B --> B1["主弧模型链: 官方 26 模块 MajorArcModelTransfer<br/>次弧倒数和 & 色散: 本仓 VinogradovReciprocalKit + KloostermanDispersionKit<br/>大筛法/短窗/振荡积分: 本仓 FejerSamplingKit + FareySobolevKit + OscillatoryIntegralSmoothingKit<br/>绕开 Perron: 本仓 AnalyticTricksKit + PlancherelMellinPrimeKit"]
     C --> C1["Selberg 筛权 & 任意无平方轮模: 本仓 SelbergSieveWheelKit (M17)<br/>二维筛权下界: SelbergTwinG1Lower + PR #6695 GsfLogPowerLower 族<br/>剩余类主项与 Vaughan: 本仓 ArithProgCircleKit + PrescribedResiduePacketsAC<br/>纤维 Plancherel & N^1/3: 本仓 FiberGaussCircleKit + CongruenceVarianceCircleKit"]
-    D --> D1["Linnik 6 幂重数 (77760) & K-移位桥: 本仓 SelbergSieveWheelKit (M17)<br/>Linnik 零对角优控: 本仓 LinnikZeroDiagMajorantKit<br/>全次数 Weyl-Hua & 多项式 E3: 本仓 WeylDifferencingHuaKit + PolynomialEnergyKit<br/>二次黑盒障碍 & 剥离: 本仓 PolynomialMomentBarrierKit + QuadraticStructuralDecompKit"]
-    E --> E1["psi/theta/Mertens 极限收口 & 阶跃端点 & 缺失类峰值: 本仓 ExplicitChebyshevMertensKit (M18)<br/>VdC 振荡积分 & 三角核 Mellin & Type-II 近邻: 本仓 OscillatoryIntegralSmoothingKit (M19)<br/>GRH 扭曲素数和: 本仓 lean/TwistedPrimeSumGRH/ (PR #3)<br/>0.94 壁垒证书 & 中心化 BV: goldbach-094-cert (#7183) + PR #6924 CenteredBVSubHalf"]
-    F --> F1["多 Agent 编排: goldbach-proof-teams (PR #7124/#7144)<br/>本地秒级迭代: 本仓 scripts/build_grh_stub.py + compile_fast.py<br/>提交前质检 & 无头片段: 本仓 verify_full_mathlib.py + check_guards.py + to_delivery_fragment.py (21/21)<br/>大仓瘦身/预算: lean-prune-tools + WESSELL0 20min/75min 回放评估"]
+    D --> D1["Linnik 6 幂重数 (77760) & K-移位桥: 本仓 SelbergSieveWheelKit (M17)<br/>Linnik 零对角优控 & Mechanism 2/模3矩: 本仓 LinnikZeroDiagMajorantKit + LinnikMechanism2Mod3Kit<br/>全次数 Weyl-Hua & 多项式 E3: 本仓 WeylDifferencingHuaKit + PolynomialEnergyKit<br/>二次黑盒障碍 & 剥离: 本仓 PolynomialMomentBarrierKit + QuadraticStructuralDecompKit"]
+    E --> E1["psi/theta/Mertens 极限收口 & 阶跃端点 & 缺失类峰值: 本仓 ExplicitChebyshevMertensKit (M18)<br/>64-bit log 网格/SWAR/CTree/模30轮筛证书: 本仓 ChebyshevKernelSieveKit (M22)<br/>VdC 振荡积分 & 三角核 Mellin & Type-II 近邻: 本仓 OscillatoryIntegralSmoothingKit (M19)<br/>GRH 扭曲素数和: 本仓 lean/TwistedPrimeSumGRH/ (PR #3)<br/>0.94 壁垒证书 & 中心化 BV: goldbach-094-cert (#7183) + PR #6924 CenteredBVSubHalf"]
+    F --> F1["多 Agent 编排: goldbach-proof-teams (PR #7124/#7144)<br/>本地秒级迭代: 本仓 scripts/build_grh_stub.py + compile_fast.py<br/>提交前质检 & 无头片段: 本仓 verify_full_mathlib.py + check_guards.py + to_delivery_fragment.py<br/>大仓瘦身/预算: lean-prune-tools + WESSELL0 20min/75min 回放评估"]
 ```
 
 ---
@@ -71,7 +71,7 @@ flowchart TD
 ### 场景 D：Linnik 二幂移位、多项式高阶矩与障碍诊断
 
 1. **Linnik 二幂移位（如 `#7134` 及 V3+ 路线）**：
-   - **核心零对角优控**：用 [`LinnikZeroDiagMajorantKit.lean`](../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean) 的 `integral_normSq_expPoly_mul_re_dyadicMonomial`（偶/奇二幂单一项对角严格恒 0）与 `minor_arc_pointwise_majorant_bound`（允许 $\operatorname{Re}(H)$ 逐点取负）。
+   - **核心零对角优控与 Mechanism 2 / 模 3 加权矩**：用 [`LinnikZeroDiagMajorantKit.lean`](../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean) 的 `integral_normSq_expPoly_mul_re_dyadicMonomial`（偶/奇二幂单一项对角严格恒 0）与 `minor_arc_pointwise_majorant_bound`（允许 $\operatorname{Re}(H)$ 逐点取负），配合 [`LinnikMechanism2Mod3Kit.lean`](../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean) 的 Mechanism 2 四次二幂 Parseval 与上界筛桥（`dyadicQuadDiag_card`、`integral_normSq_expPoly_mul_normSq_dyadicSq_upper_sieve`）及模 3 奇偶分组加权 4/6 阶矩恒等式与下界（`mod3Moment_{two,three}_{eq,ge}`）。
    - **有序幂和重数压缩与 $K$-移位总装桥**：直接调用本仓纯 Mathlib [`SelbergSieveWheelKit.lean`](../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)（M17）的 `card_orderedPowerReps_le` / `card_orderedPowerReps_binary_six`（吸收自 `@cyanseek` `PR #7091`，将 6 幂移位重数压至 `77,760`），以及 `exists_exact_k_pow_two_sum` / `linnik_short_interval_bridge` / `linnik_finite_goldbach_bridge`（任意 $K$ 项二幂拆分与短区间/有限 Goldbach 总装桥）。
    - **数值探索与 4D 精确证书**：直接复用本仓 [`research_handoff/tools/`](../../research_handoff/tools/) 下的 `certify_uncond_k5_k6_exact.py`、`test_k6_zero_diag_re.py`、`test_grh_k5_k6_k7_subpower.py`。
 2. **多项式取值与高阶矩（如 `#5624`）**：
@@ -87,7 +87,7 @@ flowchart TD
 
 - **纯 Mathlib 显式 $\psi/\theta/\text{Mertens}$ 极限收口与阶跃端点核查**：直接用本仓 [`ExplicitChebyshevMertensKit.lean`](../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)（M18，0 社区依赖）：覆盖 `chebyshev_psi_sub_theta_bounds`、`schoenfeld_theta_transfer`、`mertens_relative_error_envelope`、零广义积分极限收口 `mertens_absolute_limit_closure_of_tendsto`（内置 `c·t/log t` 与 RH 幂次 `c·t^α` 闭式界）以及 `strictSupportSum_bounds_iff_endpoints` / `closedSupportSum_bounds_Icc_of_endpoints`。
 - **纯 Mathlib 振荡积分 van der Corput 检验、三角平滑核 Mellin 与 Type-II 近邻除数质量**：直接用本仓 [`OscillatoryIntegralSmoothingKit.lean`](../../lean/GoldbachCircleToolkit/OscillatoryIntegralSmoothingKit.lean)（M19，0 社区依赖）：覆盖 `vdc_first_deriv_bound` / `vdc_second_deriv_abs_bound` / `vdc_cos_second_deriv_bound`、`triSmoothMellin_eq_closed_form` / `triSmoothMellin_norm_le_min`、以及 `bilinear_closePair_mass_le` / `bilinear_nearDiag_mass_le`。
-- **RH/GRH 入口、显式 $\psi/\theta/\text{Mertens}$ 常数窗口与组装实战**：直接看本仓 [`docs/GRH_EXPLICIT_BOUNDS.md`](../GRH_EXPLICIT_BOUNDS.md)（`@yanshiqwq` PR `#1`，覆盖 `New.Main` 首选入口、`RhSchoenfeldPsi` → `ExplicitPsiSubTheta` / `RhThetaBound` → `MertensAbelBridge` + `Task5ec7200ff0d3a3308cbcb1f7` 极限收口、以及 $c \in (1074, 2866)\times 10^{-9}$ 常数窗口）。
+- **RH/GRH 入口、显式 $\psi/\theta/\text{Mertens}$ 常数窗口与组装实战**：直接看本仓 [`docs/research/GRH_EXPLICIT_BOUNDS.md`](../research/GRH_EXPLICIT_BOUNDS.md)（`@yanshiqwq` PR `#1`，覆盖 `New.Main` 首选入口、`RhSchoenfeldPsi` → `ExplicitPsiSubTheta` / `RhThetaBound` → `MertensAbelBridge` + `Task5ec7200ff0d3a3308cbcb1f7` 极限收口、以及 $c \in (1074, 2866)\times 10^{-9}$ 常数窗口）。
 - **GRH 点态扭曲素数和（`∑ χ(n)Λ(n)e(nη)`、剩余类与有理点附近 `N^ε` 界）**：直接用本仓社区贡献模块 [`lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean`](../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)（`@JasperHuwww` PR `#3`，配套指南 [`docs/TWISTED_PRIME_SUMS.md`](../TWISTED_PRIME_SUMS.md) 与 Agent 技能 [`skills/twisted-prime-sums/SKILL.md`](../../skills/twisted-prime-sums/SKILL.md)），闭包仅 2 个上游模块（`GmSmoothedExplicitFormula`），可直接对接本仓 `FiberGaussCircleKit.qScaled_grh_pointwise_balance`。
 - **RH 下 $x \ge 10^{19}$ 素数倒数和与 $[10^{12}, 10^{19}]$ 数值壁垒**：大区看 `@COH2357` 的 `MertensRHLimit`（`#7128`），中区 Büthe `0.94` 数值证书看 [`COH2357/goldbach-094-cert`](https://github.com/COH2357/goldbach-094-cert)（讨论 `#7183`）。
 - **任意 $\sigma < 1/2$ 中心化 BV**：直接看 `@minjie703-lab` 的 `CenteredBVSubHalf`（`PR #6924`，社区依赖仅 1）。
@@ -100,17 +100,19 @@ flowchart TD
 推荐的标准工程工作流（结合 `goldbach-proof-teams` + 本仓 `scripts/` + `WESSELL0` 预算守则）：
 
 1. **立项与防撞车**：
-   - 用本仓 [`scripts/scan_open_gaps.py`](../../scripts/scan_open_gaps.py) 扫出真实开放题并提前算清拟复用主干模块的传递 `comm_deps`（**硬红线：`comm_deps ≤ 16`**，速查表见 [`MASTER_TECHNIQUES_HANDBOOK.md`](../MASTER_TECHNIQUES_HANDBOOK.md) 工程 D）。
-   - 用本仓 [`scripts/cluster_tasks.py`](../../scripts/cluster_tasks.py) 看这些开放题是否**成族**：同族的成员只在**结论段的常数**上不同（例如同一上界的不同分母），证掉最紧的那条即可 `linarith` 收其余；**守卫里的常数不同就不是同族**（换区间即换命题）。实测当前池子 676 条可领题里只有 **7 个真族 / 20 条**，所以「到处是捷径」是错觉——但族一旦存在，分值是按条计的。
+   - 用本仓 [`scripts/scan_open_gaps.py`](../../scripts/scan_open_gaps.py) 找出本地 checkout 缺失的 catalogue 文件并提前算清拟复用主干模块的传递 `comm_deps`（**硬红线：`comm_deps ≤ 16`**，速查表见 [`MASTER_TECHNIQUES_HANDBOOK.md`](../guides/MASTER_TECHNIQUES_HANDBOOK.md) 工程 D）；该脚本只报文件缺失与导入闭包，不判活，选题前再用 desk 的 `catalogue-status` / `tasks` 判活。
+   - 用 [cluster_tasks.py](../../scripts/cluster_tasks.py) 的 --snapshot 参数读取本地 JSON 任务数组（含 id、statement，可选 active_claims 和 points）。分组仅用于初筛，请逐项核对量词、假设、常量位置与不等号方向。
    - 大命题拆解与多 Agent 协作严格按平台已合并的 **`.agents/skills/goldbach-proof-teams/SKILL.md`**（`PR #7124`/`#7144`）七步流推进：**先写可编译占位骨架 → 并行证接口引理 → 签名强绑定 `assemble.py` 拼装 → 非作者独立 `validate_proof.py` 核验**。
+   - 成员分时上线时，可用 **ProofMesh** 接力证明。Planner 发布闭合子引理，Prover 经 MCP 领取并保存草稿，下一班可从草稿继续。在 ProofMesh 仓库根目录用 Python 3.11+ 运行 `python3 examples/run_demo.py`，即可体验从认领到单文件拼装的流程（默认 mock 后端）。[角色接入指南](https://github.com/zhu-chen/ProofMesh/blob/main/docs/ROLE_GUIDES.md)
+   - ProofMesh 的整文件预检可复用本仓 [`check_guards.py`](../../scripts/check_guards.py)。在已配置 L2 验证镜像的主机上，将 `PROOFMESH_TOOLKIT_DIR` 和 `PROOFMESH_GOLDBACH_REPO` 分别指向 toolkit 和上游 goldbach-proofs 的检出目录，并确保服务账户能运行 Node.js。[ProofMesh 预检配置](https://github.com/zhu-chen/ProofMesh/blob/main/docs/ARCHITECTURE.md)
 2. **本地秒级增量迭代（避开每次 200 秒冷加载）**：
    - 用本仓 [`scripts/build_grh_stub.py`](../../scripts/build_grh_stub.py) 生成本地 GRH 轻量桩（**严禁提交桩文件！**），再用 [`scripts/compile_fast.py`](../../scripts/compile_fast.py) 分层输出 `.olean`，单次编译从分钟级降到 10–25 秒。
    - 若本机没有 Lean/Mathlib 环境，可用 `wufangsihan-bit/goldbach-agent` 走 GitHub Actions 远程 40 秒编译。
 3. **提交前四道必过门禁（零罚分保命清单）**：
-   - **单文件拼装与本仓模块抄录**：[`scripts/assemble_module.py`](../../scripts/assemble_module.py)（或 `goldbach-proof-teams` 的 `assemble.py --strict`）；若把本仓纯 Mathlib 模块直接抄入 `goldbach-proofs` 单文件交付，先用 [`scripts/to_delivery_fragment.py`](../../scripts/to_delivery_fragment.py) 剥离版权注释头与局部 `import GoldbachCircleToolkit.*`（全部 21/21 模块实测通过 `local_check_proof`），归属写进提交说明而非文件注释。
+   - **单文件拼装与本仓模块抄录**：[`scripts/assemble_module.py`](../../scripts/assemble_module.py)（或 `goldbach-proof-teams` 的 `assemble.py --strict`）；若把本仓纯 Mathlib 模块直接抄入 `goldbach-proofs` 单文件交付，先用 [`scripts/to_delivery_fragment.py`](../../scripts/to_delivery_fragment.py) 剥离版权注释头与局部 `import GoldbachCircleToolkit.*`（全部纯 Mathlib 模块实测通过 `local_check_proof`），归属写进提交说明而非文件注释。
    - **静态守卫与闭包**：[`scripts/check_guards.py`](../../scripts/check_guards.py) 或平台 `tools/check_goldbach_tool.py`（检查 0 处 `"`、`«»`、紧贴 `a%b`、`native_decide`、`sorry`、`partial`、文件 $\le 2\text{ MiB}$、以及 `comm_deps ≤ 16`）。
    - **全量 `import Mathlib` + 公理白名单**：[`scripts/verify_full_mathlib.py`](../../scripts/verify_full_mathlib.py)（确认 `#print axioms` 仅含 `[propext, Classical.choice, Quot.sound]` 或空集）。
-   - **Clean-Room 内核回放预算（20 分钟 vs 75 分钟，关键！）**：上游 `deploy/jenkins/verify_proof.py` 中，普通证明预算为 **`KERNEL_VERIFY_SECONDS = 20 * 60`（1,200 s）**；而只要依赖闭包触达 GRH 基座（`Lib.*` / `New.*` / `Main` / `Statements`），Stage-2 会自动切换到 **`GRH_KERNEL_VERIFY_SECONDS = 75 * 60`（4,500 s）** 与 **`GRH_PROOF_CPUS = 16`**（详见 [`docs/GRH_EXPLICIT_BOUNDS.md`](../GRH_EXPLICIT_BOUNDS.md) 第五节及 `@WESSELL0` `#7159` 教训）。组合多个含大量 `decide +kernel` 的数值证书前务必按对应配额估算回放时间。
+   - **Clean-Room 内核回放预算（20 分钟 vs 75 分钟，关键！）**：上游 `deploy/jenkins/verify_proof.py` 中，普通证明预算为 **`KERNEL_VERIFY_SECONDS = 20 * 60`（1,200 s）**；而只要依赖闭包触达 GRH 基座（`Lib.*` / `New.*` / `Main` / `Statements`），Stage-2 会自动切换到 **`GRH_KERNEL_VERIFY_SECONDS = 75 * 60`（4,500 s）** 与 **`GRH_PROOF_CPUS = 16`**（详见 [`docs/research/GRH_EXPLICIT_BOUNDS.md`](../research/GRH_EXPLICIT_BOUNDS.md) 第五节及 `@WESSELL0` `#7159` 教训）。组合多个含大量 `decide +kernel` 的数值证书前务必按对应配额估算回放时间。
 4. **独立工具模块对外发布（不占积分任务）**：
    - 严格遵循上游 `.agents/skills/goldbach-lean-tools/SKILL.md`：三段式命名 `Conjectures.<课题>.<引理>`、公共辅助放入 `_aux` 命名空间、配套 `research/notes/` 中英双语说明，并通过 `python .agents/skills/goldbach-lean-tools/scripts/verify_tool.py <模块> --smoke` 全检。
    - 大仓库瘦身与依赖排查可用 `Visio-Vanitas/lean-prune-tools`。
@@ -120,10 +122,10 @@ flowchart TD
 ## 三、一键复验命令速查
 
 ```bash
-# 1. 一键复验本仓全部纯 Mathlib 定理与示例（21 模块、238 条声明，严格标准三公理；单模块峰值 RSS 约 6-7 GB）
+# 1. 一键复验本仓全部纯 Mathlib 定理与示例（自动发现全部模块与全部声明，严格标准三公理；单模块峰值 RSS 约 6-7 GB）
 python verify.py --project "<path-to-goldbach-proofs>/lean"
 
-# 1b. 生成可直接抄入 goldbach-proofs 交付文件的无头片段并校验上游 local_check_proof（21/21 全过）
+# 1b. 生成可直接抄入 goldbach-proofs 交付文件的无头片段并校验上游 local_check_proof（全量通过）
 python scripts/to_delivery_fragment.py --all --repo "<path-to-goldbach-proofs>" --drop-header --out /tmp/frag
 
 # 2. 核验准备提交至 goldbach-proofs 的独立工具模块（上游官方四步检）

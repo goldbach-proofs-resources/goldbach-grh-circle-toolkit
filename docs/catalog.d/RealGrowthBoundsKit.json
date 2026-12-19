@@ -1,0 +1,24 @@
+{
+  "id": "RealGrowthBoundsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Elementary real bounds comparing logarithms, powers and exponentials, the summability of a logarithmically weighted inverse power, and an inverse-square tail bound.",
+  "path": "lean/GoldbachCircleToolkit/RealGrowthBoundsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RealGrowthBounds.rpow_one_add_inv_log",
+    "GoldbachCircleToolkit.RealGrowthBounds.log_le_two_sqrt",
+    "GoldbachCircleToolkit.RealGrowthBounds.log_le_four_rpow_quarter",
+    "GoldbachCircleToolkit.RealGrowthBounds.summable_log_rpow_div_rpow",
+    "GoldbachCircleToolkit.RealGrowthBounds.exists_pow_le_exp_linear",
+    "GoldbachCircleToolkit.RealGrowthBounds.rpow_le_const_mul_exp",
+    "GoldbachCircleToolkit.RealGrowthBounds.exists_rpow_le_exp_rpow",
+    "GoldbachCircleToolkit.RealGrowthBounds.summable_inv_sq_shift",
+    "GoldbachCircleToolkit.RealGrowthBounds.inv_sq_tail_le_three_fourths"
+  ],
+  "import": "GoldbachCircleToolkit.RealGrowthBoundsKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/RealGrowthBoundsKitDemo.lean",
+    "docs/attribution.d/RealGrowthBoundsKit.md"
+  ]
+}

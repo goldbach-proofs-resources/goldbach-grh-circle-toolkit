@@ -1,0 +1,29 @@
+{
+  "id": "ShortAPDiscrepancyKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "有限实权序列的 Roth 型等差数列偏差下界。可选取公差小于 2(⌊√n⌋+1) 的截断进程，使其权重和的平方乘以 20√n 至少为总平方和。包含统一上界的逆推及符号特例。",
+  "path": "lean/GoldbachCircleToolkit/ShortAPDiscrepancyKit.lean",
+  "symbols": [
+    "interval_square",
+    "exists_progression",
+    "exists_discrepancy"
+  ],
+  "import": "GoldbachCircleToolkit.ShortAPDiscrepancyKit",
+  "imports": [
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/ShortAPDiscrepancyKitDemo.lean",
+    "docs/attribution.d/ShortAPDiscrepancyKit.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "KIT_CARD_GUIDE",
+  "kind": "document",
+  "stage": "discover",
+  "summary": "工具包卡片说明：卡片各部分取自何处（模块文档、目录 symbols、示例、依赖、交付顺序、尝试记录）、假设与结论的切分规则、示例「用到」的判定（去注释、限定名或可解析的裸名）、symbols 校验与局限",
+  "path": "docs/tooling/KIT_CARD.md",
+  "references": [
+    "scripts/kit_card.py",
+    "docs/tooling/KB_SEARCH.md",
+    "docs/attribution.d/kit_card.md"
+  ]
+}

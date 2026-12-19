@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "althoefer-chen-perelli-pintz-2026-goldbach-polynomials",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The exceptional set of Goldbach numbers among polynomial values",
+  "title_alt": [
+    "多项式取值 2*phi(n) 中哥德巴赫例外集的显式幂次上界（二次 1/2、三次 5/8、四次 3/4、高次 1 - 1/(k+1)）"
+  ],
+  "authors": [
+    "Ingo Althöfer",
+    "D. Chen",
+    "Alberto Perelli",
+    "János Pintz"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2611.09386v1 (2026-11-06; preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2611.09386",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "weyl-hua-differencing",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "conditional-other",
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "PolynomialMomentBarrierKit",
+      "PolynomialEnergyKit",
+      "WeylDifferencingHuaKit",
+      "QuadraticStructuralDecompKit",
+      "RecentGoldbachSieveMomentsKit"
+    ]
+  },
+  "one_line_takeaway": "结合 theta < 11/12 无零半平面下的 Li-Liu 素数指数和次弧四阶矩与任意多项式子集均值（除数界 / Hughes-Wooley 8 阶矩 / Wooley NEC），将 2*phi(n) (1<=n<=N) 哥猜例外指标集压缩至 N^{alpha_k+eps}，其中 alpha_2 = 1/2、alpha_3 = 5/8、alpha_4 = 3/4、k > 4 时 alpha_k = 1 - 1/(k+1)。",
+  "key_results": [
+    "Theorem 1 (Polynomial Goldbach exceptional set): For any fixed integer polynomial phi of degree k >= 2 with positive leading coefficient and any eps > 0, E_{k,phi}(N) = #{1 <= n <= N : 2*phi(n) != p_1 + p_2} <<_{phi,eps} N^(alpha_k + eps) with alpha_2 = 1/2, alpha_3 = 5/8, alpha_4 = 3/4, and alpha_k = 1 - 1/(k+1) for k > 4.",
+    "Unified Holder optimization (Section 4): Combining Li-Liu's minor-arc fourth moment int_m |S_w|^4 << X^(5/2) (log X)^100 (valid whenever Dirichlet L-function zeros satisfy theta < 11/12, supplied via OpenAI Quasi-RH theta <= 7/8 or GRH theta = 1/2) with subset moment (int |K|^q)^(1/q) << N^(b/q+eps) Z^(1/2) yields Z << N^((k+2b)/q + eps), attaining sharp crossover between Hughes-Wooley (q=8, b=1 for k=3,4) and Wooley NEC (q=k(k+1), b=k(k-1)/2 for k>=5).",
+    "Section 5 (Almost-sure thin sequences via Borel-Cantelli): For fixed a > 0 and r > 1/(1 - alpha_k) (namely r > 2 for k=2, r > 8/3 for k=3, r > 4 for k=4, r > k+1 for k>4), for almost every beta in [0,1], every sufficiently large n satisfies 2*floor(a*(n+beta)^r)^k = p_n + q_n (counting density ~ (X/(2 a^k))^(1/(kr)))."
+  ],
+  "digest_path": "docs/literature/digests/althoefer-chen-perelli-pintz-2026-goldbach-polynomials.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + full-text HTML audit of arXiv:2611.09386v1 + exact Holder/Borel-Cantelli Fraction & empirical verification in verify_batch_6b.py)",
+    "summary": "ATTRIBUTION.md 第 2 条核心前沿参考文献，全面超越 16 天前的 Perelli-Pintz (arXiv:2610.29470v1, 19/24 -> 1/2) 并精准对齐本仓 PolynomialMomentBarrierKit 所证明的二次黑盒矩 1/2 障碍。逐式全文 HTML 核查确认其 Hölder 指数链完全严谨无误，同时明确记录其两项外部 2026 前沿前提（theta < 11/12 由 OpenAI Quasi-RH 供应，或由 GRH 供应；次弧四阶矩依赖未评审的 Li-Liu arXiv:2610.26756v1）。",
+    "caveats": [
+      "非经典无条件（依赖 2026 外部前置输入）：§2 明确要求 Dirichlet L-函数零点实部上确界 theta < 11/12（论文通过 Theorem A 引用 OpenAI family 003 Quasi-RH theta <= 7/8，注：GRH theta = 1/2 同样蕴含之），并调用未同行评审的 H. Li & Z. Liu (arXiv:2610.26756v1, 2026-10-19) 次弧四阶矩 Theorem B 与主弧 Theorem C。",
+      "二次指数 alpha_2 = 1/2 精确撞上本仓 PolynomialMomentBarrierKit 形式化的通用黑盒高阶矩障碍：在不引入特殊结构分解（如 QuadraticStructuralDecompKit）的情况下，仅凭任意子集高阶矩无法将二次例外集压到 1/2 以下；高次项与全部隐含常数均非有效（constants_effective: false）。",
+      "未同行评审 v1 预印本（2026-11-06，正文署名全名为 Dijia Chen，arXiv 元数据缩写 D. Chen），且 §5 Borel-Cantelli 论证无法显式给出哪怕一个具体 beta in (0,1]（例如 beta = 0 对应所有充分大 2n^6 为哥猜数，远强于本文例外集界）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2611.09386.pdf",
+        "notes": "arXiv:2611.09386v1 官方开放获取 PDF（CC BY 4.0，2026-11-06），HTML 全文已逐式核查。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2611.09386",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "CC BY 4.0 开放获取预印本；本仓严格遵守非营利学术定位与 MIT/Apache-2.0 兼容原则，不镜像 PDF/TeX，仅保存官方书目索引与独立纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2611.09386v1",
+    "versions": [
+      {
+        "version": "arXiv:2611.09386v1",
+        "date": "2026-11-06",
+        "note": "Initial preprint establishing alpha_2=1/2, alpha_3=5/8, alpha_4=3/4, alpha_k=1-1/(k+1) for k>4"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

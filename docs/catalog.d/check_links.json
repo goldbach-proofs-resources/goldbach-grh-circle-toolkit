@@ -1,0 +1,13 @@
+{
+  "id": "check_links",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "离线检查 Markdown 相对链接（跳过代码块、外链与锚点）",
+  "path": "scripts/check_links.py",
+  "argv": [
+    "python",
+    "scripts/check_links.py"
+  ],
+  "requires": "无（离线运行）",
+  "output": "断链列表与汇总；有断链时退出码 1"
+}

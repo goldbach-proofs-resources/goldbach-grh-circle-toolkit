@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strip file headers and local toolkit imports so GoldbachCircleToolkit modules
 can be pasted directly into goldbach-proofs single-file submissions while passing
-the upstream static guard (`tools/goldbach.py::local_check_proof`).
+the official CLI static guard (`goldbach_cli.lean_guard.local_check_proof`).
 
 Background (see Issue #2):
   `local_check_proof` stops scanning `import` lines at the very first non-import
@@ -10,7 +10,7 @@ Background (see Issue #2):
   (in both code and comments).
 
 Usage:
-  # Check and export all 21 pure-Mathlib toolkit modules against upstream guard:
+  # Check and export all pure-Mathlib toolkit modules against the official guard:
   python scripts/to_delivery_fragment.py --all --repo <goldbach-proofs> --drop-header --out /tmp/frag
 
   # Export one or more specific modules (without needing goldbach-proofs repo):
@@ -45,7 +45,28 @@ def discover_toolkit_modules(repo_root: Path | None = None) -> list[str]:
             if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
                 failure = "expected a JSON object with an 'entries' list"
             else:
-                for entry in data["entries"]:
+                entries_to_scan = list(data["entries"])
+                shard_dir = root / "docs" / "catalog.d"
+                if shard_dir.is_dir():
+                    for sp in sorted(shard_dir.glob("*.json")):
+                        if not sp.is_file():
+                            continue
+                        try:
+                            shard_obj = json.loads(sp.read_text(encoding="utf-8"))
+                        except (OSError, json.JSONDecodeError) as exc:
+                            print(
+                                f"warning: skipping malformed catalog shard {sp}: {exc}",
+                                file=sys.stderr,
+                            )
+                            continue
+                        if not isinstance(shard_obj, dict) or "entries" in shard_obj:
+                            print(
+                                f"warning: skipping malformed catalog shard {sp}: expected a single entry object",
+                                file=sys.stderr,
+                            )
+                            continue
+                        entries_to_scan.append(shard_obj)
+                for entry in entries_to_scan:
                     if not isinstance(entry, dict):
                         failure = "catalog entry is not a JSON object"
                         break
@@ -83,32 +104,40 @@ def to_delivery_fragment(text: str, drop_header: bool = True, drop_local_imports
     """Return an LF-only delivery fragment suitable for pasting into a submission file."""
     text = text.lstrip("\ufeff")
     lines = text.replace("\r\n", "\n").replace("\r", "\n").splitlines()
-    start_idx = 0
-    if drop_header:
-        for i, line in enumerate(lines):
-            if line.startswith("import "):
-                start_idx = i
-                break
+    import_indices: list[int] = []
+    imports: list[str] = []
+    comment_depth = 0
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if comment_depth or stripped.startswith("/-"):
+            comment_depth += stripped.count("/-") - stripped.count("-/")
+            continue
+        if not stripped or stripped.startswith("--"):
+            continue
+        parts = stripped.split(maxsplit=1)
+        if len(parts) != 2 or parts[0] != "import":
+            break
+        import_indices.append(i)
+        if not drop_local_imports or not parts[1].startswith("GoldbachCircleToolkit."):
+            imports.append(line.lstrip())
 
-    out_lines: list[str] = []
-    in_imports = True
-    for line in lines[start_idx:]:
-        if in_imports:
-            if line.startswith("import "):
-                if drop_local_imports and line.startswith("import GoldbachCircleToolkit."):
-                    continue
-                out_lines.append(line)
-                continue
-            if line.strip() == "":
-                out_lines.append(line)
-                continue
-            in_imports = False
-        out_lines.append(line)
+    if not imports:
+        imports.append("import Mathlib")
 
-    # Ensure at least `import Mathlib` appears on line 1 when standalone checking
-    if not out_lines or not out_lines[0].startswith("import "):
-        out_lines = ["import Mathlib", ""] + out_lines
-    return "\n".join(out_lines).rstrip("\n") + "\n"
+    first_import = import_indices[0] if import_indices else 0
+    body_start = import_indices[-1] + 1 if import_indices else 0
+    import_positions = set(import_indices)
+    header_start = first_import if drop_header else 0
+    header = "\n".join(
+        lines[i] for i in range(header_start, body_start) if i not in import_positions
+    ).strip("\n")
+    body = "\n".join(lines[body_start:]).rstrip("\n")
+    out = "\n".join(imports)
+    if header:
+        out += "\n\n" + header
+    if body:
+        out += ("\n" if import_indices else "\n\n") + body
+    return out + "\n"
 
 
 def main() -> int:
@@ -121,11 +150,14 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="Process all pure-Mathlib toolkit modules under lean/GoldbachCircleToolkit/")
     ap.add_argument("--module", action="append", default=[], help="Specific module name(s), e.g. PolynomialEnergyKit")
     ap.add_argument("--drop-header", action="store_true", default=True, help="Drop leading copyright/doc header before first import (default: True)")
-    ap.add_argument("--keep-header", action="store_true", help="Keep the leading copyright/doc header instead of dropping it")
+    ap.add_argument("--keep-header", action="store_true", help="Preserve the leading copyright/doc header after the imports")
     ap.add_argument("--keep-local-imports", action="store_true", help="Keep `import GoldbachCircleToolkit.*` lines")
     ap.add_argument("--out", type=Path, default=None, help="Optional output directory to write fragment .lean files")
     ap.add_argument("--repo", type=Path, default=None, help="Optional goldbach-proofs repo root to run upstream local_check_proof")
+    ap.add_argument("--cli-repo", type=Path, help="Official CLI checkout (default: goldbach-proofs-cli inside or beside --repo)")
     args = ap.parse_args()
+    if args.cli_repo is not None and args.repo is None:
+        ap.error("--cli-repo requires the proof checkout via --repo")
 
     targets: list[str] = []
     if args.all:
@@ -140,14 +172,15 @@ def main() -> int:
     guard_fn = None
     repo_root = None
     if args.repo is not None:
+        if __package__:
+            from .check_guards import load_cli_guard
+        else:
+            from check_guards import load_cli_guard
         repo_root = args.repo.resolve()
-        tools_dir = repo_root / "tools"
-        if not (tools_dir / "goldbach.py").exists():
-            print(f"ERROR: tools/goldbach.py not found under {repo_root}", file=sys.stderr)
-            return 2
-        sys.path.insert(0, str(tools_dir))
-        import goldbach  # type: ignore
-        guard_fn = goldbach.local_check_proof
+        try:
+            guard_fn = load_cli_guard(repo_root, args.cli_repo)
+        except (FileNotFoundError, ImportError) as exc:
+            ap.error(str(exc))
 
     if args.out is not None:
         args.out.mkdir(parents=True, exist_ok=True)

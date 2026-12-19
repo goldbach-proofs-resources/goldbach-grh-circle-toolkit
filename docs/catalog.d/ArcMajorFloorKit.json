@@ -1,0 +1,35 @@
+{
+  "id": "ArcMajorFloorKit",
+  "kind": "lean",
+  "stage": "major-arcs",
+  "summary": "Local pieces of the major-arc model for the prime logarithmic exponential sum: mass of the finite geometric kernel, Abel transport of initial-segment errors to a nearby frequency, exact residue-class expansion of the discrepancy at a rational center, the prime-power correction of one class, multiplicativity and Euler factors of the Ramanujan coefficient, and the one-third arithmetic floor for even targets under any nonincreasing denominator weight.",
+  "path": "lean/GoldbachCircleToolkit/ArcMajorFloorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ArcMajorFloor.kernel_square_twist",
+    "GoldbachCircleToolkit.ArcMajorFloor.kernelMass_mono",
+    "GoldbachCircleToolkit.ArcMajorFloor.kernelMass_floor",
+    "GoldbachCircleToolkit.ArcMajorFloor.phase_weighted_sum_norm_le",
+    "GoldbachCircleToolkit.ArcMajorFloor.shifted_sum_error",
+    "GoldbachCircleToolkit.ArcMajorFloor.rational_arc_error",
+    "GoldbachCircleToolkit.ArcMajorFloor.squared_arc_error",
+    "GoldbachCircleToolkit.ArcMajorFloor.center_prefix_eq",
+    "GoldbachCircleToolkit.ArcMajorFloor.center_prefix_bound",
+    "GoldbachCircleToolkit.ArcMajorFloor.prime_power_correction",
+    "GoldbachCircleToolkit.ArcMajorFloor.coefficient_one",
+    "GoldbachCircleToolkit.ArcMajorFloor.coefficient_mul",
+    "GoldbachCircleToolkit.ArcMajorFloor.coefficient_prime",
+    "GoldbachCircleToolkit.ArcMajorFloor.coefficient_higher_power",
+    "GoldbachCircleToolkit.ArcMajorFloor.sum_centers_eq_coefficient",
+    "GoldbachCircleToolkit.ArcMajorFloor.product_bad_factors",
+    "GoldbachCircleToolkit.ArcMajorFloor.negative_factors_lower",
+    "GoldbachCircleToolkit.ArcMajorFloor.arithmetic_floor"
+  ],
+  "import": "GoldbachCircleToolkit.ArcMajorFloorKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/ArcMajorFloorKitDemo.lean",
+    "docs/attribution.d/ArcMajorFloorKit.md"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "MixedAdditiveEnergyKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Mixed additive energy on arbitrary abelian groups, bounded by a product of pure moments via finite counting. Includes injective additive maps and restricted fibre counts for integer linear forms.",
+  "path": "lean/GoldbachCircleToolkit/MixedAdditiveEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MixedEnergy.coincidences",
+    "GoldbachCircleToolkit.MixedEnergy.by_value",
+    "GoldbachCircleToolkit.MixedEnergy.coincidence_bound",
+    "GoldbachCircleToolkit.MixedEnergy.energy",
+    "GoldbachCircleToolkit.MixedEnergy.pureEnergy",
+    "GoldbachCircleToolkit.MixedEnergy.two_slot_bound",
+    "GoldbachCircleToolkit.MixedEnergy.constant_maximum",
+    "GoldbachCircleToolkit.MixedEnergy.word_product",
+    "GoldbachCircleToolkit.MixedEnergy.energy_product",
+    "GoldbachCircleToolkit.MixedEnergy.pure_map",
+    "GoldbachCircleToolkit.MixedEnergy.energy_maps",
+    "GoldbachCircleToolkit.MixedEnergy.squares_le",
+    "GoldbachCircleToolkit.MixedEnergy.map_fibres",
+    "GoldbachCircleToolkit.MixedEnergy.weighted_fibres"
+  ],
+  "import": "GoldbachCircleToolkit.MixedAdditiveEnergyKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Pi"
+  ],
+  "references": [
+    "lean/Examples/MixedAdditiveEnergyKitDemo.lean",
+    "docs/attribution.d/MixedAdditiveEnergyKit.md"
+  ]
+}

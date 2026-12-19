@@ -1,0 +1,19 @@
+{
+  "id": "build_grh_stub",
+  "kind": "cli",
+  "stage": "iterate",
+  "summary": "生成轻量 GRH 签名桩和项目 LEAN_PATH 缓存",
+  "path": "scripts/build_grh_stub.py",
+  "argv": [
+    "python",
+    "scripts/build_grh_stub.py",
+    "--repo",
+    "UPSTREAM",
+    "--out",
+    "work/stub",
+    "--cache-lean-path",
+    "work/lean-path.txt"
+  ],
+  "requires": "已构建上游 Lean 项目",
+  "output": "work/stub 内的 Lean 和 olean 文件、work/lean-path.txt。仅供迭代"
+}

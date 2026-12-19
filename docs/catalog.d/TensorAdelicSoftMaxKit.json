@@ -1,0 +1,44 @@
+{
+  "id": "TensorAdelicSoftMaxKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Pure-Mathlib unconditional primitives distilled from OpenAI's Dec 2026 Family 382 mathematical tool trilogy (arithmetic tensor geometry, adelic tensor comparison, and period monodromy): binary and finite-set log-sum-exp soft-max combinators (tight sandwich, monotonicity, associativity, positive scaling, GHZ rule), dual-error Frobenius-vs-2^q critical noise threshold equivalence and linear stability bound, Euclidean CAT(0) Bruhat-Tits midpoint identity, finite-place adelic product-formula balance bounds, and group-orbit vanishing transfer.",
+  "path": "lean/GoldbachCircleToolkit/TensorAdelicSoftMaxKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.finsetSoftMax",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax_comm",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.max_lt_softMax",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax_le_max_add_log_two",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax_mono",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax_assoc",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.softMax_scale",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.finsetSoftMax_const_zero",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.le_finsetSoftMax",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.finsetSoftMax_le_add_log_card",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.criticalNoiseThreshold",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.criticalNoiseThreshold_pos",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.criticalNoiseThreshold_lt_one",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.criticalNoiseThreshold_one",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.noise_ratio_lt_two_rpow_iff",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.dual_error_cost_lower_bound",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.euclid_cat0_midpoint_eq",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.euclid_cat0_midpoint_le",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.adelic_product_formula_arch_le",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.adelic_product_formula_with_shift",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.orbit_vanishing_transfer",
+    "GoldbachCircleToolkit.TensorAdelicSoftMax.orbit_vanishing_iff"
+  ],
+  "references": [
+    "docs/attribution.d/TensorAdelicSoftMaxKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.TensorAdelicSoftMaxKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.GroupTheory.GroupAction.Basic",
+    "Mathlib.Tactic"
+  ]
+}

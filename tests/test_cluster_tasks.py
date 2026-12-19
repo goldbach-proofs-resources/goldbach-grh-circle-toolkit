@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """Tests for scripts/cluster_tasks.py -- shape masking and clustering (no network).
 
-The value of the tool is entirely in the mask: two statements must land in one bucket
-exactly when they differ only in numeric constants. The case worth pinning is the
-power literal, because ``(10 : ℝ) ^ (15 : ℕ)`` contains ``(15 : ℕ)`` and a naive
-number sweep would read the exponent 15 as a bound.
-
 Run from the repository root:
   python -m unittest discover -s tests -p test_cluster_tasks.py -v
 """
@@ -16,6 +11,8 @@ import io
 import json
 import sys
 import unittest
+from unittest.mock import patch
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -38,11 +35,11 @@ class MaskStatementTest(unittest.TestCase):
         b = "∀ x, ∀ y, x < y → |psi x - x| ≤ 0.94 * sqrt x"
         self.assertNotEqual(ct.mask_statement(a), ct.mask_statement(b))
 
-    def test_power_in_the_conclusion_is_collapsed(self):
+    def test_power_in_the_conclusion_is_preserved(self):
         """`(10 : ℝ) ^ (15 : ℕ)` contains `(15 : ℕ)`; the exponent is not a bound."""
         a = "∀ x, 1 ≤ x → P x ≤ (10 : ℝ) ^ (15 : ℕ)"
         b = "∀ x, 1 ≤ x → P x ≤ (10 : ℝ) ^ (16 : ℕ)"
-        self.assertEqual(ct.mask_statement(a), ct.mask_statement(b))
+        self.assertNotEqual(ct.mask_statement(a), ct.mask_statement(b))
 
 
     def test_binder_numbering_does_not_split_a_family(self):
@@ -140,7 +137,7 @@ class ErrorPathTest(unittest.TestCase):
         err = io.StringIO()
         try:
             with contextlib.redirect_stderr(err):
-                page = ct.fetch_page(0, free_only=False, retries=2)
+                page = ct.fetch_page(0, retries=2)
         finally:
             ct.urllib.request.urlopen = original
             ct.time.sleep = original_sleep
@@ -149,6 +146,36 @@ class ErrorPathTest(unittest.TestCase):
         self.assertEqual(len(calls), 2, "the retry budget should be honoured")
         self.assertIn("warning", err.getvalue())
         self.assertIn("URLError", err.getvalue())
+
+
+class CollectionTest(unittest.TestCase):
+    def test_empty_page(self):
+        with patch.object(ct, "fetch_page", return_value=[]):
+            self.assertEqual(ct.collect(1, False, 3, 1), ([], 0, 0))
+
+    def test_fully_claimed_page_does_not_stop_scan(self):
+        pages = [[{"active_claims": 1}] * ct.PAGE_LIMIT, [{"id": "free"}]]
+        with patch.object(ct, "fetch_page", side_effect=pages), patch.object(
+            ct, "fetch_statement", return_value="P"
+        ):
+            records, hidden, limited = ct.collect(2, True, 3, 1)
+        self.assertEqual(([r["id"] for r in records], hidden, limited), (["free"], 0, 0))
+
+    def test_snapshot_no_network(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ct, "fetch_page") as fetch:
+            path = Path(tmp) / "data.json"
+            path.write_text('[{"id":"a"},{"id":"b","active_claims":1}]', encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(ct.main(["--snapshot", str(path), "--free-only", "--json"]), 0)
+            self.assertEqual(json.loads(buf.getvalue())["no_statement"], 1)
+            fetch.assert_not_called()
+
+    def test_limits_and_sensitive_literals(self):
+        for name in ("--max-tasks", "--workers"):
+            self.assertEqual(ct.main([name, "0"]), 2)
+        for text in ("∀ x < 3, P x", "x % 4 = 3", "f x ^ 3", "ax3 ≤ x"):
+            self.assertNotEqual(ct.mask_statement(text), ct.mask_statement(text.replace("3", "5")))
 
 
 class RateLimitTest(unittest.TestCase):

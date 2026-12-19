@@ -116,7 +116,9 @@ class CompileAndStubCliTest(unittest.TestCase):
 
             captured: dict[str, object] = {}
 
-            def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True):
+            def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True, encoding=None, errors=None):
+                self.assertEqual(encoding, "utf-8")
+                self.assertEqual(errors, "replace")
                 captured["cmd"] = cmd
                 captured["env"] = env
                 return subprocess.CompletedProcess(cmd, 0, stdout="ok\n", stderr="")
@@ -171,9 +173,11 @@ class CompileAndStubCliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             repo = root / "upstream"
-            (repo / "tools").mkdir(parents=True)
+            cli = root / "goldbach-proofs-cli" / "goldbach_cli"
+            cli.mkdir(parents=True)
+            (cli / "__init__.py").touch()
             (repo / ".github" / "scripts").mkdir(parents=True)
-            (repo / "tools" / "goldbach.py").write_bytes(
+            (cli / "lean_guard.py").write_bytes(
                 b"def local_check_proof(raw, meta, repo):\n    return None\n"
             )
             (repo / ".github" / "scripts" / "outside-guard.mjs").write_bytes(b"// stub\n")
@@ -198,7 +202,7 @@ class CompileAndStubCliTest(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(res.returncode, 127)
-            self.assertIn("[1/3] goldbach.local_check_proof PASS", res.stdout)
+            self.assertIn("[1/3] goldbach_cli.lean_guard.local_check_proof PASS", res.stdout)
             self.assertIn("Node.js executable", res.stderr)
 
     def test_check_guards_surfaces_outside_guard_stderr_on_violation(self) -> None:
@@ -206,9 +210,11 @@ class CompileAndStubCliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             repo = root / "upstream"
-            (repo / "tools").mkdir(parents=True)
+            cli = root / "goldbach-proofs-cli" / "goldbach_cli"
+            cli.mkdir(parents=True)
+            (cli / "__init__.py").touch()
             (repo / ".github" / "scripts").mkdir(parents=True)
-            (repo / "tools" / "goldbach.py").write_bytes(
+            (cli / "lean_guard.py").write_bytes(
                 b"def local_check_proof(raw, meta, repo):\n    return None\n"
             )
             (repo / ".github" / "scripts" / "outside-guard.mjs").write_bytes(

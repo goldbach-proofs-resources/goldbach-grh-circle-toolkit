@@ -12,6 +12,7 @@ Independently authored.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
@@ -21,6 +22,23 @@ import tempfile
 from pathlib import Path
 
 from lean_project import find_exe, lake_lean_path, project_env
+
+
+def stub_axioms() -> set[str]:
+    """Names `build_grh_stub.py` declares as axioms (upstream proves them as theorems)."""
+    from build_grh_stub import STUB_MODULES
+
+    names: set[str] = set()
+    for _, src in STUB_MODULES:
+        ns = ""
+        for line in src.splitlines():
+            if m := re.match(r"namespace (\S+)", line):
+                ns = m.group(1) + "."
+            elif line.startswith("end "):
+                ns = ""
+            elif m := re.match(r"axiom (\S+)", line):
+                names.add(ns + m.group(1))
+    return names
 
 
 def read_audit_output(output: str, source: Path, audit_line: int) -> list[tuple[str, set[str]]]:
@@ -51,7 +69,17 @@ def read_audit_output(output: str, source: Path, audit_line: int) -> list[tuple[
     return reports
 
 
+def _configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main() -> int:
+    _configure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Verify Lean file under full `import Mathlib` + #print axioms")
     ap.add_argument("file", type=Path, help="Assembled Lean proof file to verify")
     ap.add_argument("theorem", help="Fully-qualified theorem name (e.g., Conjectures.Goldbach.MyTheorem)")
@@ -101,8 +129,15 @@ def main() -> int:
         tmp = Path(td) / f"_verify_{src.stem}.lean"
         tmp.write_bytes(mod_text.encode("utf-8"))
         print(f"Verifying {src.name} (theorem={args.theorem}, inject_mathlib={args.inject_mathlib}) ...")
-        res = subprocess.run([lean_exe, "--json", "-R", str(td), str(tmp)], cwd=lean_dir, env=env,
-                             capture_output=True, encoding="utf-8")
+        res = subprocess.run(
+            [lean_exe, "--json", "-R", str(td), str(tmp)],
+            cwd=lean_dir,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
 
     reports = read_audit_output(res.stdout, tmp, audit_line)
     if res.stderr:
@@ -112,6 +147,9 @@ def main() -> int:
         return res.returncode
 
     allowed = {a.strip() for a in args.allowed_axioms.split(",") if a.strip()}
+    if args.stub_dir is not None:
+        # the scratch stub states upstream's GRH theorems as axioms; they are not escapes
+        allowed |= stub_axioms()
     if len(reports) != 1:
         print(f"ERROR: Expected one axiom report for {args.theorem}, got {len(reports)}. "
               "Use the fully qualified declaration name.", file=sys.stderr)

@@ -1,0 +1,20 @@
+{
+  "id": "FiniteAssignmentDeletionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Choose one weighted finite assignment to test for a common deletion of sites. Per-site thresholds and capacities yield a uniform bound for every assignment, with an explicit tradeoff between the deletion budget and the surviving weight.",
+  "path": "lean/GoldbachCircleToolkit/FiniteAssignmentDeletionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteAssignmentDeletion.load",
+    "GoldbachCircleToolkit.FiniteAssignmentDeletion.remaining",
+    "GoldbachCircleToolkit.FiniteAssignmentDeletion.exists_capped_assignment",
+    "GoldbachCircleToolkit.FiniteAssignmentDeletion.exists_common_deletion",
+    "GoldbachCircleToolkit.FiniteAssignmentDeletion.exists_budget_test"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteAssignmentDeletionKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/FiniteAssignmentDeletionKitDemo.lean",
+    "docs/attribution.d/FiniteAssignmentDeletionKit.md"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SmoothCompactMellinKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "显式 C³ 紧支光滑台阶/平台与一般紧支 C³ 实函数 Mellin 变换 O((1+|τ|)⁻³) 竖直衰减及反演公式。",
+  "path": "lean/GoldbachCircleToolkit/SmoothCompactMellinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SmoothCompactMellin.step3",
+    "GoldbachCircleToolkit.SmoothCompactMellin.bump3",
+    "GoldbachCircleToolkit.SmoothCompactMellin.psiDelta",
+    "GoldbachCircleToolkit.SmoothCompactMellin.contDiff_step3",
+    "GoldbachCircleToolkit.SmoothCompactMellin.contDiff_bump3",
+    "GoldbachCircleToolkit.SmoothCompactMellin.contDiff_psiDelta",
+    "GoldbachCircleToolkit.SmoothCompactMellin.norm_mellin_le_of_contDiff3",
+    "GoldbachCircleToolkit.SmoothCompactMellin.mellin_inversion_of_contDiff3"
+  ],
+  "references": [
+    "docs/attribution.d/SmoothCompactMellinKit.md",
+    "lean/Examples/SmoothCompactMellinKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothCompactMellinKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

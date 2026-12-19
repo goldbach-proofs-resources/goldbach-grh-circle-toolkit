@@ -1,0 +1,40 @@
+{
+  "id": "BlaschkeEnvelopeKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Build a nonnegative trigonometric majorant with simultaneous bandwidth, absolute Fourier mass and mean control.",
+  "path": "lean/GoldbachCircleToolkit/BlaschkeEnvelopeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BlaschkeBound.TrigCost.collect",
+    "GoldbachCircleToolkit.BlaschkeBound.log_factor_tangent",
+    "GoldbachCircleToolkit.BlaschkeBound.exists_R_taylor",
+    "GoldbachCircleToolkit.BlaschkeBound.majorize_mean",
+    "GoldbachCircleToolkit.BlaschkeBound.envelope",
+    "GoldbachCircleToolkit.BlaschkeBound.Example.outer_mgf",
+    "GoldbachCircleToolkit.BlaschkeBound.Example.cost_exact",
+    "GoldbachCircleToolkit.BlaschkeBound.Example.decay_exact",
+    "GoldbachCircleToolkit.BlaschkeBound.Example.decay_outer_exact",
+    "GoldbachCircleToolkit.BlaschkeBound.Example.all_lengths"
+  ],
+  "import": "GoldbachCircleToolkit.BlaschkeEnvelopeKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Analysis.Complex.TaylorSeries",
+    "Mathlib.Analysis.Complex.Liouville",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "GoldbachCircleToolkit.CosineTransferKit"
+  ],
+  "references": [
+    "lean/Examples/BlaschkeEnvelopeKitDemo.lean",
+    "docs/attribution.d/BlaschkeEnvelopeKit.md"
+  ]
+}

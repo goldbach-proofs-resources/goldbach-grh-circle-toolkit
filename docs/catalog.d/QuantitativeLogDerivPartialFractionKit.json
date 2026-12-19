@@ -1,0 +1,20 @@
+{
+  "id": "QuantitativeLogDerivPartialFractionKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "A function analytic on the closed unit disk with f 0 = 1 and sup-norm at most B on the circle of radius 24/25 has finitely many zeros in the closed disk of radius 22/25; counted with multiplicity their total mass is at most Real.log B / Real.log (12/11), and on the disk of radius 83/100 the logarithmic derivative differs from the partial-fraction sum over those zeros by at most 79344 * Real.log B, with a companion statement at the upstream constant 130200.",
+  "path": "lean/GoldbachCircleToolkit/QuantitativeLogDerivPartialFractionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AnalyticDiskDivisor.logDeriv_partial_fraction_unit_quantitative",
+    "GoldbachCircleToolkit.AnalyticDiskDivisor.logDeriv_partial_fraction_unit"
+  ],
+  "references": [
+    "docs/attribution.d/QuantitativeLogDerivPartialFractionKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.QuantitativeLogDerivPartialFractionKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.DivisorMultiplicityFactorKit",
+    "GoldbachCircleToolkit.ZeroFreeLogDerivBoundKit"
+  ]
+}

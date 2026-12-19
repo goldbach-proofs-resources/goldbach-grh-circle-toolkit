@@ -1,0 +1,22 @@
+{
+  "id": "ReducedResidueDiscrepancyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "约化剩余类子集的中心化偏差界，给出子集与补集的基数因子及非主特征能量。",
+  "path": "lean/GoldbachCircleToolkit/ReducedResidueDiscrepancyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReducedResidueDiscrepancy.centered_subset_bound",
+    "GoldbachCircleToolkit.ReducedResidueDiscrepancy.nonprincipal_energy",
+    "GoldbachCircleToolkit.ReducedResidueDiscrepancy.subset_discrepancy",
+    "GoldbachCircleToolkit.ReducedResidueDiscrepancy.subset_discrepancy_of_uniform_bound"
+  ],
+  "references": [
+    "docs/attribution.d/ReducedResidueDiscrepancyKit.md",
+    "lean/Examples/ReducedResidueDiscrepancyKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.ReducedResidueDiscrepancyKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FiberGaussCircleKit"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "RetainedSupportKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Keep a marked term on an independent support for the same vector when all original subsums containing it are nonzero.",
+  "path": "lean/GoldbachCircleToolkit/RetainedSupportKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes",
+    "GoldbachCircleToolkit.RetainedSupport.Restricted",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.combine",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.larger",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.drop",
+    "GoldbachCircleToolkit.RetainedSupport.Restricted.inside",
+    "GoldbachCircleToolkit.RetainedSupport.Restricted.outside",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal",
+    "GoldbachCircleToolkit.RetainedSupport.extract",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal.remove",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal.escapes",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal.join",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.transfer",
+    "GoldbachCircleToolkit.RetainedSupport.Linked",
+    "GoldbachCircleToolkit.RetainedSupport.Linked.along",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.component",
+    "GoldbachCircleToolkit.RetainedSupport.Vanishes.pair",
+    "GoldbachCircleToolkit.RetainedSupport.extend",
+    "GoldbachCircleToolkit.RetainedSupport.pick",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal.independent",
+    "GoldbachCircleToolkit.RetainedSupport.Minimal.normalize",
+    "GoldbachCircleToolkit.RetainedSupport.retain"
+  ],
+  "import": "GoldbachCircleToolkit.RetainedSupportKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.LinearIndependent.Basic",
+    "Mathlib.Algebra.BigOperators.Option",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/RetainedSupportKitDemo.lean",
+    "docs/attribution.d/RetainedSupportKit.md"
+  ]
+}

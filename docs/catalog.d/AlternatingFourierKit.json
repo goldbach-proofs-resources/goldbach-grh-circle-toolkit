@@ -1,0 +1,28 @@
+{
+  "id": "AlternatingFourierKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Compute the square and cube of a finite Fourier matrix for an alternating complex bicharacter, allowing a nontrivial radical.",
+  "path": "lean/GoldbachCircleToolkit/AlternatingFourierKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Radical",
+    "GoldbachCircleToolkit.AlternatingFourierKit.H",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating.flip",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating.diff",
+    "GoldbachCircleToolkit.AlternatingFourierKit.sum_zero_of_nontrivial",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating.square_apply",
+    "GoldbachCircleToolkit.AlternatingFourierKit.radCard",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating.cube",
+    "GoldbachCircleToolkit.AlternatingFourierKit.Alternating.square"
+  ],
+  "references": [
+    "docs/attribution.d/AlternatingFourierKit.md",
+    "lean/Examples/AlternatingFourierKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.AlternatingFourierKit",
+  "imports": [
+    "Mathlib.Basic.Complex.Basic",
+    "Mathlib.Data.Matrix.Mul"
+  ]
+}

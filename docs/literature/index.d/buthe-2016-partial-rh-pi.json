@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "buthe-2016-partial-rh-pi",
+  "track": "frontier",
+  "resource_type": "journal_paper",
+  "title": "Estimating pi(x) and related functions under partial RH assumptions",
+  "title_alt": [
+    "Estimating π(x) and related functions under partial RH assumptions",
+    "部分黎曼猜想假设下 π(x) 与 Chebyshev 函数的显式估计"
+  ],
+  "authors": [
+    "Jan Büthe"
+  ],
+  "year": 2016,
+  "language": "en",
+  "venue": "Mathematics of Computation 85 (2016), no. 301, 2483-2498 (arXiv:1410.7015v4)",
+  "identifiers": {
+    "doi": "10.1090/mcom/3060",
+    "arxiv_base": "1410.7015",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2167794699",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "computational-verification"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "MontgomeryExplicitFormulaKit"
+    ]
+  },
+  "one_line_takeaway": "建立有限高度 RH 验证（Im rho <= T）到 Schoenfeld 显式素数误差界的直接桥梁：只要 4.92*sqrt(x/log x) <= T，即可无条件推出 |psi(x)-x| < sqrt(x)/(8*pi) log^2 x（x > 59）及 theta/pi 对应界；但 2016 期刊版 Theorem 1 遗漏一项求和项，已于 arXiv:1410.7015v4 订正。",
+  "key_results": [
+    "Theorem 2 (Partial-RH Schoenfeld transfer): Whenever RH holds for all zeros with |Im rho| <= T and 4.92 * sqrt(x / log x) <= T, Schoenfeld's explicit RH bounds hold unconditionally: |psi(x) - x| < sqrt(x)/(8*pi) * log^2(x) for x > 59, |theta(x) - x| < sqrt(x)/(8*pi) * log^2(x) for x > 599, and |pi(x) - li(x)| < sqrt(x)/(8*pi) * log(x) for x > 2657.",
+    "With Platt (2015) T = 3.061e10 this covers x up to 1.8965e21 (easily enclosing 59 < x <= 10^19); with Platt-Trudgian (2021) H = 3,000,175,332,800 it extends automatically to x <= 2.1693e25 (as applied in Johnston-Yang 2023 Lemma 2.2).",
+    "Section 6 & Tables 1-2: Improves unconditional Chebyshev-type explicit relative bounds |psi(x) - x| / x <= epsilon for large x using smoothed Weil explicit-formula kernels and finite-RH height T."
+  ],
+  "digest_path": "docs/literature/digests/buthe-2016-partial-rh-pi.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + DOI 10.1090/mcom/3060 & arXiv:1410.7015v4 metadata + Johnston-Yang 2023 Lemma 2.2/2.3 cross-verification + verify_batch_9b.py)",
+    "summary": "有限高度 RH 到 Schoenfeld 显式界的核心转移定理（Theorem 2）及 Tables 1-2 数值界已被后续多篇显式 PNT 文献广泛验证复用；纸笔与元数据核查重点捕获 2016 期刊版 Theorem 1 遗漏求和项勘误（arXiv:1410.7015v4 已修复，且 Broadbent 等 2021 与 Johnston-Yang 2023 确认 alpha = 0 及 Tables 1-2 不受影响），并以 Python 实测验证了 (59, 50000] 全部跳点左右极限与 4.92*sqrt(x/log x)=T 临界尺度。",
+    "caveats": [
+      "Theorem 1 期刊正式版勘误（高优先排雷）：arXiv:1410.7015v4（2022-05-25）作者备注明确指出 2016 年 Math. Comp. 正式版 Theorem 1 遗漏一项求和项（Broadbent et al. 2021 Theorem 16 亦独立指出）；v4 已补全该项，且作者与 Johnston-Yang (2023, Lemma 2.3 fn. 1) 均确认 Tables 1-2 显式界及 alpha = 0 情形保持有效，但引用 Theorem 1 一般形式时必须以 arXiv:1410.7015v4 为准。",
+      "左端点 x = 59 处的严格左极限锐度：verify_batch_9b.py 实测显示在 x = 59^- 处 |psi(59^-) - 59| = 5.5443 > 5.0814 = sqrt(59)/(8*pi)*log^2(59)（违例），恰在 x = 59 素数跳变 +log 59 后右极限 |psi(59) - 59| = 1.4668 < 5.0814 恢复成立；形式化时须明确区分右连续 psi(x)（x >= 59）与双侧极限（x > 59）。",
+      "无条件性依赖有限高度 RH 计算证书（Platt 2015 / Platt-Trudgian 2021），且本次核查基于 arXiv v4 元数据、OpenAlex 正式书目与 Johnston-Yang 2023 原文引用交叉验证，未逐行审读 16 页 PDF 全文推导。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1410.7015",
+        "notes": "arXiv:1410.7015v4 订正版原生 LaTeX 源码（2022-05-25，含 Theorem 1 遗漏项补正，优先于 2016 印刷版）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1410.7015.pdf",
+        "notes": "arXiv:1410.7015v4 官方开放获取 PDF（16 页）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1090/mcom/3060",
+        "notes": "AMS Mathematics of Computation 85 (2016), no. 301, 2483-2498 正式出版 DOI（OpenAlex W2167794699；注意 Theorem 1 须对照 v4 勘误）。"
+      }
+    ],
+    "copyright_note": "arXiv 开放预印本订正终稿 + AMS 正式出版指针；本仓坚持严格非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立元数据、勘误警示与可复现数值验算。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:1410.7015v4-corrigendum",
+    "versions": [
+      {
+        "version": "arXiv:1410.7015v1",
+        "date": "2014-10-26",
+        "note": "Initial preprint on partial-RH prime bounds"
+      },
+      {
+        "version": "Math.Comp.85.301",
+        "date": "2016-09",
+        "note": "Published in Mathematics of Computation 85(301), 2483-2498 (electronic advance late 2015); Theorem 1 omitted a summand"
+      },
+      {
+        "version": "arXiv:1410.7015v4",
+        "date": "2022-05-25",
+        "note": "Corrected version adding missing summand in Theorem 1 (Tables 1-2 explicit bounds remain valid)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

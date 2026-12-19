@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "jasondavies-2026-iwaniec-linear-sieve",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "iwaniec-linear-sieve: Lean 4 formalisation of Iwaniec's linear sieve (1971) and Jacobsthal's problem (1978)",
+  "title_alt": [
+    "jasondavies/iwaniec-linear-sieve：Iwaniec 线性筛（1971）与 Jacobsthal 问题（1978）的 Lean 4 完整形式化及原论文勘误捕获"
+  ],
+  "authors": [
+    "Jason Davies"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (jasondavies/iwaniec-linear-sieve, Apache-2.0, Lean v4.35.0, Palomar PALOMAR-2026-10-22-000021)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "jasondavies/iwaniec-linear-sieve"
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "linear-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole"
+    ],
+    "related_toolkit_modules": [
+      "BuchstabLevelKit",
+      "DisjointBuchstabClosureKit",
+      "SelbergSieveKit",
+      "FiniteSelbergKernelKit"
+    ]
+  },
+  "one_line_takeaway": "83 文件高规格 Lean 4.35.0 形式化（Apache-2.0，Palomar 注册）：零 sorry 完整形式化 Iwaniec (1971) 筛限线性筛与 Iwaniec (1978) Jacobsthal 界 m <= C(r log r)^2，并捕获且修复原论文 [I71, Lemma 5] 积分符号反号错与 [I78, Lemma 1] 不等号颠倒错！",
+  "key_results": [
+    "Fully formalizes H. Iwaniec (1971, Acta Arith. 19, 1-30) linear sieve at the sifting limit (Theorems 1-5, Corollary, Buchstab omega(infty) = e^(-gamma), Dickman asymptotics) and H. Iwaniec (1978, Demonstratio Math. 11, 225-231) Jacobsthal bound iwaniecBound: m <= C (r log r)^2 (0 sorry in library & Solution.lean, standard 3 Lean axioms only; Challenge.lean intentionally holds 8 sorry statements as the Palomar Comparator interface).",
+    "Discovers and repairs two real published errata: (1) [I71, Lemma 5] printed F(s) = s - 6 + 2 e^gamma (1 - int_1^{s-2} log(x)/(x+1) dx) on [3, 5] (which has the exact opposite derivative sign +f(s-1)/(s-1) > 0 and wrongly increases), whereas the true formula is F(s) = 2 e^gamma (1 + int_1^{s-2} log(x)/(x+1) dx) - s; (2) [I78, Lemma 1] printed the (+) and (-) inequality signs interchanged.",
+    "Vendors a 14-file StrongPNT closure from PrimeNumberTheoremAnd under IwaniecLinearSieveVendor (module-system adapted) and is registered in the Palomar Registry as PALOMAR-2026-10-22-000021 v1 (for commit c8d0154)."
+  ],
+  "digest_path": "docs/literature/digests/jasondavies-2026-iwaniec-linear-sieve.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + GitHub API commit 84dfeff69393 inspection of README/lakefile/Challenge/Jacobsthal Theorem + Python Simpson & delay-ODE proof of [I71, Lemma 5] erratum and [I78] Jacobsthal r=2..6 check)",
+    "summary": "极具标杆意义的筛法形式化工程（83 个 .lean 文件，Apache-2.0，Palomar 注册），不仅完整证毕 Iwaniec (1971) 与 (1978) 全部主定理，还发现了两处原发表论文真实勘误（我们的 Python 延迟微分方程与 Simpson 积分验算独立确证 [I71, Lemma 5] 印误导数恰反号）；注意事项为工具链锁定 v4.35.0 且启用新 Lean module 系统、Palomar 注册对应较早提交 c8d0154、主定理常数为存在性非显式（constants_effective: false），且本次未在本地编译 83 个文件。",
+    "caveats": [
+      "工具链版本与 Lean module 系统兼容性：仓库锁定 leanprover/lean4:v4.35.0（本仓为 v4.36.0）且全仓使用 Lean module system 并内置 14 文件 IwaniecLinearSieveVendor/StrongPNT 副本（同文件不可与原版 PrimeNumberTheoremAnd 混导）；跨版本接入本仓需适配。",
+      "Palomar 注册提交与 HEAD 的时间差：PALOMAR-2026-10-22-000021 v1 仅覆盖提交 c8d01549d2ae640b36ec198c1f0f6495f1b036cf，而当前 HEAD 84dfeff69393（仅更新 README 记录注册号）晚于该提交；此外 Challenge.lean 故意保留 8 处 sorry 作为 Palomar Comparator 声明面，真正证明在 Solution.lean 与 IwaniecLinearSieve/* 中。",
+      "常数非显式有效：尽管全部证明在 Lean 内核严格成立，iwaniecBound、theorem1_full 与 theorem2 均以存在性量词 exists C : ℝ 给出渐近常数（constants_effective: false），未提取显式数值 C。",
+      "核查范围限制：本次仅通过 GitHub API 审读了提交 84dfeff69393f31bbdcd126531f0ad8976069dad 的 README.md、lakefile.toml、Challenge.lean、IwaniecLinearSieve.lean 与 Jacobsthal/Theorem.lean，并用 Python 独立证伪 [I71, Lemma 5] 印刷公式及复算 Jacobsthal 小 r 值，未在本地克隆编译 83 个 .lean 文件或重跑 Comparator。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/jasondavies/iwaniec-linear-sieve",
+        "pinned_commit": "84dfeff69393f31bbdcd126531f0ad8976069dad",
+        "notes": "Apache-2.0，Lean v4.35.0，83 个 .lean 文件 + 1 个 .py 文件；Palomar 注册 PALOMAR-2026-10-22-000021 v1 对应提交 c8d01549d2ae640b36ec198c1f0f6495f1b036cf。"
+      },
+      {
+        "kind": "publisher_catalog",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000021&version=1",
+        "notes": "Palomar Registry 正式登记记录（v1，commit c8d0154）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（含 Apache-2.0 授权的 PrimeNumberTheoremAnd 14 文件子集），与本仓 Apache-2.0 / MIT 边界完全兼容；本仓严格不镜像任何第三方 .lean 源码，仅保留独立审校摘要与元数据指针。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:84dfeff69393f31bbdcd126531f0ad8976069dad",
+    "versions": [
+      {
+        "version": "commit:c8d01549d2ae640b36ec198c1f0f6495f1b036cf",
+        "date": "2026-10-22",
+        "note": "Palomar Registry PALOMAR-2026-10-22-000021 v1 registered revision"
+      },
+      {
+        "version": "commit:84dfeff69393f31bbdcd126531f0ad8976069dad",
+        "date": "2026-10-22",
+        "note": "Record the Palomar registration in the README (83 .lean files, Lean v4.35.0)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

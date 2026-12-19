@@ -1,0 +1,36 @@
+{
+  "id": "SuccessConditioningKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Turn moment ratios into logarithmic budgets for repeated weighting, with a separate discounted update for sampling without replacement.",
+  "path": "lean/GoldbachCircleToolkit/SuccessConditioningKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessMoment.z",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessMoment.p",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessMoment.variance",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessMoment.relative_variance",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessMoment.p_le_one",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessDecrement.path_log_sum",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessDecrement.path_exists_small",
+    "GoldbachCircleToolkit.SuccessConditioningKit.SuccessDecrement.exists_small",
+    "GoldbachCircleToolkit.SuccessConditioningKit.DistinctMoment.sum_reweight",
+    "GoldbachCircleToolkit.SuccessConditioningKit.DistinctMoment.mean_reweight",
+    "GoldbachCircleToolkit.SuccessConditioningKit.DistinctDecrement.log_step",
+    "GoldbachCircleToolkit.SuccessConditioningKit.DistinctDecrement.log_bound",
+    "GoldbachCircleToolkit.SuccessConditioningKit.DistinctDecrement.exists_small"
+  ],
+  "references": [
+    "docs/attribution.d/SuccessConditioningKit.md",
+    "lean/Examples/SuccessConditioningKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SuccessConditioningKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

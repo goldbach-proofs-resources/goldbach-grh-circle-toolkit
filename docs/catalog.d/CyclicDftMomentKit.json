@@ -1,0 +1,19 @@
+{
+  "id": "CyclicDftMomentKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Lower bounds for real moments of order at least two of the unnormalized cyclic DFT outside any excluded frequency set, using Parseval and the power mean inequality.",
+  "path": "lean/GoldbachCircleToolkit/CyclicDftMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclicDftMoment.complement_moment"
+  ],
+  "import": "GoldbachCircleToolkit.CyclicDftMomentKit",
+  "imports": [
+    "GoldbachCircleToolkit.CyclicDftMaskKit",
+    "Mathlib.Analysis.MeanInequalities"
+  ],
+  "references": [
+    "docs/attribution.d/CyclicDftMomentKit.md",
+    "lean/Examples/CyclicDftMomentKitDemo.lean"
+  ]
+}

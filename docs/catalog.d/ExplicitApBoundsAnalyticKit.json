@@ -1,0 +1,53 @@
+{
+  "id": "ExplicitApBoundsAnalyticKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Pure-Mathlib analytic toolkit for explicit arithmetic-progression prime-power error bounds: log-bound monotonicity and B_3361 vs B_3360 - log x comparison, quadratic smoothing kernel K_delta(1) bounds and error transfer, prime-power average log conductor, monotone node-to-interval interpolation, one-sided rational log series with dyadic reduction, and Dirichlet log-derivative / coprime-filter / truncated Linnik convolution / log-binning identities.",
+  "path": "lean/GoldbachCircleToolkit/ExplicitApBoundsAnalyticKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logBound",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logBound_sub",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.log_pow_div_sqrt_antitoneOn",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logBound_div_sqrt_monotoneOn",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logBound_3361_ge_sqrt",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logBound_3361_le_3360_sub_log",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.sqrt_1745_le_logBound_3360_sub_log",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.smoothKernelAtOne",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.smoothKernelAtOne_eq_cosh",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.one_le_smoothKernelAtOne",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.smoothKernelAtOne_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.exp_half_mul_kernel_bound_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.exp_mul_smoothKernelAtOne_sub_one_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.one_sub_exp_neg_mul_smoothKernelAtOne_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.smoothed_error_transfer",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.prime_power_totient_gap_sum",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.avgLogConductorPrimePower",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.avgLogConductorPrimePower_eq",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.monotone_ap_error_interval_bounds",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.monotone_ap_error_abs_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.monotone_ap_error_rel_step_le",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.mod105_node_interp_const_lt",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.prime_power_grid_interp_const_lt",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.log_one_add_div_one_sub_bounds",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.dyadic_log_bounds",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_mul",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_pow",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilter",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilterInv",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilter_mul_inv",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_coprimeFilter_mul_inv",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.pow_eq_zero_of_support_ge",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.truncated_linnik_conv_identity",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.truncated_linnik_conv_identity_37_8",
+    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.log_binning_prod_bounds"
+  ],
+  "references": [
+    "docs/attribution.d/ExplicitApBoundsAnalyticKit.md",
+    "lean/Examples/ExplicitApBoundsAnalyticKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.ExplicitApBoundsAnalyticKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

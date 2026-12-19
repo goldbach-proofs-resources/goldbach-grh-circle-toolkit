@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 Crescent12138. All rights reserved.
 Copyright (c) 2026 qdvtn. All rights reserved.
+Copyright (c) 2026 vege114514. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Modulus-divisibility and upper-error interfaces contributed by qdvtn,
@@ -19,6 +20,7 @@ Contents:
     `psiAP_two_mul_error_of_odd`.
   - Section 2: Odd/even Dirichlet character orthogonality & antisymmetric cancellation:
     `dirichletChar_eval_neg_one_cases`, `dirichletChar_odd_orthogonality`,
+    `oddChar_crossMoment`, `oddChar_crossMoment_of_disjoint`,
     `evenChar_fourier_eq_zero_of_antisymm`, `oddChar_fourier_reconstruct_of_antisymm`,
     `oddChar_symmetric_window_vanish`.
   - Section 3: Exact 2k-th moment of prime Dirichlet polynomials over all chi mod N:
@@ -314,6 +316,57 @@ theorem dirichletChar_odd_orthogonality {N : ℕ} [NeZero N] (a b : (ZMod N)ˣ) 
     · rw [h, neg_neg]
   simp only [heq_neg]
   split_ifs <;> ring
+
+/-- The odd-character cross moment of two arbitrary unit weights pairs the first weight
+with the difference between the second weight and its reflection. -/
+theorem oddChar_crossMoment {N : ℕ} [NeZero N] (f g : (ZMod N)ˣ → ℂ) :
+    (2 : ℂ) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ N => χ (-1) = -1),
+      (∑ u, f u * χ (u : ZMod N)) * (∑ v, g v * star (χ (v : ZMod N))) =
+    (N.totient : ℂ) * ∑ u, f u * (g u - g (-u)) := by
+  classical
+  let S := Finset.univ.filter (fun χ : DirichletCharacter ℂ N => χ (-1) = -1)
+  let G (χ : DirichletCharacter ℂ N) := ∑ v : (ZMod N)ˣ, g v * star (χ (v : ZMod N))
+  have point (u : (ZMod N)ˣ) :
+      (2 : ℂ) * ∑ χ ∈ S, χ (u : ZMod N) * G χ = (N.totient : ℂ) * (g u - g (-u)) := by
+    calc
+      _ = ∑ v : (ZMod N)ˣ, g v * (2 * ∑ χ ∈ S, χ (u : ZMod N) * star (χ (v : ZMod N))) := by
+        simp only [G, Finset.mul_sum]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun χ _ => by ring
+      _ = (N.totient : ℂ) * ∑ v : (ZMod N)ˣ,
+            ((if v = u then g v else 0) - (if v = -u then g v else 0)) := by
+        simp only [S]
+        simp_rw [dirichletChar_odd_orthogonality]
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun v _ => ?_
+        have hr : u = -v ↔ v = -u := by constructor <;> rintro rfl <;> simp
+        have hd : (if u = v then (1 : ℂ) else 0) = (if v = u then 1 else 0) := by
+          by_cases h : v = u
+          · simp [h]
+          · simp [h, Ne.symm h]
+        rw [hd]
+        simp only [hr]
+        split_ifs <;> ring
+      _ = _ := by simp [Finset.sum_sub_distrib]
+  change 2 * ∑ χ ∈ S, (∑ u, f u * χ (u : ZMod N)) * G χ = _
+  calc
+    _ = ∑ u, f u * (2 * ∑ χ ∈ S, χ (u : ZMod N) * G χ) := by
+      simp only [Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun χ _ => by ring
+    _ = _ := by
+      simp_rw [point, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun u _ => by ring
+
+/-- For weights with disjoint support, the odd-character cross moment recovers the
+reflected pairing, including its sign and the totient factor. -/
+theorem oddChar_crossMoment_of_disjoint {N : ℕ} [NeZero N] (f g : (ZMod N)ˣ → ℂ)
+    (h : ∀ u, f u * g u = 0) :
+    (-2 : ℂ) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ N => χ (-1) = -1),
+      (∑ u, f u * χ (u : ZMod N)) * (∑ v, g v * star (χ (v : ZMod N))) =
+    (N.totient : ℂ) * ∑ u, f u * g (-u) := by
+  rw [neg_mul, oddChar_crossMoment]
+  simp_rw [mul_sub, h, zero_sub, Finset.sum_neg_distrib, mul_neg, neg_neg]
 
 /-- Every even Dirichlet character Fourier coefficient of an antisymmetric function
 `b (-r) = -b r` on `(ZMod N)ˣ` vanishes identically. -/

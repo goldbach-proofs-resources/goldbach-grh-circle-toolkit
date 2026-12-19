@@ -119,7 +119,8 @@ theorem splitOne (n i j : ℕ) (hne : ∀ k : ℕ, n+1 ≠ 2^k)
         obtain ⟨x,y,hxy,hx,hy⟩ := splitZero (2*s) (i-1) (j-1) (by rw [wDouble]; omega)
         exact ⟨2*x+1,2*y+1,by omega,by rw [wOdd]; omega,by rw [wOdd]; omega⟩
 
-private theorem complement {m x y : ℕ} (e : x+y+1=2^m) : w x + w y = m := by
+/-- Two complementary `m`-bit words have exactly `m` occupied positions in total. -/
+theorem complement {m x y : ℕ} (e : x + y + 1 = 2 ^ m) : w x + w y = m := by
   induction m generalizing x y with
   | zero =>
     rw [pow_zero] at e

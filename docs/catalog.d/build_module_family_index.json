@@ -1,0 +1,10 @@
+{
+  "id": "build_module_family_index",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "生成 Tier 1 模块源码导航。默认列出 Bessel、Cubic、DI、Montgomery 和 Zeta，支持重复 --prefix 和全量 --all。",
+  "path": "scripts/build_module_family_index.py",
+  "argv": ["python", "scripts/build_module_family_index.py"],
+  "requires": ["Python 3.10+"],
+  "output": "从仓库根目录运行，将 Markdown 导航输出到终端。"
+}

@@ -11,6 +11,7 @@
     "GoldbachCircleToolkit.BinaryWeightSplit.Split",
     "GoldbachCircleToolkit.BinaryWeightSplit.splitZero",
     "GoldbachCircleToolkit.BinaryWeightSplit.splitOne",
+    "GoldbachCircleToolkit.BinaryWeightSplit.complement",
     "GoldbachCircleToolkit.BinaryWeightSplit.trailingIff",
     "GoldbachCircleToolkit.BinaryWeightSplit.commonPeriod",
     "GoldbachCircleToolkit.BinaryWeightSplit.affineComposite"

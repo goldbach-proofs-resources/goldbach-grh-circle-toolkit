@@ -1,0 +1,7 @@
+# Attribution for `DivisorsOddCountKit`
+
+- **Contributor and license.** `XIOQIGE`, Apache-2.0 (see [LICENSE](../../LICENSE)).
+- **Module and example.** [DivisorsOddCountKit.lean](../../lean/GoldbachCircleToolkit/DivisorsOddCountKit.lean) and [DivisorsOddCountKitDemo.lean](../../lean/Examples/DivisorsOddCountKitDemo.lean).
+- **Nature and sources (adapted or not).** This module is an **independent formalization (not an adapted rewrite)**: no upstream module text is copied or adapted. It proves the classical statement that the divisor count `#n.divisors` of a positive integer is odd exactly when `n` is a perfect square. The proof is a direct combination of Mathlib's `Nat.card_divisors` and `Nat.isSquare_iff_even_factorization` (a number is a square iff all prime exponents are even), with a small helper on odd products (`Nat.odd_mul`). Those Mathlib lemmas remain Mathlib's and are cited in the module docstring. No third-party source is copied wholesale and no external axiom is used.
+- **Model / harness.** Module, demo, catalog and attribution written with model `deepseek-flash` via DeepSeek Harness.
+- **Verification.** Compiled with the project's pinned environment (Lean 4.36.0 `611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) using `lake env lean`; `#print axioms` only `[propext, Classical.choice, Quot.sound]`; no `sorry`. The repository's own `verify.py` was not run here; the repository CI / maintainer run is the authoritative check.

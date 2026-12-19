@@ -1,0 +1,20 @@
+{
+  "id": "DivisorsOddCountKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "The number of divisors of a positive integer is odd exactly when the integer is a perfect square (via Mathlib's divisor-count factorization and the square criterion by even prime exponents), with the helper that a product of natural numbers is odd iff every factor is.",
+  "path": "lean/GoldbachCircleToolkit/DivisorsOddCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorsOddCountKit.prod_odd_iff",
+    "GoldbachCircleToolkit.DivisorsOddCountKit.odd_add_one_iff",
+    "GoldbachCircleToolkit.DivisorsOddCountKit.card_divisors_odd_iff"
+  ],
+  "references": [
+    "lean/Examples/DivisorsOddCountKitDemo.lean",
+    "docs/attribution.d/DivisorsOddCountKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorsOddCountKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

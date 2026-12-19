@@ -3,56 +3,36 @@ Copyright (c) 2026 hoot22. Released under Apache-2.0; see LICENSE.
 
 `fullLayer` constructs a binary word of prescribed weight in any class modulo
 an odd number. `dyadicPair` and `pairAtWeights` transfer this to two summands.
-The elementary complement step uses the digit recursion in the public argument
-by @uctpexx-hs (CGandGameEngineLearner/goldbach-proofs, Apache-2.0, commit
-9ec60d43eecb44be94f01e8fe946545ecfcaaf44), adapted to a standalone weight API.
-That file has no separate copyright or license notice.
+The weight and complement lemmas come from BinaryWeightSplitKit (#883),
+which credits the digit recursion by @uctpexx-hs in the public Apache-2.0
+repository CGandGameEngineLearner/goldbach-proofs, commit
+9ec60d43eecb44be94f01e8fe946545ecfcaaf44.
 -/
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Nat.Prime.Basic
+import GoldbachCircleToolkit.BinaryWeightSplitKit
 import Mathlib.Tactic.Ring
 
 namespace GoldbachCircleToolkit.BinaryLayerResidue
 
-/-- Binary Hamming weight, independent of any leading zeroes. -/
-def weight (a : ℕ) : ℕ := (Nat.digits 2 a).sum
+open GoldbachCircleToolkit.BinaryWeightSplit (w wDouble wOdd complement)
 
-private theorem step (a : ℕ) : weight a = a % 2 + weight (a / 2) := by
-  unfold weight
-  by_cases ha : a = 0
-  · subst a; rfl
-  rw [Nat.digits_def' (by decide : 1 < 2) (Nat.pos_of_ne_zero ha), List.sum_cons]
-
-private theorem wOdd (a : ℕ) : weight (2 * a + 1) = 1 + weight a := by
-  rw [step, show (2 * a + 1) % 2 = 1 by omega, show (2 * a + 1) / 2 = a by omega]
-
-private theorem wShift (k a : ℕ) : weight (2 ^ k * a) = weight a := by
+private theorem wShift (k a : ℕ) : w (2 ^ k * a) = w a := by
   induction k with
   | zero => rw [pow_zero, one_mul]
-  | succ k ih =>
-    rw [pow_succ', mul_assoc, step, show 2 * (2 ^ k * a) % 2 = 0 by omega,
-      show 2 * (2 ^ k * a) / 2 = 2 ^ k * a by omega, zero_add, ih]
+  | succ k ih => rw [pow_succ', mul_assoc, wDouble, ih]
 
 private theorem append {k y : ℕ} (hy : y < 2 ^ k) (x : ℕ) :
-    weight (2 ^ k * x + y) = weight x + weight y := by
+    w (2 ^ k * x + y) = w x + w y := by
   induction k generalizing y with
   | zero =>
     rw [pow_zero] at hy
-    rw [show y = 0 by omega, pow_zero, one_mul, add_zero, show weight 0 = 0 by rfl, add_zero]
+    rw [show y = 0 by omega, pow_zero, one_mul, add_zero, show w 0 = 0 by rfl, add_zero]
   | succ k ih =>
     rw [pow_succ'] at hy ⊢
-    rw [mul_assoc, step, show (2 * (2 ^ k * x) + y) / 2 = 2 ^ k * x + y / 2 by omega,
-      ih (y := y / 2) (by omega), step y]; omega
-
-private theorem complement {k x y : ℕ} (e : x + y + 1 = 2 ^ k) : weight x + weight y = k := by
-  induction k generalizing x y with
-  | zero =>
-    rw [pow_zero] at e
-    rw [show x = 0 by omega, show y = 0 by omega]; rfl
-  | succ k ih =>
-    rw [pow_succ] at e
-    have h := ih (x := x / 2) (y := y / 2) (by omega)
-    rw [step x, step y]; omega
+    rw [mul_assoc]
+    have h := ih (y := y / 2) (by omega)
+    rcases show y = 2 * (y / 2) ∨ y = 2 * (y / 2) + 1 by omega with he | ho
+    · rw [he, ← mul_add, wDouble, wDouble, h]
+    · rw [ho, ← add_assoc, ← mul_add, wOdd, wOdd, h]; omega
 
 private theorem joinLt {k l x y : ℕ} (hx : x < 2 ^ l) (hy : y < 2 ^ k) :
     2 ^ k * x + y < 2 ^ (k + l) := by
@@ -76,7 +56,7 @@ private theorem solve {m : ℕ} (hm : Odd m) (k c z : ℕ) :
 
 /-- Concatenate the k-bit word v with its complement. -/
 private theorem block {v k : ℕ} (hv : v < 2 ^ k) :
-    ∃ a : ℕ, a < 2 ^ (k + k) ∧ weight a = k ∧ a = (2 ^ k - 1) * v + (2 ^ k - 1) := by
+    ∃ a : ℕ, a < 2 ^ (k + k) ∧ w a = k ∧ a = (2 ^ k - 1) * v + (2 ^ k - 1) := by
   let u := 2 ^ k - 1 - v
   have hu : u < 2 ^ k := by unfold u; omega
   have he : v + u + 1 = 2 ^ k := by unfold u; omega
@@ -86,7 +66,7 @@ private theorem block {v k : ℕ} (hv : v < 2 ^ k) :
 
 /-- Two complementary blocks of half-lengths k and k + 1 give every residue. -/
 theorem balancedBase {m k : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k) (z : ℕ) :
-    ∃ x : ℕ, x < 2 ^ (2 * (2 * k + 1)) ∧ weight x = 2 * k + 1 ∧ x ≡ z [MOD m] := by
+    ∃ x : ℕ, x < 2 ^ (2 * (2 * k + 1)) ∧ w x = 2 * k + 1 ∧ x ≡ z [MOD m] := by
   let K := 2 ^ k - 1
   let L := 2 ^ (k + 1) - 1
   let D := 2 ^ (k + k)
@@ -119,15 +99,15 @@ theorem balancedBase {m k : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k) (z : ℕ) :
 Leading zeroes are allowed, and the odd modulus may be composite. -/
 theorem fullLayer {m k i j : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k)
     (hi : 2 * k + 1 ≤ i) (hj : 2 * k + 1 ≤ j) (z : ℕ) :
-    ∃ x : ℕ, x < 2 ^ (i + j) ∧ weight x = i ∧ x ≡ z [MOD m] := by
+    ∃ x : ℕ, x < 2 ^ (i + j) ∧ w x = i ∧ x ≡ z [MOD m] := by
   let s := 2 * (2 * k + 1)
   let b := i - (2 * k + 1)
   let a := 2 ^ b - 1
   have p : 0 < 2 ^ b := Nat.pow_pos (by decide)
   have ha : a < 2 ^ b := by unfold a; omega
-  have wa : weight a = b := by
-    have h := complement (k := b) (x := a) (y := 0) (by unfold a; omega)
-    rw [show weight 0 = 0 by rfl, add_zero] at h
+  have wa : w a = b := by
+    have h := complement (m := b) (x := a) (y := 0) (by unfold a; omega)
+    rw [show w 0 = 0 by rfl, add_zero] at h
     exact h
   obtain ⟨v, _, hv⟩ := solve hm 0 (2 ^ s * a) z
   rw [pow_zero, one_mul] at hv
@@ -142,7 +122,7 @@ theorem fullLayer {m k i j : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k)
 first summand modulo `m`. The weight sum fixes the common binary shift. -/
 theorem dyadicPair {m k t r s : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k)
     (hr : 2 * k + 2 ≤ r) (hs : 2 * k + 2 ≤ s) (ht : r + s ≤ t + 1) (z : ℕ) :
-    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = 2 ^ t ∧ weight x = r ∧ weight y = s ∧ x ≡ z [MOD m] := by
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = 2 ^ t ∧ w x = r ∧ w y = s ∧ x ≡ z [MOD m] := by
   let l := r + s - 2
   let d := t - (l + 1)
   have td : d + (l + 1) = t := by unfold d l; omega
@@ -151,7 +131,7 @@ theorem dyadicPair {m k t r s : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k)
   rw [show r - 1 + (s - 1) = l by unfold l; omega] at ha
   let b := 2 ^ l - 1 - a
   have e : a + b + 1 = 2 ^ l := by unfold b; omega
-  have wb : weight b = s - 1 := by
+  have wb : w b = s - 1 := by
     have h := complement e
     unfold l at h; omega
   refine ⟨2 ^ d * (2 * a + 1), 2 ^ d * (2 * b + 1), Nat.mul_pos (Nat.pow_pos (by decide)) (by omega),
@@ -170,16 +150,16 @@ theorem pairAtWeights {m k t r s h u v : ℕ} (hm : Odd m) (hk : m ≤ 2 ^ k)
     (hu : u < 2 ^ h) (hv : v < 2 ^ h) (z z' : ℕ)
     (hz : 2 ^ (h + t) + u + v ≡ z + z' [MOD m]) :
     ∃ a b : ℕ, u < a ∧ v < b ∧ a + b = 2 ^ (h + t) + u + v ∧
-      weight a = r + weight u ∧ weight b = s + weight v ∧
+      w a = r + w u ∧ w b = s + w v ∧
       a ≡ u [MOD 2 ^ h] ∧ b ≡ v [MOD 2 ^ h] ∧ a ≡ z [MOD m] ∧ b ≡ z' [MOD m] := by
-  obtain ⟨w, _, hw⟩ := solve hm h u z
-  obtain ⟨x, y, hx, hy, he, wx, wy, ex⟩ := dyadicPair hm hk hr hs ht w
+  obtain ⟨z₀, _, hz₀⟩ := solve hm h u z
+  obtain ⟨x, y, hx, hy, he, wx, wy, ex⟩ := dyadicPair hm hk hr hs ht z₀
   have ax := Nat.mul_pos (show 0 < 2 ^ h from Nat.pow_pos (by decide)) hx
   have byPos := Nat.mul_pos (show 0 < 2 ^ h from Nat.pow_pos (by decide)) hy
   have sum : 2 ^ h * x + u + (2 ^ h * y + v) = 2 ^ (h + t) + u + v := by
     have hxy : 2 ^ h * x + 2 ^ h * y = 2 ^ (h + t) := by rw [← mul_add, he, pow_add]
     omega
-  have az := ((ex.mul_left (2 ^ h)).add_right u).trans hw
+  have az := ((ex.mul_left (2 ^ h)).add_right u).trans hz₀
   have low (a b : ℕ) : 2 ^ h * a + b ≡ b [MOD 2 ^ h] := by
     simpa only [zero_add] using ((dvd_mul_right (2 ^ h) a).modEq_zero_nat.add_right b)
   exact ⟨2 ^ h * x + u, 2 ^ h * y + v, by omega, by omega, sum,

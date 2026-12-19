@@ -2,6 +2,8 @@
 
 Adapted and formalized in Lean 4 (pure Mathlib) under the repository’s [Apache-2.0 license](../../LICENSE) from the mathematical lemmas and appendix identities of [`fchvvjchvccj-cmyk/-goldbach-ap-prime-error-bounds`](https://github.com/fchvvjchvccj-cmyk/-goldbach-ap-prime-error-bounds) (commit `f186bc4ccbb570a432b17b4dfa50499c00955044`, author `@fchvvjchvccj-cmyk`), specifically `explicit-prime-power-bounds.pdf` (§3 Lemma 3.1, §4.2 Lemma 4.1, §4.3 Lemma 4.2, §6.2, and Appendices A.1, A.3, A.4).
 
+The coprime filter, its inverse and the pointwise von Mangoldt identity are reused from [TruncatedLinnikDirichletKit](../../lean/GoldbachCircleToolkit/TruncatedLinnikDirichletKit.lean).
+
 - Contributor: `@waw129420-tech`
 - 生成模型: Gemini
 - Harness: Gemini Agent

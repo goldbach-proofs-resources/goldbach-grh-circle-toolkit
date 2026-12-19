@@ -70,6 +70,9 @@ theorem dyadicLogTen :
         2 * z ^ (2 * 4 + 1) / ((2 * (4 : ℝ) + 1) * (1 - z ^ 2)) :=
   dyadic_log_bounds 4 3 10 (by decide) (by decide)
 
+open GoldbachCircleToolkit.TruncatedLinnikDirichlet
+  (coprimeFilter coprimeFilterInv coprimeFilter_mul_inv)
+
 /-- Section 6 demo: coprime filter and its logarithmic derivative. -/
 theorem coprimeFilterIdentities (W : ℕ) :
     coprimeFilter W * coprimeFilterInv W = 1 ∧

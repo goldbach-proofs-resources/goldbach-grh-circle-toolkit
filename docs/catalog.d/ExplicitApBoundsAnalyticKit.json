@@ -33,9 +33,6 @@
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv",
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_mul",
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_pow",
-    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilter",
-    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilterInv",
-    "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.coprimeFilter_mul_inv",
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.logDeriv_coprimeFilter_mul_inv",
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.pow_eq_zero_of_support_ge",
     "GoldbachCircleToolkit.ExplicitApBoundsAnalytic.truncated_linnik_conv_identity",
@@ -44,10 +41,11 @@
   ],
   "references": [
     "docs/attribution.d/ExplicitApBoundsAnalyticKit.md",
-    "lean/Examples/ExplicitApBoundsAnalyticKitDemo.lean"
+    "lean/Examples/ExplicitApBoundsAnalyticKitDemo.lean",
+    "docs/catalog.d/TruncatedLinnikDirichletKit.json"
   ],
   "import": "GoldbachCircleToolkit.ExplicitApBoundsAnalyticKit",
   "imports": [
-    "Mathlib"
+    "GoldbachCircleToolkit.TruncatedLinnikDirichletKit"
   ]
 }

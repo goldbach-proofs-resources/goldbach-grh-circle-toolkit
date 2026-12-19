@@ -1,4 +1,4 @@
-import Mathlib
+import GoldbachCircleToolkit.TruncatedLinnikDirichletKit
 
 /-!
 # Explicit Arithmetic-Progression Bounds Analytic Kit
@@ -33,6 +33,7 @@ identities of `fchvvjchvccj-cmyk / -goldbach-ap-prime-error-bounds`
    - `log_one_add_div_one_sub_bounds`, `dyadic_log_bounds`
 6. **Dirichlet convolution log-derivative, coprime filter, truncated Linnik identity,
    and log-binning** (Appendix A.4, eqs. (62)–(66)):
+   - Reuses the coprime filter and inverse from TruncatedLinnikDirichletKit.
    - `logDeriv`, `logDeriv_mul`, `coprimeFilter`, `coprimeFilterInv`,
      `coprimeFilter_mul_inv`, `logDeriv_coprimeFilter_mul_inv`,
      `logDeriv_pow`, `pow_eq_zero_of_support_ge`,
@@ -940,104 +941,14 @@ theorem logDeriv_pow (f : ArithmeticFunction ℝ) :
       push_cast
       ring
 
-/-- Coprime indicator `F_W(n) = 1_{gcd(n, W) = 1}` for `n ≥ 1`, and `0` for `n = 0`. -/
-def coprimeFilter (W : ℕ) : ArithmeticFunction ℝ where
-  toFun n := if n = 0 then 0 else if Nat.Coprime n W then 1 else 0
-  map_zero' := rfl
-
-/-- Complete multiplicativity of `F_W` on all naturals. -/
-theorem coprimeFilter_mul (W m n : ℕ) :
-    coprimeFilter W (m * n) = coprimeFilter W m * coprimeFilter W n := by
-  by_cases hm : m = 0
-  · subst hm; simp [coprimeFilter]
-  by_cases hn : n = 0
-  · subst hn; simp [coprimeFilter]
-  have hmn : m * n ≠ 0 := mul_ne_zero hm hn
-  simp only [coprimeFilter, ArithmeticFunction.coe_mk, hm, hn, hmn, ↓reduceIte,
-    Nat.coprime_mul_iff_left]
-  split_ifs <;> simp_all
-
-/-- Convolution inverse `F_W^{-1}(n) = μ(n) * F_W(n)`. -/
-def coprimeFilterInv (W : ℕ) : ArithmeticFunction ℝ where
-  toFun n := (ArithmeticFunction.moebius n : ℝ) * coprimeFilter W n
-  map_zero' := by simp
-
-/-- Pointwise multiplication by the completely multiplicative filter `F_W` distributes over
-Dirichlet convolution. -/
-private theorem coprimeFilter_pointwise_mul_conv (W : ℕ) (f g : ArithmeticFunction ℝ) :
-    pointwiseMul (coprimeFilter W) f * pointwiseMul (coprimeFilter W) g =
-      pointwiseMul (coprimeFilter W) (f * g) := by
-  ext n
-  simp only [ArithmeticFunction.mul_apply, pointwiseMul_apply, Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro x hx
-  rw [Nat.mem_divisorsAntidiagonal] at hx
-  rw [← hx.1, coprimeFilter_mul]
-  ring
-
-/-- Real-valued Möbius function as an `ArithmeticFunction ℝ`. -/
-def moebiusReal : ArithmeticFunction ℝ where
-  toFun n := (ArithmeticFunction.moebius n : ℝ)
-  map_zero' := by simp
-
-/-- `F_W * (μ · F_W) = ε` (Appendix A.4). -/
-theorem coprimeFilter_mul_inv (W : ℕ) :
-    coprimeFilter W * coprimeFilterInv W = 1 := by
-  have h1 : coprimeFilter W = pointwiseMul (coprimeFilter W) (ArithmeticFunction.zeta : ArithmeticFunction ℝ) := by
-    ext k
-    rcases eq_or_ne k 0 with rfl | hk
-    · simp [coprimeFilter]
-    · simp [ArithmeticFunction.zeta_apply, hk]
-  have h2 : coprimeFilterInv W = pointwiseMul (coprimeFilter W) moebiusReal := by
-    ext k
-    simp [coprimeFilterInv, pointwiseMul, moebiusReal, mul_comm]
-  rw [h1, h2, coprimeFilter_pointwise_mul_conv]
-  have hzm : (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * moebiusReal = 1 := by
-    have hz : ((ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
-        (ArithmeticFunction.moebius : ArithmeticFunction ℤ)) = 1 := by
-      rw [mul_comm]
-      exact ArithmeticFunction.moebius_mul_coe_zeta
-    ext n
-    have hzn := congrArg (fun (f : ArithmeticFunction ℤ) => (f n : ℝ)) hz
-    simp only [ArithmeticFunction.mul_apply, Int.cast_sum, Int.cast_mul] at hzn ⊢
-    convert hzn using 1
-    · refine Finset.sum_congr rfl ?_
-      intro x _
-      simp [moebiusReal, ArithmeticFunction.zeta_apply]
-    · rcases eq_or_ne n 1 with rfl | hn
-      · simp
-      · simp [ArithmeticFunction.one_apply_ne hn]
-  rw [hzm]
-  ext n
-  rcases eq_or_ne n 1 with rfl | hn
-  · simp [pointwiseMul, coprimeFilter]
-  · simp [pointwiseMul, ArithmeticFunction.one_apply_ne hn]
+open GoldbachCircleToolkit.TruncatedLinnikDirichlet (coprimeFilter coprimeFilterInv)
 
 /-- `(D F_W) * F_W^{-1} = F_W · Λ` (Appendix A.4). -/
 theorem logDeriv_coprimeFilter_mul_inv (W : ℕ) :
     logDeriv (coprimeFilter W) * coprimeFilterInv W =
       pointwiseMul (coprimeFilter W) ArithmeticFunction.vonMangoldt := by
-  have hbase : pointwiseMul (coprimeFilter W) ArithmeticFunction.vonMangoldt *
-      coprimeFilter W = logDeriv (coprimeFilter W) := by
-    have hfw : coprimeFilter W =
-        pointwiseMul (coprimeFilter W) (ArithmeticFunction.zeta : ArithmeticFunction ℝ) := by
-      ext k
-      rcases eq_or_ne k 0 with rfl | hk
-      · simp [coprimeFilter]
-      · simp [ArithmeticFunction.zeta_apply, hk]
-    conv_lhs => arg 2; rw [hfw]
-    rw [coprimeFilter_pointwise_mul_conv]
-    ext n
-    simp only [pointwiseMul_apply, logDeriv_apply]
-    rw [ArithmeticFunction.vonMangoldt_mul_zeta]
-    rfl
-  calc logDeriv (coprimeFilter W) * coprimeFilterInv W
-      = (pointwiseMul (coprimeFilter W) ArithmeticFunction.vonMangoldt *
-          coprimeFilter W) * coprimeFilterInv W := by rw [hbase]
-    _ = pointwiseMul (coprimeFilter W) ArithmeticFunction.vonMangoldt *
-          (coprimeFilter W * coprimeFilterInv W) := by rw [mul_assoc]
-    _ = pointwiseMul (coprimeFilter W) ArithmeticFunction.vonMangoldt := by
-          rw [coprimeFilter_mul_inv, mul_one]
+  ext n
+  exact TruncatedLinnikDirichlet.dirichletLogDeriv_coprimeFilter_mul_inv W n
 
 /-- Support propagation under Dirichlet convolution powers: if `A(n) = 0` for all `n < m`,
 then `(A^k)(n) = 0` for all `n < m^k`. -/

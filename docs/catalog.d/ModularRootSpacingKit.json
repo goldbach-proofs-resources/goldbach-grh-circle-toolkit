@@ -1,0 +1,24 @@
+{
+  "id": "ModularRootSpacingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Cover polynomial roots modulo an integer by classes with controlled differences, extract a large class, and bound the number of distinct roots in a short interval.",
+  "path": "lean/GoldbachCircleToolkit/ModularRootSpacingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ModularRootSpacing.divisor_choice",
+    "GoldbachCircleToolkit.ModularRootSpacing.inherit_class",
+    "GoldbachCircleToolkit.ModularRootSpacing.cover",
+    "GoldbachCircleToolkit.ModularRootSpacing.extract",
+    "GoldbachCircleToolkit.ModularRootSpacing.short_interval"
+  ],
+  "import": "GoldbachCircleToolkit.ModularRootSpacingKit",
+  "imports": [
+    "GoldbachCircleToolkit.PolynomialProgressionPreimageKit",
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ],
+  "references": [
+    "lean/Examples/ModularRootSpacingKitDemo.lean",
+    "docs/attribution.d/ModularRootSpacingKit.md"
+  ]
+}

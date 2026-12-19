@@ -1,0 +1,29 @@
+{
+  "id": "CertifiedInterpolationCellKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "有限网格样本的连续单元上界证书：4 点 Lagrange 插值 Bernstein 控制值、4 阶导余项 upper_on_cell、一般节点 Lagrange 余项与 exp(ix) 相位插值误差（adapted 自 research_handoff/chebyshev-certificates/lean/GridInterpolation.lean 与 BandInterpolation.lean）",
+  "path": "lean/GoldbachCircleToolkit/CertifiedInterpolationCellKit.lean",
+  "import": "GoldbachCircleToolkit.CertifiedInterpolationCellKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.PhasePerturbationBudgetKit"
+  ],
+  "references": [
+    "lean/Examples/CertifiedInterpolationCellKitDemo.lean",
+    "docs/attribution.d/CertifiedInterpolationCellKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CertifiedInterpolation.controlLeft",
+    "GoldbachCircleToolkit.CertifiedInterpolation.controlRight",
+    "GoldbachCircleToolkit.CertifiedInterpolation.interp4",
+    "GoldbachCircleToolkit.CertifiedInterpolation.interpolant_bound",
+    "GoldbachCircleToolkit.CertifiedInterpolation.interpolant_error",
+    "GoldbachCircleToolkit.CertifiedInterpolation.upper_on_cell",
+    "GoldbachCircleToolkit.CertifiedInterpolation.real_interpolation_error",
+    "GoldbachCircleToolkit.CertifiedInterpolation.weight",
+    "GoldbachCircleToolkit.CertifiedInterpolation.weight_eq_product",
+    "GoldbachCircleToolkit.CertifiedInterpolation.interpolatePhase",
+    "GoldbachCircleToolkit.CertifiedInterpolation.phase_interpolation_error"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-joint-dickman-consecutive",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "The joint Dickman law for consecutive integers",
+  "title_alt": [
+    "相邻整数最大素因子的联合 Dickman 定律（Erdős–Pomerance 联合 Dickman 猜想）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math, Apache-2.0, commit 0a7d702ba75d, preprint 2026-09-24; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "bilinear-type-ii",
+      "weighted-dilation-graph",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "SmoothMoebiusKit",
+      "LargeValuesRankinSieveKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release 家族 012 预印本及 1,502 文件 Lean 4 形式化：在常自然密度下宣称证毕 Erdős–Pomerance 联合 Dickman 猜想——相邻整数 (n, n+1) 的光滑事件 P^+(n) <= n^a 与 P^+(n+1) <= n^b 渐近独立（密度 rho(1/a)rho(1/b)），并导出 P^+(n) < P^+(n+1) 与反向序各有自然密度 1/2。",
+  "key_results": [
+    "Resolves the Erdos-Pomerance joint Dickman conjecture in ordinary natural density: for every 0 < a, b < 1, the natural density of positive integers n satisfying P^+(n) <= n^a and P^+(n + 1) <= n^b converges to rho(1/a) rho(1/b), where rho is the Dickman function.",
+    "Proves as a consequence that each of the two orderings P^+(n) < P^+(n + 1) and P^+(n + 1) < P^+(n) has ordinary natural density 1/2.",
+    "Lean 4 formalization under OAI/NumberTheory/JointDickman/ (1,502 .lean files, Lean v4.34.1) matches ComparatorChallenges.JointDickman against OAI.NumberTheory.JointDickman.PaperMain exporting joint_law, increasing_order, and decreasing_order using only [propext, Quot.sound, Classical.choice]."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-joint-dickman-consecutive.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-8a-audit (Antigravity + pinned openai/math@0a7d702ba75d CONTENTS/README/lean-docs-012/Comparator-JSON scope check; pen-and-paper re-derivation & local Lean compilation skipped per user request)",
+    "summary": "核对了 openai/math@0a7d702ba75d 预印本 README、CONTENTS.md 摘要、lean/docs/012.md 与 cfg_Dickman Comparator 配置；该工作在 1,502 个 Lean 4.34.1 文件中形式化了常自然密度下的联合 Dickman 定律与 1/2 序密度，但属 AI 产出的未评审预印本，formalization.yaml 标为 review: status: unchecked 且关闭了 nanoda（enable_nanoda: false），未给出收敛速率显式常数，且仅覆盖固定相邻位移 (n, n+1)。",
+    "caveats": [
+      "AI 生成的未经同行评审预印本（provenance_tier: HIGH_RISK_PREPRINT_OR_AI），上游 formalization.yaml 标记 review: status: unchecked，Comparator 配置设 enable_nanoda: false。",
+      "定性自然密度与固定位移边界：联合密度与 1/2 序密度均为定性极限（无显式收敛速率，constants_effective: false），且仅处理固定相邻平移 (n, n+1)，对随尺度增长的哥猜反射对 (n, N - n) 不直接适用。",
+      "外部 Lean 工具链锁定 v4.34.1（早于本仓 v4.36.0）；跨版本复用需接口迁移且严禁镜像第三方源码。",
+      "核查范围限制：按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/012.md 形式化边界与 cfg_Dickman Comparator JSON 配置，未通读 paper.pdf 全文亦未在本地编译外部 Lean 源码。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "预印本 PDF（2026-09-24，The joint Dickman law for consecutive integers，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/012.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 012 Lean 形式化范围说明与 JointDickman Comparator 链接（OAI/NumberTheory/JointDickman/，1,502 个 .lean 文件，Lean v4.34.1）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源发布（openai/math）；本仓严格坚持非营利公益学术定位与 CONTRIBUTING.md 边界，不镜像任何第三方 PDF 或 .lean 源码，仅保留独立索引与边界审校摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "preprint-2026-09-24",
+        "date": "2026-09-24",
+        "note": "Initial preprint establishing the joint Dickman law and 1/2 ordering densities for P^+(n) and P^+(n + 1)"
+      },
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Pinned openai/math repository snapshot with Lean v4.34.1 OAI/NumberTheory/JointDickman (1,502 .lean files)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

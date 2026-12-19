@@ -32,7 +32,9 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
-def _load_json_shards(directory: Path, pool: str) -> list[dict[str, Any]]:
+def _load_json_shards(
+    directory: Path, pool: str, *, require_year: bool = False,
+) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     if not directory.is_dir():
         return entries
@@ -47,17 +49,24 @@ def _load_json_shards(directory: Path, pool: str) -> list[dict[str, Any]]:
         if not isinstance(obj, dict) or not isinstance(obj.get("id"), str):
             print(f"warning: skipping malformed literature shard {shard}", file=sys.stderr)
             continue
+        if require_year:
+            year = obj.get("year")
+            if type(year) is not int or not 1742 <= year <= 2100:
+                print(f"warning: skipping literature shard {shard}: invalid year {year!r}", file=sys.stderr)
+                continue
         record = dict(obj)
         record["_pool"] = pool
         entries.append(record)
     return entries
 
 
-def load_entries(root: Path = REPO_ROOT, include_rejected: bool = False) -> list[dict[str, Any]]:
+def load_entries(
+    root: Path = REPO_ROOT, include_rejected: bool = False, *, require_year: bool = False,
+) -> list[dict[str, Any]]:
     root = root.resolve()
-    rows = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
+    rows = _load_json_shards(root / INDEX_DIR_REL, pool="accepted", require_year=require_year)
     if include_rejected:
-        rows.extend(_load_json_shards(root / REJECTED_DIR_REL, pool="rejected"))
+        rows.extend(_load_json_shards(root / REJECTED_DIR_REL, pool="rejected", require_year=require_year))
     return rows
 
 
@@ -171,19 +180,101 @@ def format_brief(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+BOARD_BUCKETS: tuple[tuple[str, str, set[str]], ...] = (
+    ("RED", "VERIFIED_SOUND (Trusted Baseline)", {"VERIFIED_SOUND"}),
+    (
+        "YELLOW",
+        "VERIFIED_WITH_CAVEATS / PARTIAL_TOOL_ONLY (Use with Care)",
+        {"VERIFIED_WITH_CAVEATS", "PARTIAL_TOOL_ONLY"},
+    ),
+    ("GRAY", "SUPERSEDED (Historical Reference)", {"SUPERSEDED"}),
+    ("BLACK", "QUARANTINED_ERRONEOUS (Rejected / Do Not Cite)", {"QUARANTINED_ERRONEOUS"}),
+)
+
+
+def format_board(rows: list[dict[str, Any]]) -> str:
+    """Render matched entries as a grouped Red / Yellow / Gray / Black Markdown board."""
+    grouped: dict[str, list[dict[str, Any]]] = {tag: [] for tag, _, _ in BOARD_BUCKETS}
+    other: list[dict[str, Any]] = []
+    for row in rows:
+        audit = row.get("audit") if isinstance(row.get("audit"), dict) else {}
+        status = str(audit.get("status", "UNKNOWN"))
+        placed = False
+        for tag, _, statuses in BOARD_BUCKETS:
+            if status in statuses:
+                grouped[tag].append(row)
+                placed = True
+                break
+        if not placed:
+            other.append(row)
+
+    lines: list[str] = [
+        "# Literature Red / Yellow / Gray / Black Board",
+        "",
+        "Summary: "
+        + " | ".join(f"{tag}={len(grouped[tag])}" for tag, _, _ in BOARD_BUCKETS)
+        + f" | TOTAL={len(rows)}",
+    ]
+    for tag, heading, _ in BOARD_BUCKETS:
+        bucket = sorted(
+            grouped[tag],
+            key=lambda r: (-(int(r.get("year") or 0)), str(r.get("id", ""))),
+        )
+        lines.append("")
+        lines.append(f"## [{tag}] {heading} ({len(bucket)})")
+        if not bucket:
+            lines.append("- (none)")
+            continue
+        for row in bucket:
+            audit = row.get("audit") if isinstance(row.get("audit"), dict) else {}
+            status = str(audit.get("status", "UNKNOWN"))
+            if row.get("_pool") == "rejected":
+                reasons = audit.get("rejection_reasons") or []
+                note = str(reasons[0]) if reasons else "Quarantined"
+            else:
+                note = str(row.get("one_line_takeaway") or "")
+            lines.append(
+                f"- `{row.get('id', '')}` ({row.get('year', '')}, {row.get('track', '')}, {status}) — "
+                f"{row.get('title', '')}: {note}"
+            )
+    if other:
+        lines.append("")
+        lines.append(f"## [OTHER] Unclassified ({len(other)})")
+        for row in other:
+            lines.append(f"- `{row.get('id', '')}` — {row.get('title', '')}")
+    return "\n".join(lines)
+
+
 def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
     root = root.resolve()
     accepted = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
     rejected = _load_json_shards(root / REJECTED_DIR_REL, pool="rejected")
     by_track = Counter(str(r.get("track", "unknown")) for r in accepted)
-    by_status = Counter(str((r.get("audit") or {}).get("status", "unknown")) for r in accepted)
+    by_status: Counter[str] = Counter()
     by_domain: Counter[str] = Counter()
     watch_count = 0
     for r in accepted:
-        tax = r.get("taxonomy") or {}
-        for dom in tax.get("domains") or []:
-            by_domain[str(dom)] += 1
-        if (r.get("lifecycle") or {}).get("watch_for_updates"):
+        metadata: dict[str, dict[str, Any]] = {}
+        for field in ("audit", "taxonomy", "lifecycle"):
+            value = r.get(field, {})
+            if not isinstance(value, dict):
+                print(f"warning: literature entry {r['id']!r}: ignoring invalid {field} object",
+                      file=sys.stderr)
+                value = {}
+            metadata[field] = value
+        by_status[str(metadata["audit"].get("status", "unknown"))] += 1
+        domains = metadata["taxonomy"].get("domains", [])
+        if not isinstance(domains, list):
+            print(f"warning: literature entry {r['id']!r}: ignoring invalid taxonomy.domains list",
+                  file=sys.stderr)
+            domains = []
+        for dom in domains:
+            if isinstance(dom, str):
+                by_domain[dom] += 1
+            else:
+                print(f"warning: literature entry {r['id']!r}: ignoring non-string taxonomy.domains item",
+                      file=sys.stderr)
+        if metadata["lifecycle"].get("watch_for_updates") is True:
             watch_count += 1
 
     watermarks: dict[str, str] = {}
@@ -193,7 +284,8 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
         for wm_file in sorted(wm_dir.glob("*.json")):
             try:
                 obj = json.loads(wm_file.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                print(f"warning: skipping unreadable watermark shard {wm_file}: {exc}", file=sys.stderr)
                 continue
             if not isinstance(obj, dict):
                 continue
@@ -266,6 +358,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--as-of", default=None, help="reference YYYY-MM-DD date for --stale-days")
     parser.add_argument("--brief", action="store_true", help="compact one-line-per-hit output")
+    parser.add_argument(
+        "--board",
+        action="store_true",
+        help="render grouped Red/Yellow/Gray/Black Markdown board (implies --include-rejected)",
+    )
     parser.add_argument("--stats", action="store_true", help="print live SSOT statistics JSON")
     args = parser.parse_args(argv)
 
@@ -301,13 +398,18 @@ def main(argv: list[str] | None = None) -> int:
 
     as_of_date: dt.date | None = None
     if args.as_of:
-        as_of_date = _parse_iso_date(args.as_of)
-        if as_of_date is None:
+        try:
+            as_of_date = dt.date.fromisoformat(args.as_of)
+            if as_of_date.isoformat() != args.as_of:
+                raise ValueError("expected YYYY-MM-DD")
+        except ValueError:
             print(f"ERROR: invalid --as-of date {args.as_of!r}, expected YYYY-MM-DD", file=sys.stderr)
             return 2
 
     audit_set = {s.strip() for s in args.audit.split(",") if s.strip()} if args.audit else None
-    rows = load_entries(root, include_rejected=args.include_rejected)
+    rows = load_entries(
+        root, include_rejected=(args.include_rejected or args.board), require_year=args.board,
+    )
     matched = filter_entries(
         rows,
         entry_id=args.entry_id,
@@ -324,7 +426,9 @@ def main(argv: list[str] | None = None) -> int:
         stale_days=args.stale_days,
         as_of=as_of_date,
     )
-    if args.brief:
+    if args.board:
+        print(format_board(matched))
+    elif args.brief:
         print(format_brief(matched))
     else:
         print(json.dumps(strip_internal_fields(matched), ensure_ascii=False, indent=2))

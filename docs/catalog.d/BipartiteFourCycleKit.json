@@ -1,0 +1,25 @@
+{
+  "id": "BipartiteFourCycleKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Count selected ordered four-cycles in a bipartite graph with m edges and degree bounds D, E. If every pair of vertex subsets A, B supports at most Q |A| |B| selections, the cube of the total is at most 2 Q m^3 D^2 E^2. Includes a bound in terms of degree moments.",
+  "path": "lean/GoldbachCircleToolkit/BipartiteFourCycleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BipartiteFourCycle.selection_bound",
+    "GoldbachCircleToolkit.BipartiteFourCycle.commonRight",
+    "GoldbachCircleToolkit.BipartiteFourCycle.codegree",
+    "GoldbachCircleToolkit.BipartiteFourCycle.IsSelection",
+    "GoldbachCircleToolkit.BipartiteFourCycle.LocalBound",
+    "GoldbachCircleToolkit.BipartiteFourCycle.four_cycle_moments",
+    "GoldbachCircleToolkit.BipartiteFourCycle.edgeCount",
+    "GoldbachCircleToolkit.BipartiteFourCycle.four_cycle_bound"
+  ],
+  "import": "GoldbachCircleToolkit.BipartiteFourCycleKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/BipartiteFourCycleKitDemo.lean",
+    "docs/attribution.d/BipartiteFourCycleKit.md"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "PolynomialRootCoverKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Covers roots of a degree d integer polynomial modulo q by at most d^ω(q) classes modulo a divisor M with q dividing |lc| M^d. Includes a prime-power bound, short-interval and general interval bounds, allowing repeated roots and arbitrary positive moduli.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialRootCoverKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialRootCover.prime_power_bound",
+    "GoldbachCircleToolkit.PolynomialRootCover.root_cover",
+    "GoldbachCircleToolkit.PolynomialRootCover.interval_cover",
+    "GoldbachCircleToolkit.PolynomialRootCover.interval_bound",
+    "GoldbachCircleToolkit.PolynomialRootCover.short_interval"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialRootCoverKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Div",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.Data.Nat.Factorization.Induction",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.Data.Nat.PrimeFin",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/PolynomialRootCoverKitDemo.lean",
+    "docs/attribution.d/PolynomialRootCoverKit.md"
+  ]
+}

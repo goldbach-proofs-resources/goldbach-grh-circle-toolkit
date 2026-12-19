@@ -1,0 +1,21 @@
+{
+  "id": "BesselKImaginaryOrderSharpDecayKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "纯虚阶修正 Bessel K 关于阶参数的尖锐衰减：对 0 < x 与 3 * x ≤ |τ|，|imaginaryOrderValue τ x| ≤ Real.exp (-|τ| * Real.pi / 2) * (24 / Real.sqrt |τ| + 15 / |τ|)，并给出 τ = 2 * r 的 K 核形式（3 * x ≤ 2 * |r|）：|imaginaryOrderValue (2 * r) x| ≤ Real.exp (-|r| * Real.pi) * (24 / Real.sqrt (2 * |r|) + 15 / (2 * |r|))；τ ≥ 0 的形式（3 * x ≤ τ）作为内部引理证出。上游 ModifiedBesselKKit 只给出对 τ 一致的界；BesselKImaginaryOrderDecayKit 给出 0 < a < π/2 下的 Real.exp (-τ * a) * value 0 (x * Real.cos a)，但对 K 侧变换估计不够，因为 maassKTransform 前面乘着 4 / π · cosh (π r)，需要 2 a > π 才有净衰减。本模块用整函数 sharpIntegrand τ x z = Complex.exp (-(x : ℂ) * Complex.cosh z + (τ : ℂ) * Complex.I * z) 的水平围道平移得到 ∫_{-∞}^{∞} F(t) dt = ∫_{-∞}^{∞} F(s + i a) ds（有限矩形 Cauchy 定理 integral_boundary_rect_eq_zero_of_differentiableOn、两条竖边积分趋于 0 与控制收敛），左端取实部得 2 * imaginaryOrderValue τ x；右端逐点等于 Real.exp (-τ * a) 乘以阻尼振荡被积函数 A(s) exp(i φ(s))，其中 A(s) = Real.exp (-x * Real.cos a * Real.cosh s)、φ(s) = τ * s - x * Real.sin a * Real.sinh s、φ'(s) = τ - x * Real.sin a * Real.cosh s、φ''(s) = -x * Real.sin a * Real.sinh s。取 sStar = Real.arsinh (τ / (4 * (x * Real.sin a))) 与 SCut = Real.arsinh (2 * τ / (x * Real.sin a))，用 OscillatoryIntegralSmoothingKit 的 vdc_first_deriv_bound 与 vdc_second_deriv_neg_bound 分三段得 ‖∫_0^M A exp(i φ)‖ ≤ 24 / Real.sqrt τ + 15 / τ（常数与 a 无关），共轭对称 f(-s) = starRingEnd ℂ (f s) 把整轴界加倍为 48 / Real.sqrt τ + 30 / τ，再由 a → π/2 得结论。本模块不证 Kuznetsov 迹公式、r = 0 处的可去值、任一条 Kuznetsov 恒等式，不涉及 Deshouillers–Iwaniec 的任何估计，也不涉及混合大筛。常数 24 与 15 不是最优的；假设 3 * x ≤ τ 用于由 x * Real.sin a ≤ x 推出 x * Real.sin a ≤ τ / 3，从而在 [0, sStar] 上得到 x * Real.sin a * Real.cosh s ≤ τ / 2（即 |φ'| ≥ τ / 2），并用于推出 0 < τ；sStar ≤ SCut 这一步本身只依赖 0 < τ 与 0 < x * Real.sin a，不直接使用该假设；但本文件中的 0 < τ 由 0 < x 与 3 * x ≤ τ 推出，因此该步是该假设的间接用途",
+  "path": "lean/GoldbachCircleToolkit/BesselKImaginaryOrderSharpDecayKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BesselKSharp.abs_imaginaryOrderValue_le_exp_neg_abs_pi_half",
+    "GoldbachCircleToolkit.BesselKSharp.abs_imaginaryOrderValue_two_mul_le_exp_neg_abs_pi_half"
+  ],
+  "references": [
+    "lean/Examples/BesselKImaginaryOrderSharpDecayKitDemo.lean",
+    "docs/attribution.d/BesselKImaginaryOrderSharpDecayKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.BesselKImaginaryOrderSharpDecayKit",
+  "imports": [
+    "GoldbachCircleToolkit.ModifiedBesselKKit",
+    "GoldbachCircleToolkit.OscillatoryIntegralSmoothingKit",
+    "Mathlib"
+  ]
+}

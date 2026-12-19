@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "friedlander-iwaniec-1985-incomplete-kloosterman",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Incomplete Kloosterman sums and a divisor problem",
+  "title_alt": [
+    "弗里德兰德–伊万尼茨（1985）不完全克鲁斯特曼和与三元除数问题（附 Birch-Bombieri Deligne 界附录）"
+  ],
+  "authors": [
+    "John B. Friedlander",
+    "Henryk Iwaniec"
+  ],
+  "year": 1985,
+  "language": "en",
+  "venue": "Annals of Mathematics (2) 121(2) (1985), 319-350 (with an appendix by Bryan J. Birch and Enrico Bombieri)",
+  "identifiers": {
+    "doi": "10.2307/1971175",
+    "arxiv_base": null,
+    "zbl": "0572.10029",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "bilinear-type-ii"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit"
+    ]
+  },
+  "one_line_takeaway": "首次对三元除数函数 tau_3(n) 在固定剩余类 a != 0 中突破 q = x^(1/2) 屏障（达 x^(1/2 + 1/230)），借不完全克鲁斯特曼和完备化与 Birch-Bombieri 附录的 Deligne 超克鲁斯特曼和界攻克 Type-III 瓶颈。",
+  "key_results": [
+    "Breaks the q = x^(1/2) square-root barrier for the ternary divisor function tau_3(n) = sum_{abc=n} 1 in arithmetic progressions n == a (mod q) with fixed a != 0, proving an asymptotic formula uniformly for q <= x^(1/2 + 1/230 - eps) = x^(58/115 - eps) (subsequently improved to 21/41 by Heath-Brown 1986 and 1/2 + 1/46 = 12/23 by Fouvry-Kowalski-Michel 2015).",
+    "Develops completion and bilinear amplification methods for incomplete Kloosterman sums over short intervals, reducing the ternary Type-III congruence count to multi-variable algebraic exponential sums (hyper-Kloosterman / Kloosterman-type sums).",
+    "Includes the celebrated Appendix by B. J. Birch and E. Bombieri applying Deligne's proof of the Weil conjectures to establish square-root cancellation for the resulting higher-dimensional exponential sums."
+  ],
+  "digest_path": "docs/literature/digests/friedlander-iwaniec-1985-incomplete-kloosterman.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (DOI 10.2307/1971175 + Zbl 0572.10029 + KloostermanDispersionKit.lean completion cross-check + verify_batch_6a.py exact Q ladder & tau_3 convolution checks)",
+    "summary": "攻克 Type-III 三线性等差数列超 1/2 障碍的里程碑论文，开创了将 Deligne 高维 Weil 猜想引入解析数论除数/素数分布的典范；核心排雷边界在于仅适用固定剩余类 a != 0（同样受限于 B13），且其 tau_3 指数 1/2 + 1/230 后续已被推进至 21/41（Heath-Brown 1986）与 12/23（FKM 2015）。",
+    "caveats": [
+      "固定剩余类限制与二元哥猜 B13 障碍：如同 Fouvry-Iwaniec (1983) 与 BFI (1986)，本文对 tau_3(n) 的超 1/2 突破要求固定非零剩余类 a != 0（单模或平均意义下）；当应用于二元哥猜增长剩余类 a = N 时，超克鲁斯特曼和相位与模尺度耦合失效（B13）。",
+      "后续指数改进：本文首证的 tau_3 指数 1/2 + 1/230 = 58/115 (~ 0.504348) 已被 Heath-Brown (1986, Acta Arith. 47) 改进至 21/41 (~ 0.512195)，并由 Fouvry-Kowalski-Michel (2015) 借 Trace Function 理论进一步推进至 1/2 + 1/46 = 12/23 (~ 0.521739)。",
+      "形式化难度预警：不完全克鲁斯特曼和完备化（DFT 截断）与二维色散骨架已由本仓 KloostermanDispersionKit 与 WeilDispersionKit 纯 Mathlib 形式化，但 Birch-Bombieri 附录所调用的 Deligne 高维 étale 上同调界短期内无法在 Lean 4 中直接零公理复现。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.2307/1971175",
+        "notes": "Annals of Mathematics (2) 121(2) (1985), 319-350 官方 JSTOR/DOI 页面。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0572.10029",
+        "notes": "zbMATH 书目记录（Zbl 0572.10029）。"
+      }
+    ],
+    "copyright_note": "Annals of Mathematics 版权期刊论文（DOI: 10.2307/1971175）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/zbMATH 指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1985-published",
+    "versions": [
+      {
+        "version": "1985-published",
+        "date": "1985",
+        "note": "Annals of Mathematics (2) 121(2) (1985), 319-350 (with Appendix by B. J. Birch and E. Bombieri)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

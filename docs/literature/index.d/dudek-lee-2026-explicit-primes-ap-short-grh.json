@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "dudek-lee-2026-explicit-primes-ap-short-grh",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Explicit estimates for primes in arithmetic progressions in short intervals under GRH",
+  "title_alt": [
+    "GRH 下短区间等差数列素数的显式估计"
+  ],
+  "authors": [
+    "Adrian Dudek",
+    "Ethan Simpson Lee"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2612.01218v1 (2026-12-01)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2612.01218",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "ExplicitApThetaTailBudgetKit",
+      "ExplicitChebyshevMertensKit",
+      "MontgomeryExplicitFormulaKit",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "在广义黎曼猜想（GRH）下，结合梯形光滑化（trapezoidal smoothing）、显式公式与 Dirichlet L-函数零点和估计，给出短区间等差数列加权与未加权素数计数的显式双边界，并推出相邻立方数之间指定同余类存在素数的显式条件。",
+  "key_results": [
+    "Assuming GRH, establishes explicit two-sided bounds for weighted prime counts in arithmetic progressions over short intervals using trapezoidal smoothing, explicit formulae, and explicit sums over nontrivial zeros of Dirichlet L-functions.",
+    "Derives corresponding explicit two-sided estimates for the unweighted prime-counting function pi(x; q, a) in short intervals under GRH.",
+    "Applies the short-interval AP bounds to obtain an explicit condition guaranteeing primes in prescribed residue classes between consecutive cubes (n^3, (n+1)^3)."
+  ],
+  "digest_path": "docs/literature/digests/dudek-lee-2026-explicit-primes-ap-short-grh.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-09",
+    "auditor": "ClaydenPyridine-antigravity (arXiv:2612.01218v1 Atom API metadata + abstract audit)",
+    "summary": "核验了 arXiv:2612.01218v1（2026-12-01）官方元数据与摘要。工作直接服务于 GRH 短区间 AP 素数的显式常数估计与相邻立方数间同余类素数问题；属未同行评审预印本，本次仅核验摘要，具体显式常数表与模数范围须下载原文复核。",
+    "caveats": [
+      "2026-12-01 提交的未同行评审预印本（v1），本次仅基于官方 arXiv 元数据与摘要建档，尚未逐项核对全文中的显式常数表与梯形核参数选择。",
+      "所有估计均以 Dirichlet L-函数的广义黎曼猜想（GRH）为前提；应用于相邻立方数区间 (n^3, (n+1)^3)（宽度约 3 n^2 ~ x^(2/3) > x^(1/2)）符合 GRH 逐点短区间尺度限制，不突破 x^(1/2) 门槛。",
+      "在形式化引用具体显式常数前，需先检查原文中模数 q、区间长度 h 与起点 x_0 的联合约束条件。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2612.01218.pdf",
+        "notes": "arXiv 官方 PDF（v1，2026-12-01）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2612.01218",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓不镜像原文 PDF/TeX，仅保存官方书目索引与独立纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2612.01218v1",
+    "versions": [
+      {
+        "version": "arXiv:2612.01218v1",
+        "date": "2026-12-01",
+        "note": "Initial preprint"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-09",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-09"
+  }
+}

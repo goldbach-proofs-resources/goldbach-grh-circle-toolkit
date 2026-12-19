@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "bellotti-2024-log-free-zero-density",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "An explicit log-free zero density estimate for the Riemann zeta-function",
+  "title_alt": [
+    "黎曼 ζ 函数的显式无对数零点密度估计"
+  ],
+  "authors": [
+    "Chiara Bellotti"
+  ],
+  "year": 2024,
+  "language": "en",
+  "venue": "arXiv:2405.12545v2 (preprint, 2024-05-25)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2405.12545",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "selberg-sieve",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZetaGlobalZerosGrowthKit",
+      "ZeroFreeLogDerivBoundKit",
+      "LargeValuesRankinSieveKit"
+    ]
+  },
+  "one_line_takeaway": "首次给出黎曼 ζ 函数全显式无对数零点密度界 N(sigma, T) <= C T^(B(1-sigma))（一致上界 B=1.448, C=1.62e11 覆盖 sigma in [0.9927, 1], 3e12 < T <= exp(6.7e12)），在贴近 Re(s)=1 处较 KLN/JY 节省达 13.4%-97.4%。",
+  "key_results": [
+    "Theorem 1.1 (arXiv:2405.12545v2): Proves explicit log-free zero-density bounds N(sigma, T) <= C T^(B(1-sigma)) for sigma in [alpha_0, 1] (0.985 <= alpha_0 <= 0.9927) and 3e12 < T <= exp(6.7e12) via Barban-Vehov weights, Graham bilinear bounds, and Halasz-Montgomery.",
+    "Uniform specialization of Theorem 1.1: For all 3e12 < T <= exp(6.7e12) and sigma in [0.9927, 1], N(sigma, T) <= 1.62e11 * T^(1.448*(1-sigma)), where B = 1.448 strictly beats both the Density Hypothesis exponent 2 and KLN's 8/3.",
+    "Table 1 demonstrates 13.4% to 97.4% reductions over the Johnston-Yang refinement of KLN (1.6) across sigma in {0.985, 0.990, 0.993} and T in [10^13, exp(170.2)] using piecewise Table 2 parameters (while for T >= exp(1000) the exponent B drops below 2)."
+  ],
+  "digest_path": "docs/literature/digests/bellotti-2024-log-free-zero-density.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + arXiv:2405.12545v2 full-text HTML §§1-3.1 audit + verify_batch_10b.py §5)",
+    "summary": "已逐式精读 arXiv:2405.12545v2 HTML 原文 §§1-3.1 并在 verify_batch_10b.py §5 复核上限 T<=exp(6.7e12)、常数 B=1.448 及与 KLN/CS 的精确穿越点；审计中发现三处原文排版笔误（Theorem 2.12 漏写左端平方、Corollary 2.3 常数 4.7908 vs Lemma 2.2 的 4.7098、以及式 (3.10) 中将 (v+w)^4 误印为较小的 (u+w)^4），并明确区分了分段 Table 2 与全局一致常数 C=1.62e11 的适用区间。",
+    "caveats": [
+      "原文三处排版笔误实测排雷（arXiv:2405.12545v2 HTML）：(a) Theorem 2.12 第二条 Halász-Montgomery 不等式漏印左端平方（应为 sum |(xi, phi_r)|^2）；(b) Corollary 2.3 将 Lemma 2.2 的 4.7098 误倒置为 4.7908（保守偏大无害）；(c) 式 (3.10) 将 log^4(VW) = (v+w)^4 log^4 T 误印为 (u+w)^4 log^4 T（因 u < v 属非保守方向笔误，形式化或调用前须核对附录 A 代码）。",
+      "上界截断 T <= exp(6.7e12) 与窄带 sigma >= 0.985：证明将 gamma <= 0.447 log T 交给 Platt-Trudgian 有限 RH 验证（0.447 * 6.7e12 = 2.9949e12 < 3e12），故不适用于 T > exp(6.7e12)（超大 T 须切换至 Bellotti 2023/2025 的 (1-sigma)^(3/2) 界），且仅在贴近 1 的窄带制表。",
+      "全局一致界 C = 1.62e11 仅在极大 T 处胜过 KLN：如 verify_batch_10b.py §5 实证，在 sigma = 0.993 处全局一致常数需 log T > 535.7 才超过 KLN（C_1=10）；在 T = 10^13..e^170.2 实现 Table 1 的 13.4%-97.4% 改进必须使用附录 Table 2 的分段常数，切勿误用全局 C=1.62e11。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2405.12545",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2405.12545v2）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2405.12545.pdf",
+        "notes": "arXiv 官方开放 PDF（arXiv:2405.12545v2，2024-05-25）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2405.12545v2）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2405.12545v2",
+    "versions": [
+      {
+        "version": "arXiv:2405.12545v1",
+        "date": "2024-05-21",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "arXiv:2405.12545v2",
+        "date": "2024-05-25",
+        "note": "Revised arXiv preprint (verified HTML §§1-3.1)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

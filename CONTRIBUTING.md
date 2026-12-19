@@ -24,14 +24,14 @@
 | 路径 | 放什么 | 能不能改 |
 | :--- | :--- | :--- |
 | `lean/GoldbachCircleToolkit/*.lean` | 纯 Mathlib 工具模块（受静态守卫 + 公理审计约束） | 可以，但见第 4 节同步清单 |
-| `lean/TwistedPrimeSumGRH/*.lean` | 依赖上游 GRH 闭包的模块 | 可以，同样受守卫约束 |
+| `lean/TwistedPrimeSumGRH/*.lean` | 依赖上游 GRH 闭包的模块 | 可以，同样受静态守卫约束；编译与公理审计走第 3 节的 Tier 2 单独路径 |
 | `lean/Examples/<Name>Demo.lean` | 新增/扩充模块的独立端到端调用示例（`theorem <name>Demo`） | **推荐（零冲突分片）**，新 PR 统一放这里 |
 | `lean/Examples.lean` | 历史共享示例总表 | **已冻结**：新模块 PR 禁止修改（触发 `[HOTSPOT_MONOLITH]`） |
 | `verify.py` | 一键复验：编译 + LF + `#print axioms` | 谨慎，改动会影响所有人的复验基线 |
 | `scripts/` | 离线工程脚本（目录查询、片段导出、增量编译…） | 可以，但必须带测试与 `docs/catalog.d/` 登记 |
 | `tests/` | 上述脚本的黑盒测试（stdlib `unittest`） | 可以，新增脚本必须加 |
 | `docs/catalog.d/<Id>.json` | agent 工具目录的单文件分片（`schema_version: 1`） | **推荐（零冲突分片）**，新增模块/脚本/文档统一放这里 |
-| `docs/tool_catalog.json` | 历史共享工具目录总表 | **已冻结**：新模块 PR 勿追加；扩充旧模块规则见第 4.1 节 |
+| `docs/tool_catalog.json` | 历史共享工具目录总表 | **已清空**：全部条目已迁入 `docs/catalog.d/`，`entries` 保持为空列表；勿再写入 |
 | `docs/attribution.d/<Id>.md` | 单文件归属、许可与模型声明卡片 | **推荐（零冲突分片）**，新 PR 统一放这里 |
 | `docs/attempts/` 与 `docs/attempts/index.d/` | 平台任务的尝试记录、可编译归约接口与独立索引卡片 | 可以，属于「非验收」内容（勿再追加 `docs/attempts/README.md`） |
 | `docs/*.md` | 导航、技法手册、路线图、踩坑笔记 | 可以 |
@@ -73,14 +73,15 @@ lake exe cache get
 
 ## 3. 验证矩阵
 
-在**仓库根**执行。前三条是每个 PR 的最低要求；后两条取决于你改了什么。
+在**仓库根**执行。每个 PR 都要运行静态守卫、目录检查、链接检查与单元测试；Lean 编译、公理审计和片段导出按下表的修改范围执行。
 
 | 命令 | 检查什么 | 什么时候必须跑 |
 | :--- | :--- | :--- |
 | `python .github/scripts/main_guard.py` | 静态安全与完整性守卫（第 6 节完整规则） | **每次改动都要**（CI `main-guard` 与 `pr-auto-gate` G1 均会执行） |
 | `python scripts/check_tool_catalog.py` | `docs/tool_catalog.json` 与仓库是否一致：路径存在、`import` = 路径推导出的模块名、`imports` 与源码直接 import 逐项对齐且顺序一致、id 唯一、`argv` 里的 `.py` 与 `path` 相同 | 改了 catalog、加了模块、改了某个模块的 `import` 头 |
 | `python -m unittest discover -s tests` | `scripts/` 的黑盒测试（stdlib `unittest`） | **每次改动都要**，末尾应为 `OK` |
-| `python verify.py --project <goldbach-proofs>/lean` | 编译全部模块 + 严格 LF 检查 + 对公开声明跑 `#print axioms`（只允许 `propext` / `Classical.choice` / `Quot.sound`） | 改了 `lean/` 下的任何 `.lean`、或改了 `verify.py` |
+| `python verify.py --project <goldbach-proofs>/lean` | 编译自动发现的 Tier 1 模块与示例 + 严格 LF 检查 + 逐声明公理审计（只允许 `propext` / `Classical.choice` / `Quot.sound`）；输出跳过 Tier 2 的范围说明 | 改了 Tier 1 的 `.lean`、或改了 `verify.py` |
+| `python scripts/verify_full_mathlib.py FILE FULLY_QUALIFIED_THEOREM --repo <goldbach-proofs> --allowed-axioms <REVIEWED_LIST>` | 使用真实的锁定上游依赖编译，并打印和审计指定声明的公理 | 改了 Tier 2 的 `.lean`，逐条检查受影响定理；准备题目交付时另跑 `scripts/check_guards.py` |
 | `python scripts/to_delivery_fragment.py --module <Name> --out <dir>` | 能否剥出可直接抄进上游单文件提交的无头片段（去掉文件头与局部 `import GoldbachCircleToolkit.*`） | 新增模块、或改动会影响 `local_check_proof` 扫描的内容（注释里的整词、`@[...]` 特性等） |
 
 关于 `verify.py` 的几个坑，都实测过：
@@ -92,16 +93,20 @@ lake exe cache get
 `to_delivery_fragment.py` 的常用形态：
 
 ```bash
-# 导出全部纯 Mathlib 模块（模块名单是脚本里的 TOOLKIT_MODULES）
+# 导出全部纯 Mathlib 模块
 python scripts/to_delivery_fragment.py --all --out ./out/frag
 
-# 只导出一个，并顺带用上游 local_check_proof 复检（要求 --repo 是 goldbach-proofs 根，且含 tools/goldbach.py）
-python scripts/to_delivery_fragment.py --module KloostermanDispersionKit --repo <goldbach-proofs> --out ./out/frag
+# 导出一个模块，使用独立官方 CLI 的 local_check_proof 复检
+python scripts/to_delivery_fragment.py --module KloostermanDispersionKit --repo <goldbach-proofs> --cli-repo <goldbach-proofs-cli> --out ./out/frag
 ```
 
-没有 `--repo` 时只做片段导出、不跑上游守卫；给了 `--repo` 但目录里没有 `tools/goldbach.py` 会直接报错退出（码 2）。
+片段导出可以独立运行。传入 `--repo` 后，导出器和 `scripts/check_guards.py` 都会从本地官方 CLI 加载 Python 静态检查，并使用题库目录解析模块。两者优先查找题库下的 `goldbach-proofs-cli/`，其次查找题库的同级目录。其他位置用 `--cli-repo` 指定。缺少官方 CLI 时会以退出码 2 提示安装位置。[官方 CLI 仓库](https://github.com/Goldbach-Proofs/goldbach-proofs-cli)
 
 > 若仓库中存在 `scripts/check_links.py`（Markdown 内链检查），也把它加进必跑项。
+
+**Tier 2 的审计边界。** `verify.py` 不编译或审计 `lean/TwistedPrimeSumGRH/`；输出中列出跳过文件不代表它们通过。`verify_full_mathlib.py` 每次只审计命令行指定的一个声明，不能用单条定理的结果声称整文件已经逐声明审计。最终复核需要真实的锁定上游依赖，不应使用 `--stub-dir` 的开发桩结果代替。
+
+两条路径当前的默认白名单不同：`verify.py` 的 `STANDARD_MATHLIB_AXIOMS` / `ALLOWED_AXIOMS` 只含标准三公理；`verify_full_mathlib.py` 的默认值另含 `LFunction_eq_zero_re`。这个额外默认项并不表示所有 Tier 2 定理都需要它，也不是已经验证了 GRH 闭包的证据。调用时显式传入经审查的 `--allowed-axioms`；若 GRH 是命题的显式假设且实际依赖仅为标准三公理，应使用标准三项。不要为消除报错而扩大白名单。具体命令见 [Tier 2 使用指南](docs/TWISTED_PRIME_SUMS.md#validation-scope-and-axiom-audits)。
 
 按主题查工具目录（只读、离线）：
 
@@ -125,15 +130,15 @@ python scripts/tool_catalog.py --id verify_full_mathlib
 | :--- | :--- | :--- |
 | 1 | `lean/GoldbachCircleToolkit/<Name>.lean` | 模块本体（多数以 `Kit` 结尾）：纯 Mathlib，0 `sorry`，标准三公理；短通用名放进模块专属子命名空间 |
 | 2 | `lean/Examples/<Name>Demo.lean` | 至少一个 `theorem <name>Demo …`，端到端调用新模块的主定理（**禁止修改冻结的 `lean/Examples.lean`**，否则门禁报 `[HOTSPOT_MONOLITH]`） |
-| 3 | `docs/catalog.d/<Name>.json` | 单个 `kind: "lean"` JSON 对象（字段见 4.3；文件名须与 `"id"` 一致） |
+| 3 | `docs/catalog.d/<Name>.json` | 单个 `kind: "lean"` JSON 对象（字段见 4.3；文件名须与 `"id"` 一致；`id` 忽略大小写后也须唯一，因为 macOS / Windows 的文件名不分大小写） |
 | 4 | `docs/attribution.d/<Name>.md` | 归属、许可证、生成模型声明与上游来源说明（**勿追加冻结的 `ATTRIBUTION.md`**） |
 
-扩充**已有旧模块**（原条目仍在 `docs/tool_catalog.json` 且原示例在 `lean/Examples.lean`）：
+扩充**已有旧模块**（原示例在 `lean/Examples.lean`）：
 
 - 新增代码直接追加到原模块文件（符合第 10 节）；
 - 新增端到端示例放到独立分片 `lean/Examples/<Name>Demo.lean`（勿改 `lean/Examples.lean`）；
 - 新增归属说明放到 `docs/attribution.d/<Name>.md`（注明原模块作者与本次新增小节）；
-- 工具目录更新二选一：**就地更新** `docs/tool_catalog.json` 中该既有条目的 `symbols`/`references`（仅限修改旧模块，新模块禁止），或在同一 PR 中把该单条记录整体迁移到 `docs/catalog.d/<Name>.json`（二选一，避免两处重复 `id`）。
+- 工具目录：更新该模块的分片 `docs/catalog.d/<Name>.json`（所有条目都已是分片）。
 
 补充：
 
@@ -171,7 +176,29 @@ python scripts/tool_catalog.py --id verify_full_mathlib
 - `imports` 必须与该文件顶部的直接 `import` **完全一致且同序**（多写、少写、乱序都会报错）；
 - `id` 全局唯一；`kind` 只能是 `lean` / `cli` / `experiment` / `document`；`stage`、`summary` 非空。
 
-`stage` 的现有取值：`assemble`、`discover`、`explicit-bounds`、`harmonic`、`iterate`、`polynomial`、`residue`、`sieve-linnik`、`verify`。检查脚本只要求它非空，但 `tool_catalog.py --stage` 是按这个枚举筛的——自造值会让新条目筛不出来，请复用现有取值。
+`stage` 只能取下表中的值（定义在 `scripts/tool_catalog.py` 的 `STAGES`，由 `tests/test_catalog_stages.py` 检查；`build_catalog_index.py` 据此把条目归入索引分类）。Lean 模块与数学文档按主题选，CLI 与流程文档按所服务的工作步骤选：
+
+| 类别 | `stage` | 用于 |
+| :--- | :--- | :--- |
+| 主题 | `major-arcs` | 主弧、Dirichlet 特征与 L 函数、显式公式 |
+| 主题 | `zeta` | zeta 零点、对关联、围道积分 |
+| 主题 | `harmonic` | 劣弧、指数和、Fourier 与调和分析 |
+| 主题 | `sieve-linnik` | 筛法、Buchstab 切换、素数计数、Linnik 型论证 |
+| 主题 | `residue` | 剩余类、同余、纤维 |
+| 主题 | `polynomial` | 多项式能量、矩、多项式恒等式 |
+| 主题 | `combinatorics` | 有限与加性组合、图、覆盖 |
+| 主题 | `algebra` | 初等与乘性数论：除数和、分解、完全数 |
+| 主题 | `explicit-bounds` | 显式数值界与证书 |
+| 步骤 | `orient` | 入口与总览 |
+| 步骤 | `discover` | 检索与分拣：引理、任务、文献、相关结果 |
+| 步骤 | `prove` | 生成证明文本的工具 |
+| 步骤 | `assemble` | 打包交付：内联、压缩、裁剪 |
+| 步骤 | `verify` | 提交或合并前的检查与审计 |
+| 步骤 | `iterate` | 修复循环中的约定与协作 |
+| 文档 | `literature` | 文献精要与综述 |
+| 文档 | `research-audit` | 对其他仓库成果的审计 |
+
+旧写法 `major-arc`、`minor-arc`、`sieve`、`polynomial-energy`、`research-survey`、`cross-conjecture-audit` 已统一改为表中的值；`tool_catalog.py --stage` 仍接受这些旧写法。需要新取值时，在同一个 PR 里同时改 `STAGES` 与 `build_catalog_index.py` 的 `STAGE_NORMALIZATION_MAP`。
 
 注意：检查器只保证「写了就一致」，**不保证「该写的都写了」**。漏条目不会让检查失败，但你的模块在 agent 的工具目录里等于不存在。
 
@@ -336,4 +363,4 @@ python scripts/tool_catalog.py --kind lean --stage residue
 python scripts/tool_catalog.py --query <关键字>
 ```
 
-文档索引：[工具库实战手册](./docs/tooling/TOOLKIT_GUIDE.md) · [技法工具书](./docs/MASTER_TECHNIQUES_HANDBOOK.md) · [agent 工具入口](./docs/tooling/AGENT_TOOL_WORKFLOWS.md) · [任务尝试记录](./docs/attempts/README.md) · [归属清单](./ATTRIBUTION.md)。
+文档索引：[工具库实战手册](./docs/tooling/TOOLKIT_GUIDE.md) · [技法工具书](./docs/guides/MASTER_TECHNIQUES_HANDBOOK.md) · [agent 工具入口](./docs/tooling/AGENT_TOOL_WORKFLOWS.md) · [任务尝试记录](./docs/attempts/README.md) · [归属清单](./ATTRIBUTION.md)。

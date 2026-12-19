@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "dlvp-1899-zeta-zero-free",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Sur la fonction ζ(s) de Riemann et le nombre des nombres premiers inférieurs à une limite donnée",
+  "title_alt": [
+    "德拉瓦莱-普桑（1899）论黎曼 ζ 函数与素数定理定量余项（3-4-1 三角不等式与经典无零点区域奠基）"
+  ],
+  "authors": [
+    "Charles-Jean de la Vallée Poussin"
+  ],
+  "year": 1899,
+  "language": "fr",
+  "venue": "Mémoires couronnés et autres mémoires publiés par l'Académie Royale des Sciences, des Lettres et des Beaux-Arts de Belgique 59(1) (1899), 1-74",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZeroFreeLogDerivBoundKit",
+      "ExplicitChebyshevMertensKit",
+      "ZetaHadamardClosureKit"
+    ]
+  },
+  "one_line_takeaway": "利用 3 + 4 cos theta + cos(2 theta) = 2(1 + cos theta)^2 >= 0 首次证明 ζ(s) 的定量无零点区域 sigma > 1 - 1/(R log(|t|+2))，并由此导出经典素数定理余项 pi(x) = li(x) + O(x exp(-a sqrt(log x)))。",
+  "key_results": [
+    "Establishes the first quantitative zero-free region for zeta(s): sigma >= 1 - 1 / (R log |t|) for |t| >= t_0 (with original explicit constant R ~ 30.4679), via the nonnegativity of the trigonometric polynomial 3 + 4 cos theta + cos(2 theta) = 2(1 + cos theta)^2 >= 0.",
+    "Derives the classical Prime Number Theorem error term pi(x) = li(x) + O(x exp(-a sqrt(log x))) (and equivalently psi(x) = x + O(x exp(-a sqrt(log x)))), proving li(x) is a strictly superior approximation to pi(x) than x / (log x - A) for every constant A.",
+    "Provides the canonical analytic template (nonnegative cosine polynomial + Hadamard logarithmic-derivative partial fraction) later optimized to R = 5.558691 (Mossinghoff-Trudgian-Yang 2024) and generalized to Dirichlet L-functions."
+  ],
+  "digest_path": "docs/literature/digests/dlvp-1899-zeta-zero-free.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (Internet Archive public-domain bibliographic metadata + Titchmarsh Ch. 3 / Davenport Ch. 13 cross-check + verify_batch_9a.py 3-4-1 & crossover checks)",
+    "summary": "经典无零点区域与素数定理定量余项的百年范式之作，3-4-1 三角非负多项式与鞍点误差推导完全严谨且常数原则有效；主要注意事项是原文数值常数 R ~ 30.4679 已被 Stechkin、Kadiri、Mossinghoff-Trudgian-Yang (2024, R = 5.558691) 大幅收紧，且渐近形状在极高处被 Vinogradov-Korobov (1958) 超越。",
+    "caveats": [
+      "常数定量超越：1899 原文给出的经典无零点区域常数 R ~ 30.4679（早期文献亦见 34.82 口径）已被后续高次非负三角多项式方法大幅改进，现代显式纪录为 Mossinghoff-Trudgian-Yang (2024) 的 R = 5.558691（|t| >= 2）；现代显式应用应使用最新常数而非 1899 原常数。",
+      "渐近无零点宽度超越：对充分大 |t|，Vinogradov-Korobov (1958) 的 1 / (R_2 (log |t|)^{2/3} (log log |t|)^{1/3}) 渐近宽于经典 1 / (R_1 log |t|)，并把 PNT 余项指数由 1/2 推进至 3/5；但二者现代显式常数的实际交叉点位于极高区域（log t* ~ 8271.7，log x* ~ 3.53e8），中等高度仍由经典区域主导。",
+      "推广至 Dirichlet L-函数时的 Siegel 零点例外：将 3-4-1 论证直接照搬到实本原特征 chi mod q 时，在 s = 1 附近可能出现至多一个实例外零点 beta_1（Landau-Siegel 零点），此时无零点区域需单独保留例外项且常数退化为非有效（见 siegel-1935-classenzahl）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "public_domain",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://archive.org/details/surlafonctionze00pousgoog",
+        "notes": "Internet Archive 托管的 1899 年比利时皇家科学院公版数字化扫描件（法文，pp. 1-74）。"
+      }
+    ],
+    "copyright_note": "1899 年公版历史文献（Charles-Jean de la Vallée Poussin, 1866-1962）；本仓仅收录独立撰写的数学摘要、核查单与公版档案链接，不镜像扫描 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1899-published",
+    "versions": [
+      {
+        "version": "1899-published",
+        "date": "1899",
+        "note": "Mém. Couronnés et Autres Mém. Publ. Acad. Roy. Belgique 59(1), 1-74"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ZeroFreeLogDerivBoundKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "A zero-free analytic function on a slightly larger disk has a holomorphic logarithm on the closed inner disk, and its logarithmic derivative on that disk is bounded by 2736 times the logarithm of the normalized supremum, with corollaries 2736 * M and 79344 * Real.log B.",
+  "path": "lean/GoldbachCircleToolkit/ZeroFreeLogDerivBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ZeroFreeLogDerivBound.exists_log_on_closedBall",
+    "GoldbachCircleToolkit.ZeroFreeLogDerivBound.norm_logDeriv_le_of_zeroFree",
+    "GoldbachCircleToolkit.ZeroFreeLogDerivBound.norm_logDeriv_le_of_zeroFree_of_norm_ge_one",
+    "GoldbachCircleToolkit.ZeroFreeLogDerivBound.norm_logDeriv_le_of_zeroFree_log_bound"
+  ],
+  "references": [
+    "docs/attribution.d/ZeroFreeLogDerivBoundKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ZeroFreeLogDerivBoundKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticDiskDivisorLogDerivKit",
+    "GoldbachCircleToolkit.AnalyticLogOnBallKit"
+  ]
+}

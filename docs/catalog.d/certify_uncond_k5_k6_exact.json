@@ -1,0 +1,16 @@
+{
+  "id": "certify_uncond_k5_k6_exact",
+  "kind": "experiment",
+  "stage": "sieve-linnik",
+  "summary": "有理区间、Bernstein 系数与无条件 K=5/6 精确计算",
+  "path": "research_handoff/tools/certify_uncond_k5_k6_exact.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/certify_uncond_k5_k6_exact.py"
+  ],
+  "requires": "Python 标准库及同目录 dirs_4d_k5.json",
+  "output": "研究计算日志。证据范围见报告",
+  "references": [
+    "docs/archive/SESSION_HANDOFF_2026-12-01.md"
+  ]
+}

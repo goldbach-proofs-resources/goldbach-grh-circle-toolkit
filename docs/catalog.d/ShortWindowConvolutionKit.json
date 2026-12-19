@@ -1,0 +1,21 @@
+{
+  "id": "ShortWindowConvolutionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Bounds cyclic convolution energy on a short output window using Fourier bounds on summand cells and the energy or overlap of reflected cells.",
+  "path": "lean/GoldbachCircleToolkit/ShortWindowConvolutionKit.lean",
+  "import": "GoldbachCircleToolkit.ShortWindowConvolutionKit",
+  "imports": [
+    "GoldbachCircleToolkit.FiniteCosetSpectralKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ShortWindowConvolution.local_convolution_energy_le_of_cell_energies",
+    "GoldbachCircleToolkit.ShortWindowConvolution.local_convolution_energy_le_of_short_summand_bounds",
+    "GoldbachCircleToolkit.ShortWindowConvolution.short_cells_reflected_multiplicity_le_two",
+    "GoldbachCircleToolkit.ShortWindowConvolution.short_window_convolution_energy_le"
+  ],
+  "references": [
+    "lean/Examples/ShortWindowConvolutionKitDemo.lean",
+    "docs/attribution.d/ShortWindowConvolutionKit.md"
+  ]
+}

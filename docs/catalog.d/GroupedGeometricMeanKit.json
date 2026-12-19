@@ -1,0 +1,40 @@
+{
+  "id": "GroupedGeometricMeanKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound sums of fibre geometric means from tests on unions of whole fibres, with power and logarithmic estimates for positive real masses.",
+  "path": "lean/GoldbachCircleToolkit/GroupedGeometricMeanKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GroupedMeans.log_payment",
+    "GoldbachCircleToolkit.GroupedMeans.weighted_sum",
+    "GoldbachCircleToolkit.GroupedMeans.group",
+    "GoldbachCircleToolkit.GroupedMeans.size",
+    "GoldbachCircleToolkit.GroupedMeans.rate",
+    "GoldbachCircleToolkit.GroupedMeans.size_pos",
+    "GoldbachCircleToolkit.GroupedMeans.group_sum",
+    "GoldbachCircleToolkit.GroupedMeans.size_sum",
+    "GoldbachCircleToolkit.GroupedMeans.size_total",
+    "GoldbachCircleToolkit.GroupedMeans.rate_mean",
+    "GoldbachCircleToolkit.GroupedMeans.small_rate",
+    "GoldbachCircleToolkit.GroupedMeans.grouped_sum",
+    "GoldbachCircleToolkit.GroupedMeans.rate_sum",
+    "GoldbachCircleToolkit.GroupedMeans.power_payment",
+    "GoldbachCircleToolkit.GroupedMeans.weighted_power",
+    "GoldbachCircleToolkit.GroupedMeans.grouped_power",
+    "GoldbachCircleToolkit.GroupedMeans.power_sum"
+  ],
+  "import": "GoldbachCircleToolkit.GroupedGeometricMeanKit",
+  "imports": [
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/GroupedGeometricMeanKitDemo.lean",
+    "docs/attribution.d/GroupedGeometricMeanKit.md"
+  ]
+}

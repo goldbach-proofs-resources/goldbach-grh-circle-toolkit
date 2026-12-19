@@ -1,0 +1,33 @@
+{
+  "id": "SigmaCycleKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "General Phi_3-graph, directed-cycle, closed-set, unit-edge-chains and excess toolkit: the cyclotomic value phi3(n) = n^2+n+1, the edge relation b prime and b | phi3(a), irrefl exivity of edges at primes, 3 | phi3(p) iff p = 1 mod 3, the constraint that every prime target other than 3 is 1 mod 3 (via orderOf (p : ZMod q) = 3), list-realised directed cycles, periodic-orbit and closed-set arguments producing directed cycles, impossibility of a self-closed cycle of distinct primes all 1 mod 3, the 3-reduced output C3 and its growth, the excess of an edge and the strict monotonicity of excess-1 edges, and the abstract termination of strictly increasing chains with finite range.",
+  "path": "lean/GoldbachCircleToolkit/SigmaCycleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SigmaCycleKit.phi3",
+    "GoldbachCircleToolkit.SigmaCycleKit.edge",
+    "GoldbachCircleToolkit.SigmaCycleKit.edge_irrefl",
+    "GoldbachCircleToolkit.SigmaCycleKit.phi3_three_dvd_iff",
+    "GoldbachCircleToolkit.SigmaCycleKit.edge_target_mod_three",
+    "GoldbachCircleToolkit.SigmaCycleKit.phi3_factor_order_eq_three",
+    "GoldbachCircleToolkit.SigmaCycleKit.isCycle",
+    "GoldbachCircleToolkit.SigmaCycleKit.exists_cycle_of_periodic",
+    "GoldbachCircleToolkit.SigmaCycleKit.closed_set_has_cycle",
+    "GoldbachCircleToolkit.SigmaCycleKit.no_selfclosed_cycle_all_mod_three",
+    "GoldbachCircleToolkit.SigmaCycleKit.C3",
+    "GoldbachCircleToolkit.SigmaCycleKit.C3_dvd_phi3",
+    "GoldbachCircleToolkit.SigmaCycleKit.C3_gt",
+    "GoldbachCircleToolkit.SigmaCycleKit.excess",
+    "GoldbachCircleToolkit.SigmaCycleKit.excess_one_gt",
+    "GoldbachCircleToolkit.SigmaCycleKit.no_infinite_strict_chain_in_finite_set"
+  ],
+  "references": [
+    "lean/Examples/SigmaCycleKitDemo.lean",
+    "docs/attribution.d/SigmaCycleKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SigmaCycleKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

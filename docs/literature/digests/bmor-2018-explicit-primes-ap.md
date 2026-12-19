@@ -7,7 +7,7 @@
 - **作者与出处**：Michael A. Bennett、Greg Martin、Kevin O'Bryant、Andrew Rechnitzer，*Illinois Journal of Mathematics* 62 (2018), no. 1–4, 427–532（`DOI: 10.1215/ijm/1552442669` · `Zbl 1440.11180` · [`arXiv:1802.00085v3`](https://arxiv.org/abs/1802.00085)，103 页）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（等差数列素数分布显式界的现代标准工具箱，全量定理经跳点左右极限独立扫描验证；同时在 `1802.00085v3` 附录抓出两处非致命排版笔误并明示阶梯函数左极限 $x^-$ 严格规范）
 - **核心假设**：无条件（`unconditional`），底层小模数 $q \le 10^5$ 借助 Platt 有限 GRH 零点计算验证（`finite-rh`）；**全有效显式常数**（`constants_effective: true`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ArithProgCircleKit`](../../../lean/GoldbachCircleToolkit/ArithProgCircleKit.lean)、[`PartialSummationKit`](../../../lean/GoldbachCircleToolkit/PartialSummationKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ArithProgCircleKit`](../../../lean/GoldbachCircleToolkit/ArithProgCircleKit.lean)、[`PartialSummationKit`](../../../lean/GoldbachCircleToolkit/PartialSummationKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)
 
 ## 2. 核心问题与一页导读
 
@@ -40,7 +40,7 @@
 - **本次审计在 `arXiv:1802.00085v3` 附录捕获的两处非致命排版笔误**：
   1. **漏零笔误**：附录关于 Corollary 1.7（$x \ge 10^6$）最坏点的说明文字将 $\theta$ 的极值点误印为 `q=4, x=100117^-`（注意 $100{,}117 < 10^6$ 且为合数 $19\times 5269$，该点比值实测为 `0.031368`）；Python 实测确证真实极值点应为紧随其后 $\pi$ 所列的素数 **`q=4, a=1, x=1,000,117^-`**（实测左极限 `0.023257`，向上进位恰好等于 BMOR 所报 `0.0233`）！
   2. **阈值数字微差**：附录同一段落文字将 $x \ge 10^3$ 上 $\pi$ 的检查门槛写作 `0.59`，而主文 Corollary 1.7 正式陈述为 `0.53`；实测极值在 $q=3, a=1, x=1009^-$ 处为 `0.423564 < 0.53`，故主定理 `0.53` 严格成立。
-- **大模长门槛膨胀**：对 $q > 10^5$，无条件起始阈值 $x_0(q) = \exp(0.03\sqrt{q}\log^3 q)$ 呈指数级暴涨（根源在于可能的 Siegel 零点）；在 GRH 下可大幅压低（参见 [`GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md)）。
+- **大模长门槛膨胀**：对 $q > 10^5$，无条件起始阈值 $x_0(q) = \exp(0.03\sqrt{q}\log^3 q)$ 呈指数级暴涨（根源在于可能的 Siegel 零点）；在 GRH 下可大幅压低（参见 [`GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md)）。
 
 ## 纸笔核查记录
 

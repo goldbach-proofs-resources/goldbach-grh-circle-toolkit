@@ -1,0 +1,20 @@
+{
+  "id": "lean_ci_memory_precheck",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "Lean 4 提交前静态内存、栈溢出与编译退化预检 CLI（源自 #310 并合并扩展）：剥离注释与字符串字面量后检测大幂/大移位 whnf 展开、PLift 异步栅栏缺失、裸文件级 maxHeartbeats、巨型 hex/十进制字面量、超长单体证明、全量 Mathlib 批量无界 simp 及 GRH 闭包导入",
+  "path": "skills/lean-ci-memory-precommit/scripts/precheck.py",
+  "argv": [
+    "python",
+    "skills/lean-ci-memory-precommit/scripts/precheck.py",
+    "lean/Examples.lean"
+  ],
+  "requires": "Python 3.10+（仅标准库，不启动 Lean）",
+  "output": "stdout 输出 [ERROR]/[WARN ]/[PASS ] 列表或 --json 报告；存在 ERROR 时退出码为 1",
+  "references": [
+    "skills/lean-ci-memory-precommit/SKILL.md",
+    "docs/tooling/MULTI_FILE_BUNDLE_GUIDE.md",
+    "docs/attribution.d/lean_ci_memory_precheck.md",
+    "tests/test_precheck.py"
+  ]
+}

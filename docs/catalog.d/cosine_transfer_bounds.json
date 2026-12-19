@@ -1,0 +1,17 @@
+{
+  "id": "cosine_transfer_bounds",
+  "kind": "experiment",
+  "stage": "harmonic",
+  "summary": "Exact rational two-sided moment bounds for expanding circle maps with signed cosine polynomials. Search for or replay a positive Fourier witness.",
+  "path": "research_handoff/tools/cosine_transfer_bounds.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/cosine_transfer_bounds.py"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON with rational bounds and a replayable witness, or nonzero exit when the certificate fails.",
+  "references": [
+    "research_handoff/reports/cosine_transfer_bounds.md",
+    "docs/attribution.d/cosine_transfer_bounds.md"
+  ]
+}

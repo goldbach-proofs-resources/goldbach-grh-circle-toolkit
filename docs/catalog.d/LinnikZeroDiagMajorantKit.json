@@ -1,0 +1,16 @@
+{
+  "id": "LinnikZeroDiagMajorantKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "零对角 Parseval、二幂单项、带符号次弧优控",
+  "path": "lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean",
+  "symbols": [
+    "integral_normSq_expPoly_mul_re_dyadicMonomial",
+    "minor_arc_pointwise_majorant_bound"
+  ],
+  "import": "GoldbachCircleToolkit.LinnikZeroDiagMajorantKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FejerSamplingKit"
+  ]
+}

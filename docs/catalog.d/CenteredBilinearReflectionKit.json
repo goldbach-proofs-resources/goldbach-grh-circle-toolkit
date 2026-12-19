@@ -1,0 +1,19 @@
+{
+  "id": "CenteredBilinearReflectionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "共轭反射对称弧带实积分、双线性三角和短条带与前缀误差转移、无 RH 模 3 中心化归约",
+  "path": "lean/GoldbachCircleToolkit/CenteredBilinearReflectionKit.lean",
+  "symbols": [
+    "real_integral_of_conj_reflect",
+    "arcBand_norm_integral_eq_abs_re",
+    "centeredMangoldt_short_strip_le",
+    "triangleSum_transfer_of_prefix_bound",
+    "nonunit_mangoldt_sum_le",
+    "centeredMangoldt_mod3_strip_transfer"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredBilinearReflectionKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

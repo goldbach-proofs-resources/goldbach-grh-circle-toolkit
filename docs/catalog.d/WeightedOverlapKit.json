@@ -1,0 +1,29 @@
+{
+  "id": "WeightedOverlapKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "有理权表中，由任意两行共同超过阈值的列数给出总权重上界；另有从比值商重数推出交集界的引理和取等构造。",
+  "path": "lean/GoldbachCircleToolkit/WeightedOverlapKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedOverlapKit.sum_le_of_pair_overlap",
+    "GoldbachCircleToolkit.WeightedOverlapKit.overlap_of_quotient_multiplicity",
+    "GoldbachCircleToolkit.WeightedOverlapKit.twoRows",
+    "GoldbachCircleToolkit.WeightedOverlapKit.twoRows_attains"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedOverlapKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Group.Fin.Basic",
+    "Mathlib.Algebra.GroupWithZero.Units.Basic",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Rat.Floor",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "references": [
+    "docs/attribution.d/WeightedOverlapKit.md",
+    "lean/Examples/WeightedOverlapKitDemo.lean"
+  ]
+}

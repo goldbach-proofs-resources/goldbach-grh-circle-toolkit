@@ -1,0 +1,29 @@
+{
+  "id": "SwappedSquareAndCRT3Kit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Weighted AM-GM separation, exact swapped-square factorization for weighted bilinear exponential sums with diagonal/off-diagonal splitting, and 3-term CRT reciprocity divisibility in Z and Q.",
+  "path": "lean/GoldbachCircleToolkit/SwappedSquareAndCRT3Kit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.am_gm_factorized_bound",
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.swapped_square_factorization",
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.swapped_square_factorization_re",
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.swapped_square_diag_offdiag_split",
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.three_term_reciprocity_mod_one",
+    "GoldbachCircleToolkit.SwappedSquareAndCRT3.three_term_reciprocity_rat"
+  ],
+  "import": "GoldbachCircleToolkit.SwappedSquareAndCRT3Kit",
+  "imports": [
+    "GoldbachCircleToolkit.NormalisedExpKit",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.RingTheory.Coprime.Basic",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/SwappedSquareAndCRT3KitDemo.lean",
+    "docs/attribution.d/SwappedSquareAndCRT3Kit.md"
+  ]
+}

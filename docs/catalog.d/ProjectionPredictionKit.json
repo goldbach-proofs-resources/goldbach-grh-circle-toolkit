@@ -1,0 +1,24 @@
+{
+  "id": "ProjectionPredictionKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Use conditional atom caps to dominate multiaffine prediction hits and transfer mixed partial vanishing to relative perturbations.",
+  "path": "lean/GoldbachCircleToolkit/ProjectionPredictionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MultiplicityProjection.Suffix.mixed_dominated",
+    "GoldbachCircleToolkit.MultiplicityProjection.Suffix.Decoder.uniform_mass",
+    "GoldbachCircleToolkit.MultiplicityProjection.Suffix.mixed_uniform_tail",
+    "GoldbachCircleToolkit.MultiplicityProjection.Suffix.product_uniform_tail",
+    "GoldbachCircleToolkit.MultiplicityProjection.Jet.inclusion_zero_iff",
+    "GoldbachCircleToolkit.MultiplicityProjection.Jet.mixed_jet",
+    "GoldbachCircleToolkit.MultiplicityProjection.Jet.zero_coordinate_counterexample"
+  ],
+  "import": "GoldbachCircleToolkit.ProjectionPredictionKit",
+  "imports": [
+    "GoldbachCircleToolkit.MultiplicityProjectionKit"
+  ],
+  "references": [
+    "lean/Examples/ProjectionPredictionKitDemo.lean",
+    "docs/attribution.d/ProjectionPredictionKit.md"
+  ]
+}

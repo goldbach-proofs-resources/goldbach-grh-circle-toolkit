@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "fouvry-1984-bombieri-vinogradov",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Autour du théorème de Bombieri-Vinogradov",
+  "title_alt": [
+    "围绕 Bombieri–Vinogradov 定理（Fouvry 1984：固定非零剩余类超 1/2 分布水平与首次无条件证明费马大定理第一情形对无穷多素数成立）"
+  ],
+  "authors": [
+    "Étienne Fouvry"
+  ],
+  "year": 1984,
+  "language": "fr",
+  "venue": "Acta Mathematica 152 (1984), 219–244",
+  "identifiers": {
+    "doi": "10.1007/bf02392198",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2317319582",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "sieve-theory",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "bombieri-vinogradov",
+      "linear-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "DWellFactorizationKit"
+    ]
+  },
+  "one_line_takeaway": "固定非零剩余类超 1/2 分布水平与费马大定理第一情形的历史丰碑：联用色散法、Deshouillers–Iwaniec 克鲁斯特曼谱估计与线性筛，将均值上界中的 Bombieri–Vinogradov 范围推过 x^{1/2} 并证出 P^+(p-1) > x^{0.6687}（跨越 2/3 门槛），联手 Adleman–Heath-Brown 首次无条件证明费马大定理第一情形对无穷多素数成立。",
+  "key_results": [
+    "Extends Bombieri-Vinogradov-type mean-value distribution theorems for primes in a FIXED nonzero residue class a != 0 beyond the square-root barrier Q = x^{1/2} (reaching level > 1/2, e.g., 17/32 = 0.53125 / 1/2 + delta in weighted/smooth-moduli settings) via Linnik dispersion, bilinear convolutions, and Deshouillers-Iwaniec bounds for sums of Kloosterman sums.",
+    "Proves unconditionally via the Chebyshev-Hooley logarithmic identity and sharp Brun-Titchmarsh bounds beyond x^{1/2} that #{p <= x : P^+(p - 1) > x^{0.6687}} >> x / log x, decisively crossing the 2/3 = 0.6666... threshold by +61/30000.",
+    "Combined with the Adleman-Heath-Brown (1985) Sophie-Germain / Krasner criterion (requiring exponent > 2/3), yields the FIRST unconditional proof that the First Case of Fermat's Last Theorem (FLT1) holds for infinitely many prime exponents p."
+  ],
+  "digest_path": "docs/literature/digests/fouvry-1984-bombieri-vinogradov.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1007/bf02392198 / OpenAlex W2317319582 + cross-check with fouvry-iwaniec-1983 & bfi-1986 + verify_batch_10a.py §8 Fouvry exponent ladder & P^+(p-1)>p^{2/3} checks)",
+    "summary": "解析数论与丢番图方程交汇处的里程碑长文，联手 Adleman–Heath-Brown 拿下费马大定理第一情形无穷多素数的首次无条件突破，并直接承接 Fouvry–Iwaniec (1983) 与 BFI (1986)；面向二元哥猜须牢记核心红线：全部超 1/2 色散估计严格依赖固定剩余类 a != 0，绝不可直接移植至哥猜增长移位 a = N（B13）。",
+    "caveats": [
+      "二元哥猜致命排雷边界（B13-kloosterman-fractions-and-level-gt-half）：与 `fouvry-iwaniec-1983-primes-ap` 及 `bfi-1986-primes-large-moduli` 一样，本文全部超 x^{1/2} 色散估计均严格要求剩余类 a != 0 固定（如 P^+(p-1) 对应 a = 1）；一旦进入二元哥猜的增长剩余类 a = N，Kloosterman 谱和色散结构立即退化失效。",
+      "后续进一步推进：本文与 Fouvry (1985) 之后，Bombieri–Friedlander–Iwaniec (1986, `bfi-1986-primes-large-moduli`) 将良因子化水平推进至 4/7 - eps，Baker–Harman (1996) 将 P^+(p-1) 指数推进至 0.677，而费马大定理整体亦已由 Wiles (1995) 彻底解决。",
+      "非有效常数与权重限制：小模主项沿用 Siegel–Walfisz 导致隐含常数非有效（constants_effective: false），且超 1/2 估计并非对带绝对值的任意模长一致成立，而是面向加权或特定因式分解结构的余项。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf02392198",
+        "notes": "Springer / Institut Mittag-Leffler Acta Mathematica 官方 DOI（Acta Math. 152 (1984), 219–244）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2317319582",
+        "notes": "OpenAlex 权威书目索引（W2317319582，2026-12 实时核验被引 81 次）。"
+      }
+    ],
+    "copyright_note": "1984 年 Acta Mathematica（Institut Mittag-Leffler / Springer）版权法文期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1984-published",
+    "versions": [
+      {
+        "version": "1984-published",
+        "date": "1984",
+        "note": "Acta Mathematica 152 (1984), 219-244"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

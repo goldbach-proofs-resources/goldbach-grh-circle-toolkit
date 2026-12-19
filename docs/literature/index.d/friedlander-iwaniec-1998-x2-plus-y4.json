@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "friedlander-iwaniec-1998-x2-plus-y4",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The Polynomial X^2 + Y^4 Captures Its Primes",
+  "title_alt": [
+    "弗里德兰德–伊万涅茨（1998）多项式 X² + Y⁴ 捕获其素数（首破稀疏序列 X^{3/4} 奇偶性壁垒的渐近筛与自旋符号双线性相消丰碑）"
+  ],
+  "authors": [
+    "John Friedlander",
+    "Henryk Iwaniec"
+  ],
+  "year": 1998,
+  "language": "en",
+  "venue": "Annals of Mathematics (2) 148 (1998), no. 3, 945–1040",
+  "identifiers": {
+    "doi": "10.2307/121034",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2431007515",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "bilinear-type-ii",
+      "linear-sieve",
+      "large-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B05-pan-double-moebius-region-Q",
+      "B07-third-variable-double-type2",
+      "B14-frey-curves-redei-theta3-walsh"
+    ],
+    "related_toolkit_modules": [
+      "QuadraticNormPrimeKit",
+      "QuarticFiberKit",
+      "BilinearDNNDualKit"
+    ]
+  },
+  "one_line_takeaway": "二十世纪打破 Selberg 奇偶性壁垒的最辉煌里程碑之一：融合渐近筛与高斯整数环 Z[i] 上 Jacobi 自旋符号的 Type-II 双线性相消，首次无条件为稀疏度 X^{3/4} 的多项式序列 X^2 + Y^4 证明精确素数渐近公式 sum_{a^2+b^4<=X} Lambda(a^2+b^4) ~ (4/pi)*kappa*X^{3/4}。",
+  "key_results": [
+    "Proves unconditionally the exact prime asymptotic formula sum_{a>=1, b>=1, a^2+b^4 <= X} Lambda(a^2 + b^4) = (4/pi) * kappa * X^{3/4} * (1 + O(log log X / log X)), where kappa = int_0^1 (1 - t^4)^{1/2} dt = Gamma(1/4)^2 / (6*sqrt(2*pi)) ~ 0.874019184764 and 4/pi = 1/L(1, chi_4) = prod_{p>=3}(1 - chi_4(p)/p), establishing infinitely many primes of the form a^2 + b^4 (density X^{3/4} / log X).",
+    "Overcomes Selberg's parity barrier (B01) on a thin polynomial sequence of natural density zero (~ X^{3/4}) by uniting the Friedlander-Iwaniec asymptotic sieve (requiring both Type-I congruence distribution and Type-II bilinear sums) with deep double-oscillation bounds for bilinear sums twisted by the Gaussian-integer spin symbol [w, wbar] (Jacobi reciprocity).",
+    "Serves as the canonical structural contrast for binary Goldbach parity barriers (B05, B07, B14): X^2 + Y^4 breaks parity because it factors multiplicatively in Z[i] and exhibits double-oscillating quadratic spin symbols, whereas binary additive shifts N - p lack multiplicative norm factorization and quadratic-reciprocity cancellation cancels out identically (B14)."
+  ],
+  "digest_path": "docs/literature/digests/friedlander-iwaniec-1998-x2-plus-y4.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.2307/121034 / OpenAlex W2431007515 + Opera de Cribro Ch. 19-21 cross-check + verify_batch_11a.py §8 kappa quadrature & a^2+b^4 <= 10^5 exact enumeration)",
+    "summary": "96 页数学史诗级突破，首次在自然密度为零（X^{3/4}）的多项式序列上攻克 Selberg 奇偶壁垒并交付精确素数渐近公式；面向二元哥猜最核心的警示是：本文的破奇偶引擎强依赖高斯整数范数分解与自旋符号双振荡，而在二元哥猜（B05/B07/B14）中既无二元乘法范数结构、二次互反符号又在 a 与 N-a 间对消，因此切勿误判该套渐近筛可直接移用于 1+1 强哥猜。",
+    "caveats": [
+      "二元哥猜不可直接移植警示（B05 / B07 / B14）：本文攻克奇偶壁垒的关键在于 a^2 + b^4 = (a + ib^2)(a - ib^2) 具有高斯整数环 Z[i] 乘法范数结构，从而把 Type-II 双线性素数和化为高斯素因子间的 Jacobi 自旋符号双振荡；对于二元哥猜 N = p_1 + p_2，移位素数序列 {N - p} 缺乏范数乘法分解，且二次互反局部符号在 a 与 N - a 间精确抵消（B14），导致无法照搬本文方法攻克潘承洞区域 Q（B05）。",
+      "不能直接降至单变量 n^2 + 1：虽然 X^2 + Y^4 是 X^2 + Y^2（Fermat 素数）向单变量 X^2 + 1（Landau 第四问题，参见 iwaniec-1978-almost-primes-quadratic）迈出的最大一步，但去掉第二变量 Y^4 将彻底丧失双线性自旋变量自由度；此后 Heath-Brown (2001) 以同样范式拿下 X^3 + 2Y^3（密度 X^{2/3}），而单变量 X^2 + 1 依然悬而未决。",
+      "极慢的对数误差阶与非有效常数：主定理相对误差项为 O(log log X / log X)（后经微调可略改善但仍属对数级）且隐含常数非有效（constants_effective: false）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.2307/121034",
+        "notes": "Annals of Mathematics / JSTOR 官方 DOI（Ann. of Math. (2) 148 (1998), no. 3, 945–1040）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2431007515",
+        "notes": "OpenAlex 权威书目索引（W2431007515，2026-12 实时核验被引 186 次）。"
+      }
+    ],
+    "copyright_note": "1998 年 Annals of Mathematics 版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1998-published",
+    "versions": [
+      {
+        "version": "1998-published",
+        "date": "1998",
+        "note": "Ann. of Math. (2) 148 (1998), no. 3, 945-1040"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

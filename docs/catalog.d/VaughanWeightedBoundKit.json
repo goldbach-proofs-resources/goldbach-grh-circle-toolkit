@@ -1,0 +1,25 @@
+{
+  "id": "VaughanWeightedBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Weighted norm bounds used for Type I and Type II sums: discrete summation by parts on a zero-based range with complex weights, the bound of a logarithmically weighted sum by twice the endpoint logarithm through initial sums, the bilinear Type I estimates for coefficients bounded by one or by the logarithm, the first Vaughan Type I term with the Moebius coefficient, and the triangular tail of an interval.",
+  "path": "lean/GoldbachCircleToolkit/VaughanWeightedBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.VaughanWeightedBound.weighted_difference_sum",
+    "GoldbachCircleToolkit.VaughanWeightedBound.sum_Ioc_zero_eq_sum_range_succ",
+    "GoldbachCircleToolkit.VaughanWeightedBound.weighted_sum_norm_le_partial_sum_bound",
+    "GoldbachCircleToolkit.VaughanWeightedBound.log_weighted_sum_norm_le",
+    "GoldbachCircleToolkit.VaughanWeightedBound.norm_log_bilinear_sum_le",
+    "GoldbachCircleToolkit.VaughanWeightedBound.norm_bilinear_sum_le_log",
+    "GoldbachCircleToolkit.VaughanWeightedBound.first_typeI_sum_bound",
+    "GoldbachCircleToolkit.VaughanWeightedBound.weightedPrefix_tail_bound"
+  ],
+  "import": "GoldbachCircleToolkit.VaughanWeightedBoundKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/VaughanWeightedBoundKitDemo.lean",
+    "docs/attribution.d/VaughanWeightedBoundKit.md"
+  ]
+}

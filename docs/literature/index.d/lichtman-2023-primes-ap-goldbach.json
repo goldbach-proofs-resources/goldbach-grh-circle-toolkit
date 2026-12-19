@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "lichtman-2023-primes-ap-goldbach",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier",
+  "title_alt": [
+    "大模数等差数列中的素数分布与突破平方根壁垒的二元哥德巴赫上界（66/107 与 153/256）"
+  ],
+  "authors": [
+    "Jared Duker Lichtman"
+  ],
+  "year": 2023,
+  "language": "en",
+  "venue": "arXiv:2309.08522v1 (2023-08-30; preprint, with appendix by Sary Drappeau)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2309.08522",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "sieve-theory",
+      "exponential-sums-dispersion",
+      "parity-barrier"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "linear-sieve",
+      "large-sieve",
+      "bilinear-type-ii"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half",
+      "B04-eh-parity-shrink"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "DIHybridLargeSieveKit",
+      "BESSEL_KUZNETSOV_DI",
+      "SelbergSieveKit",
+      "TwinBound",
+      "DWellFactorizationKit"
+    ]
+  },
+  "one_line_takeaway": "利用优化后的 Deshouillers-Iwaniec 谱大筛与五线性 Kloosterman 形式，将三可分解权素数分布水平从 Maynard 的 3/5 刷新至无条件 66/107（Selberg 特征值猜想下 5/8），并首次在随模增长剩余类 |a|<x^{1+eps} 上突破 1/2 达 153/256，把二元哥猜上界从 Wu (2004) 的 3.9104 Pi_a(a) 压降至 3.3907 Pi_a(a)。",
+  "key_results": [
+    "Theorem 1.7 & Corollary 1.5 (Record prime distribution level): With triply well-factorable weights and Kim-Sarnak theta <= 7/32, primes achieve level vartheta = (5 - 4*theta)/(8 - 6*theta) - eps = 66/107 - eps (~0.616822) uniformly for 0 < |a| < x^eps, surpassing Maynard's 3/5 = 0.600 and reaching 5/8 = 0.625 under Selberg's eigenvalue conjecture (theta = 0).",
+    "Theorem 1.7 (Large-residue uniformity for Goldbach): Uniformly for growing residues 0 < |a| < x^(1+eps), primes with triply well-factorable weights achieve level vartheta_1 = (5 - theta)/8 - eps = 153/256 - eps (~0.597656) unconditionally (and 5/8 under Ramanujan-Petersson theta = 0), breaking the Bombieri-Vinogradov 1/2 barrier for Goldbach for the first time.",
+    "Theorems 1.1 & 1.2 (New twin prime and Goldbach upper bounds): For sufficiently large x and even a, pi_2(x) <= (3.2290 + o(1)) Pi_2(x) and G(a) <= (3.3907 + o(1)) Pi_a(a) (= 6.7814 Theta(a)), refining Wu (2004)'s 3.9104 Pi_a(a) by ~13.29% — the largest improvement on Goldbach upper bounds since Bombieri-Davenport (1966)."
+  ],
+  "digest_path": "docs/literature/digests/lichtman-2023-primes-ap-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6-batch-b-audit (Antigravity + arXiv:2309.08522v1 HTML Theorems 1.1-1.8 inspection + exact Fraction ladder in verify_batch_6b.py)",
+    "summary": "大模数等差数列素数分布与二元哥德巴赫上界筛法的里程碑预印本：首次将超 1/2 分布水平（153/256）应用于增长剩余类 a = N 的哥德巴赫上界，并把三可分解分布水平推进至 66/107。核查精确区分了小剩余类 66/107 与增长剩余类 153/256 两档水平、指出其仍属筛法上界而非正下界（未突破 B04 奇偶屏障）、非有效常数且目前核查版本为未同行评审 arXiv v1。",
+    "caveats": [
+      "未同行评审 arXiv v1 预印本（2023-08-30，含 Sary Drappeau 附录）；本次离线核查覆盖 arXiv HTML 核心定理 1.1–1.8 与指数代数验算，未逐行核验 §§8–10 及附录 A 的全部谱大筛细节。",
+      "必须严格区分两档分布水平与适用范围：66/107（= (5-4*theta)/(8-6*theta)）仅适用于小剩余类 0 < |a| < x^eps；哥德巴赫问题所需的增长剩余类 0 < |a| < x^{1+eps} 实际使用 Theorem 1.7(1.7) 的 153/256（= (5-theta)/8 ~ 0.597656），且均要求三可分解权（triply well-factorable），非全模 Bombieri-Vinogradov。",
+      "上界常数与奇偶屏障（B04/B13）：G(a) <= 3.3907 Pi_a(a)（在不含因子 2 的 Theta(a) 口径下为 6.7814 Theta(a)）仅收紧哥猜表法数上界，不能给出 G(a) >= 1 下界；阈值亦为非有效（constants_effective: false）；此外 5/8 结论条件依赖于 Selberg 特征值猜想 / Ramanujan-Petersson 猜想（theta = 0）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2309.08522.pdf",
+        "notes": "arXiv:2309.08522v1 官方开放获取 PDF（2023-08-30）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2309.08522",
+        "notes": "arXiv 原生 LaTeX 源码与 HTML 正文。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓严格遵守非营利学术定位与 MIT/Apache-2.0 兼容边界，不镜像 PDF/TeX，仅保存官方书目索引与原创中文纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2309.08522v1",
+    "versions": [
+      {
+        "version": "arXiv:2309.08522v1",
+        "date": "2023-08-30",
+        "note": "Initial preprint (with appendix by Sary Drappeau)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "quarterly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

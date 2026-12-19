@@ -1,0 +1,17 @@
+{
+  "id": "blaschke_envelope",
+  "kind": "experiment",
+  "stage": "harmonic",
+  "summary": "Construct nonnegative trigonometric majorants with simultaneous mean and Fourier absolute sum bounds. Check rational tangent and transfer witnesses for digit averages.",
+  "path": "research_handoff/tools/blaschke_envelope.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/blaschke_envelope.py"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON with a Fourier cost upper bound and a mean decay lower bound in natural logarithms per digit. A nonpositive decay bound gives no decay guarantee.",
+  "references": [
+    "research_handoff/reports/blaschke_envelope.md",
+    "docs/attribution.d/blaschke_envelope.md"
+  ]
+}

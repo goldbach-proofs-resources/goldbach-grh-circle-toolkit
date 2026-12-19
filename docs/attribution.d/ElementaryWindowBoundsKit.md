@@ -1,0 +1,6 @@
+# Attribution for `ElementaryWindowBoundsKit`
+
+- **Contributor and license.** `Jack128666`, Apache-2.0.
+- **Module and example.** [ElementaryWindowBoundsKit.lean](../../lean/GoldbachCircleToolkit/ElementaryWindowBoundsKit.lean) and [ElementaryWindowBoundsKitDemo.lean](../../lean/Examples/ElementaryWindowBoundsKitDemo.lean).
+- **Sources.** Written as an independent pure-Mathlib formalization while working the `CGandGameEngineLearner/goldbach-proofs` research desk. `shell_transfer` restates the classical short-interval shell-counting reduction used by Nagura-type arguments; the two geometric bounds use the standard Mathlib `HasSum` API (`hasSum_geometric_of_lt_one`, `hasSum_coe_mul_geometric_of_norm_lt_one`) plus `Summable.sum_le_tsum`; `rpow_le_rpow_of_log_le` is the usual `Real.rpow_def_of_pos` log-scale comparison; `weighted_l2_triangle` is the Cauchy-Schwarz (`Real.sum_mul_le_sqrt_mul_sqrt`) Minkowski reduction. No upstream task proof text is reproduced; only statements from the public research desk motivated the generic forms.
+- **Model and harness.** DeepSeek Harness (`deepseek-harness`, version `0.2.2-rc.1`) with model `deepseek-v4.1-flash` assisted the formalization. Verification evidence: Lean `4.36.0` compilation of the module, of the demo, and `#print axioms` for all five declarations restricted to `[propext, Classical.choice, Quot.sound]`.

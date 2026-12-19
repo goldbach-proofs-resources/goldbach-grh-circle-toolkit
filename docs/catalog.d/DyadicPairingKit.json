@@ -1,0 +1,28 @@
+{
+  "id": "DyadicPairingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Extract one dyadic layer from a signed complex pairing. The same set has controlled mass, cardinality, normalized real part and both pointwise magnitudes.",
+  "path": "lean/GoldbachCircleToolkit/DyadicPairingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicPairing.pairing",
+    "GoldbachCircleToolkit.DyadicPairing.trim",
+    "GoldbachCircleToolkit.DyadicPairing.bucket",
+    "GoldbachCircleToolkit.DyadicPairing.compare",
+    "GoldbachCircleToolkit.DyadicPairing.card_upper",
+    "GoldbachCircleToolkit.DyadicPairing.select",
+    "GoldbachCircleToolkit.DyadicPairing.select_complex"
+  ],
+  "import": "GoldbachCircleToolkit.DyadicPairingKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Combinatorics.Pigeonhole",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/DyadicPairingKitDemo.lean",
+    "docs/attribution.d/DyadicPairingKit.md"
+  ]
+}

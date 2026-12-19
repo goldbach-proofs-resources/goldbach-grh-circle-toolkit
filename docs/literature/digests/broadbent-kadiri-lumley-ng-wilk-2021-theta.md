@@ -7,7 +7,7 @@
 - **作者与出处**：Samuel Broadbent, Habiba Kadiri, Allysa Lumley, Nathan Ng, Kirsten Wilk，*Mathematics of Computation* 90 (2021), no. 331, 2281–2315（`DOI: 10.1090/mcom/3643` · [`arXiv:2002.11068`](https://arxiv.org/abs/2002.11068)）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（现代无条件显式 $\theta(x)$ 权威标杆，但完整常数分布于 41 页配套附表且极大区间已被 2023 年 $\psi(x)$ 界进一步收紧）
 - **核心假设**：无条件（结合 Platt–Trudgian 有限高度 RH 证书 $H_0 = 3\times 10^{12}$，`finite-rh`），**全显式有效常数**（`constants_effective: true`）
-- **关联本仓模块与文献**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`MERTENS_PEER_LEARNING.md`](../../MERTENS_PEER_LEARNING.md)；直接衔接到 [`platt-trudgian-2021-rh-3e12`](./platt-trudgian-2021-rh-3e12.md)、[`buthe-2018-analytic-psi-explicit`](./buthe-2018-analytic-psi-explicit.md)、[`fiori-kadiri-swidinsky-2023-psi`](./fiori-kadiri-swidinsky-2023-psi.md)
+- **关联本仓模块与文献**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`WindowCorrectionKit`](../../../lean/GoldbachCircleToolkit/WindowCorrectionKit.lean)、[`MERTENS_PEER_LEARNING.md`](../../research/MERTENS_PEER_LEARNING.md)；直接衔接到 [`platt-trudgian-2021-rh-3e12`](./platt-trudgian-2021-rh-3e12.md)、[`buthe-2018-analytic-psi-explicit`](./buthe-2018-analytic-psi-explicit.md)、[`fiori-kadiri-swidinsky-2023-psi`](./fiori-kadiri-swidinsky-2023-psi.md)
 
 ## 2. 核心问题与一页导读
 

@@ -1,0 +1,16 @@
+{
+  "id": "GridRepairKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "no-three-in-line 网格点集的滑窗格点计数、割线增广/交换/插入判据、删点修复证书（cover/disjoint/budget）、行饱和/稀疏行界、三元组抽样冲突双计数与删除引理",
+  "path": "lean/GoldbachCircleToolkit/GridRepairKit.lean",
+  "symbols": [
+    "validGrid", "grid_stride_count", "secant_insert", "secant_exchange", "secant_grid_count",
+    "repair_cover", "repair_disjoint", "repair_budget", "row_count_upper",
+    "row_saturation", "sparse_rows", "triple_sample_incidence", "triple_alteration",
+    "sample_conflict_budget", "deletion_core", "repeated_residue_direction_positive"
+  ],
+  "references": ["docs/attribution.d/GridRepairKit.md", "lean/Examples/GridRepairKitDemo.lean"],
+  "import": "GoldbachCircleToolkit.GridRepairKit",
+  "imports": ["Mathlib", "GoldbachCircleToolkit.IncidenceCollinearityKit"]
+}

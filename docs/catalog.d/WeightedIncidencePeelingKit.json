@@ -1,0 +1,21 @@
+{
+  "id": "WeightedIncidencePeelingKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Peel overlapping low-weight rows with a bound on the removed signed sum. Nonnegative edge weights give the greatest stable subset.",
+  "path": "lean/GoldbachCircleToolkit/WeightedIncidencePeelingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedIncidencePeelingKit.Stable",
+    "GoldbachCircleToolkit.WeightedIncidencePeelingKit.exists_stable_preserving",
+    "GoldbachCircleToolkit.WeightedIncidencePeelingKit.exists_greatest_stable"
+  ],
+  "references": [
+    "docs/attribution.d/WeightedIncidencePeelingKit.md",
+    "lean/Examples/WeightedIncidencePeelingKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedIncidencePeelingKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ]
+}

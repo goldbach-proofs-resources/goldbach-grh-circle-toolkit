@@ -1,0 +1,7 @@
+{
+  "id": "WINDOWS_WORKFLOW",
+  "kind": "document",
+  "stage": "iterate",
+  "summary": "Windows 代理、工作树和 Lean 缓存配置",
+  "path": "docs/tooling/WINDOWS_WORKFLOW.md"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "FinitePackingsKit",
+  "kind": "lean",
+  "stage": "iterate",
+  "summary": "Count unordered pairwise disjoint subfamilies using the number of available extensions at each size.",
+  "path": "lean/GoldbachCircleToolkit/FinitePackingsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FinitePackings.packings",
+    "GoldbachCircleToolkit.FinitePackings.mem_packings",
+    "GoldbachCircleToolkit.FinitePackings.packings_zero",
+    "GoldbachCircleToolkit.FinitePackings.extensions",
+    "GoldbachCircleToolkit.FinitePackings.count_extensions",
+    "GoldbachCircleToolkit.FinitePackings.packings_card_prod_bounds",
+    "GoldbachCircleToolkit.FinitePackings.packings_card_bounds"
+  ],
+  "references": [
+    "docs/attribution.d/FinitePackingsKit.md",
+    "lean/Examples/FinitePackingsKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.FinitePackingsKit",
+  "imports": ["Mathlib"]
+}

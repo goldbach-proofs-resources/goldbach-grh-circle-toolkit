@@ -1,0 +1,15 @@
+{
+  "id": "FareySobolevKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Farey 剖分、Euler 乘积、短窗 Sobolev 包络",
+  "path": "lean/GoldbachCircleToolkit/FareySobolevKit.lean",
+  "symbols": [
+    "farey_integral_split",
+    "short_window_sobolev_envelope"
+  ],
+  "import": "GoldbachCircleToolkit.FareySobolevKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "HadamardElementaryKit",
+  "kind": "lean",
+  "stage": "zeta",
+  "summary": "Weierstrass elementary factors and the Hadamard log-derivative: Multipliable (fun i => weierstrassE1 (z / rho i)) from sum 1 / norm(rho i)^2 < infinity (via the elementary factor weierstrassE1 of ZetaCriticalLineHadamardKit), nonvanishing of the canonical product, and logDeriv Lambda z = a + sum'_i (1/(z - rho i) + 1/rho i) for a Hadamard product.",
+  "path": "lean/GoldbachCircleToolkit/HadamardElementaryKit.lean",
+  "symbols": [
+    "GoldbachHadamard.multipliable_weierstrassFactor_one",
+    "GoldbachHadamard.tprod_ne_zero_of_summable",
+    "GoldbachHadamard.logDeriv_tprod_eq_deriv",
+    "GoldbachHadamard.logDeriv_eq_of_hadamard_product",
+    "GoldbachHadamard.summable_dyadic_log"
+  ],
+  "references": [
+    "docs/attribution.d/HadamardElementaryKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.HadamardElementaryKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ZetaCriticalLineHadamardKit"
+  ]
+}

@@ -15,6 +15,8 @@ Or from a standalone clone of goldbach-grh-circle-toolkit:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import os
 import re
 import subprocess
@@ -71,6 +73,23 @@ def find_exe(name: str, explicit: Path | None, elan_home: Path | None) -> str:
         if cand.exists():
             return str(cand)
     return name
+
+
+def resolve_build_dir(raw: Path) -> Path:
+    """Resolve --build-dir to an absolute, existing directory.
+
+    Resolution happens against the caller's cwd on purpose: every lean invocation
+    runs with cwd=project_dir, so a relative value left unresolved would be
+    re-interpreted against the Lean checkout and -o, LEAN_PATH and the audit
+    source would all land somewhere other than the directory we created here.
+
+    Raises ValueError when the path exists but is not a directory.
+    """
+    build_dir = raw.expanduser().resolve()
+    if build_dir.exists() and not build_dir.is_dir():
+        raise ValueError(f"--build-dir {build_dir} exists and is not a directory")
+    build_dir.mkdir(parents=True, exist_ok=True)
+    return build_dir
 
 
 def discover_ordered_modules(lean_root: Path) -> list[tuple[str, Path]]:
@@ -149,7 +168,17 @@ def discover_ordered_modules(lean_root: Path) -> list[tuple[str, Path]]:
     return mods
 
 
+def _configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main() -> int:
+    _configure_utf8_stdio()
     here = Path(__file__).resolve().parent
     default_project = here.parent.parent / "lean"
     ap = argparse.ArgumentParser(description="Verify all GoldbachCircleToolkit modules and Examples with strict axiom audit")
@@ -161,6 +190,14 @@ def main() -> int:
         "--coexistence-check",
         action="store_true",
         help="Run an extra standalone simultaneous-import probe across all discovered modules before `_AxiomAudit.lean` (#162; omitted by default to avoid a second multi-module import pass)",
+    )
+    ap.add_argument(
+        "--build-dir",
+        type=Path,
+        default=None,
+        help="Directory for the intermediate .olean files (default: a fresh temporary directory, removed on exit). "
+        "Point this at a volume with room to spare when the system temp cannot be written to; keep it outside the "
+        "repository, because main_guard.py rejects stray .olean files inside the tree.",
     )
     args = ap.parse_args()
 
@@ -199,10 +236,19 @@ def main() -> int:
         cwd=project_dir,
         env=env,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     ).strip()
 
-    with tempfile.TemporaryDirectory() as td:
-        build_dir = Path(td)
+    with contextlib.ExitStack() as stack:
+        if args.build_dir is None:
+            build_dir = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        else:
+            try:
+                build_dir = resolve_build_dir(args.build_dir)
+            except ValueError as exc:
+                print(f"ERROR: {exc}", file=sys.stderr)
+                return 2
         (build_dir / "GoldbachCircleToolkit").mkdir(parents=True, exist_ok=True)
         env["LEAN_PATH"] = str(build_dir) + os.pathsep + base_lean_path
 
@@ -216,6 +262,8 @@ def main() -> int:
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             if res.stdout:
                 print(res.stdout, end="")
@@ -240,6 +288,8 @@ def main() -> int:
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             if co_res.returncode != 0:
                 if co_res.stdout:
@@ -261,6 +311,8 @@ def main() -> int:
             env=audit_env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
         found_map: dict[str, tuple[str, str, set[str]]] = {}

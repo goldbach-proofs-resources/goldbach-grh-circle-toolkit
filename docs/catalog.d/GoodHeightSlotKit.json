@@ -1,0 +1,19 @@
+{
+  "id": "GoodHeightSlotKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "任意有限实数障碍集在长度为 1 的闭区间内存在一个点，与每个障碍点的距离至少为 1/(2(1+|S|))，由有限鸽巢直接给出；当 |S| ≥ 1 时同一论证给出更锐的 1/(2|S|)。",
+  "path": "lean/GoldbachCircleToolkit/GoodHeightSlotKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GoodHeightSlot.exists_goodHeight",
+    "GoldbachCircleToolkit.GoodHeightSlot.exists_goodHeight_sharp"
+  ],
+  "references": [
+    "lean/Examples/GoodHeightSlotKitDemo.lean",
+    "docs/attribution.d/GoodHeightSlotKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.GoodHeightSlotKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

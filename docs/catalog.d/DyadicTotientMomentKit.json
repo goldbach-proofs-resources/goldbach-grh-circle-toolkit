@@ -1,0 +1,41 @@
+{
+  "id": "DyadicTotientMomentKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Count powers of two in a residue class modulo an odd integer. For moduli greater than one, odd multiplicative order excludes simultaneous hits for opposite signs. Bound the mean square of m / φ(m) uniformly for m = n ± 2^j, n ≥ 4 and 1 ≤ j ≤ floor(log₂(n)/2).",
+  "path": "lean/GoldbachCircleToolkit/DyadicTotientMomentKit.lean",
+  "import": "GoldbachCircleToolkit.DyadicTotientMomentKit",
+  "imports": [
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicTotientMoment.shift",
+    "GoldbachCircleToolkit.DyadicTotientMoment.period",
+    "GoldbachCircleToolkit.DyadicTotientMoment.period_pos",
+    "GoldbachCircleToolkit.DyadicTotientMoment.period_one",
+    "GoldbachCircleToolkit.DyadicTotientMoment.hits",
+    "GoldbachCircleToolkit.DyadicTotientMoment.same_class",
+    "GoldbachCircleToolkit.DyadicTotientMoment.hit_count",
+    "GoldbachCircleToolkit.DyadicTotientMoment.opposite_hits_false",
+    "GoldbachCircleToolkit.DyadicTotientMoment.combined_count",
+    "GoldbachCircleToolkit.DyadicTotientMoment.shiftCount",
+    "GoldbachCircleToolkit.DyadicTotientMoment.shiftCount_pos",
+    "GoldbachCircleToolkit.DyadicTotientMoment.window",
+    "GoldbachCircleToolkit.DyadicTotientMoment.card_window",
+    "GoldbachCircleToolkit.DyadicTotientMoment.target",
+    "GoldbachCircleToolkit.DyadicTotientMoment.ratio",
+    "GoldbachCircleToolkit.DyadicTotientMoment.target_bounds",
+    "GoldbachCircleToolkit.DyadicTotientMoment.totient_second_moment"
+  ],
+  "references": [
+    "lean/Examples/DyadicTotientMomentKitDemo.lean",
+    "docs/attribution.d/DyadicTotientMomentKit.md"
+  ]
+}

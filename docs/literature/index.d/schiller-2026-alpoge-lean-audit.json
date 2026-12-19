@@ -65,7 +65,7 @@
     "caveats": [
       "2026-11-27 发布的未评审 arXiv 预印本（31 页）。",
       "本文独立构建与依赖审计的对象为 2026-11-20 原始 175,187 文件 Alpöge 归档；日常 Lean 4 工程与多内核核验应以 2026-11-25 精简版 sernau-alpoge-2026-grh-lean 为准。",
-      "中间谓词退化为 True 不影响「无未证前提的闭定理 RiemannHypothesis」之真值，但该结论绝不可滥用于含虚假/垃圾值前提的条件命题（如 docs/JUNK_VALUES.md 中的 V1/V2/J1D/J3 缺陷），后者会直接导致空真结案。"
+      "中间谓词退化为 True 不影响「无未证前提的闭定理 RiemannHypothesis」之真值，但该结论绝不可滥用于含虚假/垃圾值前提的条件命题（如 docs/guides/JUNK_VALUES.md 中的 V1/V2/J1D/J3 缺陷），后者会直接导致空真结案。"
     ],
     "checklist": {
       "quantifiers_uniformity": "PASS",

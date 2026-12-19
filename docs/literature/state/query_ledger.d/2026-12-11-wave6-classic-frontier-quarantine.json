@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-11-wave6-classic-frontier-quarantine",
+  "executed_at_utc": "2026-12-11T08:50:00Z",
+  "queries": [
+    {
+      "source": "zbmath",
+      "query": "wave6-classics-and-titchmarsh:Zbl:47.0162.02,53.0155.01,0063.03584,0031.10403,0032.26102,0050.03001,0572.10029,0601.10026,0792.11039;DOI:10.4064/aa-42-2-197-218",
+      "date_from": "1920-01-01",
+      "date_to": "1992-12-31",
+      "exhausted": true,
+      "raw_hits": 10,
+      "promoted_ids": [
+        "brun-1920-crible-goldbach",
+        "kloosterman-1926-quaternary-quadratic",
+        "linnik-1944-least-prime-ap",
+        "renyi-1948-goldbach-one-plus-c",
+        "weil-1948-exponential-sums",
+        "linnik-1953-primes-powers-of-two",
+        "fouvry-iwaniec-1983-primes-ap",
+        "friedlander-iwaniec-1985-incomplete-kloosterman",
+        "titchmarsh-1986-riemann-zeta-monograph",
+        "goldston-1992-hl-goldbach"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "query": "wave6-abs:math/0508185,2006.08250,2106.00778,2309.08522,2312.05628,2610.29470,2611.09386,2611.38910,2612.02559,2611.09007",
+      "date_from": "2005-01-01",
+      "date_to": "2026-12-11",
+      "exhausted": true,
+      "raw_hits": 10,
+      "promoted_ids": [
+        "goldston-pintz-yildirim-2009-primes-tuples",
+        "salmensuu-2022-goldbach-ap",
+        "lichtman-2023-primes-ap-goldbach",
+        "maynard-2025-primes-large-moduli-iii",
+        "lee-nosal-2026-explicit-pnt-rh",
+        "perelli-pintz-2026-goldbach-squares",
+        "althoefer-chen-perelli-pintz-2026-goldbach-polynomials",
+        "luo-song-2026-linnik-goldbach-18-powers",
+        "li-shen-2026-finite-1-plus-2-goldbach"
+      ],
+      "rejected_ids": [
+        "qazaqzeh-rawashdeh-2026-goldbach-withdrawn"
+      ]
+    },
+    {
+      "source": "github",
+      "query": "wave6-repos:smmercuri/zeta,TauCetiProject/TauCeti",
+      "date_from": "2025-01-01",
+      "date_to": "2026-12-11",
+      "exhausted": true,
+      "raw_hits": 2,
+      "promoted_ids": [
+        "smmercuri-2026-zeta-lean",
+        "tauceti-2026-lean-math-library"
+      ]
+    }
+  ]
+}

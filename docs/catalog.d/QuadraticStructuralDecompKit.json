@@ -1,0 +1,16 @@
+{
+  "id": "QuadraticStructuralDecompKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "重整除纤维、共振、二次异常集",
+  "path": "lean/GoldbachCircleToolkit/QuadraticStructuralDecompKit.lean",
+  "symbols": [
+    "heavy_divisor_fiber_peeling",
+    "shiftedAP_quadSum_inj_of_res_denom"
+  ],
+  "import": "GoldbachCircleToolkit.QuadraticStructuralDecompKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.PolynomialMomentBarrierKit"
+  ]
+}

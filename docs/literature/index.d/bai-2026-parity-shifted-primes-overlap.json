@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "bai-2026-parity-shifted-primes-overlap",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Parity of shifted primes at roughness exp(sqrt(log H)/(log log H)^3) via same-scale overlap pruning",
+  "title_alt": [
+    "基于同尺度交叠剪枝的粗糙移位素数奇偶均分（白梦阮研究稿 D）"
+  ],
+  "authors": [
+    "Mengruan Bai (白梦阮)"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "Independent Research Archive (bmryggdrasil/goldbach-research; contact: zhuyf58@mail2.sysu.edu.cn)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "parity-barrier",
+      "sieve-theory",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "bilinear-type-ii",
+      "weighted-dilation-graph",
+      "bombieri-vinogradov",
+      "kloosterman-dispersion"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B06-marked-unmarked-cancellation",
+      "C01-cofactor-prime-shifted-and-goldbach",
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "RamareParityIdentityKit",
+      "KloostermanDilationCorrelationKit",
+      "ParityDilationObstructionKit",
+      "ReflectedParityLiterature"
+    ]
+  },
+  "one_line_takeaway": "在 Dirichlet 无零半平面 Re s > 1/2 假设下，将 Hughes (arXiv:2612.15815) 算子矩框架通过纸笔解析推导拓展至移动哥猜反射 H-p 与增长稀疏层 K ~ log L / log log L，给出粗糙度 V = exp(sqrt(L)/ell^3) 处合数补数的逐点奇偶均分与加权奇数部下界，但全部补数均为合数、无正比例覆盖且二元哥猜仍开放。",
+  "key_results": [
+    "Theorem 1 (Paper D, 31 pp.): Assuming Input D (Dirichlet zero-free half-plane Re s > 1/2), for every large even H, V = exp(sqrt(L)/(log L)^3), K_0 = ceil(ell/(ell_2 + ell_3/2 - 20)), K_0 <= K <= 2*K_0, and admissible moduli 1 <= q_0 <= exp(Delta_K + 4K), proves asymptotic parity equidistribution lambda(H-p) = +/- 1 in both exact layer N_V(H-p) = K and tail N_V >= K, with unweighted and D_V-marked main terms matching (1/4) e^(-gamma) (log 2)^(K-1)/(K-1)! * M_H / N_H(q_0).",
+    "Corollary 2 (Weighted odd-part lower bound): Under Input D, uniformly for admissible b_0 mod q_0 (q_0 <= e^(4 K_0)) and both signs epsilon in {+1, -1}, sum_{lambda(H-p)=epsilon} theta(p) R_V(H-p) D_V(H-p) >= (M_H / (L * N_H(q_0))) * exp((3/2 * ell_3 - 20) * ell / ell_2).",
+    "Section 14 (Quantitative scope & barrier): Shows full-list-product grouping reduces the exponent threshold from alpha = 9/2 to alpha = 4, and proves in §14.2 that within this return-bound/trace framework fixed K cannot satisfy Eq. (14.2), keeping fixed-layer positive-fraction parity and binary Goldbach open."
+  ],
+  "digest_path": "docs/literature/digests/bai-2026-parity-shifted-primes-overlap.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + paper-D.pdf 31 pp. full text + scope.tex + VERIFICATION.md + verify_batch_11b.py §7)",
+    "summary": "已通读 Paper D 全文 31 页并在 verify_batch_11b.py §7 独立核验了粗糙度 w = sqrt(L)/ell^3 生长尺度、K_0 与 Corollary 2 指数 (3/2)ell_3 - 20 的极高渐近交叉点、Stirling 主项、§14.1 阈值 alpha=4 vs 9/2 及 §13.4 枚举常数 36 < 50；关键审计结论：(1) 所选稀疏层每个补数均含 K >= K_0 个标记素因子（全为合数），占总权比例趋于零，二元哥猜完全开放；(2) 与 Hughes 2612.15815 的固定移位 Lean 验证不同，Paper D 的移动反射格、增长 K、同尺度交叠剪枝与全路径传递全为未评审纸笔解析推导（无 Lean 形式化，且文末提及的 verify_D.py 未随公开仓库归档）；(3) 偏移常数 rho = 20 使正指数跨越门槛位于超天文级高度（w=1 在 L~2.3e7 才跨过，K_0>0 需 ell_2 > 18.5，(3/2)ell_3 > 20 需 ell_2 > 6.17e5）。",
+    "caveats": [
+      "二元哥德巴赫猜想与全样本正比例奇偶均分均完全开放：所处理稀疏层 N_V(H-p) >= K_0 中每个补数均至少含 K_0 个在 (V, V^2] 中的素因子（严格为合数，而真素数补数满足 D_V = 0），且该层在全标记样本中的占比趋于 0；§14.2 亦诚实指出当前矩与追踪框架无法处理固定 K。",
+      "移动反射与同尺度剪枝全为未同行评审纸笔推导：虽然概念上承接 Hughes (arXiv:2612.15815v1) §§4-8，但将固定移位、固定带数推广至移动反射格 Lambda_kappa（余体积 H）、增长 K ~ ell/ell_2、同尺度一步/两步交叠剪枝（§§8-9）及整条路径的度泄漏传递（§§12-13）具有极高技术复杂度，尚无 Lean 形式化亦未经独立同行逐行审阅；且 p. 31 提及的有限检查脚本 verify_D.py 未打包进公开仓库。",
+      "条件依赖 Dirichlet GRH（Input D）：在 Lemma 4（大模数 <= H^B 的扭转 mu/lambda 平方根相消）与 Lemma 6（比较弧消除）中实质使用了所有 Dirichlet L-函数在 Re s > 1/2 无零点（引用 Sutherland 公开记录第 3 项，本文未自证或重放该外部 Lean 工程）。",
+      "极端超天文渐近门槛（非有效）：由 verify_batch_11b.py §7 实测，甚至 w = sqrt(L)/ell^3 > 1 都需 L > 2.3e7，而令 K_0 > 0 需 log log log H > 18.5，令 Corollary 2 指数 (3/2)ell_3 - 20 > 0 需 log log log H > 6.17e5（作者在 p. 3 亦诚实申明 rho=20 仅系指数偏移、不提供有效数值起点）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/papers/english/paper-D.pdf",
+        "notes": "公开归档英文稿 Paper D（31 pp.，2026-12-13）。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/VERIFICATION.md",
+        "notes": "作者公开的核验范围与外部依赖边界总表。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/scope.tex",
+        "notes": "量词、外部输入与三份英文稿对比附录源码。"
+      }
+    ],
+    "copyright_note": "作者公开归档于 bmryggdrasil/goldbach-research 的独立研究草稿（联系邮箱：zhuyf58@mail2.sysu.edu.cn）；本仓不镜像原 PDF，仅收录独立纸笔核查摘要、明确边界声明与公开指针。"
+  },
+  "lifecycle": {
+    "latest_version": "draft-D-2026-12-13",
+    "versions": [
+      {
+        "version": "draft-D-2026-12-13",
+        "date": "2026-12-13",
+        "note": "Publicly archived English manuscript Paper D (31 pp.; full text audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

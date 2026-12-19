@@ -1,0 +1,15 @@
+{
+  "id": "verify",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "复验本仓纯 Mathlib 模块和示例",
+  "path": "verify.py",
+  "argv": [
+    "python",
+    "verify.py",
+    "--project",
+    "UPSTREAM/lean"
+  ],
+  "requires": "已构建 Lean 4.36.0 + Mathlib 项目",
+  "output": "编译、公理审计结果与退出码"
+}

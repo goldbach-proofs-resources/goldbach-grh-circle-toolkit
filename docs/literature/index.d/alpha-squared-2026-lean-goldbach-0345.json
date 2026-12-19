@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "alpha-squared-2026-lean-goldbach-0345",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "Lean-Goldbach: A Lean 4 proof of the 0.345 bound on the binary Goldbach exceptional set",
+  "title_alt": [
+    "Lean-Goldbach：二元哥德巴赫例外集 69/200 (= 0.345) 上界的 Lean 4 形式化（核心条件于 Dirichlet GRH，另经 grh-lean 实例化）"
+  ],
+  "authors": [
+    "Alpha Squared Labs"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (alpha-squared-labs/Lean-Goldbach, Apache-2.0, Lean v4.35.0)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "alpha-squared-labs/Lean-Goldbach"
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh",
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "farey-sobolev",
+      "explicit-formula-zeros",
+      "bilinear-type-ii",
+      "weighted-sieve",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "FareySobolevKit",
+      "BuchstabLevelKit",
+      "BinaryBridgeAndRecentGoldbachKit",
+      "RecentGoldbachSieveMomentsKit"
+    ]
+  },
+  "one_line_takeaway": "1,026 个 Lean 4.35.0 文件（Apache-2.0）：在 Dirichlet GRH 下形式化二元哥猜例外集界 E(X) <= E_{49/100}(X) <<_eps X^(69/200 + eps)（0.345，打破经典 GRH 1/2 界）及简版 2/5 证明；注意无条件封装依赖未同行评审的 lsernau/grh-lean，且论文正文未公开。",
+  "key_results": [
+    "Under explicit Dirichlet GRH hypothesis DirichletLZerosOnLine, formalizes lowRepresentationCount_bound_69_200 and exceptionCount_bound_69_200 (LeanGoldbach/CubeRootExceptionalSet.lean): E(X) <= E_{49/100}(X) <<_eps X^(69/200 + eps) (69/200 = 0.345 = 1/2 - 31/200), improving Hardy-Littlewood (1924) / Goldston (1992)'s GRH benchmark X^(1/2) via smoothed explicit formula on Farey arcs, lattice-packing rank counts, and Buchstab signed comparison.",
+    "Also provides a simpler standalone entry point TwoFifths (LeanGoldbach/TwoFifths.lean) proving E(X) <= E_{4/25}(X) <<_eps X^(2/5 + eps) (2/5 = 0.400 = 1/2 - 1/10) using the same shared counting reduction with vanishing central terms.",
+    "LeanGoldbach/FromGRH.lean and TwoFifthsFromGRH.lean instantiate the conditional theorems with LFunction_eq_zero_re from pinned lsernau/grh-lean@72fead102f66 to yield standard-three-axiom Lean declarations, while preserving the standalone conditional target LeanGoldbach as the default Lake build."
+  ],
+  "digest_path": "docs/literature/digests/alpha-squared-2026-lean-goldbach-0345.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + GitHub API commit a6bda044bbd8 inspection of README/lakefile/FromGRH/CubeRootExceptionalSet/TwoFifthsFromGRH + Python verification of exponent ladder and E_{49/100}(10000))",
+    "summary": "极具突破性的 Lean 4 二元哥猜例外集形式化（1,026 文件，Apache-2.0），在 Dirichlet GRH 下将经典 1/2 界推进至 69/200 = 0.345（且同时给出 49% 主项低表法界）；经 GitHub API 核查关键源码并独立用 Python 校验了指数阶梯与 E_{49/100}(10000)，必须明确四大警示：无条件声明依赖未同行评审的 lsernau/grh-lean、AI 撰写正文私有未公开发布、工具链为 v4.35.0 且单文件峰值内存达 18.57 GB，且本次离线核查未在本地编译全部 1,026 个文件。",
+    "caveats": [
+      "无条件封装的信任边界（核心数学应按「条件于 Dirichlet GRH」引用）：LeanGoldbach/FromGRH.lean 仅因导入了锁定提交 lsernau/grh-lean@72fead102f66 的 LFunction_eq_zero_re（对应本库 sernau-alpoge-2026-grh-lean，尚无同行评审论文）才得到形式上的无条件定理；严谨数学引用与下游研究应优先将可独立核审的默认目标 LeanGoldbach 视为条件于 Dirichlet GRH 的 69/200 证明，除非同步审定 grh-lean。",
+      "自然语言证明未公开发布且未经同行评审：README 明确说明 AI 撰写的散文证明难以阅读、目前保持私有（仅可邮件索取），且 0.343 纸面结果亦未公开预印本，故仓库外无法对照论文逐节审读。",
+      "工程构建门槛与版本差异：仓库锁定 leanprover/lean4:v4.35.0（Mathlib 56a005855ea1，本仓为 v4.36.0），包含 1,026 个 .lean 文件（含 4 个改编自 TauCetiProject/TauCeti 的文件），作者自报单线程逐文件检查的单文件峰值常驻内存高达 18.57 GB（18,571,198,464 bytes），且仍不触及单点二元哥猜（B09）。",
+      "核查范围限制：本次仅通过 GitHub API 核实了锁定提交 a6bda044bbd8c179aca1031c19e93a379beed934、Apache-2.0 许可、lean-toolchain、lakefile.toml、README.md、FromGRH.lean、CubeRootExceptionalSet.lean 与 TwoFifthsFromGRH.lean，并用 Python 校验了有理指数算术与 E_{49/100}(10000)，未在本地克隆编译全部 1,026 个 .lean 文件。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/alpha-squared-labs/Lean-Goldbach",
+        "pinned_commit": "a6bda044bbd8c179aca1031c19e93a379beed934",
+        "notes": "Apache-2.0，Lean v4.35.0，1,026 个 .lean 文件，0 个 .py 文件；默认构建目标 LeanGoldbach 为 Dirichlet GRH 条件定理，+LeanGoldbach.FromGRH 额外拉取 lsernau/grh-lean@72fead102f66。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（含 4 个保留原版权声明的 TauCeti 改编文件），与本仓 Apache-2.0 / MIT 边界兼容；本仓严格不镜像任何第三方 .lean 源码，仅保留独立审校摘要与元数据指针。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:a6bda044bbd8c179aca1031c19e93a379beed934",
+    "versions": [
+      {
+        "version": "commit:a6bda044bbd8c179aca1031c19e93a379beed934",
+        "date": "2026-12-02",
+        "note": "build: add S3-backed Lean cache support (1,026 .lean files, Lean v4.35.0)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ShortDivisorEnergyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "对 D < q，把 d 从 1 到 D 时 ad/q 到最近整数的距离倒数求和，再对模 q 可逆余类 a 求平方和，得到上界 D(2q H_{q-1})²。",
+  "path": "lean/GoldbachCircleToolkit/ShortDivisorEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.reciprocalMass",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.residueWeight",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.residueWeight_nonneg",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.full_residue_bound",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.row_bound",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.column_bound",
+    "GoldbachCircleToolkit.ShortDivisorEnergyKit.short_divisor_energy"
+  ],
+  "references": [
+    "docs/attribution.d/ShortDivisorEnergyKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ShortDivisorEnergyKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

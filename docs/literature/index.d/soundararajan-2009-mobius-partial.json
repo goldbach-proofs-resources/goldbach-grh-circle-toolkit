@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "soundararajan-2009-mobius-partial",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Partial sums of the Möbius function",
+  "title_alt": [
+    "桑达拉拉扬（2009）莫比乌斯函数部分和（RH 下 Mertens 函数突破 (log x)^(1/2) 指数的奠基论文）"
+  ],
+  "authors": [
+    "Kannan Soundararajan"
+  ],
+  "year": 2009,
+  "language": "en",
+  "venue": "Journal für die reine und angewandte Mathematik (Crelle's Journal) 631 (2009), 141-152",
+  "identifiers": {
+    "doi": "10.1515/crelle.2009.044",
+    "arxiv_base": "0705.0723",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2963693942",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "SmoothMoebiusKit",
+      "SquarefreeMobiusSieveKit",
+      "ZetaZeroDensityKit"
+    ]
+  },
+  "one_line_takeaway": "RH 下 Mertens 函数 M(x) 估计的历史性突破：借零点密集区间频率法首次把外层指数由 Maier-Montgomery 的 (log x)^{39/61} 压至最优阶 (log x)^{1/2}，证得 M(x) <<_eps x^{1/2} exp((log x)^{1/2} (log log x)^{14+eps})。",
+  "key_results": [
+    "Assuming the Riemann Hypothesis (RH), proves M(x) = sum_{n <= x} mu(n) <<_eps x^{1/2} exp((log x)^{1/2} (log log x)^{14 + eps}) for every eps > 0, breaking the longstanding (log x)^{39/61} exponent of Maier-Montgomery (2009) down to (log x)^{1/2}.",
+    "Introduces the zero-clustering frequency method under RH: bounds the measure of heights t where short intervals contain unusually many zeta zero ordinates, thereby controlling large values of |1/zeta(sigma + it)| in Perron's formula.",
+    "Forms the direct foundation for Balazard-de Roton (2008, arXiv:0810.3587), who sharpen the inner (log log x) exponent from 14 to 5/2 + eps, and for Ye (2014, arXiv:1406.7326) extending the bound to arithmetic progressions under GRH."
+  ],
+  "digest_path": "docs/literature/digests/soundararajan-2009-mobius-partial.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.1515/crelle.2009.044 + arXiv 0705.0723v2 + OpenAlex W2963693942 + Balazard-de Roton 2008 cross-check + verify_batch_9a.py M(x) up to 50,000 & crossover checks)",
+    "summary": "RH 下莫比乌斯部分和 M(x) 估计的里程碑论文，方法论（零点密集区间频率法）清澈有力且被后续 Balazard-de Roton (2008) 与 Ye (2014) 直接吸收精炼；注意事项为强依赖 RH、常数非显式、内层对数幂次 14 已被 Balazard-de Roton 立刻改进至 5/2 + eps，且 (log log x)^{14} 导致其相对 Maier-Montgomery (39/61) 的数值反超推迟至天文尺度 log log x ~ 650.9。",
+    "caveats": [
+      "强依赖 RH 且常数非显式：全文严格假设黎曼猜想（RH），O_eps 隐含常数非有效（constants_effective: false）。",
+      "内层对数幂次已被直接精炼：Balazard & de Roton (2008, balazard-de-roton-2008-mobius-notes) 沿用本文核心框架把 (log log x)^{14+eps} 锐化为 (log log x)^{5/2+eps}，两者相差 (log log x)^{23/2}；近期 2026 负矩路线更进一步推进至 (log x)^{1/2} / log log x 级。",
+      "数值交叉尺度的反直觉现象：经 Python 独立计算，由于 (log log x)^{14} 增长剧烈，Soundararajan 的包络指数 (log x)^{1/2}(log log x)^{14} 直到 u = log log x ~ 650.9（即 log x ~ e^{650.9}）才数值上低于 Maier-Montgomery 的 (log x)^{39/61}，而 Balazard-de Roton 将该交叉点大幅拉低至 log log x ~ 78.2。",
+      "小尺度 M(x)/sqrt(x) 口径边界：在 x = 1 处 |M(1)|/sqrt(1) = 1.0，x = 5 处为 2/sqrt(5) ~ 0.8944；在中等区间 [200, 50000] 上最大值为 0.56569（于 x = 200 取到），严格低于 0.6。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/abs/0705.0723",
+        "notes": "arXiv:0705.0723v2（2008-02-13，11 页，AIM preprint 2007-23）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1515/crelle.2009.044",
+        "notes": "Journal für die reine und angewandte Mathematik (Crelle's Journal) 631 (2009), 141-152 官方 DOI（OpenAlex W2963693942）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本与 De Gruyter Crelle's Journal 正式出版文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查单与官方指针，不镜像原文 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2009-published",
+    "versions": [
+      {
+        "version": "arXiv:0705.0723v1",
+        "date": "2007-05-05",
+        "note": "Initial arXiv preprint posting (AIM preprint 2007-23)"
+      },
+      {
+        "version": "arXiv:0705.0723v2",
+        "date": "2008-02-13",
+        "note": "Expository revision (11 pages)"
+      },
+      {
+        "version": "2009-published",
+        "date": "2009",
+        "note": "J. Reine Angew. Math. 631 (2009), 141-152"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

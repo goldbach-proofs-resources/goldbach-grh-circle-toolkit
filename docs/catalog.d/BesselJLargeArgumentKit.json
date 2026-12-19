@@ -7,7 +7,7 @@
   "symbols": ["norm_besselJ_imaginary_order_le_div_sqrt"],
   "references": [
     "docs/attribution.d/BesselJLargeArgumentKit.md",
-    "docs/BESSEL_KUZNETSOV_DI.md"
+    "docs/research/BESSEL_KUZNETSOV_DI.md"
   ],
   "import": "GoldbachCircleToolkit.BesselJLargeArgumentKit",
   "imports": [

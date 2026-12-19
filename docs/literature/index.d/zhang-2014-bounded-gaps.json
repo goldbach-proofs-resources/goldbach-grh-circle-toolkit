@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "zhang-2014-bounded-gaps",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Bounded gaps between primes",
+  "title_alt": [
+    "素数间的有界间隔（张益唐 7×10^7 突破与光滑模超 1/2 分布定理）"
+  ],
+  "authors": [
+    "Yitang Zhang"
+  ],
+  "year": 2014,
+  "language": "en",
+  "venue": "Annals of Mathematics (2) 179(3) (2014), 1121–1174",
+  "identifiers": {
+    "doi": "10.4007/annals.2014.179.3.7",
+    "arxiv_base": null,
+    "zbl": "1290.11128",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "kloosterman-dispersion",
+      "bilinear-type-ii",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B03-gpy-symmetric-truncation",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit",
+      "FiniteSelbergKernelKit",
+      "SelbergSieveWheelKit",
+      "DWellFactorizationKit"
+    ]
+  },
+  "one_line_takeaway": "21 世纪解析数论历史性突破：首次无条件证明 liminf (p_{n+1} - p_n) < 7*10^7！融合 GPY 筛与全新光滑模（P^+(d) <= x^{1/1168}）超 1/2 分布定理（theta = 293/584 > 1/2，结合 Type I/II/III 色散与 Deligne 界）；间隔常数已由 Maynard/Polymath8b 压至 246，但光滑模色散仍是当代前沿主力。",
+  "key_results": [
+    "Theorem 1 (unconditional landmark): liminf_{n -> inf} (p_{n+1} - p_n) < 7 * 10^7, proving for the first time in history that there are infinitely many pairs of primes separated by a bounded gap.",
+    "Theorem 2 (Bombieri-Vinogradov beyond 1/2 for smooth moduli): Establishes equidistribution of primes in fixed coprime residue classes on average over smooth moduli d <= x^{1/2 + 2*varpi} = x^{293/584} with P^+(d) <= x^{varpi} (varpi = 1/1168), via Type I/II/III exponential-sum dispersion and Deligne's Weil-conjecture bounds.",
+    "Applies the smooth-moduli GPY sieve on an admissible k_0-tuple (k_0 = 3.5 * 10^6 primes above k_0, fitting below 7 * 10^7 since pi(7*10^7) - pi(3.5*10^6) > 3.5*10^6); quantitatively superseded on the gap constant by Polymath8a (4680), Maynard (2015, 600), and Polymath8b (246), while Zhang's smooth-moduli dispersion engine remains actively developed (e.g., Pascadi 2025, Maynard 2025)."
+  ],
+  "digest_path": "docs/literature/digests/zhang-2014-bounded-gaps.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.4007/annals.2014.179.3.7 / Zbl 1290.11128 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "历史性里程碑论文，光滑模分布水平 293/584 > 1/2、素数移位可容许元组机制及 7*10^7 间隔见证全部经独立脚本校验；注意事项在于间隔常数已由 Maynard (2015) / Polymath8b 降至 246、无穷多素数对起点非有效，且面向二元哥猜同时受阻于 B03（单点非负性失效）与 B13（固定剩余类依赖）。",
+    "caveats": [
+      "间隔常数的定量超越（superseded_by maynard-2015-small-gaps-primes）：7*10^7 随后由 Polymath8a（优化光滑模指数，降至 4680）、Maynard (2015，多维 Selberg 筛无须超越 theta=1/2，降至 600) 及 Polymath8b（246）大幅压低；但本文的光滑模 Type I/II/III 色散引擎本身并未过时，至今仍是超越 1/2 分布水平的核心活跃技术。",
+      "面向二元哥猜的双重壁垒（B03 与 B13）：(1) GPY/Motohashi-Pintz 筛法仅对滑动区间内存在至少 2 个素数有效，移至固定单点偶数 N 时丧失外层平方非负性（B03-gpy-symmetric-truncation）；(2) Theorem 2 的光滑模超 1/2 分布严格要求固定非零剩余类，在二元哥猜大移位 a = N 下退化失效（B13-kloosterman-fractions-and-level-gt-half）。",
+      "起点非有效性与深刻外部输入：间隔上界 7*10^7 显式，但小模项调用 Siegel-Walfisz 导致起始位置非有效（constants_effective: false）；且 Type III 指数和关键依赖 Deligne 关于有限域上代数簇 Weil 猜想的深刻界（Polymath8a 随后也探索了初等替代与优化）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4007/annals.2014.179.3.7",
+        "notes": "Annals of Mathematics 官方开放获取 DOI（Vol. 179, Issue 3, 2014, pp. 1121–1174）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/1290.11128",
+        "notes": "zbMATH 权威书目索引（Zbl 1290.11128）。"
+      }
+    ],
+    "copyright_note": "Annals of Mathematics 官方开放存取期刊论文；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "2014-published",
+    "versions": [
+      {
+        "version": "2014-published",
+        "date": "2014",
+        "note": "Annals of Mathematics (2) 179(3) (2014), 1121-1174 (received April 2013, published May 2014)"
+      }
+    ],
+    "superseded_by": [
+      "maynard-2015-small-gaps-primes"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -27,7 +27,10 @@ if str(ROOT) not in sys.path:
 from scripts import lean_project  # noqa: E402
 
 CHECK_OUTPUT = "scripts.lean_project.subprocess.check_output"
-LEAN_PATH_QUERY = "import os; print(os.environ.get('LEAN_PATH', ''))"
+LEAN_PATH_QUERY = (
+    "import os, sys; sys.stdout.reconfigure(encoding='utf-8', errors='strict'); "
+    "print(os.environ.get('LEAN_PATH', ''))"
+)
 TOOLCHAIN = "leanprover/lean4:v4.19.0"
 
 
@@ -187,7 +190,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
         self.assertFalse(cache.exists())
 
@@ -207,7 +210,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
         self.assertTrue(cache.parent.is_dir())
         self.assertEqual(cache.read_text(encoding="utf-8"), "/written/cache")
@@ -228,7 +231,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
         self.assertEqual(cache.read_text(encoding="utf-8"), "/stale/value\n")
 
@@ -248,7 +251,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
         self.assertEqual(cache.read_text(encoding="utf-8"), "/fresh/value")
 
@@ -263,7 +266,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
 
     def test_none_cache_with_write_cache_still_queries_lake(self):
@@ -279,7 +282,7 @@ class LakeLeanPathTest(LeanProjectTestCase):
             env=self.env,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="strict",
         )
 
 

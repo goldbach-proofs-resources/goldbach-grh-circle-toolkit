@@ -1,0 +1,7 @@
+{
+  "id": "TWISTED_PRIME_SUMS",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "扭曲素数和声明、调用范例和适用条件",
+  "path": "docs/TWISTED_PRIME_SUMS.md"
+}

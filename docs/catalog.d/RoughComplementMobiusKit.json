@@ -1,0 +1,28 @@
+{
+  "id": "RoughComplementMobiusKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Collapse Moebius-type window sums on rough complements, and turn a sub-critical window bound into the absence of prime pairs in the window.",
+  "path": "lean/GoldbachCircleToolkit/RoughComplementMobiusKit.lean",
+  "import": "GoldbachCircleToolkit.RoughComplementMobiusKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RoughComplementMobius.rough_of_prime",
+    "GoldbachCircleToolkit.RoughComplementMobius.rough_of_semiprime",
+    "GoldbachCircleToolkit.RoughComplementMobius.not_mem_support_of_rough",
+    "GoldbachCircleToolkit.RoughComplementMobius.divisor_sum_eq_one",
+    "GoldbachCircleToolkit.RoughComplementMobius.inner_sum_eq_one_of_prime",
+    "GoldbachCircleToolkit.RoughComplementMobius.inner_sum_eq_one_of_semiprime",
+    "GoldbachCircleToolkit.RoughComplementMobius.card_add_card_le_sieveSum",
+    "GoldbachCircleToolkit.RoughComplementMobius.no_pair_of_sieveSum_lt",
+    "GoldbachCircleToolkit.RoughComplementMobius.window_free_of_sieveSum_lt",
+    "GoldbachCircleToolkit.RoughComplementMobius.admissible_single_one",
+    "GoldbachCircleToolkit.RoughComplementMobius.sieveSum_single_one"
+  ],
+  "references": [
+    "lean/Examples/RoughComplementMobiusKitDemo.lean",
+    "docs/attribution.d/RoughComplementMobiusKit.md"
+  ]
+}

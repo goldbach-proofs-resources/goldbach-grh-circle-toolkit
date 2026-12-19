@@ -1,0 +1,7 @@
+{
+  "id": "COMMUNITY_TOOLS_CATALOG",
+  "kind": "document",
+  "stage": "discover",
+  "summary": "上游与社区工具快照和本仓映射",
+  "path": "docs/tooling/COMMUNITY_TOOLS_CATALOG.md"
+}

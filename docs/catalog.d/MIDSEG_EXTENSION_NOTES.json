@@ -1,0 +1,7 @@
+{
+  "id": "MIDSEG_EXTENSION_NOTES",
+  "kind": "document",
+  "stage": "explicit-bounds",
+  "summary": "Chebyshev 中段延拓笔记",
+  "path": "docs/research/MIDSEG_EXTENSION_NOTES.md"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "InverseCyclicWindowVarianceKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Exact cyclic-window variance identities for subsets of Finset.range n: the shifted residue identity (a+n-y) % n + y = a or a+n, the single-window count cyc_one (a window of length H hits exactly H positions), the two-window overlap cyc_pair (H - min (Nat.dist a b) (n - Nat.dist a b) positions when 2*H ≤ n), and the main theorem inverseCyclicWindowVariance: for r window families with densities μ i = H * card (A i) / n and exact variances V i, ∑ y ∈ range n, (B i y - μ i)^2 = V i and the weighted Cauchy–Schwarz aggregation ∑ y ∈ range n, (∑ i, |B i y - M i|)^2 ≤ (∑ i, w i) * ∑ i, (V i + n * (μ i - M i)^2) / w i for positive weights w. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/InverseCyclicWindowVarianceKit.lean",
+  "import": "GoldbachCircleToolkit.InverseCyclicWindowVarianceKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.InverseCyclicWindow.cyc_res",
+    "GoldbachCircleToolkit.InverseCyclicWindow.cyc_one",
+    "GoldbachCircleToolkit.InverseCyclicWindow.cyc_pair",
+    "GoldbachCircleToolkit.InverseCyclicWindow.inverseCyclicWindowVariance"
+  ],
+  "references": [
+    "lean/Examples/InverseCyclicWindowVarianceKitDemo.lean",
+    "docs/attribution.d/InverseCyclicWindowVarianceKit.md"
+  ]
+}

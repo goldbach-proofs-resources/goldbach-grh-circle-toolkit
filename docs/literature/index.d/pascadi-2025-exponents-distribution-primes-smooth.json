@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "pascadi-2025-exponents-distribution-primes-smooth",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "On the exponents of distribution of primes and smooth numbers",
+  "title_alt": [
+    "素数与光滑数在等差数列中的分布指数"
+  ],
+  "authors": [
+    "Alexandru Pascadi"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "arXiv:2505.00653v2 (2025-05-01, rev. 2025-06-29, 42 pages)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2505.00653",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "exponential-sums-dispersion",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "kloosterman-dispersion",
+      "large-sieve",
+      "bilinear-type-ii",
+      "linear-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "DIHybridLargeSieveKit",
+      "ROMANOFF_SIEVE_GL2_BARRIERS",
+      "SelbergSieveKit"
+    ]
+  },
+  "one_line_takeaway": "无需 Selberg 特征值猜想，将三因子可分解权素数与光滑数在等差数列中的分布指数无条件推进至 x^(5/8 - o(1))，并导出改进的孪生素数与连续光滑数上界（对应 λ = 2/(5/8) = 3.2）。",
+  "key_results": [
+    "Unconditionally proves that primes with triply-well-factorable weights and smooth numbers are equidistributed in arithmetic progressions to moduli up to x^(5/8 - o(1)), completely removing the dependency on Selberg's eigenvalue conjecture from earlier works of Lichtman and Pascadi.",
+    "Also yields improved exponents of distribution for well-factorable linear sieve weights by combining Pascadi's large sieve inequalities for exceptional Maass forms (additively-structured sequences) with Watt's result (multiplicatively-structured sequences).",
+    "Applies the θ = 5/8 distribution level to obtain refined unconditional upper bounds for counts of twin primes (corresponding to sieve constant λ = 2/θ = 3.2) and consecutive smooth numbers up to x."
+  ],
+  "digest_path": "docs/literature/digests/pascadi-2025-exponents-distribution-primes-smooth.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-09",
+    "auditor": "ClaydenPyridine-antigravity (arXiv:2505.00653v2 Atom API metadata + abstract audit + exact arithmetic check)",
+    "summary": "核验了 arXiv:2505.00653v2 官方元数据、版本分裂记录（由 2404.04239v1 拆分）及 θ = 5/8 对应的筛法常数换算 λ = 2/(5/8) = 3.2；属未评审 42 页预印本，依赖自守谱大筛与 Watt 结果，常数非有效且仅核对摘要未逐页审读全文。",
+    "caveats": [
+      "42 页未同行评审预印本（arXiv:2505.00653v2，2025-06-29 修订），本次核查基于官方 arXiv 元数据、摘要与仓库已有引用交叉核对，未逐行复核全文自守谱大筛推导。",
+      "分布指数 θ = 5/8 仅对三因子可分解权（triply-well-factorable weights）与光滑数成立，不直接适用于任意一般系数或单个固定模数。",
+      "所有渐近误差项依赖 Siegel–Walfisz 类非有效常数（constants_effective: false），且 θ = 5/8 对应的 λ = 3.2 仍未突破 Romanoff 局部加权 Cauchy–Schwarz 的 λ < 2.6534 天花板（见 ROMANOFF_2ADIC_CORE_GRH_BARRIERS.md）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2505.00653.pdf",
+        "notes": "arXiv 官方 PDF（v2，2025-06-29，42 页）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2505.00653",
+        "notes": "arXiv 原生 LaTeX 源码。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓不镜像原文 PDF/TeX，仅保存官方书目索引与独立纸笔核查摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2505.00653v2",
+    "versions": [
+      {
+        "version": "arXiv:2505.00653v1",
+        "date": "2025-05-01",
+        "note": "Split from arXiv:2404.04239v1 with new applications"
+      },
+      {
+        "version": "arXiv:2505.00653v2",
+        "date": "2025-06-29",
+        "note": "42 pages, corrected typos"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-09",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-09"
+  }
+}

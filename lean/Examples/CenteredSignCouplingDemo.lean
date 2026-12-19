@@ -59,3 +59,45 @@ theorem centeredSignCouplingDemo :
       (isCoupling_product s demoWeight hzero)).trans (sum_coupled_diff_eq_filter_ne s demoResponse γ)
 
 end GoldbachCircleToolkit.CenteredSignCoupling
+
+namespace GoldbachCircleToolkit.CenteredSignCoupling
+
+/-- A single coupling and a single label filter serve an arbitrary family of
+complex tests. The unit mass from 0 to 1 disappears, and the budget across
+the two labels is uniform in the parameter. -/
+theorem centeredSignComplexFamilyDemo {P : Type*} (x y : P → ℂ) (D : ℝ)
+    (hD : ∀ p, ‖x p - y p‖ ≤ D) :
+    let s : Finset (Fin 3) := Finset.univ
+    let γ := productCoupling s demoWeight
+    let label := fun i : Fin 3 => decide (i = 2)
+    let z := fun (p : P) (i : Fin 3) => if label i then y p else x p
+    γ 0 1 = 1 ∧ label 0 = label 1 ∧ γ 0 2 = 1 ∧ label 0 ≠ label 2 ∧
+      ∀ p, (∑ i ∈ s, demoWeight i • z p i) =
+        (∑ i ∈ s, ∑ j ∈ s.filter (fun j => label i ≠ label j), γ i j • (z p i - z p j)) ∧
+        ‖∑ i ∈ s, demoWeight i • z p i‖ ≤ D := by
+  intro s γ label z
+  have hzero : ∑ i ∈ s, demoWeight i = 0 := by
+    norm_num [s, Fin.sum_univ_three, demoWeight]
+  have hγ : IsCoupling s demoWeight γ := isCoupling_product _ _ hzero
+  have h01 : γ 0 1 = 1 := centeredSignCouplingDemo.1
+  have h02 : γ 0 2 = 1 := centeredSignCouplingDemo.2.2.1
+  refine ⟨h01, by decide, h02, by decide, fun p => ⟨?_, ?_⟩⟩
+  · apply sum_signed_smul_eq_filter_ne s demoWeight (z p) γ hγ label
+    intro i _ j _ hij
+    simp only [z, hij]
+  · let cost := fun i j : Fin 3 => if i = 0 ∧ j = 2 then D else 0
+    have hsupport (i j : Fin 3) (h : 0 < γ i j) : i = 0 := by
+      by_contra hi
+      have hi0 : (demoWeight i)⁺ = 0 := by
+        simp [demoWeight, hi]
+      simp [γ, productCoupling, hi0] at h
+    have hcost : ∀ i ∈ s, ∀ j ∈ s, 0 < γ i j → ‖z p i - z p j‖ ≤ cost i j := by
+      intro i _ j _ h
+      obtain rfl := hsupport i j h
+      by_cases hj : j = 2
+      · simpa [z, label, cost, hj] using hD p
+      · simp [z, label, cost, hj]
+    refine (norm_sum_signed_smul_le_transport_of_le s demoWeight (z p) γ hγ cost hcost).trans ?_
+    simp [cost, Fin.sum_univ_three, h02, show s = Finset.univ from rfl]
+
+end GoldbachCircleToolkit.CenteredSignCoupling

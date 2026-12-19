@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave11",
+  "sources": {
+    "arxiv": "2026-12-14T09:06:00Z",
+    "openalex": "2026-12-14T09:07:00Z",
+    "github": "2026-12-14T09:00:00Z"
+  }
+}

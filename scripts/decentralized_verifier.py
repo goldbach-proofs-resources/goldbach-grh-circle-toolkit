@@ -294,6 +294,8 @@ class VerifierSandbox:
         }
         if os.name == "nt" and "SystemRoot" in os.environ:
             env["SystemRoot"] = os.environ["SystemRoot"]
+        if os.name == "nt" and "ProgramData" in os.environ:
+            env["ProgramData"] = os.environ["ProgramData"]
         if extra:
             env.update(extra)
         return env

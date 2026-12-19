@@ -1,0 +1,34 @@
+{
+  "id": "GraphCrossEdgeKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Cut-edge counting and degree-partition identities for finite simple graphs, a Lovász-type inequality for two disjoint vertex sets, a boundary-smaller-than-degree bound on the size of a vertex set, and the existence of a balanced orientation (out-degree and in-degree differing by at most one) of any finite graph.",
+  "path": "lean/GoldbachCircleToolkit/GraphCrossEdgeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GraphCrossEdge.crossEdges",
+    "GoldbachCircleToolkit.GraphCrossEdge.crossEdges_symm",
+    "GoldbachCircleToolkit.GraphCrossEdge.card_crossEdges_eq_sum",
+    "GoldbachCircleToolkit.GraphCrossEdge.sum_degree_eq_crossEdges_univ",
+    "GoldbachCircleToolkit.GraphCrossEdge.sum_degree_partition",
+    "GoldbachCircleToolkit.GraphCrossEdge.lovaszA",
+    "GoldbachCircleToolkit.GraphCrossEdge.lovaszA_ineq",
+    "GoldbachCircleToolkit.GraphCrossEdge.component_card_ge_of_boundary_lt",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.outDeg",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.inDeg",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.outDeg_add_inDeg",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.rev",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.rev_outDeg",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.rev_inDeg",
+    "GoldbachCircleToolkit.GraphCrossEdge.Orientation.initial",
+    "GoldbachCircleToolkit.GraphCrossEdge.exists_balanced_orientation"
+  ],
+  "import": "GoldbachCircleToolkit.GraphCrossEdgeKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/GraphCrossEdgeKitDemo.lean",
+    "docs/attribution.d/GraphCrossEdgeKit.md"
+  ]
+}

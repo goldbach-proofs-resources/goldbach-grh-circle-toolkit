@@ -7,7 +7,7 @@
 - **作者与出处**：Chengdong Pan（潘承洞），*Chinese Annals of Mathematics*（《数学年刊》）3 (1982), no. 4, 555–560（中文原文《哥德巴赫猜想的新尝试》，附英文摘要；`Zbl 0524.10041`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（双 Möbius 无素数恒等式与区域拆分代数上完全精确且已在本仓 Lean 4 形式化；但困难区域 $\mathcal{Q}$ / $R_3$ 直撞奇偶性障碍 `B05`，论文未证明二元哥猜）
 - **核心假设**：无条件恒等式拆分（`unconditional`）；对主项提取需分布水平/GRH，困难区域 $R_3$ 开放（`constants_effective: null`）
-- **关联本仓障碍与模块**：[`B05-pan-double-moebius-region-Q`](../../route_barriers_2026.json)、[`B02-chebyshev-product-log`](../../route_barriers_2026.json)、[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`MoebiusLogDivisorsKit`](../../../lean/GoldbachCircleToolkit/MoebiusLogDivisorsKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)
+- **关联本仓障碍与模块**：[`B05-pan-double-moebius-region-Q`](../../route_barriers_2026.json)、[`B02-chebyshev-product-log`](../../route_barriers_2026.json)、[`B13-kloosterman-fractions-and-level-gt-half`](../../route_barriers_2026.json) · [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`MoebiusLogDivisorsKit`](../../../lean/GoldbachCircleToolkit/MoebiusLogDivisorsKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)
 
 ## 2. 核心问题与一页导读
 
@@ -35,7 +35,7 @@
 3. **本仓排雷与形式化衔接**：
    - 本仓 [`RamareParityIdentityKit`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean) 的 `pan_double_moebius_goldbach_identity` 与 `pan_divisor_region_split` 完整形式化了该恒等式与区域划分；
    - [`MoebiusLogDivisorsKit`](../../../lean/GoldbachCircleToolkit/MoebiusLogDivisorsKit.lean) 提供配套的 Möbius-对数除数工具；
-   - [`PARITY_BARRIERS_AND_2026_ROUTES`](../../PARITY_BARRIERS_AND_2026_ROUTES.md) 汇总了为何仅用 Kloosterman 分数界（`B13`）或直接打块素数标记（`B06`）仍无法击穿区域 $\mathcal{Q}$。
+   - [`PARITY_BARRIERS_AND_2026_ROUTES`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md) 汇总了为何仅用 Kloosterman 分数界（`B13`）或直接打块素数标记（`B06`）仍无法击穿区域 $\mathcal{Q}$。
 
 ## 5. 已知勘误、边界局限与排雷警示
 
@@ -66,5 +66,5 @@
 ## 7. L3 正文与源码获取指引
 
 - zbMATH 书目页：`https://zbmath.org/0524.10041`（*Chinese Annals of Mathematics* 3 (1982), no. 4, 555–560）。
-- 本仓关联形式化与排雷图谱：[`lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`docs/PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)。
+- 本仓关联形式化与排雷图谱：[`lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`docs/research/PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)。
 - 查询获取计划：`python scripts/lit_fetch.py --id pan-1982-new-attempt-goldbach`（非营利 MIT/Apache-2.0 兼容独立摘要，不镜像原始 PDF）。

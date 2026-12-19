@@ -1,0 +1,19 @@
+{
+  "id": "AnalyticLogOnBallKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "A function that is analytic and nowhere zero on an open disk in ℂ has an analytic logarithm there: some g analytic on the same disk with Complex.exp (g z) = f z; the proof isolates the normalized primitive J of logDeriv f, which additionally satisfies exp (J z - J c) = f z / f c and (J z).re = Real.log ‖f z‖ - Real.log ‖f c‖, and which is the producer that the disk log-derivative bound in this repository currently assumes.",
+  "path": "lean/GoldbachCircleToolkit/AnalyticLogOnBallKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AnalyticLogOnBall.exists_primitive_logDeriv",
+    "GoldbachCircleToolkit.AnalyticLogOnBall.exists_normalizedLog_on_ball",
+    "GoldbachCircleToolkit.AnalyticLogOnBall.exists_analyticLog_on_ball"
+  ],
+  "references": [
+    "docs/attribution.d/AnalyticLogOnBallKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.AnalyticLogOnBallKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

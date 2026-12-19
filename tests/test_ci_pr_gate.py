@@ -795,6 +795,58 @@ class CiPrGateTest(unittest.TestCase):
             self.assertEqual(g3["status"], "FAIL")
             self.assertTrue(any("[HOTSPOT_MONOLITH]" in p for p in g3["problems"]))
 
+    def test_gate3_new_tier1_module_advisories_do_not_change_the_result(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td) / "base"
+            pr = Path(td) / "pr"
+            _make_minimal_repo(base)
+            shutil.copytree(base, pr)
+            kit_dir = "lean/GoldbachCircleToolkit"
+            sources = {
+                f"{kit_dir}/LargeKit.lean": "import Mathlib -- actual import\n" + "\n" * 1199 + "-- last line",
+                f"{kit_dir}/TargetedKit.lean": (
+                    "/- nested /- comment -/\nimport Mathlib\n-/\n"
+                    "import Mathlib.Data.Nat.Basic\n"
+                    'def exampleText := "import Mathlib"\n' + "\n" * 1195
+                ),
+                f"{kit_dir}/BaseSampleKit.lean": "import Mathlib\n" + "\n" * 1200,
+                "lean/Examples/LargeDemo.lean": "import Mathlib\n" + "\n" * 1200,
+            }
+            for rel, source in sources.items():
+                (pr / rel).write_text(source, encoding="utf-8", newline="\n")
+            for name, imp in (("LargeKit", "Mathlib"), ("TargetedKit", "Mathlib.Data.Nat.Basic")):
+                entry = {
+                    "id": name,
+                    "kind": "lean",
+                    "stage": "prove",
+                    "summary": "Synthetic module for advisory tests",
+                    "path": f"{kit_dir}/{name}.lean",
+                    "import": f"GoldbachCircleToolkit.{name}",
+                    "imports": [imp],
+                }
+                (pr / "docs" / "catalog.d" / f"{name}.json").write_text(
+                    json.dumps(entry) + "\n", encoding="utf-8", newline="\n"
+                )
+            changes = G.diff_trees(base, pr)
+
+            for expected_status in ("PASS", "FAIL"):
+                with self.subTest(status=expected_status):
+                    if expected_status == "FAIL":
+                        (pr / "README.md").write_text(
+                            "[broken](missing.md)\n", encoding="utf-8", newline="\n"
+                        )
+                    baseline = G.run_gate3_governance_and_tests(base, pr, skip_tests=True)
+                    result = G.run_gate3_governance_and_tests(base, pr, skip_tests=True, changes=changes)
+                    self.assertEqual(baseline["status"], expected_status, baseline["problems"])
+                    self.assertEqual(result["status"], baseline["status"])
+                    self.assertEqual(result["problems"], baseline["problems"])
+                    self.assertEqual(len(result["warnings"]), 2)
+                    self.assertIn(f"[TIER1_FULL_MATHLIB] {kit_dir}/LargeKit.lean", result["warnings"][0])
+                    self.assertIn(
+                        f"[TIER1_LARGE_MODULE] {kit_dir}/LargeKit.lean: 1201 lines",
+                        result["warnings"][1],
+                    )
+
     def test_gate4_blocks_cross_module_duplicate_public_symbol_and_allows_subnamespace(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             base = Path(td) / "base"

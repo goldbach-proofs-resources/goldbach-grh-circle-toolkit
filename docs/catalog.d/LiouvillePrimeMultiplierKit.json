@@ -1,7 +1,7 @@
 {
   "id": "LiouvillePrimeMultiplierKit",
   "kind": "lean",
-  "stage": "minor-arc",
+  "stage": "harmonic",
   "summary": "面向 P01 引理 M（素数倍目标平均反射 Liouville 相关性 ∑ w(p) C(pN)）的无条件圆法精确积分表示、Liouville 指数和 L² Parseval 恒等式及主次弧 L^∞×L² 归约接口（GRH 主弧界与 Vinogradov 次弧界作为显式输入参数）",
   "path": "lean/GoldbachCircleToolkit/LiouvillePrimeMultiplierKit.lean",
   "import": "GoldbachCircleToolkit.LiouvillePrimeMultiplierKit",
@@ -18,6 +18,6 @@
   "references": [
     "lean/Examples/LiouvillePrimeMultiplierKitDemo.lean",
     "docs/attribution.d/LiouvillePrimeMultiplierKit.md",
-    "docs/PARITY_BARRIERS_AND_2026_ROUTES.md"
+    "docs/research/PARITY_BARRIERS_AND_2026_ROUTES.md"
   ]
 }

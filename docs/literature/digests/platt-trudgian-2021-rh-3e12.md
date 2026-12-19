@@ -7,7 +7,7 @@
 - **作者与出处**：Dave Platt, Tim Trudgian，*Bulletin of the London Mathematical Society* 53 (2021), no. 3, 792–797（`DOI: 10.1112/blms.12460` · [`arXiv:2004.09765`](https://arxiv.org/abs/2004.09765)）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（同行评审的严格区间算术有限 RH 标杆，50 位精度 Riemann–von Mangoldt 复算完全吻合；但仅覆盖 $\zeta(s)$ 且属外部 HPC 区间算术证书而非 Lean 内核证明）
 - **核心假设**：无条件有限高度验证（`unconditional` + `finite-rh`），**全显式有效常数**（`constants_effective: true`）
-- **关联本仓模块与指南**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)
+- **关联本仓模块与指南**：[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)
 
 ## 2. 核心问题与一页导读
 
@@ -28,7 +28,7 @@
 2. **Turing 方法封口（排除离线零点）**：通过计算辐角增量 $S(t) = \frac{1}{\pi}\arg\zeta(1/2+it)$ 在局部区间上的积分界 $\int_{t_1}^{t_2} S(t)\,dt$，结合 Backlund / Trudgian 显式常数，严格证明矩形 $0 < \operatorname{Im}(s) \le H_0$ 内总零点数 $N(H_0)$ 恰好等于已定位的临界线变号数，彻底排除了临界线外零点及重零点的可能。
 3. **与本仓工具衔接**：
    - 本仓 [`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean) 与 [`ChebyshevKernelSieveKit`](../../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean) 承接基于有限 RH / 显式 $\psi$ 表（如 `buthe-2018-analytic-psi-explicit` 与 BKLNW）的 $\psi \to \theta \to \text{Mertens}$ 转移；
-   - 在 2026 年的 `goldbach-proofs` 生态中，涉及一般模 $q$ 或全高度 GRH 时可通过 `New.Main`（见 [`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)）直接导出任意高度 `FiniteRH A`，而无条件显式界路线仍以本文 $3\times 10^{12}$ 作为核心参考锚点。
+   - 在 2026 年的 `goldbach-proofs` 生态中，涉及一般模 $q$ 或全高度 GRH 时可通过 `New.Main`（见 [`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)）直接导出任意高度 `FiniteRH A`，而无条件显式界路线仍以本文 $3\times 10^{12}$ 作为核心参考锚点。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

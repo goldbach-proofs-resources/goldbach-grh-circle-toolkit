@@ -1,0 +1,16 @@
+{
+  "id": "CubicQuarticLowerBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Turn a uniform scale hypothesis 1 <= (2 * D / delta) ^ 3 * (a + D * delta) ^ 4 * E on 0 < delta <= 1 into the explicit lower bounds 27 / (2048 * D ^ 6 * E) <= a and 1 / (256 * D ^ 6 * E) <= a, the former sharp at the critical scale delta = 3 * a / D; 立方—四次权重的尺度最小值给出加法参数 a 的显式下界",
+  "path": "lean/GoldbachCircleToolkit/CubicQuarticLowerBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubicQuarticLowerBound.three_four_one_lower_sharp",
+    "GoldbachCircleToolkit.CubicQuarticLowerBound.three_four_one_lower"
+  ],
+  "references": [
+    "docs/attribution.d/CubicQuarticLowerBoundKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CubicQuarticLowerBoundKit",
+  "imports": ["Mathlib"]
+}

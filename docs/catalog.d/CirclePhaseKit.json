@@ -1,0 +1,31 @@
+{
+  "id": "CirclePhaseKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "把工具库三套 ℂ 值相位记号（phase / NormalisedExp.e / ContinuousParseval.eChar）统一到 Mathlib 的 Real.fourierChar : AddChar ℝ Circle，并以 Circle 值导出群律、单位圆、整数周期与共轭（只做记号桥，不重证相位代数）",
+  "path": "lean/GoldbachCircleToolkit/CirclePhaseKit.lean",
+  "import": "GoldbachCircleToolkit.CirclePhaseKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FareySobolevKit",
+    "GoldbachCircleToolkit.NormalisedExpKit"
+  ],
+  "references": [
+    "lean/Examples/CirclePhaseKitDemo.lean",
+    "docs/attribution.d/CirclePhaseKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.CirclePhase.char",
+    "GoldbachCircleToolkit.CirclePhase.phase_eq_char",
+    "GoldbachCircleToolkit.CirclePhase.e_eq_char",
+    "GoldbachCircleToolkit.CirclePhase.coe_char",
+    "GoldbachCircleToolkit.CirclePhase.char_apply_circle_exp",
+    "GoldbachCircleToolkit.CirclePhase.char_zero",
+    "GoldbachCircleToolkit.CirclePhase.char_add",
+    "GoldbachCircleToolkit.CirclePhase.char_neg",
+    "GoldbachCircleToolkit.CirclePhase.char_int",
+    "GoldbachCircleToolkit.CirclePhase.char_nat",
+    "GoldbachCircleToolkit.CirclePhase.norm_char",
+    "GoldbachCircleToolkit.CirclePhase.char_conj"
+  ]
+}

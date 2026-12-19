@@ -1,0 +1,23 @@
+{
+  "id": "ValuationNetworkKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "General valuation-network toolkit: incomingValuation p q e = v_q(sum of divisors of p^e) written with Nat.factorization, the valuation-sum identity v_q(sum of divisors of t) = sum over the prime factors p of t of incomingValuation p q (t.factorization p), and the receiver-deficit equivalences val_bound_iff_receiver_deficit / val_bound_iff_receiver_deficit_sum that, under a conservation equation, equate a q-adic valuation upper bound A+B+C <= k with a receiver-deficit lower bound, plus the propositional reduction interfaces valuationBound and receiverDeficitBound (no theorem asserting such a bound holds is claimed). This is a cross-source valuation-sum and deficit-equivalence layer, distinct from CyclotomicValuationKit's single-source v_q(sigma(p^e)) four-case classification; the two kits do not import each other and share no symbols.",
+  "path": "lean/GoldbachCircleToolkit/ValuationNetworkKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ValuationNetworkKit.incomingValuation",
+    "GoldbachCircleToolkit.ValuationNetworkKit.sigma_t_factorization_eq_sum",
+    "GoldbachCircleToolkit.ValuationNetworkKit.val_bound_iff_receiver_deficit",
+    "GoldbachCircleToolkit.ValuationNetworkKit.val_bound_iff_receiver_deficit_sum",
+    "GoldbachCircleToolkit.ValuationNetworkKit.valuationBound",
+    "GoldbachCircleToolkit.ValuationNetworkKit.receiverDeficitBound"
+  ],
+  "references": [
+    "lean/Examples/ValuationNetworkKitDemo.lean",
+    "docs/attribution.d/ValuationNetworkKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ValuationNetworkKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

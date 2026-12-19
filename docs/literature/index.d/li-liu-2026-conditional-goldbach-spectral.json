@@ -69,12 +69,12 @@
     "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
     "unrefereed": true,
     "audited_at": "2026-12-04",
-    "auditor": "wave2-batch-b-audit (Antigravity + SDU MRC primary landing page + Python exact finite orthogonality & zero-norm check + repo docs/JUNK_VALUES.md audit)",
+    "auditor": "wave2-batch-b-audit (Antigravity + SDU MRC primary landing page + Python exact finite orthogonality & zero-norm check + repo docs/guides/JUNK_VALUES.md audit)",
     "summary": "Lemma 3.1 无条件有限特征正交恒等式与单因子零点-谱范数字典已通过笔算与 Python 数值精确复核；但本文为未审机构预印本（无 arXiv/DOI），Hypothesis S/R 完全开放且实质承载了 B10 单点奇偶特征对消核心困难；随着 lsernau/grh-lean 证毕 GRH，Hypothesis S/R 已成为该路线的唯一剩余瓶颈，且须警惕 Lean 形式化中的 J1D/J3 垃圾值编码陷阱。",
     "caveats": [
       "2026-11-13 发布于山东大学数学研究中心官网的未评审预印本（尚无 arXiv/DOI）；谱假设 Hypothesis S 与更强的 Hypothesis R 均完全开放，绝非 GRH 的已知推论。",
       "尽管 sernau-alpoge-2026-grh-lean 已机器证毕全模 GRH（使 LocalGRH(N) 前提自动满足），但 Hypothesis S/R 本质上要求将 D(N)-P(N) 中 O(N log N) 级主项精密抵消至 o(N) 误差（直面 B10 屏障），目前仍是未破的唯一瓶颈。",
-      "上游 goldbach-proofs 平台在将本文编码为 PR #6142/#7206/#7212 时，3 个纯 Mathlib 骨架命题已证毕，但 L-goldbach-li-liu-spectral-norm-region 在提交 96a5ffa5c 因 Mathlib 垃圾值缺陷（Sser 在 Re w <= 1 发散被赋 0 及缺少 MemLp 2 守卫使 t^(-1/2) 击穿 L^2 界）被空真反驳；该反驳仅否定编码而不否定数学上的 Hypothesis S（见 docs/JUNK_VALUES.md 与 JunkValueKit.lean）。"
+      "上游 goldbach-proofs 平台在将本文编码为 PR #6142/#7206/#7212 时，3 个纯 Mathlib 骨架命题已证毕，但 L-goldbach-li-liu-spectral-norm-region 在提交 96a5ffa5c 因 Mathlib 垃圾值缺陷（Sser 在 Re w <= 1 发散被赋 0 及缺少 MemLp 2 守卫使 t^(-1/2) 击穿 L^2 界）被空真反驳；该反驳仅否定编码而不否定数学上的 Hypothesis S（见 docs/guides/JUNK_VALUES.md 与 JunkValueKit.lean）。"
     ],
     "checklist": {
       "quantifiers_uniformity": "CAVEAT",

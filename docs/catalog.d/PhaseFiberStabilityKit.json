@@ -1,0 +1,30 @@
+{
+  "id": "PhaseFiberStabilityKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Select one set of positive correlation labels that survives every admissible perturbation of the squared unit phase. Row sets and antisymmetric integer labels may vary with the sample.",
+  "path": "lean/GoldbachCircleToolkit/PhaseFiberStabilityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.readout",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.two_phase",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.product_stability",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.fiber",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.integrated_split",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.fiber_comparison",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.corr",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.many_positive",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.corr_stability",
+    "GoldbachCircleToolkit.PhaseFiberStabilityKit.many_stable_positive"
+  ],
+  "references": [
+    "docs/attribution.d/PhaseFiberStabilityKit.md",
+    "lean/Examples/PhaseFiberStabilityKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.PhaseFiberStabilityKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

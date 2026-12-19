@@ -1,0 +1,7 @@
+{
+  "id": "ScaleTransfer",
+  "kind": "document",
+  "stage": "literature",
+  "summary": "论文方法迁移 | ScaleEnvelopeKit, Kai Xu cutoff, Raghavan entropy collision 熵碰撞, hereditary additive energy 遗传能量, mixed radix 剪枝, Ramanujan shifted singular series 奇异级数相关. Includes conditional inputs and failure cases.",
+  "path": "docs/ScaleTransfer.md"
+}

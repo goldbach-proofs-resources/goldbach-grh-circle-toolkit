@@ -1,0 +1,19 @@
+{
+  "id": "HaarFrequencyFiberKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "允许整数频率重复的单位圆 Haar 能量恒等式，以及由频率最大重数给出的任意子集上的二阶矩上界。",
+  "path": "lean/GoldbachCircleToolkit/HaarFrequencyFiberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HaarFrequencyFiber.energy_eq_sum_fibers",
+    "GoldbachCircleToolkit.HaarFrequencyFiber.set_energy_le_of_multiplicity"
+  ],
+  "references": [
+    "docs/attribution.d/HaarFrequencyFiberKit.md",
+    "lean/Examples/HaarFrequencyFiberKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.HaarFrequencyFiberKit",
+  "imports": [
+    "GoldbachCircleToolkit.SparseFourierSpacingKit"
+  ]
+}

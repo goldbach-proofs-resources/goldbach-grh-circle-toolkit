@@ -1,0 +1,21 @@
+{
+  "id": "IntervalMultiplicativeEnergyKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Dirichlet divisor-sum bound, multiplicative energy of two integer intervals, ZMod-label fiber regrouping, and the three-exponent Hölder inequality used in bilinear Kloosterman estimates.",
+  "path": "lean/GoldbachCircleToolkit/IntervalMultiplicativeEnergyKit.lean",
+  "import": "GoldbachCircleToolkit.IntervalMultiplicativeEnergyKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.sum_card_divisors_eq",
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.sum_card_divisors_le",
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.energy_le",
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.regroupR",
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.sum_sq_fibers",
+    "GoldbachCircleToolkit.IntervalMultiplicativeEnergy.holder3"
+  ],
+  "references": [
+    "lean/Examples/IntervalMultiplicativeEnergyKitDemo.lean",
+    "docs/attribution.d/IntervalMultiplicativeEnergyKit.md"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "PairedMangoldtKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "对所有自然数 n，按 dk = n 且 d < k 求和，∑ (μ(d) − μ(k))(log k − log d) = 2Λ(n)。",
+  "path": "lean/GoldbachCircleToolkit/PairedMangoldtKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairedMangoldtKit.twist",
+    "GoldbachCircleToolkit.PairedMangoldtKit.half",
+    "GoldbachCircleToolkit.PairedMangoldtKit.sum_swap",
+    "GoldbachCircleToolkit.PairedMangoldtKit.twist_sum",
+    "GoldbachCircleToolkit.PairedMangoldtKit.pair_eq",
+    "GoldbachCircleToolkit.PairedMangoldtKit.half_mangoldt"
+  ],
+  "references": [
+    "docs/attribution.d/PairedMangoldtKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PairedMangoldtKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

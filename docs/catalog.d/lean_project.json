@@ -8,5 +8,10 @@
     "python",
     "scripts/lean_project.py",
     "--help"
+  ],
+  "references": [
+    "docs/tooling/WINDOWS_WORKFLOW.md",
+    "tests/test_lean_project.py",
+    "tests/test_environment_path_resolution.py"
   ]
 }

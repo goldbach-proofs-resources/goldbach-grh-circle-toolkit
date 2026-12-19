@@ -28,7 +28,7 @@ python3 scripts/audit_statements.py proofs <target.lean>
 python3 scripts/audit_statements.py repo <path/to/goldbach-proofs>
 ```
 
-Stop immediately and inspect manually (see [`docs/JUNK_VALUES.md`](../../docs/JUNK_VALUES.md)) if any rule triggers:
+Stop immediately and inspect manually (see [`docs/guides/JUNK_VALUES.md`](../../docs/guides/JUNK_VALUES.md)) if any rule triggers:
 - **Vacuity (`V1`–`V3`)**: `V1` existential threshold above a fixed upper cap (`∃ x1, ∀ x2, x1 ≤ x2 → x2 ≤ C → …`); `V2` contradictory constant bounds (`10^15 ≤ x → x ≤ 10^10`); `V3` `ContDiff ℝ ⊤ f` + `HasCompactSupport f` (analytic + compact support on `ℝ`/`ℂ` forces `f = 0`; smooth is `ContDiff ℝ ∞ f`).
 - **Mathlib Junk Values (`J1`–`J5`, `J6`–`J13`)**: `J1` unguarded `∑'` (`0` if divergent); `J2` unguarded `∏'` (`1` if non-multipliable); `J3` `∫` without `Integrable` (`0`); `J4` `deriv`/`logDeriv` where non-differentiable (`0`); `J5` pole constants (`riemannZeta 1`, `Gamma 0`); `J6`–`J9` natural subtraction `(a - b : ℕ) = 0`, division by zero, or `Real.log` on `≤ 0`.
 - **Premise Refutation (`P1`)**: Closing a theorem by refuting its own hypothesis—verify the contradiction is mathematical rather than a junk-value artifact.

@@ -54,9 +54,21 @@ yields a total count bound.  Both halves are supplied by the caller as explicit
 hypotheses, so the module does not commit to any particular polynomial, support
 set, or analytic estimate.
 
-`[DecidableEq α]` is required only for the aggregation section, because
-`Finset.biUnion` is the only place that needs it; the single-slice and two-slice
-collapses are stated for a bare `α`.
+`[DecidableEq α]` is required for the four theorems in `section Aggregation`
+(`window_defect_bound`, `windowPairs_eq_biUnion`, `window_count_bound_of_mul_rigidity`,
+`window_count_bound_of_linear_rigidity`), because those form a `Finset.biUnion` over
+the defects.  Every other statement -- including both collapse theorems -- is stated
+for a bare `α`.
+
+The constant `8` is not arbitrary.  It is the short-window rigidity constant from
+`|N * (sum x - sum y)| <= 8 * L ^ 2`, proved for two triples in `[N, N + L]` whose
+cubic values agree (`ShortWindowCollisionRigidityKit.cubic_short_window_linear_defect`).
+The generic `K` version is provided so that a caller with a different rigidity constant
+can still feed it in; `K = 8` is the specialization that the cubic window produces, and
+`16 = 2 * 8` in the conclusion is exactly `2 * K`.
+
+The statements and proofs here were developed in the contributors' private workspace
+before extraction into this kit; only the module header and namespace are new.
 
 Apache-2.0.  Prepared using DeepSeek.  Contributed via the `goldbach.tech`
 research desk.

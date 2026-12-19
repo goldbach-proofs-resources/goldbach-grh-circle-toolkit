@@ -7,7 +7,7 @@
 - **作者与出处**：H. A. Helfgott，[`arXiv:1305.2897`](https://arxiv.org/abs/1305.2897)（2013-05-13 初稿，v4 2014-04，与次弧篇 [`helfgott-2012-minor-arcs`](./helfgott-2012-minor-arcs.md) 及总装篇 [`helfgott-2013-ternary-goldbach`](./helfgott-2013-ternary-goldbach.md) 配套）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（显式主弧圆法的工程典范、全常数有效，但属多版本 arXiv 配套预印本且无条件性依赖 Platt 外部有限 GRH 区间算术证书）
 - **核心假设**：无条件（依赖 Platt 对 Dirichlet $L$-函数的有限高度 GRH 区间算术验证 `finite-rh`），**全显式有效常数**（`constants_effective: true`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`MajorArcGRH`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`MajorArcDesk`](../../../lean/TwistedPrimeSumGRH/MajorArcDesk.lean)、[`MajorArcSingular`](../../../lean/TwistedPrimeSumGRH/MajorArcSingular.lean)、[`TwistedPrimeSumGRH`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)、[`PlancherelMellinPrimeKit`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)、[`OscillatoryIntegralSmoothingKit`](../../../lean/GoldbachCircleToolkit/OscillatoryIntegralSmoothingKit.lean)、[`MAJOR_ARCS_GRH.md`](../../MAJOR_ARCS_GRH.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`MajorArcGRH`](../../../lean/TwistedPrimeSumGRH/MajorArcGRH.lean)、[`MajorArcDesk`](../../../lean/TwistedPrimeSumGRH/MajorArcDesk.lean)、[`MajorArcSingular`](../../../lean/TwistedPrimeSumGRH/MajorArcSingular.lean)、[`TwistedPrimeSumGRH`](../../../lean/TwistedPrimeSumGRH/TwistedPrimeSumGRH.lean)、[`PlancherelMellinPrimeKit`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)、[`OscillatoryIntegralSmoothingKit`](../../../lean/GoldbachCircleToolkit/OscillatoryIntegralSmoothingKit.lean)、[`MAJOR_ARCS_GRH.md`](../../research/MAJOR_ARCS_GRH.md)
 
 ## 2. 核心问题与一页导读
 

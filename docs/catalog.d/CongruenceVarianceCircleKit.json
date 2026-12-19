@@ -1,0 +1,17 @@
+{
+  "id": "CongruenceVarianceCircleKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "切片 Parseval、Ramanujan 和、次弧配平",
+  "path": "lean/GoldbachCircleToolkit/CongruenceVarianceCircleKit.lean",
+  "symbols": [
+    "qFiber_energy_identity",
+    "qCongruence_sixTerm_balance_mid"
+  ],
+  "import": "GoldbachCircleToolkit.CongruenceVarianceCircleKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FiberGaussCircleKit",
+    "GoldbachCircleToolkit.LinnikZeroDiagMajorantKit"
+  ]
+}

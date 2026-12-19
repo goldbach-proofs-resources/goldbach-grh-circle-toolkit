@@ -1,0 +1,44 @@
+{
+  "id": "PolynomialSectorGrowthKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "多元多项式的增长界与齐次分解工具：求值上界 |eval x f| <= C * M^d、低阶部分 |f - f_d| <= C * M^(d-1)、齐次分量沿射线的缩放 F(x,y) = x^d * F(1, y/x)、二元多项式的一元切片 sliceOne（含非零性、根集有限与strip/generic 二分）、主项分解 f(m,n) = m^d P_d(n/m) + O(m^(d-1))、多项式在紧区间上的 Lipschitz 界、以及扇形 {z | z.2 <= alpha * z.1} 上的格点计数、条带计数与注入计数引理。",
+  "path": "lean/GoldbachCircleToolkit/PolynomialSectorGrowthKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.abs_eval_le",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.abs_eval_sub_top_le",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.eval_homogeneous_ray",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.eval_top_homogeneous_ray",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.eval_smul_eq_sum",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.eval_eq_sum_pow_mul_slice",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.homogeneousComponent_top_ne_zero",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.totalDegree_homogeneousComponent_le",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.sliceOne",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.sliceOne_eval",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.sliceOne_ne_zero",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.sliceOne_roots_finite",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.top_homogeneous_nonneg_of_ray",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.sector",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.rectangle_subset_sector",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.rectangle_card_ge",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.exists_value_ge_card_sub_one",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.card_le_of_injOn_nat",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.two_le_of_quadratic_le_pow",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.exists_delta_of_eval_continuous",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.exists_strip_lower_bound",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.eval_eq_leading_plus_error",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.exists_strip_generic",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.abs_eval_sub_le_of_deriv_bound_on",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.exists_lipschitz_on_Icc",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.strip_subset_Icc",
+    "GoldbachCircleToolkit.PolynomialSectorGrowth.card_strip_le"
+  ],
+  "references": [
+    "docs/attribution.d/PolynomialSectorGrowthKit.md",
+    "lean/Examples/PolynomialSectorGrowthKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialSectorGrowthKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -70,7 +70,7 @@
     "provenance_tier": "FORMAL_CODE_TOOL",
     "unrefereed": true,
     "audited_at": "2026-12-04",
-    "auditor": "wave2-batch-b-audit (Antigravity + pinned commit 72fead102f66 + repo scripts/build_grh_stub.py & docs/GRH_EXPLICIT_BOUNDS.md signature check)",
+    "auditor": "wave2-batch-b-audit (Antigravity + pinned commit 72fead102f66 + repo scripts/build_grh_stub.py & docs/research/GRH_EXPLICIT_BOUNDS.md signature check)",
     "summary": "机器内核形式化真实性已由 6 个独立类型检查器在标准三公理下严格复验通过，上游 goldbach-proofs 已迁移至 Main / New.Main 作为无条件 GRH 底座；但仓库尚无同行评审论文且工具链为 Lean v4.35.0（与本仓 v4.36.0 存在小版本差），人类可读导读另见 Rubinstein 与 Holtz 条目。",
     "caveats": [
       "仓库 README.md 明确声明「No mathematician has read it through, and no paper comes with it」，尚无同行评审期刊论文；数学可读性阐释须配套阅读 rubinstein-2026-alpoge-grh-exposition 与 holtz-2026-rh-for-humans。",

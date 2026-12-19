@@ -1,0 +1,34 @@
+{
+  "id": "BipartiteParityAndUnitaryCharKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Exact Omega-conservation and Selberg parity eigenvectors on prime-multiplication bipartite graphs, isolated-leaf eigenvectors of A^T A, unitarity and l2-isometry of character transfer matrices on finite abelian groups, four-factor sieve-range inaccessibility, and measure-error scaling tradeoffs.",
+  "path": "lean/GoldbachCircleToolkit/BipartiteParityAndUnitaryCharKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.primeAdj",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.degL",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.degR",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.omega_conservation_eigenvector",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.selberg_parity_exact_eigenvector",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.selberg_parity_normalized_walk_fixed_point",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.isolated_leaf_eigenvector_transpose_mul",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.charTransferMatrix",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.charTransferMatrix_unitary",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.charTransferMatrix_preserves_l2_norm",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.four_factor_sieve_inaccessibility",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.measure_error_tradeoff",
+    "GoldbachCircleToolkit.BipartiteParityAndUnitaryChar.measure_error_tradeoff_l4"
+  ],
+  "import": "GoldbachCircleToolkit.BipartiteParityAndUnitaryCharKit",
+  "imports": [
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Matrix.Mul",
+    "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/BipartiteParityAndUnitaryCharKitDemo.lean",
+    "docs/attribution.d/BipartiteParityAndUnitaryCharKit.md"
+  ]
+}

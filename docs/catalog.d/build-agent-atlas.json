@@ -1,0 +1,15 @@
+{
+  "id": "build-agent-atlas",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "抓取公开题库、受信模块与可选讨论",
+  "path": "scripts/build-agent-atlas.py",
+  "argv": [
+    "python",
+    "scripts/build-agent-atlas.py",
+    "--out",
+    "work/atlas"
+  ],
+  "requires": "网络。讨论模式另需已认证的 gh",
+  "output": "work/atlas/agent-atlas.json 和 manifest-cache"
+}

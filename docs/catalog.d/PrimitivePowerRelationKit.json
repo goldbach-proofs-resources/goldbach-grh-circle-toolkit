@@ -1,0 +1,21 @@
+{
+  "id": "PrimitivePowerRelationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "交换群中两个整数次幂乘积的 Bézout 满射判据，以及有限交换群中任意目标子集的原像计数。",
+  "path": "lean/GoldbachCircleToolkit/PrimitivePowerRelationKit.lean",
+  "import": "GoldbachCircleToolkit.PrimitivePowerRelationKit",
+  "imports": [
+    "Mathlib.GroupTheory.Index",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PrimitivePowerRelation.relation",
+    "GoldbachCircleToolkit.PrimitivePowerRelation.surjective",
+    "GoldbachCircleToolkit.PrimitivePowerRelation.card_preimage"
+  ],
+  "references": [
+    "lean/Examples/PrimitivePowerRelationKitDemo.lean",
+    "docs/attribution.d/PrimitivePowerRelationKit.md"
+  ]
+}

@@ -100,6 +100,12 @@ python scripts/to_delivery_fragment.py --all --out ./out/frag
 python scripts/to_delivery_fragment.py --module KloostermanDispersionKit --repo <goldbach-proofs> --cli-repo <goldbach-proofs-cli> --out ./out/frag
 ```
 
+研究台的命令行操作使用 [Goldbach CLI v2.12.0](https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0)。下载 wheel 和 `SHA256SUMS.txt`，核对摘要后按发行页说明安装，运行 `goldbach-cli doctor`、`goldbach-cli skills list`。本仓库的片段导出和守卫脚本使用 Python 源码路径。需要运行这些检查时，在证明工作树之外检出匹配版本，向脚本传 `--cli-repo` 指向包含 `goldbach_cli/lean_guard.py` 的仓库根目录。
+
+```sh
+git clone --depth 1 --branch v2.12.0 https://github.com/Goldbach-Proofs/goldbach-proofs-cli.git goldbach-proofs-cli
+```
+
 片段导出可以独立运行。传入 `--repo` 后，导出器和 `scripts/check_guards.py` 都会从本地官方 CLI 加载 Python 静态检查，并使用题库目录解析模块。两者优先查找题库下的 `goldbach-proofs-cli/`，其次查找题库的同级目录。其他位置用 `--cli-repo` 指定。缺少官方 CLI 时会以退出码 2 提示安装位置。[官方 CLI 仓库](https://github.com/Goldbach-Proofs/goldbach-proofs-cli)
 
 > 若仓库中存在 `scripts/check_links.py`（Markdown 内链检查），也把它加进必跑项。

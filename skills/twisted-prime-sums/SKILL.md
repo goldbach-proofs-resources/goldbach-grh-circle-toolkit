@@ -77,7 +77,7 @@ exact (hN0 N q hN a β hq hqN hcop hβ).1                -- .2 for prime-only su
   - only `set_option maxHeartbeats N in`;
   - none of the words Lean, IO, System, Meta, Elab, partial, axiom, native, macro, syntax, notation, attribute, or import after the header, even in comments.
 
-  Run `local_check_proof` from `tools/goldbach.py` before submitting.
+  Install the [standalone CLI](https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0) and run `goldbach-cli doctor`. Read `goldbach-cli prepare ID --problem DESK` and preflight your finished file or bundle with `goldbach-cli submit PATH --gap ID --problem DESK --dry-run`. Keep `--kind refute` throughout a refutation. After an authorized private upload, follow the returned `status_cmd`.
 - **Filters over `Finset.range N`:** write `fun n : ℕ => ((n : ℕ) : ZMod q) = a`. Otherwise `n` elaborates as `ZMod q`.
 - **Two copies of the module:** if your file already contains the GenQ or BigQ templates, rename one namespace pair.
 - **Constants:** K = 825000 is explicit but crude. Numerical thresholds such as "for x ≥ 10¹²" are reachable only when log² factors times about 10⁶ fit under the target; check the arithmetic first.

@@ -1,0 +1,26 @@
+{
+  "id": "RealProdSumBasicKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Basic inequalities for finite products and finite sums of real numbers that the upstream task files keep re-proving: a pointwise comparison of nonnegative real factors compares the products (the library's Finset.prod_le_prod₀), a product of factors in [0, 1] is at most one, a real power of a product of nonnegative factors is the product of the powers, the Weierstrass form 1 - ∑ a i ≤ ∏ (1 - a i) with no assumption on the sum, a product of integers of absolute value at most one has absolute value at most one, (log n)^k / n^s tends to zero along the naturals, a * u^p ≤ u^q eventually when p < q, x^r = (sqrt x)^(2r), and Nat.log 2 u ≤ 2 log u",
+  "path": "lean/GoldbachCircleToolkit/RealProdSumBasicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RealProdSumBasic.prod_le_prod_nonneg",
+    "GoldbachCircleToolkit.RealProdSumBasic.real_prod_le_one",
+    "GoldbachCircleToolkit.RealProdSumBasic.finset_prod_rpow",
+    "GoldbachCircleToolkit.RealProdSumBasic.prod_one_sub_ge_one_sub_sum",
+    "GoldbachCircleToolkit.RealProdSumBasic.abs_finset_prod_le_one_int",
+    "GoldbachCircleToolkit.RealProdSumBasic.log_power_over_power",
+    "GoldbachCircleToolkit.RealProdSumBasic.ev_rpow",
+    "GoldbachCircleToolkit.RealProdSumBasic.rpow_eq_sqrt_rpow_mul_two",
+    "GoldbachCircleToolkit.RealProdSumBasic.nat_log_two_le"
+  ],
+  "import": "GoldbachCircleToolkit.RealProdSumBasicKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/RealProdSumBasicKitDemo.lean",
+    "docs/attribution.d/RealProdSumBasicKit.md"
+  ]
+}

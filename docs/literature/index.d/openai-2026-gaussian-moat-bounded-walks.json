@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-gaussian-moat-bounded-walks",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Bounded-Step Walks on Gaussian Primes",
+  "title_alt": [
+    "高斯素数有界步长游走与高斯护城河猜想（一致有限连通分支界）"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "OpenAI Math Release (github.com/openai/math@0a7d702ba75d, Apache-2.0, 2026-09-26; Lean v4.34.1)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "prime-distribution-explicit",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Math Release（Family 028）宣称通过几何采样与信息论周期筛障碍证毕高斯护城河猜想的更强一致有限连通分支界（对每个步长上界 D 均给出仅依赖 D 的非显式有限界，覆盖坐标轴素数与全部相伴元），并附 41 个 Lean 4 文件且已编入 formalization.yaml；本次按约定未做纸笔重证与本地编译。",
+  "key_results": [
+    "Resolves the Gaussian moat conjecture: no infinite walk through distinct Gaussian primes can have uniformly bounded step lengths.",
+    "Proves a stronger uniform finiteness theorem (OAI.GaussianMoat.fullMain): for every real step bound D, a single finite bound depending only on D limits both the size of every connected component of the distance <= D Gaussian-prime graph and the length of every injective bounded-step walk, including coordinate-axis primes and all associates; no explicit function of D is supplied.",
+    "Accompanied at openai/math@0a7d702ba75d (Lean v4.34.1, Apache-2.0) by 41 .lean files in OAI/NumberTheory/GaussianMoat/ and listed in lean/formalization.yaml (review.status: unchecked), with ComparatorChallenges/GaussianMoat.{lean,json} targeting OAI.NumberTheory.GaussianMoat.Main under permitted_axioms [propext, Quot.sound, Classical.choice] and enable_nanoda: false."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-gaussian-moat-bounded-walks.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-b-metadata-audit (Antigravity; openai/math@0a7d702ba75d README, CONTENTS.md, lean/docs/028.md, formalization.yaml & ComparatorChallenges/GaussianMoat.json audit; pen-and-paper proof re-derivation, Python script, and local Lean compilation skipped per user instruction)",
+    "summary": "已核对 openai/math@0a7d702ba75d 中 Family 028 的 README、目录摘要、lean/docs/028.md、formalization.yaml 条目与 GaussianMoat.json 配置，确认 OAI.GaussianMoat.fullMain 的一致有限性与非显式常数边界；但该预印本未经同行评审，formalization.yaml 标明 review.status: unchecked 且关闭了 nanoda 独立复核，本次按约定未做人工纸笔重证与本地 Lean 编译。",
+    "caveats": [
+      "按用户约定免做人工纸笔重证与 Python 验算脚本，本次仅核对 openai/math@0a7d702ba75d 原始目录/README/摘要、lean/docs/028.md 形式化边界与 Comparator JSON 配置，未在本地编译外部 Lean v4.34.1 源码，亦未审阅 paper.pdf 全文证明。",
+      "未经同行评审的 AI 数学发布；虽已列入 lean/formalization.yaml，但全仓 formalization.yaml 显式标注 review: status: unchecked，且 GaussianMoat.json 设置了 enable_nanoda: false（缺少独立内核复验）。",
+      "摘要与 lean/docs/028.md 均明确声明连通分支与游走长度的有限上界关于步长 D 是非显式的（constants_effective: false），无法直接导出特定步长 D 的可计算护城河宽度数值界。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/raw/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "OpenAI Math Release Family 028 原始预印本 PDF（2026-09-26，Apache-2.0）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/028.md",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Family 028 Lean 4 形式化范围说明文档。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/GaussianMoat.lean",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 挑战陈述文件（GaussianMoat.lean）。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/GaussianMoat.json",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Comparator 配置文件（OAI.GaussianMoat.fullMain、enable_nanoda: false）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（openai/math）；本子系统坚持严格非营利学术定位，遵循 MIT/Apache-2.0 兼容边界与 CONTRIBUTING.md §7，不镜像任何第三方 PDF 或 .lean 源码，仅保存锁定提交 URL 与独立审计摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "2026-09-26 preprint (commit:0a7d702ba75db81ba09de7600adeefcd637588c1)",
+        "date": "2026-09-26",
+        "note": "OpenAI Math Release Family 028 preprint and 41-file Lean v4.34.1 formalization snapshot"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

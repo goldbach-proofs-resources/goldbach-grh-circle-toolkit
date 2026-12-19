@@ -1,0 +1,2136 @@
+{
+  "schema_version": 2,
+  "id": "2026-12-12-cross-conjecture-stage",
+  "stage": "iterate",
+  "generated_at_beijing": "2026-12-12 09:33:12",
+  "source": {
+    "repository": "CGandGameEngineLearner/goldbach-proofs",
+    "frozen_sha": "762c8e6972025590d824ad965b8da34794e4b2e1",
+    "frozen_time_beijing": "2026-12-12 02:35:54",
+    "coverage": {
+      "verified_at_utc": "2026-12-12T01:11:48.825475+00:00",
+      "repository": "CGandGameEngineLearner/goldbach-proofs",
+      "frozen_sha": "762c8e6972025590d824ad965b8da34794e4b2e1",
+      "query_base": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100",
+      "since_utc": "2026-12-10T16:00:00Z",
+      "until_utc_exclusive": "2026-12-12T16:00:00Z",
+      "page_counts": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        2,
+        0
+      ],
+      "pagination_exhausted": true,
+      "last_nonempty_page": 11,
+      "result_count": 1002,
+      "unique_count": 1002,
+      "committer_date_min": "2026-12-10T16:20:16Z",
+      "committer_date_max": "2026-12-11T18:35:54Z",
+      "all_inside_half_open_window": true,
+      "first_sha_matches_frozen": true,
+      "verify_subject_count": 743,
+      "original_file_sha256": "68b4c13d464fcfed1bae07c880540891778b4854b740439b6d902662fc894d35",
+      "original_count": 1002,
+      "original_same_sha_set": true,
+      "original_same_sha_order": true,
+      "limitations": [
+        "Coverage is all commits reachable from the frozen SHA returned by this pinned GitHub commits endpoint within the date window, not all branches, orphaned commits, PR heads, or uncommitted files.",
+        "The pinned latest committer timestamp is 2026-12-11T18:35:54Z (2026-12-12 02:35:54 Beijing); no claim covers subsequent December 12 activity.",
+        "Commit-subject Verify is an inventory label and does not itself certify Lean compilation or mathematical novelty.",
+        "The original collection command was not preserved in an explicit provenance file; this independent pinned, page-recorded query verifies its commit identity set and order."
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "count": 100,
+          "body_sha256": "689552ae0d83888ea93bde7efb93325402594d9868cc621d3c0115c30f33c5ab",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=1",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=2>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\""
+        },
+        {
+          "page": 2,
+          "count": 100,
+          "body_sha256": "70198db2d1c21f44ee38960496e7d6f56a3e89eeb5ae5d19dcee77406ce54196",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=2",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=3>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"prev\""
+        },
+        {
+          "page": 3,
+          "count": 100,
+          "body_sha256": "12a3952fa845c9acdca741561936ff06a51dedc44c1dd33a68c73110cfe3232e",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=3",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=4>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=2>; rel=\"prev\""
+        },
+        {
+          "page": 4,
+          "count": 100,
+          "body_sha256": "406317a4211f56fb56c8195df8bcffa9d7d90ccdbc04eef2ce4ee0c20034ed45",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=4",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=5>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=3>; rel=\"prev\""
+        },
+        {
+          "page": 5,
+          "count": 100,
+          "body_sha256": "5fa875887b9499975c400f1327cf4fb9dce2798f5d45786d1e511ca575003ca0",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=5",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=6>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=4>; rel=\"prev\""
+        },
+        {
+          "page": 6,
+          "count": 100,
+          "body_sha256": "84c27ab2cb1a950752b0e3d501be60f74ad6d655174ec9b4e375a1395e80d884",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=6",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=7>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=5>; rel=\"prev\""
+        },
+        {
+          "page": 7,
+          "count": 100,
+          "body_sha256": "92b2b2a9948602ffbeb6eab10a6ce9ad72f8109c3dc46f85142518488d9806ae",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=7",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=8>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=6>; rel=\"prev\""
+        },
+        {
+          "page": 8,
+          "count": 100,
+          "body_sha256": "6e26db17a63a6b04c9d3737c8dd14b564a62584549841e80c7f8ac353b7745f4",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=8",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=9>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=7>; rel=\"prev\""
+        },
+        {
+          "page": 9,
+          "count": 100,
+          "body_sha256": "f5095c38e5642bc9262cdbdd61fa18a955af732e5266cae53a3300f6a198cdc2",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=9",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=10>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=8>; rel=\"prev\""
+        },
+        {
+          "page": 10,
+          "count": 100,
+          "body_sha256": "cb3eccd6f0dcc9147eecb07ccd262b5bd6079f5ef5a4a39c3a5839afa1aa2c3c",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=10",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"next\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"last\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=9>; rel=\"prev\""
+        },
+        {
+          "page": 11,
+          "count": 2,
+          "body_sha256": "f36ed75f23afd9c67a34686a45b085ba242653e1277fb21eb8fdfdf8f01243f9",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=11",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=10>; rel=\"prev\""
+        },
+        {
+          "page": 12,
+          "count": 0,
+          "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "endpoint": "repos/CGandGameEngineLearner/goldbach-proofs/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16:00:00Z&until=2026-12-12T16:00:00Z&per_page=100&page=12",
+          "link": "<https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=1>; rel=\"first\", <https://api.github.com/repositories/1468771757/commits?sha=762c8e6972025590d824ad965b8da34794e4b2e1&since=2026-12-10T16%3A00%3A00Z&until=2026-12-12T16%3A00%3A00Z&per_page=100&page=11>; rel=\"prev\""
+        }
+      ]
+    },
+    "upstream_delta": {
+      "base": "762c8e6972025590d824ad965b8da34794e4b2e1",
+      "head": "4e38368c4ef8a8968840fc1f23830dd6a309e8a9",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "commit_subject": "Catalogue the B22 interior total reduction (#10028)",
+      "commit_date": "2026-12-12T00:45:32Z",
+      "files": [
+        {
+          "filename": "research/change-sets/b22-separated-interior-offsets.json",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "changes": 73,
+          "patch_present": true
+        },
+        {
+          "filename": "research/gaps.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "patch_present": true
+        },
+        {
+          "filename": "research/problems/goldbach/routes/frontier-type2-dyadic-matrix/tasks/L-goldbach-b22-separated-interior-offsets-exceptional.json",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "patch_present": true
+        },
+        {
+          "filename": "research/problems/goldbach/routes/frontier-type2-dyadic-matrix/tasks/L-goldbach-b22-separated-interior-offsets-recovery.json",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "patch_present": true
+        }
+      ],
+      "interpretation": "One catalogue/gap commit only; no Lean source or compiled theorem endpoint changed; new B22 tasks remain research obligations."
+    },
+    "authenticated_login": "xsyg490423",
+    "frozen_tree_sha": "be1199e922ca0f684138d93b8d54df8d0491bb8b"
+  },
+  "findings": [
+    {
+      "id": "planar-jacobian-three-layer",
+      "endpoint": "Conjectures.PlanarJacobian.ThreeLayerInverse",
+      "famous_conjecture": "two-dimensional Jacobian conjecture JC2",
+      "classification": "known-result formalization; not a new mathematical implication",
+      "literature": [
+        {
+          "citation": "Nakai and Baba (1977), A generalization of Magnus theorem",
+          "doi": "10.18910/8846",
+          "url": "https://doi.org/10.18910/8846"
+        }
+      ],
+      "verification": {
+        "manifest": {
+          "source_commit": "762c8e6972025590d824ad965b8da34794e4b2e1",
+          "entries": [
+            "Conjectures.PlanarJacobian.ThreeLayerInverse",
+            "Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction"
+          ],
+          "topological_order": [
+            "Conjectures.PlanarJacobian.HomogeneousCommonPower",
+            "Conjectures.PlanarJacobian.TwoLayersDistinctWeights",
+            "Conjectures.PlanarJacobian.ThreeLayerEquations",
+            "Conjectures.PlanarJacobian.RankOneNonlinearity",
+            "Conjectures.PlanarJacobian.TwoLayersResonant",
+            "Conjectures.PlanarJacobian.CoordinateComponent",
+            "Conjectures.PlanarJacobian.QuadraticComponent",
+            "Conjectures.PlanarJacobian.ThreeLayerInverse",
+            "Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction"
+          ],
+          "files": [
+            {
+              "module": "Conjectures.PlanarJacobian.ThreeLayerInverse",
+              "path": "Conjectures/PlanarJacobian/ThreeLayerInverse.lean",
+              "bytes": 43740,
+              "sha256": "d6d21a2de83fb27ad37581d3106efba1ad9803d370efbeb61bd2eaeea7d2b6f2",
+              "git_blob": "36427b04ffef945fc889856aa897fdb5ce4b2cc0"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.TwoLayersDistinctWeights",
+              "path": "Conjectures/PlanarJacobian/TwoLayersDistinctWeights.lean",
+              "bytes": 13860,
+              "sha256": "6eec5d162f7880aa3908dcfff509d80e41ff73ab9f07728e0a7f7abb69e8bf41",
+              "git_blob": "075f26a214bd87fa096c843484ecf274127135d7"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.HomogeneousCommonPower",
+              "path": "Conjectures/PlanarJacobian/HomogeneousCommonPower.lean",
+              "bytes": 10166,
+              "sha256": "49db0a4bc19656c98b431d39b07730b2298fac1ef73330ec4078f69323fbe80a",
+              "git_blob": "413a03ba1dc4a234387949c47e4523cd52828d80"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.TwoLayersResonant",
+              "path": "Conjectures/PlanarJacobian/TwoLayersResonant.lean",
+              "bytes": 13679,
+              "sha256": "8b9dd5c547d6fed687b5a1f4e5f2b5f70ad52f15bc9010d0b2ce55a291a0203a",
+              "git_blob": "2a4fd0642a1a5f832d3fe0a82267e78ff0f67356"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.ThreeLayerEquations",
+              "path": "Conjectures/PlanarJacobian/ThreeLayerEquations.lean",
+              "bytes": 5535,
+              "sha256": "93bb88441d1c431360165dfc5c94e85e7afd585c1efa0f254de9ccf650ed82ed",
+              "git_blob": "0b9cd5a22d3f72b9a7cb4357a8e1d4ae1eb62283"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.RankOneNonlinearity",
+              "path": "Conjectures/PlanarJacobian/RankOneNonlinearity.lean",
+              "bytes": 4917,
+              "sha256": "4f886dc9de81d72747641d2482bcb869143f69b4028946f897baca44b401eaf1",
+              "git_blob": "91bfa35fa8158673373d4079214e3526c1a2dfad"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.CoordinateComponent",
+              "path": "Conjectures/PlanarJacobian/CoordinateComponent.lean",
+              "bytes": 6979,
+              "sha256": "0bd1de411befba6889a6e6150c917a0eeae917205a3923243feafa5ed7f69f54",
+              "git_blob": "29e62a3c006278622387165f738847b2ceca6dea"
+            },
+            {
+              "module": "Conjectures.PlanarJacobian.QuadraticComponent",
+              "path": "Conjectures/PlanarJacobian/QuadraticComponent.lean",
+              "bytes": 5581,
+              "sha256": "c465c9acaaa2f9adf54b01c9240ee21dcacb5570b4156b5c408f8d5ba5631eba",
+              "git_blob": "c638b53779c11947c5a59d96f0c967e73513fa4b"
+            },
+            {
+              "module": "Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction",
+              "path": "Conjectures/OddPerfect/RedAbundancyDivisorDataObstruction.lean",
+              "bytes": 3833,
+              "sha256": "146e4d1642817edba291aa2aea3266df156fe2e3082e32b054277e85640cf4ae",
+              "git_blob": "b627e5b4822e93c823aff33f963d0808a12626a2"
+            }
+          ]
+        },
+        "compile_results": [
+          {
+            "module": "Conjectures.PlanarJacobian.HomogeneousCommonPower",
+            "exit_code": 0,
+            "seconds": 9.289
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.TwoLayersDistinctWeights",
+            "exit_code": 0,
+            "seconds": 8.768
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.ThreeLayerEquations",
+            "exit_code": 0,
+            "seconds": 19.934
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.RankOneNonlinearity",
+            "exit_code": 0,
+            "seconds": 8.036
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.TwoLayersResonant",
+            "exit_code": 0,
+            "seconds": 21.578
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.CoordinateComponent",
+            "exit_code": 0,
+            "seconds": 19.204
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.QuadraticComponent",
+            "exit_code": 0,
+            "seconds": 19.824
+          },
+          {
+            "module": "Conjectures.PlanarJacobian.ThreeLayerInverse",
+            "exit_code": 0,
+            "seconds": 23.517
+          },
+          {
+            "module": "Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction",
+            "exit_code": 0,
+            "seconds": 7.531
+          },
+          {
+            "module": "EndpointAudit",
+            "exit_code": 1,
+            "seconds": 19.732,
+            "attempt": "initial wrapper with import-order error"
+          },
+          {
+            "module": "EndpointAudit",
+            "exit_code": 0,
+            "seconds": 20.255,
+            "attempt": "corrected wrapper"
+          }
+        ],
+        "modules": 9,
+        "passed": 9,
+        "failed": 0,
+        "endpoint_axioms": "[propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "id": "no-three-in-line",
+      "endpoint": "Conjectures.NoThreeInLine.DensityGainAllLargeN",
+      "famous_conjecture": "Green no-three-in-line problem (Green72)",
+      "classification": "formalization candidate of an attributed public construction; no new record",
+      "literature": [
+        {
+          "citation": "Thomas Prellberg (2026), A discrete wavefront construction for the no-three-in-line problem",
+          "url": "https://arxiv.org/abs/2612.12629",
+          "public_bound": "liminf D(n)/n >= 1.5050371"
+        }
+      ],
+      "verification": {
+        "manifest": {
+          "source_commit": "762c8e6972025590d824ad965b8da34794e4b2e1",
+          "entries": [
+            "Conjectures.NoThreeInLine.DensityGainAllLargeN",
+            "Conjectures.NoThreeInLine.DensityGain"
+          ],
+          "topological_order": [
+            "Conjectures.NoThreeInLine.DensityGain.WavefrontProgress",
+            "Conjectures.NoThreeInLine.DensityGain.IntegerRay",
+            "Conjectures.NoThreeInLine.DensityGain.FastIntegerRay",
+            "Conjectures.NoThreeInLine.DensityGain.CornerScore",
+            "Conjectures.NoThreeInLine.DensityGain.BoxCover",
+            "Conjectures.NoThreeInLine.DensityGain.RegionalScores",
+            "Conjectures.NoThreeInLine.DensityGain.RegionalWideScores",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegions",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRootAssembly",
+            "Conjectures.NoThreeInLine.DensityGain.CornerInterpolation",
+            "Conjectures.NoThreeInLine.DensityGain.CornerChoices",
+            "Conjectures.NoThreeInLine.DensityGain.CornerBlocks",
+            "Conjectures.NoThreeInLine.DensityGain.FastCornerScore",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRows",
+            "Conjectures.NoThreeInLine.DensityGain.CornerCompact",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion00",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion01",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion02",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion03",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion04",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion05",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion11",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion12",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion13",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion14",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion15",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion22",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion23",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion24",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion25",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion33",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion34",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion35",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion44",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion45",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRegion55",
+            "Conjectures.NoThreeInLine.DensityGain.CornerAllRoots",
+            "Conjectures.NoThreeInLine.DensityGain.RayStripGeometry",
+            "Conjectures.NoThreeInLine.DensityGain.RayJumpSum",
+            "Conjectures.NoThreeInLine.DensityGain.RoundRay",
+            "Conjectures.NoThreeInLine.DensityGain.RayScaledCrossings",
+            "Conjectures.NoThreeInLine.DensityGain.JumpScale",
+            "Conjectures.NoThreeInLine.DensityGain.CornerGeometry",
+            "Conjectures.NoThreeInLine.DensityGain.ProfileCap",
+            "Conjectures.NoThreeInLine.DensityGain.ChordBridge",
+            "Conjectures.NoThreeInLine.DensityGain.BoardBoxes",
+            "Conjectures.NoThreeInLine.DensityGain.CornerCoordinates",
+            "Conjectures.NoThreeInLine.DensityGain.CornerAffine",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRounding",
+            "Conjectures.NoThreeInLine.DensityGain.CornerEnergy",
+            "Conjectures.NoThreeInLine.DensityGain.CornerRayAssembly",
+            "Conjectures.NoThreeInLine.DensityGain.CornerProof",
+            "Conjectures.NoThreeInLine.DensityGain.SingleRayBound",
+            "Conjectures.NoThreeInLine.DensityGain.AngularDomain",
+            "Conjectures.NoThreeInLine.DensityGain.CornerCover",
+            "Conjectures.NoThreeInLine.DensityGain.WholeAngular",
+            "Conjectures.NoThreeInLine.DensityGain.JointScan",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanStopping",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanRetirement",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanGeometry",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanMixed",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLedger",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanPath",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanPaper",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanTests",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanMixedPaper",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanPairLimit",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanCorrelation",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanWeightBound",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineFactor",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineLimit",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineRatio",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineSpending",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanMomentSum",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineMoment",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineAccounting",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLemmaThree",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanWitnesses",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanGroupedMoment",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanWitnessGroups",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanDistinct",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanPairMoment",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanRetirementRisk",
+            "Conjectures.NoThreeInLine.DensityGain.PairFamilyBound",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanEarlierPairs",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanRootedWord",
+            "Conjectures.NoThreeInLine.DensityGain.SweepApplication",
+            "Conjectures.NoThreeInLine.DensityGain.SweepLimit",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineMass",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanShortLines",
+            "Conjectures.NoThreeInLine.DensityGain.SweepTails",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanActualRisk",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanActualWord",
+            "Conjectures.NoThreeInLine.DensityGain.RaySamples",
+            "Conjectures.NoThreeInLine.DensityGain.GridProfile",
+            "Conjectures.NoThreeInLine.DensityGain.GridLineSampling",
+            "Conjectures.NoThreeInLine.DensityGain.UniformDirections",
+            "Conjectures.NoThreeInLine.DensityGain.GridDirectionalRisk",
+            "Conjectures.NoThreeInLine.DensityGain.GridDirectionCover",
+            "Conjectures.NoThreeInLine.DensityGain.ActualPairRisk",
+            "Conjectures.NoThreeInLine.DensityGain.PencilCounts",
+            "Conjectures.NoThreeInLine.DensityGain.PencilOverlap",
+            "Conjectures.NoThreeInLine.DensityGain.ExceptionalPairMass",
+            "Conjectures.NoThreeInLine.DensityGain.SplitMomentSum",
+            "Conjectures.NoThreeInLine.DensityGain.PairWords",
+            "Conjectures.NoThreeInLine.DensityGain.ExceptionalExtensions",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanRetirementTail",
+            "Conjectures.NoThreeInLine.DensityGain.RiskMomentAssembly",
+            "Conjectures.NoThreeInLine.DensityGain.PairWordGeometry",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanBaseline",
+            "Conjectures.NoThreeInLine.DensityGain.PencilLabels",
+            "Conjectures.NoThreeInLine.DensityGain.PencilPrices",
+            "Conjectures.NoThreeInLine.DensityGain.PencilDecay",
+            "Conjectures.NoThreeInLine.DensityGain.PencilBudget",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanLineTail",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanPairTail",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanCancellation",
+            "Conjectures.NoThreeInLine.DensityGain.JointScanCancellationLimit",
+            "Conjectures.NoThreeInLine.DensityGain.FullDensityGain",
+            "Conjectures.NoThreeInLine.DensityGain",
+            "Conjectures.NoThreeInLine.DensityGainAllLargeN"
+          ],
+          "files": [
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGainAllLargeN",
+              "path": "Conjectures/NoThreeInLine/DensityGainAllLargeN.lean",
+              "bytes": 2641,
+              "sha256": "3c05beedcecdbac8f6b50d266e2190f9708158ea9be8bd9d78762173e43dd533",
+              "git_blob": "c97f2701f6a509a04f759da3f9eef4d1b2e94d17"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain",
+              "path": "Conjectures/NoThreeInLine/DensityGain.lean",
+              "bytes": 609,
+              "sha256": "2da445bae05609bc20ed167c8279ec3a72f362cc1c02b458b2ff8fecf630d33b",
+              "git_blob": "4c8ab3b6fc47c090f8e5435f8574c2cad3505375"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.FullDensityGain",
+              "path": "Conjectures/NoThreeInLine/DensityGain/FullDensityGain.lean",
+              "bytes": 1062,
+              "sha256": "0ca36da33549aada989d022947a416482bb0bdd19b051e2b1b5917820d39949c",
+              "git_blob": "7915187e36a4a04241725b1f8df9909f1b9768a2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.WholeAngular",
+              "path": "Conjectures/NoThreeInLine/DensityGain/WholeAngular.lean",
+              "bytes": 965,
+              "sha256": "6816e4e1b3df6daef16c6cd7b92ff85ebd9bc4b0cd26254d381b206ab2ac884e",
+              "git_blob": "b648de08060f51a076e510b612056d7a7e50185b"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerAllRoots",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerAllRoots.lean",
+              "bytes": 1686,
+              "sha256": "4eeb2effa81a278690ffe8e4d110ed208464060210770bd1c36b24c0c11617fd",
+              "git_blob": "b2c512ecfaf776e6a44693978da12aa4d75dab36"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRootAssembly",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRootAssembly.lean",
+              "bytes": 4275,
+              "sha256": "f0651ce14b3dceb8afd03fb7aef5274a64b9c18009ed4a5d6e9115d850e9d80a",
+              "git_blob": "1976a5b9932ae8681486cbfa0df07744c4faee0a"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegions",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegions.lean",
+              "bytes": 994,
+              "sha256": "1371ca7d2ca29dbb9296d61f897b80b518db25963d529f86d6ae701b31af5fc3",
+              "git_blob": "59269b66bd4e6a3ba3bf12312a23d25ed5d2d88e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerScore",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerScore.lean",
+              "bytes": 5991,
+              "sha256": "659e236960c32665e42402ae7f20e00536a6fb745c3838af4a2f3e15320b5cb2",
+              "git_blob": "855a419eb240fd2fd456ecfd1eefcb4dd55da916"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.FastIntegerRay",
+              "path": "Conjectures/NoThreeInLine/DensityGain/FastIntegerRay.lean",
+              "bytes": 3702,
+              "sha256": "daf54189f191c9cafe33054217865a9c715c6c7681005dea9019839495a8db8c",
+              "git_blob": "43313c423cee57046a95f5d0f2792c13ecacde98"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.IntegerRay",
+              "path": "Conjectures/NoThreeInLine/DensityGain/IntegerRay.lean",
+              "bytes": 4051,
+              "sha256": "c0474a8c010ccf644e18ae2221e8cdf8e95e426bf83183dc952766cc7992d87e",
+              "git_blob": "48a28b519ed2403fa85a0b962a2c0dfcd73225f5"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.WavefrontProgress",
+              "path": "Conjectures/NoThreeInLine/DensityGain/WavefrontProgress.lean",
+              "bytes": 102587,
+              "sha256": "ce1078310500d43222ad381abcbd3e93d843323ab9c38a164713b29b135218fc",
+              "git_blob": "d71fb3bfc225c20fcbdb5de01b6f1d39f4d7674f"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RegionalWideScores",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RegionalWideScores.lean",
+              "bytes": 1219,
+              "sha256": "debf7f0eeb63d990612c4f4fbc84df002b7db71e1d8b7370ec5fe2a13c1b4551",
+              "git_blob": "f123cd956165ff2164e8adbb3de289a0aa809c80"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RegionalScores",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RegionalScores.lean",
+              "bytes": 1067,
+              "sha256": "a71b1b1bbb351749a7b4b446946a47cd4b3493fd7b4e7248a8b81f77901e78b1",
+              "git_blob": "b37b58c22fa8c2ccd876cb035cef13d3df0a1a6b"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.BoxCover",
+              "path": "Conjectures/NoThreeInLine/DensityGain/BoxCover.lean",
+              "bytes": 11322,
+              "sha256": "c67d63b0983a9169d26d38782e3d1942c6a9cbca86f4321bf2d31de689821400",
+              "git_blob": "87bbd13e125649e3d25723e278c5f999bd85b6f3"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion00",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion00.lean",
+              "bytes": 425,
+              "sha256": "9a4e4d3b6c844997adca0fc173aac15ebced94df20232860ef4b6242fced51da",
+              "git_blob": "bd0952a5aa6f1a9f9663e725a3ba8f35b752ccbd"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerCompact",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerCompact.lean",
+              "bytes": 1024,
+              "sha256": "6733e5f211c8795547b4f909045763a51435bdf4025ac67025200ff32701340f",
+              "git_blob": "6c542cc4bd2693ea3a2ecf7e57a1d77028c61643"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRows",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRows.lean",
+              "bytes": 4727,
+              "sha256": "6123c0b7e1818358165e66e306eab59673442f17b516bd933b724bfa9e8d75d0",
+              "git_blob": "0059476c4428f4575851706b363b32c971cdfea0"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.FastCornerScore",
+              "path": "Conjectures/NoThreeInLine/DensityGain/FastCornerScore.lean",
+              "bytes": 7229,
+              "sha256": "5fd31c3f775f798cbd1a7b9f677559e4f92dadfe2b7a1ecafab419c6bc9c1f01",
+              "git_blob": "bc1c90875b07e690e4e8d8e931ca1b228fd8f15a"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerChoices",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerChoices.lean",
+              "bytes": 5650,
+              "sha256": "1103d12de45a0775a4b27e71561294f34a3cad0f49e640598b27ee3f9b3eff6b",
+              "git_blob": "1b915e48c7915dcb57e4a5d6f70f97069bd584bd"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerInterpolation",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerInterpolation.lean",
+              "bytes": 6977,
+              "sha256": "7fb4218b209e929123a2547d76bf4fc4d302f9d3b0798025b5fa18f34a700b1b",
+              "git_blob": "5405574d1c08a45050dca6c14aadd4f0fc3c21d2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerBlocks",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerBlocks.lean",
+              "bytes": 1332,
+              "sha256": "fc32c4b78926bd94bf25690698e159a11c5316a1b4b030dc7e66dabeb7743fa9",
+              "git_blob": "a3872ec89fd8a2b7e59c93a0cb00b1a101dec2bb"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion01",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion01.lean",
+              "bytes": 1214,
+              "sha256": "c7d723079956141a66bd1842ceadf1d35500ecc9e30c4649c768b8e20517e8c2",
+              "git_blob": "d8dea8220608ecf64a608dcb97e9203ef712630b"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion02",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion02.lean",
+              "bytes": 2491,
+              "sha256": "23059a961a73036913565b71025f783b6c298b19a85e9f67432e32af1ddefc30",
+              "git_blob": "29d6fd097d217694cea5312c5e3defe323fb99ce"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion03",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion03.lean",
+              "bytes": 23534,
+              "sha256": "661f6ed8594fe278dd51240ea0cd95c8c06bb7c2579af51adaf7f549d91f7519",
+              "git_blob": "f295a98b409c91b7f6b474c8ab56873144e5e20a"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion04",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion04.lean",
+              "bytes": 38415,
+              "sha256": "1549dd920089fbffc0b64d7a95c82bd12f99d8d9d541165c3fd3a9fc16e62f2a",
+              "git_blob": "018a249be3200ab849cf01b97e560bbf7b4eb70e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion05",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion05.lean",
+              "bytes": 3906,
+              "sha256": "e2eb5972d55f1f4a1cb858f4e556595131c8a91c55e92e1f8f1b53a7f984ab5d",
+              "git_blob": "aa69315090a59f0782df6c01af96afda0a32b002"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion11",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion11.lean",
+              "bytes": 9982,
+              "sha256": "045ebdb5d2dde184cc1b9262eb38d16efe30c76bb5260695c6c848672d42c71c",
+              "git_blob": "91efb96d9da3f1e7daf959c83a896aeb7931de61"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion12",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion12.lean",
+              "bytes": 40609,
+              "sha256": "398150e9611a81c46af0a23e2a9944c31a31a2e4e2c5efc07abd09bc73b7317b",
+              "git_blob": "6986b175fe4b96b80ba7b5715c94f5d252e479dd"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion13",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion13.lean",
+              "bytes": 74768,
+              "sha256": "62668483681fced0133e8aa944f2ab720bb35f481cdffa68313d1a591d4abc76",
+              "git_blob": "f136fbdef75862f732c482430c56d09a6e5ccebf"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion14",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion14.lean",
+              "bytes": 54780,
+              "sha256": "eaef7a4469296e68ed89ddc455300e52514842cd1772f1664537b3cbfa87483d",
+              "git_blob": "45db6a156c3340a73cdb14fc67d947351dce217e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion15",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion15.lean",
+              "bytes": 46547,
+              "sha256": "555df4ee6666b419ab4183124fb59ff5acc60f7f4e49830597445f3fecdc1731",
+              "git_blob": "2e0bb81374a620ea9b1ced2bb296d631177affea"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion22",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion22.lean",
+              "bytes": 19425,
+              "sha256": "e397c9ba3f4a9adba399d0db2671909e373c5ba6dfefeec8b06d7da48f06fa62",
+              "git_blob": "70afc0ecf8d1eec9ce39ffd7ef9bffbc55d5be73"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion23",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion23.lean",
+              "bytes": 49067,
+              "sha256": "285e224ee515e11323f63afefafd499e03cc21083c1a972afc1ce68d0c451426",
+              "git_blob": "1401ce1966d865175ab8025737e15ec58929e064"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion24",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion24.lean",
+              "bytes": 76670,
+              "sha256": "e4ac3d54e13636207b16e6e4eec0abfacca6a5e91c8aa318839fdbfe339ec21e",
+              "git_blob": "0d94d11d1a1729ee695c5ed1fe551da8223fb30b"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion25",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion25.lean",
+              "bytes": 64014,
+              "sha256": "b45f27d9e63063e6020a9b0321fe9ddd08ab12abbb4cd81c9418d75efc17a385",
+              "git_blob": "6dedde6a8eb30b7856ee23a04100f728a67b18a1"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion33",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion33.lean",
+              "bytes": 27502,
+              "sha256": "b14e0bca349db346d76ec2d9bac5c90314ff13a2cb851052cd674ee3c870cf1c",
+              "git_blob": "d484b91b8293a29ab58417c53cf35de44da7d0d4"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion34",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion34.lean",
+              "bytes": 24137,
+              "sha256": "9bce96afca6b00a4bbeede93f54f93883f5635d67a0b7d8f91ab217886072adf",
+              "git_blob": "fe7f578b59aab1a08193abbf4d438ad10a143bb6"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion35",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion35.lean",
+              "bytes": 66813,
+              "sha256": "6f305d6376d9371dce91f549a624c75c2d36d0e618dfd6344403944ed81c6c82",
+              "git_blob": "9649aa47b5cc9a622e5265a50239d74c1688cc66"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion44",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion44.lean",
+              "bytes": 6469,
+              "sha256": "43d5dd45dc9c7a3b82f87d654fd61228c85055b010c07565df22e973c3480e78",
+              "git_blob": "2eb832a11a329d40499ffc64bf370c3db7f94010"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion45",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion45.lean",
+              "bytes": 88055,
+              "sha256": "e75e1b0eae415b284f636bc5829769938352566b98c40d87dced1210926ed3c1",
+              "git_blob": "9a99f78a5ae4fa8cc18f839825248fbd415570c7"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion55",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRegion55.lean",
+              "bytes": 127064,
+              "sha256": "da2c145ebb039add8fd4209873d5ce384782d2430ded21770596bc9095b22e0b",
+              "git_blob": "9df0da15c087a7c8aa7c2161681b6b10e3dec881"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerCover",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerCover.lean",
+              "bytes": 2242,
+              "sha256": "0f07466de52bb7e7f9e6033c3c354d2233f16e9acc430a58497199fdbda38dda",
+              "git_blob": "17d0372e7beb2e02eb5a6cb70a29ab0306af50db"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerProof",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerProof.lean",
+              "bytes": 4951,
+              "sha256": "1454af0052b405d3c2a52ec6fd0d2c2cfb9d1ab58c5b87e94eb27829f36644e9",
+              "git_blob": "31c2df6f69d0bdef132f2ed8a6fb5d5901239716"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerAffine",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerAffine.lean",
+              "bytes": 2021,
+              "sha256": "49e32d4ada51722034fa77fb532f7b543181b0fa22f0eecf2da6037b2ef89d44",
+              "git_blob": "24aebc396024448f135b41c4ed78062c17470df2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerGeometry",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerGeometry.lean",
+              "bytes": 8602,
+              "sha256": "1ffcbd3589570141c38cf169f9bae714bd5165397f9f4d27158a88b497cfd937",
+              "git_blob": "314ca31ff02b209136cc0dc9b4d8bac756c85521"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RayScaledCrossings",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RayScaledCrossings.lean",
+              "bytes": 4016,
+              "sha256": "3f7d66ece69b1dae404c54401bea64771b1d4557d27b6a0b36e4235fc2ce9cb9",
+              "git_blob": "21f5a8fcafc07bdceb04687681ac70abcf12f9aa"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RayJumpSum",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RayJumpSum.lean",
+              "bytes": 7696,
+              "sha256": "281d7f0469cf16ac4e25b915c31f01003dcedf53a977e5fdfafdf1ba96545517",
+              "git_blob": "444f7169152c2ad2cc09000d71bb8f1d47f5fb61"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RayStripGeometry",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RayStripGeometry.lean",
+              "bytes": 6973,
+              "sha256": "3449e20c44a45b12a2cd7a03d17d1944f945854f9cce1ddc427cf5f05902c3c5",
+              "git_blob": "3cf9d71c5d14faa9e5ed8be859e97bc588355e40"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RoundRay",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RoundRay.lean",
+              "bytes": 5466,
+              "sha256": "8ddff26579f1e99a7f9ebe0dcd98725faebf6a84a64d18779e36bae61748e9fc",
+              "git_blob": "6c9b151a96053cc916f35b0a04b9695054be4cc7"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JumpScale",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JumpScale.lean",
+              "bytes": 6084,
+              "sha256": "513d58fb7dfec65c1c25e2a164763f8731bccf08bf1653d1b834f66b9160f5d9",
+              "git_blob": "1a2ba707f2513758700e67c15acaf5c296dc73db"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerCoordinates",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerCoordinates.lean",
+              "bytes": 2674,
+              "sha256": "741761191b46035f463a42406b8dd3719fe4baa6c4c94b8f9ca95654169fdbc1",
+              "git_blob": "79df3e2ac7a63693d5e92ceb5be1864453fef343"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.ChordBridge",
+              "path": "Conjectures/NoThreeInLine/DensityGain/ChordBridge.lean",
+              "bytes": 4695,
+              "sha256": "6afa22e4feb86c020244d4b05eb64a68ae4aa8b7db2dd20d341c00a4bff4be71",
+              "git_blob": "93c2abf3362e846d6b7fa789e1f2e29c72244e78"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.ProfileCap",
+              "path": "Conjectures/NoThreeInLine/DensityGain/ProfileCap.lean",
+              "bytes": 8900,
+              "sha256": "9601de64c9da0f573e1edefff5d211d997d8c8164275db5341e76935bd9377a0",
+              "git_blob": "45998e7895fd01fcd8a761a81870c2fef4921a07"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.BoardBoxes",
+              "path": "Conjectures/NoThreeInLine/DensityGain/BoardBoxes.lean",
+              "bytes": 1964,
+              "sha256": "820f69282b6bf040f0b90ee3937debfb9fb8dc75edcd1f441f0978df5b34d23c",
+              "git_blob": "5ee8619fab815c3a47807ef3f2c0eef0d7b0d72d"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRounding",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRounding.lean",
+              "bytes": 2953,
+              "sha256": "4fbf0f219e97551f0ba1f41723237fed8be55dad56bfa7890f27f48c8ed9d48f",
+              "git_blob": "31b915a54f90c7b0d5b069f19ee34b7bfdf373b2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRayAssembly",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerRayAssembly.lean",
+              "bytes": 4835,
+              "sha256": "0393e2e5c6f175d633c7487105f082fa00711de036f1c94ee20a5dc82a149e04",
+              "git_blob": "36012ff956976f7d2d33e0e8470241519077d1df"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerEnergy",
+              "path": "Conjectures/NoThreeInLine/DensityGain/CornerEnergy.lean",
+              "bytes": 3129,
+              "sha256": "d907e4d89eb1079277ddc867a5b23735b7f4bce16f45895717ff8d0f52998942",
+              "git_blob": "471493f8623530272274aad981e91f983e5d304f"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.AngularDomain",
+              "path": "Conjectures/NoThreeInLine/DensityGain/AngularDomain.lean",
+              "bytes": 3324,
+              "sha256": "1537911f32bb234934e76ea565223c36519c5e0547891498baa46c47265589b2",
+              "git_blob": "0c17feb79beb4aa463ffc476b38a1004a97102e5"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.SingleRayBound",
+              "path": "Conjectures/NoThreeInLine/DensityGain/SingleRayBound.lean",
+              "bytes": 3572,
+              "sha256": "30592d28efa411b4c35e617e6b4899ef77ea4da0b2a9bcc7b95001d020fdf47b",
+              "git_blob": "41ae8ff7ccf348daecba2410652a4bf981be8e0f"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanBaseline",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanBaseline.lean",
+              "bytes": 2740,
+              "sha256": "d648715a185675105f577e4285bfbe7f2cae069e5f4fa45b5c2d3b7f079f7f65",
+              "git_blob": "5091fa532575166d95ef9e41ca3afa59b1e89862"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanActualWord",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanActualWord.lean",
+              "bytes": 5847,
+              "sha256": "1444d49d56ab888d75cbd4f966c07f7dde722f9fd3148fb2d3dec965a235ee33",
+              "git_blob": "b1938f67651df0dbc1286b64927b57cbbc2f6777"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanRootedWord",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanRootedWord.lean",
+              "bytes": 11794,
+              "sha256": "45efe03d4a077bbb16443ba6644d8170ce3f13bb664c0cacb39bdbf67ff4980d",
+              "git_blob": "6fcc5ce4e4d7cb11043d84f80d933cdb99edb7d5"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanPairMoment",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanPairMoment.lean",
+              "bytes": 4933,
+              "sha256": "c485e6d937108f73b429edbdf9d6007c13d065c912f6e3ba86c8d9399978112f",
+              "git_blob": "927ba17b1f1db1cf88fef0a3eabd8de05fba6cb3"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanDistinct",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanDistinct.lean",
+              "bytes": 10782,
+              "sha256": "61df999fe72d1b0d043aa3cfc6cb912ac19c28f57fc404786097e2afb5500d7d",
+              "git_blob": "ccc070dee16b59094de9e67f0d5634f8b086e897"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanWitnessGroups",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanWitnessGroups.lean",
+              "bytes": 2543,
+              "sha256": "b2a1e8e6e667b0013ea46ccc6271725e551e12e6d96d34871b3ce2b460cc5bbe",
+              "git_blob": "3de3c722e2199d83f0c598fb8f42eb9207370d99"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanWitnesses",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanWitnesses.lean",
+              "bytes": 6416,
+              "sha256": "e98370acf7ba6aad72f5245e23fd68755d7f59f2ddd6944c425f51b372d73190",
+              "git_blob": "e852e0bca05f585e778c6393710854f2c413df8c"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLemmaThree",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLemmaThree.lean",
+              "bytes": 4731,
+              "sha256": "1dc984ce658dc90ea5f1f5e4ee99ca7f49556f458b1331753b66006e8ddad06a",
+              "git_blob": "5978a82a587d7298b67399a4a71221cd2e9c2a2c"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanCorrelation",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanCorrelation.lean",
+              "bytes": 4478,
+              "sha256": "0cccd42239cce02bda30c511f03211379397097433e758606aeef55bf353f806",
+              "git_blob": "1e88be2742628b128e33386e50c8bec376aa7b16"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanMixedPaper",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanMixedPaper.lean",
+              "bytes": 11765,
+              "sha256": "b74058755b25a5f1c238e1a51fdf1b8bf7d87c6352bbbc2aae25a21b7a1d4622",
+              "git_blob": "aec83aa79540725e8b389df10eae5d3fc666a749"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanMixed",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanMixed.lean",
+              "bytes": 18515,
+              "sha256": "00272e98374de7feb35cd03e5928c7ff1db3ee11b8474fe0ca785f24cc736868",
+              "git_blob": "9fdb24380049fafe3bd584a2c98e9eea915636db"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanGeometry",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanGeometry.lean",
+              "bytes": 3531,
+              "sha256": "2406fca0bf67a3ed6eceb8aaa11cf90efbb6862ae122239c5f111535819d5e01",
+              "git_blob": "ac18f4921ec589036ebba4db071c699c3076d36b"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanRetirement",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanRetirement.lean",
+              "bytes": 5996,
+              "sha256": "33af93404ffb6e75ec649002014e8916534c81759d2dabfe80163134a2eea20f",
+              "git_blob": "e5e8237c00ddd96f1f5a2e2c4816dcbb6e4bdeee"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanStopping",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanStopping.lean",
+              "bytes": 5879,
+              "sha256": "517ed6aeb347038c253897daa2efe99371de37d4e08c95b1e90fd67ff91ed327",
+              "git_blob": "e3c31b5e00a360674a63d499b1d83591d43005e6"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScan",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScan.lean",
+              "bytes": 8862,
+              "sha256": "8d024906d4a70e6331fcb7bc3070346697386d87b4f8ec85edfcb31b5a36527f",
+              "git_blob": "e12b83784386dbd41e48ca5c3971268d2583fce6"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanTests",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanTests.lean",
+              "bytes": 6284,
+              "sha256": "2adc999cf0694d0fcd61b9062b56707afd96662f21027de57d8a57f54c37b1b4",
+              "git_blob": "17170030257cd8917ee87985fe4d9ec3c049ff6d"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanPaper",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanPaper.lean",
+              "bytes": 7810,
+              "sha256": "e27f40094a8cdaa5f513e40068a609c8730b354e92fecff2ddf7b4b65c8ae316",
+              "git_blob": "6ccbed28f37a580ad9da75c4b56547fbf0ecb3aa"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLedger",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLedger.lean",
+              "bytes": 5722,
+              "sha256": "06dedf5bd5e13c278bfa40212f14a19773402c092c56739110b022d0c3ece15a",
+              "git_blob": "1880affab46d067d9d9490c66cefc8eff350451a"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanPath",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanPath.lean",
+              "bytes": 2649,
+              "sha256": "58378ae02247eefca9415a302715db0d4003bb35b3ba186750a0a997777c008b",
+              "git_blob": "00a580376c6f6d04015a235d01bf4e9d3771a98d"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanPairLimit",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanPairLimit.lean",
+              "bytes": 3796,
+              "sha256": "3aad34807e60a1d7e72c2c0e7607b39f120714d809ae1663ccd6f63d9988b2e2",
+              "git_blob": "0a98cd48d6c1e24476655ce00d5578c04cd3a1e4"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineSpending",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineSpending.lean",
+              "bytes": 6539,
+              "sha256": "31f2ea9666c9ef93384832ce9fa4c504851dfbba6315ac118dcaa4c340fc6b01",
+              "git_blob": "d8da8509a29cd24e878d0931733d0a49fa34a981"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineRatio",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineRatio.lean",
+              "bytes": 6216,
+              "sha256": "2b2fcff57380f519691bdf9fe7c9df34f7de1f265e06effc3023ec2079da11ee",
+              "git_blob": "73125b59d1289232a508ea5a4c4693f2e3e13f60"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineLimit",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineLimit.lean",
+              "bytes": 4018,
+              "sha256": "374a1b70bb3216d2b9d18b4d11cc62700f5776ab705bd5d3bdb9f39a47d57d0c",
+              "git_blob": "7ccd0e30e6c933c9cd3737cdab86329cee829f71"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineFactor",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineFactor.lean",
+              "bytes": 5866,
+              "sha256": "243c6a7c68656f55e49686246325e74f542973a6c05f5894d07fbe27e43a5bdb",
+              "git_blob": "d89aa626a33eb55598e3ccc28f46d881a32d138f"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanWeightBound",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanWeightBound.lean",
+              "bytes": 4989,
+              "sha256": "199fb9266b5dbcd9e4f64d076c97f86dc34950de583dbcb8d7e20abcfb4a03d8",
+              "git_blob": "293da3149977e39e244f62b7823a3de7ff780171"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineAccounting",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineAccounting.lean",
+              "bytes": 13568,
+              "sha256": "e5db276e11175fc65c8febd58f93ddd98e74c589245af65c1465aeed457ba877",
+              "git_blob": "f0993bff8bffb85cd936a8e8fec4a46dcd36a711"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineMoment",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineMoment.lean",
+              "bytes": 4582,
+              "sha256": "3b14b6869ab2514ffd536e4dc1e885ea8c8a16e45855dda1907ae5b8af0eb84c",
+              "git_blob": "94aca8f9c36c689342f97cde16139baff3fe60d1"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanMomentSum",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanMomentSum.lean",
+              "bytes": 4130,
+              "sha256": "da90568ba8e87bc352b8ca420bde09a29979a7c2ffd704af554c07bbb59c474e",
+              "git_blob": "79345cd93a0f36c55967b95041bc70162a262c81"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanGroupedMoment",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanGroupedMoment.lean",
+              "bytes": 6540,
+              "sha256": "ff3260300a487bfa5b91a2fd1fa49ec50b3429e7b98fb8181aa83efffb53969e",
+              "git_blob": "ab9c27cc4403766d4dbaba6b56c3a1a21dbe3348"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanEarlierPairs",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanEarlierPairs.lean",
+              "bytes": 12477,
+              "sha256": "e5cb4633b507287a6cbe137c0c14680782005cd58f535fdd251d373f221e65f2",
+              "git_blob": "7b1d5b73716b041612dbb332f503f7589548e616"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanRetirementRisk",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanRetirementRisk.lean",
+              "bytes": 7380,
+              "sha256": "132f5ee5a64c806408fdd6990ccc20c6b2873535c68541b7a77df6b3d0eb7506",
+              "git_blob": "3ad7f6b8fd9f12a08f601299fc352243a3df61d8"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PairFamilyBound",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PairFamilyBound.lean",
+              "bytes": 4173,
+              "sha256": "e5e8c9b9fc01bbcb54944524ba8bb82df6183752586b5893708c674eeb435300",
+              "git_blob": "af5b27f242488fd5a77e1b705a8932786ecc6ee4"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanActualRisk",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanActualRisk.lean",
+              "bytes": 5603,
+              "sha256": "92cf27fb0065b4e8be4e85f6a1260881478b328aef873c9feacecd2af6764abe",
+              "git_blob": "c0be71a880b009f4126e202108b74974b84d1fec"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanShortLines",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanShortLines.lean",
+              "bytes": 5251,
+              "sha256": "fd576b4c88bec59f63e34fbc908dbd8af88eee5c2a38b673a21fd97ac7d71db3",
+              "git_blob": "9c0e92b43fd9929a6c9c3a9256f68359d2e92b1e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineMass",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineMass.lean",
+              "bytes": 8148,
+              "sha256": "3f810ed7a69e33c1f238a6d9ff5ba2206af58daac00a1fddaedb72069a12a657",
+              "git_blob": "5bb47011b074276916511a5e3f7d5607a5ae4ab1"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.SweepLimit",
+              "path": "Conjectures/NoThreeInLine/DensityGain/SweepLimit.lean",
+              "bytes": 3393,
+              "sha256": "289e4ef34791f60477d70cd50177dd3be8e42f9bdb9ae814fe70d45219a6461c",
+              "git_blob": "dbe5f2f9ee7351134a03ece85dc29fc4dc4d6334"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.SweepApplication",
+              "path": "Conjectures/NoThreeInLine/DensityGain/SweepApplication.lean",
+              "bytes": 2913,
+              "sha256": "3bf6ffba459e118f182d1c96f646ded7ed8161c0ff8de20dfe13f2c2394d9c25",
+              "git_blob": "e3729c0db4108d3d43088ad8c1e079a6bc601877"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.SweepTails",
+              "path": "Conjectures/NoThreeInLine/DensityGain/SweepTails.lean",
+              "bytes": 2992,
+              "sha256": "58c49f4cfdd36bfb58191d23d1a12c7dc965eabfb1c370e260383dd321995792",
+              "git_blob": "0df42f6c74a468ab17df5c4feab0c0393fcd39cb"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RiskMomentAssembly",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RiskMomentAssembly.lean",
+              "bytes": 6943,
+              "sha256": "87e052ade07ccb7fbd4c75ee2cfc7488306948a090997a826a0edb738d06b94f",
+              "git_blob": "88de2efbb494ac4e2e3bd9d13d20e98a09511f37"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.ActualPairRisk",
+              "path": "Conjectures/NoThreeInLine/DensityGain/ActualPairRisk.lean",
+              "bytes": 5817,
+              "sha256": "46af5d5a1160457c3236953d3a32daae759b6fffedddb4b2c067eb3ba2771e5d",
+              "git_blob": "01cbc4bac0707afe543289e3b98d913451fffb22"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.GridDirectionCover",
+              "path": "Conjectures/NoThreeInLine/DensityGain/GridDirectionCover.lean",
+              "bytes": 5841,
+              "sha256": "f92a8e54a229b1f7289857b6411bac5195549edad0cd276fd06621b14bd55525",
+              "git_blob": "251f604d4b18548593f9fe2af8beb754c0dcb8fd"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.GridDirectionalRisk",
+              "path": "Conjectures/NoThreeInLine/DensityGain/GridDirectionalRisk.lean",
+              "bytes": 5006,
+              "sha256": "fb09a8a70f832fe59422e802c658c12ea7cd63e90035c1ded38688e42cb56710",
+              "git_blob": "74dcd048e2751d47ffcab2cae01800bd221e268e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.GridLineSampling",
+              "path": "Conjectures/NoThreeInLine/DensityGain/GridLineSampling.lean",
+              "bytes": 5339,
+              "sha256": "08ea828e673e39075bcae997012d343faf5e0cc4331fb5b40f818524d1858ebe",
+              "git_blob": "3d3edff6c08b63a3a714adb9931850474e4ec265"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.GridProfile",
+              "path": "Conjectures/NoThreeInLine/DensityGain/GridProfile.lean",
+              "bytes": 6381,
+              "sha256": "03c27346310668bed6932c286cbc3cc613385b4d229cf7125dec1a354092378a",
+              "git_blob": "fc006294d73f8a38a8d9a14b703c2158eedaecf8"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RaySamples",
+              "path": "Conjectures/NoThreeInLine/DensityGain/RaySamples.lean",
+              "bytes": 5613,
+              "sha256": "d9bb2674e94a5c440cf75791bcc8a266b74eab80eb593651f13dfe26859239db",
+              "git_blob": "3eab53d971506a4d1a6bf93981b9b784dfd7dc89"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.UniformDirections",
+              "path": "Conjectures/NoThreeInLine/DensityGain/UniformDirections.lean",
+              "bytes": 3516,
+              "sha256": "b8abfad407938f8b5b28ee378819b51fdc864371dc02f66d7f952f3091fb2610",
+              "git_blob": "3db31458516ee2f41ce400d052220a8613c06446"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PairWords",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PairWords.lean",
+              "bytes": 3441,
+              "sha256": "5b4b71dc327c4d07813faab86bae30726a896cfd0770202bbb96a17dd3743de0",
+              "git_blob": "53556bc62b86e4677bf32abd89b24243c1b37af6"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.ExceptionalPairMass",
+              "path": "Conjectures/NoThreeInLine/DensityGain/ExceptionalPairMass.lean",
+              "bytes": 5530,
+              "sha256": "be0d725760147e7bfec37c549e972d64ca59ffeac1a12fd85662b058f86ad819",
+              "git_blob": "b15be2e98e291f78d589574bbdd1472f3d47cfb7"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilOverlap",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilOverlap.lean",
+              "bytes": 8113,
+              "sha256": "8976f9a4b1798b0b343cfdfd519525e9d44f750f1dbb955556bd0ebb3b754be5",
+              "git_blob": "211ee1e8e3f6c54980178a5c65d051ae040c423e"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilCounts",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilCounts.lean",
+              "bytes": 6540,
+              "sha256": "c4cc2006c10e250ba699173bab9ec902f3f215b36c35e5a33c8e95d90067809e",
+              "git_blob": "9ec91704421cd5baa58b7cfbefb9cbe67a69d986"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.SplitMomentSum",
+              "path": "Conjectures/NoThreeInLine/DensityGain/SplitMomentSum.lean",
+              "bytes": 5315,
+              "sha256": "bea70f6c44d07535d7a53a75f75d925a608d24513b521a0bef49cd958014ee0b",
+              "git_blob": "7caa233ce35af15e5bd443f7e6e468696176efad"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.ExceptionalExtensions",
+              "path": "Conjectures/NoThreeInLine/DensityGain/ExceptionalExtensions.lean",
+              "bytes": 4800,
+              "sha256": "8089169627a14d80c88ca3b748cad53df3d64a1be1be3313b97dfa57fcc12c8f",
+              "git_blob": "a6e8d76d0eac58b7b884ea56ab4217e941d50884"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanRetirementTail",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanRetirementTail.lean",
+              "bytes": 5396,
+              "sha256": "bf7bf386e20ef575988910de7b02db40613fe2e3130a147227eac11bed9b2861",
+              "git_blob": "a4d3f74ded8b6283965f41d91987859f50dc52c6"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PairWordGeometry",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PairWordGeometry.lean",
+              "bytes": 3228,
+              "sha256": "edbf3b3bde5c2a0156b8035d8ed7bf6c8afe7cb03976bd91b75097a16ee38520",
+              "git_blob": "df47887c7ea6842c6b4105be2d8a20c443d624c2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanCancellationLimit",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanCancellationLimit.lean",
+              "bytes": 1657,
+              "sha256": "b50eda5884478fb14e00835be0458ffb0e44bce37a48664a0658cfc68123a869",
+              "git_blob": "ba99c17f060e9ce9ccb0154098a7014a09ceb5a5"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanCancellation",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanCancellation.lean",
+              "bytes": 6817,
+              "sha256": "8163f52e801b2d15e222113eb77df59fe1617318994fc6675d4c40c91a1c0c68",
+              "git_blob": "10164da475a81c00bf81c91cc23ca33bbb3353bb"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanPairTail",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanPairTail.lean",
+              "bytes": 9013,
+              "sha256": "46848bac96a525b81456159df9aefaa0cf2aa99aeafc22424008a1c603a2f5c0",
+              "git_blob": "02e0371d483f00f21953fe826157f29cd9820faf"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilBudget",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilBudget.lean",
+              "bytes": 1862,
+              "sha256": "a3ffa2c1a9cfbcd625bc4eb9212dee818e9595772dfa1f2037fcdf94ee24b277",
+              "git_blob": "15146c595096818db581f3755c0ed55ecbc000d9"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilPrices",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilPrices.lean",
+              "bytes": 8630,
+              "sha256": "a1b8b02e54d59a6eec49de013c9571240e7310ad14e2162fcf59f12e9cf41ca5",
+              "git_blob": "eee4605432633d38fbc1187fffa9cd5e5b9e5c41"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilLabels",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilLabels.lean",
+              "bytes": 3763,
+              "sha256": "2f0baeb76d5ca90ea387b0ddf1fb4878c9937d51ea8e993338072ae81f222336",
+              "git_blob": "bbba73ac49b85466a3d0f613006978a4aff51885"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.PencilDecay",
+              "path": "Conjectures/NoThreeInLine/DensityGain/PencilDecay.lean",
+              "bytes": 3415,
+              "sha256": "477ae1420cc565d6ccb991a9c3b25e97fbdc5b794a9144bec6a4490bfc7ca2cb",
+              "git_blob": "5c175289f6907591a19ca7e060e9e20d88b1d880"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.JointScanLineTail",
+              "path": "Conjectures/NoThreeInLine/DensityGain/JointScanLineTail.lean",
+              "bytes": 6349,
+              "sha256": "c07b8a75f429d44b5dd1288739b2739b5528355323ff9a23e492a0f215122d0d",
+              "git_blob": "34ef04167dfdf9e64c393a6baf34351f92502beb"
+            }
+          ]
+        },
+        "build_checkpoint": {
+          "generated_at_utc": "2026-12-12T01:33:12.814440+00:00",
+          "source_commit": "762c8e6972025590d824ad965b8da34794e4b2e1",
+          "manifest_sha256": "e6800f2b183a335aef35d1dc5434e438431c226bfde6968df606a8314062e687",
+          "results_snapshot_sha256": "fbc3f4b000664d83f884f2dc3281e5b2f48c66a743d8a00f1402dd6c6b574de0",
+          "source_verified_count": 121,
+          "source_total_bytes": 1471270,
+          "successful_module_count": 27,
+          "failed_module_count": 0,
+          "total_module_count": 121,
+          "endpoint_audit_complete": false,
+          "outputs": [
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.WavefrontProgress",
+              "source_sha256": "ce1078310500d43222ad381abcbd3e93d843323ab9c38a164713b29b135218fc",
+              "olean_sha256": "3cd6eb63021f3fd99128b5b65803f584b22dc95baeb4fd39e4443cf17b1afaa8",
+              "olean_bytes": 5066432,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 23.192,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.IntegerRay",
+              "source_sha256": "c0474a8c010ccf644e18ae2221e8cdf8e95e426bf83183dc952766cc7992d87e",
+              "olean_sha256": "fa205cfd6b37774e9ccf17a5e32f4a1084ebd14ab6696e752e6f7ed00ad91632",
+              "olean_bytes": 333496,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 17.654,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.FastIntegerRay",
+              "source_sha256": "daf54189f191c9cafe33054217865a9c715c6c7681005dea9019839495a8db8c",
+              "olean_sha256": "be29c179c2593731b881c3c94551b2399e7c7b6211e8d16b21bd0e681828211e",
+              "olean_bytes": 325600,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 16.622,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerScore",
+              "source_sha256": "659e236960c32665e42402ae7f20e00536a6fb745c3838af4a2f3e15320b5cb2",
+              "olean_sha256": "b2840f4f8f47d10beb02f8428d2577ab8ef808838b5d80500d91ffe59a25d732",
+              "olean_bytes": 557384,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 17.696,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.BoxCover",
+              "source_sha256": "c67d63b0983a9169d26d38782e3d1942c6a9cbca86f4321bf2d31de689821400",
+              "olean_sha256": "e0bbd27fa5c83a15895f9e6fbda44c81e3bda2bd75e8f83c4c7acab804e7081f",
+              "olean_bytes": 646488,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 17.719,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RegionalScores",
+              "source_sha256": "a71b1b1bbb351749a7b4b446946a47cd4b3493fd7b4e7248a8b81f77901e78b1",
+              "olean_sha256": "415de52bc7b5b99f4b4ff33fb2cd60a2d9a46a749a69f6e01bdb2bdad5d54a57",
+              "olean_bytes": 104792,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 18.734,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.RegionalWideScores",
+              "source_sha256": "debf7f0eeb63d990612c4f4fbc84df002b7db71e1d8b7370ec5fe2a13c1b4551",
+              "olean_sha256": "017488c3f6ea27e3b73adaa03beab82e2110d02955cfc3dce7448c05f1a1327c",
+              "olean_bytes": 113576,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 18.221,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegions",
+              "source_sha256": "1371ca7d2ca29dbb9296d61f897b80b518db25963d529f86d6ae701b31af5fc3",
+              "olean_sha256": "4b222cef888a40df87464e9340ebf8f4c1dd969a98e4862e1621f50443a3fdbc",
+              "olean_bytes": 103424,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 17.179,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRootAssembly",
+              "source_sha256": "f0651ce14b3dceb8afd03fb7aef5274a64b9c18009ed4a5d6e9115d850e9d80a",
+              "olean_sha256": "833fb3316ae9ec4db2d2b5c6b7948224192fcaa9ffd57eebee50ea1a679d9385",
+              "olean_bytes": 369208,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.11,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerInterpolation",
+              "source_sha256": "7fb4218b209e929123a2547d76bf4fc4d302f9d3b0798025b5fa18f34a700b1b",
+              "olean_sha256": "b61d15e7dfd8767f2191fcfe8c3d85e9c98dc9443f614bb90d365d8ccd4b8020",
+              "olean_bytes": 628224,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.419,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerChoices",
+              "source_sha256": "1103d12de45a0775a4b27e71561294f34a3cad0f49e640598b27ee3f9b3eff6b",
+              "olean_sha256": "0c37b82dffac9a44851d19af817a21d55dae3192865bd3196d701b18b29ac67a",
+              "olean_bytes": 273192,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.064,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerBlocks",
+              "source_sha256": "fc32c4b78926bd94bf25690698e159a11c5316a1b4b030dc7e66dabeb7743fa9",
+              "olean_sha256": "16928188beb1273efd05e374c914ba19a3c993dc1e022269c0a3f45f57ba87b7",
+              "olean_bytes": 198424,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 18.452,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.FastCornerScore",
+              "source_sha256": "5fd31c3f775f798cbd1a7b9f677559e4f92dadfe2b7a1ecafab419c6bc9c1f01",
+              "olean_sha256": "8b3f91a48fd8e21ef7c0d89da8d974ff2a7a0b07b518ae25f5ef4f0d13b4aef2",
+              "olean_bytes": 400480,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.121,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRows",
+              "source_sha256": "6123c0b7e1818358165e66e306eab59673442f17b516bd933b724bfa9e8d75d0",
+              "olean_sha256": "d6b75a6bd52b5174ca99c646bd4854bb5136fcf8cf248ea6494eefc1dde62141",
+              "olean_bytes": 318696,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.606,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerCompact",
+              "source_sha256": "6733e5f211c8795547b4f909045763a51435bdf4025ac67025200ff32701340f",
+              "olean_sha256": "f6b9ca4067b9f2b9d05ff9aaa3341c2df1418762a35415594634fd1db7f38440",
+              "olean_bytes": 19480,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 17.524,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion00",
+              "source_sha256": "9a4e4d3b6c844997adca0fc173aac15ebced94df20232860ef4b6242fced51da",
+              "olean_sha256": "586ec861ec41f8505db40319b1ecb047aed5b6ac77a8630915a1df59147d4aa9",
+              "olean_bytes": 15048,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 18.787,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion01",
+              "source_sha256": "c7d723079956141a66bd1842ceadf1d35500ecc9e30c4649c768b8e20517e8c2",
+              "olean_sha256": "fe3e97c32f2bf80194ed049fc497d69004b47ac19b435f2ee29738477871195d",
+              "olean_bytes": 29496,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 19.701,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion02",
+              "source_sha256": "23059a961a73036913565b71025f783b6c298b19a85e9f67432e32af1ddefc30",
+              "olean_sha256": "dac87e5f44868d3a86cebf701ee616f67d7d9d580917d39a7ad8b707061cbb90",
+              "olean_bytes": 52432,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 26.355,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion03",
+              "source_sha256": "661f6ed8594fe278dd51240ea0cd95c8c06bb7c2579af51adaf7f549d91f7519",
+              "olean_sha256": "c86a94de84f531e7b919420149f4c9b72a6733470e4d130bb250933ccbb02818",
+              "olean_bytes": 381056,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 179.597,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion04",
+              "source_sha256": "1549dd920089fbffc0b64d7a95c82bd12f99d8d9d541165c3fd3a9fc16e62f2a",
+              "olean_sha256": "5077c8413cb6e9bb4c2a5fcd3b1d0ca53626b3af3ffab71299f6ec274d055354",
+              "olean_bytes": 606888,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 294.04,
+              "runner": "initial_sequential"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion05",
+              "source_sha256": "e2eb5972d55f1f4a1cb858f4e556595131c8a91c55e92e1f8f1b53a7f984ab5d",
+              "olean_sha256": "f8bbe8802e696086317525000b797d04fc0a2638d3de044d319cdcbef5e8d530",
+              "olean_bytes": 76048,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 36.717,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion11",
+              "source_sha256": "045ebdb5d2dde184cc1b9262eb38d16efe30c76bb5260695c6c848672d42c71c",
+              "olean_sha256": "d8a0e32d5dd0bb0590ef0a825c23a2acdf55597417c751ca0bbcb56d352577f9",
+              "olean_bytes": 164928,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 73.876,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion12",
+              "source_sha256": "398150e9611a81c46af0a23e2a9944c31a31a2e4e2c5efc07abd09bc73b7317b",
+              "olean_sha256": "c526d46b7f08db80ac25f1949002c6d64f039cddb1d8db1fac4587c5088d56eb",
+              "olean_bytes": 638000,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 428.701,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion13",
+              "source_sha256": "62668483681fced0133e8aa944f2ab720bb35f481cdffa68313d1a591d4abc76",
+              "olean_sha256": "1a72eb09bdc61eb5d3a074dc438324a2e76c85f21d799edee1c7a724af209296",
+              "olean_bytes": 1145672,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 809.08,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion14",
+              "source_sha256": "eaef7a4469296e68ed89ddc455300e52514842cd1772f1664537b3cbfa87483d",
+              "olean_sha256": "74d6f2a8edd89612b8106862b239e1a98f9fb52525e5509a48bcb2160ab10db9",
+              "olean_bytes": 850112,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 616.672,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion15",
+              "source_sha256": "555df4ee6666b419ab4183124fb59ff5acc60f7f4e49830597445f3fecdc1731",
+              "olean_sha256": "08cb3551224056d5b7e4411135ef162f074c5604a6a27f1a8c04d44e4077d944",
+              "olean_bytes": 732840,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 479.236,
+              "runner": "dependency_scheduler_max_2"
+            },
+            {
+              "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion22",
+              "source_sha256": "e397c9ba3f4a9adba399d0db2671909e373c5ba6dfefeec8b06d7da48f06fa62",
+              "olean_sha256": "542f58366bcb7006f4325514af242a2d9fd904793c3ec62fea25cced95e33fbb",
+              "olean_bytes": 309360,
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "log_bytes": 0,
+              "seconds": 191.78,
+              "runner": "dependency_scheduler_max_2"
+            }
+          ]
+        },
+        "compile_results": [
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.WavefrontProgress",
+            "exit_code": 0,
+            "seconds": 23.192
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.IntegerRay",
+            "exit_code": 0,
+            "seconds": 17.654
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.FastIntegerRay",
+            "exit_code": 0,
+            "seconds": 16.622
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerScore",
+            "exit_code": 0,
+            "seconds": 17.696
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.BoxCover",
+            "exit_code": 0,
+            "seconds": 17.719
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.RegionalScores",
+            "exit_code": 0,
+            "seconds": 18.734
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.RegionalWideScores",
+            "exit_code": 0,
+            "seconds": 18.221
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegions",
+            "exit_code": 0,
+            "seconds": 17.179
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRootAssembly",
+            "exit_code": 0,
+            "seconds": 19.11
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerInterpolation",
+            "exit_code": 0,
+            "seconds": 19.419
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerChoices",
+            "exit_code": 0,
+            "seconds": 19.064
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerBlocks",
+            "exit_code": 0,
+            "seconds": 18.452
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.FastCornerScore",
+            "exit_code": 0,
+            "seconds": 19.121
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRows",
+            "exit_code": 0,
+            "seconds": 19.606
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerCompact",
+            "exit_code": 0,
+            "seconds": 17.524
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion00",
+            "exit_code": 0,
+            "seconds": 18.787
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion01",
+            "exit_code": 0,
+            "seconds": 19.701
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion02",
+            "exit_code": 0,
+            "seconds": 26.355
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion03",
+            "exit_code": 0,
+            "seconds": 179.597
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion04",
+            "exit_code": 0,
+            "seconds": 294.04
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion05",
+            "exit_code": 0,
+            "seconds": 36.717,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion11",
+            "exit_code": 0,
+            "seconds": 73.876,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion12",
+            "exit_code": 0,
+            "seconds": 428.701,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion13",
+            "exit_code": 0,
+            "seconds": 809.08,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion14",
+            "exit_code": 0,
+            "seconds": 616.672,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion15",
+            "exit_code": 0,
+            "seconds": 479.236,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          },
+          {
+            "module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion22",
+            "exit_code": 0,
+            "seconds": 191.78,
+            "runner": "dependency_scheduler_max_2",
+            "lean_path_file": "isolated-lean-path.txt"
+          }
+        ],
+        "source_provenance": {
+          "source_commit": "762c8e6972025590d824ad965b8da34794e4b2e1",
+          "compiler_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "compiler_sha256": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532",
+          "external_imports": [
+            "Mathlib"
+          ],
+          "installed_packages": [
+            {
+              "package": "aesop",
+              "git_commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+            },
+            {
+              "package": "batteries",
+              "git_commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+            },
+            {
+              "package": "Cli",
+              "git_commit": "50810f72af7618bee62fe9800dc26e806c188703"
+            },
+            {
+              "package": "importGraph",
+              "git_commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+            },
+            {
+              "package": "LeanSearchClient",
+              "git_commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+            },
+            {
+              "package": "mathlib",
+              "git_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+            },
+            {
+              "package": "plausible",
+              "git_commit": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+            },
+            {
+              "package": "proofwidgets",
+              "git_commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+            },
+            {
+              "package": "Qq",
+              "git_commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+            }
+          ],
+          "independent_leanchecker_replay": false
+        },
+        "mathlib_dependency_comparison": [
+          {
+            "name": "plausible",
+            "lock_rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "installed_rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+            "matches": true
+          },
+          {
+            "name": "LeanSearchClient",
+            "lock_rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "installed_rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+            "matches": true
+          },
+          {
+            "name": "importGraph",
+            "lock_rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "installed_rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+            "matches": true
+          },
+          {
+            "name": "proofwidgets",
+            "lock_rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "installed_rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+            "matches": true
+          },
+          {
+            "name": "aesop",
+            "lock_rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "installed_rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+            "matches": true
+          },
+          {
+            "name": "Qq",
+            "lock_rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "installed_rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+            "matches": true
+          },
+          {
+            "name": "batteries",
+            "lock_rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "installed_rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+            "matches": true
+          },
+          {
+            "name": "Cli",
+            "lock_rev": "50810f72af7618bee62fe9800dc26e806c188703",
+            "installed_rev": "50810f72af7618bee62fe9800dc26e806c188703",
+            "matches": true
+          }
+        ],
+        "upstream_build_files": [
+          {
+            "name": "lean-toolchain",
+            "git_blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+            "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+            "bytes": 25,
+            "lean_toolchain": "leanprover/lean4:v4.36.0"
+          },
+          {
+            "name": "lakefile.toml",
+            "git_blob": "c7644ee3f6b68976e533e8bc9ef25c6a98e494e3",
+            "sha256": "9210c88cb9f69706aa3c9f7a768749398d5a2f5ddec134b7b699c8764d118819",
+            "bytes": 1531,
+            "mathlib_pin": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          }
+        ],
+        "closure_modules": 121,
+        "passed": 27,
+        "failed": 0,
+        "endpoint_audit": "pending",
+        "active_module": "Conjectures.NoThreeInLine.DensityGain.CornerRegion23",
+        "endpoint_audit_complete": false,
+        "lean_path_boundary": {
+          "first_twenty_modules": "Exact extracted closure first, legacy checkout fallback last; every custom import was an earlier successful exact module.",
+          "subsequent_modules": "Exact extracted closure and pinned installed package/core objects only; legacy fallback excluded.",
+          "cached_mathlib_independently_replayed": false
+        }
+      }
+    },
+    {
+      "id": "abc-bsd",
+      "endpoint": "Conjectures.JoshiAbc.LlzFreyCentralBoundsToAbc / LlzBsdToAbc",
+      "famous_conjecture": "ABC and BSD",
+      "classification": "conditional reduction; H1/H2 and abstract BSD data remain assumptions",
+      "verification": {
+        "compile_results": [
+          {
+            "module": "Conjectures.JoshiAbc.LlzBsdToAbc",
+            "exit_code": 0,
+            "seconds": 40.546,
+            "sha256": "5a87bbc65a8d2a19d511cffe5f061461a9e690a0aadfac6c7aaced4b746807ca",
+            "path": "lean/Conjectures/JoshiAbc/LlzBsdToAbc.lean",
+            "git_blob": "9c0e1de34084cc052a7fb8dbddd3335b8a89d781",
+            "bytes": 13593
+          },
+          {
+            "module": "Conjectures.JoshiAbc.LlzAbcExponentTransfer",
+            "exit_code": 0,
+            "seconds": 22.342,
+            "sha256": "32ac6ae3838ceba1c73b03d30fa1d0eb66e7316571ee7c4094c3d87574142ae9",
+            "path": "lean/Conjectures/JoshiAbc/LlzAbcExponentTransfer.lean",
+            "git_blob": "883795811fc6e8fb935854ba938c0484b88a790f",
+            "bytes": 5200
+          },
+          {
+            "module": "Conjectures.JoshiAbc.LlzFreyCentralBoundsToAbc",
+            "exit_code": 0,
+            "seconds": 21.681,
+            "sha256": "932c34813a9b312f5f3ce0f5339228446660a859d5946cefe4fa6cf616350dc0",
+            "path": "lean/Conjectures/JoshiAbc/LlzFreyCentralBoundsToAbc.lean",
+            "git_blob": "4f9a789e65925e58a85c1579c1375d87083f006b",
+            "bytes": 7184
+          }
+        ],
+        "environment": {
+          "lean": "redacted-local-toolchain-path",
+          "lean_path": "redacted-local-toolchain-path",
+          "endpoint_exit_code": 0
+        },
+        "modules": 3,
+        "passed": 3,
+        "failed": 0,
+        "endpoint_axioms": "[propext, Classical.choice, Quot.sound]",
+        "transfer_discharged_axioms": "[propext, Classical.choice, Quot.sound]",
+        "endpoint_audit_exit_code": 0
+      }
+    },
+    {
+      "id": "odd-perfect-obstruction",
+      "endpoint": "Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction",
+      "famous_conjecture": "odd perfect number conjecture",
+      "classification": "countermodel to insufficient local premises; not a result about odd perfect numbers",
+      "verification": {
+        "compiled_with_jacobian_closure": true,
+        "endpoint_axioms": "[propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "source_blob_verification": {
+    "source_commit": "762c8e6972025590d824ad965b8da34794e4b2e1",
+    "source_tree_sha": "be1199e922ca0f684138d93b8d54df8d0491bb8b",
+    "method": "Exact Git object bytes; recomputed blob SHA-1, SHA-256 and length. Report source paths resolve in the frozen tree.",
+    "report_link_count": 14,
+    "unique_report_source_count": 14,
+    "files": [
+      {
+        "path": "lean/Conjectures/Erdos/SmoothTriplesDyadicFourierTail.lean",
+        "git_blob": "f78aeb644a61543267a11fa83f5910650f913e88",
+        "sha256": "51d3dbc5da8a88611c2772f29a4b50cc009bcd2ef4d8cc61a0cbb951b617025d",
+        "bytes": 9157
+      },
+      {
+        "path": "lean/Conjectures/JoshiAbc/LlzBsdToAbc.lean",
+        "git_blob": "9c0e1de34084cc052a7fb8dbddd3335b8a89d781",
+        "sha256": "5a87bbc65a8d2a19d511cffe5f061461a9e690a0aadfac6c7aaced4b746807ca",
+        "bytes": 13593
+      },
+      {
+        "path": "lean/Conjectures/JoshiAbc/LlzFreyCentralBoundsToAbc.lean",
+        "git_blob": "4f9a789e65925e58a85c1579c1375d87083f006b",
+        "sha256": "932c34813a9b312f5f3ce0f5339228446660a859d5946cefe4fa6cf616350dc0",
+        "bytes": 7184
+      },
+      {
+        "path": "lean/Conjectures/Legendre/RedThetaUniformWeightPrimeRigidity.lean",
+        "git_blob": "0228cd15f05c5ce2ccc19db6b6f793fdcc7cc965",
+        "sha256": "d44f9b2429af01b3d168dbf612b0be320da66200270178ca77b938af9734114a",
+        "bytes": 89029
+      },
+      {
+        "path": "lean/Conjectures/NoThreeInLine/DensityGain/FullDensityGain.lean",
+        "git_blob": "7915187e36a4a04241725b1f8df9909f1b9768a2",
+        "sha256": "0ca36da33549aada989d022947a416482bb0bdd19b051e2b1b5917820d39949c",
+        "bytes": 1062
+      },
+      {
+        "path": "lean/Conjectures/NoThreeInLine/DensityGain/ProfileCap.lean",
+        "git_blob": "45998e7895fd01fcd8a761a81870c2fef4921a07",
+        "sha256": "9601de64c9da0f573e1edefff5d211d997d8c8164275db5341e76935bd9377a0",
+        "bytes": 8900
+      },
+      {
+        "path": "lean/Conjectures/NoThreeInLine/DensityGain/SweepTails.lean",
+        "git_blob": "0df42f6c74a468ab17df5c4feab0c0393fcd39cb",
+        "sha256": "58c49f4cfdd36bfb58191d23d1a12c7dc965eabfb1c370e260383dd321995792",
+        "bytes": 2992
+      },
+      {
+        "path": "lean/Conjectures/NoThreeInLine/DensityGain/WavefrontProgress.lean",
+        "git_blob": "d71fb3bfc225c20fcbdb5de01b6f1d39f4d7674f",
+        "sha256": "ce1078310500d43222ad381abcbd3e93d843323ab9c38a164713b29b135218fc",
+        "bytes": 102587
+      },
+      {
+        "path": "lean/Conjectures/OddPerfect/RedAbundancyDivisorDataObstruction.lean",
+        "git_blob": "b627e5b4822e93c823aff33f963d0808a12626a2",
+        "sha256": "146e4d1642817edba291aa2aea3266df156fe2e3082e32b054277e85640cf4ae",
+        "bytes": 3833
+      },
+      {
+        "path": "lean/Conjectures/PlanarJacobian/GaloisCase.lean",
+        "git_blob": "6e3483a6daf8d8da5cafb0c9fb7a7fc82e21816e",
+        "sha256": "ba3e2dfa3b24470224df56fc217316032a2117d7930ab69d4c3f029699285738",
+        "bytes": 70769
+      },
+      {
+        "path": "lean/Conjectures/PlanarJacobian/GenericDegreeAtLeastThree.lean",
+        "git_blob": "08ddc01761b5bd05237526671012759324b83a74",
+        "sha256": "22026fca4c30409f3f5bc0ac6b0b2f87f9c4f10890f815bdf8ec63c75edac5ba",
+        "bytes": 2372
+      },
+      {
+        "path": "lean/Conjectures/PlanarJacobian/ThreeLayerInverse.lean",
+        "git_blob": "36427b04ffef945fc889856aa897fdb5ce4b2cc0",
+        "sha256": "d6d21a2de83fb27ad37581d3106efba1ad9803d370efbeb61bd2eaeea7d2b6f2",
+        "bytes": 43740
+      },
+      {
+        "path": "lean/Conjectures/Tfc/Route251.lean",
+        "git_blob": "b432bad7c252362d160404ec35678c1db257ce2d",
+        "sha256": "c142061b235e7506238a1581f9ebdab734cf31fc439bd54eec9b8ad7a12eca64",
+        "bytes": 5445
+      },
+      {
+        "path": "lean/Conjectures/TwinPrimes/VaughanPerronWeightedRectangleError.lean",
+        "git_blob": "b7604889f5b1e52a45eccbca74bd277cd7664144",
+        "sha256": "81f16e5e0738a98e667f4dc0c10883e70791ae1c5ef06b8bb2793504086668a6",
+        "bytes": 34131
+      }
+    ]
+  },
+  "endpoint_logs": {
+    "jacobian-kernel-check/logs/EndpointAudit.log": {
+      "sha256": "c0acd00acdd5d79880f125ffdc9e1acc8fbd606f92884dc3aa51809c828475e4",
+      "bytes": 5290,
+      "axiom_output": [
+        "'Conjectures.PlanarJacobian.ThreeLayerInverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Conjectures.OddPerfect.RedAbundancyDivisorDataObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "printed_type": "theorem Conjectures.PlanarJacobian.ThreeLayerInverse.{u_1} : ∀ (k : Type u_1) [inst : Field k] [CharZero k],\n  let A := MvPolynomial (Fin 2) k;\n  have X := MvPolynomial.X;\n  have J := fun P Q =>\n    (MvPolynomial.pderiv 0) P * (MvPolynomial.pderiv 1) Q - (MvPolynomial.pderiv 1) P * (MvPolynomial.pderiv 0) Q;\n  have Inv := fun F => ∃ G, (fun i => (MvPolynomial.bind₁ F) (G i)) = X ∧ (fun i => (MvPolynomial.bind₁ G) (F i)) = X;\n  ∀ (h : ℕ) (U V W : Fin 2 → A),\n    0 < h →\n      (∀ (i : Fin 2),\n          MvPolynomial.IsHomogeneous (U i) (1 + h) ∧\n            MvPolynomial.IsHomogeneous (V i) (1 + 2 * h) ∧ MvPolynomial.IsHomogeneous (W i) (1 + 3 * h)) →\n        have F := fun i => X i + U i + V i + W i;\n        J (F 0) (F 1) = 1 → Inv F"
+    },
+    "abc-kernel-check/EndpointAudit.log": {
+      "sha256": "11cdcf7da8932496433a870adaeae41995cd7d911afcef003fff92f9364d56a8",
+      "bytes": 307,
+      "axiom_output": [
+        "'Conjectures.JoshiAbc.LlzBsdToAbc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Conjectures.JoshiAbc.LlzAbcExponentTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Conjectures.JoshiAbc.LlzFreyCentralBoundsToAbc' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_and_stderr": "'Conjectures.JoshiAbc.LlzBsdToAbc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Conjectures.JoshiAbc.LlzAbcExponentTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Conjectures.JoshiAbc.LlzFreyCentralBoundsToAbc' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "abc-kernel-check/TransferDischarged.log": {
+      "sha256": "2f5e369870157c37161a0c5713fc18d347990337345c7ae4de708a4e1d3e27fb",
+      "bytes": 218,
+      "axiom_output": [
+        "'LlzFreyCentralBoundsToAbc_transfer_discharged' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_and_stderr": "'LlzFreyCentralBoundsToAbc_transfer_discharged' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n"
+    }
+  },
+  "excluded_or_nonclosing": [
+    "GRN (excluded per user instruction; this is not a claim that GRH is proved)",
+    "Corradi-Katai (excluded per user instruction)",
+    "log-rank PR #527 (already merged; not duplicated)",
+    "Legendre",
+    "twin prime",
+    "Erdos smooth triples",
+    "Choquard/Riesz"
+  ],
+  "toolchain": {
+    "lean": "4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "independent_leanchecker_replay": false
+  },
+  "reproduction": {
+    "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/762c8e6972025590d824ad965b8da34794e4b2e1",
+    "steps": [
+      "Obtain each lean/<manifest path> from the frozen Git blob and verify SHA-1/SHA-256.",
+      "Install Lean 4.36.0 and the Mathlib revision in toolchain; build Mathlib and its pinned packages.",
+      "Set LEAN_PATH to the extracted project module root followed by package/core object directories.",
+      "In the extracted module root, follow manifest topological_order and run lean -o <module/path>.olean <module/path>.lean.",
+      "After every dependency succeeds, import the endpoint modules and run #print axioms on the fully qualified declarations."
+    ],
+    "compile_result_scope": "Custom-module source rebuild against an installed pinned Mathlib object cache; not an independent replay of Mathlib."
+  },
+  "literature_artifacts": [
+    {
+      "artifact": "nakai_baba_1977.pdf",
+      "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/8846/ojm14_02_08.pdf",
+      "sha256": "c755896d078f9527c7af2ad89e44bb14a21f680b75ecd08638df2daa9d486147",
+      "bytes": 740820,
+      "locator": "Theorems 1, 2, 3; printed pages 405-406"
+    },
+    {
+      "artifact": "arxiv_2612_12629.pdf",
+      "url": "https://arxiv.org/pdf/2612.12629v1",
+      "sha256": "58a2283e06eae4cdcc5c38fc0e9fccb9455b78bacbf245ad72264399abc3f7e2",
+      "bytes": 478943,
+      "locator": "Theorem 1 and sections 4-5"
+    },
+    {
+      "artifact": "campbell1973.pdf",
+      "url": "https://doi.org/10.1007/BF01349234",
+      "sha256": "26645035d84b168480fdd207e05e7a2dce82583cc9a158ea46c5919c1fc2a68c",
+      "bytes": 384676,
+      "locator": "printed theorem, page 244"
+    },
+    {
+      "artifact": "razar1979.pdf",
+      "url": "https://doi.org/10.1007/BF02764906",
+      "sha256": "30aad71f1b3e7a5b611cb93dbc0ed9f8b717898fcbfaec63387d53ec41b01be2",
+      "bytes": 416788,
+      "locator": "Theorem 2, printed page 101"
+    }
+  ]
+}

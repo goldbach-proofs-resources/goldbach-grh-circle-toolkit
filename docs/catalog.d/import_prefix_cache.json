@@ -1,0 +1,15 @@
+{
+  "id": "import_prefix_cache",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "Compile a topologically ordered batch of legacy Lean modules in one process with exact import-prefix reuse.",
+  "path": "scripts/import_prefix_cache.py",
+  "argv": ["python", "scripts/import_prefix_cache.py", "--help"],
+  "requires": "Python 3.10+ standard library and the Lean 4.36.0 release compiler",
+  "output": "A new directory of compiled artifacts and per-module prefix-hit and elapsed-time reports.",
+  "references": [
+    "scripts/lean/ImportPrefixCache.lean",
+    "tests/test_import_prefix_cache.py",
+    "docs/attribution.d/import_prefix_cache.md"
+  ]
+}

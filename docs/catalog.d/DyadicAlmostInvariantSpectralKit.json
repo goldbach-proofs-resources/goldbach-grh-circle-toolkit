@@ -1,0 +1,39 @@
+{
+  "id": "DyadicAlmostInvariantSpectralKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "2-adic almost-invariant frequency set combinatorial entropy bounds, doubling fixed-point reduction, odd-denominator doubling-orbit lower bounds, and R-step L^2-mixing equidistribution bridge.",
+  "path": "lean/GoldbachCircleToolkit/DyadicAlmostInvariantSpectralKit.lean",
+  "import": "GoldbachCircleToolkit.DyadicAlmostInvariantSpectralKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.card_bitFlipCount_le",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.re_dyadicExpAvg_eq_one_sub_two_sinSqAvg",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.doubling_fixed_point_reduction",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.sin_sq_ge_half_of_middle",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.odd_mod_doubling_hit_middle",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.odd_mod_dyadicSinSqAvg_lower",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.iterated_walk_l2_mixing_bound",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.spectral_clearing_to_equidistribution",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectral.major_arc_tail_split_bound"
+  ],
+  "references": [
+    "lean/Examples/DyadicAlmostInvariantSpectralKitDemo.lean",
+    "docs/attribution.d/DyadicAlmostInvariantSpectralKit.md"
+  ]
+}

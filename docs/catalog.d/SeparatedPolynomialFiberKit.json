@@ -1,0 +1,32 @@
+{
+  "id": "SeparatedPolynomialFiberKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound the regular points in a fiber of a square system of sums of univariate polynomials over any field. A divided difference determinant gives the bound d^n for positive degree bound d, even if the fiber contains infinitely many singular points.",
+  "path": "lean/GoldbachCircleToolkit/SeparatedPolynomialFiberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.systemValue",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.jacobian",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.dividedMatrix",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.secant_value",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.secant_self",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.secant_mul",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.secant_zero",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.secant_expansion",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.coefficientMatrix",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.monomialValue",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.expand_det",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.rank_bound",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.card_le_of_regular",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.regularFiber",
+    "GoldbachCircleToolkit.SeparatedPolynomialFiber.regularFiber_encard_le"
+  ],
+  "import": "GoldbachCircleToolkit.SeparatedPolynomialFiberKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/SeparatedPolynomialFiberKitDemo.lean",
+    "docs/attribution.d/SeparatedPolynomialFiberKit.md"
+  ]
+}

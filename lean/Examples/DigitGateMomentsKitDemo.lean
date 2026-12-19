@@ -1,4 +1,6 @@
+/- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
 import GoldbachCircleToolkit.DigitGateMomentsKit
+import GoldbachCircleToolkit.CosineTransferKit
 
 namespace GoldbachCircleToolkit.DigitGateMomentsKit
 section
@@ -138,3 +140,171 @@ theorem DigitGateMomentsKitDemo (θ : ℝ) :
 end DigitalAdditiveResearchExamples
 end
 end GoldbachCircleToolkit.DigitGateMomentsKit
+
+namespace GoldbachCircleToolkit.DigitGateMomentsKit
+section
+namespace DigitalAdditiveResearchExamples
+
+open MeasureTheory ProbabilityTheory Real
+
+/-- With counting measure on three atoms, two observations are exactly on the
+excluded endpoints. Tilting by log 2 with step twice that gives a strictly
+positive lower bound using only the three moment values. -/
+theorem threeAtomTiltDemo :
+    (11 / 64 : ℝ) ≤ Measure.count.real {i : Fin 3 | -1 < (i.val : ℝ) - 1 ∧ (i.val : ℝ) - 1 < 1} := by
+  let D : Fin 3 → ℝ := fun i => (i.val : ℝ) - 1
+  have hm (v : ℝ) :
+      mgf D Measure.count v = (exp v)⁻¹ + 1 + exp v := by
+    unfold mgf
+    rw [integral_count, Fin.sum_univ_three]
+    norm_num [D, Real.exp_neg]
+  have hu : 0 ≤ log 2 := Real.log_nonneg (by norm_num)
+  have hh : 0 ≤ 2 * log 2 := by positivity
+  have hi (v : ℝ) : Integrable (fun i => exp (v * D i)) Measure.count := Integrable.of_finite
+  have he : exp (log 2) = 2 := exp_log (by norm_num)
+  have he₂ : exp (2 * log 2) = 4 := by rw [two_mul, Real.exp_add, he]; norm_num
+  have hL : mgf D Measure.count (log 2 - 2 * log 2) ≤ 7 / 2 := by
+    rw [hm, Real.exp_sub, he, he₂]
+    norm_num
+  have hC : 7 / 2 ≤ mgf D Measure.count (log 2) := by
+    rw [hm, he]
+    norm_num
+  have hR : mgf D Measure.count (log 2 + 2 * log 2) ≤ 73 / 8 := by
+    rw [hm, Real.exp_add, he, he₂]
+    norm_num
+  refine le_trans ?_ (IntervalTilt.lower_le_measure_of_three_moments
+    (measurable_of_finite D) hu hh (hi _) (hi _) hL hC hR (-1) 1)
+  norm_num [Real.exp_neg, he₂, he]
+
+end DigitalAdditiveResearchExamples
+end
+end GoldbachCircleToolkit.DigitGateMomentsKit
+
+namespace GoldbachCircleToolkit
+open MeasureTheory ProbabilityTheory Real
+open GoldbachCircleToolkit.DigitGateMomentsKit.IntervalTilt
+
+namespace Interval64
+
+/-- The two numerical moment certificates force at least 1/250 of the
+probability into the open interval (0.64, 5.76). -/
+theorem interval_mass {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {D : Ω → ℝ} (hD : Measurable D)
+    (h₂ : Integrable (fun x => exp (2 * D x)) μ)
+    (hc : 538 / 100 ≤ mgf D μ 1) (hr : mgf D μ 2 ≤ 435) :
+    1 / 250 ≤ μ.real {x | 64 / 100 < D x ∧ D x < 576 / 100} := by
+  have scale (x : ℝ) (hx : x < 1) : exp (64 * x) ≤ (1 / (1 - x)) ^ 64 := by
+    have h : exp x ≤ 1 / (1 - x) := by
+      rw [le_div_iff₀ (by linarith : 0 < 1 - x), mul_comm, ← le_div_iff₀ (exp_pos x),
+        one_div, ← Real.exp_neg]
+      linarith [Real.add_one_le_exp (-x)]
+    rw [show (64 : ℝ) = ↑(64 : ℕ) by norm_num, Real.exp_nat_mul]
+    exact pow_le_pow_left₀ (exp_pos _).le h _
+  have ha : exp (64 / 100) ≤ 191 / 100 := by
+    rw [show (64 / 100 : ℝ) = 64 * (1 / 100) by norm_num]
+    exact (scale _ (by norm_num)).trans (by norm_num)
+  have hb : exp (576 / 100) ≤ 419 := by
+    rw [show (576 / 100 : ℝ) = 64 * (9 / 100) by norm_num]
+    exact (scale _ (by norm_num)).trans (by norm_num)
+  have hn : exp (-(576 / 100)) ≤ 403 / 100000 := by
+    rw [show (-(576 / 100) : ℝ) = 64 * (-9 / 100) by norm_num]
+    exact (scale _ (by norm_num)).trans (by norm_num)
+  have hl : Integrable (fun x => exp ((1 - 1) * D x)) μ := by simp
+  have hu : Integrable (fun x => exp ((1 + 1) * D x)) μ := by
+    simpa only [one_add_one_eq_two] using h₂
+  have hL : mgf D μ (1 - 1) ≤ 1 := by simp
+  have hR : mgf D μ (1 + 1) ≤ 435 := by simpa only [one_add_one_eq_two] using hr
+  refine le_trans ?_ (lower_le_measure_of_three_moments hD (by norm_num) (by norm_num)
+    hl hu hL hc hR (64 / 100) (576 / 100))
+  rw [le_div_iff₀ (exp_pos _)]
+  simp only [one_mul, neg_mul, mul_one]
+  linarith only [ha, hb, hn]
+
+end Interval64
+end GoldbachCircleToolkit
+
+namespace GoldbachCircleToolkit
+/-! A two-mode example on (0,1] with the exponential moments as explicit inputs.
+The endpoints of the target interval are excluded. -/
+
+open MeasureTheory ProbabilityTheory Real CosineTransfer
+
+namespace IntervalExample
+
+noncomputable def V : ℝ → ℝ := potential 10 (-3) 30
+
+theorem V_eq (x : ℝ) :
+    V x = 1 / 3 * cos (2 * π * x) - 1 / 10 * cos (4 * π * x) := by
+  norm_num [V, potential, wave]
+  rw [show 2 * π * 2 * x = 4 * π * x by ring]
+  ring
+
+noncomputable def D (x : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range 64, V ((3 : ℝ)^i * x)
+
+theorem continuous_D : Continuous D := by
+  unfold D V
+  exact continuous_finsetSum _ fun i _ =>
+    (continuous_potential _ _ _).comp (continuous_const.mul continuous_id)
+
+theorem twice_D (x : ℝ) :
+    2 * D x = ∑ i ∈ Finset.range 64, potential 20 (-6) 30 ((3 : ℝ)^i * x) := by
+  rw [D, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  norm_num [V, potential]
+  ring
+
+/-- Two moment certificates give a lower bound on the probability for the average. -/
+theorem interval_mass
+    (h1 : 538 / 100 ≤ ∫ x in Set.Ioc (0 : ℝ) 1,
+      exp (∑ i ∈ Finset.range 64, potential 10 (-3) 30 ((3 : ℝ)^i * x)))
+    (h2 : (∫ x in Set.Ioc (0 : ℝ) 1,
+      exp (∑ i ∈ Finset.range 64, potential 20 (-6) 30 ((3 : ℝ)^i * x))) ≤ 435) :
+    1 / 250 ≤ (volume.restrict (Set.Ioc (0 : ℝ) 1)).real
+      {x | 1 / 100 < D x / 64 ∧ D x / 64 < 9 / 100} := by
+  let μ := volume.restrict (Set.Ioc (0 : ℝ) 1)
+  have : IsProbabilityMeasure μ := ⟨by simp [μ]⟩
+  have hi : Integrable (fun x => exp (2 * D x)) μ :=
+    (Real.continuous_exp.comp ((continuous_const (y := (2 : ℝ))).mul continuous_D)).integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
+  have hc : 538 / 100 ≤ mgf D μ 1 := by
+    simp only [mgf, one_mul]
+    exact h1
+  have hr : mgf D μ 2 ≤ 435 := by
+    simp only [mgf, twice_D]
+    exact h2
+  have he : {x | 1 / 100 < D x / 64 ∧ D x / 64 < 9 / 100} =
+      {x | 64 / 100 < D x ∧ D x < 576 / 100} := by
+    ext x
+    simp only [Set.mem_ofPred_eq]
+    constructor <;> rintro ⟨h, h'⟩ <;> constructor <;> linarith
+  rw [he]
+  exact Interval64.interval_mass continuous_D.measurable hi hc hr
+
+end IntervalExample
+end GoldbachCircleToolkit
+
+namespace GoldbachCircleToolkit
+/-! The base-three, 64-step open interval bound with no moment assumptions.
+The two independent integer witnesses refer to the same function D. -/
+
+open MeasureTheory CosineTransfer
+namespace IntervalExample
+
+theorem first_moment :
+    538 / 100 ≤ ∫ x in Set.Ioc (0:ℝ) 1, Real.exp (D x) := by
+  exact le_trans (by norm_num) (Dense.mixed_one 64).1
+
+theorem second_moment :
+    (∫ x in Set.Ioc (0:ℝ) 1, Real.exp (2 * D x)) ≤ 435 := by
+  simp_rw [twice_D]
+  exact le_trans (Dense.mixed_two 64).2 (by norm_num)
+
+/-- Both endpoints are excluded. No probability or moment premise remains. -/
+theorem certified :
+    1 / 250 ≤ (volume.restrict (Set.Ioc (0 : ℝ) 1)).real
+      {x | 1 / 100 < D x / 64 ∧ D x / 64 < 9 / 100} := by
+  apply interval_mass first_moment
+  simpa only [twice_D] using second_moment
+
+end IntervalExample
+end GoldbachCircleToolkit

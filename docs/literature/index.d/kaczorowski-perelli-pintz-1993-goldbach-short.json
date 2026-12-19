@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "kaczorowski-perelli-pintz-1993-goldbach-short",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "A note on the exceptional set for Goldbach's problem in short intervals",
+  "title_alt": [
+    "卡乔罗夫斯基–佩雷利–平茨（1993，附 1995 正式勘误）短区间哥德巴赫问题例外集注记"
+  ],
+  "authors": [
+    "Jerzy Kaczorowski",
+    "Alberto Perelli",
+    "János Pintz"
+  ],
+  "year": 1993,
+  "language": "en",
+  "venue": "Monatshefte für Mathematik 116(3-4) (1993), 275-282 (Corrigendum: 119(3) (1995), 215-216)",
+  "identifiers": {
+    "doi": "10.1007/bf01301533",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2042017973",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros",
+      "farey-sobolev"
+    ],
+    "hypotheses": [
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "MajorArcGRH",
+      "TwistedPrimeSumGRH",
+      "CongruenceVarianceCircleKit",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "GRH 下短区间二元哥德巴赫例外集 E(N, H) 与素数指数和 L^2 方差研究的代表作，但 1993 原文方程 (18) 存在由 D. A. Goldston 指出的技术缺陷，必须与 1995 年正式勘误（Monatsh. Math. 119, 215-216）合并援引。",
+  "key_results": [
+    "Investigates the short-interval binary Goldbach exceptional set E(N, H) = #{even 2n in [N, N+H] : 2n != p_1 + p_2} under GRH via localized L^2 prime-exponential-sum mean-square variance on the circle.",
+    "Demonstrates how short-interval localization scales the GRH L^2 exceptional-set budget with window length H and powers of log N (yielding bounds of shape H^{1/2} (log N)^c and existence of Goldbach numbers in short intervals of polylogarithmic length under GRH).",
+    "CRITICAL ERRATA RECORD: D. A. Goldston identified a technical error in equation (18) of the 1993 article; the authors published a formal Corrigendum in Monatsh. Math. 119(3) (1995), 215-216 (DOI 10.1007/bf01293671, OpenAlex W2028853611) rectifying the parameter estimation and logarithmic factors."
+  ],
+  "digest_path": "docs/literature/digests/kaczorowski-perelli-pintz-1993-goldbach-short.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.1007/bf01301533 + Corrigendum DOI 10.1007/bf01293671 / OpenAlex W2042017973 & W2028853611 + verify_batch_9a.py short-interval Goldbach L^2 scaling check)",
+    "summary": "GRH 短区间二元哥猜例外集 E(N, H) 与素数指数和 L^2 方差分析的经典文献，但存在已发表的重大勘误（1995 Corrigendum 修复了 Goldston 指出的 1993 原文方程 (18) 技术缺口）；下游引用严禁单独照抄 1993 原文未经修正的对数指数，必须联立 1995 勘误与后续 Languasco-Perelli 改进文献核对。",
+    "caveats": [
+      "重大已发表勘误（MUST CITE WITH 1995 CORRIGENDUM）：D. A. Goldston 指出 1993 原文方程 (18) 的估计存在技术错误，原作者于 1995 年在同一期刊发表正式勘误 Corrigendum（Monatsh. Math. 119(3), 215-216, doi:10.1007/bf01293671, OpenAlex W2028853611）修正参数与对数幂次；引用本文时切勿仅凭 1993 原版宣称更强的对数因子。",
+      "条件依赖与常数非显式性：核心短区间界严格依赖 Dirichlet L-函数的 GRH，隐含常数非显式（constants_effective: false），且受纯 L^2 圆法地板与 B09 逐点障碍制约，无法消除短区间内可能残留的稀疏例外。",
+      "本次核查范围边界：1993 原文与 1995 勘误均为 Springer 付费期刊，本次核查基于 OpenAlex/DOI 一手元数据、二级文献勘误追踪与 Python 短区间经验方差标度验证，未对原始付费 PDF 逐行审读；工程/定理级精确对数指数请务必直读 1995 勘误原文与后续 Languasco-Perelli 论文。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01301533",
+        "notes": "1993 原文：Monatshefte für Mathematik 116(3-4) (1993), 275-282 官方 DOI（OpenAlex W2042017973）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01293671",
+        "notes": "1995 正式勘误（Corrigendum）：Monatshefte für Mathematik 119(3) (1995), 215-216 官方 DOI（OpenAlex W2028853611），必须与 1993 原文配套阅读。"
+      }
+    ],
+    "copyright_note": "Springer Monatshefte für Mathematik 版权期刊文献及勘误；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、勘误警示与官方 DOI 指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1995-corrigendum",
+    "versions": [
+      {
+        "version": "1993-published",
+        "date": "1993",
+        "note": "Monatsh. Math. 116(3-4) (1993), 275-282 (contains equation (18) gap noted by D. A. Goldston)"
+      },
+      {
+        "version": "1995-corrigendum",
+        "date": "1995",
+        "note": "Corrigendum: Monatsh. Math. 119(3) (1995), 215-216 (DOI 10.1007/bf01293671, OpenAlex W2028853611)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

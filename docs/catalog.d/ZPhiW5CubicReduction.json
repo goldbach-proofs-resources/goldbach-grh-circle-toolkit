@@ -1,0 +1,21 @@
+{
+  "id": "ZPhiW5CubicReduction",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Self-contained UFD and unit-descent machinery for Z[phi], with norm-Euclidean division, coprime cube splitting, unit reduction modulo cubes, and reduction of W_5(y) = v^3 to a cubic Thue equation.",
+  "path": "lean/GoldbachCircleToolkit/ZPhiW5CubicReduction.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi",
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi.mul_comm",
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi.zphi_euclid_div",
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi.zphi_coprime_mul_eq_cube",
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi.zphi_unit_mod_cubes",
+    "GoldbachCircleToolkit.ZPhiW5CubicReduction.ZPhi.W5_cube_implies_thue"
+  ],
+  "references": [
+    "lean/Examples/ZPhiW5CubicReductionDemo.lean",
+    "docs/attribution.d/ZPhiW5CubicReduction.md"
+  ],
+  "import": "GoldbachCircleToolkit.ZPhiW5CubicReduction",
+  "imports": []
+}

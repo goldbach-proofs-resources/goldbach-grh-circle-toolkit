@@ -7,7 +7,7 @@
 - **作者与出处**：Eryk Schiller，[`arXiv:2611.37492v1`](https://arxiv.org/abs/2611.37492)（2026-11-27，31 页）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（独立复现了原始 175,187 文件 Alpöge Lean 归档的构建与公理审计，并准确厘清了「中间平凡谓词 vs 闭定理真值」的逻辑边界；但未评审且工程复用应转向精简版 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)）
 - **核心假设**：无条件（`unconditional`——形式化构建与类型论可靠性审计）
-- **关联本仓模块**：[`JUNK_VALUES.md`](../../JUNK_VALUES.md)、[`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)、[`audit_statements.py`](../../../scripts/audit_statements.py)、[`decentralized_verifier.py`](../../../scripts/decentralized_verifier.py)
+- **关联本仓模块**：[`JUNK_VALUES.md`](../../guides/JUNK_VALUES.md)、[`JunkValueKit.lean`](../../../lean/GoldbachCircleToolkit/JunkValueKit.lean)、[`audit_statements.py`](../../../scripts/audit_statements.py)、[`decentralized_verifier.py`](../../../scripts/decentralized_verifier.py)
 
 ## 2. 核心问题与一页导读
 
@@ -21,7 +21,7 @@ Eryk Schiller 在 31 页独立审计报告 `arXiv:2611.37492` 中从工程复现
 
 - **形式化验证信任边界准则（方法论原则）**：
   - **有效情形（中间谓词退化）**：若闭定理 `⊢ T`（无外部假前提）由可靠内核在标准公理下证毕，即使中间辅助定义 `P x := True` 退化，最终结论 `T` 仍为真（中间定义仅为证明草稿中的可消除弯路）；
-  - **致命失效情形（陈述本身退化，对照本仓 [`JUNK_VALUES.md`](../../JUNK_VALUES.md)）**：若**顶层陈述** `T` 本身包含自定义错误定义、发散 `∑'` / 无 `MemLp` 守卫积分等 Mathlib 垃圾值（J1D/J3）或空真区间（V1/V2），导致前提 `H` 恒假或目标 `T` 恒真，则即使内核通过、公理洁净，证明也毫无数学意义！
+  - **致命失效情形（陈述本身退化，对照本仓 [`JUNK_VALUES.md`](../../guides/JUNK_VALUES.md)）**：若**顶层陈述** `T` 本身包含自定义错误定义、发散 `∑'` / 无 `MemLp` 守卫积分等 Mathlib 垃圾值（J1D/J3）或空真区间（V1/V2），导致前提 `H` 恒假或目标 `T` 恒真，则即使内核通过、公理洁净，证明也毫无数学意义！
 - **可复现审计脚本与依赖图检查流程**：记录了针对超大规模 Lean 工程的完整构建、公理打印与传递依赖遍历方法，可与本仓 [`decentralized_verifier.py`](../../../scripts/decentralized_verifier.py) 的离线沙箱 + `loadExts := false` 纯内核回放协议对照参考。
 
 ## 4. 核心证明思路与形式化切入点
@@ -33,11 +33,11 @@ Eryk Schiller 在 31 页独立审计报告 `arXiv:2611.37492` 中从工程复现
 ## 5. 已知勘误、边界局限与排雷警示
 
 - **审计版本时效性**：本文针对 2026-11-20 的 175,187 文件原始归档；2026-11-25 发布的精简版 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)（794 模块，6 独立检查器核验）在工程与可读性上已全面取代原始庞大归档。
-- **防止误用本文结论替垃圾值陈述辩护**：本文论证仅适用于「无未证假前提的忠实闭定理」；对于**条件定理** `H → C`，如果前提 `H` 内部因垃圾值变成 `False`（或目标范围为空集），证明完全无效，必须按 [`JUNK_VALUES.md`](../../JUNK_VALUES.md) 标为编码故障而非有效数学证明。
+- **防止误用本文结论替垃圾值陈述辩护**：本文论证仅适用于「无未证假前提的忠实闭定理」；对于**条件定理** `H → C`，如果前提 `H` 内部因垃圾值变成 `False`（或目标范围为空集），证明完全无效，必须按 [`JUNK_VALUES.md`](../../guides/JUNK_VALUES.md) 标为编码故障而非有效数学证明。
 
 ## 纸笔核查记录
 
-- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（`arXiv:2611.37492v1` 元数据核对 + 与本仓 `docs/JUNK_VALUES.md`、`docs/audits/2026-12-02-junk-value-audit.md` 及 `scripts/decentralized_verifier.py` 交叉审校）
+- **核查日期 / 审校者**：`2026-12-04` · Wave 2 Batch B 核查（`arXiv:2611.37492v1` 元数据核对 + 与本仓 `docs/guides/JUNK_VALUES.md`、`docs/audits/goldbach-proofs/2026-12-02-junk-value-audit.md` 及 `scripts/decentralized_verifier.py` 交叉审校）
 - **逻辑核查要点**：
   - 核实逻辑推理（归约消除原理）：在直觉主义/经典高阶依赖类型论（CIC）中，若 `⊢ P` 且 `P ⊢ T`（其中 `T` 不含 `P` 且无额外公理），则令 `P := True` 仅等价于证明不曾真正使用 `P` 的非平凡信息，必然已通过另一条闭合路径独立证出 `T`；因此 `P := True` 逻辑上**不可能**推导出假命题 `T`（除非内核本身不健全）；
   - 反向边界核实：若换成 `H_bad → C`（条件命题）且 `H_bad` 因 `tsum_eq_zero_of_not_summable` / `integral_undef` 退化为 `False`，则 `False → C` 平凡成立却与数学无关——两者在逻辑结构上截然相反，不可混为一谈。

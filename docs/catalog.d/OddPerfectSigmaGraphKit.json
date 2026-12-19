@@ -1,0 +1,25 @@
+{
+  "id": "OddPerfectSigmaGraphKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Exact sigma-cut identity and strict orientation for the normalized sigma graph of an odd perfect number, with strong connectivity and every vertex and edge on a directed cycle.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectSigmaGraphKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.cut_identity",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.strict_orientation",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.strict_orientation_ge_three",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.strict_orientation_of_mem_p",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.strongly_connected",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.every_vertex_on_cycle",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.every_edge_on_cycle",
+    "GoldbachCircleToolkit.OddPerfectSigmaGraphKit.s_odd"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectSigmaGraphKitDemo.lean",
+    "docs/attribution.d/OddPerfectSigmaGraphKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddPerfectSigmaGraphKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

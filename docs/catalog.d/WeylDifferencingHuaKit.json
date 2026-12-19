@@ -1,0 +1,17 @@
+{
+  "id": "WeylDifferencingHuaKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Weyl 差分、次弧指数和、Hua 引理",
+  "path": "lean/GoldbachCircleToolkit/WeylDifferencingHuaKit.lean",
+  "import": "GoldbachCircleToolkit.WeylDifferencingHuaKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticTricksKit",
+    "GoldbachCircleToolkit.VinogradovReciprocalKit",
+    "GoldbachCircleToolkit.FejerSamplingKit",
+    "GoldbachCircleToolkit.LinnikZeroDiagMajorantKit",
+    "GoldbachCircleToolkit.ArithProgCircleKit",
+    "GoldbachCircleToolkit.PolynomialEnergyKit"
+  ]
+}

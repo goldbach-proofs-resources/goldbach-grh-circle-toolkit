@@ -1,7 +1,7 @@
 {
   "id": "SelbergSieveKit",
   "kind": "lean",
-  "stage": "sieve",
+  "stage": "sieve-linnik",
   "summary": "Selberg upper bound sieve. Instantiates the abstract Selberg sieve of Mathlib for the standard problem: counting integers coprime to a squarefree modulus, on a prefix and on an interval, with one dimensional and k dimensional densities. Proves the fundamental lemma, the Lambda squared upper bound with an explicit diagonalised main term and an explicit error term, the Euler product for the totient, the divisor sum identity for the Moebius function, the Selberg inner sum, and the beginning of a two dimensional (pair) sieve up to the local factor product of one minus two over p.",
   "path": "lean/GoldbachCircleToolkit/SelbergSieveKit.lean",
   "import": "GoldbachCircleToolkit.SelbergSieveKit",

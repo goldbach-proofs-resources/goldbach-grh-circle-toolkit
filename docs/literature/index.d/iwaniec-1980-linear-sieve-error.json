@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "iwaniec-1980-linear-sieve-error",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "A new form of the error term in the linear sieve",
+  "title_alt": [
+    "线性筛误差项的新形式（Iwaniec 良因子化双线性余项）"
+  ],
+  "authors": [
+    "Henryk Iwaniec"
+  ],
+  "year": 1980,
+  "language": "en",
+  "venue": "Acta Arithmetica 37 (1980), 307–320",
+  "identifiers": {
+    "doi": "10.4064/aa-37-1-307-320",
+    "arxiv_base": null,
+    "zbl": "0444.10038",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "205701",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "exponential-sums-dispersion",
+      "goldbach-binary"
+    ],
+    "methods": [
+      "linear-sieve",
+      "bilinear-type-ii",
+      "kloosterman-dispersion"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B04-eh-parity-shrink",
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "DWellFactorizationKit",
+      "BuchstabLevelKit",
+      "KloostermanDispersionKit",
+      "SelbergSieveKit"
+    ]
+  },
+  "one_line_takeaway": "现代超 1/2 分布水平筛法的总开关：将 Rosser-Iwaniec 线性筛余项改写为对任意分解 D = MN 均成立的良因子化双线性形式 sum_{m<M} sum_{n<N} alpha_m beta_n r(A, mn)，直接开启 BFI (1986) 与 Maynard (2025) 路线，同时严格受制于 f(2) = 0 奇偶壁垒。",
+  "key_results": [
+    "Reformulates the remainder term of the Rosser-Iwaniec linear sieve (dimension kappa = 1) into a bilinear / well-factorable sum sum_{m < M} sum_{n < N} alpha_m * beta_n * r(A, m*n) (|alpha_m|, |beta_n| <= 1) simultaneously for EVERY factorization D = M * N with M, N >= 1, at the cost of an arbitrarily small eps-loss in F(s), f(s) via (1+eta)-dissection of prime intervals.",
+    "Preserves the sharp linear-sieve main-term functions F(s) = 2*e^gamma / s (1 <= s <= 3) and f(s) = 0 (s <= 2), f(s) = 2*e^gamma * log(s-1) / s (2 <= s <= 4), explicitly respecting the parity barrier f(2) = 0.",
+    "Unlocks prime distribution levels theta > 1/2 when combined with dispersion and Kloosterman-sum spectral estimates (BFI 1986, Fouvry-Iwaniec, Maynard 2025), and its combinatorial greedy 2-bucket splitting is directly formalized in our repo's DWellFactorizationKit."
+  ],
+  "digest_path": "docs/literature/digests/iwaniec-1980-linear-sieve-error.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.4064/aa-37-1-307-320 / Zbl 0444.10038 / EuDML 205701 + local DWellFactorizationKit audit + verify_batch_5a.py)",
+    "summary": "现代组合筛法的里程碑创新，贪心二桶良因子化拆分在 D <= 5000 全量无平方序列上零例外通过，且由本仓 DWellFactorizationKit 形式化；三大硬性边界警示为：线性筛奇偶壁垒 f(2) = 0 不可逾越（B01/B04）、非良因子化权不适用、(1+eta)-剖分引入非显式 O_eps 与固定剩余类依赖（B13）。",
+    "caveats": [
+      "线性筛奇偶壁垒（B01-rough-pigeonhole / B04-eh-parity-shrink）：尽管双线性余项允许分布水平 D 突破 x^{1/2}，主项下界函数仍恒有 f(s) = 0（s <= 2），无法单纯靠提高分布水平打破素数/半素数奇偶障碍以直接证明二元哥猜或孪生素数。",
+      "与超 1/2 分布定理对接时的哥猜退化（B13-kloosterman-fractions-and-level-gt-half）：与 BFI (1986) / Deshouillers-Iwaniec (1982) 联合时，双线性余项求和要求固定非零剩余类 a != 0；在二元哥猜中 a = N 随模增长会导致 Kloosterman 色散指数塌缩。",
+      "剖分损失与良因子化前提：原文经 (1+eta)-二进剖分把余项拆为 O_eps(1) 个双线性盒，带来任意小 eps 损失（constants_effective: false）；且贪心二桶拆分严格依赖 Rosser-Iwaniec 头部条件 IsDWellLE(D, ps)（反例：d = 29*31 = 899 <= 1000 无法拆入 M=25, N=40）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/205701",
+        "notes": "EuDML / 波兰数学数字图书馆开放获取全文入口（EuDML 205701，Acta Arith. 37 (1980), 307–320）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4064/aa-37-1-307-320",
+        "notes": "IMPAN Acta Arithmetica 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0444.10038",
+        "notes": "zbMATH 权威书目索引（Zbl 0444.10038）。"
+      }
+    ],
+    "copyright_note": "1980 年 Acta Arithmetica 经典论文（EuDML / IMPAN 开放获取）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1980-published",
+    "versions": [
+      {
+        "version": "1980-published",
+        "date": "1980",
+        "note": "Acta Arithmetica 37 (1980), 307-320"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -5,8 +5,10 @@ The catalog declares agent-facing Lean modules, CLIs, experiments, and documents
 (schema_version 1). This checker validates the declarations against the repository
 without importing, executing, or otherwise starting any indexed tool:
 
-* schema_version is the integer 1 and entries is a non-empty list;
-* entry ids are unique non-empty strings;
+* schema_version is the integer 1 and entries is a list (empty once every entry
+  lives in a docs/catalog.d/<id>.json shard), and the merged catalog is non-empty;
+* entry ids are unique non-empty strings, compared ignoring case, because each
+  shard is a file named after its id and macOS / Windows file names ignore case;
 * every path (and references item) is a repo-relative file that exists and stays
   inside the repository root;
 * kind is lean/cli/experiment/document and stage/summary are non-empty strings;
@@ -32,6 +34,13 @@ CATALOG_RELPATH = "docs/tool_catalog.json"
 CATALOG_SHARDS_DIR = "docs/catalog.d"
 SCHEMA_VERSION = 1
 KINDS = ("lean", "cli", "experiment", "document")
+LAYERS = (
+    "L0_HYGIENE_GUARD",
+    "L1_GENERAL_MATHLIB",
+    "L2_NUMBER_THEORY_CIRCLE_SIEVE",
+    "L3_CONDITIONAL_GRH_FRONTIER",
+)
+_FAMILY_RE = re.compile(r"\A[A-Za-z][A-Za-z0-9_-]*\Z")
 _WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
 
 
@@ -213,12 +222,15 @@ def _check_entry(root: Path, source_label: str, entry: object, seen: dict[str, s
         return
     raw_id = entry.get("id")
     entry_id = raw_id.strip() if _is_nonempty_str(raw_id) else source_label
+    id_key = raw_id.casefold() if isinstance(raw_id, str) else None
     if not _is_nonempty_str(raw_id):
         problems.append(_problem("invalid-id", entry_id, "id", "must be a non-empty string"))
-    elif raw_id in seen:
-        problems.append(_problem("duplicate-id", entry_id, "id", f"id already declared by entry {seen[raw_id]}"))
+    elif id_key in seen:
+        problems.append(
+            _problem("duplicate-id", entry_id, "id", f"id already declared (ignoring case) by entry {seen[id_key]}")
+        )
     else:
-        seen[raw_id] = source_label
+        seen[id_key] = source_label
 
     kind = entry.get("kind")
     if kind not in KINDS:
@@ -226,6 +238,24 @@ def _check_entry(root: Path, source_label: str, entry: object, seen: dict[str, s
     for field in ("stage", "summary"):
         if not _is_nonempty_str(entry.get(field)):
             problems.append(_problem("invalid-field", entry_id, field, "must be a non-empty string"))
+
+    if "layer" in entry:
+        layer = entry.get("layer")
+        if not isinstance(layer, str) or layer not in LAYERS:
+            problems.append(
+                _problem("invalid-layer", entry_id, "layer", f"must be one of: {', '.join(LAYERS)}; found {layer!r}")
+            )
+    if "family" in entry:
+        family = entry.get("family")
+        if not isinstance(family, str) or not _FAMILY_RE.fullmatch(family):
+            problems.append(
+                _problem(
+                    "invalid-family",
+                    entry_id,
+                    "family",
+                    f"must match ^[A-Za-z][A-Za-z0-9_-]*$; found {family!r}",
+                )
+            )
 
     target = _repo_file(root, entry.get("path"), entry_id, "path", problems)
     references = entry.get("references")
@@ -267,8 +297,8 @@ def check_catalog(root: Path | str) -> list[str]:
     else:
         problems = []
     entries = payload.get("entries")
-    if not isinstance(entries, list) or not entries:
-        problems.append(_problem("invalid-entries", "<catalog>", "entries", "must be a non-empty list"))
+    if not isinstance(entries, list):
+        problems.append(_problem("invalid-entries", "<catalog>", "entries", "must be a list"))
         return problems
 
     seen: dict[str, str] = {}
@@ -310,6 +340,11 @@ def check_catalog(root: Path | str) -> list[str]:
                     )
                 )
             _check_entry(root, rel_shard, shard_obj, seen, problems)
+
+    if not entries and not (shard_dir.is_dir() and any(shard_dir.glob("*.json"))):
+        problems.append(
+            _problem("empty-catalog", "<catalog>", "entries", f"no entries in {CATALOG_RELPATH} or {CATALOG_SHARDS_DIR}/")
+        )
 
     # Reverse completeness check (#164): ensure every file in tracked catalog scopes
     # (`scripts/*.py`, `docs/tooling/*.md`, `lean/GoldbachCircleToolkit/*.lean`,

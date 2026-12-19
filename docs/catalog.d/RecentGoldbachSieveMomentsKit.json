@@ -27,7 +27,7 @@
   ],
   "references": [
     "docs/attribution.d/RecentGoldbachSieveMomentsKit.md",
-    "docs/RECENT_NT_PAPERS_2026Q4_ADDENDUM.md"
+    "docs/literature/surveys/RECENT_NT_PAPERS_2026Q4_ADDENDUM.md"
   ],
   "import": "GoldbachCircleToolkit.RecentGoldbachSieveMomentsKit",
   "imports": [

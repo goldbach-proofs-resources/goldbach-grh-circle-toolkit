@@ -1,0 +1,49 @@
+{
+  "id": "MonicPolynomialParamKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Monic polynomials over a field parametrised by their coefficients (polyOf n c = X ^ n + sum C (c i) * X ^ i): coefficients, degree, monicity, the bijection onto monics of degree n, the finsets MD n / MDle n of monic polynomials of degree n / at most n, sums over them reindexed by coefficients, and their counts q ^ n and the geometric sum in closed form",
+  "path": "lean/GoldbachCircleToolkit/MonicPolynomialParamKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_coeff_lt",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_coeff_self",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_coeff_gt",
+    "GoldbachCircleToolkit.MonicPolynomialParam.tail_natDegree_le",
+    "GoldbachCircleToolkit.MonicPolynomialParam.tail_natDegree_lt",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_natDegree",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_monic",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_ne_zero",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_injective",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_of_monic",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_eq_iff_coeff",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_eval_zero",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_zero",
+    "GoldbachCircleToolkit.MonicPolynomialParam.polyOf_one",
+    "GoldbachCircleToolkit.MonicPolynomialParam.MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.mem_MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.MD_zero",
+    "GoldbachCircleToolkit.MonicPolynomialParam.card_MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.sum_MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.prod_MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.disjoint_MD",
+    "GoldbachCircleToolkit.MonicPolynomialParam.MDle",
+    "GoldbachCircleToolkit.MonicPolynomialParam.mem_MDle",
+    "GoldbachCircleToolkit.MonicPolynomialParam.MDle_mono",
+    "GoldbachCircleToolkit.MonicPolynomialParam.sum_MDle",
+    "GoldbachCircleToolkit.MonicPolynomialParam.MDle_zero",
+    "GoldbachCircleToolkit.MonicPolynomialParam.card_MDle",
+    "GoldbachCircleToolkit.MonicPolynomialParam.geom_sum_pred_mul",
+    "GoldbachCircleToolkit.MonicPolynomialParam.card_MDle_mul",
+    "GoldbachCircleToolkit.MonicPolynomialParam.card_MDle_mul_int",
+    "GoldbachCircleToolkit.MonicPolynomialParam.card_MDle_rat"
+  ],
+  "import": "GoldbachCircleToolkit.MonicPolynomialParamKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/MonicPolynomialParamKitDemo.lean",
+    "docs/attribution.d/MonicPolynomialParamKit.md"
+  ]
+}

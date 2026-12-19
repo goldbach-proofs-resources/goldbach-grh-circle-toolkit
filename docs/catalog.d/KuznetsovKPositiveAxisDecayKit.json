@@ -1,0 +1,22 @@
+{
+  "id": "KuznetsovKPositiveAxisDecayKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Deshouillers–Iwaniec (1.23) 的连续谱 K 变换在正半轴上的谱估计。上游 KuznetsovKDecayKit 只在 3 * b ≤ 2 * |r| 的紧窗口 [a,b] 上给出估计，并声明正半轴变换未覆盖。本模块去掉该限制并覆盖正半轴：当 1 ≤ |r| 时，对 0 < x 分两个区域控制核 K_{2ir}(x)。在 3 * x ≤ 2 * |r| 上用尖锐阶参数衰减 BesselKSharp.abs_imaginaryOrderValue_two_mul_le_exp_neg_abs_pi_half，得 |K_{2ir}(x)| ≤ exp (-|r| * π) * (24 / √(2 * |r|) + 15 / (2 * |r|))；在 2 * |r| / 3 ≤ x 上用水平轮廓平移 BesselK.abs_imaginaryOrderValue_le_exp_neg_abs_mul_value_zero，平移量取 a = π / 2 - 1 / |r|，此时阶因子为 exp (-|r| * π + 2)，余下的零阶值在 x * sin (1 / |r|) ≥ 1 / 3 处，由 BesselK.value_antitone_in_x_of_pos 与 BesselK.value_le_scaled_gaussian_tail 得 exp (-1/3) * √(3 * π)，于是 |K_{2ir}(x)| ≤ exp (-|r| * π) * (exp (5 / 3) * √(3 * π))。归一化 4 / π * cosh (π r) 通过 cosh (π r) * exp (-|r| * π) = (1 + exp (-2 * |r| * π)) / 2 吸收指数因子。结论：norm_maassKTransform_le_of_one_le_abs 给出窗口形式在 1 ≤ |r|、0 < a、φ 连续时的估计，不再要求 b 与 r 的关系；norm_maassKPositiveAxisTransform_le 给出正半轴形式在 φ 连续且支撑含于 [a,b]、0 < a 时的同一估计。本模块不证 Kuznetsov 迹公式与任一条 Kuznetsov 恒等式，不涉及 J 变换，不涉及 Deshouillers–Iwaniec 的任何估计或混合大筛的任何一步；1 ≤ |r| 的假设未去掉，常数 24、15 与 exp (5 / 3) * √(3 * π) 不声称最优",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovKPositiveAxisDecayKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KuznetsovKPositiveAxisDecay.abs_imaginaryOrderValue_two_mul_le_of_two_thirds",
+    "GoldbachCircleToolkit.KuznetsovKPositiveAxisDecay.norm_maassKTransform_le_of_one_le_abs",
+    "GoldbachCircleToolkit.KuznetsovKPositiveAxisDecay.norm_maassKPositiveAxisTransform_le"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovKPositiveAxisDecayKitDemo.lean",
+    "docs/attribution.d/KuznetsovKPositiveAxisDecayKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovKPositiveAxisDecayKit",
+  "imports": [
+    "GoldbachCircleToolkit.BesselKImaginaryOrderDecayKit",
+    "GoldbachCircleToolkit.BesselKImaginaryOrderSharpDecayKit",
+    "GoldbachCircleToolkit.KuznetsovBesselTransformsKit"
+  ]
+}

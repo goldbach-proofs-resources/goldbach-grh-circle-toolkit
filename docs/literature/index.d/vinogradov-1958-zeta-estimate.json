@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "vinogradov-1958-zeta-estimate",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "A new estimate of the function ζ(1+it)",
+  "title_alt": [
+    "Новая оценка функции ζ(1+it)",
+    "维诺格拉多夫（1958）ζ(1+it) 的新估计（Vinogradov–Korobov 无零点区域与 3/5 指数素数定理余项）"
+  ],
+  "authors": [
+    "I. M. Vinogradov"
+  ],
+  "year": 1958,
+  "language": "ru",
+  "venue": "Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya 22(2) (1958), 161-164",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "weyl-hua-differencing",
+      "van-der-corput",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZeroFreeLogDerivBoundKit",
+      "ExplicitChebyshevMertensKit",
+      "ZetaGlobalZerosGrowthKit"
+    ]
+  },
+  "one_line_takeaway": "迄今近七十年未被渐近超越的无条件无零点区域里程碑：以维诺格拉多夫中值定理建立 ζ(1+it) << (log t)^{2/3} 级估计，将无零点宽度推进至 c / ((log t)^{2/3} (log log t)^{1/3})、素数定理余项推进至 O(x exp(-c (log x)^{3/5} (log log x)^{-1/5}))。",
+  "key_results": [
+    "Applies Vinogradov's mean-value method for Weyl exponential sums sum n^{-it} to obtain near-1 bounds for |zeta(sigma + it)| of shape |t|^{B (1 - sigma)^{3/2}} (log |t|)^{2/3}, establishing the sharpest known unconditional zero-free region sigma > 1 - c / ((log |t|)^{2/3} (log log |t|)^{1/3}).",
+    "Improves the classical de la Vallée Poussin Prime Number Theorem error term exponent from 1/2 to 3/5: pi(x) = li(x) + O(x exp(-c (log x)^{3/5} (log log x)^{-1/5})), remaining the asymptotic world record since 1958.",
+    "Developed independently and simultaneously by N. M. Korobov (1958), and later made completely explicit by Ford (2002), Mossinghoff-Trudgian-Yang (2024), and Bellotti (2024)."
+  ],
+  "digest_path": "docs/literature/digests/vinogradov-1958-zeta-estimate.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (Math-Net.Ru im3962 metadata + Titchmarsh Ch. 6 / Ford 2002 / Bellotti 2024 cross-check + verify_batch_9a.py crossover verification)",
+    "summary": "解析数论中保持近七十年无条件渐近纪录的 Vinogradov-Korobov 无零点区域奠基短文（4 页俄文），其指数和机制与 3/5 素数定理余项指数历久弥坚；主要注意事项在于 1958 原文常数未显式化、与 Korobov (1958) 同年独立完成须并列引述，且其现代显式常数在中等高度反而不如经典 1/(R log t) 区域，仅在极高尺度交叉胜出。",
+    "caveats": [
+      "常数非显式性：1958 年 4 页俄文原文仅给出渐近存在常数 c > 0（constants_effective: false）；直到 Ford (2002, R = 57.54)、Mossinghoff-Trudgian-Yang (2024, R = 55.241) 与 Bellotti (2024, R = 54.004 / 渐近 48.0718) 才给出可工程落地的显式常数。",
+      "与 Korobov (1958) 的独立优先权：N. M. Korobov 于同年（1958）独立证得同阶无零点区域与 PNT 余项，学界标准统称为 Vinogradov-Korobov 无零点区域。",
+      "极高的数值交叉阈值：Python 实算显示，即便采用现代最优显式常数，Bellotti (2024) 的 VK 区域直到 log t* ~ 8271.7 才宽于 Mossinghoff-Trudgian-Yang (2024) 的经典区域 1/(5.558691 log t)，PNT 衰减项（Ford 0.2098 vs Johnston-Yang 0.8274）更是直到 log x* ~ 3.53e8 才实现交叉反超。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.mathnet.ru/eng/im3962",
+        "notes": "Math-Net.Ru 官方门户托管的 Izv. Akad. Nauk SSSR Ser. Mat. 22(2) (1958), 161-164 俄文原文页面。"
+      }
+    ],
+    "copyright_note": "俄罗斯科学院官方数学档案（Math-Net.Ru）；本仓仅收录独立撰写的数学摘要、核查单与官方入口链接，不镜像原文 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1958-published",
+    "versions": [
+      {
+        "version": "1958-published",
+        "date": "1958",
+        "note": "Izv. Akad. Nauk SSSR Ser. Mat. 22(2) (1958), 161-164 (Russian)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

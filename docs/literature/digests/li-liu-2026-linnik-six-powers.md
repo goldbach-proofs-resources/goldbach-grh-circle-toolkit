@@ -7,7 +7,7 @@
 - **作者与出处**：Huixi Li（李慧曦）、Zhixin Liu（刘志新），[`arXiv:2610.15784v1`](https://arxiv.org/abs/2610.15784)（2026-10-11）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（Linnik–Goldbach 方向重要里程碑，其第 3–4 节二幂迹界与筛法归一化已在本仓研究报告中交叉引用；但属未审 v1 预印本、阈值非有效；另见下文关于本仓无条件 $K=5$ 与次幂 $K=6$ 研究报告之 Lean 归约、有限证书与外部解析输入边界说明）
 - **核心假设**：无条件（`unconditional`，证 $K=6$）与广义黎曼猜想（`grh`，证 $K=5$）；**非有效常数**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit.lean`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit.lean`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`SelbergSieveWheelKit.lean`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LINNIK_GRH_ROADMAP.md`](../../LINNIK_GRH_ROADMAP.md)、[`linnik_five_unconditional_breakthrough.md`](../../../research_handoff/reports/linnik_five_unconditional_breakthrough.md)、[`k6_full_modulus_margin.md`](../../../research_handoff/reports/k6_full_modulus_margin.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit.lean`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit.lean`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`SelbergSieveWheelKit.lean`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LINNIK_GRH_ROADMAP.md`](../../research/LINNIK_GRH_ROADMAP.md)、[`linnik_five_unconditional_breakthrough.md`](../../../research_handoff/reports/linnik_five_unconditional_breakthrough.md)、[`k6_full_modulus_margin.md`](../../../research_handoff/reports/k6_full_modulus_margin.md)
 
 ## 2. 核心问题与一页导读
 

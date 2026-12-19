@@ -1,0 +1,40 @@
+{
+  "id": "SignedCollisionKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "有限着色下实权碰撞的能量与方差恒等式、任意正模数下的正间距配对，以及只计删去边有符号总权正部的上界。",
+  "path": "lean/GoldbachCircleToolkit/SignedCollisionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedCollisionKit.abs_delete",
+    "GoldbachCircleToolkit.SignedCollisionKit.sum_le_sdiff_add_max",
+    "GoldbachCircleToolkit.SignedCollisionKit.pairwise_variance",
+    "GoldbachCircleToolkit.SignedCollisionKit.collisions",
+    "GoldbachCircleToolkit.SignedCollisionKit.mass",
+    "GoldbachCircleToolkit.SignedCollisionKit.collision_energy",
+    "GoldbachCircleToolkit.SignedCollisionKit.collision_variance",
+    "GoldbachCircleToolkit.SignedCollisionKit.collision_cauchy",
+    "GoldbachCircleToolkit.SignedCollisionKit.offDiag",
+    "GoldbachCircleToolkit.SignedCollisionKit.split_diagonal",
+    "GoldbachCircleToolkit.SignedCollisionKit.collision_delete",
+    "GoldbachCircleToolkit.SignedCollisionKit.residue_cauchy",
+    "GoldbachCircleToolkit.SignedCollisionKit.forward",
+    "GoldbachCircleToolkit.SignedCollisionKit.mem_forward",
+    "GoldbachCircleToolkit.SignedCollisionKit.offDiag_eq_twice_forward",
+    "GoldbachCircleToolkit.SignedCollisionKit.spacing_variance",
+    "GoldbachCircleToolkit.SignedCollisionKit.spacing_delete"
+  ],
+  "references": [
+    "docs/attribution.d/SignedCollisionKit.md",
+    "lean/Examples/SignedCollisionKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SignedCollisionKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

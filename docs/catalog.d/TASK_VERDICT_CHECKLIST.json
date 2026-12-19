@@ -1,0 +1,7 @@
+{
+  "id": "TASK_VERDICT_CHECKLIST",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "声明冻结、验真与任务裁决检查表",
+  "path": "docs/guides/TASK_VERDICT_CHECKLIST.md"
+}

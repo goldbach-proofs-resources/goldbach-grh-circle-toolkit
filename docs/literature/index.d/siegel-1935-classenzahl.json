@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "siegel-1935-classenzahl",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Über die Classenzahl quadratischer Zahlkörper",
+  "title_alt": [
+    "论二次域的类数（Siegel 定理与非有效 L(1, χ) 下界）",
+    "On the class number of quadratic number fields"
+  ],
+  "authors": [
+    "Carl Ludwig Siegel"
+  ],
+  "year": 1935,
+  "language": "de",
+  "venue": "Acta Arithmetica 1(1) (1935), 83–86",
+  "identifiers": {
+    "doi": "10.4064/aa-1-1-83-86",
+    "arxiv_base": null,
+    "zbl": "61.0170.02",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "205054",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "DirichletLRealNonvanishingKit",
+      "DirichletLRightHalfPlaneKit",
+      "DirichletSeriesAbelTailKit",
+      "GRH_EXPLICIT_BOUNDS"
+    ]
+  },
+  "one_line_takeaway": "4 页解析数论巅峰：无条件证得对任意 eps > 0 有 L(1, chi) > c(eps) q^{-eps}（从而 h(-d) >>_eps d^{1/2-eps} 且实例外零点 beta < 1 - c'(eps) q^{-eps}），但证明依 GRH 是否成立作非构造分叉，导致常数 c(eps) 严格非有效！",
+  "key_results": [
+    "For every eps > 0 there exists an ineffective constant c(eps) > 0 such that L(1, chi) > c(eps) * q^{-eps} for every real primitive Dirichlet character chi mod q.",
+    "Equivalently, via Dirichlet's class number formula L(1, chi_d) = 2*pi*h(d)/(w(d)*sqrt(|d|)), imaginary quadratic class numbers satisfy h(-d) >>_eps d^{1/2 - eps} (resolving Gauss's class number problem qualitatively), and any exceptional real zero satisfies beta < 1 - c'(eps) * q^{-eps}.",
+    "CRITICAL EFFECTIVENESS OBSTRUCTION: The proof (and Estermann's 1948 streamlined version) splits non-constructively on whether any Dirichlet L-function has a real zero in (1 - eps/2, 1), making c(eps) strictly ineffective and forcing explicit formalizations (RSBounds, BMOR, Helfgott) to rely on finite GRH computations or Tatuzawa's theorem instead."
+  ],
+  "digest_path": "docs/literature/digests/siegel-1935-classenzahl.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.4064/aa-1-1-83-86 / Zbl 61.0170.02 / EuDML 205054 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "解析数论最具影响力的 4 页短文之一，证明完全严谨；最核心的排雷警示在于常数 c(eps) 的根本非有效性——该非有效性直接遗传给 Siegel-Walfisz 与 Bombieri-Vinogradov，严禁在需要可计算显式阈值的 Lean 4 形式化中将其误当作有效常数引用。",
+    "caveats": [
+      "根本非有效性（constants_effective: false）：证明按是否存在某原实特征 chi_0 破坏 (1 - eps/2, 1) 无实零点进行排中律分叉；若存在，则 c(eps) 依赖于那个未知的假设反例导子 q_0，迄今无法有效计算（Goldfeld-Gross-Zagier 仅能有效给出 h(-d) >> (log d)^{1-eps}）。",
+      "传染效应（Siegel-Walfisz / BV / 显式工程）：任何调用 Siegel 定理处理小模实零点的定理（Walfisz 1936、Bombieri-Vinogradov 1965、BFI 1986、Zhang 2014、Maynard 2015）其阈值 N_0 均因此非有效；显式化工程（如 BMOR 2018、Helfgott 2013、Garald1/RSBounds、本仓 DirichletLRealNonvanishingKit）必须用有限 GRH 数值验证、Tatuzawa 定理（至多一个例外模）或显式实轴正性判定替代。",
+      "仅限实本原特征：对于复本原特征 chi != bar(chi)，经典 de la Vallée Poussin 论证早已给出完全有效的无零点区 1 - c / log(q(|t|+2))，无需 Siegel 定理。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/205054",
+        "notes": "EuDML / 波兰数学数字图书馆开放获取全文入口（EuDML 205054，Acta Arith. 1 (1935), 83–86）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4064/aa-1-1-83-86",
+        "notes": "IMPAN Acta Arithmetica 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/61.0170.02",
+        "notes": "zbMATH 权威书目索引（JFM / Zbl 61.0170.02）。"
+      }
+    ],
+    "copyright_note": "1935 年 Acta Arithmetica 经典论文（EuDML / IMPAN 开放获取）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1935-published",
+    "versions": [
+      {
+        "version": "1935-published",
+        "date": "1935",
+        "note": "Acta Arithmetica 1(1) (1935), 83-86 (streamlined proof later given by Estermann 1948, J. LMS 23, 275-279)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "QuadraticNormPrimeKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Primality in an arbitrary quadratic order Z[omega] with omega^2 = a + b*omega from the norm alone: a prime norm forces a prime element, with no UFD, domain or Euclidean instance required.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticNormPrimeKit.lean",
+  "import": "GoldbachCircleToolkit.QuadraticNormPrimeKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticNormPrime.quadraticAlgebra_prime_of_norm_prime",
+    "GoldbachCircleToolkit.QuadraticNormPrime.quadraticAlgebra_prime_of_norm_prime_iff",
+    "GoldbachCircleToolkit.QuadraticNormPrime.quadratic_prime_of_isRoot",
+    "GoldbachCircleToolkit.QuadraticNormPrime.quadratic_dvd_of_mem_ker",
+    "GoldbachCircleToolkit.QuadraticNormPrime.quadratic_F_mul"
+  ],
+  "references": [
+    "lean/Examples/QuadraticNormPrimeKitDemo.lean",
+    "docs/attribution.d/QuadraticNormPrimeKit.md"
+  ]
+}

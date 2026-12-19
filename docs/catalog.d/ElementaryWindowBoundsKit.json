@@ -1,0 +1,20 @@
+{
+  "id": "ElementaryWindowBoundsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Elementary reusable bounds: monotone shell transfer on multiplicatively growing intervals, partial geometric sums, real-power comparison through logarithms, and the weighted l2 triangle inequality.",
+  "path": "lean/GoldbachCircleToolkit/ElementaryWindowBoundsKit.lean",
+  "import": "GoldbachCircleToolkit.ElementaryWindowBoundsKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.ElementaryWindowBounds.shell_transfer",
+    "GoldbachCircleToolkit.ElementaryWindowBounds.sum_range_geom_le",
+    "GoldbachCircleToolkit.ElementaryWindowBounds.sum_range_geom_mul_le",
+    "GoldbachCircleToolkit.ElementaryWindowBounds.rpow_le_rpow_of_log_le",
+    "GoldbachCircleToolkit.ElementaryWindowBounds.weighted_l2_triangle"
+  ],
+  "references": [
+    "lean/Examples/ElementaryWindowBoundsKitDemo.lean",
+    "docs/attribution.d/ElementaryWindowBoundsKit.md"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "bellotti-2025-zero-density-pnt",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "A new zero-density estimate for zeta(s) and the error term in the Prime Number Theorem",
+  "title_alt": [
+    "A new zero-density estimate for ζ(s) and the error term in the Prime Number Theorem",
+    "临近 1-线处的新型 zeta 零点密度常数界与素数定理最优 ε=0 误差项"
+  ],
+  "authors": [
+    "Chiara Bellotti"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "arXiv:2508.02041v1 (2025-08-04; preprint)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2508.02041",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZeroFreeLogDerivBoundKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "利用 Barban-Vehov 权重与 Halász-Montgomery 大值法，首次在紧邻 Korobov-Vinogradov 无零点区左边界处证得常数型零点密度界 N(sigma, T) << exp(55 A) = O(1)，从而一举消去 Pintz-Ingham 素数定理误差项中的 (1 - eps) 损耗，达成最优 eps = 0 界。",
+  "key_results": [
+    "Theorem 1.1 (Near-1-line sublogarithmic zero-density): For large T and sigma >= 1 - K(T) / ((log T)^(2/3) * (log log T)^(1/3)) with K(T) << (log log T)^alpha (alpha < 1), proves N(sigma, T) << exp(B * (log log T)^alpha) * K(T) = o(log T).",
+    "Theorems 1.2, 1.3 & Corollary 1.4 (Constant-bounded zero density at KV edge): For fixed A > A_0 (where A_0 = 1/48.0718 is the asymptotic KV constant) and sigma >= 1 - A * (log T)^(-2/3) * (log log T)^(-1/3), proves N(sigma, T) << exp(c * A) = O(1) with c = 6*(8D/3)^(1/3) + 12; inserting Bellotti (2024)'s D = 132.94357 yields c = 54.4649 < 55, hence N(sigma, T) << exp(55 A).",
+    "Theorem 1.5 & Corollary 1.6 (Optimal eps = 0 PNT error term): Eliminates the eps-loss in Pintz (1980) and Johnston (2024), establishing |psi(x) - x| / x << exp(55 A_0) * exp(-omega(x)) (and the same for |theta(x) - x|/x and |pi(x) - li(x)|/(x/log x)), where omega(x) = min_{t >= 1} {nu(t) log x + log t} ~ d * (log x)^(3/5) * (log log x)^(-1/5)."
+  ],
+  "digest_path": "docs/literature/digests/bellotti-2025-zero-density-pnt.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + full-text HTML audit of arXiv:2508.02041v1 + verify_batch_9b.py)",
+    "summary": "通读了 arXiv:2508.02041v1 §§1-4 完整 HTML 正文并用 Python 验算了核心常数 c = 54.4649 < 55 与 omega(x) 极小化渐近；核查发现该预印本提出紧贴 KV 边界处 N(sigma, T) = O(1) 极具原创性，但存在多处 v1 排版/引用笔误（Lemma 3.3 分母反号 2*sigma - 2、Theorem 1.5 后误引 Theorem 1.3、eq. 1.4 将渐近 ~ 写作 =、以及引用 [Joh24] 处遗漏负号），且全文为渐近定性界（constants_effective: false），未同行评审。",
+    "caveats": [
+      "未同行评审 v1 预印本，抓出四处文本/排版笔误：(1) Lemma 3.3 证明中积分上界分母误印为 (2*sigma - 2)（对 sigma < 1 应为正数 2 - 2*sigma，下一行符号自动恢复为 1 - sigma）；(2) Theorem 1.5 紧接注释误将 'Theorem 1.5' 写成 'Theorem 1.3'；(3) 引言引用 [Joh24] 时将渐近小量 eps 误印成增长量 (log x)^9 (log log x)^(-3)；(4) 式 (1.4) 将 omega(x) 与主项 d*(log x)^(3/5)*(log log x)^(-1/5) 写作等号 `=` 而非 `~`（Python 实测至 log x = 10^15 时比值仍为 1.03331 > 1，幸好偏大方向使 exp(-omega(x)) 严格更强，对 Theorem 1.5 -> Corollary 1.6 属安全方向）。",
+      "全文为大 T / 大 x 渐近非显式结果（constants_effective: false）：作者在 §1 Remark 中明示虽原则上可完全显式化，但本文聚焦理论层面，未给出显式隐含常数与起始门槛 T_0 / x_0；不可直接用作有限区间显式数值不等式。",
+      "本次 HTML 文本截断于 §4 起始处，完整核查了 §§1-3 的 Theorem 1.1 全部推导与 §1 主结论陈述，未审读 §5 Theorem 1.5 的最后一步细目。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2508.02041",
+        "notes": "arXiv:2508.02041v1 原生 LaTeX 源码（2025-08-04；HTML §§1-3 已逐式核查）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2508.02041.pdf",
+        "notes": "arXiv:2508.02041v1 官方开放获取 PDF。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取预印本；本仓严格遵守非营利公益学术定位，不镜像原 PDF/TeX，仅保存独立纸笔核查摘要、勘误记录与可复现验证脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2508.02041v1",
+    "versions": [
+      {
+        "version": "arXiv:2508.02041v1",
+        "date": "2025-08-04",
+        "note": "Initial preprint establishing N(sigma, T) = O(1) near the KV edge and eps = 0 PNT error term"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

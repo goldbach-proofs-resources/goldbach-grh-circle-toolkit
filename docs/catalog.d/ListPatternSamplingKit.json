@@ -1,0 +1,37 @@
+{
+  "id": "ListPatternSamplingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "A finite list sampling bound for weighted tests on ordered pairs. A single large set of labellings admits common successful indices for every subsequent batch, with explicit bounds in terms of list sizes and total defect.",
+  "path": "lean/GoldbachCircleToolkit/ListPatternSamplingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ListPatterns.exchange",
+    "GoldbachCircleToolkit.ListPatterns.exchange_twice",
+    "GoldbachCircleToolkit.ListPatterns.exchange_mem",
+    "GoldbachCircleToolkit.ListPatterns.coordinate_sum",
+    "GoldbachCircleToolkit.ListPatterns.edge_defect",
+    "GoldbachCircleToolkit.ListPatterns.failures",
+    "GoldbachCircleToolkit.ListPatterns.exceptions",
+    "GoldbachCircleToolkit.ListPatterns.failures_le",
+    "GoldbachCircleToolkit.ListPatterns.exception_cost",
+    "GoldbachCircleToolkit.ListPatterns.total_failures",
+    "GoldbachCircleToolkit.ListPatterns.few_exceptions",
+    "GoldbachCircleToolkit.ListPatterns.shared_indices",
+    "GoldbachCircleToolkit.ListPatterns.list_sampling"
+  ],
+  "import": "GoldbachCircleToolkit.ListPatternSamplingKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "references": [
+    "lean/Examples/ListPatternSamplingKitDemo.lean",
+    "docs/attribution.d/ListPatternSamplingKit.md"
+  ]
+}

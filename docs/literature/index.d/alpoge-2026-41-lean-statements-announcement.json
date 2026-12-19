@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "alpoge-2026-41-lean-statements-announcement",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "Statements Only: 41 Lean 4 Formal Statements (ERH, Artin, Dedekind, abc, Vojta, Bombieri–Lang, Class Groups, Erdős–Szemerédi)",
+  "title_alt": [
+    "Levent Alpöge 2026-12-07「仅陈述」41 份 Lean 4 猜想声明归档（ERH、Artin、Dedekind、abc、Vojta、Bombieri–Lang、类群与 Erdős–Szemerédi，全部为 sorry、尚无公开证明）"
+  ],
+  "authors": [
+    "Levent Alpöge",
+    "Anthropic Claude"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "Personal archive (alpo.ge/statements_only.tar.gz, 2026-12-07; expository guide by Michael Rubinstein et al. at math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "additive-combinatorics-moments",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures",
+      "B12-green-tao-and-moments",
+      "B14-frey-curves-redei-theta3-walsh"
+    ],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "build_grh_stub",
+      "DirichletLRightHalfPlaneKit",
+      "ZetaCriticalLineHadamardKit",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "Levent Alpöge 于 2026-12-07 发布的 41 份（7,424 行）Lean 4「仅陈述」预告归档，涵盖 ERH、Dedekind、Artin 全纯性、显式 abc/Szpiro/Vojta/Bombieri–Lang/Zilber–Pink、类群与 Erdős–Szemerédi，但全部文件均以 theorem statement : Statement := sorry 结尾、尚未公开任何证明或核心定义，严禁与 11 月已 6 内核复验的 GRH 证明混淆。",
+  "key_results": [
+    "CRITICAL STATUS: alpo.ge/statements_only.tar.gz (2026-12-07) contains 41 Lean 4 files (7,424 LOC) every one of which closes with `theorem statement : Statement := sorry`; ZERO proofs have been released publicly, and the announced key concept ('absolute shtuki', item 6) has no file or definition in the archive.",
+    "Zeta & L-function statements (#1-#3): ExtendedRiemannHypothesis.lean (RH for Dedekind zeta_F of every number field F), DedekindConjecture.lean (entireness of zeta_K/zeta_k and compositum quotient zeta_{KM}*zeta_{K cap M}/(zeta_K*zeta_M)), and ArtinHolomorphy.lean (entireness of Artin L(s, rho) for every non-trivial irreducible Galois representation rho, including on Re s = 1/2 — strictly stronger in holomorphy scope than OpenAI openai-2026-erh-dedekind-zeta; together with ERH this implies GRH for all Artin, Dirichlet, and finite-order Hecke L-functions).",
+    "Effective Diophantine, class-group & additive-combinatorics statements (#4-#41): explicit iterated-exponential or Ackermann constants in 33 of 41 files (1 partly explicit, 3 computable-only, 4 qualitative), including AbcInequality{Rationals,Fields,Relative}.lean (c <= 2^(2^(2^(12n+90))) rad(abc)^(1+1/(n+1)) over Q), SzpiroConjecture{,Sharp}.lean, VojtaConjecture.lean, BombieriLang*.lean, ZilberPink*.lean, ClassGroupsAndFields.lean (field counts, weak Malle upper bound, #Cl(K)[l] <= C |D_K|^eps with exp_2^(5)), and ErdosSzemeredi.lean (sum-product in number fields with c = exp_2^(9)(10^9 h^4 (n+1)^2 + d + 1)).",
+    "Secondary expository guide (Draft 0.5, 2026-12-07) hosted by Michael Rubinstein at UWaterloo translates all 41 statements into mathematical prose (drafted by Claude and audited 3x by Codex and Gemini, NOT compiled in Lean) alongside a 22-page speculative detective note explicitly disclaimed as conjecture proving none of the announced results."
+  ],
+  "digest_path": "docs/literature/digests/alpoge-2026-41-lean-statements-announcement.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave8-batch-b-metadata-audit (Antigravity; primary cross-check against Michael Rubinstein UWaterloo HTML guide Draft 0.5 of alpo.ge/statements_only.tar.gz; no proofs exist publicly and no Lean compilation performed)",
+    "summary": "极具前瞻监测价值的 2026-12-07 形式化声明快照，精准界定了拟宣称的 41 条定理口径（含涵盖 Re s = 1/2 的 Artin 全纯性及显式常数塔）；但全部 41 个文件均以 := sorry 结尾、零公开证明、核心概念（absolute shtuki）未释放且手工定义未经编译与等价性核验，必须与 11 月已 6 内核证毕的 sernau-alpoge-2026-grh-lean 严格隔离，严禁作为已证定理引用。",
+    "caveats": [
+      "零公开证明（全部为 sorry）：alpo.ge/statements_only.tar.gz 中 41 个 Lean 4 文件（7,424 行）全部以 `theorem statement : Statement := sorry` 结尾，且公告宣称的第 6 项核心定义（「absolute shtuki」）完全未出现在归档中，目前仅属公开声明预告，不构成已验证数学事实。",
+      "严格区分 11 月已证毕 GRH 仓：本条目绝不可与 Levent Alpöge 2026 年 11 月已完整公开源码并经 6 个独立内核检验器复验通过的 sernau-alpoge-2026-grh-lean 混为一谈。",
+      "未编译与手工定义风险：Rubinstein 滑铁卢导读页（Draft 0.5，AI 撰写并三轮互审）明确声明未在 Lean 中编译这 41 个文件，且亏格、Faltings 高度、Shimura 簇、一般型簇等 Mathlib 缺失概念均为手工间接定义，未验证其与经典数学定义等价；归档作者本人亦预警含「some garbage」（存在多条冗余声明与误导性内部命名）。",
+      "常数结构说明：虽标注 constants_effective: true（因 33/41 文件写出显式迭代指数 exp_2^(k) 或 Ackermann 函数 Ack(m, .) 常数、1 份部分显式、3 份仅可计算、4 份为 ERH/Dedekind/Artin 等定性陈述），但全部显式常数均尚无公开证明支撑，且量级远超数值实用范围。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "html_verified",
+    "sources": [
+      {
+        "kind": "oa_archive",
+        "url": "https://alpo.ge/statements_only.tar.gz",
+        "notes": "Levent Alpöge 2026-12-07 原始 41 文件（7,424 行）Lean 4「仅陈述」压缩包（全部为 := sorry，无证明）。"
+      },
+      {
+        "kind": "html_verified",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/",
+        "notes": "Michael Rubinstein 主持的滑铁卢大学逐文件数学转写导读主页（Draft 0.5，2026-12-07）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf",
+        "notes": "41 份 Lean 陈述逐条数学转写导读 PDF（Draft 0.5，2026-12-07）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-statements-detective.pdf",
+        "notes": "22 页伴随侦探式猜想笔记（明确声明纯属推测、不证明任何宣称结果）。"
+      }
+    ],
+    "copyright_note": "公开个人归档与大学公开导读页；本子系统坚持严格非营利学术定位，遵循 MIT/Apache-2.0 兼容边界与 CONTRIBUTING.md §7，不镜像任何第三方压缩包、PDF 或 .lean 文件，仅保存官方 URL 与独立状态审计摘要。"
+  },
+  "lifecycle": {
+    "latest_version": "alpo.ge/statements_only.tar.gz (2026-12-07) & Rubinstein guide Draft 0.5",
+    "versions": [
+      {
+        "version": "statements_only.tar.gz (41 files, 7,424 LOC, all sorry)",
+        "date": "2026-12-07",
+        "note": "Initial statements-only announcement archive without proofs or 'absolute shtuki' definition"
+      },
+      {
+        "version": "UWaterloo expository guide Draft 0.5 & detective note (22 pp.)",
+        "date": "2026-12-07",
+        "note": "Human-notation translation of all 41 statements and companion speculative reconstruction note"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

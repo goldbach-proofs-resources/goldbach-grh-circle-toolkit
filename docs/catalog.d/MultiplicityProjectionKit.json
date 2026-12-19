@@ -1,0 +1,29 @@
+{
+  "id": "MultiplicityProjectionKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Bound binomial moments and upper tails of multiaffine vanishing orders by maximal weights on projection fibers of arbitrary finite samples. Recover a block of coordinates with a common denominator.",
+  "path": "lean/GoldbachCircleToolkit/MultiplicityProjectionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MultiplicityProjection.mixed",
+    "GoldbachCircleToolkit.MultiplicityProjection.mixed_maximal",
+    "GoldbachCircleToolkit.MultiplicityProjection.le_card_hits",
+    "GoldbachCircleToolkit.MultiplicityProjection.hits_injective",
+    "GoldbachCircleToolkit.MultiplicityProjection.simultaneous_decode",
+    "GoldbachCircleToolkit.MultiplicityProjection.projectionMass",
+    "GoldbachCircleToolkit.MultiplicityProjection.projectionMass_one",
+    "GoldbachCircleToolkit.MultiplicityProjection.hitMoment_le",
+    "GoldbachCircleToolkit.MultiplicityProjection.multiplicityMoment_le",
+    "GoldbachCircleToolkit.MultiplicityProjection.multiplicityTail_le",
+    "GoldbachCircleToolkit.MultiplicityProjection.mixedMoment_le",
+    "GoldbachCircleToolkit.MultiplicityProjection.mixedTail_le"
+  ],
+  "import": "GoldbachCircleToolkit.MultiplicityProjectionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/MultiplicityProjectionKitDemo.lean",
+    "docs/attribution.d/MultiplicityProjectionKit.md"
+  ]
+}

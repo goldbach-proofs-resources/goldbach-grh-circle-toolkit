@@ -1,0 +1,7 @@
+{
+  "id": "AGENT_TOOL_WORKFLOWS",
+  "kind": "document",
+  "stage": "iterate",
+  "summary": "Agent 工具链的调用顺序及交接字段",
+  "path": "docs/tooling/AGENT_TOOL_WORKFLOWS.md"
+}

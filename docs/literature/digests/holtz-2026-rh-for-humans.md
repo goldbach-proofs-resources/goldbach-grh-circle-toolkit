@@ -7,7 +7,7 @@
 - **作者与出处**：Olga Holtz（UC Berkeley），[`arXiv:2612.03144v1`](https://arxiv.org/abs/2612.03144)（2026-12-02，6 页）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（极精炼的 6 页人类可读顶层蕴含推导；作者明示迭代 theta 提升的核心算术不等式未在本文证毕，须依托 [`sernau-alpoge-2026-grh-lean`](./sernau-alpoge-2026-grh-lean.md)）
 - **核心假设**：其他条件输入（`conditional-other`——本文证明「由特定素数单侧平均不等式推出 RH」，算术不等式本身由 `lsernau/grh-lean` 形式化证毕）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../GRH_EXPLICIT_BOUNDS.md)、[`PlancherelMellinPrimeKit.lean`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`GRH_EXPLICIT_BOUNDS.md`](../../research/GRH_EXPLICIT_BOUNDS.md)、[`PlancherelMellinPrimeKit.lean`](../../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)、[`DirichletLRightHalfPlaneKit.lean`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)
 
 ## 2. 核心问题与一页导读
 

@@ -1,0 +1,13 @@
+{
+  "id": "AGENT_START_HERE",
+  "kind": "document",
+  "stage": "orient",
+  "summary": "Agent 一页入口：先用 kb_search 查全仓，再按「我想要……」表找到对应命令或文档（排查死路、按主题找工具包、按语义或陈述形状找定理、查重、读文献、冻结题面、垃圾值审计、交付组装、复验、记录尝试、新增条目）；各来源的可信度；提交前四项检查",
+  "path": "docs/guides/AGENT_START_HERE.md",
+  "references": [
+    "docs/tooling/KB_SEARCH.md",
+    "docs/tooling/AGENT_TOOL_WORKFLOWS.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md"
+  ]
+}

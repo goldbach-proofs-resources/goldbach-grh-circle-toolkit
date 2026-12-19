@@ -1,0 +1,18 @@
+{
+  "id": "verify_full_mathlib",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "审计单文件 LF、Lean 编译与目标定理公理",
+  "path": "scripts/verify_full_mathlib.py",
+  "argv": [
+    "python",
+    "scripts/verify_full_mathlib.py",
+    "Final.lean",
+    "Qualified.theorem",
+    "--repo",
+    "UPSTREAM",
+    "--inject-mathlib"
+  ],
+  "requires": "已构建上游 Lean 项目。送审复验使用真实 Main",
+  "output": "诊断、目标公理白名单结果与退出码"
+}

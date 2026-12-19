@@ -1,7 +1,7 @@
 # Quantitative Meta-Barriers in Romanoff Density, Prime-Pair Sieves, and Balanced Single-Dispersion GL_2 Frameworks
 
 - **ID**: `ROMANOFF_SIEVE_GL2_BARRIERS`
-- **Path**: `docs/ROMANOFF_SIEVE_GL2_BARRIERS.md`
+- **Path**: `docs/research/ROMANOFF_SIEVE_GL2_BARRIERS.md`
 - **Catalog Shard**: `docs/catalog.d/ROMANOFF_SIEVE_GL2_BARRIERS.json`
 - **License**: Apache-2.0 (compatible with repository policy)
 - **Provenance**: Independent mathematical synthesis and quantitative barrier analysis by `@zhaojianqing93`, distilled into standalone, problem-independent theorems and numerical bounds (no open-task proof spoilers, no private local paths).

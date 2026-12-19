@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "selberg-1947-elementary-sieve",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On an elementary method in the theory of primes",
+  "title_alt": [
+    "素数理论中的一种初等方法（Selberg Λ² 上界筛奠基论文，勿与 1949 初等素数定理混淆）"
+  ],
+  "authors": [
+    "Atle Selberg"
+  ],
+  "year": 1947,
+  "language": "en",
+  "venue": "Kongelige Norske Videnskabers Selskabs Forhandlinger, Trondheim 19(18) (1947), 64–67",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "0041.01903",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "goldbach-binary"
+    ],
+    "methods": [
+      "selberg-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B02-chebyshev-product-log",
+      "B03-gpy-symmetric-truncation"
+    ],
+    "related_toolkit_modules": [
+      "FiniteSelbergKernelKit",
+      "SelbergSieveKit",
+      "SelbergSieveWheelKit",
+      "SelbergApp",
+      "TwinBound"
+    ]
+  },
+  "one_line_takeaway": "4 页筛法革命之作：创立 Selberg Lambda^2 上界筛，借非负平方权与 Mobius 对角化求得二次型精确极小值 1/G(z) 与显式最优权 lambda*_d（|lambda*_d| <= 1），直接对应本仓全部 Selberg 筛 Lean 模块（注意勿与 1949 年素数定理初等证明混淆）。",
+  "key_results": [
+    "Introduces Selberg's Lambda^2 upper-bound sieve: replacing the oscillating Mobius indicator 1_{(n, P(z))=1} by the nonnegative majorant (sum_{d | n} lambda_d)^2 with lambda_1 = 1.",
+    "Diagonalizes the resulting quadratic form Q(lambda) = sum_{d_1, d_2} lambda_{d_1}*lambda_{d_2}/f(lcm(d_1, d_2)) via Mobius inversion on the divisor poset, obtaining the exact global minimum Q(lambda*) = 1/G(z) and explicit optimal weights lambda*_d = mu(d) * prod_{p|d}(f(p)/(f(p)-1)) * G_d(z/d) / G(z) satisfying |lambda*_d| <= 1 (for f(d) = d).",
+    "Establishes clean, fully explicit upper bounds for twin primes, Goldbach representations, and primes in arithmetic progressions (Brun-Titchmarsh type), forming the algebraic core of our repo's FiniteSelbergKernelKit, SelbergSieveKit, SelbergSieveWheelKit, and SelbergApp."
+  ],
+  "digest_path": "docs/literature/digests/selberg-1947-elementary-sieve.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (Zbl 0041.01903 + pen-and-paper diagonalization + local SelbergSieveKit/SelbergApp audit + verify_batch_5a.py)",
+    "summary": "现代筛法理论的代数基石，二次型对角化、最优权公式与精确极小值 1/G(z) 经精确有理数核查完美无误；注意事项包括：严禁与 Selberg (1949) 素数定理初等证明混淆，且 Lambda^2 筛本质为非负上界筛，直接求素数下界必然受制于奇偶性障碍（B01–B03）。",
+    "caveats": [
+      "经典文献防混淆警示：本文（1947, Trondheim 19(18), pp. 64–67, Zbl 0041.01903）创立的是 Selberg Lambda^2 上界筛；切勿与两年后发表于 Annals of Mathematics 50 (1949), 305–313 的《An elementary proof of the prime-number theorem》混淆！",
+      "单侧上界与奇偶性障碍（B01–B03）：由于外层权重 (sum_{d|n} lambda_d)^2 >= 0 恒非负，Selberg 筛直接只给出上界；单靠 Lambda^2 筛无法跨越素数/半素数奇偶性壁垒以导出二元哥猜或孪生素数下界（须配合 Buchstab 恒等式、陈氏转换或滑动窗口多维筛如 Maynard 2015，后者在固定单点 N 上因 B03 失效）。",
+      "权重幅值界条件：经典性质 |lambda*_d| <= 1 对完全乘性密度 f(d) = d（一维标准筛）恒成立，但在一般高维密度函数 f(p) = p / omega(p)（如 omega(p) = 2 的孪生素数筛）下须重新核验乘子 prod (f(p)/(f(p)-1)) 与余项和 (sum |lambda*_d|)^2 的显式上界。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0041.01903",
+        "notes": "zbMATH 权威书目记录（Zbl 0041.01903，Kgl. Norske Vid. Selsk. Forh., Trondheim 19(18) (1947), 64–67；收录于 Atle Selberg Collected Papers Vol. I）。"
+      }
+    ],
+    "copyright_note": "1947 年挪威皇家科学院（Trondheim）会议录及 Selberg 文集版权论文；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与书目指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1947-published",
+    "versions": [
+      {
+        "version": "1947-published",
+        "date": "1947",
+        "note": "Kongelige Norske Videnskabers Selskabs Forhandlinger, Trondheim 19(18) (1947), 64-67 (reprinted in Selberg Collected Papers Vol. I, Springer 1989)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

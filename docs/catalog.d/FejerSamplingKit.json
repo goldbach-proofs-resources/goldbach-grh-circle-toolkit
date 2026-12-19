@@ -1,0 +1,16 @@
+{
+  "id": "FejerSamplingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Fejer 核、有限测度网格采样、大筛",
+  "path": "lean/GoldbachCircleToolkit/FejerSamplingKit.lean",
+  "symbols": [
+    "fejer_identity",
+    "circlePoly_measure_sampling"
+  ],
+  "import": "GoldbachCircleToolkit.FejerSamplingKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.FareySobolevKit"
+  ]
+}

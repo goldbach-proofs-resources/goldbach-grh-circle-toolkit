@@ -1,0 +1,23 @@
+{
+  "id": "FrobeniusNumberKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Frobenius number of two coprime integers: for coprime a, b >= 2, a*b - a - b is not of the form a*x + b*y with x, y : N, every larger n is, hence a*b - a - b is the greatest non-representable number (IsGreatest); for 0 <= n <= a*b - a - b exactly one of n and its complement is representable; and Sylvester's count: exactly (a - 1)*(b - 1)/2 positive integers are not representable.",
+  "path": "lean/GoldbachCircleToolkit/FrobeniusNumberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_not_representable",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_representable_of_gt",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_number",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.exists_rep_or_complement",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.representable_iff_not_complement",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.card_not_representable"
+  ],
+  "references": [
+    "lean/Examples/FrobeniusNumberKitDemo.lean",
+    "docs/attribution.d/FrobeniusNumberKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FrobeniusNumberKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

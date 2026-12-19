@@ -1,0 +1,11 @@
+{
+  "id": "FiniteVarianceTensorizationKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Two-block Efron–Stein inequality for a finite weighted table, exact mean-square interaction defect and equality criterion on positive-weight cells.",
+  "path": "lean/GoldbachCircleToolkit/FiniteVarianceTensorizationKit.lean",
+  "symbols": ["Weights", "joint", "interaction", "totalVar", "withinSum", "centered_product", "variance_split", "tensorization", "sharp_iff"],
+  "references": ["docs/attribution.d/FiniteVarianceTensorizationKit.md"],
+  "import": "GoldbachCircleToolkit.FiniteVarianceTensorizationKit",
+  "imports": ["Mathlib"]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "DivisorRampKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "实步长的迭代后向差分，乘法特征的乘积公式，以及截断约数权的反射、支撑与中点消去",
+  "path": "lean/GoldbachCircleToolkit/DivisorRampKit.lean",
+  "symbols": [
+    "diff_append",
+    "diff_perm",
+    "diff_character",
+    "kernel_reflect",
+    "kernel_parity",
+    "kernel_odd_midpoint",
+    "kernel_outside",
+    "kernel_dominant",
+    "kernel_pair"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorRampKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

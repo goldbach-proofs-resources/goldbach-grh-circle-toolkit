@@ -32,7 +32,7 @@ This check runs `related` on every pull request and adds a signal for the shape 
 
 ## The score
 
-The concept score is the one `related` already computes (see [`../LEMMA_INDEX.md`](../LEMMA_INDEX.md#how-the-score-works)): a weighted Jaccard overlap of the constants two statements use, with project definitions unfolded and name words mixed in. This change adds **fingerprints** of a statement's shape:
+The concept score is the one `related` already computes (see [`../LEMMA_INDEX.md`](LEMMA_INDEX.md#how-the-score-works)): a weighted Jaccard overlap of the constants two statements use, with project definitions unfolded and name words mixed in. This change adds **fingerprints** of a statement's shape:
 
 - **Normalization.**
   - Variables and the project's own definitions become `_`, and a project function applied to arguments is a single `_`.

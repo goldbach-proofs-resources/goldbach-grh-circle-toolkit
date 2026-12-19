@@ -7,7 +7,7 @@
 - **作者与出处**：Guangshi Lü（吕广世）、Zhiwei Wang（王志伟）、Jie Wu（吴杰），[`arXiv:2610.20242v2`](https://arxiv.org/abs/2610.20242)（v1 2026-10-14，v2 2026-11-19）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（固定移位 $h=2$ 的移位素数 Möbius 消去突破；未审预印本、非有效常数，纸笔核查特别纠偏了无平方因子相对密度 $1/2$ vs 全体素数密度 $A_{\mathrm{Artin}}$，且**不可自动外推至哥猜大移位 $h=N$**）
 - **核心假设**：无条件（`unconditional`），**非有效常数**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../PARITY_BARRIERS_AND_2026_ROUTES.md)
+- **关联本仓障碍与模块**：[`B06-marked-unmarked-cancellation`](../../route_barriers_2026.json)、[`C01-cofactor-prime-shifted-and-goldbach`](../../route_barriers_2026.json)、[`P04-fixed-N-moebius-and-reflected-chowla`](../../route_barriers_2026.json) · [`RamareParityIdentityKit.lean`](../../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)、[`PARITY_BARRIERS_AND_2026_ROUTES.md`](../../research/PARITY_BARRIERS_AND_2026_ROUTES.md)
 
 ## 2. 核心问题与一页导读
 

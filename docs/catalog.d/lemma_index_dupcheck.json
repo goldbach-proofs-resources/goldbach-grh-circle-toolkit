@@ -16,7 +16,7 @@
   "output": "per new or changed theorem: up to 3 existing theorems with score, shared constants and shapes, permalink (below the cutoff: the closest one and up to 4 more scoring at least 0.25); --md prints the CI table, --json the records",
   "references": [
     "docs/tooling/RELATED_DUPLICATE_CHECK.md",
-    "docs/LEMMA_INDEX.md",
+    "docs/tooling/LEMMA_INDEX.md",
     "docs/attribution.d/lemma_index_dupcheck.md"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "test_multideg_majorant_k4",
+  "kind": "experiment",
+  "stage": "sieve-linnik",
+  "summary": "K=4 多次数优控 LP",
+  "path": "research_handoff/tools/test_multideg_majorant_k4.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/test_multideg_majorant_k4.py"
+  ],
+  "requires": "NumPy、SciPy",
+  "output": "研究计算日志。证据范围见报告",
+  "references": [
+    "docs/archive/SESSION_HANDOFF_2026-12-01.md"
+  ]
+}

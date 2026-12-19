@@ -1,0 +1,46 @@
+{
+  "id": "VaughanLargeSieveBridgeKitCore",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib bridge from the finite Vaughan Type I/II decomposition to the large sieve, bilinear dispersion, and Halasz-Montgomery large-values engines: the Type I outer norm bound with |mu| <= 1 and an inner-bound wrapper, exact regrouping of the Type II triple sum into the bilinear sum with divisor-convolution coefficient b_V(v) = sum_{k | v, k > V} Lambda(k), bilinear dispersion bounds for the rectangle kernel [u v <= N] F(uv) in Gram and row-energy forms with the Moebius square mass bounded by the range cardinality, an exact dyadic block decomposition with an explicit (Nat.log 2 N + 1) weighted-energy dispersion bound, and a Type II Halasz-Montgomery large-values interface through the frequency matrix and large-value set. All statements are finite, unconditional, and use standard axioms only.",
+  "path": "lean/GoldbachCircleToolkit/VaughanLargeSieveBridgeKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIComplex",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeI_norm_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeI_norm_bound_expanded",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeI_bound_of_inner_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeI_ofReal",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIITriple",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIDivisorCoeff",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIBilinear",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIKernel",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_bilinear_regroup",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_ofReal",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_dispersion_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_dispersion_bound_card",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_energy_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_energy_bound_card",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanDyadicBlock",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIDyadicSet",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIDyadicBlock",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_dyadic_decomposition",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_dyadic_dispersion_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIIFrequencyMatrix",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughanTypeIILargeValueSet",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.mem_vaughanTypeIILargeValueSet",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_large_values_bound",
+    "GoldbachCircleToolkit.VaughanLargeSieveBridge.vaughan_typeII_large_values_bound_card"
+  ],
+  "references": [
+    "lean/Examples/VaughanLargeSieveBridgeKitCoreDemo.lean",
+    "docs/attribution.d/VaughanLargeSieveBridgeKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.VaughanLargeSieveBridgeKitCore",
+  "imports": [
+    "GoldbachCircleToolkit.VaughanHeathBrownKitCore",
+    "GoldbachCircleToolkit.LargeSieveDispersionKitCore",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic"
+  ]
+}

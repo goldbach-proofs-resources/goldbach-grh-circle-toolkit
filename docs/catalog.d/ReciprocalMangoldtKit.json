@@ -1,0 +1,25 @@
+{
+  "id": "ReciprocalMangoldtKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "M ≥ 1，S 为 (M, 2M+1] 内任意整数子集。将 lcm(1,…,M) 乘以 S 的倒数和，所得有理数的最简正分母的自然对数恰为 ∑ₙ∈S Λ(n)。",
+  "path": "lean/GoldbachCircleToolkit/ReciprocalMangoldtKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.entry",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.den_dvd_prime",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.value_pow",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.value_other",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.entry_log",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.disjoint",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.add_reduced",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.sum_reduced",
+    "GoldbachCircleToolkit.ReciprocalMangoldtKit.log_den_lcm_mul_reciprocals"
+  ],
+  "references": [
+    "docs/attribution.d/ReciprocalMangoldtKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ReciprocalMangoldtKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -713,5 +713,5 @@
    "use": "Same in the desk ∫₀¹ form."
   }
  ],
- "major_arc_module": "lean/TwistedPrimeSumGRH/MajorArcGRH.lean, MajorArcDesk.lean and MajorArcSingular.lean (namespace MajorArcGRH; guide docs/MAJOR_ARCS_GRH.md)"
+ "major_arc_module": "lean/TwistedPrimeSumGRH/MajorArcGRH.lean, MajorArcDesk.lean and MajorArcSingular.lean (namespace MajorArcGRH; guide docs/research/MAJOR_ARCS_GRH.md)"
 }

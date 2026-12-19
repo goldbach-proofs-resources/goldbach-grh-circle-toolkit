@@ -19,7 +19,7 @@
   ],
   "references": [
     "docs/attribution.d/KuznetsovJGreen.md",
-    "docs/BESSEL_KUZNETSOV_DI.md"
+    "docs/research/BESSEL_KUZNETSOV_DI.md"
   ],
   "import": "GoldbachCircleToolkit.KuznetsovJGreen",
   "imports": [

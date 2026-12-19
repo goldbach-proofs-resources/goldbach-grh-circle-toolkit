@@ -1,0 +1,40 @@
+{
+  "id": "PolynomialGcdColouringKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Colours all natural numbers for a family of integer polynomials of degree at most d, one polynomial F x at each x. Equal colours imply gcd(q, F x (y)) divides gcd(q, F x (x)). The palette size M satisfies M^L ≤ τ(q)^((L+2)dL) q^d for every chosen L ≥ 1.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialGcdColouringKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialGcdColouring.Colour",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.digit",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.Checks",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.avoid",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.local_colour",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.count",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.Palette",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.palette_size",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.colouring",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.cost",
+    "GoldbachCircleToolkit.PolynomialGcdColouring.uniform_bound"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialGcdColouringKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Div",
+    "Mathlib.Data.Fin.Tuple.Basic",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Int.GCD",
+    "Mathlib.Data.Nat.Factorization.Basic",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/PolynomialGcdColouringKitDemo.lean",
+    "docs/attribution.d/PolynomialGcdColouringKit.md"
+  ]
+}

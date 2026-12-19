@@ -1,0 +1,22 @@
+{
+  "id": "TapeLocalityKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Replay bounded-speed tape computations after edits outside the region determined by both head positions. Derive time lower bounds for writing a cell or distinguishing two inputs.",
+  "path": "lean/GoldbachCircleToolkit/TapeLocalityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TapeLocality.Machine",
+    "GoldbachCircleToolkit.TapeLocality.Bounded",
+    "GoldbachCircleToolkit.TapeLocality.run",
+    "GoldbachCircleToolkit.TapeLocality.travel",
+    "GoldbachCircleToolkit.TapeLocality.replay",
+    "GoldbachCircleToolkit.TapeLocality.write_cost",
+    "GoldbachCircleToolkit.TapeLocality.distinguish_cost"
+  ],
+  "import": "GoldbachCircleToolkit.TapeLocalityKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/TapeLocalityKitDemo.lean",
+    "docs/attribution.d/TapeLocalityKit.md"
+  ]
+}

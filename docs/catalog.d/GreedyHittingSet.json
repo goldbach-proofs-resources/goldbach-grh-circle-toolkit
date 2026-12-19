@@ -1,0 +1,14 @@
+{
+  "id": "GreedyHittingSet",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "确定性贪心命中集、加性组合",
+  "path": "lean/GoldbachCircleToolkit/GreedyHittingSet.lean",
+  "symbols": [
+    "greedy_hitting_set"
+  ],
+  "import": "GoldbachCircleToolkit.GreedyHittingSet",
+  "imports": [
+    "Mathlib"
+  ]
+}

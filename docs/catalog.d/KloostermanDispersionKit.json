@@ -1,0 +1,15 @@
+{
+  "id": "KloostermanDispersionKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Kloosterman 四阶矩、Pólya–Vinogradov、双线性色散",
+  "path": "lean/GoldbachCircleToolkit/KloostermanDispersionKit.lean",
+  "import": "GoldbachCircleToolkit.KloostermanDispersionKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.AnalyticTricksKit",
+    "GoldbachCircleToolkit.FejerSamplingKit",
+    "GoldbachCircleToolkit.ArithProgCircleKit",
+    "GoldbachCircleToolkit.WeylDifferencingHuaKit"
+  ]
+}

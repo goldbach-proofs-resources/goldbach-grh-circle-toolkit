@@ -1,0 +1,24 @@
+{
+  "id": "MonotoneErrorKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound a nonincreasing error by telescoping a potential. Choose one depth uniformly over a family and remove the depth parameter from eventual two-sided estimates.",
+  "path": "lean/GoldbachCircleToolkit/MonotoneErrorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MonotoneErrorKit.finite_bound",
+    "GoldbachCircleToolkit.MonotoneErrorKit.ErrorBound",
+    "GoldbachCircleToolkit.MonotoneErrorKit.error_bound",
+    "GoldbachCircleToolkit.MonotoneErrorKit.uniform_depth",
+    "GoldbachCircleToolkit.MonotoneErrorKit.tendsto_zero",
+    "GoldbachCircleToolkit.MonotoneErrorKit.remove_depth"
+  ],
+  "references": [
+    "lean/Examples/MonotoneErrorKitDemo.lean",
+    "docs/attribution.d/MonotoneErrorKit.md"
+  ],
+  "imports": [
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "import": "GoldbachCircleToolkit.MonotoneErrorKit"
+}

@@ -7,7 +7,7 @@
 - **作者与出处**：D. R. Heath-Brown、J.-C. Puchta，*Asian Journal of Mathematics* 6 (2002), no. 3, 535–565（DOI [`10.4310/ajm.2002.v6.n3.a7`](https://doi.org/10.4310/ajm.2002.v6.n3.a7)，Zbl `1097.11050`，[`arXiv:math/0201299v2`](https://arxiv.org/abs/math/0201299)，32 页）
 - **核查裁决**：`VERIFIED_SOUND`（现代 Linnik–Goldbach 路线奠基经典，二幂指数和大值测度方法严谨无误且经 DFT 独立复算验证；须注意阈值 $N_0$ 非有效，且幂次个数纪录后续已被 Pintz–Ruzsa 与 [`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md) 刷新）
 - **核心假设**：无条件（`unconditional`，得 $K = 13$）与广义黎曼猜想（`grh`，得 $K = 7$）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`LINNIK_GRH_ROADMAP`](../../LINNIK_GRH_ROADMAP.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`LINNIK_GRH_ROADMAP`](../../research/LINNIK_GRH_ROADMAP.md)
 
 ## 2. 核心问题与一页导读
 
@@ -15,7 +15,7 @@ Linnik（1951/1953）证明每个充分大的偶数均可表示为两个素数�
 
 Heath-Brown 与 Puchta 在本文中彻底革新了分析机制：**完全绕开显式零点自由区数值计算**，引入针对二进制指数和
 $$G(\alpha) = \sum_{1 \le v \le L} e(2^v \alpha)$$
-的大值水平集测度上界技术 $\mu(\{\alpha \in [0, 1] : |G(\alpha)| \ge \lambda L\})$，在圆法次弧上利用测度指数衰减压制 $|G(\alpha)|^K$ 的贡献，将所需 $2$ 的幂个数一举骤降至**无条件精确 13 个、GRH 下精确 7 个**。该测度框架直接孕育了 Pintz–Ruzsa、[`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md) 及本仓 [`LINNIK_GRH_ROADMAP.md`](../../LINNIK_GRH_ROADMAP.md) 中的整个次弧优控与模 3 机制体系。
+的大值水平集测度上界技术 $\mu(\{\alpha \in [0, 1] : |G(\alpha)| \ge \lambda L\})$，在圆法次弧上利用测度指数衰减压制 $|G(\alpha)|^K$ 的贡献，将所需 $2$ 的幂个数一举骤降至**无条件精确 13 个、GRH 下精确 7 个**。该测度框架直接孕育了 Pintz–Ruzsa、[`li-liu-2026-linnik-six-powers`](./li-liu-2026-linnik-six-powers.md) 及本仓 [`LINNIK_GRH_ROADMAP.md`](../../research/LINNIK_GRH_ROADMAP.md) 中的整个次弧优控与模 3 机制体系。
 
 ## 3. 可复用定理与引理清单
 

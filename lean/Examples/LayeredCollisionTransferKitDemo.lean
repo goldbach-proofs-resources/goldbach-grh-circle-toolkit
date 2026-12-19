@@ -17,7 +17,7 @@ theorem layered_collision_transfer_demo :
     ((Finset.univ.filter (fun p : Fin 2 × Fin 2 =>
         (fun _ : Fin 2 => ()) p.1 = (fun _ : Fin 2 => ()) p.2 ∧
         (fun x : Fin 2 => decide (x = 0)) p.1 ≠ (fun x : Fin 2 => decide (x = 0)) p.2)).card : ℝ)
-      ≤ 2 * ∑ w ∈ (Finset.univ : Finset (Fin 2)).image (fun _ : Fin 2 => ()),
+      ≤ (2 - 1) * ∑ w ∈ (Finset.univ : Finset (Fin 2)).image (fun _ : Fin 2 => ()),
               ∑ s ∈ (Finset.univ : Finset (Fin 2)).image (fun x : Fin 2 => decide (x = 0)),
                 ((Finset.univ.filter (fun x : Fin 2 =>
                     (fun _ : Fin 2 => ()) x = w ∧

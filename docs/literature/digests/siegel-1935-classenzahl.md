@@ -7,7 +7,7 @@
 - **作者与出处**：Carl Ludwig Siegel，*Acta Arithmetica* 1(1) (1935), 83–86（`DOI: 10.4064/aa-1-1-83-86` · `Zbl 61.0170.02` · `EuDML 205054`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（4 页传世杰作，无条件解决 Gauss 虚二次域类数增长下界并确立实例外零点界；核心警示是常数 $c(\varepsilon)$ **严格非有效**，一切显式化工程须以有限 GRH、Tatuzawa 定理或实轴正性引理替代）
 - **核心假设**：无条件（`unconditional`），常数**严格非有效**（`constants_effective: false`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`DirichletLRealNonvanishingKit`](../../../lean/GoldbachCircleToolkit/DirichletLRealNonvanishingKit.lean)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`DirichletSeriesAbelTailKit`](../../../lean/GoldbachCircleToolkit/DirichletSeriesAbelTailKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../GRH_EXPLICIT_BOUNDS.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json)、[`B11-beyond-grh-zero-conjectures`](../../route_barriers_2026.json) · [`DirichletLRealNonvanishingKit`](../../../lean/GoldbachCircleToolkit/DirichletLRealNonvanishingKit.lean)、[`DirichletLRightHalfPlaneKit`](../../../lean/GoldbachCircleToolkit/DirichletLRightHalfPlaneKit.lean)、[`DirichletSeriesAbelTailKit`](../../../lean/GoldbachCircleToolkit/DirichletSeriesAbelTailKit.lean)、[`GRH_EXPLICIT_BOUNDS`](../../research/GRH_EXPLICIT_BOUNDS.md)
 
 ## 2. 核心问题与一页导读
 

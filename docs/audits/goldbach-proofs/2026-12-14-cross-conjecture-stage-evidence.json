@@ -1,0 +1,1662 @@
+{
+  "audit_date": "2026-12-14",
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "window": {
+    "requested_dates": [
+      "2026-12-13",
+      "2026-12-14"
+    ],
+    "increment_after_source_sha": "5879caf506b1a95698e529f04325f698f4855b5e",
+    "increment_after_pr": 10613,
+    "through_shanghai": "2026-12-14T18:49:40+08:00",
+    "scope": "Selected research PRs and final main endpoint bodies; not exhaustive all-file or transitive-closure coverage."
+  },
+  "source_repository": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+  "source_freeze": {
+    "sha": "c8b17f62498809b6253d0336401b942360b878d3",
+    "committed_at_utc": "2026-12-14T10:49:40Z",
+    "captured_at_utc": "2026-12-14T10:49:45.856425+00:00"
+  },
+  "target_base_reviewed": {
+    "repository": "https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit",
+    "sha": "302a1662ca4400d19f00ac8f0f23d7b50b9592e8"
+  },
+  "method": {
+    "source_reading": true,
+    "github_metadata": true,
+    "literature_metadata": true,
+    "tests_run": false,
+    "lean_compilation": false,
+    "axiom_closure_audit": false,
+    "kernel_replay": false,
+    "reason": "User requested source analysis and summary without tests.",
+    "selection": "Non-CI-title research PRs followed by selective automatic proof deliveries. CI title filtering does not determine whether a mathematical theorem was delivered.",
+    "discarded_coverage_metric": "No inference from tree-comparison added flags or file total."
+  },
+  "user_scope": {
+    "GRN_corrected_to": "GRH",
+    "not_counted_as_new": [
+      "GRH",
+      "Corradi-Katai",
+      "abc"
+    ],
+    "derived_results_allowed": true,
+    "parent_proof_independently_confirmed_here": false
+  },
+  "results": [
+    {
+      "id": "dynamics-uniformity",
+      "file": "lean/Conjectures/Erdos/Ms19PreperiodicLang.lean",
+      "targets": [
+        "Morton-Silverman uniform boundedness on P1",
+        "Dynamical Lang-type height lower bound"
+      ],
+      "statement": "Computable positive c(d,D),B(d,D), uniform over d>=2 morphisms of P1 over number fields of degree <=D: at most B preperiodic K-points, and u(x)>H/(c*d^B) for wandering x. H=1+inf normalized coefficient height among K-conjugate models.",
+      "actual_proof_path": [
+        "Ms19VojtaProductCount -> Ms19SmallPoints -> Ms19PreperiodicLang",
+        "ProductCount uses standard_bound (sufficient consistent m D) with imported Table."
+      ],
+      "boundaries": [
+        "P1 only; both conclusions share one small-point input.",
+        "No independent comparison with moduli-height normalization or general Vojta proof established."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19PreperiodicLang.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "77afddc731c917a1b9424aea0deaa01a192a9add",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/77afddc731c917a1b9424aea0deaa01a192a9add",
+        "utc": "2026-12-14T00:34:33Z",
+        "shanghai": "2026-12-14T08:34:33+08:00"
+      }
+    },
+    {
+      "id": "skolem-decision",
+      "file": "lean/Conjectures/Goldbach/Anon13Decide.lean",
+      "targets": [
+        "General Skolem Problem"
+      ],
+      "statement": "Computable Boolean procedure decides whether an arbitrary positive-order integer linear recurrence has a zero term, from coefficient and initial-value lists.",
+      "actual_proof_path": [
+        "SkolemLists.of_active (SkBound.active SkBound.uniformRadical)",
+        "uniformRadical supplied by Anon13Decide.Radical theorem body."
+      ],
+      "boundaries": [
+        "No time/space complexity bound.",
+        "Does not assert the separate Skolem Conjecture discussed in LICS 2022."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Decide.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "fb0c543b432aa5719b89738316cb8ac6cc2128aa",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fb0c543b432aa5719b89738316cb8ac6cc2128aa",
+        "utc": "2026-12-14T03:34:23Z",
+        "shanghai": "2026-12-14T11:34:23+08:00"
+      }
+    },
+    {
+      "id": "skolem-zero-set",
+      "file": "lean/Conjectures/Goldbach/Anon13Zeros.lean",
+      "targets": [
+        "Effective Skolem-Mahler-Lech",
+        "General Skolem decision problem as consequence"
+      ],
+      "statement": "Computable finite exceptional-zero list and finite positive-step arithmetic-progression list exactly represent all zeros of every positive-order integer LRS.",
+      "actual_proof_path": [
+        "Anon13Zeros -> Enumeration and EffectivePeriod",
+        "EffectivePeriod supplies activeIndex (orbitIndex uniformRadical) in the imported Anon13 namespace."
+      ],
+      "boundaries": [
+        "Classical zero-set structure does not alone provide this effective algorithm.",
+        "Erdos SkolemUniformRadical is parallel dependency evidence, not asserted to be a direct import of this endpoint."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Zeros.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "0a1fd1cd5e9a1bc10bc1e2b6004ce23cc5cedffa",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0a1fd1cd5e9a1bc10bc1e2b6004ce23cc5cedffa",
+        "utc": "2026-12-14T03:31:26Z",
+        "shanghai": "2026-12-14T11:31:26+08:00"
+      }
+    },
+    {
+      "id": "beal-artin-filter",
+      "file": "lean/Conjectures/Erdos/Beal55PrescreenDensity.lean",
+      "targets": [
+        "Artin primitive-root conjecture for base 5 with joint filters"
+      ],
+      "statement": "For every epsilon>0 eventually at least (1/12-epsilon)*pi(X) primes p<=X satisfy p>=7, orderOf(5 mod p)=p-1, p mod24 not in {1,19}, and odd binary digit sum of floor((p-1)/4).",
+      "actual_proof_path": [
+        "Beal55Via.four -> Beal55SplitPrimeEstimate -> chebyshev_psi_estimate",
+        "ExplicitFormula invokes OaiDec12B05ExtendedRiemannHypothesis."
+      ],
+      "boundaries": [
+        "Digit condition is on floor((p-1)/4), not p.",
+        "Fixed-base Artin under relevant GRH is classical; exact joint-filter priority unconfirmed."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Beal55PrescreenDensity.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "ce7d1e5c99b1494f23463ddb989fd1d32f4e777a",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ce7d1e5c99b1494f23463ddb989fd1d32f4e777a",
+        "utc": "2026-12-13T19:46:05Z",
+        "shanghai": "2026-12-14T03:46:05+08:00"
+      }
+    },
+    {
+      "id": "thin-family-artin",
+      "file": "lean/Conjectures/Goldbach/Anon12Artin.lean",
+      "targets": [
+        "Artin primitive-root infinitude in a thin quadratic-prime family"
+      ],
+      "statement": "For each integer b with nonsquare absolute value, some c>0 gives at least cX/(log X)^2 primitive-root primes p in (X/2,X] with p=l^2+m^2 and l prime, eventually for natural X.",
+      "actual_proof_path": [
+        "primitive_of_sieves with Selberg.window_result, Selberg.small_result and Ray.gaussian_fields",
+        "small_distribution -> ray_counts -> SplitCounts.dyadic_split -> beal55_split_prime_estimate_main -> chebyshev_psi_estimate -> repository ERH"
+      ],
+      "boundaries": [
+        "Absolute-value restriction is narrower than usual signed-base Artin admissibility.",
+        "Infinitude follows; full-prime positive density and standard Artin asymptotic do not follow from this bound.",
+        "Exact thin-family literature priority unconfirmed."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon12Artin.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "07d9eec62729fd21e4e785a118c8ac2de604b879",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/07d9eec62729fd21e4e785a118c8ac2de604b879",
+        "utc": "2026-12-14T04:19:13Z",
+        "shanghai": "2026-12-14T12:19:13+08:00"
+      }
+    },
+    {
+      "id": "elliptic-joint-generation",
+      "file": "lean/Conjectures/Goldbach/Ogp14Artin.lean",
+      "targets": [
+        "Elliptic Artin / Lang-Trotter primitive-point program, collective generation"
+      ],
+      "statement": "For integral Weierstrass models over Q excluding 13 listed rational CM j-values and r>=7 independent rational points, some D in [0,1] satisfies |count(X)-D*Li(X)| <= C X^(1-(r-6)/(6r+4)+epsilon). Count means good-reduction primes where all points jointly generate E(F_p).",
+      "actual_proof_path": [
+        "Ea14DegreeOneCount supplied as IdealCount.DegreeInput -> Cutoff.approximate -> local_limit and density_bounds",
+        "Ea14DegreeOneCount -> Ea14IdealPsi -> Beal55Split.chebyshev_psi_estimate -> repository ERH"
+      ],
+      "boundaries": [
+        "D>0 is not asserted; this endpoint alone does not imply infinitely many generating primes.",
+        "Collective generation is not individual primitive-point generation.",
+        "At r=7 the exponent saving is 1/46."
+      ],
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Ogp14Artin.lean",
+      "status": "Repository theorem statement with supplied proof body; not independently certified by this audit.",
+      "residual_conjecture_parameter_in_endpoint": false,
+      "delivery_commit": {
+        "sha": "b157799a6d02c1a1c81414b69c9a5f06fb2f1d40",
+        "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b157799a6d02c1a1c81414b69c9a5f06fb2f1d40",
+        "utc": "2026-12-14T10:19:45Z",
+        "shanghai": "2026-12-14T18:19:45+08:00"
+      }
+    }
+  ],
+  "parallel_dependency_evidence": {
+    "file": "lean/Conjectures/Erdos/SkolemUniformRadical.lean",
+    "imports": "Ms19VojtaProductCount",
+    "body": "standard_bound (sufficient consistent ...), with supplied trace",
+    "interpretation": "Shared effective arithmetic-geometry genealogy; not substituted for direct Anon13 call graph."
+  },
+  "bounded_or_unclosed_items": [
+    {
+      "name": "All-dimensional uniform torsion",
+      "pr": 10684,
+      "main_helpers_read": [
+        "MerelGeometricTorsion",
+        "MerelMulDegree",
+        "MerelPrimeLevel",
+        "MerelEndomorphismRank"
+      ],
+      "status": "No closed all-dimensional endpoint located in this audit; helper theorems have supplied proof bodies.",
+      "boundary": "n^(2g) geometric n-torsion and p-dependent level field degrees do not alone give a bound in (g,d).",
+      "manuscript_revision": "06b888500756a25e94f4f8ad4b43a9bbd278800c",
+      "external_assembly": "https://github.com/OurGoldbachProofs/abelian-surface-uniform-torsion/blob/06b888500756a25e94f4f8ad4b43a9bbd278800c/lean/AllGMerel/MainAssembly.lean#L196-L212",
+      "external_inputs": [
+        "Laws",
+        "h4-h6",
+        "weak Lang"
+      ],
+      "paper_input_scope": "Strong Bombieri-Lang over finitely generated characteristic-zero fields including positive transcendence degree; number-field-only input does not automatically cover this scope."
+    },
+    {
+      "name": "BealEight reference assembly",
+      "pr": 10878,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/BealEight.lean",
+      "explicit_inputs": [
+        "Dyadic",
+        "Three",
+        "Nine"
+      ],
+      "scope": "x^3+y^4=z^p, p congruent 13 mod24, and signed multiples; not full Beal."
+    },
+    {
+      "name": "Open proposals at collected heads",
+      "prs": [
+        10677,
+        10822,
+        10954,
+        11014
+      ],
+      "scope": "See head SHAs below; not counted as frozen-main Goldbach proof deliveries."
+    }
+  ],
+  "literature": [
+    {
+      "authors": "Morton and Silverman",
+      "year": 1994,
+      "title": "Rational periodic points of rational functions",
+      "doi": "10.1155/S1073792894000127",
+      "metadata_note": "Crossref confirmed authors/year/DOI; title field empty."
+    },
+    {
+      "authors": "Merel",
+      "year": 1996,
+      "title": "Bornes pour la torsion des courbes elliptiques sur les corps de nombres",
+      "doi": "10.1007/s002220050059"
+    },
+    {
+      "authors": "Lang and Trotter",
+      "year": 1977,
+      "title": "Primitive points on elliptic curves",
+      "doi": "10.1090/S0002-9904-1977-14310-3"
+    },
+    {
+      "authors": "Lipton, Luca, Nieuwveld, Ouaknine, Purser and Worrell",
+      "year": 2022,
+      "title": "On the Skolem Problem and the Skolem Conjecture",
+      "doi": "10.1145/3531130.3533328"
+    },
+    {
+      "authors": "Hooley",
+      "year": 1967,
+      "title": "On Artins conjecture",
+      "doi": "10.1515/crll.1967.225.209",
+      "metadata_note": "Crossref exact DOI lookup confirms title and year; author field missing. Classical GRH-Artin background."
+    },
+    {
+      "title": "Alpoge 41 Lean statements described",
+      "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/",
+      "role": "Direct source for that page authors own reading of a separate statements-only announcement archive; not validation or refutation of Goldbach proof bodies."
+    }
+  ],
+  "novelty_status": "Potentially major repository claims; correctness and exact literature priority not certified. No exhaustive literature search through Dec 2026.",
+  "inspected_research_pr_metadata": [
+    {
+      "number": 10663,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10663",
+      "title": "全维 Merel 引理 5.3：公共行格与中心交格满性",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T14:27:17Z",
+      "merged_at": "2026-12-13T14:33:43Z",
+      "head_sha": "7898da9d449b24504d21ae30797129ce05aab33b",
+      "merge_commit_sha": "d378901098c3e3ad74831a093ea2c30be72100f5",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/route.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-central-full-intersection.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-matrix-unit-rows.json"
+      ]
+    },
+    {
+      "number": 10672,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10672",
+      "title": "补全 Fouvry–Iwaniec §6.2 圆锥相关和 (E1) 的任务依赖",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T14:51:00Z",
+      "merged_at": "2026-12-13T14:53:34Z",
+      "head_sha": "ca6e21bea28e521dec30905ed7f796c41df136c0",
+      "merge_commit_sha": "9967ea6f564fb08c55cc3d39fa4203a38d309406",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/route.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/tasks/L-quadratic-primes-fi-e1-circle-parametrization.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/tasks/L-quadratic-primes-fi-e1-correlation.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/tasks/L-quadratic-primes-fi-e1-mobius-transfer.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/tasks/L-quadratic-primes-fi-e1-quartic-exceptions.json",
+        "research/problems/quadratic-primes/routes/fouvry-iwaniec-bv-artin/tasks/L-quadratic-primes-fi-e1-weil-degree-eight.json"
+      ]
+    },
+    {
+      "number": 10677,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10677",
+      "title": "[Goldbach roadmap] 正整数矩阵的素行列式拆分：申请新增四个可独立核验的命题",
+      "state_at_collection": "open",
+      "created_at": "2026-12-13T15:07:35Z",
+      "merged_at": null,
+      "head_sha": "2edc5b52e01054ffe5d701c03ae6db7f26486377",
+      "merge_commit_sha": "4d57ab1b91ce5c94a2cb2460f21f18f9aabe8557",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/matrix-prime-determinants/route.json",
+        "research/problems/goldbach/routes/matrix-prime-determinants/tasks/L-goldbach-mat-pos-bounded-determinant.json",
+        "research/problems/goldbach/routes/matrix-prime-determinants/tasks/L-goldbach-mat-pos-cofinal-progressions.json",
+        "research/problems/goldbach/routes/matrix-prime-determinants/tasks/L-goldbach-mat-pos-five-three-criterion.json",
+        "research/problems/goldbach/routes/matrix-prime-determinants/tasks/L-goldbach-mat-pos-forced-large-primes.json"
+      ]
+    },
+    {
+      "number": 10679,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10679",
+      "title": "research: 补证 Vilenkin 推论 6.4 的逆元差异度",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T15:11:03Z",
+      "merged_at": "2026-12-13T15:28:18Z",
+      "head_sha": "5cf24c59e1dd1dfda1933c92c91d343e81e83c93",
+      "merge_commit_sha": "0620754047c3b5f06bd898a9c1163d87df4793b6",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/vilenkin-dirichlet-pairing/route.json",
+        "research/problems/goldbach/routes/vilenkin-dirichlet-pairing/tasks/L-goldbach-vdp2-inverse-discrepancy.json",
+        "research/problems/goldbach/routes/vilenkin-dirichlet-pairing/tasks/L-goldbach-vdp2-inverse-shifted-laws.json",
+        "research/problems/goldbach/routes/vilenkin-dirichlet-pairing/tasks/L-goldbach-vdp2-inverse-small-frequencies.json"
+      ]
+    },
+    {
+      "number": 10684,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10684",
+      "title": "research: 全维 Merel 主目标与非单情形的扭子群计数",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T15:29:41Z",
+      "merged_at": "2026-12-13T15:31:21Z",
+      "head_sha": "31d63afef3b53fa01538aa5bc9680bf648548d00",
+      "merge_commit_sha": "f05644cc9df7f337133319e13342eefa272617b1",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-all-dimensions.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-torsion-exact-image.json"
+      ]
+    },
+    {
+      "number": 10689,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10689",
+      "title": "research: 一维 Morton–Silverman 的数域高度、小点界和动力 Lang",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T15:42:38Z",
+      "merged_at": "2026-12-13T15:44:09Z",
+      "head_sha": "1573262a9491a1d44ba5fb1ccade966405dbcc54",
+      "merge_commit_sha": "b0ab9afd0ad67d642b7b3c873bda8fd958033d4f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/route.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-canonical-limit.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-height-lower.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-height-upper.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-preperiodic-lang.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-small-points.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-vojta-product-count.json"
+      ]
+    },
+    {
+      "number": 10694,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10694",
+      "title": "research: Skolem 整数递推的高度、远端公共根与有效尾周期",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T15:53:24Z",
+      "merged_at": "2026-12-13T15:54:44Z",
+      "head_sha": "9d20d95b5ce1e6ea790fa8361eca03e1f3d20358",
+      "merge_commit_sha": "d9436665288dcd7021d507248deeca412db43464",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-all-dimensions.json",
+        "research/problems/erdos/routes/general-skolem-1934/route.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-active-index.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-common-index.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-confluent-samples.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-effective-period.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-merged-tail.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-uniform-radical.json"
+      ]
+    },
+    {
+      "number": 10700,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10700",
+      "title": "research: Beal (5,5,p) 预筛密度与三段筛法",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T16:07:18Z",
+      "merged_at": "2026-12-13T16:08:42Z",
+      "head_sha": "7ecae905c3e3f6589bb9b507b843373ac4299aa4",
+      "merge_commit_sha": "6dfe61e70ba59c94aaca90d7592252f62d360a2f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/route.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-baseline.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-digit-phase.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-four-splitting-counts.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-kummer-realization.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-large-loss.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-middle-loss.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-order-witness.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-prescreen-density.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-small-loss.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-split-prime-estimate.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-canonical-limit.json"
+      ]
+    },
+    {
+      "number": 10707,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10707",
+      "title": "Prove the linear U² inverse estimate on every window in manuscript 02",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T16:36:17Z",
+      "merged_at": "2026-12-13T16:37:37Z",
+      "head_sha": "82882a34b4ecd21d212ac50e8a803c54d6bafb9c",
+      "merge_commit_sha": "5cd2ff00a37d80091fc52e6c95315788fae8af3b",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-baseline.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-four-splitting-counts.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-prescreen-density.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-active-index.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-effective-period.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-small-points.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/route.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-band-extraction.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-band-sieve.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-bilinear-rational.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-linear-inverse.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-progression-recovery.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-window-distance.json",
+        "research/problems/goldbach/routes/higher-uniformity-multiplicative/tasks/L-goldbach-u2-window-frequency.json"
+      ]
+    },
+    {
+      "number": 10713,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10713",
+      "title": "Repair the Gaussian four-form count and add the rough-point sieve",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T16:57:21Z",
+      "merged_at": "2026-12-13T17:00:16Z",
+      "head_sha": "b7bc7489083dbfbad69dc669b20ec549d546a044",
+      "merge_commit_sha": "681476c72616f17acbc764f8a79f0455f6b04951",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-prescreen-density.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/route.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-box-crt.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-box-sieve.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-centered-local.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-rough-forms.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-split-prime-mass.json",
+        "research/problems/goldbach/routes/gaussian-two-point-elliott/tasks/L-goldbach-ge05-split-residues.json"
+      ]
+    },
+    {
+      "number": 10718,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10718",
+      "title": "Formalize the binary polynomial Goldbach exceptional set in Theorem C",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:13:00Z",
+      "merged_at": "2026-12-13T17:14:20Z",
+      "head_sha": "b8c38ceb5f0fc96b48d6bf4cb4f8fd1eab079d43",
+      "merge_commit_sha": "cbf0408825ade0e85901fd0956d00d8e04f8d80c",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/route.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-exceptions.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-hayes-rh.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-hayes-test.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-mean-square.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-parseval.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-product-floor.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-truncated-series.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-weighted-product.json"
+      ]
+    },
+    {
+      "number": 10721,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10721",
+      "title": "Document the scope and proof of the Erdos 1084 catalogue entry",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:23:46Z",
+      "merged_at": "2026-12-13T17:25:01Z",
+      "head_sha": "54a9cd7c05005bf748b2fb58e3ad2689c5c864c4",
+      "merge_commit_sha": "e9dd5c4c17657ca21bfb499770a7b485cdb79154",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/problems/tasks/L-erdos-p1084.json"
+      ]
+    },
+    {
+      "number": 10723,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10723",
+      "title": "Add the uniform contact increment theorem for Erdos 1084",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:28:38Z",
+      "merged_at": "2026-12-13T17:30:06Z",
+      "head_sha": "71eb7160e765d09fddd40340ea35bc945a4c9273",
+      "merge_commit_sha": "d391432555b1e7274793be27b54a543bfc0e305f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/route.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-capacity.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-deletion.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-increments.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-internal.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-lens.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-packing.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-power-sum.json"
+      ]
+    },
+    {
+      "number": 10725,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10725",
+      "title": "Add the shared local inputs to thin-prime Goldbach I and II",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:36:06Z",
+      "merged_at": "2026-12-13T17:37:19Z",
+      "head_sha": "a5d9c83c6222c2162d173fd35905debe347b9983",
+      "merge_commit_sha": "fd8208e28a7e296f7dedfec6fdf5f6c960f452cb",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/route.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-admissibility.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-crt.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-dyadic-factor.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-dyadic-law.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-jacobi.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-odd-factor.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-stability.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-unit-law.json"
+      ]
+    },
+    {
+      "number": 10731,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10731",
+      "title": "Add seven Skolem tasks for truncated radicals under field extension",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:46:56Z",
+      "merged_at": "2026-12-13T17:48:14Z",
+      "head_sha": "9da20a3c5dcc02e3b0b6798242dfeac409f43a1d",
+      "merge_commit_sha": "3647c62ac3f93a95abdf1976c68fb7d0e451b339",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-contact-norm.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-contact-restriction.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-contact-support.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-different-divisibility.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-point-field-transfer.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-radical-descent.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-radical-lift.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-deletion.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-increments.json",
+        "research/problems/erdos/routes/neroli-contact-numbers/tasks/L-erdos-cn1084-internal.json"
+      ]
+    },
+    {
+      "number": 10734,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10734",
+      "title": "Research: split the Morton–Silverman point-field arithmetic input",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T17:56:47Z",
+      "merged_at": "2026-12-13T17:58:17Z",
+      "head_sha": "ef841746eefd604d826e034bd692874d5a25d235",
+      "merge_commit_sha": "8acc336ea906c345d646fe457f26aa3ca92675a3",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-contact-norm.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-radical-descent.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-contact-vector.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-count-extension.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-generated-field.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-segre-vojta-input.json"
+      ]
+    },
+    {
+      "number": 10739,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10739",
+      "title": "Research: decompose the all-dimensional Merel reduction and torsion steps",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:08:30Z",
+      "merged_at": "2026-12-13T18:09:54Z",
+      "head_sha": "e39be3c841af1a03c8b4b88831e8c2e2f219805d",
+      "merge_commit_sha": "7b3603bd93b664f795eada6cabd714dbf283fc02",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-torsion.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-lattice-descent.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-level-field-degree.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-rational-kernel.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-toric-action.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-two-reductions.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-contact-norm.json"
+      ]
+    },
+    {
+      "number": 10740,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10740",
+      "title": "Research: reuse the accepted Morton–Silverman product estimate",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:11:24Z",
+      "merged_at": "2026-12-13T18:12:52Z",
+      "head_sha": "ea3aeb314f6d7c0069f1fd5963cab86fb9ceecf1",
+      "merge_commit_sha": "dc1e65ebfb82f7f1503f2a47dc83b9bef5e8e208",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-point-field-transfer.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-count-extension.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-segre-vojta-input.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-small-points.json"
+      ]
+    },
+    {
+      "number": 10742,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10742",
+      "title": "Research: elliptic Artin full quotient, Appendix B.3 subgroup truncation",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:22:06Z",
+      "merged_at": "2026-12-13T18:24:09Z",
+      "head_sha": "d58526da9c8fa4f4867e93e9f6eb47867bf9346c",
+      "merge_commit_sha": "816f625d6a617f8181df9769c372b5bf1835d135",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/route.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-mobius-recovery.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-quotient-majorant.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-smooth-part.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-window-charge.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-window-extension.json"
+      ]
+    },
+    {
+      "number": 10748,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10748",
+      "title": "Research: elliptic Artin Appendix B.2 affine quotient counts",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:33:12Z",
+      "merged_at": "2026-12-13T18:34:50Z",
+      "head_sha": "dda831220f42a69f5fdf06ab9e7fc913a4f65478",
+      "merge_commit_sha": "5b70f35abed3ad56320b68946fe352465bc9ca40",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-affine-mass.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-copy-weight.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-dual-surjections.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-fixed-test.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-frobenius-quotient.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-primary-basis.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-source-orbit.json"
+      ]
+    },
+    {
+      "number": 10750,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10750",
+      "title": "Research: share degree-one prime counts across elliptic Artin and Beal",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:39:14Z",
+      "merged_at": "2026-12-13T18:40:36Z",
+      "head_sha": "6f89a3a60f21c6971ec13c0b3bb5434e442bbde7",
+      "merge_commit_sha": "1f11e880ab3eed8de2aafd585959e16fa5e18f5f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-ramified-count.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-split-prime-estimate.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-degree-one-count.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-higher-norms.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-ideal-psi.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-prime-partial-sum.json"
+      ]
+    },
+    {
+      "number": 10754,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10754",
+      "title": "Decompose Skolem active-zero bounds into seven number-field tasks",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:48:01Z",
+      "merged_at": "2026-12-13T18:49:20Z",
+      "head_sha": "7ab5cb659203482d68fe42e6c7cbe5b9db4b0ea7",
+      "merge_commit_sha": "6be448a9cb2854d5d25b349057972920dce9d28b",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-active-subsum.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-eval-height.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-explicit-height-gap.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-height-one-polynomial.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-nonunit-mass.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-orbit-contact.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-orbit-index.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-affine-mass.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-copy-weight.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-source-orbit.json"
+      ]
+    },
+    {
+      "number": 10758,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10758",
+      "title": "Add Skolem discriminant and Cramer height tasks for recurrence inputs",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T18:55:39Z",
+      "merged_at": "2026-12-13T18:56:45Z",
+      "head_sha": "a4841d48d099f4e302cfa5519b1dedfe9a4fdd03",
+      "merge_commit_sha": "243b5070da19d0ba0490e7b359d14d49c596ce73",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-coeff-vector.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-cramer-height.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-grid-separator.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-integral-determinant.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-power-discriminant.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-sample-height.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-tuple-discriminant.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-degree-one-count.json"
+      ]
+    },
+    {
+      "number": 10761,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10761",
+      "title": "Add Skolem spectrum, descent and recurrence input certificate tasks",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:02:31Z",
+      "merged_at": "2026-12-13T19:03:59Z",
+      "head_sha": "524c293299a8e2c54ad8f7bcd3e91e6772d17f78",
+      "merge_commit_sha": "94d701eded6061911ca5bf2e77e851f66cc1563b",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-input-certificate.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-input-envelope.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-orbit-index.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-root-field.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-sample-descent.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-tail-spectrum.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-degree-one-count.json"
+      ]
+    },
+    {
+      "number": 10765,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10765",
+      "title": "Add multiplication and geometric fiber tasks for all-dimensional Merel",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:09:54Z",
+      "merged_at": "2026-12-13T19:11:04Z",
+      "head_sha": "f33b4cbb10a4ac6bdbb2f67493a75dbb0f68bffb",
+      "merge_commit_sha": "0828ba80398d1e05c03b490b08798002bc7f1cf9",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-etale-algebra.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-fiber.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-degree.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-etale.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-finite.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-point-injection.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-input-certificate.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-tuple-discriminant.json"
+      ]
+    },
+    {
+      "number": 10768,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10768",
+      "title": "Decompose the nonsimple branch of all-dimensional Merel",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:18:04Z",
+      "merged_at": "2026-12-13T19:19:12Z",
+      "head_sha": "5ef24db9a936d97b34654a70748d05fd339b6949",
+      "merge_commit_sha": "343715d51b554eb605a77fcf141625514fee3e70",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-poincare-retraction.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-image.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-torsion.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-subvariety-quotient.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-cramer-height.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-explicit-height-gap.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-input-certificate.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-tuple-discriminant.json"
+      ]
+    },
+    {
+      "number": 10771,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10771",
+      "title": "Connect Merel level three to descent of geometric endomorphisms",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:24:55Z",
+      "merged_at": "2026-12-13T19:26:12Z",
+      "head_sha": "d5a88bf091bba11909a8b8735142d56fda1c92d0",
+      "merge_commit_sha": "7ce980dda0196048810d42d7ee99939b00513e34",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-endomorphism-invariance.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-fixed-field-descent.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-factor.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-fiber.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-silverberg-field.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-three-division-field.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-input-certificate.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-orbit-index.json"
+      ]
+    },
+    {
+      "number": 10774,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10774",
+      "title": "Transfer a geometric projector to controlled Merel subquotients",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:33:27Z",
+      "merged_at": "2026-12-13T19:35:28Z",
+      "head_sha": "5b2fbebaa715a2bd0e75a353179c87e2477cf239",
+      "merge_commit_sha": "62c74117864d6fbfe1652719a98c74b767a4861a",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-detection.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-base-change.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-descent.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-split-exact.json"
+      ]
+    },
+    {
+      "number": 10778,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10778",
+      "title": "Add geometric simplicity and bounded factor reduction for Merel",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:42:01Z",
+      "merged_at": "2026-12-13T19:43:53Z",
+      "head_sha": "5dab863db0d89039324d16be2080dfdd5370b408",
+      "merge_commit_sha": "ed5b9545e0753d2f7ad647272da7da531b35c933",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-factor.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-projector.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-degree.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-simple-annihilator.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-simple-factors.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-four-splitting-counts.json",
+        "research/problems/erdos/routes/non-cm-elliptic-artin/tasks/L-erdos-ea14-degree-one-count.json"
+      ]
+    },
+    {
+      "number": 10782,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10782",
+      "title": "Research: separate the two geometric simplicity cases of Merel 6.6",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T19:50:41Z",
+      "merged_at": "2026-12-13T19:52:02Z",
+      "head_sha": "6c25fae402f5e6627bfe186fe38066b6f4a8dad9",
+      "merge_commit_sha": "2091ef98ac1ab3e94dc1448552773b9ac0722f3e",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-endomorphism-invariance.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-endomorphism-rank.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-maximal-weil.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-descent.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-silverberg-field.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-simple-stable-cyclic.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal55-prescreen-density.json"
+      ]
+    },
+    {
+      "number": 10787,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10787",
+      "title": "Research: bound the generated field discriminant in Morton–Silverman Lemma 3",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T20:03:41Z",
+      "merged_at": "2026-12-13T20:05:08Z",
+      "head_sha": "b21be5c9732835f80cdd12c75644523dea2068ed",
+      "merge_commit_sha": "107ef819e7078a3ab569461e2f0457656a610cf2",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-field-cost.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-height-denominator.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-short-generators.json"
+      ]
+    },
+    {
+      "number": 10801,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10801",
+      "title": "research: MS19 explicit Northcott bound and minimum frame",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T20:45:17Z",
+      "merged_at": "2026-12-13T20:47:00Z",
+      "head_sha": "49c470b9675800cafa04a9bee1a0f7ce2073207e",
+      "merge_commit_sha": "07b13218253a3a5c4bf5aaea777d582bbf89ee9d",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-projector-torsion.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-split-exact.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-height-polynomial.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-minimum-frame.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-northcott-code.json"
+      ]
+    },
+    {
+      "number": 10806,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10806",
+      "title": "research: repair smooth windows in four fixed-even problems",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T21:03:17Z",
+      "merged_at": "2026-12-13T21:04:40Z",
+      "head_sha": "23d1824d597ffcb380bd1578dd8d307bfe6b6e6f",
+      "merge_commit_sha": "47a95049d83b7a08f1c115e72427c3439fe721e0",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-northcott-code.json",
+        "research/problems/goldbach/routes/ratios-conditional/tasks/L-goldbach-c1-smooth-mellin-transfer.json",
+        "research/problems/goldbach/routes/ratios-conditional/tasks/L-goldbach-c1-smooth-parity-gap.json",
+        "research/problems/goldbach/routes/ratios-conditional/tasks/L-goldbach-fixed-even-squared-window-frequency-tail.json",
+        "research/problems/goldbach/routes/signed-factor-windows/tasks/L-goldbach-smooth-mixed-cusp-saving.json",
+        "research/problems/goldbach/routes/signed-factor-windows/tasks/L-goldbach-smooth-moving-phase-lone.json"
+      ]
+    },
+    {
+      "number": 10810,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10810",
+      "title": "research: reduce Skolem's radical estimate to its projective point field",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T21:17:43Z",
+      "merged_at": "2026-12-13T21:19:04Z",
+      "head_sha": "ebca432cb69b040e7c890583e41453fd0319dfdd",
+      "merge_commit_sha": "e63df0fdfc6dcc0c45c62fd97ec9ded679905e53",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-uniform-radical.json",
+        "research/reference-proofs/SkolemPointFieldReduction.lean"
+      ]
+    },
+    {
+      "number": 10815,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10815",
+      "title": "research: split the Merel level-three and level-five field construction",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T21:31:42Z",
+      "merged_at": "2026-12-13T21:33:45Z",
+      "head_sha": "39fb7b3ce7a82b6ee637534f9d65946196f7dfb5",
+      "merge_commit_sha": "3d7f6f0df91505b7fdcaadf8caaa3bd15b223678",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-action-kernel-index.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-finite-point-model.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-maximal-weil.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-prime-level.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-three-division-field.json",
+        "research/reference-proofs/MerelPrimeLevelReduction.lean"
+      ]
+    },
+    {
+      "number": 10819,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10819",
+      "title": "Formalize the inputs to the MS19 high-point estimate in every frame",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T21:42:13Z",
+      "merged_at": "2026-12-13T21:43:41Z",
+      "head_sha": "cea59976d8a63e1391ed74d8e25f5284397a1a09",
+      "merge_commit_sha": "e5186fdc48f88fa1f5edbd911861aa54028c8f9a",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-field-interpolation.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-high-endpoints.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-projective-fiber.json"
+      ]
+    },
+    {
+      "number": 10822,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10822",
+      "title": "Add 11-state zero-hole primality core (M_prim11_ZH) for 18-state Goldbach TM",
+      "state_at_collection": "open",
+      "created_at": "2026-12-13T21:50:00Z",
+      "merged_at": null,
+      "head_sha": "10cc9090dc49df62bbf1de625d775c20d42b1733",
+      "merge_commit_sha": "dc9e425dc0188804f82afb13f5c291b49691fedc",
+      "files_at_head": [
+        "lean/Conjectures/Goldbach/TmEighteenPrimalityCore11ZeroHole.lean"
+      ]
+    },
+    {
+      "number": 10825,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10825",
+      "title": "Extend thin-prime Goldbach tasks through the singular-series estimate (2.1)",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T21:56:53Z",
+      "merged_at": "2026-12-13T21:58:32Z",
+      "head_sha": "ee509143290f8bce93d93d24ba267385f436cf8c",
+      "merge_commit_sha": "13b849438ff2858215cec9a31d80bca584b064e8",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-fourier-divisors.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-good-prime-error.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-series-floor.json",
+        "research/problems/goldbach/routes/thin-prime-goldbach-exceptions/tasks/L-goldbach-tp18-series-tail.json"
+      ]
+    },
+    {
+      "number": 10828,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10828",
+      "title": "Add characteristic-three Hankel and complementary-root identities for Theorem III(c)",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:05:38Z",
+      "merged_at": "2026-12-13T22:06:59Z",
+      "head_sha": "e72e0626077e04c13cc93179a9db06d93948aa20",
+      "merge_commit_sha": "9fb3166612e64308b37ecba259b4cf308f998732",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-high-endpoints.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-hankel-subsets.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-root-complement.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-ternary-minors.json"
+      ]
+    },
+    {
+      "number": 10833,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10833",
+      "title": "Add independent moment mean tasks for Theorem III(c)",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:16:10Z",
+      "merged_at": "2026-12-13T22:17:26Z",
+      "head_sha": "c5e5ff762967d7ea6d3e773a3a40f637de6e88ee",
+      "merge_commit_sha": "781664cf995b31bc08ee7439de82a574c4fc239e",
+      "files_at_head": [
+        "research/gaps.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-hankel-mean.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-hankel-pivot.json",
+        "research/problems/goldbach/routes/small-field-polynomial-goldbach/tasks/L-goldbach-ff17-reciprocal-digits.json"
+      ]
+    },
+    {
+      "number": 10836,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10836",
+      "title": "Reduce the Merel geometric torsion count to one rank computation",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:24:45Z",
+      "merged_at": "2026-12-13T22:26:25Z",
+      "head_sha": "86e6fd5b6e19585d0fdcd86d8802101914730914",
+      "merge_commit_sha": "5d42b27b5556102a16d7ec53a2819fe1b57d6f4c",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-torsion.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-degree.json",
+        "research/reference-proofs/MerelKernelFiber.lean"
+      ]
+    },
+    {
+      "number": 10840,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10840",
+      "title": "Skolem: verify finite zero-set encoding and reduce periodicity to active zeros",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:34:50Z",
+      "merged_at": "2026-12-13T22:36:46Z",
+      "head_sha": "e43965e1848e6a489e156376348c303a0f706b25",
+      "merge_commit_sha": "60e4ed5e8074cc57b883b449db56575f65855880",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-active-index.json",
+        "research/problems/erdos/routes/general-skolem-1934/tasks/L-erdos-skolem-effective-period.json",
+        "research/reference-proofs/SkolemEffectivePeriod.lean"
+      ]
+    },
+    {
+      "number": 10842,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10842",
+      "title": "Skolem: derive the full integer list algorithm from effective periodicity",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:43:33Z",
+      "merged_at": "2026-12-13T22:45:00Z",
+      "head_sha": "4bc78cb160c02afdd4cd4dc7ee47b87265244f80",
+      "merge_commit_sha": "b1e699875d1d7c17fe9effcd19ec494d880b605d",
+      "files_at_head": [
+        "research/reference-proofs/SkolemListAlgorithm.lean"
+      ]
+    },
+    {
+      "number": 10844,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10844",
+      "title": "Morton–Silverman: instantiate the three-anchor frame and finite-place collision test",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T22:51:43Z",
+      "merged_at": "2026-12-13T22:53:11Z",
+      "head_sha": "c34981107f82fddd784d63731ccd6aec8269a9c8",
+      "merge_commit_sha": "56773fe62ebe190b9bc615ef2d2d51d5d2ac949a",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-anchor-frame.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-contact-collision.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-local-pair-cost.json"
+      ]
+    },
+    {
+      "number": 10849,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10849",
+      "title": "Morton–Silverman: connect geometric bad reduction to the determinant estimate",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:01:44Z",
+      "merged_at": "2026-12-13T23:03:09Z",
+      "head_sha": "de9948890f9e7a24d02790cca56a267eb71e0d1f",
+      "merge_commit_sha": "19fba09b48a4303060c7dee13945c91a53264be0",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-determinant-defect.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-reduction-test.json",
+        "research/reference-proofs/Ms19BadReduction.lean"
+      ]
+    },
+    {
+      "number": 10852,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10852",
+      "title": "Morton–Silverman: separate basis evaluation and finite-place height loss",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:10:22Z",
+      "merged_at": "2026-12-13T23:11:48Z",
+      "head_sha": "2559c95a4f54e54d0fcbf4f28544f8c5c2fee111",
+      "merge_commit_sha": "d692bb2c17206ae1fedd9c63ab90afd61548b96a",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-binary-evaluation.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-row-defect.json"
+      ]
+    },
+    {
+      "number": 10856,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10856",
+      "title": "Morton–Silverman: prove Lemma 2 from accepted inputs over number fields",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:18:12Z",
+      "merged_at": "2026-12-13T23:19:37Z",
+      "head_sha": "c8f11545d17734970a870600cb73758da7a551ab",
+      "merge_commit_sha": "dac9bb9e179c5921abf4094040b95a681c001beb",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-small-points.json",
+        "research/reference-proofs/Ms19BadReduction.lean"
+      ]
+    },
+    {
+      "number": 10859,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10859",
+      "title": "Morton–Silverman: connect the Sylvester resultant to good-prime collision costs",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:28:42Z",
+      "merged_at": "2026-12-13T23:30:04Z",
+      "head_sha": "8a81f12480d9639b58cf32f8260f5e4ba724d9dc",
+      "merge_commit_sha": "caea595a6b503b964e5023f5b05493cfa890c81f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-basis-unit.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-good-place.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-resultant-span.json"
+      ]
+    },
+    {
+      "number": 10862,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10862",
+      "title": "Morton–Silverman: transfer the small-point count from a minimizing frame",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:40:35Z",
+      "merged_at": "2026-12-13T23:42:02Z",
+      "head_sha": "c7327e5fa3d1bdc4a1d5973fc589ee52b89a6d66",
+      "merge_commit_sha": "f82272c64c996ccd0363d5712cd01c41965df92c",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-small-points.json",
+        "research/reference-proofs/Ms19Transport.lean"
+      ]
+    },
+    {
+      "number": 10865,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10865",
+      "title": "Merel in all dimensions: reuse the level-five lemma and bound torsion at two places",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:50:21Z",
+      "merged_at": "2026-12-13T23:51:47Z",
+      "head_sha": "9656fde946574bf4866d794b921e54a084d9c26d",
+      "merge_commit_sha": "5ef46c3abea17831c2e9a4f221f78a979efb41bf",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-maximal-weil.json",
+        "research/reference-proofs/MerelLocal.lean"
+      ]
+    },
+    {
+      "number": 10869,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10869",
+      "title": "Merel: reduce four tasks to ranks at one point for prime multiplication",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-13T23:59:50Z",
+      "merged_at": "2026-12-14T00:01:23Z",
+      "head_sha": "90053cb57ca649feb6058f1b9cc4babe68a5c961",
+      "merge_commit_sha": "edbf0eec7f9d71ca5948f60cf84c64d310b5711b",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-geometric-torsion.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-mul-degree.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-rational-kernel.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-three-division-field.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-good-place.json",
+        "research/reference-proofs/MerelPrimeRank.lean"
+      ]
+    },
+    {
+      "number": 10872,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10872",
+      "title": "Beal Theorem VIII: classify trace matches at 17 and 29 and certify Jordan bases",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T00:10:50Z",
+      "merged_at": "2026-12-14T00:12:18Z",
+      "head_sha": "82a21fc8d2138655a009a7129791a9260f9df40c",
+      "merge_commit_sha": "0e6e5328d326c25893aad59240a56268a49080c9",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal13-frobenius-basis.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal13-trace-orbits.json"
+      ]
+    },
+    {
+      "number": 10874,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10874",
+      "title": "Beal VIII: certify the five finite-field Miller computations",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T00:18:57Z",
+      "merged_at": "2026-12-14T00:20:18Z",
+      "head_sha": "98ca4eb12bbf93dd7518fd690b97b9a260237540",
+      "merge_commit_sha": "e883fe939fe1aad478cc3c0f7320c5255db374e0",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal13-miller-witnesses.json",
+        "research/reference-proofs/beal13_pairing.py"
+      ]
+    },
+    {
+      "number": 10878,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10878",
+      "title": "Beal VIII: close the statement gap for independently signed multiples",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T00:29:07Z",
+      "merged_at": "2026-12-14T00:30:41Z",
+      "head_sha": "e97cd9a04c24a8221545b49d910fa0b820fe7cf3",
+      "merge_commit_sha": "3046edc059e70e905a13b1270edd46ea7f92bcd3",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/beal-theorems-and-closures/tasks/L-erdos-beal-viii-signed.json",
+        "research/reference-proofs/BealEight.lean"
+      ]
+    },
+    {
+      "number": 10881,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10881",
+      "title": "MS19: quadratic portrait bounds for Theorem 11",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T00:45:54Z",
+      "merged_at": "2026-12-14T00:47:48Z",
+      "head_sha": "83c526b0ab75f72bac1d03e15eb118957f6f0fe0",
+      "merge_commit_sha": "48c0e1a82479bd3431c9e91a27635770a1ec31a5",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-orbit-discriminant.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-orbit-generator.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-orbit-radius.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-portrait-length.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-primitive-discriminant.json"
+      ]
+    },
+    {
+      "number": 10885,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10885",
+      "title": "MS19: effective enumeration and exact filtering for Theorem 11",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T00:58:40Z",
+      "merged_at": "2026-12-14T01:20:11Z",
+      "head_sha": "21a693d3cb054d90cc45ee56dc149cb6d49d1e09",
+      "merge_commit_sha": "4b21eb6b2477ce0c943207dd16b51e65e399e4ba",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-height-product.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-long-orbits.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-parameter-cover.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-portrait-filter.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-portrait-gap.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-return-resolution.json",
+        "research/reference-proofs/Ms19Critical.lean",
+        "research/reference-proofs/ms19_resolution.py"
+      ]
+    },
+    {
+      "number": 10892,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10892",
+      "title": "MS19: count exact critical parameters and expose the local quotient tasks",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T01:29:30Z",
+      "merged_at": "2026-12-14T01:30:53Z",
+      "head_sha": "39d16f1f1d642b4f481ea2233890b1b06b99c703",
+      "merge_commit_sha": "8269526ce8cf632e1fef58d36dd731dbbfa9ab2f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-rational-kernel.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-three-division-field.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-branch-charts.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-branch-parameters.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-formal-graph.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-long-orbits.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-orbit-discriminant.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-portrait-gap.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-square-quotient.json",
+        "research/reference-proofs/Ms19Critical.lean"
+      ]
+    },
+    {
+      "number": 10898,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10898",
+      "title": "Research: effective height comparison for Morton–Silverman, §8.3",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T01:44:34Z",
+      "merged_at": "2026-12-14T01:46:10Z",
+      "head_sha": "a2cd3dee46434f0d4d932450f03e47ff38878246",
+      "merge_commit_sha": "c1dd688c3a074f3d3e39316b9c4fb384bd7031b3",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-silverberg-field.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-basepoint-test.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-certificate-bound.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-certificate-height.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-homogeneous-lift.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-parameter-cover.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-portrait-gap.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-product-comparison.json"
+      ]
+    },
+    {
+      "number": 10907,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10907",
+      "title": "Research: finite-field Weil input for Merel Lemma 6.5",
+      "state_at_collection": "closed",
+      "created_at": "2026-12-14T02:05:21Z",
+      "merged_at": "2026-12-14T02:07:17Z",
+      "head_sha": "13a4bb49622824a3cb9b74f85818a6946ee2bcc8",
+      "merge_commit_sha": "01c35f3cc64b9285321fef7e0849a717ec71b50f",
+      "files_at_head": [
+        "research/problems.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-frobenius-degree.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-frobenius-etale.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-frobenius-fixed.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-frobenius-map.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-frobenius-support.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-maximal-weil.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-rosati-annihilator.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-silverberg-field.json",
+        "research/problems/erdos/routes/all-g-merel/tasks/L-erdos-merel-weil-points.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-branch-charts.json",
+        "research/problems/erdos/routes/morton-silverman-1d/tasks/L-erdos-ms19-long-orbits.json"
+      ]
+    },
+    {
+      "number": 10954,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10954",
+      "title": "research(goldbach): extend rough-fifth-parity with divisor recovery, truncation and stability",
+      "state_at_collection": "open",
+      "created_at": "2026-12-14T05:12:07Z",
+      "merged_at": null,
+      "head_sha": "640bb0692effbfb341c9b3d95c653315837e18aa",
+      "merge_commit_sha": "2006c19126ff22b8a2157874bedef79b3ee2efd6",
+      "files_at_head": [
+        "research/change-sets/goldbach-rough-fifth-divisor-columns-v1.json",
+        "research/gaps.json",
+        "research/problems/goldbach/routes/rough-fifth-parity/tasks/L-goldbach-rough-fifth-divisor-recovery.json",
+        "research/problems/goldbach/routes/rough-fifth-parity/tasks/L-goldbach-rough-fifth-divisor-tail.json",
+        "research/problems/goldbach/routes/rough-fifth-parity/tasks/L-goldbach-rough-fifth-prime-column-stability.json",
+        "research/rough-reflected-primes.md"
+      ]
+    },
+    {
+      "number": 11014,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/11014",
+      "title": "Roadmap: locate within-row cancellation on the rough-fifth support",
+      "state_at_collection": "open",
+      "created_at": "2026-12-14T10:04:43Z",
+      "merged_at": null,
+      "head_sha": "793c880c9352ac44ae6057c4f30696defce7264d",
+      "merge_commit_sha": "99688d08ac7caa36d1b95b7b59fd400811f1a31b",
+      "files_at_head": [
+        "research/change-sets/goldbach-rough-fifth-large-prime-row-defect-v1.json",
+        "research/gaps.json",
+        "research/problems/goldbach/routes/rough-fifth-parity/tasks/L-goldbach-rough-fifth-large-prime-row-defect.json",
+        "research/rough-fifth-large-prime-rows.md"
+      ]
+    }
+  ],
+  "pinned_source_files": [
+    {
+      "path": "lean/Conjectures/Erdos/Beal55PrescreenDensity.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "ae532cc54216e1e7fe9488cad92ac8a42964779a",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Beal55PrescreenDensity.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Beal55SplitPrimeEstimate.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "147bd059e8729b58d368c82d66f0dbe06e2b22e2",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Beal55SplitPrimeEstimate.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19SmallPoints.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "4c72d73293222f723d5d7d2df402929a4577f35c",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19SmallPoints.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19PreperiodicLang.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "bc27b0ba0d9a8a16e704497ac3d22f6f2c653646",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19PreperiodicLang.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19LongOrbits.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "8a4abefffcff2b23c644f200f729fcebfe122bee",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19LongOrbits.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19PortraitGap.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "60ef2dea12151d0f6209018dee979c3df7b2edb1",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19PortraitGap.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/SkolemActiveIndex.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "185d4debae35e8c4e555a91f4218ef8a9e11f80d",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/SkolemActiveIndex.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/SkolemEffectivePeriod.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "673a3c3a4cdca08a21a56362b5d49e2b4a133bd8",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/SkolemEffectivePeriod.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/SkolemUniformRadical.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "13370958163700dae8570567ed54b403f4f9e1d8",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/SkolemUniformRadical.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/MerelGeometricTorsion.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "e3919b5b3c171ed2f82e89e75ba821c770415921",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/MerelGeometricTorsion.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/MerelMulDegree.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "538a34e2f0ce727396c152dc79fd8990ff11f458",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/MerelMulDegree.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/MerelPrimeLevel.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "668441723b157ab8dea5095af9f3fcf705564931",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/MerelPrimeLevel.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon13Zeros.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "1793a2040885fbb23e83d61b3628bf3ac6122cc0",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Zeros.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon13Decide.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "ce2b1c0fb2594b3e281fec9ef6e2a94a3253f700",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Decide.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon13Eventual.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "0351d9638b26faee78e63ca786297311888a0ff5",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Eventual.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon12Artin.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "bcb2199e1e4d68b036a79560311ed8cbcd835d4d",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon12Artin.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Ogp14Artin.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "c3fc21a43c95b8d0a84f1c5a742170da32ef84d9",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Ogp14Artin.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Beal55SplitPrimeEstimate/ExplicitFormula.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "7cc3203142af96a7d34c690574ac408756c1cab5",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Beal55SplitPrimeEstimate/ExplicitFormula.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19VojtaProductCount.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "e456ce34a41d34e853e94e3a1635f5a1103a125d",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19VojtaProductCount.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ms19SegreVojtaInput.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "48a912f2e305a665cbe25828f0060e5c3097a15c",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ms19SegreVojtaInput.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon13Decide/Radical.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "f4a1afec727031c75bdf59f22e16fd3b73af0551",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Decide/Radical.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/Anon13Zeros/EffectivePeriod.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "bc35c87ce27a4fcfaf0741f72925ba63c6d24993",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Goldbach/Anon13Zeros/EffectivePeriod.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/SkolemActiveIndex/OrbitIndex.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "32be0fc6997982e8aac184887e777e00ef9584d1",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/SkolemActiveIndex/OrbitIndex.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ea14DegreeOneCount.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "f3a203c0d0e8c4225af1f30a5fdc8afe1373f7d4",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ea14DegreeOneCount.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/Ea14IdealPsi.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "d4c4959f6beaf14413aa62d234be7685fc1d2d5c",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/Ea14IdealPsi.lean"
+    },
+    {
+      "path": "lean/Conjectures/Erdos/MerelEndomorphismRank.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "d4c217e94752cde6ad18005284ad442035d177b5",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/lean/Conjectures/Erdos/MerelEndomorphismRank.lean"
+    },
+    {
+      "path": "research/reference-proofs/SkolemPointFieldReduction.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "e9bed0ed4ddb81f2d393f723f122aa46561e6ae6",
+      "pr": 10810,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/SkolemPointFieldReduction.lean"
+    },
+    {
+      "path": "research/reference-proofs/MerelPrimeLevelReduction.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "f383fe690b8381099cb3e4cf268fe191fb4d2c1a",
+      "pr": 10815,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/MerelPrimeLevelReduction.lean"
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/TmEighteenPrimalityCore11ZeroHole.lean",
+      "ref": "10cc9090dc49df62bbf1de625d775c20d42b1733",
+      "blob_sha": "3a6f57a7592e40ef4d758701b86c0ef67cd63331",
+      "pr": 10822,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/10cc9090dc49df62bbf1de625d775c20d42b1733/lean/Conjectures/Goldbach/TmEighteenPrimalityCore11ZeroHole.lean"
+    },
+    {
+      "path": "research/reference-proofs/MerelKernelFiber.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "2c61a1a7e30bfe213a6df285030d27a7a3ffeeff",
+      "pr": 10836,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/MerelKernelFiber.lean"
+    },
+    {
+      "path": "research/reference-proofs/SkolemEffectivePeriod.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "f321c216c1fd266fbc059042240bd333e600a1da",
+      "pr": 10840,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/SkolemEffectivePeriod.lean"
+    },
+    {
+      "path": "research/reference-proofs/SkolemListAlgorithm.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "f42791d04675a6b5f7b3ac6bd9f8d4a0f191e890",
+      "pr": 10842,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/SkolemListAlgorithm.lean"
+    },
+    {
+      "path": "research/reference-proofs/Ms19BadReduction.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "299d8c7059ccae2daaafbfb2e5a2bddb0743cbfb",
+      "pr": 10856,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/Ms19BadReduction.lean"
+    },
+    {
+      "path": "research/reference-proofs/Ms19Transport.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "69a63e5c652a11c83bdc21b19cdae3ce8fd482cd",
+      "pr": 10862,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/Ms19Transport.lean"
+    },
+    {
+      "path": "research/reference-proofs/MerelLocal.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "8e6d54e555f56860f518c8dd3174a15fac237663",
+      "pr": 10865,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/MerelLocal.lean"
+    },
+    {
+      "path": "research/reference-proofs/MerelPrimeRank.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "3d18f22ad9220b40b7f5021f7c1982cc221a8daf",
+      "pr": 10869,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/MerelPrimeRank.lean"
+    },
+    {
+      "path": "research/reference-proofs/BealEight.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "e6d41e39e54d01711ded0156b5222973467f0776",
+      "pr": 10878,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/BealEight.lean"
+    },
+    {
+      "path": "research/reference-proofs/Ms19Critical.lean",
+      "ref": "c8b17f62498809b6253d0336401b942360b878d3",
+      "blob_sha": "80b5d0e2fbbe94f7e0500ba80bd2e82156d7b8d3",
+      "pr": 10892,
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c8b17f62498809b6253d0336401b942360b878d3/research/reference-proofs/Ms19Critical.lean"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "SquareChainPrimeKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Repeated modular squaring primality certificates for odd naturals: verify the terminal minus-one residue and a strict size bound, without supplying a factorization of n−1. 模平方链素性判据及严格边界。",
+  "path": "lean/GoldbachCircleToolkit/SquareChainPrimeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquareChainPrime.squares",
+    "GoldbachCircleToolkit.SquareChainPrime.squareCorrect",
+    "GoldbachCircleToolkit.SquareChainPrime.primeBySquares"
+  ],
+  "references": [
+    "lean/Examples/SquareChainPrimeKitDemo.lean",
+    "docs/attribution.d/SquareChainPrimeKit.md"
+  ],
+  "imports": [
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Fintype.Pigeonhole",
+    "Mathlib.Data.Nat.Factorization.Basic"
+  ],
+  "import": "GoldbachCircleToolkit.SquareChainPrimeKit"
+}

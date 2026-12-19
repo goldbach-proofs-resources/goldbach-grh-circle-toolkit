@@ -16,7 +16,7 @@
   "requires": "Python 3.9+; 先运行 python scripts/lemma_index.py build . --out toolkit-index.json.gz 为本仓建索引（约 1 秒）",
   "output": "ranked related results with score, import line, statement, shared constants and permalink; --file groups them per draft declaration; --json for machines",
   "references": [
-    "docs/LEMMA_INDEX.md",
+    "docs/tooling/LEMMA_INDEX.md",
     "docs/attribution.d/lemma_index_related.md"
   ]
 }

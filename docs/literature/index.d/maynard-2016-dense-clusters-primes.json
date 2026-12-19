@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "maynard-2016-dense-clusters-primes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Dense clusters of primes in subsets",
+  "title_alt": [
+    "素数子集中的稠密素数簇（一致多维 Selberg 筛）"
+  ],
+  "authors": [
+    "James Maynard"
+  ],
+  "year": 2016,
+  "language": "en",
+  "venue": "Compositio Mathematica 152 (2016), no. 7, 1517-1554 (arXiv:1405.2593)",
+  "identifiers": {
+    "doi": "10.1112/s0010437x16007296",
+    "arxiv_base": "1405.2593",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W1554274636",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "parity-barrier",
+      "prime-distribution-explicit"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "weighted-sieve",
+      "bombieri-vinogradov"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B03-gpy-symmetric-truncation"
+    ],
+    "related_toolkit_modules": [
+      "SelbergSieveKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES"
+    ]
+  },
+  "one_line_takeaway": "将 Maynard (2015) 多维 Selberg 筛推广至任意在算术级数中良分布的素数子集并赋予参数一致性：导出 (log x)^eps 区间内含 >>_eps log log x 个素数、同余簇下界与大间隙关键输入。",
+  "key_results": [
+    "Generalizes the multi-dimensional Selberg sieve of Maynard (2015) with uniformity in tuple size k, scale x, and subset density to arbitrary subsets of primes that are well-distributed in arithmetic progressions.",
+    "Proves there are infinitely many intervals of length (log x)^eps containing >>_eps log log x primes, and establishes lower bounds of the correct order of magnitude for strings of m congruent primes with p_{n+m} - p_n <= eps * log x.",
+    "Supplies the uniform logarithmic sieve-ratio scaling (k >> exp(c m) for m-prime clusters) and positive-density subset machinery that directly power large prime-gap constructions such as FGKMT (2018)."
+  ],
+  "digest_path": "docs/literature/digests/maynard-2016-dense-clusters-primes.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + DOI 10.1112/s0010437x16007296 / arXiv:1405.2593v2 / OpenAlex W1554274636 + verify_batch_10b.py §4)",
+    "summary": "已核验 Compositio Math. 2016 与 arXiv:1405.2593v2 元数据及主结果，并在 verify_batch_10b.py §4 核验了多维 Selberg 筛比值下界与稠密素数簇指数标度 k >> exp(cm)；核心排雷与姊妹篇 maynard-2015-small-gaps-primes 一致，严格受限于 B03（无法用于单点二元哥猜）且底层 BV 分布水平导致常数非有效。",
+    "caveats": [
+      "B03 奇偶/平方非负性壁垒：多维 Selberg 筛的加权正性依赖滑动变量 n 上的平方权 (sum lambda_{d_1,...,d_k})^2 >= 0；固定目标偶数 N 的二元哥猜反射项丧失平方正性，不可直接移植。",
+      "非有效隐含常数：算术级数良分布假设在素数应用中通常由 Bombieri-Vinogradov 型均值定理提供，受 Siegel 零点影响故起始阈值与隐含常数非有效。",
+      "素数簇尺寸的指数代价：要以分布水平 theta 在容许 k 元组中保证 m+1 个素数，需 M_k > 2m/theta 即 k >= exp((2/theta + o(1)) m)，因此无条件无法将 k 压低至 2（孪生素数仍悬而未决）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "CAVEAT",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/1405.2593",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:1405.2593v2）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1405.2593.pdf",
+        "notes": "arXiv 官方开放 PDF（35 页）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/s0010437x16007296",
+        "notes": "Compositio Mathematica 152 (2016), no. 7, 1517-1554 官方 DOI 页面。"
+      }
+    ],
+    "copyright_note": "arXiv 开放获取论文（正式发表于 Compositio Math. 152 (2016), 1517-1554）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "Compositio-2016-arXiv:1405.2593v2",
+    "versions": [
+      {
+        "version": "arXiv:1405.2593v1",
+        "date": "2014-05-11",
+        "note": "Initial arXiv posting"
+      },
+      {
+        "version": "arXiv:1405.2593v2",
+        "date": "2014-12-16",
+        "note": "Revised preprint (35 pp., clarified statements)"
+      },
+      {
+        "version": "Compositio-2016",
+        "date": "2016-07",
+        "note": "Published in Compositio Mathematica 152 (2016), no. 7, 1517-1554"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

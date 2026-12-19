@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "bai-2026-fixed-even-reverse-correlation-ii",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "固定偶数下的真素数与高因子层反向相关",
+  "title_alt": [
+    "Reverse Correlation between True Primes and High-Factor Layers at a Fixed Even Integer (Paper II)"
+  ],
+  "authors": [
+    "Mengruan Bai (白梦阮)"
+  ],
+  "year": 2026,
+  "language": "zh",
+  "venue": "Independent Research Archive (bmryggdrasil/goldbach-research; contact: zhuyf58@mail2.sysu.edu.cn)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "parity-barrier",
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "bombieri-vinogradov",
+      "weighted-sieve",
+      "lean4-formalization",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "conditional-other"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B03-gpy-symmetric-truncation",
+      "B05-pan-double-moebius-region-Q"
+    ],
+    "related_toolkit_modules": [
+      "ReflectionParityGramKit",
+      "CenteredBilinearReflectionKit",
+      "ChebyshevPositiveApproximationKit",
+      "ReflectedSupportSurplusKit"
+    ]
+  },
+  "one_line_takeaway": "固定单个假设中央窗无素数对（G=0）的偶数 H，在显式保留的反射分支、低层容量（<= 0.9779 A）与整行背景假设下，推出真素数行与 >= 5 因子行在同一余商上必有 >= (0.0016738 - o(1))A 的反号交叠与 >= 0.0008369 A 的有符号乘积，并配套 Lean 4.36.0 有限行转移（MixedRowTransfer.lean）与有理证书，但仅为必要条件且二元哥猜仍开放。",
+  "key_results": [
+    "Lemma II:cover (Non-overlapping representation weight): Using c = 0.01, kappa = c/65536, and Bombieri-Vinogradov up to H^(0.48+o(1)), constructs R(n) = sum_{n=harp} w_h l_a (log r)(log p) with 0 <= R(n) <= D_H(n) and empty-set mass Pr(T(n)=0) <= 1/65536 + (log 65536)^49 / 49! < 0.000016.",
+    "Theorem II:opp (Forced opposite-sign overlap at fixed H): Under failure branch G = 0, Z_* >= -0.45 M_H (forcing S/A > 0.9795898 - o(1)) and explicit Hypothesis II:hyp (2/3/4-factor capacity sum 0.539244 + 0.435779 + 0.002811 = 0.977834 < 0.9779 plus full-row background sum_{P^-(u)>V} |E(u)| <<_N H L^(-N)), proves sum w_h 1_{xy<0} min(|x|,|y|) >= (0.0016738 - o(1)) A and -sum w_h x y / (|x| + u) >= (0.0008369 - o(1)) A between prime rows x = F_P(h) and >= 5-factor rows y = F_Y(h).",
+    "Corollary & Theorem II:cheby (Multi-scale dispersion & Fejer-Chebyshev finite-degree test): Further assuming explicit Hypothesis II:up (row upper sieves U_P(h) <= (4/kappa + o(1)) J_h, C_0 = 27000000 > 4/kappa, M_0 = 2^38), forces reference mass sum_{F_P F_Y^* < 0} w_h J_h > 6.3e-11 A across >> log H disjoint unit log-cells, and removes the adaptive denominator via Fejer-Chebyshev smoothing (fee 2*pi*C_0/M_0 < 0.000618, L^1 coefficient sum < 19) to obtain max_{1 <= j < 2^38, j odd} (1/A) |sum w_h J_h T_j(x_h) y_h| > 0.000050 across >> log H cells; Lean 4.36.0 (MixedRowTransfer.lean, 4 theorems) checks the finite row algebra and constants."
+  ],
+  "digest_path": "docs/literature/digests/bai-2026-fixed-even-reverse-correlation-ii.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + II.tex + scope.tex + VERIFICATION.md + MixedRowTransfer.lean + check_constants.py + verify_batch_11b.py §9)",
+    "summary": "已逐行审读 II.tex 全文 217 行、MixedRowTransfer.lean（SHA-256 ec5106...da01，Lean 4.36.0 4 条有限定理仅用标准三公理）、check_constants.py、scope.tex 及 VERIFICATION.md，并在 verify_batch_11b.py §9 独立复算了全部 15 组精确 Fraction 断言与有限行压力测试（488917/500000 < 0.9779、gap = 0.0016738、gap/2 = 0.0008369、Bonferroni 尾 < 0.000016、Fejer-Chebyshev 费用 < 0.000618 与系数 L^1 界 < 19、10985 组行转移枚举及 §7 代数反例检验）。关键审计结论：(1) 全文全部结论均为固定偶数缺失中央素数对时的条件必要条件（且 §7 构造了满足所有代数约束的零残差例子 x=s, b=-0.9779s, u=0.9779, y=-0.0221s），无法排除异常，二元哥猜仍完全开放；(2) 两项核心外部假设（Hypothesis II:hyp 低层容量与整行估计、Hypothesis II:up 逐行上筛）均来自未公开发表的内部笔记 [R] 与 [M]，在本文中作为显式未证输入保留；(3) Lean 4.36.0 严格限于两条逐行代数不等式、有限非负加权求和与常数算术，不验证外部解析输入或 BV/容斥分析。",
+    "caveats": [
+      "仅为条件必要条件，二元哥德巴赫猜想仍完全开放：本文刻画的是若单个大偶数 H 满足 G = 0 且 Z_* >= -0.45 M_H 时必然被迫出现的反向相关结构；§7 的代数示例 x = s, b = -0.9779s, u = 0.9779, y = -0.0221s (s = +/- 1) 明确展示仅靠整行代数关系无法排除该反向相关，而排除所需的逐偶数上界（<= 0.00083 A 或全部奇数阶 <= 0.000050）均未证明。",
+      "强依赖来自未评审内部稿的两项显式假设：Hypothesis II:hyp（含低层 2/3/4 因子核 C^ddagger 积分容量表 0.539244 + 0.435779 + 0.002811 = 0.977834 与整行背景界 sum |E(u)| <<_N H L^(-N)，引自内部稿 [R, §§7-9]）和 Hypothesis II:up（逐行上筛 U_P(h) <= (4/kappa + o(1)) J_h 及高层小因子截尾，引自内部稿 [M, §7]）以及 §1 反射展开 [R, §2] 均未在本篇证明，亦未经独立同行评审。",
+      "严格区分 Lean 4.36.0 有限证书与解析归约：MixedRowTransfer.lean（4 条定理：magnitude, mixed, weighted, constants）与 check_constants.py 仅机器验证有限行的代数转移、加权求和与有理常数，绝不覆盖引理 II:cover 的 48 阶 Bonferroni + BV 估计、§4 整行背景消除、§5 单位对数格容斥或外部输入 II:hyp / II:up。",
+      "极大固定次数与非有效渐近：Theorem II:cheby 的最大奇阶 M_0 = 2^38（超过 2.7e11）导致参考质量下界仅 6.3e-11 A 且作者诚实声明不可逐个穷举；所有 o(1) 与充分大 H 门槛均非有效。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/II.tex",
+        "notes": "中文稿 Paper II 完整 LaTeX 源码（217 行）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/papers/chinese/paper-II.pdf",
+        "notes": "中文稿 Paper II 公开归档编译版 PDF。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/verification/lean/MixedRowTransfer.lean",
+        "notes": "Lean 4.36.0 有限行转移与常数证明文件（4 条定理，SHA-256: ec510619bcc81a304051440d537ea2a8b231753c2a7bea286605283d1045da01）。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/verification/python/check_constants.py",
+        "notes": "Python 标准库精确 Fraction 常数与 10,985 组有限行测试证书脚本。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/scope.tex",
+        "notes": "量词、外部输入与英文稿对比附录源码。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/VERIFICATION.md",
+        "notes": "作者公开的机器核验与外部依赖边界总表。"
+      }
+    ],
+    "copyright_note": "作者公开归档于 bmryggdrasil/goldbach-research 的中文独立研究稿（联系邮箱：zhuyf58@mail2.sysu.edu.cn）；本仓不镜像原 PDF 或源码，仅收录独立纸笔核查摘要、明确边界声明与公开指针。"
+  },
+  "lifecycle": {
+    "latest_version": "draft-II-2026-12-14",
+    "versions": [
+      {
+        "version": "draft-II-2026-12-14",
+        "date": "2026-12-14",
+        "note": "Publicly archived Chinese manuscript Paper II (II.tex + Lean 4.36.0 MixedRowTransfer.lean + exact Fraction certificate audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

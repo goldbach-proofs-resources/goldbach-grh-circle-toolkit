@@ -1,0 +1,15 @@
+{
+  "id": "PolynomialMomentBarrierKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "高阶矩黑盒障碍、二次能量下界",
+  "path": "lean/GoldbachCircleToolkit/PolynomialMomentBarrierKit.lean",
+  "symbols": [
+    "universal_quadratic_moment_barrier",
+    "quadratic_moment_barrier_sharp"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialMomentBarrierKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

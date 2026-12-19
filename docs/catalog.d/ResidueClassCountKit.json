@@ -1,0 +1,33 @@
+{
+  "id": "ResidueClassCountKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Exact counts for periodic predicates and for sets of residue classes: the quotient-remainder formula for `Nat.count` of a periodic predicate at any starting point, the exact count of the integers of a shifted interval that lie in a set of residue classes modulo d (whole periods plus the classes met by the incomplete block), the discrepancy bounds |S| and |S|(d-|S|)/d that follow from it, the bridge from the counting function of PeriodicIntervalDiscrepancyKit to `Nat.count`, and instance bridges for filters and counts. Builds on PeriodicIntervalDiscrepancyKit.",
+  "path": "lean/GoldbachCircleToolkit/ResidueClassCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ResidueClassCount.filter_inst",
+    "GoldbachCircleToolkit.ResidueClassCount.count_inst",
+    "GoldbachCircleToolkit.ResidueClassCount.count_mul_of_periodic",
+    "GoldbachCircleToolkit.ResidueClassCount.count_div_add_mod_of_periodic",
+    "GoldbachCircleToolkit.ResidueClassCount.count_shift_period_of_periodic",
+    "GoldbachCircleToolkit.ResidueClassCount.countOn_eq_count_shift",
+    "GoldbachCircleToolkit.ResidueClassCount.sharp_count_shift_discrepancy_of_periodic",
+    "GoldbachCircleToolkit.ResidueClassCount.count_shift_discrepancy_of_periodic",
+    "GoldbachCircleToolkit.ResidueClassCount.card_range_zmod_eq",
+    "GoldbachCircleToolkit.ResidueClassCount.card_Ico_zmod_eq",
+    "GoldbachCircleToolkit.ResidueClassCount.card_Ico_zmod_mem",
+    "GoldbachCircleToolkit.ResidueClassCount.card_range_zmod_mem",
+    "GoldbachCircleToolkit.ResidueClassCount.abs_card_Ico_zmod_mem_sub",
+    "GoldbachCircleToolkit.ResidueClassCount.abs_card_range_zmod_mem_sub",
+    "GoldbachCircleToolkit.ResidueClassCount.count_zmod_predicate",
+    "GoldbachCircleToolkit.ResidueClassCount.sharp_abs_card_Ico_zmod_mem_sub"
+  ],
+  "import": "GoldbachCircleToolkit.ResidueClassCountKit",
+  "imports": [
+    "GoldbachCircleToolkit.PeriodicIntervalDiscrepancyKit"
+  ],
+  "references": [
+    "lean/Examples/ResidueClassCountKitDemo.lean",
+    "docs/attribution.d/ResidueClassCountKit.md"
+  ]
+}

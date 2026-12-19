@@ -1,0 +1,28 @@
+{
+  "id": "FourCornerPhaseKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Sharp squared norm of a four-corner alternating sum with fixed diagonal product ratio. Includes attainment for each unit ratio, an exact remainder and weighted stability.",
+  "path": "lean/GoldbachCircleToolkit/FourCornerPhaseKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FourCornerPhase.exact_remainder",
+    "GoldbachCircleToolkit.FourCornerPhase.stable",
+    "GoldbachCircleToolkit.FourCornerPhase.phase",
+    "GoldbachCircleToolkit.FourCornerPhase.weighted",
+    "GoldbachCircleToolkit.FourCornerPhase.abs_cross_eq",
+    "GoldbachCircleToolkit.FourCornerPhase.sharp_with_losses",
+    "GoldbachCircleToolkit.FourCornerPhase.sharp_envelope",
+    "GoldbachCircleToolkit.FourCornerPhase.exists_eq_sharp_envelope"
+  ],
+  "import": "GoldbachCircleToolkit.FourCornerPhaseKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+  ],
+  "references": [
+    "lean/Examples/FourCornerPhaseKitDemo.lean",
+    "docs/attribution.d/FourCornerPhaseKit.md"
+  ]
+}

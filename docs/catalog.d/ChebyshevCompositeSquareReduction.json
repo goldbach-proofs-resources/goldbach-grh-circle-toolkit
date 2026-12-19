@@ -1,0 +1,29 @@
+{
+  "id": "ChebyshevCompositeSquareReduction",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Composite odd-index reduction for square values of odd Chebyshev quotients W_k(y), including multiplicative splitting, gcd-square structure, mod-8/mod-16 obstructions, and prime outer-index exclusions; built on the shared ChebyshevPolyPrimeLawKit core.",
+  "path": "lean/GoldbachCircleToolkit/ChebyshevCompositeSquareReduction.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_zero",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_neg",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_mul",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.common_dvd_chebW_mul",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.mul_eq_square_gcd_squares",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_mul_factors",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_composite_square_structure",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_mod8_even",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_not_square_of_even_y_mod4",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_odd_index_not_square_of_even_y",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_composite_square_prime_outer_options",
+    "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction.chebW_odd_prime_outer_not_square_of_even_y"
+  ],
+  "references": [
+    "lean/Examples/ChebyshevCompositeSquareReductionDemo.lean",
+    "docs/attribution.d/ChebyshevCompositeSquareReduction.md"
+  ],
+  "import": "GoldbachCircleToolkit.ChebyshevCompositeSquareReduction",
+  "imports": [
+    "GoldbachCircleToolkit.ChebyshevPolyPrimeLawKit"
+  ]
+}

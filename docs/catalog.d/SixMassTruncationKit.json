@@ -1,0 +1,25 @@
+{
+  "id": "SixMassTruncationKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "六幂截断的质量上界与截断元组计数损失（常数 6 用半指数吸收，显式阈值 max 2 (⌈6^(2/ε)⌉ + 1)）",
+  "path": "lean/GoldbachCircleToolkit/SixMassTruncationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SixMassTruncation.truncLen",
+    "GoldbachCircleToolkit.SixMassTruncation.mass_le_six_mul",
+    "GoldbachCircleToolkit.SixMassTruncation.two_pow_truncLen_le",
+    "GoldbachCircleToolkit.SixMassTruncation.exists_six_mul_le_rpow",
+    "GoldbachCircleToolkit.SixMassTruncation.exists_mass_le_rpow",
+    "GoldbachCircleToolkit.SixMassTruncation.exists_fin_mass_le_rpow",
+    "GoldbachCircleToolkit.SixMassTruncation.card_trunc_tuples",
+    "GoldbachCircleToolkit.SixMassTruncation.truncation_loss_le"
+  ],
+  "references": [
+    "lean/Examples/SixMassTruncationKitDemo.lean",
+    "docs/attribution.d/SixMassTruncationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SixMassTruncationKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

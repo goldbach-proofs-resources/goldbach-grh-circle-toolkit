@@ -1,0 +1,19 @@
+{
+  "id": "RadicalPrefixKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Prime-prefix product bound for odd-perfect abundancy: for a nonempty finite set A of primes >=5 whose reciprocal-deficiency product prod(1-1/p) is <= 1/2 while deleting the maximum crosses above 1/2, the prime product prod p in A is <= (8/5)^(2^|A|) - (8/5)^(2^(|A|-1)) when 5 in A, and with base 3/2 in the rough variant when 5 notin A. Pure Mathlib, no radical definition, no inter-kit import.",
+  "path": "lean/GoldbachCircleToolkit/RadicalPrefixKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RadicalPrefixKit.radical_prefix_bound_five",
+    "GoldbachCircleToolkit.RadicalPrefixKit.radical_prefix_bound_rough"
+  ],
+  "references": [
+    "lean/Examples/RadicalPrefixKitDemo.lean",
+    "docs/attribution.d/RadicalPrefixKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.RadicalPrefixKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

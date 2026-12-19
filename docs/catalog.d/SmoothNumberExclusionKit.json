@@ -1,0 +1,20 @@
+{
+  "id": "SmoothNumberExclusionKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "有限素数集幂积表示 M = ∏ t∈T, t^e t 的否证：T 中无元素整除 M 且 M≠1 时无表示（无需素性），集外素数 p∣M 且 T 全素时亦无表示。",
+  "path": "lean/GoldbachCircleToolkit/SmoothNumberExclusionKit.lean",
+  "symbols": [
+    "self_pow_dvd_of_pos",
+    "ne_prod_pow_of_forall_not_dvd",
+    "ne_prod_pow_of_prime_dvd_of_not_mem"
+  ],
+  "references": [
+    "lean/Examples/SmoothNumberExclusionKitDemo.lean",
+    "docs/attribution.d/SmoothNumberExclusionKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothNumberExclusionKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

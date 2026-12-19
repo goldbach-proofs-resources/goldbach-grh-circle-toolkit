@@ -1,0 +1,37 @@
+{
+  "id": "NeumannBootstrapKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Finite l2-to-linfty one-step Neumann bootstrap for diagonally scaled linear systems (D + E) b = D b0 with weighted diagonal specializations, plus tilted-Cauchy exponent minimization z + 1/(2z) - 3/2 >= sqrt(2) - 3/2 and rational enclosures.",
+  "path": "lean/GoldbachCircleToolkit/NeumannBootstrapKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NeumannBootstrap.normalizedOp",
+    "GoldbachCircleToolkit.NeumannBootstrap.firstIterate",
+    "GoldbachCircleToolkit.NeumannBootstrap.scaled_residual_identity",
+    "GoldbachCircleToolkit.NeumannBootstrap.residual_contraction",
+    "GoldbachCircleToolkit.NeumannBootstrap.one_step_coordinate_bootstrap",
+    "GoldbachCircleToolkit.NeumannBootstrap.weightedDiagonalBootstrapConst",
+    "GoldbachCircleToolkit.NeumannBootstrap.weighted_diagonal_bootstrap_sharp",
+    "GoldbachCircleToolkit.NeumannBootstrap.weighted_diagonal_bootstrap",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_sub_min",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_ge_sqrt_two_sub",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_eq_at_inv_sqrt_two",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_eq_iff",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_seven_tenths",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_seven_tenths_lt",
+    "GoldbachCircleToolkit.NeumannBootstrap.tiltExponent_three_fourths",
+    "GoldbachCircleToolkit.NeumannBootstrap.optimal_tiltExponent_bounds"
+  ],
+  "import": "GoldbachCircleToolkit.NeumannBootstrapKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/NeumannBootstrapKitDemo.lean",
+    "docs/attribution.d/NeumannBootstrapKit.md"
+  ]
+}

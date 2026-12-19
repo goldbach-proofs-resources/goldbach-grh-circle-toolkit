@@ -1,0 +1,30 @@
+{
+  "id": "TrilinearBilinearDispersionKitCore",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib finite trilinear Type III machinery built on LargeSieveDispersionKitCore: two exact regrouping identities (triple sums as bilinear sums over (alpha, beta x gamma) and (alpha x beta, gamma)), the trilinear dispersion Cauchy-Schwarz bound with the row-correlation kernel, an iterated fourth-power energy bound with the quadruple correlation kernel and its explicit diagonal/off-diagonal split, and the hyperbolic product-support specialization K(x,y,z) = [x*y*z <= N] F(x*y*z). All statements are finite, unconditional, and use standard axioms only.",
+  "path": "lean/GoldbachCircleToolkit/TrilinearBilinearDispersionKitCore.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinearCorrelation",
+    "GoldbachCircleToolkit.TrilinearDispersion.hyperbolicProductKernel",
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinear_sum_regroup_first",
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinear_sum_regroup_pair",
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinear_dispersion_bound",
+    "GoldbachCircleToolkit.TrilinearDispersion.iterated_bilinear_dispersion_fourth_pow",
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinear_dispersion_diag_offdiag_split",
+    "GoldbachCircleToolkit.TrilinearDispersion.trilinear_hyperbolic_dispersion_bound"
+  ],
+  "references": [
+    "lean/Examples/TrilinearBilinearDispersionKitCoreDemo.lean",
+    "docs/attribution.d/TrilinearBilinearDispersionKitCore.md"
+  ],
+  "import": "GoldbachCircleToolkit.TrilinearBilinearDispersionKitCore",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Data.Finset.Erase",
+    "Mathlib.Tactic",
+    "GoldbachCircleToolkit.LargeSieveDispersionKitCore"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "TaylorClassBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "For a degree d integer polynomial P, bounds the number of classes modulo q admitting a linear relation among coefficients of P(x+qT) with weight on the constant term coprime to q by d^ω(q). Proves equivalence with a local divisibility test at all primes dividing q.",
+  "path": "lean/GoldbachCircleToolkit/TaylorClassBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TaylorClassBound.Admissible",
+    "GoldbachCircleToolkit.TaylorClassBound.of_relation",
+    "GoldbachCircleToolkit.TaylorClassBound.Admissible.of_dvd",
+    "GoldbachCircleToolkit.TaylorClassBound.class_bound",
+    "GoldbachCircleToolkit.TaylorClassBound.admissible_iff_relation"
+  ],
+  "import": "GoldbachCircleToolkit.TaylorClassBoundKit",
+  "imports": [
+    "Mathlib.Algebra.EuclideanDomain.Int",
+    "Mathlib.Algebra.Polynomial.Div",
+    "Mathlib.Algebra.Polynomial.Taylor",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.Data.Nat.Factorization.Induction",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.Data.Nat.PrimeFin",
+    "Mathlib.RingTheory.Coprime.Lemmas",
+    "Mathlib.RingTheory.PrincipalIdealDomain",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/TaylorClassBoundKitDemo.lean",
+    "docs/attribution.d/TaylorClassBoundKit.md"
+  ]
+}

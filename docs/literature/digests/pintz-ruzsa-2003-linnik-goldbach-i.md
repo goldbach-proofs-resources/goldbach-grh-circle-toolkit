@@ -7,7 +7,7 @@
 - **作者与出处**：János Pintz、Imre Z. Ruzsa，*Acta Arithmetica* 109 (2003), no. 2, 169–194（`DOI: 10.4064/aa109-2-6` · `Zbl 1031.11060`）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（现代 Linnik–Goldbach 路线的核心经典 Part I；**关键文献归属纠偏**：本 2003 年 Part I 正式证毕的是 **GRH 下 $K = 7$** 及无条件二幂指数和水平集测度界，而**无条件 $K = 8$** 仅在本篇预告，直至 17 年后的 **Part II** *Acta Math. Hungar.* 161 (2020), 569–582 方正式证明发表！）
 - **核心假设**：主定理 $K = 7$ 依赖广义黎曼猜想（`grh`），核心二幂指数和大值测度界为无条件（`unconditional`）
-- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LINNIK_GRH_ROADMAP`](../../LINNIK_GRH_ROADMAP.md)
+- **关联本仓障碍与模块**：[`B09-grh-pointwise-single-log-gap`](../../route_barriers_2026.json) · [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean)、[`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean)、[`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean)、[`LINNIK_GRH_ROADMAP`](../../research/LINNIK_GRH_ROADMAP.md)
 
 ## 2. 核心问题与一页导读
 
@@ -30,7 +30,7 @@
 2. **与本仓纯 Mathlib 模块的衔接**：
    - [`LinnikZeroDiagMajorantKit`](../../../lean/GoldbachCircleToolkit/LinnikZeroDiagMajorantKit.lean) 形式化了二幂零对角 Parseval 与带符号 `L^2 + Re(H)` 次弧优控桥；
    - [`LinnikMechanism2Mod3Kit`](../../../lean/GoldbachCircleToolkit/LinnikMechanism2Mod3Kit.lean) 形式化了四次二幂对角计数 $2L^2 - L$ 及模 3 特征和奇偶机制（注意 $K = 7$ 为奇数，$\gamma_3(1)^7 = -1/128 < 0$，而 Part II 的 $K = 8$ 为偶数，$\gamma_3(1)^8 = +1/256 > 0$！）；
-   - [`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean) 与 [`LINNIK_GRH_ROADMAP.md`](../../LINNIK_GRH_ROADMAP.md) 串联了整个 Linnik 路线。
+   - [`SelbergSieveWheelKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveWheelKit.lean) 与 [`LINNIK_GRH_ROADMAP.md`](../../research/LINNIK_GRH_ROADMAP.md) 串联了整个 Linnik 路线。
 
 ## 5. 已知勘误、边界局限与排雷警示
 

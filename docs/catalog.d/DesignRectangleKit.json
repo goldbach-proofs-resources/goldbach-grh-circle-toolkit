@@ -1,0 +1,23 @@
+{
+  "id": "DesignRectangleKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "有限关联结构四件套：2-设计二阶矩恒等式、矩形覆盖面积下界 m·n ≤ Σ|I_h||J_h|、分裂面积二项式递推与单调性判定、分裂层族单色矩形、循环群 3k+1 周期窗口唯一性；纯 Mathlib，全部 adapted 自 Conjectures/LogRank",
+  "path": "lean/GoldbachCircleToolkit/DesignRectangleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DesignRectangle.design_second_moment",
+    "GoldbachCircleToolkit.DesignRectangle.cover_area_le_sum",
+    "GoldbachCircleToolkit.DesignRectangle.split_area_recurrence",
+    "GoldbachCircleToolkit.DesignRectangle.split_area_mono_iff",
+    "GoldbachCircleToolkit.DesignRectangle.split_layer_family",
+    "GoldbachCircleToolkit.DesignRectangle.interval_anchor_constant"
+  ],
+  "references": [
+    "docs/attribution.d/DesignRectangleKit.md",
+    "lean/Examples/DesignRectangleKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.DesignRectangleKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

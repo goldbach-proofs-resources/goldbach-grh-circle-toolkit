@@ -1,0 +1,38 @@
+{
+  "id": "DivisorHyperbolaKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Divisor sums truncated at N re-indexed over the finite multiplicative hyperbola {(a, b) : a * b <= N}: the antidiagonal fibers, the hyperbola and the nested sums sum_{a <= N} sum_{b <= N/a} are three descriptions of one sum (also for a weight depending on the product), truncated Dirichlet convolutions as hyperbola sums over any semiring, the hyperbola cut down to two half-open windows, the bound of a truncated harmonic convolution by the product of the two truncated harmonic sums, and Dirichlet's hyperbola method (the additive and the subtractive form, the classical divisor identity with N.sqrt).",
+  "path": "lean/GoldbachCircleToolkit/DivisorHyperbolaKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorHyperbola.hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.mem_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.hyperbola_zero",
+    "GoldbachCircleToolkit.DivisorHyperbola.hyperbola_mono",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_hyperbola_swap",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_divisor_fibers",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_hyperbola_eq_nested",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_divisorsAntidiagonal_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.finite_divisor_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.finite_hyperbola_comm",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_convolution_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_convolution_eq_nested",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_real_convolution_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_real_convolution_eq_nested",
+    "GoldbachCircleToolkit.DivisorHyperbola.long_hyperbola_eq_filtered_product",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_divisorsAntidiagonal_le_rectangle",
+    "GoldbachCircleToolkit.DivisorHyperbola.harmonic_convolution_le",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_hyperbola_fst_le",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_hyperbola_snd_le",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_Icc_convolution_add_rectangle",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_Icc_convolution_hyperbola_ring",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_Icc_convolution_hyperbola",
+    "GoldbachCircleToolkit.DivisorHyperbola.sum_card_divisors_add_sqrt_sq"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorHyperbolaKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/DivisorHyperbolaKitDemo.lean",
+    "docs/attribution.d/DivisorHyperbolaKit.md"
+  ]
+}

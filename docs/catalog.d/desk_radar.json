@@ -1,0 +1,13 @@
+{
+  "id": "desk_radar",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "轮询实时活动与 released 题目",
+  "path": "scripts/desk_radar.py",
+  "argv": [
+    "python",
+    "scripts/desk_radar.py"
+  ],
+  "requires": "网络。默认单次只读快照；多轮需 --allow-loop（研究台规则禁止定时扫描）",
+  "output": "stdout 和 scripts/radar.log"
+}

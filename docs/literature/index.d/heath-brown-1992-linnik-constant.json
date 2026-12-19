@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "heath-brown-1992-linnik-constant",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Zero-Free Regions for Dirichlet L-Functions, and the Least Prime in an Arithmetic Progression",
+  "title_alt": [
+    "希思-布朗（1992）Dirichlet L-函数无零点区域与等差数列中的最小素数（将林尼克常数一举压至 L ≤ 5.5 的 74 页传世长文）"
+  ],
+  "authors": [
+    "D. R. Heath-Brown"
+  ],
+  "year": 1992,
+  "language": "en",
+  "venue": "Proceedings of the London Mathematical Society (3) 64 (1992), no. 2, 265–338",
+  "identifiers": {
+    "doi": "10.1112/plms/s3-64.2.265",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2078645706",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "sieve-theory"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "explicit-formula-zeros",
+      "selberg-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "DirichletLRealNonvanishingKit",
+      "DirichletLRightHalfPlaneKit",
+      "ZetaZeroDensityKit",
+      "ZeroFreeLogDerivBoundKit"
+    ]
+  },
+  "one_line_takeaway": "等差数列最小素数（Linnik 常数）史上的决定性飞跃：融合光滑 Graham 筛权、Burgess/Stepanov 特征和界与深度锐化的无对数零点密度及 Deuring–Heilbronn 排斥，一举将无条件林尼克常数从 13.5 砍半压至 L <= 5.5（为后来 Xylouris 2011 达成 L <= 5 铺平全部道路）。",
+  "key_results": [
+    "Proves unconditionally that Linnik's constant satisfies L <= 5.5 (= 11/2): for every modulus q >= 1 and every coprime residue class (a, q) = 1, the least prime p(a, q) == a (mod q) satisfies p(a, q) << q^{5.5} with effectively computable implied constant.",
+    "Sharpens all three quantitative pillars of Linnik's theorem simultaneously: (i) refined q-aspect zero-free regions for L(s, chi) via Burgess character-sum estimates and Stepanov's method; (ii) tightened explicit constants in log-free zero-density estimates near sigma = 1; and (iii) strengthened Deuring-Heilbronn repulsion when a real Siegel zero is present.",
+    "Introduces optimized smoothed Graham weights inside the prime-counting explicit formula to extract positivity at minimal x = q^{5.5}, cutting the previous record (13.5 by Chen-Liu 1989) by a factor of 27/11 (~2.45x) and forming the direct blueprint for Xylouris's subsequent refinement to L <= 5.18 (Acta Arith. 2011) and L <= 5 (PhD thesis 2011)."
+  ],
+  "digest_path": "docs/literature/digests/heath-brown-1992-linnik-constant.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (DOI 10.1112/plms/s3-64.2.265 / OpenAlex W2078645706 + contrast with linnik-1944-least-prime-ap & Xylouris L<=5 + verify_batch_11a.py §6 exhaustive p(a,q) scan over 3043 classes q<=100)",
+    "summary": "74 页解析数论重磅名篇，将林尼克常数 L 一举从两位数压缩至 5.5 并确立了现代零点排斥与光滑筛权的黄金标准；注意事项在于：虽然常数原则上完全有效（Deuring–Heilbronn 绕开 Siegel 非有效性），但 1992 原文未算出前导常数 C 的具体数值，且指数 5.5 已被 Xylouris (2011) 进一步优化至 L <= 5（GRH 下为 2 + eps）。",
+    "caveats": [
+      "后续数值刷新：Triantafyllos Xylouris 沿用并精细优化本文框架，先后将林尼克常数推进至 L <= 5.18（2009 / Acta Arith. 2011）与迄今无条件纪录 L <= 5（2011 波恩大学博士论文）；在 GRH 下则有 p(a, q) << (phi(q) log q)^2（指数 2 + eps），Heath-Brown (1978) 猜想真实阶为 q log^2 q。",
+      "原则有效但未算前导数值常数：与 `linnik-1944-least-prime-ap` 相同，因潜在 Siegel 零点经 Deuring–Heilbronn 现象反而强化其余零点排斥，p(a, q) <= C q^{5.5} 中的常数 C 原则上完全有效（constants_effective: true），但 1992 原文以渐近 << 表述，未计算具体数值 C 或有效阈值 q_0。",
+      "仅针对最小素数存在性而非强哥猜单点渐近：Linnik 型定理保证单个等差数列中存在素数，但不给出移位素数卷积的主项渐近，无法直接用于突破二元哥德巴赫逐点障碍。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1112/plms/s3-64.2.265",
+        "notes": "London Mathematical Society / Wiley 官方 DOI（Proc. London Math. Soc. (3) 64 (1992), no. 2, 265–338）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2078645706",
+        "notes": "OpenAlex 权威书目索引（W2078645706，2026-12 实时核验被引 275 次）。"
+      }
+    ],
+    "copyright_note": "1992 年 Proceedings of the London Mathematical Society (LMS / Wiley) 版权期刊论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1992-published",
+    "versions": [
+      {
+        "version": "1992-published",
+        "date": "1992",
+        "note": "Proc. London Math. Soc. (3) 64 (1992), no. 2, 265-338"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

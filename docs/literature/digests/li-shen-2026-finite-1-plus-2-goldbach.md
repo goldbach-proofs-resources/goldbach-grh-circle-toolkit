@@ -7,7 +7,7 @@
 - **作者与出处**：Nero Ziyu Li, Zihao Shen，`arXiv:2612.02559v1`（2026-12-01，预印本）
 - **核查裁决**：`VERIFIED_WITH_CAVEATS`（大幅简化全局 $1+2$ 陈氏定理有限段核验的前沿预印本；纸笔核查用精确有理数证实了 Lemma 2.1 三因子精确抵消、四因子消去 $3c+a=17/16>1$ 及 $\log(4\cdot 10^{18}) > 42.83$ 无缝衔接，但须严格标注其依赖 Alpöge 2026 GRH 定理、$4\cdot 10^{18}$ 有限验算及作者前篇 Zenodo 24603388 高段引理，且未本地编译其外部 Lean 仓）
 - **核心假设**：正文 §1 明确调用 Alpöge 2026 GRH 定理（`grh`）及外部有限验算与前篇高段引理（`conditional-other`）；全常数显式有效（`constants_effective: true`）
-- **关联障碍与模块**：障碍 `B01-rough-pigeonhole`、`B04-eh-parity-shrink`；模块 [`BinaryBridgeAndRecentGoldbachKit`](../../../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean)、[`BuchstabLevelKit`](../../../lean/GoldbachCircleToolkit/BuchstabLevelKit.lean)、[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`RecentNTPapers2025_2026Survey`](../../RECENT_NT_PAPERS_2025_2026_GOLDBACH.md)
+- **关联障碍与模块**：障碍 `B01-rough-pigeonhole`、`B04-eh-parity-shrink`；模块 [`BinaryBridgeAndRecentGoldbachKit`](../../../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean)、[`SelbergSieveKit`](../../../lean/GoldbachCircleToolkit/SelbergSieveKit.lean)、[`BuchstabLevelKit`](../../../lean/GoldbachCircleToolkit/BuchstabLevelKit.lean)、[`ExplicitChebyshevMertensKit`](../../../lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean)、[`RecentNTPapers2025_2026Survey`](../surveys/RECENT_NT_PAPERS_2025_2026_GOLDBACH.md)
 
 ## 2. 核心问题与一页导读
 

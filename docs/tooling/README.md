@@ -8,17 +8,21 @@
 | 文档 | 内容 |
 | :--- | :--- |
 | [`AGENT_TOOL_WORKFLOWS.md`](./AGENT_TOOL_WORKFLOWS.md) | Agent 工具入口：按任务类型（选题 / 找定理 / 数值探索 / 分层迭代 / 单文件交付 / 复验）给出调用顺序与交接字段。 |
+| [`KB_SEARCH.md`](./KB_SEARCH.md) | 一次检索全仓知识（尝试记录、路线障碍、工具目录、Lean 定理、文献），按来源排名并标注可信度；尝试记录可选的元数据块（`scripts/kb_search.py`）。 |
+| [`KIT_CARD.md`](./KIT_CARD.md) | 一个工具包的使用卡片：主定理的假设与结论、文档注释、真正用到它的示例、依赖与交付顺序（`scripts/kit_card.py`），按需从源码生成。 |
 | [`TOOLKIT_GUIDE.md`](./TOOLKIT_GUIDE.md) | 场景化工具实战引导：6 大场景的选型决策树、一键复验命令与高频踩坑清单。 |
 | [`COMMUNITY_TOOLS_CATALOG.md`](./COMMUNITY_TOOLS_CATALOG.md) | 上游与社区工具分类总目录（只做导航索引与互补选型对照，不拷贝第三方源码；归属见 [`ATTRIBUTION.md`](../../ATTRIBUTION.md)）。 |
 | [`WINDOWS_WORKFLOW.md`](./WINDOWS_WORKFLOW.md) | Windows + PowerShell 本地工作流：代理 / HTTP2 断流、工作区复用、提交前两道本地检查。 |
 | [`DECENTRALIZED_VERIFICATION_SPEC.md`](./DECENTRALIZED_VERIFICATION_SPEC.md) | 沙箱化分布式增量 Lean 内核验真与透明账本协议（强制离线沙箱、`loadExts := false`、`allowed_signers` 与 STH 一致性证明）。 |
 | [`RANKING_SNAPSHOT.md`](./RANKING_SNAPSHOT.md) | 周期性 S–D 客观引用分级引擎规范（完整定理名+陈述签名比对、防注水多样性与前沿路线豁免）。 |
 | [`DERIVATION_PROBE.md`](./DERIVATION_PROBE.md) | 评审侧推导探针：合并候选表 + 评审者自己的 agent 尝试用主线定理证出 PR 新定理 + 沙箱复核（`scripts/derivation_probe.py`）。 |
+| [`LEMMA_INDEX.md`](./LEMMA_INDEX.md) | 引理索引 `scripts/lemma_index.py` 的用法：检索示例、排序规则、导入成本与局限。 |
+| [`TOOLKIT_TAXONOMY_AND_DISTILLATION.md`](./TOOLKIT_TAXONOMY_AND_DISTILLATION.md) | 全仓模块 L0–L3 四层选型导览总表与内部探索障碍蒸馏卡片（由 `scripts/distill_knowledge.py` 生成）。 |
 
 ## 2. 工具目录（单一事实源）
 
-[`docs/tool_catalog.json`](../tool_catalog.json) 是离线工具目录，`schema_version: 1`，`entries[]` 覆盖 `kind=lean|cli|experiment|document`。
-JSON 本身留在 `docs/` 根，不进本目录：脚本、CI 与其他文档都按这个固定路径读取，只有其中 `document` 条目的 `path` 字段随文档位置更新。
+离线工具目录的每个条目是 [`docs/catalog.d/`](../catalog.d/) 下的一个 `<id>.json` 文件，`schema_version: 1`，覆盖 `kind=lean|cli|experiment|document`。旧的总表 [`docs/tool_catalog.json`](../tool_catalog.json) 仍在原位，`entries` 已为空。
+JSON 本身留在 `docs/` 根，不进本目录：脚本、CI 与其他文档都按这个固定路径读取，文档换位置时改的是对应分片的 `path` 字段。
 
 ```bash
 # 按类别 / 阶段 / id / 关键词查询，stdout 是 JSON 数组，空数组表示零匹配
@@ -33,7 +37,7 @@ Lean 条目另有 `import` / `imports` 字段；把模块路径去掉 `lean/` �
 
 | 脚本 | 作用 |
 | :--- | :--- |
-| [`scripts/tool_catalog.py`](../../scripts/tool_catalog.py) | 查询 `docs/tool_catalog.json`，只读离线。 |
+| [`scripts/tool_catalog.py`](../../scripts/tool_catalog.py) | 查询工具目录（`docs/catalog.d/` 与 `docs/tool_catalog.json` 合并），只读离线。 |
 | [`scripts/plan_fragments.py`](../../scripts/plan_fragments.py) | 从目录的 `imports` 边规划交付片段的导出顺序（依赖在前，共享祖先只出现一次）。 |
 | [`scripts/build-agent-atlas.py`](../../scripts/build-agent-atlas.py) | 联网生成公开题库与讨论索引（`--discussions` 需 `gh`）。 |
 | [`scripts/scan_open_gaps.py`](../../scripts/scan_open_gaps.py) | 列出 catalogue 已登记但本地 checkout 缺失的源文件，并计算社区模块传递依赖闭包（判活请用 desk 的 `catalogue-status` / `tasks`）。 |
@@ -70,7 +74,7 @@ python -m unittest discover -s tests
 
 ## 5. 复验流程（改动本仓后）
 
-1. **改文档位置或新增文档**：同步更新 [`docs/tool_catalog.json`](../tool_catalog.json) 里该条目的 `path`（以及任何 `references`），再跑 `python scripts/check_tool_catalog.py`。
+1. **改文档位置或新增文档**：同步更新 `docs/catalog.d/<id>.json` 里该条目的 `path`（以及任何 `references`），再跑 `python scripts/check_tool_catalog.py`。
 2. **改链接**：`python .github/scripts/main_guard.py` 不校验链接，需自己确认相对路径可解析；旧路径不得留残链。
 3. **改脚本 / 目录结构**：`python -m unittest discover -s tests` 全绿。
 4. **改 Lean 模块**：`python verify.py --project "$REPO/lean"`（本仓）或 `scripts/verify_full_mathlib.py`（对接上游交付）。

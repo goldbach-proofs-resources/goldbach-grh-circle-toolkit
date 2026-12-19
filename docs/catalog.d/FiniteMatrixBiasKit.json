@@ -1,0 +1,25 @@
+{
+  "id": "FiniteMatrixBiasKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Finite matrix cut bounds and moment concentration (有限矩阵的割范数与高阶矩). Transfer bounded bilinear tests to mixtures of capped product weights using an injective tuple cost. Lift first and pair estimates to mean-square concentration of k-column products under a bounded order-2k mean square.",
+  "path": "lean/GoldbachCircleToolkit/FiniteMatrixBiasKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteMatrixBias.small_bias",
+    "GoldbachCircleToolkit.FiniteMatrixBias.smallCut",
+    "GoldbachCircleToolkit.FiniteMatrixBias.avgEdge",
+    "GoldbachCircleToolkit.FiniteMatrixBias.total",
+    "GoldbachCircleToolkit.FiniteMatrixBias.jointCost",
+    "GoldbachCircleToolkit.FiniteMatrixBias.moment_lift",
+    "GoldbachCircleToolkit.FiniteMatrixBias.columnMoment",
+    "GoldbachCircleToolkit.FiniteMatrixBias.columnSum",
+    "GoldbachCircleToolkit.FiniteMatrixBias.columnPair",
+    "GoldbachCircleToolkit.FiniteMatrixBias.tuples"
+  ],
+  "references": [
+    "lean/Examples/FiniteMatrixBiasKitDemo.lean",
+    "docs/attribution.d/FiniteMatrixBiasKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteMatrixBiasKit",
+  "imports": ["Mathlib"]
+}

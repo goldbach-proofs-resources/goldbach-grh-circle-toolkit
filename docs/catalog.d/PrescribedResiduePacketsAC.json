@@ -1,0 +1,16 @@
+{
+  "id": "PrescribedResiduePacketsAC",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "指定剩余类奇异级数下界、Vaughan 分解",
+  "path": "lean/GoldbachCircleToolkit/PrescribedResiduePacketsAC.lean",
+  "symbols": [
+    "prescribedSingularSeries_gt_half",
+    "apMangoldtSum_vaughan_decomp"
+  ],
+  "import": "GoldbachCircleToolkit.PrescribedResiduePacketsAC",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ArithProgCircleKit"
+  ]
+}

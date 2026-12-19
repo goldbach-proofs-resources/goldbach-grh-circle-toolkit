@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "chirre-helfgott-2025-optimal-arithmetic-sums",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Optimal bounds for sums of non-negative arithmetic functions",
+  "title_alt": [
+    "非负算术函数部分和的最优显式界（紧支集 Beurling-Selberg 显式公式）"
+  ],
+  "authors": [
+    "Andrés Chirre",
+    "Harald Andrés Helfgott"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "arXiv:2512.15709v1 (preprint, 2025-12-17, 52 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2512.15709",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "computational-verification"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap"
+    ],
+    "related_toolkit_modules": [
+      "ExplicitChebyshevMertensKit",
+      "MERTENS_PEER_LEARNING",
+      "MontgomeryExplicitFormulaKit"
+    ]
+  },
+  "one_line_takeaway": "融合 Wiener-Ikehara 傅里叶分析、围道移位与 Graham-Vaaler Beurling-Selberg 极值逼近，无需零点自由区即得非负算术函数部分和最优紧支集显式公式，直接导出对全体 x >= 1 无条件成立的 |psi(x)-x| <= (pi/(3e12))x + 113.67 sqrt(x)。",
+  "key_results": [
+    "Theorem 1.1 (arXiv:2512.15709v1): Establishes a compactly supported explicit formula for sum_{n<=x} a_n n^(-sigma) (a_n >= 0) using only poles of A(s) in |Im s| <= T (no zero-free region needed), with rho=1 contribution ((pi/T)*coth(pi*(1-sigma)/T) + O*(pi/T))*Res_{s=1} A(s) via Graham-Vaaler (1981) Beurling-Selberg extremal approximants.",
+    "Proposition 3.1 (Sharpness 'to the dot'): Using non-negative Fejer-kernel weights a_n = F_K(T log n), proves that both the shifted center (pi/T)*coth(pi/T) and the error radius pi/T are strictly optimal among all methods relying solely on spectral data in |Im s| <= T.",
+    "Corollaries 1.2 & 1.3: Under RH up to T >= 10^7, gives sharp explicit bounds for psi(x) and sum_{n<=x} Lambda(n)/n; inserting Platt-Trudgian's T = 3e12 + 1 + pi/3 yields unconditionally for ALL x >= 1: |psi(x) - x| <= (pi/(3e12))*x + 113.67*sqrt(x) and sum_{n<=x} Lambda(n)/n = log x - gamma + O*(pi/(3e12) + 113.67/sqrt(x))."
+  ],
+  "digest_path": "docs/literature/digests/chirre-helfgott-2025-optimal-arithmetic-sums.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + arXiv:2512.15709v1 full-text HTML §§1-3 audit + verify_batch_10b.py §6)",
+    "summary": "已逐式精读 arXiv:2512.15709v1 HTML 原文 §§1-3，并在 verify_batch_10b.py §6 精确复核 Proposition 3.1 Fejér 核极值恒等式与实证振幅、Corollary 1.2->1.3 常数 113.6689 < 113.67 以及 x<=20000 上 Lambda(n)、mu^2(n)、d(n)、phi(n)/n 的实证表现；关键注意在于有限高度谱截断存在 pi/T 相对误差底板（超大 x 须切回零点自由区界）、有界变号函数（如 M(x)）应改用姊妹篇 arXiv:2511.14736v1 以免损失因子 2。",
+    "caveats": [
+      "有限高度截断的相对误差底板 pi/T：因不引入零点自由区，Corollary 1.3 的相对误差存在固定下限 pi/(3e12) ~ 1.047e-12；在中等至极大范围（至约 e^2280 以上）极其简洁尖锐，但当 x 大到经典/KV 零点自由区界 exp(-c sqrt(log x)) 跌破 1.047e-12 后，须切换至 FKS (2023) 或 Johnston-Yang (2023)。",
+      "非负性前提与姊妹篇分工：Theorem 1.1 强依赖 a_n >= 0（供单侧 Beurling-Selberg 夹逼）；若直接平移有界变号函数（如 Mobius 函数 mu(n) 化为 mu(n)+1 >= 0）将损失因子 2，应改用作者姊妹篇 arXiv:2511.14736v1（Optimal bounds for sums of bounded arithmetic functions）。",
+      "未评审预印本与 HTML 编译小瑕疵：arXiv:2512.15709v1 于 2025-12-17 上传（HTML 自动重编译页眉的 Date 字段受 LaTeX today 宏影响显示后续日期，规范发布日以 arXiv 元数据 2025-12-17 为准），另 Prop. 2.4 式 (2.12) 末尾在 HTML 渲染中遗留一处无害的 \\begin{comment} 字符。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2512.15709",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2512.15709v1）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2512.15709.pdf",
+        "notes": "arXiv 官方开放 PDF（52 页，arXiv:2512.15709v1，2025-12-17）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2512.15709v1）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2512.15709v1",
+    "versions": [
+      {
+        "version": "arXiv:2512.15709v1",
+        "date": "2025-12-17",
+        "note": "Initial arXiv preprint (52 pp.; verified HTML §§1-3; companion paper arXiv:2511.14736v1 covers bounded functions)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

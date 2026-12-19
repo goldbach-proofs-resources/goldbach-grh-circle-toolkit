@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave10",
+  "sources": {
+    "arxiv": "2026-12-13T18:55:00Z",
+    "openalex": "2026-12-13T18:55:00Z"
+  },
+  "notes": "Drop-in per-wave watermark shard for Wave 10: 20 elite classic sieve/Linnik/large-sieve/dispersion pillars, definitive AMS monographs (Tenenbaum GSM 163, Koukoulopoulos GSM 203), and 2012-2026 modern/frontier breakthroughs (Harper, Maynard, FGKMT, Bellotti, Chourasiya-Simonic, Chirre-Helfgott, Teravainen) audited by fresh rotated dual parallel subagents with verify_batch_10a.py & verify_batch_10b.py."
+}

@@ -12,7 +12,7 @@
   ],
   "references": [
     "docs/attribution.d/KuznetsovJDecayKit.md",
-    "docs/BESSEL_KUZNETSOV_DI.md"
+    "docs/research/BESSEL_KUZNETSOV_DI.md"
   ],
   "import": "GoldbachCircleToolkit.KuznetsovJDecayKit",
   "imports": [

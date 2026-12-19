@@ -1,0 +1,23 @@
+{
+  "id": "LongSigmaCycleKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Explicit long-cycle data for the Phi_3 sigma-graph: the mixed 4-cycle (3,13,61,97), the pure 5-cycle (151,1093,398581,1621,9631), the smallest pure 6-cycle (7,19,127,5419,1009,9181), one-step rotation preserving isCycle, and an unconditional existence witness for a Phi_3-cycle. The graph vocabulary phi3/edge/rotate/isCycle is reused from GoldbachCircleToolkit.SigmaCycleKit, not redefined.",
+  "path": "lean/GoldbachCircleToolkit/LongSigmaCycleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LongSigmaCycleKit.fourCycle_3_13_61_97",
+    "GoldbachCircleToolkit.LongSigmaCycleKit.fiveCycle_151_1093_398581_1621_9631",
+    "GoldbachCircleToolkit.LongSigmaCycleKit.sixCycle_7_19_127_5419_1009_9181",
+    "GoldbachCircleToolkit.LongSigmaCycleKit.rotate_mem_preserves",
+    "GoldbachCircleToolkit.LongSigmaCycleKit.exists_isCycle"
+  ],
+  "references": [
+    "lean/Examples/LongSigmaCycleKitDemo.lean",
+    "docs/attribution.d/LongSigmaCycleKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LongSigmaCycleKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SigmaCycleKit"
+  ]
+}

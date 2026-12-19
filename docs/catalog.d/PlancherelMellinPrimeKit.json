@@ -1,0 +1,15 @@
+{
+  "id": "PlancherelMellinPrimeKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Plancherel、Mellin、素数幂修剪、Goldbach 桥",
+  "path": "lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean",
+  "symbols": [
+    "complex_mellin_exp",
+    "exists_prime_pair_of_mangoldtConv_gt"
+  ],
+  "import": "GoldbachCircleToolkit.PlancherelMellinPrimeKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

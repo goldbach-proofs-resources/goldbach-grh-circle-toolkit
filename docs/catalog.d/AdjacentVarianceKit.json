@@ -1,0 +1,22 @@
+{
+  "id": "AdjacentVarianceKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "有限总体方差 ≤ 对任意常数的均方偏差（含等号刻画）；两点取值（a 或 a+1）时方差 ≤ 1/4，含整数取值推论",
+  "path": "lean/GoldbachCircleToolkit/AdjacentVarianceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AdjacentVariance.finVariance",
+    "GoldbachCircleToolkit.AdjacentVariance.finVariance_le_sum_sq_sub_const",
+    "GoldbachCircleToolkit.AdjacentVariance.finVariance_eq_sum_sq_sub_const_iff",
+    "GoldbachCircleToolkit.AdjacentVariance.finVariance_le_quarter_of_adjacent",
+    "GoldbachCircleToolkit.AdjacentVariance.finVariance_intCast_le_quarter_of_adjacent"
+  ],
+  "references": [
+    "docs/attribution.d/AdjacentVarianceKit.md",
+    "lean/Examples/AdjacentVarianceKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.AdjacentVarianceKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

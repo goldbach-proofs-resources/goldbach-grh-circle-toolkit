@@ -1,0 +1,3 @@
+| Date | Task / result | Status | Record |
+| :--- | :--- | :--- | :--- |
+| 2026-12-09 | `L-goldbach-red2-semiprime-tail-budget-two-thirds` (rough-fifth-parity route): after correcting the roughness condition to `minFac(N-p)^5 > N`, the semiprime tail proportion exceeds 2/3 - 39/1000 at 22 even N, all at most 6152; from N >= 10000 the maximum falls to 0.5868 and from N >= 20000 to 0.5762. Earlier claims of a small threshold and of singular-series dominance were retracted | not claimed, not submitted; positive numerical result with an explicit retraction, no proof content | [2026-12-09-red2-semiprime-tail-budget.md](../2026-12-09-red2-semiprime-tail-budget.md) |

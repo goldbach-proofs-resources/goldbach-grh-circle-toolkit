@@ -1,0 +1,27 @@
+{
+  "id": "ReflectedPrefixBudgetBridge",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "For unweighted reflected Möbius sums at d = t = 1, a half-budget bound on residue-class prefixes bounds all admissible windows. The full exclusion is only defined.",
+  "path": "lean/GoldbachCircleToolkit/ReflectedPrefixBudgetBridge.lean",
+  "import": "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_budget_general",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_mass_budget",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.singularSeries",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.massBudget",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.passMass",
+    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.massExclusion"
+  ],
+  "references": [
+    "lean/Examples/ReflectedPrefixBudgetBridgeDemo.lean",
+    "docs/attribution.d/ReflectedPrefixBudgetBridge.md"
+  ]
+}

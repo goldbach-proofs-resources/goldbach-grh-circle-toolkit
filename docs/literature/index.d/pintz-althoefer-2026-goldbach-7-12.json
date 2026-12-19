@@ -33,7 +33,8 @@
     "domains": [
       "goldbach-binary",
       "circle-method",
-      "zero-density-grh"
+      "zero-density-grh",
+      "exponential-sums-dispersion"
     ],
     "methods": [
       "hardy-littlewood-circle",
@@ -47,19 +48,25 @@
     "constants_effective": false,
     "related_barriers": [
       "B09-grh-pointwise-single-log-gap",
-      "B11-beyond-grh-zero-conjectures"
+      "B11-beyond-grh-zero-conjectures",
+      "B12-green-tao-and-moments"
     ],
     "related_toolkit_modules": [
       "MajorArcGRH",
       "TwistedPrimeSumGRH",
-      "MontgomeryExplicitFormulaKit"
+      "MontgomeryExplicitFormulaKit",
+      "MajorArcSingular",
+      "CongruenceVarianceCircleKit"
     ]
   },
   "one_line_takeaway": "在任意一致 Dirichlet 无零点半平面 H_{theta_0}（theta_0 < 1）下联用 Pintz 显式主弧与 MPR (2026) 19/24 次弧界证得 E(X) <<_eps X^(7/12+eps)（含调用 OpenAI 7/8 预印本的推论），并独立于 MPR/OpenAI 用经典固定模零点密度在 1/2 <= theta <= 2/3 下证得平滑曲线 E(X) << X^(theta(5-4*theta)/(2(2-theta)) + eps)。",
   "key_results": [
     "Theorem 1 & Corollary 2 (Exponent 7/12 under any uniform zero-free half-plane H_{theta_0}, theta_0 < 1): Combining Pintz (2023) major-arc explicit formula (P ~ X^(4/9-delta), delta < 1/72) with Maynard-Pandey-Radziwill (arXiv:2608.14777v1)'s 19/24 minor-arc bound proves E(X) <<_{theta_0, eps} X^(7/12 + eps) since 2*(19/24) - 1 = 7/12 > 5/9; Corollary 2 instantiates H_{7/8} via OpenAI Math Release family 003 (commit fd4aeeb2ee4f) as an explicit external input.",
     "Theorem 3 (Classical conditional curve independent of MPR and OpenAI): Assuming H_theta for fixed 1/2 <= theta <= 2/3, uses only Montgomery (1971) / Wolke (2005) fixed-modulus zero-density N_q(sigma, U) << (qU)^(3(1-sigma)/(2-sigma)) log^9(qU) to prove E(X) <<_{theta, eps} X^(g(theta) + eps) where g(theta) = theta(5 - 4*theta)/(2(2 - theta)), smoothly interpolating from g(2/3) = 7/12 down to g(1/2) = 1/2 (Hardy-Littlewood GRH), with g(5/8) = 25/44 and g(theta) < 0.55 for theta < (61 - sqrt(201))/80 ~ 0.585282.",
-    "Section 5 (Sharp diagnostic on Guth-Maynard density): Proves Guth-Maynard's D_GM(sigma) = 15(1 - sigma)/(3 + 5*sigma) beats Ingham's 3(1 - sigma)/(2 - sigma) iff sigma > 7/10, explaining cleanly why Theorem 3 (operating on [1/2, 2/3] < 7/10) gains nothing from Guth-Maynard."
+    "Section 5 (Sharp diagnostic on Guth-Maynard density): Proves Guth-Maynard's D_GM(sigma) = 15(1 - sigma)/(3 + 5*sigma) beats Ingham's 3(1 - sigma)/(2 - sigma) iff sigma > 7/10, explaining cleanly why Theorem 3 (operating on [1/2, 2/3] < 7/10) gains nothing from Guth-Maynard.",
+    "Theorem 1: H_theta0 for a fixed common theta0 < 1 implies E(X) ≪_(theta0,epsilon) X^(7/12+epsilon), using Maynard–Pandey–Radziwiłł Theorem 1.1.",
+    "Corollary 2 instantiates H_theta0 with theta0=7/8 using the cited OpenAI theorem, an external dependency.",
+    "Theorem 3: for 1/2 ≤ theta ≤ 2/3, H_theta gives g(theta)=theta(5−4theta)/(2(2−theta)) before epsilon loss. This proof uses a classical fixed-modulus density bound."
   ],
   "digest_path": "docs/literature/digests/pintz-althoefer-2026-goldbach-7-12.md",
   "audit": {
@@ -68,11 +75,14 @@
     "unrefereed": true,
     "audited_at": "2026-12-14",
     "auditor": "wave9b-audit (Antigravity + complete full-text HTML audit of arXiv:2610.15559v1 §§1-6 + exact Fraction verification in verify_batch_9b.py)",
-    "summary": "完整通读了 arXiv:2610.15559v1 全部 6 节正文与参考文献表，逐一以 Python 精确有理算术复核了 7/12 主次弧平衡、Theorem 3 的 g(theta) 与导数下界 5/16、§4.5 全部 6 行有理数表、(61-sqrt(201))/80 精确根以及 §5 的 7/10 阈值，数学推导完全清晰自洽；关键排雷在于全文非经典无条件、Corollary 2 显式依赖未审 OpenAI 7/8 与 MPR 预印本、§6 明示 ChatGPT 参与起草且声明「本工作稿不代表人类作者对每一陈述的最终批准」，且在 GRH 条件下已被 alpha-squared-2026-lean-goldbach-0345 (69/200) 进一步突破。",
+    "summary": "完整通读了 arXiv:2610.15559v1 全部 6 节正文与参考文献表，逐一以 Python 精确有理算术复核了 7/12 主次弧平衡、Theorem 3 的 g(theta) 与导数下界 5/16、§4.5 全部 6 行有理数表、(61-sqrt(201))/80 精确根以及 §5 的 7/10 阈值，数学推导完全清晰自洽；关键排雷在于全文非经典无条件、Corollary 2 显式依赖未审 OpenAI 7/8 与 MPR 预印本、§6 明示 ChatGPT 参与起草且声明「本工作稿不代表人类作者对每一陈述的最终批准」，且在 GRH 条件下已被 alpha-squared-2026-lean-goldbach-0345 (69/200) 进一步突破。\n补充核查（2026-12-05，OpenAI GPT-6 系列 / Codex，原文和代数复核，待维护者独立复审）逐项对齐 Theorem 1、Corollary 2 和 Theorem 3 的前提。复算 Bessel–Parseval 指数和参数区间，并核对 MPR 原文与 7/8 输入的公开形式化范围。",
     "caveats": [
       "重要作者声明与 AI 参与披露（§6 全文直读捕获）：正文 §6 明示 ChatGPT 参与提出并推导条件指数 g(theta) 及撰写 LaTeX，且末句明确写有 'this working draft does not represent their final approval of every statement'；尽管我们独立复核了全部核心代数与解析轮廓推导，引用前仍须严格留意该工作稿状态并跟踪后续修订版。",
       "非经典无条件——精确区分三条命题的假设边界：Theorem 1 严格条件于全体本原 Dirichlet L-函数的一致无零点半平面 H_{theta_0}（theta_0 < 1）及未审预印本 MPR (arXiv:2608.14777v1)；Corollary 2 将未审 OpenAI Math Release family 003（Re s > 7/8）作为外部黑盒代入（作者明示本文不重证之）；仅 Theorem 3 独立于 MPR 与 OpenAI，但其依赖 H_theta（1/2 <= theta <= 2/3）。",
-      "常数非有效且在 GRH 分支已被后续刷新：所有隐含常数均依赖 (theta, eps) 且非有效（constants_effective: false）；在 2026-11/12 出现 lsernau/grh-lean（对应 H_{1/2}）与 alpha-squared-labs/Lean-Goldbach（GRH 下 E(X) << X^(69/200+eps) = X^(0.345+eps)）之后，本文的核心长期价值体现在清晰的参数化框架 g(theta) 及低门槛半平面假设 H_{theta_0} -> 7/12 的模块化归约。"
+      "常数非有效且在 GRH 分支已被后续刷新：所有隐含常数均依赖 (theta, eps) 且非有效（constants_effective: false）；在 2026-11/12 出现 lsernau/grh-lean（对应 H_{1/2}）与 alpha-squared-labs/Lean-Goldbach（GRH 下 E(X) << X^(69/200+eps) = X^(0.345+eps)）之后，本文的核心长期价值体现在清晰的参数化框架 g(theta) 及低门槛半平面假设 H_{theta_0} -> 7/12 的模块化归约。",
+      "Theorem 1 对所有本原 Dirichlet 角色和所有高度使用同一个零点边界。仅有一个模数、有限高度或随模数变化的边界不够。",
+      "7/8 可以用于 Corollary 2，不能代入仅适用于 [1/2, 2/3] 的 Theorem 3。",
+      "所引用的 Lean 范围说明涉及上游无零区结论，并未覆盖本文的例外集应用。此处未独立重放 Lean 或重证解析输入。"
     ],
     "checklist": {
       "quantifiers_uniformity": "PASS",

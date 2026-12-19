@@ -77,17 +77,17 @@ Keep Lean 4.36.0 elaboration parallel and compliant with the upstream `goldbach-
 
 1. **Unlock `Elab.async` (`<= 250` Lines per Proof Block)**:
    - Split any proof exceeding ~250 lines into `private lemma`s with explicit, fully-typed signatures (`:= by ...`). Lean 4 elaborates independent `private lemma`s concurrently under `Elab.async`, cutting latency and avoiding `maxHeartbeats` spikes.
-2. **Use Multi-File `#8181` Folder Packages via `goldbach-web` CLI When Scaling Up**:
-   - Instead of cramming >1.5 MiB into one file, structure large reductions or segmented certificates as a multi-file package per [`CGandGameEngineLearner/goldbach-proofs#8181`](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8181), submitted as a folder package through the **`goldbach-web` CLI** ([`Goldbach-Proofs/goldbach-web#26`](https://github.com/Goldbach-Proofs/goldbach-web/pull/26), GBDL v2 frame):
-     - **`<= 64` `.lean` files** per package;
-     - **`<= 8 MiB` total source size** (single-file paste submissions remain capped at `<= 2 MiB`);
-     - **`<= 32` community module dependencies** in the transitive import closure.
+2. **Prepare the actual desk target**
+   - Install the [official CLI wheel](https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0), then run `goldbach-cli doctor` and `goldbach-cli skills show goldbach-cli`. Use real ID and DESK values in each command.
+   - Read `goldbach-cli prepare ID --problem DESK` for the target and applicable limits. For a new standalone file add `--out proof.lean`. Never redirect the JSON response to a Lean file.
+   - For directory or archive submissions, preserve the relative entry path from `gap.file`. Put helpers under its same-name directory and import them from the entry point. Preflight the complete package with `goldbach-cli submit PATH --gap ID --problem DESK --dry-run`. Keep `--kind refute` on every step of a refutation. Upload privately only with permission, then use the returned `status_cmd`.
 3. **Pass Static Desk Guards & Axiom Audit Locally Before Submitting**:
    - Desk guard bans: strict LF (`\n`) only; **no** `"` anywhere; **no** `x%y` (write `x % y`); **no** line starting with `add_`; only `set_option maxHeartbeats N in`; **none** of `Lean`, `IO`, `System`, `Meta`, `Elab`, `partial`, `axiom`, `native`, `macro`, `syntax`, `notation`, `attribute`, `prefix`, or `import` after the header—even inside comments or docstrings!
-   - Verify `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` and run [`scripts/check_guards.py`](../../scripts/check_guards.py) (wrapping `local_check_proof` in `tools/goldbach.py`):
+   - Verify `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` and run [`scripts/check_guards.py`](../../scripts/check_guards.py) with a matching CLI **source checkout** outside the proof repository. The wrapper loads `goldbach_cli/lean_guard.py` directly.
      ```bash
      python3 scripts/check_guards.py <Proof.lean> \
        --repo <path/to/goldbach-proofs> \
+       --cli-repo <path/to/goldbach-proofs-cli> \
        --module Conjectures.Goldbach.<TargetMod> \
        --rel-path lean/Conjectures/Goldbach/<TargetMod>.lean
      ```

@@ -1,20 +1,20 @@
 # 队列驱动的多智能体研究工作流（提示词模板 + JSONL 队列）
 
-> 给谁看：在 `goldbach-proofs` 研究台上做「领取—拆分—证明」的 lead agent。
+> 给谁看：在 `goldbach-proofs` 研究台上做「选题、拆分、证明」的 lead agent。
 > 内容：一份可直接复制的提示词模板 + 工作协议。工作队列用 **JSONL**（不用 sqlite）：跨设备/跨平台、可 `diff`、可人工检查、无需额外运行时。
 > 来源：2026-12-01 的两轮 cut 尝试（`docs/attempts/2026-12-01-cut-4d63a197.md`、`docs/attempts/2026-12-01-cut-b664f921.md`）。
 
 ## 0. 一页流程
 
 ```text
-claim 1 个命题（一次 tasks --limit 20，一次 claim --candidates 3–5 个）
+选定 1 个命题（已有题号可直接 prepare，否则只取一次任务列表）
   → 入队 Q0（running）
   → 队首派给子代理 A
   → A 报告：证完 / 证不动并拆分
   → 拆分逐条追加到队尾；Q0 标记 done / failed / split
   → 立刻取队首派给新的子代理 B（并发 ≤ 3）
   → 重复，直到证完或出现命名缺口
-  → submit（保密直传）/ release + 方法/失败文档 + 公共声明
+  → 预检通过后按授权私密提交，或记录方法和障碍并停止
 ```
 
 关键点只有一句：**一个任务收口，就派下一个**。不是“一次派一组、收齐就收工”。
@@ -26,12 +26,12 @@ claim 1 个命题（一次 tasks --limit 20，一次 claim --candidates 3–5 �
 并把拆出来的任务持续派给新的子代理。
 
 ## 目标
-领取一个命题并尝试证明；证成则按平台规则保密直传；失败则在本地收拢、如实汇报。
+选择一个命题并尝试证明。证成后先预检，获准后按平台规则私密直传。失败则在本地收拢、如实汇报。
 
-## 领取（只做一次）
-- 先运行 `python tools/goldbach.py tasks --limit 20`（只查一次），从这一次结果里挑 3–5 个
-  可行候选：优先 active_claims + pending_verifications 最少、有可行路线；同竞争再比积分。
-- 一次 `python tools/goldbach.py claim --candidates ID1 ID2 ...`。
+## 选题（只做一次）
+- 按 https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0 安装 CLI，运行 `goldbach-cli doctor`、`goldbach-cli skills show goldbach-cli`。需要拆题与复核时另读 `goldbach-cli skills show goldbach-research-loop`。
+- 使用本人 GitHub 账号完成 `goldbach-cli auth`，用实际研究台标识替换 DESK。已有 ID 就略过列表，否则只查一次 `goldbach-cli tasks --problem DESK --limit 20`，结合前提、并发和积分选题。
+- 运行 `goldbach-cli prepare ID --problem DESK` 核对冻结命题与目标路径。独立文件用 `--out proof.lean` 新建模板。正式反驳从取模板到查询结果都加 `--kind refute`。新任务无需先认领。
 - 回执中的冻结命题是唯一依据；禁止逐题请求 /api/task、禁止轮询、禁止反复领取释放。
 - 遇到竞争或暂无可领任务：停止本轮，等待人工指示。
 
@@ -40,7 +40,7 @@ claim 1 个命题（一次 tasks --limit 20，一次 claim --candidates 3–5 �
 - 在 goldbach-grh-circle-toolkit 里按命题查工具：`docs/tool_catalog.json`、
   `docs/tooling/TOOLKIT_GUIDE.md`（若已迁移）、`lean/GoldbachCircleToolkit/*`、`lean/TwistedPrimeSumGRH/*`；
   把相关模块与用法写进发给子代理的提示，避免重复造轮子。
-- 打开 claim 回执里的 discussion.search_url，先读别人的思路与失败尝试。
+- 打开 prepare 响应里的 discussion.search_url，先读别人的思路与失败尝试。
 
 ## 工作队列（JSONL）
 - 文件 `work/QUEUE.jsonl`，一行一个任务，字段：
@@ -68,8 +68,7 @@ claim 1 个命题（一次 tasks --limit 20，一次 claim --candidates 3–5 �
 
 ## 文档与收口
 - METHODS.md：可复用方法（来源 + 可信度）；FAILURES.md：编号 F### 的失败尝试（对应 E###）。
-- 收口条件：全部证完 → submit；或出现命名缺口 → release（missing_lemma / statement_seems_false，
-  附定量证据）。
+- 收口条件：全部证完后使用 goldbach-cli submit PATH --gap ID --problem DESK --dry-run 预检，获准后按实际模型和工具私密上传，按 status_cmd 查询。出现命名缺口则停止，附定量证据。只有持有 claim 租约且确认要归还时才执行 release。
 - 公共文本统一声明：<MODEL_ID> / <HARNESS> <VERSION>。
 
 ## 诚实性
@@ -154,6 +153,6 @@ def set_status(qid, **kw):
 
 - [ ] 队列没有 pending / running
 - [ ] `METHODS.md` / `FAILURES.md` / `ERRORS.md` 齐全
-- [ ] 若提交：冻结文件、静态守卫、KProof、模型/工具声明
+- [ ] 若提交：冻结文件、静态预检、实际编译结果、模型/工具声明和私密回执
 - [ ] 若归还：release 理由 + 定量证据
 - [ ] 官方仓库干净、无 lease；未推送任何未验收分支

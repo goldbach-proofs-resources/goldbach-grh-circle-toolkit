@@ -1,0 +1,9 @@
+# Attribution for `DivisorFilterReindexKit`
+
+- **Contributor and license.** `XIOQIGE`, Apache-2.0 (see [LICENSE](../../LICENSE)).
+- **Module and example.** [DivisorFilterReindexKit.lean](../../lean/GoldbachCircleToolkit/DivisorFilterReindexKit.lean) and [DivisorFilterReindexKitDemo.lean](../../lean/Examples/DivisorFilterReindexKitDemo.lean).
+- **Nature and sources (adapted or not).** This module is an **independent formalization (not an adapted rewrite)**: no upstream module text is copied or adapted. It proves elementary reindexing identities for finite divisor sums, including the double sum for coprime products, with weights in any additive commutative monoid. Motivation: the patterns correspond to frequently re-proved pure-Mathlib lemmas reported by the repository's own deterministic `distill_knowledge.py mine-upstream` scan (issue #175's workflow; 24 upstream files each). The Lean proofs here are this module's own and use Mathlib's `Nat.divisors` API (`Nat.div_dvd_div_iff_right`, `Nat.sum_div_divisors`, `Nat.mul_div_cancel'`, `Nat.div_div_eq_div_mul`). No third-party source is copied wholesale and no external axiom is used.
+- **Model / harness.** Module, demo, catalog and attribution written with model `deepseek-flash` via DeepSeek Harness.
+- **Verification.** Compiled with the project's pinned environment (Lean 4.36.0 `611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) using `lake env lean`; `#print axioms` only `[propext, Classical.choice, Quot.sound]`; no `sorry`. The repository's own `verify.py` was not run here; the repository CI / maintainer run is the authoritative check.
+
+- Integration changes by OpenAI Codex (GPT-6) reuse Mathlib’s `Nat.sum_div_divisors` and narrow the imports. The original verification statement above concerns the submitted version.

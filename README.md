@@ -295,7 +295,7 @@ Agent 程序入口见[工具目录](docs/catalog.d/)与[调用和交接示例](d
 | [`scripts/build_grh_stub.py`](./scripts/build_grh_stub.py) | 脚本独立原创；内嵌 5 条类型签名镜像自上游 `lsernau/grh-lean` | 生成仅用于本地快速迭代的轻量 `Statements.olean` + `Main.olean`（将每次编译从分钟级降到 10~25 秒；**严禁提交桩文件**）。 |
 | [`scripts/compile_fast.py`](./scripts/compile_fast.py) | 独立原创 | 复用缓存 `LEAN_PATH` 与本地分层 `.olean` 的秒级增量类型检查器。 |
 | [`scripts/verify_full_mathlib.py`](./scripts/verify_full_mathlib.py) | 独立原创 | 提交前模拟 CI 全量 `import Mathlib`、校验严苛 LF 行尾、解析 `#print axioms` 并按白名单拦截非法公理。 |
-| [`scripts/check_guards.py`](./scripts/check_guards.py) | 薄封装脚本独立原创；内部调用上游 `goldbach.py` 与 `outside-guard.mjs` | 一键串行运行 `local_check_proof`、`outside-guard.mjs imports` 与 `outside-guard.mjs closure`（检查 `comm_deps ≤ 16`）。 |
+| [`scripts/check_guards.py`](./scripts/check_guards.py) | 薄封装脚本独立原创；内部调用独立 CLI 的 `goldbach_cli.lean_guard` 与 `outside-guard.mjs` | 一键串行运行 `local_check_proof`、`outside-guard.mjs imports` 与 `outside-guard.mjs closure`（检查 `comm_deps ≤ 16`）。 |
 | [`scripts/audit_statements.py`](./scripts/audit_statements.py) & [`docs/guides/JUNK_VALUES.md`](./docs/guides/JUNK_VALUES.md) & [`lean/GoldbachCircleToolkit/JunkValueKit.lean`](./lean/GoldbachCircleToolkit/JunkValueKit.lean) | 独立原创（`@JasperHuwww`；事件来源见 ATTRIBUTION） | 冻结陈述垃圾值审计：Mathlib 把发散 `∑'`、不可积 `∫`、`riemannZeta 1` 等赋为有限占位值，陈述可因此被“证明”或“证伪”而与数学无关（Li–Liu 谱范数前提反证 96a5ffa5c、Ratios 三题空真结案 #7125）。脚本按 J1–J13/V1–V2/P1 规则审计陈述与证明（V1/V2：量化变量取值范围为空导致的空真）。本仓自检用 `python scripts/audit_statements.py toolkit . --fail-on high`。`repo` 模式用于上游 goldbach-proofs，见[上游审计报告（2026-12-02）](./docs/audits/goldbach-proofs/2026-12-02-junk-value-audit.md)，Lean 速查模块逐条给出约定、击穿机制与守卫形式。 |
 | [`scripts/lemma_index.py`](./scripts/lemma_index.py) & [`docs/tooling/LEMMA_INDEX.md`](./docs/tooling/LEMMA_INDEX.md) | 独立原创（`@JasperHuwww`） | 可导入引理索引：为 goldbach-proofs 主线上 `Conjectures.*` 与 `Main`/`New.*` 的全部公开定理（32893cc96 时 6830 个模块、120525 条）建索引，按常量、文本或名称检索，标注种类（定理/证伪/拆题前提/空真）、RH/GRH 假设、有限区间、导入需回放的源码量与是否进入 GRH 通道、被引用数，并列出同一陈述的全部副本与最常被私有重证的引理。 |
 | [`scripts/assemble_module.py`](./scripts/assemble_module.py) | 独立原创 | 将本地分层开发的多个 `.lean` 模块剥离中间 `import` 合并为严格 LF 单文件，并可选核对目标命题 SHA-256。 |
@@ -323,7 +323,7 @@ python verify.py --project "$REPO/lean" --build-dir /data/verify-build
 
 ### 0b. 如何将纯 Mathlib 模块抄录进 `goldbach-proofs` 单文件交付（通过 `local_check_proof`）
 
-上游 `tools/goldbach.py::local_check_proof` 有三条硬性扫描规则：
+上游[独立 CLI v2.12.0](https://github.com/Goldbach-Proofs/goldbach-proofs-cli/releases/tag/v2.12.0) 的 `goldbach_cli.lean_guard.local_check_proof` 负责静态检查。仓库脚本需要源码检出，可用 `--cli-repo` 指定路径，详见[贡献指南](CONTRIBUTING.md)。准备交付时请核对以下规则。
 1. **首行即 `import`**：在首个非 `import` 行即停止扫描导入，因此不能保留原模块顶部的 `/- Copyright ... -/` 文件头注释块；
 2. **代码与注释共用整词黑名单**：正文及注释中均禁止出现 `import`、`Lean`、`extern`、`System`、`IO`、`Meta`、`Elab`、`attribute` 等整词，且除 `@[simp]` 外禁止 `@[...]`；
 3. **归属信息写进提交说明**：不要在交付 `.lean` 文件的注释里写版权或作者归属，改在 `submit` 提交说明中注明来源模块与作者。

@@ -2,7 +2,7 @@
 
 > **Agent 入口**：先读 [`guides/AGENT_START_HERE.md`](./guides/AGENT_START_HERE.md)（一页：知识在哪、用哪个命令查、可信度如何、提交前跑什么）。
 
-本仓文档按**用途**分目录，`docs/` 顶层只留本索引：
+本仓文档按**用途**分目录。顶层保留本索引、[GRH 接口指南](./TWISTED_PRIME_SUMS.md) 和工具直接读取的 JSON 文件。新稿按下表归档。
 
 | 目录 | 放什么 |
 | :--- | :--- |
@@ -13,9 +13,23 @@
 | [`audits/`](./audits/README.md) | 对本仓与其他仓库成果的审计归档 |
 | [`attempts/`](./attempts/README.md) | 平台任务尝试记录 |
 | [`archive/`](./archive/) | 只作历史参考的旧交接文档 |
-| `catalog.d/`、`attribution.d/` | 工具目录与归属分片 |
+| [catalog.d/](./catalog.d/) 与 [attribution.d/](./attribution.d/) | 模块与工具的元数据、来源和许可 |
+| [community-tools/](./community-tools/) | 社区工具说明 |
+| [discussions/](./discussions/) | 公开讨论草稿 |
+| [route_barriers.d/](./route_barriers.d/README.md) | 外部失败路线台账 |
 
-两者不混放：工具文档只讲「怎么查、怎么跑、怎么验」，研究文档才写数学路线、结论与交接。
+### 并行贡献时如何选文件
+
+| 变更 | 写入位置与查重方式 |
+| :--- | :--- |
+| 新增或扩展 Lean 模块 | 先用 `python scripts/tool_catalog.py --id <Id>` 查现有条目。按同一模块名配对源码、[示例](../lean/Examples/)、目录和归属，扩展时更新现有分片。 |
+| 添加命令行工具 | 脚本放在 [scripts/](../scripts/)，测试放在 [tests/](../tests/)，另建同名目录和归属分片。 |
+| 记录失败尝试 | 正文与 [index.d/](./attempts/index.d/README.md) 卡片同名。配套数据和脚本放在正文旁的同名子目录。 |
+| 整理论文 | 先在 [index.d/](./literature/index.d/) 按 DOI 或 arXiv 编号查重。不同版本共用规范 ID，在 [digests/](./literature/digests/) 标清差异。运行 `python scripts/check_literature.py` 复核。 |
+
+同步旧分支遇到总表冲突时，按[分片规则](./tooling/DROPIN_SHARDING.md)迁移增量，保留主线总表。
+
+工具文档讲查询、运行与验证。研究文档记录数学路线、结论与交接。
 
 - 仓库总览与模块清单：见根目录 [`README.md`](../README.md)。
 - 第三方归属与许可证：见 [`ATTRIBUTION.md`](../ATTRIBUTION.md)。
@@ -41,6 +55,7 @@
 | [`GRH_EXPLICIT_BOUNDS.md`](./research/GRH_EXPLICIT_BOUNDS.md) | RH/GRH 显式界入口（`New.Main`）、组装链、常数窗口与 Stage-2 内核预算。 |
 | [`LINNIK_GRH_ROADMAP.md`](./research/LINNIK_GRH_ROADMAP.md) | Linnik / GRH 选题路线、高分目标冲刺榜与硬障碍排雷。 |
 | [`MASTER_TECHNIQUES_HANDBOOK.md`](./guides/MASTER_TECHNIQUES_HANDBOOK.md) | 主干高分证明的 Lean 4 技法精读（第 1–4 期）与 `comm_deps ≤ 16` 速查表。 |
+| [`ScaleTransfer.md`](./research/ScaleTransfer.md) | 从估计选择工具，区分已形式化的尺度递推和仍需外部输入的纸笔归约。 |
 | [`MERTENS_PEER_LEARNING.md`](./research/MERTENS_PEER_LEARNING.md) | Mertens 相关同行方案、Abel 求和与显式常数笔记。 |
 | [`MIDSEG_EXTENSION_NOTES.md`](./research/MIDSEG_EXTENSION_NOTES.md) | Chebyshev 函数中段延拓的计算与形式化笔记。 |
 | [`SESSION_HANDOFF_2026-12-01.md`](./archive/SESSION_HANDOFF_2026-12-01.md) | 会话交接：参数、数值证书与可复现顺序。 |
@@ -69,6 +84,7 @@
    ```bash
    python .github/scripts/main_guard.py
    python scripts/check_tool_catalog.py
+   python scripts/check_links.py
    python -m unittest discover -s tests
    ```
 3. 旧路径不留残链（含 `README.md`、`ATTRIBUTION.md`、`research_handoff/`、`skills/`、`scripts/` 中的引用）。

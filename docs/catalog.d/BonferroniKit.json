@@ -1,0 +1,20 @@
+{
+  "id": "BonferroniKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Bonferroni 奇偶截断夹逼与降阶乘展开",
+  "path": "lean/GoldbachCircleToolkit/BonferroniKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Bonferroni.bonferroni_odd_le_indicator",
+    "GoldbachCircleToolkit.Bonferroni.indicator_le_bonferroni_even",
+    "GoldbachCircleToolkit.Bonferroni.bonferroni_eq_sum_descFactorial"
+  ],
+  "references": [
+    "docs/attribution.d/BonferroniKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.BonferroniKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.BrunPureSieveKit"
+  ]
+}

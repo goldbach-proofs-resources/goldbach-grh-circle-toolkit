@@ -44,12 +44,14 @@ class CompileFastTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def fake_run(self, cmd, cwd=None, env=None, capture_output=True, text=True):
+    def fake_run(self, cmd, cwd=None, env=None, capture_output=True, text=True, encoding=None, errors=None):
         self.runs.append((list(cmd), dict(env or {}), Path(cwd)))
         return subprocess.CompletedProcess(args=cmd, returncode=0, stdout="", stderr="")
 
     def patch_lean(self, code: int = 0):
-        def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True):
+        def fake_run(cmd, cwd=None, env=None, capture_output=True, text=True, encoding=None, errors=None):
+            self.assertEqual(encoding, "utf-8")
+            self.assertEqual(errors, "replace")
             self.runs.append((list(cmd), dict(env or {}), Path(cwd)))
             return subprocess.CompletedProcess(args=cmd, returncode=code, stdout="", stderr="")
 
@@ -78,15 +80,16 @@ class CompileFastTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Typechecking Proof.lean", out)
         cmd, env, cwd = self.runs[0]
+        resolved_root = str(self.file.parent.resolve())
         self.assertEqual(cmd[0], "/fake/lean")
-        self.assertEqual(cmd[1:3], ["-R", str(self.file.parent)])
+        self.assertEqual(cmd[1:3], ["-R", resolved_root])
         self.assertIn("-o", cmd)
         self.assertEqual(cmd[-2:], ["--extra", str(self.file.resolve())])
-        self.assertEqual(cwd, self.repo / "lean")
+        self.assertEqual(cwd, self.repo.resolve() / "lean")
         parts = env["LEAN_PATH"].split(os.pathsep)
         self.assertEqual(parts[:4], [
             str(self.stub.resolve()), str(self.lib1.resolve()),
-            str(self.lib2.resolve()), str(self.file.parent),
+            str(self.lib2.resolve()), resolved_root,
         ])
         self.assertEqual(parts[-1], "/base/lean/path")
 
@@ -101,7 +104,7 @@ class CompileFastTest(unittest.TestCase):
                 p.stop()
         self.assertEqual(code, 0)
         cmd, _, _ = self.runs[0]
-        self.assertEqual(cmd[1:3], ["-R", str(self.file.parent)])
+        self.assertEqual(cmd[1:3], ["-R", str(self.file.parent.resolve())])
         self.assertNotIn("-o", cmd)
 
     def test_extra_arguments_after_double_dash(self):

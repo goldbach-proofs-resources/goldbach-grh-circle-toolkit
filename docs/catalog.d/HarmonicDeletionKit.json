@@ -1,0 +1,19 @@
+{
+  "id": "HarmonicDeletionKit",
+  "kind": "lean",
+  "stage": "iterate",
+  "summary": "Bound the simultaneous fractional losses of monotone counts under deletion by a drop of harmonic potential. Select a stable subset for an arbitrary objective or a weighted incidence family with overlapping sets.",
+  "path": "lean/GoldbachCircleToolkit/HarmonicDeletionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HarmonicDeletion.fraction_le_harmonic_sub",
+    "GoldbachCircleToolkit.HarmonicDeletion.sum_fraction_le_sub",
+    "GoldbachCircleToolkit.HarmonicDeletion.exists_stable_subset",
+    "GoldbachCircleToolkit.HarmonicDeletion.exists_incidence_subset"
+  ],
+  "import": "GoldbachCircleToolkit.HarmonicDeletionKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/HarmonicDeletionKitDemo.lean",
+    "docs/attribution.d/HarmonicDeletionKit.md"
+  ]
+}

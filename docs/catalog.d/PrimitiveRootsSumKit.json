@@ -1,0 +1,18 @@
+{
+  "id": "PrimitiveRootsSumKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Sum of the primitive n-th roots of unity: in any integral domain containing a primitive n-th root, the sum over primitiveRoots n R is the Möbius value μ n; consequently the complex sum is μ n.",
+  "path": "lean/GoldbachCircleToolkit/PrimitiveRootsSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimitiveRootsSum.sum_primitiveRoots_eq_moebius_of_isPrimitiveRoot",
+    "GoldbachCircleToolkit.PrimitiveRootsSum.sum_primitiveRoots_eq_moebius"
+  ],
+  "references": [
+    "docs/attribution.d/PrimitiveRootsSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PrimitiveRootsSumKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

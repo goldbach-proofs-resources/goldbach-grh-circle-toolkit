@@ -1,0 +1,299 @@
+{
+  "audit_date": "2026-12-13",
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "window": {
+    "from": "2026-12-12T00:00:00+08:00",
+    "through": "2026-12-13T23:59:59+08:00"
+  },
+  "source_repository": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+  "source_freeze": {
+    "merge_pr": 10613,
+    "sha": "5879caf506b1a95698e529f04325f698f4855b5e",
+    "merged_utc": "2026-12-13T11:32:52Z",
+    "merged_shanghai": "2026-12-13T19:32:52+08:00"
+  },
+  "target_base_reviewed": {
+    "repository": "https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit",
+    "sha": "6880e157e4319ad43006b284df5e5de5ab3953bc",
+    "checked_at": "2026-12-13"
+  },
+  "results": [
+    {
+      "name": "Corradi-Katai reflected Liouville and Mobius all-target cancellation",
+      "pr": 10165,
+      "merged_shanghai": "2026-12-12T17:46:23+08:00",
+      "merge_sha": "9af2d82df8736c2a009d56aad4636bc5394c63b8",
+      "head_sha": "894392da1b7580ee65ab4bfcff093ea12325927b",
+      "files": [
+        "lean/Conjectures/Goldbach/PortCorradiReflectedLiouvilleAllTargets.lean",
+        "lean/Conjectures/Goldbach/PortCorradiReflectedMoebiusAllTargets.lean"
+      ],
+      "statement": "For every delta>0, eventually every natural N satisfies |sum_{n<N} f(n)f(N-n)| <= delta*N, once for Liouville lambda and separately for Mobius mu.",
+      "proof_path": "The endpoints have no explicit GRH argument. The Liouville and Mobius routes construct hGRH from New.zeros_on_line New.grh and pass it to imported cancellation estimates. New.grh is a no-premise theorem in the migrated New.Reduction.OneSidedBound source; New.Main is rooted at lean/Migrated/lsernau/grh-lean/grh_show_term/src by lean/lakefile.toml.",
+      "classification": "Source-level claimed unconditional theorem through an imported GRH proof term; this is not an endpoint conditional on a GRH parameter, and this audit did not independently build or audit the transitive axiom closure. It is not fixed-shift Chowla.",
+      "derived_consequence": "With C(N)=sum lambda(n)lambda(N-n) and L(N)=sum lambda(n), sign-pair counts satisfy Q_ab(N)=((N-1)+(a+b)L(N)+abC(N))/4. Thus C=o(N) gives equal/opposite reflected-pair totals N/2+o(N); adding the PNT one-point estimate L=o(N) gives each of four lambda sign pairs N/4+o(N). Mobius zeros prevent this four-class inference from its correlation endpoint alone. Informal derivation, no new Lean declaration.",
+      "paper": "https://hexagonmath.org/pdf/2612.01196v1"
+    },
+    {
+      "name": "Generalized Riemann Hypothesis",
+      "pr": 10341,
+      "merged_shanghai": "2026-12-13T02:24:24+08:00",
+      "merge_sha": "8caf42fefcd5ee76804e52bfe02808399871e12e",
+      "head_sha": "b62bc551a6091ff41ead8a4d54ca038fb37b8cf4",
+      "endpoint": "OaiDec12B04GeneralizedRiemannHypothesis.lean",
+      "statement": "For every modulus q>0, primitive complex Dirichlet character chi, and zero s of its L-function excluded from the declared trivial-zero set, Re(s)=1/2. The proof first excludes the nonpositive and at-least-one real parts using Mathlib classifications.",
+      "proof_path": "The endpoint imports Main and invokes LFunction_eq_zero_re. Main imports New.Main, whose deep proof dependency is New.grh; this is not a direct endpoint import of New.Main. The endpoint explicitly requires chi.IsPrimitive and excludes trivial zeros.",
+      "classification": "Claimed GRH proof port through imported New.grh; no independent Goldbach port replay in this audit."
+    },
+    {
+      "name": "Extended Riemann Hypothesis for Dedekind zeta functions",
+      "pr": 10373,
+      "merged_shanghai": "2026-12-13T04:10:54+08:00",
+      "merge_sha": "50104bd966632a726014e0ed723a27532ed880d2",
+      "head_sha": "4ef7173a415f38ba698ee6d9a3a4b386cf61bd66",
+      "endpoint": "OaiDec12B05ExtendedRiemannHypothesis.lean",
+      "statement": "For the declared number-field Dedekind zeta continuation, critical-strip zeros lie on the critical line.",
+      "proof_path": "critical_line_of_comparison applied to imported Primes.primeTarget, hasDigitPrimes, arithmeticBound and gainLowerBound.",
+      "classification": "Claimed ERH proof port; imported lemmas are proof dependencies, not explicit endpoint hypotheses."
+    },
+    {
+      "name": "Pi and odd zeta values algebraic independence",
+      "pr": 10385,
+      "merged_shanghai": "2026-12-13T04:48:39+08:00",
+      "merge_sha": "530fef71cfe1b91d77f6d99434b1aaf23bdf2d12",
+      "source_file": "lean/Conjectures/Goldbach/OaiDec12B11HoffmanAlgebraicindependentPiOddzeta.lean",
+      "statement": "The family pi,zeta(3),zeta(5),... is algebraically independent over Qbar.",
+      "upstream": {
+        "repository": "https://github.com/openai/math",
+        "sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "proof_term": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent.assembled"
+      },
+      "classification": "Adapted formal claim on a period/MZV route; no basis in this audit to call it a consequence of Schanuel. No independently checked Goldbach port replay or exact-theorem external check was established here.",
+      "head_sha": "cf0d158f69d2fc7013d453148fdbeb51017dd79f",
+      "paper_dependency": {
+        "paper": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex",
+        "bridge": "Injectivity of the motivic-to-numerical MZV period map, a special direction of the Grothendieck period conjecture for mixed Tate motives",
+        "input": "Monodromy and algebraic relations among periods, Theorem 7.3; this transitive paper argument was not independently audited in this stage."
+      }
+    },
+    {
+      "name": "Four Exponentials Conjecture",
+      "pr": 10389,
+      "merged_shanghai": "2026-12-13T04:59:10+08:00",
+      "merge_sha": "6fee99f26c38a418d0eafbf0a7cb5c45dff3599a",
+      "endpoint": "OaiDec12B09FourExponentialsConjecture.lean",
+      "statement": "For two pairs each Q-linearly independent, at least one of the four exp(x_i*y_j) is transcendental.",
+      "proof_dependency": "B12: every Q-linearly independent family of complex logarithms of algebraic numbers is algebraically independent over Qbar. This is stronger than the four-exponentials conclusion. Schanuel also implies the four-exponentials conjecture, but this port's proof term uses B12.",
+      "classification": "Adapted formal claim and consequence of a stronger upstream theorem; no independent Goldbach Lean replay.",
+      "head_sha": "25e93e1ced4e64609368549090eb6d17ae1afe05",
+      "mathematical_relation": "Schanuel implies B12: algebraic exponentials add no transcendence degree, so Q-independent logarithms must be algebraically independent. B12 in turn implies Four Exponentials. This is not a claim of the actual Lean derivation direction used to construct the B12 proof."
+    },
+    {
+      "name": "Schanuel conjecture",
+      "pr": 10426,
+      "merged_shanghai": "2026-12-13T06:27:22+08:00",
+      "merge_sha": "9d50b6fb96c440a7fd30b88036f2f58fea1101aa",
+      "head_sha": "e0d6c69c32ffa0dfad6e22f09b3d71cd4778bd50",
+      "endpoint": "OaiDec12B19Schanuel.lean",
+      "statement": "For finite Q-linearly independent z_i in C, n <= trdeg_Q Q(z_1,...,z_n,exp(z_1),...,exp(z_n)).",
+      "proof_term": "OAI.NumberTheory.Transcendence.Schanuel.Conjecture.holds",
+      "upstream": {
+        "repository": "https://github.com/openai/math",
+        "sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "paper": "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026"
+      },
+      "classification": "The port claims Schanuel itself, not only its equivalence with the B18 discrepancy statement. Upstream MIT checks the cited source family; this audit did not replay the Goldbach Lean 4.36 port.",
+      "assembly_detail": "Part119Proof constructs Conjecture.holds via Conjecture.of_noCounterexample with Exponential.LogAI.assembled and NoCounterexample.holds. This shows shared machinery, not B12 alone implying Schanuel."
+    },
+    {
+      "name": "Erdos-Ulam problem 212 refutation",
+      "pr": 10480,
+      "merged_shanghai": "2026-12-13T10:05:09+08:00",
+      "merge_sha": "6c70c617dc621abaf939342d38371d37f251e68a",
+      "head_sha": "75bad153046e53ba650ddf3c2c0eb1b9595ca2f0",
+      "endpoint": "lean/Conjectures/Cuts/Refute1faaf91a10bd9fd45b60a2e3.lean",
+      "statement": "There is no dense subset of the plane for which every pairwise distance is rational.",
+      "proof_path": "The endpoint imports AlpogeResearchOcticThreeSum and ABC/Witt/high-height machinery. uniformFormsBound at AlpogeResearchHeightExceptionCount/Part181Bounds.lean:31-33 is assembled from three named Lean theorem declarations; its universally quantified interface is in Part008UniformBound.lean:128-145. The final endpoint supplies no explicit ABC or uniform Bombieri-Lang premise.",
+      "classification": "A downstream formal claim within the source module/dependency genealogy of ABC/Witt/height machinery, not an independent ABC proof. This audit does not establish that classical B01 ABC alone implies the Erdős-Ulam endpoint. Do not describe classical ABC as an explicit theorem parameter here.",
+      "static_audit": {
+        "project_lean_modules": 202,
+        "source_lines": 138857,
+        "explicit_placeholders_found": false,
+        "inspected_boundary_files": 7,
+        "lean_build": false,
+        "print_axioms": false,
+        "mathlib_closure_audit": false
+      },
+      "paper_contrast": "Hexagon 2612.00825v3 describes a separate route with a uniform Bombieri-Lang type input; that premise is not to be imported into this repository endpoint."
+    },
+    {
+      "name": "Erdos sunflower conjecture exponential bound",
+      "pr": 10520,
+      "merged_shanghai": "2026-12-13T13:34:41+08:00",
+      "merge_sha": "d12c93c437b2ed7ad3359c96b7c1452314d74837",
+      "head_sha": "e2f71b8523f38abc8e7a5f2afdb4baeac045187d",
+      "statement": "For each fixed r>=3 there exists C_r such that any k-uniform set family of size > C_r^k contains an r-sunflower.",
+      "source_dependency": "OpenAI/math OAI.Combinatorics.Sunflower.erdosRadoSunflower at 0a7d702ba75db81ba09de7600adeefcd637588c1, adapted through the local P20 threshold conversion.",
+      "paper_date": "2026-11-24",
+      "classification": "The conjectured exponential form is ported; not an independently originating proof in the Goldbach repository. No independent replay of this port found."
+    },
+    {
+      "name": "ABC-derived consequences",
+      "prs": [
+        10360,
+        10380
+      ],
+      "items": [
+        {
+          "pr": 10360,
+          "result": "finite exceptional positive coprime a+b=c triples for each epsilon>0, with rad(abc)^(1+epsilon)<c",
+          "dependency": "B01 ABC theorem is an explicit proof argument"
+        },
+        {
+          "pr": 10360,
+          "result": "Darmon-Granville finiteness for fixed nonzero A,B,C and p,q,r>=2 with reciprocal sum <1",
+          "dependency": "proof explicitly invokes B01"
+        },
+        {
+          "pr": 10380,
+          "result": "logarithmic radical bound and Frey height bound with coefficient 15/8",
+          "dependency": "specialize B01 at epsilon=1 and epsilon=7/8"
+        }
+      ],
+      "user_scope": "Per user instruction, do not count ABC itself as a new result; retain its downstream consequences.",
+      "scope_note": "Erdos-Ulam #212 is separately listed as an ABC/Witt/height genealogy claim, not an established consequence of classical ABC alone. Alternate ABC entry points are separately excluded from new results."
+    },
+    {
+      "name": "Effective ABC conditional reduction",
+      "pr": 10610,
+      "merged_shanghai": "2026-12-13T19:22:19+08:00",
+      "endpoint": "Conjectures.EmberEdisonNumberTheory.OaiEffectiveAbcLogRadicalReduction",
+      "type": "Effective.Line.Nonvanishing -> Effective.Criterion -> Effective.LogRadicalBound",
+      "classification": "Conditional reduction; not an unconditional effective ABC theorem.",
+      "merge_sha": "3b69674157793a5daa7036b0f34936c9b961a5d7",
+      "head_sha": "80559d5e0aefc3b91acb391437209c14909ab4ff"
+    },
+    {
+      "name": "Alternate ABC entry points (excluded from new results)",
+      "prs": [
+        10359,
+        10560
+      ],
+      "merged_shanghai_10560": "2026-12-13T17:25:14+08:00",
+      "classification": "Same classical ABC parent result, not a derived result or a separate breakthrough. See pr_metadata for fixed merge and head SHAs."
+    }
+  ],
+  "upstream_validation": {
+    "openai_math_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "mit_pages": {
+      "abc": "https://math.mit.edu/~drew/abc/",
+      "schanuel": "https://math.mit.edu/~drew/schanuel/",
+      "erh": "https://math.mit.edu/~drew/erh/"
+    },
+    "scope_caveat": "The MIT pages independently audit the specified OpenAI/math source revision and challenge statements. They do not replay the Goldbach repository's adapted Lean 4.36 closure and do not by themselves establish scholarly acceptance of the associated papers.",
+    "grh_lineage": {
+      "goldbach_toolchain": "Lean 4.36.0",
+      "mit_readable_upstream": "https://math.mit.edu/~drew/shortgrh/",
+      "readable_revision": "lsernau/grh-lean 72fead10, Lean 4.35",
+      "waterloo_original": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+      "waterloo_compact": "https://mrubinst.github.io/grh-lean-compact-check/",
+      "caveat": "Different upstream inputs; none is a replay of the frozen Goldbach readable 4.36 port."
+    }
+  },
+  "unreviewed_boundary": "No independent Goldbach Lean build, #print axioms closure, or full mathematical review was performed for these endpoint ports. The 202-file static scan applies only to the #212 Part181 boundary and excludes Mathlib.",
+  "user_scope": {
+    "corrected_term": "GRN means GRH, confirmed by the user",
+    "not_counted_as_new": [
+      "GRH",
+      "Corradi-Katai",
+      "ABC"
+    ],
+    "derived_results": "May be recorded; no independent confirmation of the parent conjectures is implied by this counting convention."
+  },
+  "pr_metadata": [
+    {
+      "number": 10165,
+      "merge_sha": "9af2d82df8736c2a009d56aad4636bc5394c63b8",
+      "head_sha": "894392da1b7580ee65ab4bfcff093ea12325927b",
+      "merged_utc": "2026-12-12T09:46:23Z"
+    },
+    {
+      "number": 10341,
+      "merge_sha": "8caf42fefcd5ee76804e52bfe02808399871e12e",
+      "head_sha": "b62bc551a6091ff41ead8a4d54ca038fb37b8cf4",
+      "merged_utc": "2026-12-12T18:24:24Z"
+    },
+    {
+      "number": 10359,
+      "merge_sha": "04eb2e430e9243799e17bbb226ff2a3c3a6a045c",
+      "head_sha": "c469840e89ce740127b60b95baaa5e2647665487",
+      "merged_utc": "2026-12-12T19:33:04Z"
+    },
+    {
+      "number": 10360,
+      "merge_sha": "c3693757447a36b0d96fddf9ff11a15acd46404c",
+      "head_sha": "ae0d55d7b577e094625b202cd6de15cf8e1f7bc5",
+      "merged_utc": "2026-12-12T19:35:49Z"
+    },
+    {
+      "number": 10373,
+      "merge_sha": "50104bd966632a726014e0ed723a27532ed880d2",
+      "head_sha": "4ef7173a415f38ba698ee6d9a3a4b386cf61bd66",
+      "merged_utc": "2026-12-12T20:10:54Z"
+    },
+    {
+      "number": 10380,
+      "merge_sha": "8bd98f98498d14e1962fd5c184d136c41cfbc725",
+      "head_sha": "a9f70ba93f10dd5af2b4aed9425a8b48b6fc1b3b",
+      "merged_utc": "2026-12-12T20:32:23Z"
+    },
+    {
+      "number": 10385,
+      "merge_sha": "530fef71cfe1b91d77f6d99434b1aaf23bdf2d12",
+      "head_sha": "cf0d158f69d2fc7013d453148fdbeb51017dd79f",
+      "merged_utc": "2026-12-12T20:48:39Z"
+    },
+    {
+      "number": 10389,
+      "merge_sha": "6fee99f26c38a418d0eafbf0a7cb5c45dff3599a",
+      "head_sha": "25e93e1ced4e64609368549090eb6d17ae1afe05",
+      "merged_utc": "2026-12-12T20:59:10Z"
+    },
+    {
+      "number": 10426,
+      "merge_sha": "9d50b6fb96c440a7fd30b88036f2f58fea1101aa",
+      "head_sha": "e0d6c69c32ffa0dfad6e22f09b3d71cd4778bd50",
+      "merged_utc": "2026-12-12T22:27:22Z"
+    },
+    {
+      "number": 10480,
+      "merge_sha": "6c70c617dc621abaf939342d38371d37f251e68a",
+      "head_sha": "75bad153046e53ba650ddf3c2c0eb1b9595ca2f0",
+      "merged_utc": "2026-12-13T02:05:09Z"
+    },
+    {
+      "number": 10520,
+      "merge_sha": "d12c93c437b2ed7ad3359c96b7c1452314d74837",
+      "head_sha": "e2f71b8523f38abc8e7a5f2afdb4baeac045187d",
+      "merged_utc": "2026-12-13T05:34:41Z"
+    },
+    {
+      "number": 10560,
+      "merge_sha": "16750e9d49cb6fdef5ab10bc3cab206eaa54e493",
+      "head_sha": "34c0867dbb257f1f605cd9e5c146b0a1ef8cab9e",
+      "merged_utc": "2026-12-13T09:25:14Z"
+    },
+    {
+      "number": 10610,
+      "merge_sha": "3b69674157793a5daa7036b0f34936c9b961a5d7",
+      "head_sha": "80559d5e0aefc3b91acb391437209c14909ab4ff",
+      "merged_utc": "2026-12-13T11:22:19Z"
+    },
+    {
+      "number": 10613,
+      "merge_sha": "5879caf506b1a95698e529f04325f698f4855b5e",
+      "head_sha": "463b828a12eec9a969ac6ea80fbb0d7e6f6ed9b1",
+      "merged_utc": "2026-12-13T11:32:52Z"
+    }
+  ]
+}

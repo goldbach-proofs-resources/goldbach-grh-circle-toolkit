@@ -1,0 +1,11 @@
+{
+  "id": "ExplicitChebyshevMertensKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Chebyshev ψ/θ、Abel 求和、Mertens 极限、阶跃端点",
+  "path": "lean/GoldbachCircleToolkit/ExplicitChebyshevMertensKit.lean",
+  "import": "GoldbachCircleToolkit.ExplicitChebyshevMertensKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

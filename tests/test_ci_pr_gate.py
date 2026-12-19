@@ -795,6 +795,58 @@ class CiPrGateTest(unittest.TestCase):
             self.assertEqual(g3["status"], "FAIL")
             self.assertTrue(any("[HOTSPOT_MONOLITH]" in p for p in g3["problems"]))
 
+    def test_gate3_new_tier1_module_advisories_do_not_change_the_result(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td) / "base"
+            pr = Path(td) / "pr"
+            _make_minimal_repo(base)
+            shutil.copytree(base, pr)
+            kit_dir = "lean/GoldbachCircleToolkit"
+            sources = {
+                f"{kit_dir}/LargeKit.lean": "import Mathlib -- actual import\n" + "\n" * 1199 + "-- last line",
+                f"{kit_dir}/TargetedKit.lean": (
+                    "/- nested /- comment -/\nimport Mathlib\n-/\n"
+                    "import Mathlib.Data.Nat.Basic\n"
+                    'def exampleText := "import Mathlib"\n' + "\n" * 1195
+                ),
+                f"{kit_dir}/BaseSampleKit.lean": "import Mathlib\n" + "\n" * 1200,
+                "lean/Examples/LargeDemo.lean": "import Mathlib\n" + "\n" * 1200,
+            }
+            for rel, source in sources.items():
+                (pr / rel).write_text(source, encoding="utf-8", newline="\n")
+            for name, imp in (("LargeKit", "Mathlib"), ("TargetedKit", "Mathlib.Data.Nat.Basic")):
+                entry = {
+                    "id": name,
+                    "kind": "lean",
+                    "stage": "prove",
+                    "summary": "Synthetic module for advisory tests",
+                    "path": f"{kit_dir}/{name}.lean",
+                    "import": f"GoldbachCircleToolkit.{name}",
+                    "imports": [imp],
+                }
+                (pr / "docs" / "catalog.d" / f"{name}.json").write_text(
+                    json.dumps(entry) + "\n", encoding="utf-8", newline="\n"
+                )
+            changes = G.diff_trees(base, pr)
+
+            for expected_status in ("PASS", "FAIL"):
+                with self.subTest(status=expected_status):
+                    if expected_status == "FAIL":
+                        (pr / "README.md").write_text(
+                            "[broken](missing.md)\n", encoding="utf-8", newline="\n"
+                        )
+                    baseline = G.run_gate3_governance_and_tests(base, pr, skip_tests=True)
+                    result = G.run_gate3_governance_and_tests(base, pr, skip_tests=True, changes=changes)
+                    self.assertEqual(baseline["status"], expected_status, baseline["problems"])
+                    self.assertEqual(result["status"], baseline["status"])
+                    self.assertEqual(result["problems"], baseline["problems"])
+                    self.assertEqual(len(result["warnings"]), 2)
+                    self.assertIn(f"[TIER1_FULL_MATHLIB] {kit_dir}/LargeKit.lean", result["warnings"][0])
+                    self.assertIn(
+                        f"[TIER1_LARGE_MODULE] {kit_dir}/LargeKit.lean: 1201 lines",
+                        result["warnings"][1],
+                    )
+
     def test_gate4_blocks_cross_module_duplicate_public_symbol_and_allows_subnamespace(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             base = Path(td) / "base"
@@ -1172,6 +1224,268 @@ class RelatedResultsGateTest(unittest.TestCase):
             self.assertIn("### Related results already on main (advisory, never blocks)", md)
             self.assertIn("GoldbachCircleToolkit.integral_phase_int", md)
             self.assertNotIn("RELATED", " ".join(rep["problems"]))
+
+
+_KERNEL_KIT = (
+    "import Mathlib\n\n"
+    "namespace GoldbachCircleToolkit.Kernel\n\n"
+    "theorem quadratic_le_of_symmetric_row_cap {I : Type*} (indices : Finset I) (G : I → I → ℝ)\n"
+    "    (a : I → ℝ) {M : ℝ} (hnonneg : ∀ i ∈ indices, ∀ j ∈ indices, 0 ≤ G i j)\n"
+    "    (hsymm : ∀ i ∈ indices, ∀ j ∈ indices, G i j = G j i)\n"
+    "    (hrow : ∀ i ∈ indices, (∑ j ∈ indices, G i j) ≤ M) :\n"
+    "    (∑ i ∈ indices, ∑ j ∈ indices, a i * a j * G i j) ≤ M * ∑ i ∈ indices, a i ^ 2 := by\n"
+    "  nlinarith\n\n"
+    "theorem card_divisors_pos (m : ℕ) (hm : 0 < m) : 0 < m.divisors.card := by\n"
+    "  simp\n\n"
+    "end GoldbachCircleToolkit.Kernel\n"
+)
+
+# The same bound as `Kernel.quadratic_le_of_symmetric_row_cap`, renamed and with the
+# arguments reordered (merged as #241 against main's TwistedFiberShiftsKit; JEV 1.00).
+_RESTATED = (
+    "theorem sum_symmetric_weight_le_of_rows {ι : Type*} (s : Finset ι) (x : ι → ℝ)\n"
+    "    (w : ι → ι → ℝ) {R : ℝ} (hw : ∀ i ∈ s, ∀ j ∈ s, 0 ≤ w i j)\n"
+    "    (hsym : ∀ i ∈ s, ∀ j ∈ s, w i j = w j i) (hrow : ∀ i ∈ s, ∑ j ∈ s, w i j ≤ R) :\n"
+    "    (∑ i ∈ s, ∑ j ∈ s, x i * x j * w i j) ≤ R * ∑ i ∈ s, x i ^ 2 := by\n"
+    "  nlinarith\n\n"
+)
+
+_FRESH = (
+    "theorem sum_fibre_card {ι : Type*} (s : Finset ι) (f : ι → ℕ) (t : Finset ℕ)\n"
+    "    (h : ∀ i ∈ s, f i ∈ t) : ∑ y ∈ t, (s.filter (fun i => f i = y)).card = s.card := by\n"
+    "  simp\n\n"
+)
+
+
+class NearDuplicateBlockTest(unittest.TestCase):
+    """G4 blocks one new public theorem at JEV score NEAR_DUP_BLOCK or above, whatever
+    the rest of its module, unless its docstring names the existing theorem."""
+
+    def _gate4(self, td: str, pr_kit: str, *, modify_base: str | None = None, **kwargs: float) -> dict:
+        base = Path(td) / "base"
+        pr = Path(td) / "pr"
+        _make_minimal_repo(base)
+        (base / "lean" / "GoldbachCircleToolkit" / "KernelKit.lean").write_text(
+            _KERNEL_KIT, encoding="utf-8", newline="\n")
+        if modify_base is not None:
+            (base / "lean" / "GoldbachCircleToolkit" / "FibreKit.lean").write_text(
+                modify_base, encoding="utf-8", newline="\n")
+        shutil.copytree(base, pr)
+        (pr / "lean" / "GoldbachCircleToolkit" / "FibreKit.lean").write_text(
+            pr_kit, encoding="utf-8", newline="\n")
+        return G.run_gate4_math_quality_and_dedup(base, pr, G.diff_trees(base, pr), **kwargs)
+
+    @staticmethod
+    def _kit(*bodies: str) -> str:
+        return ("import Mathlib\n\nnamespace GoldbachCircleToolkit.Fibre\n\n" + "".join(bodies)
+                + "end GoldbachCircleToolkit.Fibre\n")
+
+    @staticmethod
+    def _near(g4: dict) -> list[str]:
+        return [p for p in g4["problems"] if p.startswith(("[NEAR_DUPLICATE", "[REDUNDANT_MODULE_CLONE"))]
+
+    def test_one_restated_theorem_blocks_although_the_module_clone_ratio_does_not(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            g4 = self._gate4(td, self._kit(_RESTATED, _FRESH))
+        self.assertEqual(g4["status"], "FAIL")
+        near = self._near(g4)
+        self.assertEqual(len(near), 1, near)
+        self.assertTrue(near[0].startswith("[NEAR_DUPLICATE_THEOREM:1.00] lean/GoldbachCircleToolkit/FibreKit.lean:5 "))
+        self.assertIn("`GoldbachCircleToolkit.Kernel.quadratic_le_of_symmetric_row_cap` "
+                      "(lean/GoldbachCircleToolkit/KernelKit.lean:5)", near[0])
+        self.assertEqual(g4["substance_metrics"]["lean/GoldbachCircleToolkit/FibreKit.lean"]["public_theorems"], 2)
+
+    def test_a_docstring_that_names_the_existing_theorem_lets_it_through(self) -> None:
+        for name in ("Kernel.quadratic_le_of_symmetric_row_cap",
+                     "GoldbachCircleToolkit.Kernel.quadratic_le_of_symmetric_row_cap",
+                     "KernelKit.quadratic_le_of_symmetric_row_cap"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as td:
+                doc = f"/-- The row-sum bound, restated from `{name}` for weights `w`. -/\n@[simp]\n"
+                g4 = self._gate4(td, self._kit(doc + _RESTATED, _FRESH))
+                self.assertEqual(self._near(g4), [])
+                self.assertTrue(any(w.startswith("[NEAR_DUPLICATE_NAMED:1.00]") for w in g4["warnings"]))
+
+    def test_a_bare_short_name_or_another_comment_does_not(self) -> None:
+        cases = (
+            "/-- Generalises `quadratic_le_of_symmetric_row_cap`. -/\n",
+            "/-- Restates `Kernel.quadratic_le_of_symmetric_row_cap`. -/\n"
+            "theorem helper_one : (1 : ℕ) = 1 := by\n  rfl\n\n"
+            "/- plain comment -/\n",
+        )
+        for doc in cases:
+            with self.subTest(doc=doc), tempfile.TemporaryDirectory() as td:
+                g4 = self._gate4(td, self._kit(doc + _RESTATED, _FRESH))
+                self.assertTrue(any(p.startswith("[NEAR_DUPLICATE_THEOREM:1.00]") for p in self._near(g4)))
+
+    def test_modified_modules_block_only_new_or_changed_theorems(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # the restatement is already on main: a PR adding another theorem is not blamed for it
+            g4 = self._gate4(td, self._kit(_RESTATED, _FRESH), modify_base=self._kit(_RESTATED))
+            self.assertEqual(self._near(g4), [])
+            self.assertTrue(any(w.startswith("[JEV_NEAR_DUPLICATE:1.00]") for w in g4["warnings"]))
+        with tempfile.TemporaryDirectory() as td:
+            # a PR adding the restatement to an existing module is
+            g4 = self._gate4(td, self._kit(_FRESH, _RESTATED), modify_base=self._kit(_FRESH))
+            near = self._near(g4)
+            self.assertEqual(len(near), 1, near)
+            self.assertIn("sum_symmetric_weight_le_of_rows", near[0])
+
+    def test_below_the_threshold_it_stays_a_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            g4 = self._gate4(td, self._kit(_RESTATED, _FRESH), near_dup_block=1.01)
+        self.assertEqual(self._near(g4), [])
+        self.assertTrue(any(w.startswith("[JEV_NEAR_DUPLICATE:1.00]") for w in g4["warnings"]))
+
+    def test_decl_docstring(self) -> None:
+        src = (
+            "/-- Doc of `a`. -/\n"
+            "theorem a : True := trivial\n"
+            "/- plain -/\n"
+            "theorem b : True := trivial\n"
+            "/-- Doc of `c`,\n  two lines. -/\n"
+            "@[simp]\n"
+            "@[norm_cast] theorem c : True := trivial\n"
+            "theorem d : True := trivial\n"
+        )
+        self.assertEqual(G.decl_docstring(src, 2).strip(), "Doc of `a`.")
+        self.assertEqual(G.decl_docstring(src, 4), "")
+        self.assertEqual(" ".join(G.decl_docstring(src, 8).split()), "Doc of `c`, two lines.")
+        self.assertEqual(G.decl_docstring(src, 9), "")
+        self.assertEqual(G.decl_docstring(src, 1), "")
+
+    def test_docstring_names_theorem(self) -> None:
+        full, mod = "GoldbachCircleToolkit.Red2Tools.minFac_pow_cardFactors_le", "GoldbachCircleToolkit.Red2ToolsKit"
+        self.assertTrue(G.docstring_names_theorem("Special case of `Red2Tools.minFac_pow_cardFactors_le`.", full))
+        self.assertTrue(G.docstring_names_theorem("see @GoldbachCircleToolkit.Red2Tools.minFac_pow_cardFactors_le.", full))
+        self.assertTrue(G.docstring_names_theorem("as in `Red2ToolsKit.minFac_pow_cardFactors_le`", full, mod))
+        self.assertFalse(G.docstring_names_theorem("as in `Red2ToolsKit.minFac_pow_cardFactors_le`", full))
+        self.assertFalse(G.docstring_names_theorem("`minFac_pow_cardFactors_le` for `1 < n`", full, mod))
+        self.assertFalse(G.docstring_names_theorem("`Other.minFac_pow_cardFactors_le`", full, mod))
+
+
+class Gate5PrefixIsolationTest(unittest.TestCase):
+    """Ensure `leanchecker -v` runs against an isolated LEAN_PATH when `<mod>.*` child modules exist."""
+
+    def test_gate5_isolates_leanchecker_lean_path_when_examples_and_shard_both_audited(self) -> None:
+        import os
+        import subprocess
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "pr"
+            lean_proj = Path(td) / "lean_proj"
+            _make_minimal_repo(root)
+            lean_proj.mkdir(parents=True, exist_ok=True)
+            (lean_proj / "lean-toolchain").write_text("leanprover/lean4:v4.36.0\n", encoding="utf-8", newline="\n")
+
+            (root / "lean" / "Examples" / "FooDemo.lean").write_text(
+                "import GoldbachCircleToolkit.BaseSampleKit\n\n"
+                "theorem foo_demo : 0 ≤ (4 : ℝ) ^ 2 + (5 : ℝ) ^ 2 := by\n"
+                "  exact GoldbachCircleToolkit.BaseSample.sum_sq_nonneg_demo 4 5 (by norm_num)\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            changes = [
+                {"path": "lean/Examples.lean", "status": "M"},
+                {"path": "lean/Examples/FooDemo.lean", "status": "A"},
+            ]
+
+            lc_snapshots: dict[str, tuple[list[str], list[str]]] = {}
+
+            def fake_run(cmd, **kwargs):
+                exe = Path(cmd[0]).name.lower()
+                if "-o" in cmd:
+                    out_olean = Path(cmd[cmd.index("-o") + 1])
+                    out_olean.parent.mkdir(parents=True, exist_ok=True)
+                    out_olean.write_bytes(b"OLEAN")
+                    return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+                if "leanchecker" in exe:
+                    mod = cmd[-1]
+                    lp_parts = str(kwargs["env"]["LEAN_PATH"]).split(os.pathsep)
+                    first_dir = Path(lp_parts[0])
+                    staged = sorted(p.relative_to(first_dir).as_posix() for p in first_dir.rglob("*.olean"))
+                    lc_snapshots[mod] = (lp_parts, staged)
+                    return subprocess.CompletedProcess(cmd, 0, stdout=f"replayed {mod}\n", stderr="")
+                if len(cmd) >= 2 and str(cmd[1]).endswith("_PureKernelAxiomGate.lean"):
+                    return subprocess.CompletedProcess(cmd, 0, stdout="PURE_KERNEL_VERIFIED_CONSTS=2\n", stderr="")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            with (
+                mock.patch.object(G.subprocess, "check_output", return_value="BASE_MATHLIB_LP\n"),
+                mock.patch.object(G.subprocess, "run", side_effect=fake_run),
+            ):
+                g5 = G.run_gate5_lean_kernel_replay(root, changes, lean_proj)
+
+            self.assertEqual(g5["status"], "PASS", g5["problems"])
+            self.assertEqual(g5["audited_modules"], ["Examples.FooDemo", "Examples"])
+
+            examples_lp, examples_staged = lc_snapshots["Examples"]
+            self.assertEqual(Path(examples_lp[0]).name, "_lc_iso_Examples")
+            self.assertEqual(examples_lp[1:], ["BASE_MATHLIB_LP"])
+            self.assertEqual(
+                examples_staged,
+                ["Examples.olean", "GoldbachCircleToolkit/BaseSampleKit.olean"],
+            )
+            self.assertNotIn("Examples/FooDemo.olean", examples_staged)
+
+    def test_compute_module_ancestors_and_staging_support_nested_imports(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src_c = root / "GoldbachCircleToolkit" / "A" / "B" / "C.lean"
+            src_b = root / "GoldbachCircleToolkit" / "A" / "B.lean"
+            src_a = root / "GoldbachCircleToolkit" / "A.lean"
+            src_unrel = root / "GoldbachCircleToolkit" / "A" / "Unrelated.lean"
+            src_demo = root / "Examples" / "NestedDemo.lean"
+            for p in (src_c, src_b, src_a, src_unrel, src_demo):
+                p.parent.mkdir(parents=True, exist_ok=True)
+
+            src_c.write_text("import Mathlib\n", encoding="utf-8", newline="\n")
+            src_b.write_text(
+                "/- import GoldbachCircleToolkit.A.Unrelated -/\n"
+                "import GoldbachCircleToolkit.A.B.C -- nested leaf\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            src_a.write_text("import GoldbachCircleToolkit.A.B\n", encoding="utf-8", newline="\n")
+            src_unrel.write_text("import Mathlib\n", encoding="utf-8", newline="\n")
+            src_demo.write_text("public import GoldbachCircleToolkit.A\n", encoding="utf-8", newline="\n")
+
+            plan = [
+                ("GoldbachCircleToolkit.A.B.C", src_c),
+                ("GoldbachCircleToolkit.A.B", src_b),
+                ("GoldbachCircleToolkit.A", src_a),
+                ("GoldbachCircleToolkit.A.Unrelated", src_unrel),
+                ("Examples.NestedDemo", src_demo),
+            ]
+            anc = G._compute_module_ancestors(plan)
+            self.assertEqual(
+                anc["GoldbachCircleToolkit.A"],
+                {"GoldbachCircleToolkit.A.B", "GoldbachCircleToolkit.A.B.C"},
+            )
+            self.assertEqual(
+                anc["Examples.NestedDemo"],
+                {"GoldbachCircleToolkit.A", "GoldbachCircleToolkit.A.B", "GoldbachCircleToolkit.A.B.C"},
+            )
+
+            build_dir = root / "build"
+            for mod_name, _ in plan:
+                olean = build_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
+                olean.parent.mkdir(parents=True, exist_ok=True)
+                olean.write_bytes(b"OLEAN")
+
+            iso_dir = build_dir / "_lc_iso_GoldbachCircleToolkit_A"
+            keep = {"GoldbachCircleToolkit.A"} | anc["GoldbachCircleToolkit.A"]
+            G._stage_olean_closure(build_dir, iso_dir, keep)
+            staged = sorted(p.relative_to(iso_dir).as_posix() for p in iso_dir.rglob("*.olean"))
+            self.assertEqual(
+                staged,
+                [
+                    "GoldbachCircleToolkit/A.olean",
+                    "GoldbachCircleToolkit/A/B.olean",
+                    "GoldbachCircleToolkit/A/B/C.olean",
+                ],
+            )
+            self.assertNotIn("GoldbachCircleToolkit/A/Unrelated.olean", staged)
 
 
 if __name__ == "__main__":

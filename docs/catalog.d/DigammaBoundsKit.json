@@ -1,0 +1,22 @@
+{
+  "id": "DigammaBoundsKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Unconditional digamma bounds from the Weierstrass product: the partial-fraction series psi(s) = -gamma + sum'_j (1/(j+1) - 1/(s+j)), the bound norm psi(s) <= gamma + 4 + (pi^2/6) norm s for Re s >= 1/4, a general-threshold version, and a bound on the derivative psi'.",
+  "path": "lean/GoldbachCircleToolkit/DigammaBoundsKit.lean",
+  "symbols": [
+    "GoldbachPsi.norm_digamma_le",
+    "GoldbachPsi.norm_digamma_le_gen",
+    "GoldbachPsi.digamma_eq_tsum",
+    "GoldbachPsi.norm_deriv_digamma_le",
+    "GoldbachPsi.inv_Gamma_eq_tprod"
+  ],
+  "references": [
+    "docs/attribution.d/DigammaBoundsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DigammaBoundsKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ZetaCriticalLineHadamardKit"
+  ]
+}

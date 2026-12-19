@@ -32,7 +32,9 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
-def _load_json_shards(directory: Path, pool: str) -> list[dict[str, Any]]:
+def _load_json_shards(
+    directory: Path, pool: str, *, require_year: bool = False,
+) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     if not directory.is_dir():
         return entries
@@ -47,17 +49,24 @@ def _load_json_shards(directory: Path, pool: str) -> list[dict[str, Any]]:
         if not isinstance(obj, dict) or not isinstance(obj.get("id"), str):
             print(f"warning: skipping malformed literature shard {shard}", file=sys.stderr)
             continue
+        if require_year:
+            year = obj.get("year")
+            if type(year) is not int or not 1742 <= year <= 2100:
+                print(f"warning: skipping literature shard {shard}: invalid year {year!r}", file=sys.stderr)
+                continue
         record = dict(obj)
         record["_pool"] = pool
         entries.append(record)
     return entries
 
 
-def load_entries(root: Path = REPO_ROOT, include_rejected: bool = False) -> list[dict[str, Any]]:
+def load_entries(
+    root: Path = REPO_ROOT, include_rejected: bool = False, *, require_year: bool = False,
+) -> list[dict[str, Any]]:
     root = root.resolve()
-    rows = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
+    rows = _load_json_shards(root / INDEX_DIR_REL, pool="accepted", require_year=require_year)
     if include_rejected:
-        rows.extend(_load_json_shards(root / REJECTED_DIR_REL, pool="rejected"))
+        rows.extend(_load_json_shards(root / REJECTED_DIR_REL, pool="rejected", require_year=require_year))
     return rows
 
 
@@ -241,14 +250,31 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
     accepted = _load_json_shards(root / INDEX_DIR_REL, pool="accepted")
     rejected = _load_json_shards(root / REJECTED_DIR_REL, pool="rejected")
     by_track = Counter(str(r.get("track", "unknown")) for r in accepted)
-    by_status = Counter(str((r.get("audit") or {}).get("status", "unknown")) for r in accepted)
+    by_status: Counter[str] = Counter()
     by_domain: Counter[str] = Counter()
     watch_count = 0
     for r in accepted:
-        tax = r.get("taxonomy") or {}
-        for dom in tax.get("domains") or []:
-            by_domain[str(dom)] += 1
-        if (r.get("lifecycle") or {}).get("watch_for_updates"):
+        metadata: dict[str, dict[str, Any]] = {}
+        for field in ("audit", "taxonomy", "lifecycle"):
+            value = r.get(field, {})
+            if not isinstance(value, dict):
+                print(f"warning: literature entry {r['id']!r}: ignoring invalid {field} object",
+                      file=sys.stderr)
+                value = {}
+            metadata[field] = value
+        by_status[str(metadata["audit"].get("status", "unknown"))] += 1
+        domains = metadata["taxonomy"].get("domains", [])
+        if not isinstance(domains, list):
+            print(f"warning: literature entry {r['id']!r}: ignoring invalid taxonomy.domains list",
+                  file=sys.stderr)
+            domains = []
+        for dom in domains:
+            if isinstance(dom, str):
+                by_domain[dom] += 1
+            else:
+                print(f"warning: literature entry {r['id']!r}: ignoring non-string taxonomy.domains item",
+                      file=sys.stderr)
+        if metadata["lifecycle"].get("watch_for_updates") is True:
             watch_count += 1
 
     watermarks: dict[str, str] = {}
@@ -258,7 +284,8 @@ def compute_stats(root: Path = REPO_ROOT) -> dict[str, Any]:
         for wm_file in sorted(wm_dir.glob("*.json")):
             try:
                 obj = json.loads(wm_file.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                print(f"warning: skipping unreadable watermark shard {wm_file}: {exc}", file=sys.stderr)
                 continue
             if not isinstance(obj, dict):
                 continue
@@ -380,7 +407,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     audit_set = {s.strip() for s in args.audit.split(",") if s.strip()} if args.audit else None
-    rows = load_entries(root, include_rejected=(args.include_rejected or args.board))
+    rows = load_entries(
+        root, include_rejected=(args.include_rejected or args.board), require_year=args.board,
+    )
     matched = filter_entries(
         rows,
         entry_id=args.entry_id,

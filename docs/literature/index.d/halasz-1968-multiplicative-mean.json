@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "halasz-1968-multiplicative-mean",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Über die Mittelwerte multiplikativer zahlentheoretischer Funktionen",
+  "title_alt": [
+    "论乘性数论函数的均值（Halász 均值定理：1-有界乘性函数均值衰减与拟态距离理论基石）"
+  ],
+  "authors": [
+    "Gábor Halász"
+  ],
+  "year": 1968,
+  "language": "de",
+  "venue": "Acta Mathematica Academiae Scientiarum Hungaricae 19(3–4) (1968), 365–403",
+  "identifiers": {
+    "doi": "10.1007/bf01894515",
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2038497135",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "sieve-theory",
+      "additive-combinatorics-moments",
+      "parity-barrier"
+    ],
+    "methods": [
+      "mellin-plancherel",
+      "zero-density-large-values"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "P04-fixed-N-moebius-and-reflected-chowla"
+    ],
+    "related_toolkit_modules": [
+      "LargeValuesRankinSieveKit",
+      "RamareParityIdentityKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES"
+    ]
+  },
+  "one_line_takeaway": "乘性数论的现代奠基之作：完全解决 Wirsing 复值猜想，证明任意 1-有界乘性函数 f 的均值 M(f, x) 当且仅当对所有实 t 有拟态距离 D(f, n^{it}; infinity) = infinity 时满足 o(x)，并开创以 Dirichlet 级数大值/积分估计控制乘性均值的 Halász 方法。",
+  "key_results": [
+    "Resolves the complex-valued Wirsing-Erdős mean-value conjecture for every 1-bounded multiplicative function |f(n)| <= 1: either sum_p (1 - Re(f(p) p^{-it_0})) / p < infinity for a unique real t_0 (in which case M(f, x) ~ c * x^{1+it_0} / (1+it_0) * L(log x) with slowly varying L), or M(f, x) = o(x).",
+    "Establishes the quantitative Halász decay mechanism (later sharpened by Halász 1971 and Montgomery 1978): (1/x) |sum_{n<=x} f(n)| << (1 + M) e^{-M} + T^{-1/2} + ..., where M = min_{|t|<=T} D(f, n^{it}; x)^2 measures the pretentious distance to Archimedean characters n^{it}.",
+    "Provides the foundational analytic engine (Parseval + Dirichlet-series derivative F'/F + large-values bounds) underlying Matomäki-Radziwiłł (2016) short-interval multiplicativity, Tao (2016) log-averaged Chowla, and modern pretentious number theory."
+  ],
+  "digest_path": "docs/literature/digests/halasz-1968-multiplicative-mean.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10a-classic-audit (DOI 10.1007/bf01894515 / OpenAlex W2038497135 + Tenenbaum/Granville-Soundararajan cross-check + verify_batch_10a.py §3 pretentious-distance & mean-value checks)",
+    "summary": "复值乘性函数均值理论的里程碑经典，将 Wirsing 实值定理推广至全部 1-有界复值函数并奠定拟态数论的根基；注意事项为：1968 原文主定理侧重定性渐近与初版定量衰减，更锐利的 (1+M)e^{-M} 与显式常数形式由 Halász (1971)、Montgomery (1978) 与 Granville–Soundararajan 完善，且 Halász 定理本身仅处理单点均值而非双点 Chowla 移位关联（P04）。",
+    "caveats": [
+      "1968 原文与后续定量锐化之分：1968 德文长文首次给出完整复值分类与定量原型，今日教科书通行的极简形式 (1/x)|M(f,x)| << (1+M)e^{-M} + 1/T 及其显式常数版是经 Halász (1971)、Montgomery (1978) 与 Granville–Soundararajan 精炼后的标准陈述（本文 constants_effective: false）。",
+      "单点均值 vs 移位关联（P04）：Halász 定理精确刻画单点加权和 sum_{n<=x} f(n) 与拟态距离 D(f, n^{it}; x) 的关系，但无法直接给出双点移位和 sum_{n<=x} lambda(n) lambda(n+h) 或哥猜型反射和 sum_{n<N} mu(n) mu(N-n) 的抵消（须辅以 Matomäki–Radziwiłł 与熵/扩张技术）。",
+      "拟态频率 t_0 的搜索窗口与小素数对齐：在有限尺度 x（如 x = 20,000）下，即使非拟态函数 f = lambda 也存在使小素数 2, 3 相位负对齐的 t（如 t = +-3.6 使 D^2 降至 ~2.05 ~ log log x），因此定量衰减呈对数缓慢增长，仅在大 x 处显著生效。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01894515",
+        "notes": "Springer / Akadémiai Kiadó 官方 DOI（Acta Math. Acad. Sci. Hungar. 19(3–4) (1968), 365–403）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://openalex.org/W2038497135",
+        "notes": "OpenAlex 权威书目索引（W2038497135，2026-12 实时核验被引 246 次）。"
+      }
+    ],
+    "copyright_note": "1968 年 Acta Mathematica Academiae Scientiarum Hungaricae（Springer）版权德文论文；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方 DOI/OpenAlex 指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1968-published",
+    "versions": [
+      {
+        "version": "1968-published",
+        "date": "1968",
+        "note": "Acta Math. Acad. Sci. Hungar. 19(3-4) (1968), 365-403"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

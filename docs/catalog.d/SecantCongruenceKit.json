@@ -1,0 +1,44 @@
+{
+  "id": "SecantCongruenceKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Cover the values of an arbitrary polynomial difference on one or two prescribed congruences by a short list of residues. The output modulus depends only on the degree, the leading coefficient and the input modulus. Includes singular shifts, prime powers and a squarefree specialization.",
+  "path": "lean/GoldbachCircleToolkit/SecantCongruenceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SecantCongruence.rectangle_dvd",
+    "GoldbachCircleToolkit.SecantCongruence.shift",
+    "GoldbachCircleToolkit.SecantCongruence.top_one",
+    "GoldbachCircleToolkit.SecantCongruence.shift_coeff",
+    "GoldbachCircleToolkit.SecantCongruence.shift_degree",
+    "GoldbachCircleToolkit.SecantCongruence.leading",
+    "GoldbachCircleToolkit.SecantCongruence.Spacing",
+    "GoldbachCircleToolkit.SecantCongruence.exists_spacing",
+    "GoldbachCircleToolkit.SecantCongruence.squarefree_spacing",
+    "GoldbachCircleToolkit.SecantCongruence.spacing_step",
+    "GoldbachCircleToolkit.SecantCongruence.secant_mod",
+    "GoldbachCircleToolkit.SecantCongruence.diff",
+    "GoldbachCircleToolkit.SecantCongruence.diff_bound",
+    "GoldbachCircleToolkit.SecantCongruence.eval_mod",
+    "GoldbachCircleToolkit.SecantCongruence.residues",
+    "GoldbachCircleToolkit.SecantCongruence.residues_card",
+    "GoldbachCircleToolkit.SecantCongruence.residues_mem",
+    "GoldbachCircleToolkit.SecantCongruence.table",
+    "GoldbachCircleToolkit.SecantCongruence.table_card",
+    "GoldbachCircleToolkit.SecantCongruence.remaining",
+    "GoldbachCircleToolkit.SecantCongruence.table_mem",
+    "GoldbachCircleToolkit.SecantCongruence.readings",
+    "GoldbachCircleToolkit.SecantCongruence.two_sources",
+    "GoldbachCircleToolkit.SecantCongruence.two_sources_mem"
+  ],
+  "import": "GoldbachCircleToolkit.SecantCongruenceKit",
+  "imports": [
+    "GoldbachCircleToolkit.PolynomialProgressionPreimageKit",
+    "Mathlib.Algebra.Polynomial.Taylor",
+    "Mathlib.Data.Nat.Squarefree",
+    "Mathlib.Data.Finset.Prod"
+  ],
+  "references": [
+    "lean/Examples/SecantCongruenceKitDemo.lean",
+    "docs/attribution.d/SecantCongruenceKit.md"
+  ]
+}

@@ -17,7 +17,7 @@
   ],
   "references": [
     "docs/attribution.d/DICuspStationaryPhaseKit.md",
-    "docs/BESSEL_KUZNETSOV_DI.md"
+    "docs/research/BESSEL_KUZNETSOV_DI.md"
   ],
   "import": "GoldbachCircleToolkit.DICuspStationaryPhaseKit",
   "imports": [

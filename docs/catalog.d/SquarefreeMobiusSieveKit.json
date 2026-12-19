@@ -1,0 +1,31 @@
+{
+  "id": "SquarefreeMobiusSieveKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "处理整系数二次移位的平方自由倍乘、平方约数筛恒等式、有限族 Möbius 三分计数及两项独立误差的传递。",
+  "path": "lean/GoldbachCircleToolkit/SquarefreeMobiusSieveKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquarefreeMobiusSieve.squarefree_two_mul_square_add_iff",
+    "GoldbachCircleToolkit.SquarefreeMobiusSieve.moebius_sq_eq_sum_sq_dvd",
+    "GoldbachCircleToolkit.SquarefreeMobiusSieve.moebius_sq_eq_sum_sqrt",
+    "GoldbachCircleToolkit.SquarefreeMobiusSieve.mobius_counts",
+    "GoldbachCircleToolkit.SquarefreeMobiusSieve.mobius_counts_error"
+  ],
+  "references": [
+    "docs/attribution.d/SquarefreeMobiusSieveKit.md",
+    "lean/Examples/SquarefreeMobiusSieveKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SquarefreeMobiusSieveKit",
+  "imports": [
+    "Mathlib.Algebra.GCDMonoid.Nat",
+    "Mathlib.Algebra.Ring.Int.Parity",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Push"
+  ]
+}

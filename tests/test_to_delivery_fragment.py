@@ -90,6 +90,33 @@ class CliTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("--keep-header", proc.stdout)
 
+    def test_explicit_cli_checkout_checks_each_fragment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "proofs"
+            repo.mkdir()
+            package = root / "custom-cli" / "goldbach_cli"
+            package.mkdir(parents=True)
+            (package / "__init__.py").touch()
+            (package / "lean_guard.py").write_text(
+                "def local_check_proof(raw, gap, repo):\n"
+                "    assert raw.startswith(b'import Mathlib') and repo.name == 'proofs'\n"
+                "    raise SystemExit('fixture guard rejected fragment')\n",
+                encoding="utf-8",
+            )
+            args = ("--module", "GreedyHittingSet", "--repo", str(repo))
+            proc = self.run_cli(*args, "--cli-repo", str(package.parent))
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertIn("fixture guard rejected fragment", proc.stderr)
+
+            legacy = repo / "tools" / "goldbach.py"
+            legacy.parent.mkdir()
+            legacy.write_text("raise AssertionError('unexpected legacy import')\n", encoding="utf-8")
+            proc = self.run_cli(*args)
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertIn("--cli-repo", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+
     def test_cli_exports_module_with_keep_header(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             proc = self.run_cli("--module", "LinnikZeroDiagMajorantKit", "--keep-header", "--out", tmp)

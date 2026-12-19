@@ -1,0 +1,12 @@
+{
+  "id": "parallel_pretest_replay_doc",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "多核 Lean 4.36.0 内核重放防 DDoS 预检过滤器（PRETEST_ONLY_NON_AUTHORITATIVE）设计边界、压测结果与使用说明",
+  "path": "docs/tooling/PARALLEL_PRETEST_REPLAY.md",
+  "references": [
+    "scripts/parallel_pretest_replay.py",
+    "tests/test_parallel_pretest_replay.py",
+    "docs/attribution.d/parallel_pretest_replay.md"
+  ]
+}

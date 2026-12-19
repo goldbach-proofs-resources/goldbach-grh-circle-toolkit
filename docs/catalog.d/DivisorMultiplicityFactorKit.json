@@ -1,0 +1,18 @@
+{
+  "id": "DivisorMultiplicityFactorKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "A function analytic on an open disk and not identically zero has finitely many zeros in any smaller closed disk, and factors there as the multiplicity-weighted product over its zeros of (z - rho) ^ analyticOrderNatAt f rho times a cofactor that is analytic on the disk and nonzero at every zero.",
+  "path": "lean/GoldbachCircleToolkit/DivisorMultiplicityFactorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorMultiplicityFactor.exists_prod_factor",
+    "GoldbachCircleToolkit.DivisorMultiplicityFactor.exists_divisorPoly_factor"
+  ],
+  "references": [
+    "docs/attribution.d/DivisorMultiplicityFactorKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorMultiplicityFactorKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

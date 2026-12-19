@@ -1,0 +1,25 @@
+{
+  "id": "GridAliasBudgetKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Charge weighted averages on full Fourier grids to surviving frequency budgets, including repeated grid sizes and negative frequencies.",
+  "path": "lean/GoldbachCircleToolkit/GridAliasBudgetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GridAliasBudgetKit.root_average",
+    "GoldbachCircleToolkit.GridAliasBudgetKit.gridMean",
+    "GoldbachCircleToolkit.GridAliasBudgetKit.gridMean_eq",
+    "GoldbachCircleToolkit.GridAliasBudgetKit.weighted_grid_bound",
+    "GoldbachCircleToolkit.GridAliasBudgetKit.uniform_grid_bound",
+    "GoldbachCircleToolkit.GridAliasBudgetKit.sum_le_of_grid_majorant"
+  ],
+  "references": [
+    "docs/attribution.d/GridAliasBudgetKit.md",
+    "lean/Examples/GridAliasBudgetKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.GridAliasBudgetKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Norm",
+    "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+  ]
+}

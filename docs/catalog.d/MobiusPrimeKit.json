@@ -1,0 +1,21 @@
+{
+  "id": "MobiusPrimeKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Mobius inversion over a prime modulus: q.divisors = {1, q} collapses a divisor sum to the two-term form f 1 - f q, evaluates to the indicator of q not dividing k, and on ZMod q the polynomial x^2 + 1 has exactly the roots plus or minus r when q divides r^2 + 1 and q is not 2. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/MobiusPrimeKit.lean",
+  "import": "GoldbachCircleToolkit.MobiusPrimeKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.MobiusPrime.prime_divisors_two",
+    "GoldbachCircleToolkit.MobiusPrime.sum_divisors_prime",
+    "GoldbachCircleToolkit.MobiusPrime.prime_moebius_indicator",
+    "GoldbachCircleToolkit.MobiusPrime.prime_moebius_two_term_mass",
+    "GoldbachCircleToolkit.MobiusPrime.roots_card_two",
+    "GoldbachCircleToolkit.MobiusPrime.roots_card_one_at_two"
+  ],
+  "references": [
+    "lean/Examples/MobiusPrimeKitDemo.lean",
+    "docs/attribution.d/MobiusPrimeKit.md"
+  ]
+}

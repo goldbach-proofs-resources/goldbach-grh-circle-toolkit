@@ -1,0 +1,17 @@
+{
+  "id": "to_delivery_fragment",
+  "kind": "cli",
+  "stage": "assemble",
+  "summary": "转换本仓纯 Mathlib 模块为单文件交付片段",
+  "path": "scripts/to_delivery_fragment.py",
+  "argv": [
+    "python",
+    "scripts/to_delivery_fragment.py",
+    "--module",
+    "FejerSamplingKit",
+    "--out",
+    "work/fragments"
+  ],
+  "requires": "需要自行补齐被移除导入的依赖。--repo 开启上游静态检查",
+  "output": "status on stdout, .lean files with --out"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "DIProposition3RowSumEpsilonKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "把 DI (1.27) 行和中间量的显式常数 2·c.divisors.card·(1 + log ⌊N⌋) 吸收成 C·N^ε：one_add_log_floor_le_rpow 给出 1 + log ⌊N⌋ ≤ (1 + 1/δ)·N^δ（1 ≤ N，0 < δ）；dyadic_row_sum_le_rpow 给出对每个 ε > 0 存在只依赖 ε 的 C > 0，使 1 ≤ N、1 ≤ c、c ≤ N 时 ∑_{m₁≠m₂}‖b m₁‖·‖b m₂‖·gcd(|m₁−m₂|,c)/|m₁−m₂| ≤ C·N^ε·proposition3CoefficientEnergy N b。除数因子用上游 divisor_card_le_rpow 取指数 ε/2，对数因子取同一指数，两个 N^{ε/2} 相乘得 N^ε。本模块不证明 proposition3Estimate127；假设 c ≤ N 显式给出而非导出",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3RowSumEpsilonKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIProposition3RowSumEpsilon.one_add_log_floor_le_rpow",
+    "GoldbachCircleToolkit.DIProposition3RowSumEpsilon.dyadic_row_sum_le_rpow"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3RowSumEpsilonKitDemo.lean",
+    "docs/attribution.d/DIProposition3RowSumEpsilonKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3RowSumEpsilonKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.ArithmeticDivisorConstantsKit",
+    "GoldbachCircleToolkit.DIProposition3DyadicKit"
+  ]
+}

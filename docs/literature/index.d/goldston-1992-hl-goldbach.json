@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "goldston-1992-hl-goldbach",
+  "track": "classic",
+  "resource_type": "book_chapter",
+  "title": "On Hardy and Littlewood's contribution to the Goldbach conjecture",
+  "title_alt": [
+    "戈德斯顿（1992）论哈代–利特尔伍德对哥德巴赫猜想的贡献（GRH 二元哥猜例外集 X^(1/2)(log X)^3 基准）"
+  ],
+  "authors": [
+    "Daniel A. Goldston"
+  ],
+  "year": 1992,
+  "language": "en",
+  "venue": "Proceedings of the Amalfi Conference on Analytic Number Theory (Maiori, 1989), Università di Salerno (1992), 115-155",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "0792.11039",
+    "mr": "1220461",
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "circle-method",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "explicit-formula-zeros",
+      "farey-sobolev"
+    ],
+    "hypotheses": [
+      "grh",
+      "pair-correlation"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "CongruenceVarianceCircleKit",
+      "FareySobolevKit"
+    ]
+  },
+  "one_line_takeaway": "GRH 圆法二元哥猜例外集经典标杆：将 Hardy-Littlewood (1924) 的 E(X) <<_eps X^(1/2+eps) 锐化为 E(X) << X^(1/2)(log X)^3（源出 L^2 方差 << X^(5/2)(log X)^3），并精准揭示纯 L^2 圆法卡在 1/2 与逐点单对数缺口（B09）的根源。",
+  "key_results": [
+    "Sharpens Hardy-Littlewood (1924)'s conditional GRH binary Goldbach exceptional-set bound E(X) <<_eps X^(1/2+eps) to E(X) << X^(1/2) (log X)^3 via the L^2 circle-method variance bound sum_{n <= X} |G(n) - n S_2(n)|^2 << X^(5/2) (log X)^3.",
+    "Demonstrates that under stronger zero-spacing / pair-correlation heuristics beyond GRH, the L^2 variance improves to O(X^(5/2) log X) and hence E(X) << X^(1/2) log X, while still remaining stuck at the X^(1/2) Parseval exponent.",
+    "Clarifies the exact B09 single-log pointwise obstruction and B11 zero-conjecture ceiling: pure circle-method L^2 estimates under GRH cannot eliminate all exceptions, though 2026 marked-comparison + lattice-packing methods (e.g., alpha-squared/Lean-Goldbach reaching exponent 0.345 under GRH) beat the pure-L^2 1/2 floor for E(X) without solving pointwise binary Goldbach."
+  ],
+  "digest_path": "docs/literature/digests/goldston-1992-hl-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (Zbl 0792.11039 + MR1220461 + B09/B11 barrier audit + verify_batch_6a.py exact weighted G(2k) L^2 variance scaling up to X=20,000)",
+    "summary": "剖析 GRH 条件下圆法二元哥猜例外集与 L^2 方差极限的经典文献，清晰确立 E(X) << X^(1/2)(log X)^3 基准并揭示 B09/B11 障碍本质；注意事项在于强依赖 GRH（更细 log X 界还需零点对关联型假设）、常数非显式，且纯 L^2 地板 X^(1/2) 已于 2026 年被非纯 L^2 的标记比较法突破（但仍未触及逐点全大偶数）。",
+    "caveats": [
+      "条件依赖分级：E(X) << X^(1/2)(log X)^3 严格依赖全体 Dirichlet L-函数的 GRH；进一步压至 E(X) << X^(1/2) log X 还需强于 GRH 的零点对关联/间距假设（见 B11-beyond-grh-zero-conjectures）。",
+      "纯 L^2 1/2 地板与 2026 新进展的区分：本文确立了「纯圆法 L^2 Parseval」框架下 GRH 的 X^(1/2) 天花板；但 2026 年的标记比较 + 格点堆积路线（如 alpha-squared/Lean-Goldbach 在 GRH 下推进至 E(X) << X^0.345）绕开纯 L^2 方差打破了 1/2 指数，不过两者均无法跨越 B09 解决逐点二元强哥猜。",
+      "真实 Cramér 涨落 vs GRH 可证方差的尺度差：实测显示 V(X) = sum_{4<=2k<=X} (G(2k) - 2k S_2(2k))^2 约按 X^2 (log X)^2 增长，而 GRH 圆法仅能证明 X^(5/2) (log X)^3——中间损失的 X^(1/2) log X 正源于次弧 L^2 Parseval 对高频振荡的粗糙控制。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0792.11039",
+        "notes": "zbMATH 书目记录（Zbl 0792.11039，Amalfi Conference Proceedings, Salerno 1992, 115-155）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://mathscinet.ams.org/mathscinet-getitem?mr=1220461",
+        "notes": "MathSciNet 书目记录（MR1220461）。"
+      }
+    ],
+    "copyright_note": "会议论文集章节（Università di Salerno, 1992; Zbl 0792.11039, MR1220461）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与官方书目指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1992-published",
+    "versions": [
+      {
+        "version": "1992-published",
+        "date": "1992",
+        "note": "Proc. Amalfi Conf. Analytic Number Theory (Maiori, 1989), Univ. Salerno (1992), 115-155"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

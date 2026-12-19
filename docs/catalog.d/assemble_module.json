@@ -1,0 +1,19 @@
+{
+  "id": "assemble_module",
+  "kind": "cli",
+  "stage": "assemble",
+  "summary": "拼接 base/layers/footer 并可核对目标声明哈希",
+  "path": "scripts/assemble_module.py",
+  "argv": [
+    "python",
+    "scripts/assemble_module.py",
+    "--base",
+    "Base.lean",
+    "--layers",
+    "Layer.lean",
+    "--out",
+    "Final.lean"
+  ],
+  "requires": "调用方按依赖顺序排列 layers",
+  "output": "LF 单文件 .lean"
+}

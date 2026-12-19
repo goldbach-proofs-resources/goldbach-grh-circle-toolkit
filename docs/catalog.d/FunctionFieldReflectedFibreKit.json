@@ -1,0 +1,35 @@
+{
+  "id": "FunctionFieldReflectedFibreKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Algebraic infrastructure for rough least-factor reflected polynomial fibres over K[X]: fibre disjointness, vanishing on S | N, exact trace-fixed hyperplane bijection and |K|^(n-d-1) cardinality, and conditional pointwise vanishing of the positive-part strip loss from per-fibre Chebotarev bounds.",
+  "path": "lean/GoldbachCircleToolkit/FunctionFieldReflectedFibreKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.IsRoughPoly",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.IsLeastFactorFibre",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.leastFactorFibre_unique_factor",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.not_leastFactorFibre_of_dvd",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.reflectedPoly_spec_of_traceFixed",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.traceFixed_of_reflectedPoly_spec",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.reflectedQuotientEquiv",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.traceFixedHyperplaneEquivVec",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.card_reflected_fibre_domain",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.positivePartStripLoss_eq_zero_of_chebotarev_bound",
+    "GoldbachCircleToolkit.FunctionFieldReflectedFibre.positivePartStripLoss_eq_zero_of_dickman_chebotarev"
+  ],
+  "import": "GoldbachCircleToolkit.FunctionFieldReflectedFibreKit",
+  "imports": [
+    "GoldbachCircleToolkit.RoughPermutationMobiusKit",
+    "Mathlib.Algebra.Polynomial.BigOperators",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Tactic"
+  ],
+  "references": [
+    "lean/Examples/FunctionFieldReflectedFibreKitDemo.lean",
+    "docs/attribution.d/FunctionFieldReflectedFibreKit.md"
+  ]
+}

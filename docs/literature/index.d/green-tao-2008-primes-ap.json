@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "green-tao-2008-primes-ap",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The primes contain arbitrarily long arithmetic progressions",
+  "title_alt": [
+    "格林–陶哲轩（2008）素数包含任意长的算术级数（相对 Szemerédi 转移原理与 W-trick 伪随机控制函数）"
+  ],
+  "authors": [
+    "Ben Green",
+    "Terence Tao"
+  ],
+  "year": 2008,
+  "language": "en",
+  "venue": "Annals of Mathematics (2) 167(2) (2008), 481-547",
+  "identifiers": {
+    "doi": "10.4007/annals.2008.167.481",
+    "arxiv_base": "math/0404188",
+    "zbl": null,
+    "mr": null,
+    "openalex": "W2097673562",
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "sieve-theory",
+      "parity-barrier"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "weighted-sieve"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "PolynomialMomentBarrierKit",
+      "PARITY_BARRIERS_AND_2026_ROUTES"
+    ]
+  },
+  "one_line_takeaway": "21 世纪加性组合与数论的里程碑：结合 W-trick 消去小素数偏差、Goldston-Yıldırım 包络筛伪随机控制测度 ν 与相对 Szemerédi 转移原理，无条件证明素数集合包含任意长度 k 的等差数列。",
+  "key_results": [
+    "Proves unconditionally (Green-Tao Theorem) that the prime numbers contain arithmetic progressions of length k for every integer k >= 1.",
+    "Establishes a relative Szemerédi theorem / transference principle: any subset of positive relative upper density inside a pseudorandom measure nu satisfying linear-forms and correlation conditions contains arbitrarily long arithmetic progressions.",
+    "Constructs the enveloping pseudorandom majorant nu for the W-tricked primes (density amplification factor W / phi(W) = prod_{p <= w} p/(p-1)) using the truncated Goldston-Yıldırım Selberg-type divisor sum."
+  ],
+  "digest_path": "docs/literature/digests/green-tao-2008-primes-ap.md",
+  "audit": {
+    "status": "VERIFIED_SOUND",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9a-classic-audit (DOI 10.4007/annals.2008.167.481 + arXiv math/0404188v6 + OpenAlex W2097673562 + verify_batch_9a.py W-trick density & explicit prime APs of lengths 5,6,7,10)",
+    "summary": "当代解析数论与加性组合学的巅峰经典（Annals of Mathematics 2008），逻辑完全严谨且经学界广泛重构简化（如 Conlon-Fox-Zhao 相对转移原理）；须明确其常数依赖黑箱 Szemerédi 定理而非显式，且该转移框架针对非退化线性构型（有限复杂度），无法绕过奇偶性障碍解决复杂度无穷的二元哥德巴赫或孪生素数问题（B12）。",
+    "caveats": [
+      "非显式定量边界（constants_effective: false）：证明以黑箱方式调用 Szemerédi 定理（及 Gowers 均匀性范数定量界），给出的长度为 k 的素数等差数列首项上界呈多重指数塔型，后续需借 Kelley-Meka / Leng-Sah-Sawhney 等进展改进定量密度。",
+      "与二元哥猜/孪生素数的本质障碍边界（B12-green-tao-and-moments）：k-项等差数列系统具有有限 Cauchy-Schwarz 复杂度且允许任意公差 d，可由正密度包络筛控制；而二元哥德巴赫（p_1 + p_2 = 2N，自由度仅 1）与孪生素数（p_2 - p_1 = 2）属于无平移不变自由度的固定偏移问题，受制于筛法奇偶性障碍，Green-Tao 转移原理无法直接迁移。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/abs/math/0404188",
+        "notes": "arXiv:math/0404188v6（2007-09-23，56 页，含最终微调修订）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.4007/annals.2008.167.481",
+        "notes": "Annals of Mathematics (2) 167(2) (2008), 481-547 官方 DOI 落地页（OpenAlex W2097673562）。"
+      }
+    ],
+    "copyright_note": "arXiv 与 Annals of Mathematics 公开学术文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查单与官方指针，不镜像原文 PDF 或 TeX 源码。"
+  },
+  "lifecycle": {
+    "latest_version": "2008-published",
+    "versions": [
+      {
+        "version": "arXiv:math/0404188v1",
+        "date": "2004-04-08",
+        "note": "Initial arXiv preprint posting"
+      },
+      {
+        "version": "arXiv:math/0404188v6",
+        "date": "2007-09-23",
+        "note": "Final arXiv revision (56 pages, minor corrections)"
+      },
+      {
+        "version": "2008-published",
+        "date": "2008",
+        "note": "Ann. of Math. (2) 167(2) (2008), 481-547"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "GridSecantKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Z×Z 格点与 ZMod p 上共线行列式代数：有向面积剪切不变/符号反对称/循环不变、整数与素域抛物线三点非共线、割线行列式因式分解、安全集并合分解",
+  "path": "lean/GoldbachCircleToolkit/GridSecantKit.lean",
+  "symbols": [
+    "det_shear",
+    "det_swap_sign",
+    "signedArea_cyclic",
+    "int_parabola_not_collinear",
+    "zmod_parabola_not_collinear",
+    "secant_det_factor",
+    "safe_union_iff_mixed"
+  ],
+  "references": [
+    "docs/attribution.d/GridSecantKit.md",
+    "lean/Examples/GridSecantKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.GridSecantKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.IncidenceCollinearityKit"
+  ]
+}

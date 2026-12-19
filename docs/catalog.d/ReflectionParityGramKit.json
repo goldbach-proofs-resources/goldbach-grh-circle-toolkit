@@ -1,0 +1,27 @@
+{
+  "id": "ReflectionParityGramKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib Hilbert-space reflection energy barrier, mollified residual identity, general z-rough Buchstab and 3-layer (z^4 >= N) parity bridges, and post-Cauchy-Schwarz bilinear multiplier Gram bound with diagonal/off-diagonal split.",
+  "path": "lean/GoldbachCircleToolkit/ReflectionParityGramKit.lean",
+  "import": "GoldbachCircleToolkit.ReflectionParityGramKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectionParityGram.reflection_polarization",
+    "GoldbachCircleToolkit.ReflectionParityGram.abs_reflInner_le_l2Sq",
+    "GoldbachCircleToolkit.ReflectionParityGram.reflection_energy_barrier",
+    "GoldbachCircleToolkit.ReflectionParityGram.reflection_positivity_of_energy_capture",
+    "GoldbachCircleToolkit.ReflectionParityGram.mollified_residual_identity",
+    "GoldbachCircleToolkit.ReflectionParityGram.buchstab_k1_goldbach_extraction",
+    "GoldbachCircleToolkit.ReflectionParityGram.rough_three_layer_parity_bridge",
+    "GoldbachCircleToolkit.ReflectionParityGram.bilinear_multiplier_post_cs_gram_bound",
+    "GoldbachCircleToolkit.ReflectionParityGram.post_cs_gram_diag_off_split"
+  ],
+  "references": [
+    "lean/Examples/ReflectionParityGramKitDemo.lean",
+    "docs/attribution.d/ReflectionParityGramKit.md",
+    "docs/attempts/2026-12-07-reflection-barrier-and-k1-gram-spectrum.md"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "PortReachabilityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Contract a directed graph to its reachability relation on named ports, or replace it with another component while preserving reachability in an attached graph.",
+  "path": "lean/GoldbachCircleToolkit/PortReachabilityKit.lean",
+  "import": "GoldbachCircleToolkit.PortReachabilityKit",
+  "imports": [
+    "Mathlib.Logic.Relation"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PortReachability.attached_iff_summarized",
+    "GoldbachCircleToolkit.PortReachability.replace_component_iff"
+  ],
+  "references": [
+    "lean/Examples/PortReachabilityKitDemo.lean",
+    "docs/attribution.d/PortReachabilityKit.md"
+  ]
+}

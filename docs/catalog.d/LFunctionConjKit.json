@@ -1,0 +1,19 @@
+{
+  "id": "LFunctionConjKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "For a real non-principal Dirichlet character χ, χ.LFunction (conj s) = conj (χ.LFunction s) for every complex s; consequently a real character takes real values at every real argument, including the critical strip 0 < x < 1 where the naive Dirichlet series does not converge.",
+  "path": "lean/GoldbachCircleToolkit/LFunctionConjKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LFunctionConj.LFunction_conj",
+    "GoldbachCircleToolkit.LFunctionConj.im_LFunction_ofReal_eq_zero",
+    "GoldbachCircleToolkit.LFunctionConj.LFunction_conj_apply"
+  ],
+  "references": [
+    "docs/attribution.d/LFunctionConjKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LFunctionConjKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

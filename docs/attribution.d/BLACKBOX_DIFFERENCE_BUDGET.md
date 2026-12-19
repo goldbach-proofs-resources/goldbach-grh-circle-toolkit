@@ -1,6 +1,6 @@
 # Attribution Shard: `BLACKBOX_DIFFERENCE_BUDGET`
 
-- **组件**：[一次差分预算说明](../BLACKBOX_DIFFERENCE_BUDGET.md)。
+- **组件**：[一次差分预算说明](../research/BLACKBOX_DIFFERENCE_BUDGET.md)。
 - **性质**：贡献者整理的初等代数方法说明。平方恒等式与所述估计不主张新颖性；本文未复制第三方证明代码、上游任务声明或数值证书，没有适配其他仓库的源文件。
 - **许可**：Apache-2.0，与本仓库一致。
 - **范围**：只解释分别使用两个端点的线性余项绝对值界所产生的上界表达式下限，不是实际误差、所有证明方法或算法复杂度的下界。

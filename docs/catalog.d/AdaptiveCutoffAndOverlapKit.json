@@ -1,0 +1,29 @@
+{
+  "id": "AdaptiveCutoffAndOverlapKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Adaptive per-row/per-order infimum 2E stability for positive-part losses, exact nonnegative rowwise overlap identity and harmonic lower bound, capacity-overlap concave square-root bound, and two-row marginal-separation obstruction.",
+  "path": "lean/GoldbachCircleToolkit/AdaptiveCutoffAndOverlapKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.inf'_sub_abs_le",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.ref_sub_inf'_le_two_mul",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_posPart_adaptive_inf_bound",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_posPart_target_vs_approx_bound",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.posPart_sub_eq_left_sub_min",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_posPart_sub_eq_sub_overlap",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.harmonic_le_min",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_harmonic_le_overlap",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.four_mul_weighted_overlap_le_capacity",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_posPart_sub_le_capacity_sqrt",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.sum_posPart_sub_le_capacity_mul_sqrt",
+    "GoldbachCircleToolkit.AdaptiveCutoffAndOverlap.two_row_marginal_separation"
+  ],
+  "import": "GoldbachCircleToolkit.AdaptiveCutoffAndOverlapKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/AdaptiveCutoffAndOverlapKitDemo.lean",
+    "docs/attribution.d/AdaptiveCutoffAndOverlapKit.md"
+  ]
+}

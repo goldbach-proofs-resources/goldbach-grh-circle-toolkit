@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "davenport-2000-mnt-monograph",
+  "track": "classic",
+  "resource_type": "monograph",
+  "title": "Multiplicative Number Theory",
+  "title_alt": [
+    "乘性数论（第 3 版，Hugh L. Montgomery 修订，Springer GTM 74）"
+  ],
+  "authors": [
+    "Harold Davenport",
+    "Hugh L. Montgomery"
+  ],
+  "year": 2000,
+  "language": "en",
+  "venue": "Graduate Texts in Mathematics 74, Springer-Verlag New York (3rd ed., xiv + 177 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": "1002.11001",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": "978-0-387-95097-6",
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "exponential-sums-dispersion",
+      "circle-method"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "large-sieve",
+      "vaughan-identity",
+      "bombieri-vinogradov",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "rh",
+      "grh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance"
+    ],
+    "related_toolkit_modules": [
+      "DirichletLRightHalfPlaneKit",
+      "ZetaHadamardClosureKit",
+      "KloostermanDispersionKit",
+      "PrescribedResiduePacketsAC"
+    ]
+  },
+  "one_line_takeaway": "最凝练的解析乘性数论经典入门专著（177 页）：用 28 短章贯通 Dirichlet 特征/Gauss 和、Hadamard 乘积/显式公式、Siegel-Walfisz/Pólya-Vinogradov 到大筛法、Vaughan 恒等式与 Bombieri-Vinogradov 定理。",
+  "key_results": [
+    "Ch. 1-9: Dirichlet characters, primitive characters, Gauss sums (|tau(chi)|^2 = q for primitive chi), Dirichlet's class number formula, and functional equations of zeta(s) and L(s, chi).",
+    "Ch. 10-16: Hadamard product formulas for xi(s) and xi(s, chi), zero-counting N(T, chi), classical zero-free regions, and explicit formulas for psi(x) and psi(x, chi) (mapping directly to ZetaHadamardClosureKit and DirichletLRightHalfPlaneKit).",
+    "Ch. 17-28: Prime Number Theorem, Siegel's theorem and the ineffective Siegel-Walfisz theorem, Polya-Vinogradov inequality, the large sieve, Vaughan's identity (added in Montgomery's revision), and a concise proof of the Bombieri-Vinogradov theorem (mapping to KloostermanDispersionKit and PrescribedResiduePacketsAC)."
+  ],
+  "digest_path": "docs/literature/digests/davenport-2000-mnt-monograph.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5-batch-b-audit (Antigravity + zbMATH Zbl 1002.11001 + ISBN 978-0-387-95097-6 / Crossref 2nd-ed DOI disambiguation + Python verification of primitive/imprimitive Gauss sums and Polya-Vinogradov for q in {3,5,7,8,11})",
+    "summary": "解析乘性数论最凝练的经典教材（3rd ed., 2000），已完成 28 章与本仓工具箱模块的精确映射，并用 Python 独立验证了 q=3,5,7,8 全部原特征 Gauss 和 |tau(chi)|^2 = q、模 8 非原特征 Gauss 和为零及 q=5,7,11 的 Pólya-Vinogradov 界；注意事项在于 Ch. 21-22 Siegel-Walfisz 与 Ch. 28 Bombieri-Vinogradov 含非有效常数，Crossref DOI 10.1007/978-1-4757-5927-3 实属 1980 年第 2 版而非 2000 年第 3 版，且属 Springer 版权专著严守零镜像红线。",
+    "caveats": [
+      "版次与 DOI 勘误辨析：SpringerLink/Crossref 上的 DOI 10.1007/978-1-4757-5927-3 对应 1980 年第 2 版（ISBN 978-1-4757-5929-7 / 978-1-4757-5927-3），而 2000 年第 3 版（ISBN 978-0-387-95097-6，Zbl 1002.11001）未在 Crossref 分配独立电子 DOI，故本条规范留空 identifiers.doi = null 以免混标版次。",
+      "非有效常数警示：Ch. 21 Siegel 定理、Ch. 22 Siegel-Walfisz 定理及 Ch. 28 Bombieri-Vinogradov 定理隐含常数均严格非有效（constants_effective: false）；凡 Lean 显式常数形式化须转接 Rosser-Schoenfeld (1962)、Schoenfeld (1976)、BMOR (2018) 或 FKS (2023)。",
+      "版权红线声明：Springer-Verlag GTM 74 版权专著（ISBN 978-0-387-95097-6）；本仓仅维护严格非营利、MIT/Apache-2.0 兼容的独立章节导航摘要与官方书目指针，绝不镜像全文 PDF 或链接盗版站点。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_catalog",
+    "sources": [
+      {
+        "kind": "publisher_catalog",
+        "url": "https://zbmath.org/1002.11001",
+        "notes": "zbMATH 权威书目索引（Zbl 1002.11001，3rd ed. 2000，ISBN 978-0-387-95097-6）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/978-1-4757-5927-3",
+        "notes": "Springer 官方 DOI（注意：Crossref 记录对应 1980 年第 2 版，供追溯版次对照，不作为第 3 版唯一 DOI）。"
+      }
+    ],
+    "copyright_note": "Springer-Verlag 版权专著（GTM 74，3rd ed. 2000，ISBN 978-0-387-95097-6）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的章节导航、核查记录与官方书目指针，绝不镜像全文或链接盗版站点。"
+  },
+  "lifecycle": {
+    "latest_version": "2000-3rd-ed",
+    "versions": [
+      {
+        "version": "1967-1st-ed",
+        "date": "1967",
+        "note": "First edition, Markham Publishing Company"
+      },
+      {
+        "version": "1980-2nd-ed",
+        "date": "1980",
+        "note": "Second edition revised by H. L. Montgomery, GTM 74, Springer (DOI 10.1007/978-1-4757-5927-3)"
+      },
+      {
+        "version": "2000-3rd-ed",
+        "date": "2000",
+        "note": "Third edition revised by H. L. Montgomery, GTM 74, Springer (xiv + 177 pp., ISBN 978-0-387-95097-6, Zbl 1002.11001)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

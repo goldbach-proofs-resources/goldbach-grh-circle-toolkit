@@ -1,0 +1,17 @@
+{
+  "id": "ModularKernelDetKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "整数方阵模素数 p 后若有 k 个线性无关的右核向量，则其行列式被 p 的 k 次幂整除。",
+  "path": "lean/GoldbachCircleToolkit/ModularKernelDetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ModularKernelDetKit.prime_pow_dvd_det_of_modular_kernel"
+  ],
+  "references": [
+    "docs/attribution.d/ModularKernelDetKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ModularKernelDetKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

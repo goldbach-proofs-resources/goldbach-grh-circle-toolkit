@@ -1,0 +1,22 @@
+{
+  "id": "FiniteFourierTwistKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限 Fourier 多项式的乘法扭转恒等式。在任意交换环上，用加权前缀计算扭转值，用加权尾和分解扭转前后的差，无需除以 z − 1。",
+  "path": "lean/GoldbachCircleToolkit/FiniteFourierTwistKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteFourierTwistKit",
+  "imports": [
+    "Mathlib.Algebra.Ring.GeomSum",
+    "Mathlib.Tactic.Ring.Basic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteFourierTwistKit.F",
+    "GoldbachCircleToolkit.FiniteFourierTwistKit.F_succ",
+    "GoldbachCircleToolkit.FiniteFourierTwistKit.F_mul",
+    "GoldbachCircleToolkit.FiniteFourierTwistKit.F_mul_sub"
+  ],
+  "references": [
+    "lean/Examples/FiniteFourierTwistKitDemo.lean",
+    "docs/attribution.d/FiniteFourierTwistKit.md"
+  ]
+}

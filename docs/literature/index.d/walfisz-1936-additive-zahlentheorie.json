@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "walfisz-1936-additive-zahlentheorie",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Zur additiven Zahlentheorie. II.",
+  "title_alt": [
+    "加性数论研究 II（Siegel-Walfisz 素数等差数列一致定理）",
+    "On additive number theory. II (Siegel-Walfisz theorem)"
+  ],
+  "authors": [
+    "Arnold Walfisz"
+  ],
+  "year": 1936,
+  "language": "de",
+  "venue": "Mathematische Zeitschrift 40(1) (1936), 592–607",
+  "identifiers": {
+    "doi": "10.1007/bf01218882",
+    "arxiv_base": null,
+    "zbl": "0013.00603",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "215576",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "goldbach-ternary",
+      "circle-method"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "hardy-littlewood-circle"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance"
+    ],
+    "related_toolkit_modules": [
+      "ExplicitApThetaTailBudgetKit",
+      "DirichletLRealNonvanishingKit",
+      "DirichletLRightHalfPlaneKit",
+      "VonMangoldtNoncoprimeAndLogSeriesKit",
+      "ArithProgCircleKit"
+    ]
+  },
+  "one_line_takeaway": "建立经典 Siegel-Walfisz 定理：对任意固定 A > 0，在 1 <= q <= (log x)^A 且 (a, q) = 1 上一致成立 psi(x; q, a) = x/phi(q) + O_A(x exp(-c sqrt(log x)))；核心排雷：A >= 2 继承 Siegel (1935) 严格非有效性，圆法主弧显式化须改用 GRH / Page / BMOR。",
+  "key_results": [
+    "Siegel-Walfisz theorem: for any fixed A > 0, uniformly for 1 <= q <= (log x)^A and gcd(a, q) = 1, psi(x; q, a) = x/phi(q) + O_A(x * exp(-c * sqrt(log x))) and pi(x; q, a) = Li(x)/phi(q) + O_A(x * exp(-c * sqrt(log x))) with an absolute c > 0.",
+    "Combines Page's (1935) zero-free region for Dirichlet L-functions with Siegel's (1935) exceptional-zero bound 1 - beta > c(eps) * q^{-eps} at eps = 1/(2A) so that q^{-eps} * log x >= sqrt(log x).",
+    "Supplies the standard unconditional major-arc prime distribution input for Vinogradov's (1937) three-primes theorem and Bombieri-Vinogradov's (1965) small-moduli regime, while introducing strict ineffectiveness whenever A >= 2."
+  ],
+  "digest_path": "docs/literature/digests/walfisz-1936-additive-zahlentheorie.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1007/bf01218882 / Zbl 0013.00603 / EuDML 215576 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "解析数论中应用最广泛的等差数列素数定理，证明架构严谨无误；核心注意事项在于 A >= 2 时隐含常数 O_A 因调用 Siegel (1935) 而严格非有效，且模上界仅限于对数幂次 (log x)^A（远小于圆法或筛法大模需求）。",
+    "caveats": [
+      "A >= 2 时的严格非有效性（constants_effective: false）：由 eps = 1/(2A) <= 1/4 < 1/2 可知，一旦 A >= 2 即超越 Dirichlet 有效的 L(1, chi) >> q^{-1/2} 范围而必须调用 Siegel (1935)，致使 O_A 常数与阈值严格不可计算；有效版本仅覆盖 q <= c_0 log x（Page 定理）或在 GRH / 有限 GRH 验证（BMOR 2018）下成立。",
+      "模数尺度天花板：仅覆盖 q <= (log x)^A，对 q = x^delta 级的大模毫无办法，故在二元哥猜或现代筛法中必须衔接 Bombieri-Vinogradov、BFI / Maynard 或 GRH（参见 B09 与 B10）。",
+      "非互素素数幂剥离细节：求和转换至全部字符时必须准确扣除非互素素数幂贡献 sum_{p | q} floor(log_p x) * log p（对应本仓 VonMangoldtNoncoprimeAndLogSeriesKit）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/215576",
+        "notes": "EuDML / GDZ 开放获取历史文献入口（EuDML 215576，Math. Z. 40 (1936), 592–607）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01218882",
+        "notes": "Springer Mathematische Zeitschrift 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0013.00603",
+        "notes": "zbMATH 权威书目索引（Zbl 0013.00603）。"
+      }
+    ],
+    "copyright_note": "1936 年 Mathematische Zeitschrift 经典论文（EuDML / GDZ 合法开放访问）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1936-published",
+    "versions": [
+      {
+        "version": "1936-published",
+        "date": "1936",
+        "note": "Mathematische Zeitschrift 40(1) (1936), 592-607"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

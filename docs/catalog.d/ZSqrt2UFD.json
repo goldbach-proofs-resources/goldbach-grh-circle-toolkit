@@ -1,0 +1,21 @@
+{
+  "id": "ZSqrt2UFD",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Self-contained UFD and norm-Euclidean machinery for Z[sqrt 2], with Bezout, irreducibility, coprime cube-square splitting, and unconditional B1 factorization/mod-8 corollaries.",
+  "path": "lean/GoldbachCircleToolkit/ZSqrt2UFD.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2",
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2.mul_comm",
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2.zsqrt2_euclid_div",
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2.zsqrt2_coprime_mul_eq_cube_sq",
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2.zsqrt2_b1_unconditional_factorization",
+    "GoldbachCircleToolkit.ZSqrt2UFD.ZSqrt2.zsqrt2_b1_unconditional_mod8"
+  ],
+  "references": [
+    "lean/Examples/ZSqrt2UFDDemo.lean",
+    "docs/attribution.d/ZSqrt2UFD.md"
+  ],
+  "import": "GoldbachCircleToolkit.ZSqrt2UFD",
+  "imports": []
+}

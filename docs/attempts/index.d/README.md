@@ -11,4 +11,5 @@
 | 2026-12-04 | `L-goldbach-...`（简述） | 未完成，已释放 / 负结果 | [2026-12-04-slug.md](../2026-12-04-slug.md) |
 ```
 
+- **正文可选元数据块**：正文 `docs/attempts/YYYY-MM-DD-<slug>.md` 可以在第一行起写一个 `---` 包围的元数据块（`task`、`outcome`、`route`、`blocker`、`kits`、`barriers`，均可选），供 [`scripts/kb_search.py`](../../../scripts/kb_search.py) 检索与展示；`outcome` 取 `proved` / `partial` / `blocked` / `refuted` / `bad-statement` / `abandoned` / `open` 之一。不写也能检索：工具会从正文与本目录卡片中抽取任务 id、状态、一句话结论、用到的工具包与障碍。格式与示例见 [`docs/tooling/KB_SEARCH.md`](../../tooling/KB_SEARCH.md#attempt-metadata)，提交前可运行 `python scripts/kb_search.py --check-attempts` 校验。
 - **合规提醒**：仅记录已公开或已释放且不含未验收题面/完整证明剧透的负结果与归约分析（见 [`ATTRIBUTION.md`](../../../ATTRIBUTION.md) 第 4 节）。

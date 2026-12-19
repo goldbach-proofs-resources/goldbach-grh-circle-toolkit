@@ -1,0 +1,10 @@
+{
+  "id": "RANKING_SNAPSHOT",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "工具库模块周期性 S–D 引用快照规范：完整声明签名比对口径、四维评分模型与前沿储备豁免",
+  "path": "docs/tooling/RANKING_SNAPSHOT.md",
+  "references": [
+    "scripts/snapshot_rankings.py"
+  ]
+}

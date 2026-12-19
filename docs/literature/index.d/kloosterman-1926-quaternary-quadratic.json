@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "kloosterman-1926-quaternary-quadratic",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the representation of numbers in the form ax^2 + by^2 + cz^2 + dt^2",
+  "title_alt": [
+    "克鲁斯特曼（1926）四元二次型表法、克鲁斯特曼和与初等四阶矩估计"
+  ],
+  "authors": [
+    "Hendrik Douwe Kloosterman"
+  ],
+  "year": 1926,
+  "language": "en",
+  "venue": "Acta Mathematica 49(3-4) (1926), 407-464 (volume cover year listed as 1927 in some catalogues)",
+  "identifiers": {
+    "doi": "10.1007/bf02564120",
+    "arxiv_base": null,
+    "zbl": "53.0155.01",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion",
+      "circle-method"
+    ],
+    "methods": [
+      "hardy-littlewood-circle",
+      "kloosterman-dispersion"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "KloostermanDispersionKit",
+      "WeilDispersionKit"
+    ]
+  },
+  "one_line_takeaway": "引入克鲁斯特曼和 S(m, n; q) 与圆法克鲁斯特曼细化，并用纯初等四阶矩恒等式证得零代数几何逐点界 |S(m, n; p)| <= 2^(1/4) p^(3/4)——已由本仓 KloostermanDispersionKit 完整纯 Mathlib 形式化。",
+  "key_results": [
+    "Introduces complete Kloosterman sums S(m, n; q) = sum_{x mod q, (x,q)=1} e((mx + n x^{-1})/q) and Kloosterman's refinement of the Hardy-Littlewood circle method to obtain asymptotic representation counts for diagonal quaternary quadratic forms ax^2 + by^2 + cz^2 + dt^2.",
+    "Proves the completely elementary prime-field fourth-moment identity sum_{m=1}^{p-1} |S(m, n; p)|^4 = 2p^3 - 3p^2 - 3p - 1 (for p >= 3, p nmid n; equivalently 2D nonzero sum (p-1)(2p^3 - 3p^2 - 3p - 1) and full 2D sum p^2(p-1)(3p-6)), directly formalized in KloostermanDispersionKit.",
+    "Deduces via the (p-1)-element hyperbolic scaling orbit (u m, u^{-1} n) the completely explicit zero-algebraic-geometry pointwise bound |S(m, n; p)| <= 2^(1/4) p^(3/4) (and |S(m, n; q)| <= tau(q)^(1/4) q^(3/4) for squarefree q coprime to gcd(m,n))."
+  ],
+  "digest_path": "docs/literature/digests/kloosterman-1926-quaternary-quadratic.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (DOI 10.1007/bf02564120 + JFM 53.0155.01 + direct inspection of KloostermanDispersionKit.lean & DIWeilBranchKit.lean + verify_batch_6a.py exact 2nd/4th moment & CRT checks)",
+    "summary": "解析数论与现代色散法的基石论文：其初等四阶矩恒等式与 |S(m,n;p)| <= 2^(1/4) p^(3/4) 已由本仓 KloostermanDispersionKit 零公理形式化，并经 Python 在全部奇素数 p <= 23 上精确验证；逐点指数 3/4 已被 Weil (1948) 改进至 1/2，但在回避 étale 上同调的 Lean 4 形式化中本文方法仍不可替代。",
+    "caveats": [
+      "逐点指数已被 Weil (1948, weil-1948-exponential-sums) 改进：对素数 p >= 11，Weil 界 2*sqrt(p) 严格强于 Kloosterman 界 2^(1/4) p^(3/4)；有趣的是对小素数 p in {2, 3, 5, 7}，因 2p^3 <= 16p^2 等价于 p <= 8，Kloosterman 初等界反倒更紧（本仓 DIWeilBranchKit 直接借此零代数几何证得 p <= 7 的 Weil 界）。",
+      "一维与二维四阶矩系数严格区分：固定 p nmid n 仅对 1 <= m <= p-1 求和得 2p^3 - 3p^2 - 3p - 1；对 (m, n) in (F_p^*)^2 双重求和才多出因子 (p-1)，得 (p-1)(2p^3 - 3p^2 - 3p - 1)（全 2D 和为 p^2(p-1)(3p-6)），引用切勿混淆维度。",
+      "显式性区分：克鲁斯特曼和四阶矩恒等式与逐点上界 2^(1/4) p^(3/4) 完全显式且有效（已形式化）；原论文中四元二次型渐近表法公式的起始阈值则未给出显式数值。",
+      "出版年份编目差异：Acta Mathematica 第 49 卷第 3-4 期于 1926 年发表，部分历史目录（含 JFM 53.0155.01）按整卷合订年份记为 1927。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf02564120",
+        "notes": "Acta Mathematica 49(3-4) (1926), 407-464 官方 DOI 页面。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/53.0155.01",
+        "notes": "zbMATH / JFM 历史书目记录（JFM 53.0155.01）。"
+      }
+    ],
+    "copyright_note": "Acta Mathematica 历史期刊文献（DOI: 10.1007/bf02564120）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查单与官方书目指针，不镜像或托管原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1926-published",
+    "versions": [
+      {
+        "version": "1926-published",
+        "date": "1926",
+        "note": "Acta Mathematica 49(3-4) (1926), 407-464 (volume cover year 1927 in some indices)"
+      }
+    ],
+    "superseded_by": [
+      "weil-1948-exponential-sums"
+    ],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

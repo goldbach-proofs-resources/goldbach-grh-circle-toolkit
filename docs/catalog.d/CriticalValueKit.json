@@ -1,0 +1,41 @@
+{
+  "id": "CriticalValueKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "One nonzero polynomial contains the relative critical values of a polynomial system over every field extension in characteristic zero.",
+  "path": "lean/GoldbachCircleToolkit/CriticalValueKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CriticalValues.extend",
+    "GoldbachCircleToolkit.CriticalValues.coordinates",
+    "GoldbachCircleToolkit.CriticalValues.field_smooth",
+    "GoldbachCircleToolkit.CriticalValues.independent",
+    "GoldbachCircleToolkit.CriticalValues.eliminate",
+    "GoldbachCircleToolkit.CriticalValues.chain",
+    "GoldbachCircleToolkit.CriticalValues.base",
+    "GoldbachCircleToolkit.CriticalValues.projection",
+    "GoldbachCircleToolkit.CriticalValues.critical",
+    "GoldbachCircleToolkit.CriticalValues.dependent",
+    "GoldbachCircleToolkit.CriticalValues.critical_equation",
+    "GoldbachCircleToolkit.CriticalValues.critical_values",
+    "GoldbachCircleToolkit.CriticalValues.coordinatesOf",
+    "GoldbachCircleToolkit.CriticalValues.jacobianAt",
+    "GoldbachCircleToolkit.CriticalValues.directions",
+    "GoldbachCircleToolkit.CriticalValues.no_multiplier",
+    "GoldbachCircleToolkit.CriticalValues.auxiliary",
+    "GoldbachCircleToolkit.CriticalValues.rankFailure",
+    "GoldbachCircleToolkit.CriticalValues.rankFailure_iff",
+    "GoldbachCircleToolkit.CriticalValues.system_values"
+  ],
+  "import": "GoldbachCircleToolkit.CriticalValueKit",
+  "imports": [
+    "Mathlib.Algebra.MvPolynomial.PDeriv",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.RingTheory.Kaehler.JacobiZariski",
+    "Mathlib.RingTheory.Smooth.Field",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/CriticalValueKitDemo.lean",
+    "docs/attribution.d/CriticalValueKit.md"
+  ]
+}

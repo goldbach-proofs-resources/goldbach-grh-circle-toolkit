@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "chourasiya-simonic-2025-explicit-ingham",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "An explicit form of Ingham's zero density estimate",
+  "title_alt": [
+    "Ingham 零点密度估计与临界线四阶矩的显式化"
+  ],
+  "authors": [
+    "Shashi Chourasiya",
+    "Aleksander Simonič"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "arXiv:2507.15184v2 (preprint, 2025-09-30, 31 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2507.15184",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "additive-combinatorics-moments"
+    ],
+    "methods": [
+      "zero-density-large-values",
+      "mellin-plancherel",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "finite-rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaZeroDensityKit",
+      "ZetaGlobalZerosGrowthKit",
+      "LargeValuesRankinSieveKit"
+    ]
+  },
+  "one_line_takeaway": "首次给出 Ingham (1940) 零点密度定理与临界线四阶矩（含正确渐近主项 T log^4(T/2)/(2 pi^2)）的全显式版本，并将对数指数锐化至 (7-5 sigma)/(2-sigma) in [2, 3]，全面超越 Ingham (5)、Huxley (6/(2-sigma)) 与 KLN (5-2 sigma)。",
+  "key_results": [
+    "Corollary 1 & Table 1 (arXiv:2507.15184v2): For T >= 3e12 and 16 subintervals [n/32, (n+1)/32] covering [1/2, 1], proves N(sigma, T) <= B_1 T^(3(1-sigma)/(2-sigma)) (log T)^((7-5*sigma)/(2-sigma)) + B_2 log^2 T + B_3 log T, with uniform bands B_1=8.185 (sigma in [0.500, 0.625]) and B_1=21.77 (sigma in [0.625, 0.875]).",
+    "Corollary 2 & Table 2: Proves the first explicit estimates for the fourth power moment M_2(T) = int_0^T |zeta(1/2+it)|^4 dt, including the globally valid upper bound M_2(T) <= (1/pi^2) T log^4(T/2) + 20.7225 T log^(7/2)(T/2) + 1.9532e6 (T >= 3000) and two-sided asymptotically sharp bounds around (1/(2*pi^2)) T log^4(T/2) for T >= T_0 in [10^4, 10^20].",
+    "Corollary 3: Deduces an explicit unconditional third power moment bound M_{3/2}(T) <= (1/(2*pi^2) + M_1(T_0)/log T + M_2(T_0)/(T log^4 T))^(1/2) T log^(5/2) T for T >= T_0 >= 10^6 (exceeding the conjectured k^2 = 9/4 exponent by 1/4)."
+  ],
+  "digest_path": "docs/literature/digests/chourasiya-simonic-2025-explicit-ingham.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave10b-audit (Antigravity + arXiv:2507.15184v2 full-text HTML §§1-2.2 audit + verify_batch_10b.py §5)",
+    "summary": "已逐式精读 arXiv:2507.15184v2 HTML 原文 §§1-2.2（含完整 Table 1、Table 2 与 Table 3），并在 verify_batch_10b.py §5 复核全部 16 行 Table 1 单调性、对数指数 (7-5 sigma)/(2-sigma) 优势、与 KLN/Bellotti 的精确区间穿越点及四阶矩 eq. (8) 常数拼接；须注意系未评审 v2 预印本、仅限 zeta(s) 尚未推广至 Dirichlet L-函数，且参数优化依赖 Mathematica 数值搜索。",
+    "caveats": [
+      "未评审预印本与 Mathematica 数值寻优说明：本文为 arXiv:2507.15184v2（2025-09-30）预印本；正文注脚 8 与 §2.2 注明 11 维四阶矩参数与 FindMinimum 优化由 Mathematica 随机搜索完成（任何满足 Theorem 2 约束的参数组均可给出合法上界，但若纳入 Lean 4 仍需独立区间算术核验数值积分 M_2(3000) 与 M_2(3000, 6000)）。",
+      "sigma > 7/8 高位渐近劣势：在 sigma > 7/8 时 Ingham 指数 3(1-sigma)/(2-sigma) 大于 KLN 的 (8/3)(1-sigma) 与 Bellotti 无对数指数 1.448(1-sigma)；虽然本文更低的对数指数 (7-5 sigma)/(2-sigma) 使其在中等高度（例如 sigma=0.95、T=10^50）仍具竞争力，但极大 T 下应切换至 KLN 或 Bellotti (2024)。",
+      "仅覆盖黎曼 zeta 函数：作者明确指出向 Dirichlet L-函数的推广（需显式化引理 5-8 与 13）留待后续研究，不能直接当作 L(s, chi) 显式零点密度界引用。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2507.15184",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2507.15184v2）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2507.15184.pdf",
+        "notes": "arXiv 官方开放 PDF（31 页，arXiv:2507.15184v2，2025-09-30）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（arXiv:2507.15184v2）；本仓坚持严格非营利公益学术定位，仅收录独立撰写的摘要、核查记录与官方指针，不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2507.15184v2",
+    "versions": [
+      {
+        "version": "arXiv:2507.15184v1",
+        "date": "2025-07-21",
+        "note": "Initial arXiv preprint"
+      },
+      {
+        "version": "arXiv:2507.15184v2",
+        "date": "2025-09-30",
+        "note": "Revised arXiv preprint (31 pp.; verified HTML §§1-2.2)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

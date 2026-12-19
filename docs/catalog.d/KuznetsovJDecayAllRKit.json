@@ -1,0 +1,19 @@
+{
+  "id": "KuznetsovJDecayAllRKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "把 KuznetsovJDecayKit 的 Maass J 衰减从 1 ≤ r 推广到全部 0 < r。norm_besselJ_maass_difference_div_sinh_le_all_r 给出 ‖J_{2ir}(x) − J_{−2ir}(x)‖ / (2 sinh(πr)) ≤ e^{(x/2)²} · √(cosh(πr) / (πr · sinh(πr)))（0 < r、0 < x），norm_maassJTransform_le_spectral_all_r 给出紧区间 [a,b]（0 < a、连续权）上 maassJTransform 的同因子界。保留的是精确因子 √(cosh(πr)/(πr·sinh(πr))) 而不是上游的简化因子 √(2/(πr))；在 r ≥ 1 上精确因子更小，故本模块的界更强并蕴含上游的界。本模块不处理含 0 的窗口，不证 r = 0 的可去值，也不证任何 Kuznetsov 恒等式或迹公式",
+  "path": "lean/GoldbachCircleToolkit/KuznetsovJDecayAllRKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BesselJDecayAllR.norm_besselJ_maass_difference_div_sinh_le_all_r",
+    "GoldbachCircleToolkit.KuznetsovBesselTransforms.norm_maassJTransform_le_spectral_all_r"
+  ],
+  "references": [
+    "lean/Examples/KuznetsovJDecayAllRKitDemo.lean",
+    "docs/attribution.d/KuznetsovJDecayAllRKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KuznetsovJDecayAllRKit",
+  "imports": [
+    "GoldbachCircleToolkit.KuznetsovJDecayKit"
+  ]
+}

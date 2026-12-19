@@ -1,0 +1,22 @@
+{
+  "id": "MellinInvVerticalKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "逆 Mellin 变换沿竖直线的可积性判据、范数界，以及核函数上的加性与复数列乘律",
+  "path": "lean/GoldbachCircleToolkit/MellinInvVerticalKit.lean",
+  "symbols": [
+    "integrable_mellinInv_integrand",
+    "norm_mellinInv_le",
+    "mellinInv_add",
+    "mellinInv_const_smul",
+    "mellinInv_sub"
+  ],
+  "references": [
+    "docs/attribution.d/MellinInvVerticalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.MellinInvVerticalKit",
+  "imports": [
+    "Mathlib.Analysis.MellinInversion",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+  ]
+}

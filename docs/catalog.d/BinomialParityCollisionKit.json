@@ -1,0 +1,25 @@
+{
+  "id": "BinomialParityCollisionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "二项分布偶数与奇数结果的质量公式，以及单坐标和独立非同分布坐标的计数碰撞概率上界。",
+  "path": "lean/GoldbachCircleToolkit/BinomialParityCollisionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BinomialParityCollision.mass",
+    "GoldbachCircleToolkit.BinomialParityCollision.generating_sum",
+    "GoldbachCircleToolkit.BinomialParityCollision.parity_masses",
+    "GoldbachCircleToolkit.BinomialParityCollision.collision_le",
+    "GoldbachCircleToolkit.BinomialParityCollision.product_collision_le"
+  ],
+  "references": [
+    "docs/attribution.d/BinomialParityCollisionKit.md",
+    "lean/Examples/BinomialParityCollisionKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.BinomialParityCollisionKit",
+  "imports": [
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic"
+  ]
+}

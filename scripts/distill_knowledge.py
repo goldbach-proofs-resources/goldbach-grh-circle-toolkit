@@ -14,7 +14,7 @@ Implements three deterministic, zero-LLM capabilities for `goldbach-proofs-resou
        method, sieve weights, Buchstab & parity barriers
      - `L3_CONDITIONAL_GRH_FRONTIER`: Conditional GRH explicit bounds & major-arc bridges
    Computes a composite `0-100` Value Score in `docs/knowledge_distillation_index.json`
-   while emitting a count-free SSOT Markdown navigation guide (`docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
+   while emitting a count-free SSOT Markdown navigation guide (`docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
 
 2. **Secondary Distillation & Signal-to-Noise Grading on Research Attempts (`distill`)**:
    Audits `docs/attempts/*.md` and `research_handoff/reports/*.md` alongside their
@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import sys
 import time
@@ -53,6 +54,16 @@ import audit_statements as A  # noqa: E402
 import ci_pr_gate as G  # noqa: E402
 import lemma_index as L  # noqa: E402
 import snapshot_rankings as SR  # noqa: E402
+
+
+def _configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
 
 # ---------------------------------------------------------------------------
 # 0. Term-Mode & `let`-Safe Declaration Statement Extractor
@@ -464,21 +475,176 @@ QUANT_DEFICIT_RE = re.compile(
     re.I,
 )
 KIT_REF_RE = re.compile(r"\b[A-Z][A-Za-z0-9]+Kit\b|\bGreedyHittingSet\b|\bTwistedPrimeSumGRH\b")
+MD_REL_LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
+_DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
+_POSITIVE_SEEMS_FALSE_RE = re.compile(
+    r"\bstatement_seems_false\b[ \t]*[:=][ \t]*(?:true|yes|是|1)\b",
+    re.I,
+)
 
 
-def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
+def _extract_shard_table_fields(shard_text: str) -> tuple[str, str]:
+    """Extract `(topic_cell, status_cell)` from a `docs/attempts/index.d/*.md` table card."""
+    for raw_ln in shard_text.splitlines():
+        ln = raw_ln.strip()
+        if not ln.startswith("|") or not ln.endswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        if all(set(c) <= {":", "-", " "} for c in cells if c):
+            continue
+        if cells[0] in ("日期", "Date", "date"):
+            continue
+        return cells[1], cells[2]
+    return "", ""
+
+
+def discover_attempt_documents(root: Path) -> list[tuple[Path, Path | None]]:
+    """Discover all attempt writeups under `docs/attempts/` paired with optional `index.d/*.md` shards.
+
+    Supports:
+    - Legacy & sharded top-level writeups `docs/attempts/YYYY-MM-DD-<slug>.md`
+      paired with `docs/attempts/index.d/YYYY-MM-DD-<slug>.md` (zero double-counting);
+    - Subdirectory writeups `docs/attempts/<slug>/README.md` when no top-level `<slug>.md` exists;
+    - Shard-only cards `docs/attempts/index.d/<slug>.md` that have no separate `.md` body.
+    """
+    root = root.resolve()
+    attempts_dir = root / "docs" / "attempts"
+    if not attempts_dir.is_dir():
+        return []
+
+    index_dir = attempts_dir / "index.d"
+    shard_for_doc: dict[Path, Path] = {}
+    extra_docs: list[Path] = []
+
+    if index_dir.is_dir():
+        for shard_md in sorted(index_dir.glob("*.md")):
+            if not shard_md.is_file() or shard_md.name.upper() == "README.MD":
+                continue
+            shard_text = shard_md.read_text(encoding="utf-8", errors="replace")
+            linked_md: Path | None = None
+            for m in MD_REL_LINK_RE.finditer(shard_text):
+                target = m.group(1).split("#", 1)[0].strip()
+                if not target or target.lower().startswith(("http://", "https://", "mailto:")) or target.startswith("/"):
+                    continue
+                cand = (shard_md.parent / target).resolve()
+                try:
+                    cand_rel = cand.relative_to(attempts_dir.resolve())
+                except ValueError:
+                    continue
+                if (
+                    cand.is_file()
+                    and cand.suffix.lower() == ".md"
+                    and cand_rel.parts[0] != "index.d"
+                    and cand != (attempts_dir / "README.md").resolve()
+                ):
+                    linked_md = cand
+                    break
+
+            same_stem_md = (attempts_dir / f"{shard_md.stem}.md").resolve()
+            subdir_readme = (attempts_dir / shard_md.stem / "README.md").resolve()
+            if linked_md is not None:
+                primary = linked_md
+            elif same_stem_md.is_file():
+                primary = same_stem_md
+            elif subdir_readme.is_file():
+                primary = subdir_readme
+            else:
+                primary = shard_md.resolve()
+
+            shard_for_doc[primary] = shard_md.resolve()
+            extra_docs.append(primary)
+
+    candidates: list[Path] = []
+    top_dateless_slugs: set[str] = set()
+    for md in sorted(attempts_dir.glob("*.md")):
+        if md.is_file() and md.name.upper() != "README.MD":
+            candidates.append(md.resolve())
+            top_dateless_slugs.add(_DATE_PREFIX_RE.sub("", md.stem))
+
+    for sub_readme in sorted(attempts_dir.glob("*/README.md")):
+        if not sub_readme.is_file() or sub_readme.parent.name == "index.d":
+            continue
+        sub_name = sub_readme.parent.name
+        top_md = (attempts_dir / f"{sub_name}.md").resolve()
+        if not top_md.is_file() and sub_name not in top_dateless_slugs:
+            candidates.append(sub_readme.resolve())
+
+    candidates.extend(extra_docs)
+
+    seen: set[Path] = set()
+    ordered: list[tuple[Path, Path | None]] = []
+    for doc in sorted(candidates, key=lambda p: p.relative_to(root).as_posix()):
+        if doc in seen:
+            continue
+        seen.add(doc)
+        ordered.append((doc, shard_for_doc.get(doc)))
+    return ordered
+
+
+def resolve_repo_commit(snap: dict[str, Any]) -> str | None:
+    """Resolve toolkit commit SHA across `snapshot_rankings` v2 (`toolkit_commit`) and v1 (`repo_commit`)."""
+    for key in ("toolkit_commit", "repo_commit"):
+        val = snap.get(key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return None
+
+
+def distill_attempt_document(
+    md_path: Path,
+    root: Path,
+    *,
+    index_shard: Path | None = None,
+) -> dict[str, Any]:
     """Score & distill a research attempt / handoff Markdown file into a structured Barrier Card."""
+    root = root.resolve()
+    md_path = md_path.resolve()
     rel = md_path.relative_to(root).as_posix()
     text = md_path.read_text(encoding="utf-8", errors="replace")
+
+    if index_shard is None:
+        attempts_dir = (root / "docs" / "attempts").resolve()
+        if md_path.parent == attempts_dir:
+            auto_shard = attempts_dir / "index.d" / md_path.name
+            if auto_shard.is_file():
+                index_shard = auto_shard.resolve()
+        elif md_path.name.upper() == "README.MD" and md_path.parent.parent == attempts_dir:
+            auto_shard = attempts_dir / "index.d" / f"{md_path.parent.name}.md"
+            if auto_shard.is_file():
+                index_shard = auto_shard.resolve()
+
+    shard_text = ""
+    shard_rel: str | None = None
+    if index_shard is not None and index_shard.is_file():
+        index_shard = index_shard.resolve()
+        shard_rel = index_shard.relative_to(root).as_posix()
+        if index_shard != md_path:
+            shard_text = index_shard.read_text(encoding="utf-8", errors="replace")
+
+    combined_text = f"{text}\n{shard_text}" if shard_text else text
+    topic_cell, status_cell = _extract_shard_table_fields(shard_text or (text if md_path.parent.name == "index.d" else ""))
+
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    title = next((ln.lstrip("# ").strip() for ln in lines if ln.startswith("#")), md_path.stem)
+    fallback_title = topic_cell or (md_path.parent.name if md_path.name.upper() == "README.MD" else md_path.stem)
+    title = next((ln.lstrip("# ").strip() for ln in lines if ln.startswith("#")), fallback_title)
 
-    task_ids = sorted(set(TASK_ID_RE.findall(text)))
-    cut_refs = sorted(set(CUT_HEX_RE.findall(text)))
-    kit_refs = sorted(set(KIT_REF_RE.findall(text)))
-    quant_matches = QUANT_DEFICIT_RE.findall(text)
+    task_ids = sorted(set(TASK_ID_RE.findall(combined_text)))
+    cut_refs = sorted(set(CUT_HEX_RE.findall(combined_text)))
+    kit_refs = sorted(set(KIT_REF_RE.findall(combined_text)))
+    quant_matches = QUANT_DEFICIT_RE.findall(combined_text)
 
-    companion_dir = md_path.with_suffix("")
+    if md_path.name.upper() == "README.MD":
+        companion_dir = md_path.parent
+    elif md_path.parent.name == "index.d":
+        companion_dir = md_path.parent.parent / md_path.stem
+        if not companion_dir.is_dir():
+            companion_dir = md_path.parent.parent / _DATE_PREFIX_RE.sub("", md_path.stem)
+    else:
+        companion_dir = md_path.with_suffix("")
+        if not companion_dir.is_dir():
+            companion_dir = md_path.parent / _DATE_PREFIX_RE.sub("", md_path.stem)
     sorry_free_lean_files: list[str] = []
     sorry_lean_files: list[str] = []
     sorry_free_decl_count = 0
@@ -499,10 +665,10 @@ def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
         for pf in sorted(companion_dir.rglob("*.py")):
             companion_scripts.append(pf.relative_to(root).as_posix())
 
-    if any(w in text for w in ("坏切题", "常数倒挂", "statement_seems_false", "假命题")):
+    if any(w in combined_text for w in ("坏切题", "常数倒挂", "假命题")) or bool(_POSITIVE_SEEMS_FALSE_RE.search(combined_text)):
         outcome = "REFUTED_CONSTANT_DEFICIT"
         action_guide = "避开正面强攻：题面常数超过主弧渐近真值（坏切题），优先复核数值反例与切题边界"
-    elif any(w in text for w in ("等价完整父题", "超 RH", "真但不可证", "missing_lemma")):
+    elif any(w in combined_text for w in ("等价完整父题", "超 RH", "真但不可证", "missing_lemma")):
         outcome = "HARD_EQUIVALENCE_BARRIER"
         action_guide = "谨慎评估难度：子题在代数上等价于完整父题或深层奇偶障碍，仅在具备新解析输入时介入"
     elif sorry_free_decl_count > 0:
@@ -518,7 +684,7 @@ def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
     takeaway = ""
     in_concl = False
     for ln in lines:
-        if re.match(r"^#{1,3}\s*(?:0\.?\s*)?(?:核心结论|结论|Summary|Conclusion|Key Findings)", ln, re.I):
+        if re.match(r"^#{1,3}\s*(?:0\.?\s*)?(?:核心结论|结论|一句话|Summary|Conclusion|Key Findings)", ln, re.I):
             in_concl = True
             continue
         if in_concl and ln.startswith("#"):
@@ -533,6 +699,13 @@ def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
             if not ln.startswith((">", "#", "|", "```")) and len(ln) >= 15:
                 takeaway = ln.replace("**", "")[:180]
                 break
+    if not takeaway and status_cell:
+        cleaned_status = status_cell.replace("**", "").strip()
+        if topic_cell:
+            cleaned_topic = topic_cell.replace("**", "").strip()
+            takeaway = f"{cleaned_topic} — {cleaned_status}"[:180]
+        else:
+            takeaway = cleaned_status[:180]
 
     if sorry_free_decl_count >= 3:
         ev_score = 35
@@ -565,6 +738,7 @@ def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
 
     return {
         "path": rel,
+        "index_shard": shard_rel,
         "title": title,
         "task_ids": task_ids,
         "cut_refs": cut_refs,
@@ -586,9 +760,14 @@ def distill_attempt_document(md_path: Path, root: Path) -> dict[str, Any]:
 def build_distillation_index(
     root: Path,
     upstream_root: Path | None = None,
+    *,
+    snapshot: dict[str, Any] | None = None,
+    include_commit: bool = False,
 ) -> dict[str, Any]:
     root = root.resolve()
-    snap = SR.compute_snapshot(root, upstream_root=upstream_root)
+    snap = snapshot if snapshot is not None else SR.compute_snapshot(root, upstream_root=upstream_root)
+    record_commit = upstream_root is not None or include_commit or snapshot is not None
+    repo_commit = resolve_repo_commit(snap) if record_commit else None
     catalog_entries = SR._load_catalog_entries(root)
     cat_by_path = {str(e.get("path", "")).replace("\\", "/"): e for e in catalog_entries}
 
@@ -645,12 +824,8 @@ def build_distillation_index(
     enriched_modules.sort(key=lambda x: (-float(x["value_score"]), x["layer"], x["id"]))
 
     attempt_cards: list[dict[str, Any]] = []
-    attempts_dir = root / "docs" / "attempts"
-    if attempts_dir.is_dir():
-        for md in sorted(attempts_dir.glob("*.md")):
-            if md.name.upper() == "README.MD":
-                continue
-            attempt_cards.append(distill_attempt_document(md, root))
+    for md, shard_md in discover_attempt_documents(root):
+        attempt_cards.append(distill_attempt_document(md, root, index_shard=shard_md))
     reports_dir = root / "research_handoff" / "reports"
     if reports_dir.is_dir():
         for md in sorted(reports_dir.glob("*.md")):
@@ -660,18 +835,24 @@ def build_distillation_index(
 
     attempt_cards.sort(key=lambda c: (-int(c["value_score"]), c["path"]))
     grade_counts = Counter(c["grade"] for c in attempt_cards)
+    sharded_attempts = sum(1 for c in attempt_cards if c.get("index_shard"))
 
     return {
         "schema": "goldbach_knowledge_distillation.v1",
-        "repo_commit": snap.get("repo_commit"),
+        "repo_commit": repo_commit,
         "upstream_commit": snap.get("upstream_commit"),
-        "generation_mode": "with_upstream" if upstream_root is not None else "repo_only_reproducible",
+        "generation_mode": (
+            "with_upstream"
+            if upstream_root is not None
+            else ("repo_with_commit" if repo_commit is not None else "repo_only_reproducible")
+        ),
         "summary": {
             "total_lean_modules": len(enriched_modules),
             "general_lean_l1_modules": sum(1 for x in enriched_modules if x["general_lean_reusable"]),
             "layers": dict(sorted(layer_counts.items())),
             "domains": dict(sorted(domain_counts.items())),
             "attempt_records_scanned": len(attempt_cards),
+            "attempt_index_shards_linked": sharded_attempts,
             "attempt_grades": dict(sorted(grade_counts.items())),
             "needs_formal_anchor_count": grade_counts.get(GRADE_LOW_SIGNAL, 0),
         },
@@ -692,16 +873,37 @@ def build_distillation_index(
     }
 
 
-def render_distillation_markdown(data: dict[str, Any]) -> str:
+DEFAULT_MD_DIR = "docs/tooling"  # where docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md lives
+
+
+def md_dir_for(root: Path, md_out: Path | None) -> str:
+    """Repo-relative POSIX folder of ``md_out``; DEFAULT_MD_DIR when it is outside ``root``."""
+    if md_out is None:
+        return DEFAULT_MD_DIR
+    try:
+        rel = md_out.resolve().parent.relative_to(Path(root).resolve())
+    except ValueError:
+        return DEFAULT_MD_DIR
+    return rel.as_posix() or "."
+
+
+def render_distillation_markdown(data: dict[str, Any], *, md_dir: str = DEFAULT_MD_DIR) -> str:
     """Render an SSOT-compliant Markdown navigation guide WITHOUT hardcoded total module /
     declaration / example counts in prose, section headers, or table columns (all exact
     numeric counts and scores live in `docs/knowledge_distillation_index.json`).
+
+    ``md_dir`` is the repo-relative folder the guide is written to; every relative link
+    is computed from it, so the guide's links resolve wherever it is placed.
     """
+
+    def link(repo_path: str) -> str:
+        return posixpath.relpath(repo_path, md_dir)
+
     lines = [
         "# 工具总库四层分类导航与内部知识二次蒸馏总览",
         "",
         "> 本导览由 `python scripts/distill_knowledge.py distill --root .` 基于纯确定性规则生成（零大模型推理）。",
-        "> 遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定，本文档不写死模块总数或逐模块声明计数，所有定量指标、价值分与上游复用统计统一存放于机器可读索引 [`knowledge_distillation_index.json`](./knowledge_distillation_index.json)。",
+        f"> 遵循仓库单一事实源（SSOT，`CONTRIBUTING.md` §4.1）约定，本文档不写死模块总数或逐模块声明计数，所有定量指标、价值分与上游复用统计统一存放于机器可读索引 [`knowledge_distillation_index.json`]({link('docs/knowledge_distillation_index.json')})。",
         "",
         "## 一、组织级仓库定位与四层架构定义",
         "",
@@ -739,7 +941,7 @@ def render_distillation_markdown(data: dict[str, Any]) -> str:
             guide = str(m["when_to_use"]).replace("|", "\\|")
             syms = ", ".join(f"`{s.split('.')[-1]}`" for s in m["canonical_theorems"][:2]) or "—"
             lines.append(
-                f"| [`{m['id']}`](../{m['path']}) | {dom_zh} | `{m['ranking_tier']}` | {syms} | {guide} |"
+                f"| [`{m['id']}`]({link(m['path'])}) | {dom_zh} | `{m['ranking_tier']}` | {syms} | {guide} |"
             )
         lines.append("")
 
@@ -755,9 +957,19 @@ def render_distillation_markdown(data: dict[str, Any]) -> str:
     ]
     for c in data["distilled_barrier_cards"]:
         t_str = ", ".join(c["task_ids"][:2] or c["cut_refs"][:2]) or "通用专题"
-        summary_line = (f"{c['takeaway']} → **{c['action_guidance']}**" if c["takeaway"] else c["action_guidance"]).replace("|", "\\|")
+        takeaway_plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", c["takeaway"])
+        takeaway_plain = re.sub(r"\[([^\]]+)\]\([^)]*$", r"\1", takeaway_plain)
+        summary_line = (
+            f"{takeaway_plain} → **{c['action_guidance']}**"
+            if takeaway_plain
+            else c["action_guidance"]
+        ).replace("|", "\\|")
+        doc_label = Path(c["path"]).parent.name if Path(c["path"]).name.upper() == "README.MD" else Path(c["path"]).name
+        file_cell = f"[`{doc_label}`]({link(c['path'])})"
+        if c.get("index_shard") and c["index_shard"] != c["path"]:
+            file_cell += f" · [`index.d`]({link(c['index_shard'])})"
         lines.append(
-            f"| **`{c['grade']}`** | [`{Path(c['path']).name}`](../{c['path']}) | "
+            f"| **`{c['grade']}`** | {file_cell} | "
             f"`{t_str}` | `{c['outcome']}` | {summary_line} |"
         )
 
@@ -999,8 +1211,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_dist = sub.add_parser("distill", help="Build L0-L3 toolkit taxonomy, value scores, and distilled barrier cards")
     p_dist.add_argument("--root", type=Path, default=REPO_ROOT, help="Toolkit repository root")
     p_dist.add_argument("--upstream", type=Path, default=None, help="Optional upstream goldbach-proofs checkout for live reuse counts")
+    p_dist.add_argument(
+        "--include-commit",
+        action="store_true",
+        help="Embed git HEAD commit SHA in repo-only mode (default omits HEAD so repo_only_reproducible stays commit-invariant)",
+    )
     p_dist.add_argument("--json-out", type=Path, default=None, help="Output JSON path")
     p_dist.add_argument("--md-out", type=Path, default=None, help="Output Markdown guide path")
+    p_dist.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify --json-out / --md-out match freshly distilled output byte-for-byte without writing",
+    )
 
     p_mine = sub.add_parser("mine-upstream", help="Mine frequently re-proved pure-Mathlib lemmas across upstream Conjectures/")
     p_mine.add_argument("--root", type=Path, default=REPO_ROOT, help="Toolkit repository root")
@@ -1024,13 +1246,38 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_utf8_stdio()
     args = build_parser().parse_args(argv)
     if args.command == "distill":
-        data = build_distillation_index(args.root, upstream_root=args.upstream)
-        md = render_distillation_markdown(data)
+        data = build_distillation_index(
+            args.root,
+            upstream_root=args.upstream,
+            include_commit=args.include_commit,
+        )
+        md = render_distillation_markdown(data, md_dir=md_dir_for(args.root, args.md_out))
+        json_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        if args.check:
+            targets: list[tuple[Path, str]] = []
+            if args.json_out:
+                targets.append((args.json_out, json_text))
+            if args.md_out:
+                targets.append((args.md_out, md))
+            if not targets:
+                targets.append((args.root / "docs" / "knowledge_distillation_index.json", json_text))
+            stale: list[str] = []
+            for path, expected in targets:
+                if not path.is_file():
+                    stale.append(f"{path} (missing)")
+                elif path.read_bytes() != expected.encode("utf-8"):
+                    stale.append(f"{path} (out of date)")
+            if stale:
+                print("FAIL: knowledge distillation artifact(s) stale: " + ", ".join(stale))
+                return 1
+            print(f"PASS: knowledge distillation artifact(s) up to date ({len(targets)} checked).")
+            return 0
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
-            args.json_out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+            args.json_out.write_text(json_text, encoding="utf-8", newline="\n")
         if args.md_out:
             args.md_out.parent.mkdir(parents=True, exist_ok=True)
             args.md_out.write_text(md, encoding="utf-8", newline="\n")

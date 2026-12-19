@@ -1,0 +1,13 @@
+{
+  "id": "PowerSeriesConvertKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Convert convergence of a real-coefficient power series at every real radius into absolute convergence of the complex version at every complex point, and exhibit a polynomial as the sum of its coefficient power series with radius top.",
+  "path": "lean/GoldbachCircleToolkit/PowerSeriesConvertKit.lean",
+  "import": "GoldbachCircleToolkit.PowerSeriesConvertKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.PowerSeriesConvert.summable_everywhere",
+    "GoldbachCircleToolkit.PowerSeriesConvert.poly_hasFPowerSeries"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "JacobsonSurjLiftKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Jacobson 根理想商上的满射提升与 Nakayama 核心：B = A/I 上的模满射可提升为 A 上的模满射（有限生成模）",
+  "path": "lean/GoldbachCircleToolkit/JacobsonSurjLiftKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.JacobsonSurjLift.exists_surjective_lift",
+    "GoldbachCircleToolkit.JacobsonSurjLift.eq_top_of_sup_eq_top",
+    "GoldbachCircleToolkit.JacobsonSurjLift.tensorEquivQuot_tmul_one"
+  ],
+  "references": [
+    "docs/attribution.d/JacobsonSurjLiftKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.JacobsonSurjLiftKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

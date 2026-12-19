@@ -33,7 +33,9 @@ Six deterministic gates (`evaluate` subcommand):
       * Worked-example & catalog registration gate for new toolkit modules.
       * Alpha-canonicalized AST type deduplicator (catches binder-renamed exact
         duplicates in `O(1)` hash lookup) + fast IDF-weighted token-shingle cosine
-        near-duplicate classifier (`~5 ms`, zero LLM tokens).
+        near-duplicate classifier (`~5 ms`, zero LLM tokens). One new or statement-changed
+        public theorem at `NEAR_DUP_BLOCK` (0.90) or above blocks, unless its docstring
+        names the existing theorem.
   - `G5_LEAN_KERNEL_REPLAY`:
       Computes the minimal incremental topological closure of changed Lean modules,
       compiles with `lean` (enforcing zero compiler warnings on changed modules),
@@ -495,6 +497,31 @@ def run_gate3_governance_and_tests(
     for p in cat_problems:
         problems.append(f"tool_catalog: {p}")
 
+    # Informational only. Lean source text cannot reliably classify the mathematics.
+    tier1_dir = pr_root / "lean" / "GoldbachCircleToolkit"
+    for change in changes or []:
+        rel = change["path"]
+        path = pr_root / rel
+        if change["status"] != "A" or path.parent != tier1_dir or path.suffix != ".lean":
+            continue
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            source = path.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError):
+            continue  # Existing checks own file-read and encoding failures.
+        if "Mathlib" in cat_mod.parse_lean_imports(source):
+            warnings.append(
+                f"[TIER1_FULL_MATHLIB] {rel}: imports all of Mathlib; "
+                "consider targeted Mathlib.* imports where practical."
+            )
+        line_count = source.count("\n") + bool(source and not source.endswith("\n"))
+        if line_count > 1200:
+            warnings.append(
+                f"[TIER1_LARGE_MODULE] {rel}: {line_count} lines (over 1200); "
+                "consider splitting independently reusable results where practical."
+            )
+
     # 3b. Trusted check_links
     links_script = base_root / "scripts" / "check_links.py"
     if not links_script.is_file():
@@ -860,6 +887,44 @@ def _load_all_catalog_paths(root: Path) -> set[str]:
 
 RELATED_WARN_MAX = 5  # per-theorem related-results warnings; the rest are counted, all are in the table
 
+# One new or statement-changed public theorem at this JEV score or above blocks on its own,
+# unless its docstring names the existing theorem (an intended wrapper, specialisation or
+# generalisation). Calibrated on every merged toolkit PR up to #437: see
+# docs/tooling/RELATED_DUPLICATE_CHECK.md, "G4's near-duplicate block (JEV)".
+NEAR_DUP_BLOCK = 0.90
+
+_TRAILING_ATTR_RE = re.compile(r"@\[[^\]]*\]\s*\Z")
+
+
+def decl_docstring(raw_src: str, line: int) -> str:
+    """The `/-- ... -/` docstring right before the declaration starting on `line` (1-based),
+    skipping attribute lines between them; empty if there is none."""
+    head = "".join(raw_src.splitlines(keepends=True)[: max(line - 1, 0)]).rstrip()
+    while True:
+        m = _TRAILING_ATTR_RE.search(head)
+        if not m:
+            break
+        head = head[: m.start()].rstrip()
+    if not head.endswith("-/"):
+        return ""
+    start = head.rfind("/-")  # the comment that ends here: a docstring only if it opens with `/--`
+    return head[start + 3 : -2] if start >= 0 and head.startswith("/--", start) else ""
+
+
+def docstring_names_theorem(doc: str, full_name: str, module: str = "") -> bool:
+    """Whether `doc` names `full_name` by a dotted suffix of at least two components
+    (`Red2Tools.foo`, `GoldbachCircleToolkit.Red2Tools.foo`) or by its kit file and short
+    name (`Red2SwitchingAndAnalyticToolsKit.foo`). A bare short name does not count:
+    a restatement often reuses the short name itself."""
+    parts = full_name.split(".")
+    names = {".".join(parts[i:]) for i in range(len(parts) - 1)}
+    if module:
+        names.add(f"{module.split('.')[-1]}.{parts[-1]}")
+    for tok in re.split(r"[\s`(),;:\[\]{}]+", doc):
+        if tok.lstrip("@").rstrip(".") in names:
+            return True
+    return False
+
 
 def run_gate4_math_quality_and_dedup(
     base_root: Path,
@@ -867,6 +932,7 @@ def run_gate4_math_quality_and_dedup(
     changes: list[dict[str, str]],
     near_dup_warn: float = 0.80,
     near_dup_block_ratio: float = 0.60,
+    near_dup_block: float = NEAR_DUP_BLOCK,
 ) -> dict[str, Any]:
     audit_script = base_root / "scripts" / "audit_statements.py"
     if not audit_script.is_file():
@@ -1033,6 +1099,16 @@ def run_gate4_math_quality_and_dedup(
             problems.append(f"[EMPTY_MODULE] {rel}: declares zero public theorems/lemmas")
             continue
 
+        # Statements of the base version of a modified module: only theorems the PR adds
+        # or whose statement it changes can block as near-duplicates.
+        base_canon: dict[str, str] = {}
+        base_file = base_root / rel
+        if status == "M" and base_file.is_file():
+            base_decls, _ = L.scan_module(mod_name, base_file.read_text(encoding="utf-8", errors="replace"))
+            base_canon = {
+                bd["name"]: alpha_canonical_type(bd["statement"], L) for bd in base_decls if not bd["private"]
+            }
+
         # Check worked-example & catalog registration on newly added pure-Mathlib kits
         if status == "A" and rel.startswith("lean/GoldbachCircleToolkit/"):
             if rel not in catalog_paths:
@@ -1121,6 +1197,21 @@ def run_gate4_math_quality_and_dedup(
                 )
                 if best_score >= 0.92:
                     high_sim_count += 1
+                is_new = status == "A" or base_canon.get(d_name) != canon
+                if is_new and best_score >= near_dup_block:
+                    where = f"`{best_match['name']}` ({best_match['path']}:{best_match['line']})"
+                    doc = decl_docstring(raw, d_line)
+                    if docstring_names_theorem(doc, best_match["name"], best_match["module"]):
+                        warnings.append(
+                            f"[NEAR_DUPLICATE_NAMED:{best_score:.2f}] {rel}:{d_line} `{d_name}` closely resembles "
+                            f"{where}; its docstring names that theorem, so the overlap is taken as intended"
+                        )
+                    else:
+                        problems.append(
+                            f"[NEAR_DUPLICATE_THEOREM:{best_score:.2f}] {rel}:{d_line} `{d_name}` closely resembles "
+                            f"{where}. If it restates that theorem, use the existing one; if it is an intended "
+                            "wrapper, specialisation or generalisation, name the existing theorem in its docstring"
+                        )
 
         # 2e. Proof-body vacuous closure check (`P1` + junk-value proof lemmas)
         for ph in A.scan_proof(raw, refutation=False):
@@ -1374,6 +1465,66 @@ def _confirm_related_pairs(
     }
 
 
+def _compute_module_ancestors(plan: list[tuple[str, Path]]) -> dict[str, set[str]]:
+    """Return `{mod_name: transitive_ancestor_modules_in_plan}` from `import` headers."""
+    import_line_re = re.compile(r"^\s*(?:public\s+|meta\s+)*import\s+(.*)$")
+    mod_tok_re = re.compile(r"\b((?:GoldbachCircleToolkit|Examples)(?:\.[A-Za-z0-9_']+)*)\b")
+    plan_mods = {m for m, _ in plan}
+    direct_deps: dict[str, set[str]] = {m: set() for m, _ in plan}
+    for mod_name, src in plan:
+        in_block = 0
+        for raw_line in src.read_text(encoding="utf-8", errors="replace").splitlines():
+            if in_block > 0:
+                in_block += raw_line.count("/-") - raw_line.count("-/")
+                if in_block < 0:
+                    in_block = 0
+                continue
+            stripped = raw_line.lstrip()
+            if stripped.startswith("/-"):
+                in_block += raw_line.count("/-") - raw_line.count("-/")
+                if in_block < 0:
+                    in_block = 0
+                continue
+            if not stripped or stripped.startswith("--"):
+                continue
+            line_no_comment = raw_line.split("--", 1)[0]
+            m_line = import_line_re.match(line_no_comment)
+            if m_line:
+                for dep in mod_tok_re.findall(m_line.group(1)):
+                    if dep in plan_mods and dep != mod_name:
+                        direct_deps[mod_name].add(dep)
+
+    ancestors: dict[str, set[str]] = {}
+    for mod_name in plan_mods:
+        seen: set[str] = set()
+        stack = list(direct_deps[mod_name])
+        while stack:
+            cur = stack.pop()
+            if cur not in seen:
+                seen.add(cur)
+                stack.extend(direct_deps.get(cur, ()))
+        ancestors[mod_name] = seen
+    return ancestors
+
+
+def _stage_olean_closure(build_dir: Path, iso_dir: Path, keep_mods: set[str]) -> None:
+    """Stage only the `.olean` files for `keep_mods` into `iso_dir` (hardlink or copy)."""
+    iso_dir.mkdir(parents=True, exist_ok=True)
+    for m in sorted(keep_mods):
+        rel_olean = Path(*m.split(".")).with_suffix(".olean")
+        src_olean = build_dir / rel_olean
+        if not src_olean.is_file():
+            continue
+        dst_olean = iso_dir / rel_olean
+        dst_olean.parent.mkdir(parents=True, exist_ok=True)
+        if dst_olean.exists():
+            continue
+        try:
+            os.link(src_olean, dst_olean)
+        except OSError:
+            shutil.copy2(src_olean, dst_olean)
+
+
 def run_gate5_lean_kernel_replay(
     pr_root: Path,
     changes: list[dict[str, str]],
@@ -1483,6 +1634,8 @@ def run_gate5_lean_kernel_replay(
             cwd=lean_project,
             env=env,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         ).strip()
     except subprocess.CalledProcessError as exc:
         return {
@@ -1625,13 +1778,37 @@ def run_gate5_lean_kernel_replay(
 
         # Independent `leanchecker -v` fresh C++ kernel replay on every audited module
         # (PR modules run before legacy `Examples`; do not break early so every PR module gets a receipt).
+        # Note: `leanchecker -v <mod_name>` matches modules by `Name.isPrefixOf` across `LEAN_PATH`,
+        # so if `build_dir` also holds unimported `<mod_name>.*` child `.olean`s (e.g. `Examples/*.olean`
+        # alongside `Examples.olean`), stage only `mod_name` + its transitive ancestors into an isolated
+        # `LEAN_PATH` directory so `leanchecker -v Examples` does not replay every `Examples/*` shard!
         if not problems and audited_mods:
+            ancestors_map = _compute_module_ancestors(plan)
+            compiled_set = set(compiled_mods)
             for mod_name in audited_mods:
+                req_mods = ({mod_name} | ancestors_map.get(mod_name, set())) & compiled_set
+                prefix_sub_dir = build_dir.joinpath(*mod_name.split("."))
+                has_prefix_collision = any(
+                    other.startswith(mod_name + ".") and other not in req_mods
+                    for other in compiled_mods
+                ) or (
+                    prefix_sub_dir.is_dir()
+                    and any(
+                        p.is_file()
+                        and ".".join(p.relative_to(build_dir).with_suffix("").parts) not in req_mods
+                        for p in prefix_sub_dir.rglob("*.olean")
+                    )
+                )
+                lc_env = run_env
+                if has_prefix_collision:
+                    iso_dir = build_dir / f"_lc_iso_{mod_name.replace('.', '_')}"
+                    _stage_olean_closure(build_dir, iso_dir, req_mods)
+                    lc_env = dict(env, LEAN_PATH=str(iso_dir) + os.pathsep + base_lean_path)
                 try:
                     lc_res = subprocess.run(
                         [leanchecker_exe, "-v", mod_name],
                         cwd=lean_project,
-                        env=run_env,
+                        env=lc_env,
                         capture_output=True,
                         text=True,
                         encoding="utf-8",
@@ -1970,6 +2147,8 @@ def _Synthesize_pr_checkout_commit(repo_root: Path, base_sha: str, head_sha: str
             ["git", "-C", str(repo_root), "commit-tree", tree_oid, "-p", base_sha, "-p", head_sha, "-m", "ci-pr-gate-ephemeral-merge"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=True,
             env=git_env,
         )
@@ -1979,6 +2158,8 @@ def _Synthesize_pr_checkout_commit(repo_root: Path, base_sha: str, head_sha: str
         ["git", "-C", str(repo_root), "merge-base", base_sha, head_sha],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         env=git_env,
     )
     eff_base = mb.stdout.strip() if mb.returncode == 0 and mb.stdout.strip() else base_sha
@@ -2011,10 +2192,14 @@ def evaluate_github_pr(
     fetched_head = subprocess.check_output(
         ["git", "-C", str(repo_root), "rev-parse", "FETCH_HEAD"],
         text=True,
+        encoding="utf-8",
+        errors="replace",
     ).strip()
     base_sha = subprocess.check_output(
         ["git", "-C", str(repo_root), "rev-parse", f"{remote}/{base_branch}"],
         text=True,
+        encoding="utf-8",
+        errors="replace",
     ).strip()
 
     if fetched_head != expected_head:
@@ -2078,7 +2263,12 @@ def scan_open_pr_queue(
     prs = _gh_json_with_retry(gh_cmd)
 
     subprocess.run(["git", "-C", str(repo_root), "fetch", "--quiet", remote, "main"], check=True)
-    base_sha = subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", f"{remote}/main"], text=True).strip()
+    base_sha = subprocess.check_output(
+        ["git", "-C", str(repo_root), "rev-parse", f"{remote}/main"],
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    ).strip()
 
     items: list[dict[str, Any]] = []
     mergeable_refs: list[tuple[int, str]] = []
@@ -2109,7 +2299,12 @@ def scan_open_pr_queue(
                 )
                 if f_res.returncode != 0:
                     continue
-                head_sha = subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "FETCH_HEAD"], text=True).strip()
+                head_sha = subprocess.check_output(
+                    ["git", "-C", str(repo_root), "rev-parse", "FETCH_HEAD"],
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                ).strip()
                 eff_base_sha, checkout_pr_sha, _ = _Synthesize_pr_checkout_commit(repo_root, base_sha, head_sha)
                 pr_wt = Path(td) / f"pr-{num}"
                 alt_base_wt: Path | None = None
@@ -2184,6 +2379,8 @@ def scan_open_pr_queue(
             ["git", "-C", str(repo_root), "merge-tree", "--write-tree", acc_tree_commit, sha],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             env=_git_ephemeral_env(),
         )
         if mt.returncode == 0:
@@ -2192,6 +2389,8 @@ def scan_open_pr_queue(
                 ["git", "-C", str(repo_root), "commit-tree", tree_oid, "-p", acc_tree_commit, "-p", sha, "-m", f"sim-{num}"],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 env=_git_ephemeral_env(),
             )
             if ct.returncode == 0:
@@ -2250,7 +2449,17 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+def _configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _configure_utf8_stdio()
     args = build_parser().parse_args(argv)
 
     if args.command == "evaluate":

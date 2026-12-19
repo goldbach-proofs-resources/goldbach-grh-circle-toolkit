@@ -1,0 +1,21 @@
+{
+  "id": "GallagherMeanSquareKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "连续实轴 Gallagher 短窗均方不等式、[-1/2, 1/2] 有限 Parseval 恒等式及 Dirichlet 核区间下界。",
+  "path": "lean/GoldbachCircleToolkit/GallagherMeanSquareKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GallagherMeanSquare.eC",
+    "GoldbachCircleToolkit.GallagherMeanSquare.parseval_int_half",
+    "GoldbachCircleToolkit.GallagherMeanSquare.norm_dirichlet_kernel_ge",
+    "GoldbachCircleToolkit.GallagherMeanSquare.gallagher_mean_square_nat"
+  ],
+  "references": [
+    "docs/attribution.d/GallagherMeanSquareKit.md",
+    "lean/Examples/GallagherMeanSquareKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.GallagherMeanSquareKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

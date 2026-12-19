@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "selberg-1943-primes-short-intervals",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On the normal density of primes in small intervals, and the difference between consecutive primes",
+  "title_alt": [
+    "塞尔伯格（1943）论短区间素数的正规密度与相邻素数之差（RH 下 (x, x+Φ(x)log²x] 几乎处处素数定理与间隙二阶矩奠基）"
+  ],
+  "authors": [
+    "Atle Selberg"
+  ],
+  "year": 1943,
+  "language": "en",
+  "venue": "Archiv for Mathematik og Naturvidenskab 47 (1943), no. 6, 87–105",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "prime-distribution-explicit",
+      "zero-density-grh",
+      "goldbach-binary"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "rh"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "ZetaSelbergMeanValueKit",
+      "GoldstonMontgomery1987Kit",
+      "ShortWindowConvolutionKit"
+    ]
+  },
+  "one_line_takeaway": "RH 短区间素数方差理论的开山经典：假设黎曼猜想证明几乎所有短区间 (x, x + Φ(x) log^2 x]（Φ(x) -> infinity）皆含正规密度 ~ Φ(x) log x 个素数，且相邻素数间隙平方和满足 sum_{p_n <= x} (p_{n+1}-p_n)^2 << x log^3 x，直接孕育 Goldston–Montgomery 对关联桥梁与当代短区间哥德巴赫理论。",
+  "key_results": [
+    "Establishes the foundational Selberg short-interval prime variance bound under RH: J(X, H) = int_X^{2X} (psi(x + H) - psi(x) - H)^2 dx << H * X * log^2(2X / H) for 1 <= H <= X.",
+    "Deduces the normal-density short-interval prime theorem under RH: whenever Phi(x) -> infinity (with Phi(x) <= x / log^2 x), almost all intervals (x, x + Phi(x) * log^2 x] contain the asymptotic expected number ~ Phi(x) * log x of primes (with normalized L^2 variance decaying like O(1 / Phi(x))).",
+    "Proves the RH second-moment bound for consecutive prime gaps sum_{p_n <= x} (p_{n+1} - p_n)^2 << x * log^3 x (sharpening Cramér's prime-gap average bounds and directly inspiring Goldston-Montgomery 1987, Goldston 1992, and modern short-interval Goldbach bounds under RH/GRH)."
+  ],
+  "digest_path": "docs/literature/digests/selberg-1943-primes-short-intervals.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11a-classic-audit (pre-DOI Nordic archival record Arch. Math. Naturvid. 47(6), 87-105 + Montgomery-Vaughan / Goldston-Montgomery cross-check + verify_batch_11a.py §2 S_2(x) & short-interval normal density checks)",
+    "summary": "解析数论中连接黎曼猜想、短区间素数方差与相邻素数间隙平方和的里程碑名作，其 L^2 方差积分 J(X, H) 直接对应本仓 ZetaSelbergMeanValueKit 与 GoldstonMontgomery1987Kit；核心注意事项包括：严格依赖 RH、仅给出「几乎处处（L^2 平均）」而非「逐区间」存在性（呼应 B09/B11 瓶颈），以及前 DOI 时代北欧期刊缺乏数字化 DOI/OpenAlex 标识。",
+    "caveats": [
+      "条件依赖（RH）与几乎处处 vs 逐区间界限（B09 / B11）：本文核心结论均严格依赖黎曼猜想（RH）；更重要的是，即便假定 RH，本文仅通过 L^2 方差保证「几乎所有」长度 Φ(x) log^2 x 的区间含素数，而无法推出「每一个」区间都含素数（逐点最佳仍是 Cramér 的 O(sqrt(x) log x)），这一 L^2 平均与单点逐区间的鸿沟与二元哥猜中的 B09/B11 障碍完全同构。",
+      "未实现 Cramér 真实尺度：RH 仅给出间隙二阶矩上界 O(x log^3 x)，较启发式真实主阶 ~ 2 x log x（实测 x=10^5 处 S_2(x)/(x log x) = 1.442）仍差 (log x)^2 因子；进一步收紧 J(X, H) 的渐近常数至 H X log(X/H) 需假定强于 RH 的 Montgomery 零点对关联猜想（见 montgomery-1973-pair-correlation 与本仓 GoldstonMontgomery1987Kit）。",
+      "前 DOI 北欧档案文献与非显式常数：原文发表于 1943 年挪威战时期刊 Arch. Math. Naturvid. 47(6), 87–105（收录于 Atle Selberg Collected Papers Vol. I, Springer），未分配独立 DOI 或 OpenAlex ID；原文采用渐近 << 记号，常数非显式（constants_effective: false），显式短区间哥猜版本见 Wave 11B `chirre-hagen-2025-goldbach-short-intervals`。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "CAVEAT",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "bibliographic_portal",
+    "sources": [
+      {
+        "kind": "bibliographic_portal",
+        "url": "https://zbmath.org/",
+        "notes": "前 DOI 时代北欧档案期刊（Arch. Math. Naturvid. 47 (1943), no. 6, 87–105；后重印于 Springer 出版之 Atle Selberg Collected Papers, Vol. I）；本轮离线核查未验证独立 DOI/OpenAlex/Zbl 号，全部标识符字段诚实置 null。"
+      }
+    ],
+    "copyright_note": "1943 年挪威 Arch. Math. Naturvid. 期刊论文及 Springer Atle Selberg Collected Papers Vol. I 版权收录文献；本仓坚持严格非营利公益学术定位，仅收录独立撰写的数学摘要、核查记录与书目门户指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1943-published",
+    "versions": [
+      {
+        "version": "1943-published",
+        "date": "1943",
+        "note": "Arch. Math. Naturvid. 47 (1943), no. 6, 87-105 (reprinted in Atle Selberg Collected Papers, Vol. I)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

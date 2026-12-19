@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Inline the community imports of a Lean file into one Mathlib-only file.
 
-Desk submissions may import at most 16 community modules (transitive closure). When a
-proof needs more, people inline module sources by hand. This tool does it mechanically:
+Desk submissions may import at most 32 community modules in transitive closure (raised
+from 16 in goldbach-proofs#8147 / #8181). When a proof needs more, people inline module
+sources by hand. This tool does it mechanically:
 
 * it follows every non-kept `import` of the input recursively inside `--src` (the `lean/`
   directory of goldbach-proofs) and emits the module bodies in dependency order;

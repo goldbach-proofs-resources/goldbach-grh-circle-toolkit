@@ -1,0 +1,27 @@
+{
+  "id": "SigmaAbundancyKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Multiplicativity and closed forms for sigma, abundancy-ratio bounds against the radical, Servais' min-prime bound, and a complete formalization of Zelinsky's Theorem 2 (p^(a+1) < 2 * omega(n) * rad(n)).",
+  "path": "lean/GoldbachCircleToolkit/SigmaAbundancyKit.lean",
+  "import": "GoldbachCircleToolkit.SigmaAbundancyKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "SigmaAbundancyKit.zelinsky_theorem_2",
+    "SigmaAbundancyKit.zelinsky_thm2_even",
+    "SigmaAbundancyKit.min_prime_le_card",
+    "SigmaAbundancyKit.h_lt_H",
+    "SigmaAbundancyKit.h_eq",
+    "SigmaAbundancyKit.h_upper",
+    "SigmaAbundancyKit.h_lower",
+    "SigmaAbundancyKit.sigma_mul_coprime",
+    "SigmaAbundancyKit.sigma_prime_pow_mul",
+    "SigmaAbundancyKit.prod_one_sub_ge",
+    "SigmaAbundancyKit.telescoping_prod",
+    "SigmaAbundancyKit.prod_split"
+  ],
+  "references": [
+    "lean/Examples/SigmaAbundancyKitDemo.lean",
+    "docs/attribution.d/SigmaAbundancyKit.md"
+  ]
+}

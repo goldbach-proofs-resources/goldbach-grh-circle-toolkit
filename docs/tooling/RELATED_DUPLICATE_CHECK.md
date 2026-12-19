@@ -32,7 +32,7 @@ This check runs `related` on every pull request and adds a signal for the shape 
 
 ## The score
 
-The concept score is the one `related` already computes (see [`../LEMMA_INDEX.md`](../LEMMA_INDEX.md#how-the-score-works)): a weighted Jaccard overlap of the constants two statements use, with project definitions unfolded and name words mixed in. This change adds **fingerprints** of a statement's shape:
+The concept score is the one `related` already computes (see [`../LEMMA_INDEX.md`](LEMMA_INDEX.md#how-the-score-works)): a weighted Jaccard overlap of the constants two statements use, with project definitions unfolded and name words mixed in. This change adds **fingerprints** of a statement's shape:
 
 - **Normalization.**
   - Variables and the project's own definitions become `_`, and a project function applied to arguments is a single `_`.
@@ -141,6 +141,47 @@ G4 flagged 30 of the 58 new theorems, and the 6 best pairs went to Lean:
 **Time.** On this machine, G5 compiled and replayed the four kits in 853 seconds. The confirmation then took 375 seconds, including the base modules it had to compile. For this measurement the 15-minute limit was lifted. With the limit in place, an earlier run ended G5 at 900 seconds, cut the confirmation short and still passed. A pull request with one kit leaves the confirmation its full budget.
 
 **What it means.** Lean confirms near-verbatim restatements cheaply: #299's `integral_mode` is `mode_integral_unit` up to unfolding definitions. Restatements in another form need a real proof, for example #291's Plancherel identities in new notation, or #294's two definitions of one count. So the table is the main signal, and the Lean column is extra evidence when it fills.
+
+## G4's near-duplicate block (JEV)
+
+The related-results check above only warns. G4's older text check, the JEV cosine of token n-grams, also blocks, but only in one case: one public theorem whose statement is nearly the same as a theorem on main.
+
+**The rule.**
+- G4 adds the problem `[NEAR_DUPLICATE_THEOREM:0.96]` when a public theorem scores `NEAR_DUP_BLOCK` = 0.90 or more against a theorem on main. The score is the same JEV score as the `[JEV_NEAR_DUPLICATE]` warning at 0.80.
+- It applies to every theorem in a module the pull request adds, and to the theorems a changed module adds or whose statement it changes. A theorem already on main is not blamed on the pull request that touches its module.
+- **Escape for intended overlaps.** If the new theorem's docstring names the theorem on main, the problem becomes a warning, `[NEAR_DUPLICATE_NAMED:0.96]`. This covers a wrapper, a specialisation or a generalisation. The name must be one of:
+  - a dotted name of at least two parts (`Red2Tools.minFac_pow_cardFactors_le`);
+  - the full name;
+  - the kit file and short name (`Red2SwitchingAndAnalyticToolsKit.minFac_pow_cardFactors_le`).
+
+  A bare short name does not count, because a restatement often reuses the short name itself.
+- Before this rule, the only block was `[REDUNDANT_MODULE_CLONE]`: a new module with at least 2 public theorems, at least 60% of them scoring 0.92 or more. It never fired on a merged pull request. #437 shows why: 1 of its 4 theorems, `minFac_pow_cardFactors_le`, restates `Red2Tools.minFac_pow_cardFactors_le` (main's version needs only `0 < n`). G4 warned `[JEV_NEAR_DUPLICATE:0.96]`, and the pull request merged. The replay below gives 0.965 against main just before the merge.
+
+**Calibration (2026-12-09).** The scoring was replayed over every merged commit on main that changes a toolkit module, up to #437 (45ed4f0). That is 171 commits and 3262 new or statement-changed public theorems. For each commit the corpus is built as G4 builds it: the public theorems of its parent, minus the modules it changes. The current code scores every commit, so this includes commits from before the gate existed. Each pair at 0.80 or more was then labelled by reading both statements:
+
+| `NEAR_DUP_BLOCK` | theorems blocked | in commits | restatements | not restatements |
+| :--- | ---: | ---: | ---: | ---: |
+| 0.95 | 10 | 8 | 7 | 3 |
+| 0.93 | 11 | 8 | 8 | 3 |
+| **0.90** | **12** | **9** | **9** | **3** |
+| 0.85 | 17 | 12 | 12 | 5 |
+| 0.80 | 25 | 16 | 14 | 11 |
+
+- **Restatements at 0.90 or more:**
+  - #241: a symmetric-kernel row-sum bound, the same as `TripleBoxCorrelation.quadratic_le_of_symmetric_row_cap` with the arguments reordered (1.00);
+  - three van der Corput and integration-by-parts lemmas copied from `TwistedPrimeSumGRH` into a kit, in a commit of 2026-12-01 (0.996, 0.953, 0.952);
+  - two from #186 (0.971, 0.938);
+  - #437 (0.965) and #280 (0.961);
+  - #433: `prime_prod_eq_iff_multiset_eq` (0.921), the same as main's `cyclic_det_eq_zero_iff_prime_multiset_eq` up to `sub_eq_zero` and a cast.
+- **The 3 that are not restatements** are generalisations of main's theorem:
+  - an `ℤ` version of an `ℕ` lemma (1.00);
+  - weighted Cauchy–Schwarz without main's `∑ w = 1` (0.961);
+  - a signed-shift Parseval identity for `k : ℤ` (0.959).
+
+  All three score above 0.95, so no threshold between 0.90 and 0.95 avoids them. Each needs one docstring sentence naming main's theorem, which is what a review asks for anyway.
+- None of the 12 theorems at 0.90 or more named main's theorem in its docstring. Below 0.90, #179's `trigPoly_parseval_of_continuous` names `GoldbachCircleToolkit.trigPoly_parseval`, and #249's `divisor_card_rpow` names `ArithmeticDivisorConstantsKit.divisor_card_le_rpow`. The escape accepts both forms.
+- **What stays a warning.** Between 0.80 and 0.90 there are 5 more restatements, among them #182's `ramanujanSum_coprime_eq_moebius` (0.869) and #179's Parseval (0.860). There are also 8 theorems that are not restatements, such as #433's Hölder bound (0.806). The review desk's #432 restatement scored 0.79 in its CI run; it is `private` in the merged module. These remain for the related-results check and the review.
+- **Mathlib is out of scope.** The corpus is main's toolkit only. A restatement of a Mathlib lemma, such as #437's `sum_fibre_cardFactors` (essentially `Finset.sum_comp`), is not seen.
 
 ## Run it yourself
 

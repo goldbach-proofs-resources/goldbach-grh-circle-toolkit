@@ -1,0 +1,20 @@
+{
+  "id": "FrobeniusNumberKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Frobenius number of two coprime integers: for coprime a, b >= 2, a*b - a - b is not of the form a*x + b*y with x, y : N, every larger n is, hence a*b - a - b is the greatest non-representable number (IsGreatest).",
+  "path": "lean/GoldbachCircleToolkit/FrobeniusNumberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_not_representable",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_representable_of_gt",
+    "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_number"
+  ],
+  "references": [
+    "lean/Examples/FrobeniusNumberKitDemo.lean",
+    "docs/attribution.d/FrobeniusNumberKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FrobeniusNumberKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

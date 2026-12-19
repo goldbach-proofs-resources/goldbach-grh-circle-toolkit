@@ -6,7 +6,7 @@ open GoldbachCircleToolkit.ReflectedPrefixBudgetBridge
 namespace GoldbachCircleToolkitExamples
 
 /-- The bridge lemma carries over to the prime-layer mass scale: a reflected prefix bound
-in the mass scale of the same even integer keeps every window of the Mobius channel
+in the mass scale of the same even integer keeps every admissible unweighted Möbius window at d = t = 1
 inside that budget.  This is the interface a statement measured against the singular
 series would use. -/
 theorem muChannelInsideMassBudgetDemo (c : ℝ)

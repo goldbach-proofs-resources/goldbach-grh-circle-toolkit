@@ -2,11 +2,15 @@
   "id": "ReflectedPrefixBudgetBridge",
   "kind": "lean",
   "stage": "sieve-linnik",
-  "summary": "Reflected prime samples: residue-class prefixes inside half a budget force every window inside the budget, for an arbitrary budget scale.",
+  "summary": "For unweighted reflected Möbius sums at d = t = 1, a half-budget bound on residue-class prefixes bounds all admissible windows. The full exclusion is only defined.",
   "path": "lean/GoldbachCircleToolkit/ReflectedPrefixBudgetBridge.lean",
   "import": "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge",
   "imports": [
-    "Mathlib"
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic"
   ],
   "symbols": [
     "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_budget_general",

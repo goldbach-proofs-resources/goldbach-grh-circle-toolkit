@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every number quoted in the research notes matches what the scripts produce.
+"""Compare selected research-note tables against the numerical scripts.
 
 The notes quote a table of ratios, a per-layer breakdown, the singular-series fit and a
 few concrete even integers.  Each of those numbers was produced by one of the scripts in
@@ -16,14 +16,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import bisect
 import math
 import pathlib
 import re
 import subprocess
 import sys
-
-C2 = 0.660161815846869573927812110014
 
 RATIO_TABLE = {100: 1.309, 1000: 1.198, 5000: 0.967, 20000: 0.905,
                100000: 0.824, 200000: 0.790, 1000000: 0.723, 10000000: 0.648}
@@ -87,7 +84,7 @@ def parse_spread(text: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--notes-dir", default=None,
-                    help="bundle root holding research/notes (default: the parent of this script)")
+                    help="repository root containing docs/attempts (default: infer from script path)")
     ap.add_argument("--max-n", type=int, default=10000000)
     args = ap.parse_args()
 
@@ -101,37 +98,42 @@ def main() -> int:
     problems = []
     checked = 0
 
-    targets = sorted(N for N in RATIO_TABLE if N <= args.max_n)
+    targets = sorted(N for N in RATIO_TABLE.keys() | LAYER_TABLE.keys() if N <= args.max_n)
+    if not targets:
+        ap.error("--max-n must include at least one reference size")
     print("running the layer tool on %d sizes" % len(targets))
     layer_text = run(here / "docs/attempts/2026-12-09-red2-liouville-missed-target" / "red2_check_all_layers_at_miss.py",
                      ["--max-n", args.max_n, "--targets"] + targets + ["--per-layer"])
     layers = parse_layer_table(layer_text)
     for N, quoted in sorted(RATIO_TABLE.items()):
-        if N > args.max_n or N not in layers:
+        if N > args.max_n:
             continue
-        got = layers[N].get(1)
+        got = layers.get(N, {}).get(1)
         checked += 1
         if got is None or abs(got - quoted) > 0.01:
             problems.append("worst ratio at N = %d: notes quote %.3f, tool gives %s"
                             % (N, quoted, got))
     for N, per_layer in sorted(LAYER_TABLE.items()):
-        if N > args.max_n or N not in layers:
+        if N > args.max_n:
             continue
         for d, quoted in sorted(per_layer.items()):
-            got = layers[N].get(d)
+            got = layers.get(N, {}).get(d)
             checked += 1
             if got is None or abs(got - quoted) > 0.005:
                 problems.append("layer d = %d at N = %d: notes quote %.3f, tool gives %s"
                                 % (d, N, quoted, got))
 
-    spreads = sorted(N for N in SIGMA_FITS if N <= args.max_n)
+    spreads = sorted(N for N in SIGMA_FITS.keys() | SPREAD_RANGE.keys() if N <= args.max_n)
     if spreads:
         print("running the singular series script on %d sizes" % len(spreads))
         spread_text = run(here / "docs/attempts/2026-12-09-red2-liouville-missed-target" / "red2_typical_spread.py",
                           ["--sizes"] + spreads + ["--half-width", 200])
         got = parse_spread(spread_text)
         for N, (quoted_slope, quoted_star) in sorted(SIGMA_FITS.items()):
-            if N not in got:
+            if N > args.max_n:
+                continue
+            if not all(math.isfinite(got.get(N, {}).get(k, math.nan)) for k in ("slope", "threshold")):
+                problems.append("missing or nonfinite slope/threshold at N = %d" % N)
                 continue
             checked += 1
             if abs(got[N]["slope"] - quoted_slope) > 0.02:
@@ -141,7 +143,10 @@ def main() -> int:
                 problems.append("threshold at N = %d: notes quote %.3f, script gives %.3f"
                                 % (N, quoted_star, got[N]["threshold"]))
         for N, (quoted_lo, quoted_hi) in sorted(SPREAD_RANGE.items()):
-            if N not in got:
+            if N > args.max_n:
+                continue
+            if not all(math.isfinite(got.get(N, {}).get(k, math.nan)) for k in ("min", "max")):
+                problems.append("missing or nonfinite min/max at N = %d" % N)
                 continue
             checked += 1
             if abs(got[N]["min"] - quoted_lo) > 0.02:
@@ -168,7 +173,7 @@ def main() -> int:
         for p in problems:
             print("  " + p)
         return 1
-    print("every quoted number matches the scripts")
+    print("selected comparisons passed up to N = %d" % args.max_n)
     return 0
 
 

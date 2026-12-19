@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-!
 # Reflected prefix budget bridge, and an exclusion measured against the singular series
@@ -15,13 +19,9 @@ logarithmic denominator, or the prime-layer mass scale `sigma(N) N / log^2 N` us
 statement is measured against the number of prime representations of `N`.  Nothing here
 is specific to one conjecture.
 
-The second half of this file states the singular series and the mass scale, and derives
-the corresponding corollary of the bridge lemma.  It is included because a statement that
-measures the blue sum against a prime count over a logarithmic denominator has content
-that depends on the arithmetic of the even integer carrying the miss: the degraded
-prime layer at a genuine miss carries the mass of the prime representations of that
-integer, and the singular series controls it.  Measuring against the mass scale instead
-removes that dependence.
+The singular series and the mass scale define a second budget. The associated
+pass condition and exclusion are definitions only. No representation count,
+prefix estimate, or exclusion is proved here.
 -/
 
 namespace GoldbachCircleToolkit.ReflectedPrefixBudgetBridge
@@ -36,10 +36,7 @@ noncomputable def singularSeries (N : ℕ) : ℝ :=
     (∏ p ∈ ((Finset.Icc 3 N).filter (fun p : ℕ => p.Prime ∧ p ∣ N)),
       ((p : ℝ) - 1) / ((p : ℝ) - 2))
 
-/-- The budget measured against the prime-layer mass scale.  The number of prime
-representations of `N` has size `sigma(N) N / log^2 N`, and the model of a genuine miss
-turns the prime-complement layer of the reflected sample into composite complements, so
-that layer carries exactly that mass. -/
+/-- A model budget at the prime-layer mass scale. -/
 noncomputable def massBudget (c : ℝ) (N : ℕ) : ℝ :=
   c * singularSeries N * (N : ℝ) / Real.log (N : ℝ) ^ 2
 
@@ -64,10 +61,9 @@ def massExclusion (c : ℝ) : Prop :=
     (∀ p : ℕ, p < N → p.Prime → ¬(N-p).Prime) →
     ¬ (∀ b : Bool, passMass N (fun _ => 1) b (massBudget c N))
 
-/-- The Mobius channel of the blue test never leaves the budget.  A reflected-prefix
-bound that controls every residue-class prefix by half the budget also controls every
-window, because a window is the difference of two prefixes.  So a violation of Red 2 can
-only come from the Liouville channel. -/
+/-- A half-budget bound on every residue-class prefix implies a full-budget
+bound on closed windows for the unweighted Möbius sum with d = t = 1.
+This does not bound other square layers or damping parameters in passMass. -/
 theorem mu_channel_inside_budget_general
     (bud : ℕ → ℝ)
     (hBpos : ∀ N : ℕ, 0 ≤ bud N)
@@ -76,11 +72,11 @@ theorem mu_channel_inside_budget_general
         |∑ p ∈ (Finset.range N).filter Nat.Prime |>.filter
               (fun p => p ≤ y ∧ Nat.mod p q = r), (ArithmeticFunction.moebius (N - p) : ℝ)|
           ≤ bud N / 2) :
-∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →
-          ∀ (l u q r : ℕ), l ≤ u → u ≤ N → 0 < q → (q : ℝ) ≤ Real.log ((N : ℝ) + 2) → r < q →
-            |∑ p ∈ ((Finset.range N).filter Nat.Prime).filter
-                  (fun p => l ≤ p ∧ p ≤ u ∧ Nat.mod p q = r),
-                (ArithmeticFunction.moebius (N - p) : ℝ)| ≤ bud N) := by
+    ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →
+      ∀ (l u q r : ℕ), l ≤ u → u ≤ N → 0 < q → (q : ℝ) ≤ Real.log ((N : ℝ) + 2) → r < q →
+        |∑ p ∈ ((Finset.range N).filter Nat.Prime).filter
+              (fun p => l ≤ p ∧ p ≤ u ∧ Nat.mod p q = r),
+            (ArithmeticFunction.moebius (N - p) : ℝ)| ≤ bud N := by
   refine ⟨4, by norm_num, ?_⟩
   intro N hN heN l u q r hl hu hq hlog hr
   set P : Finset ℕ := (Finset.range N).filter Nat.Prime
@@ -176,7 +172,7 @@ theorem mu_channel_inside_budget_general
 
 /-- The same bridge lemma, applied to the mass scale: if the reflected prefix bound is
 available with the prime-layer mass budget of the same even integer, then the Mobius
-channel of every window, modulus and residue class stays inside that budget.  The
+sum at d = t = 1 stays within that budget for every admissible window and class.  The
 non-negativity of the budget is taken as a hypothesis; it follows from the positivity of
 the singular series, which is a fact about that product rather than about this bridge. -/
 theorem mu_channel_inside_mass_budget

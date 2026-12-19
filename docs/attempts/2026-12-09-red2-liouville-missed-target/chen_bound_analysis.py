@@ -2,7 +2,7 @@ import math
 # verify: wm = mu(m)*(-1)^Omega ; then wm*(-1)^Omega = mu(m)*((-1)^Omega)^2 = mu(m) since (+-1)^2=1
 # so Chen's L = sum mu(N-p) -- exactly the mu channel at t=1.
 # And wm = mu(m)*(-1)^Omega: for squarefree m, mu=(-1)^omega=(-1)^Omega, so wm = (-1)^Omega*(-1)^Omega = 1. For non-squarefree mu=0 so wm=0.
-# Hence wm = indicator(squarefree) which is in {0,1} <= 1_rough. 
+# Hence wm = indicator(squarefree) which is in {0,1} <= 1_rough.
 # Chen's W = wm - 1/2 sum_q wp. To make W = wm we need wp=0, allowed iff rough((N-p)/q) false for all q in band.
 # But band q are prime factors of N-p; (N-p)/q still has all factors >= z0 if N-p does -> rough true -> wp >= 1, cannot be 0.
 # So W = wm - (1/2)*|band| at minimum. Recompute M-T-E with minimum wp.

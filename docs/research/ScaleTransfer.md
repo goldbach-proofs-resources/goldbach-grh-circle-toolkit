@@ -1,6 +1,6 @@
 # 论文方法迁移 · 从手头的估计选择工具
 
-在仓库根运行 `python scripts/tool_catalog.py --id ScaleEnvelopeKit` 查 Lean 声明，或用 `python scripts/tool_catalog.py --query entropy` 查方法笔记。下文前两节对应 [Lean 模块](../lean/GoldbachCircleToolkit/ScaleEnvelopeKit.lean) 和 [调用示例](../lean/Examples/ScaleEnvelopeKitDemo.lean)。其余各节为纸笔归约，各自的外部输入需另证。
+在仓库根运行 `python scripts/tool_catalog.py --id ScaleEnvelopeKit` 查 Lean 声明，或用 `python scripts/tool_catalog.py --query entropy` 查方法笔记。下文前两节对应 [Lean 模块](../../lean/GoldbachCircleToolkit/ScaleEnvelopeKit.lean) 和 [调用示例](../../lean/Examples/ScaleEnvelopeKitDemo.lean)。其余各节为纸笔归约，各自的外部输入需另证。
 
 ## 递推只在有限层成立时，怎样消掉一个整数计数？
 

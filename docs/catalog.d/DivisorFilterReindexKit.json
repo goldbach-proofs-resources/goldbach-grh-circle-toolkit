@@ -1,0 +1,21 @@
+{
+  "id": "DivisorFilterReindexKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Filtered divisor sums and complementary-divisor reindexing: for d | M, summing f over the divisors of M that are multiples of d equals summing f (d * t) over the divisors of M / d; the map t -> N / t permutes the divisors of N; and the complement form with weight f (M / e) reduces to the divisor sum of M / l; and for coprime a, b, the divisor sum of a * b factors as the double divisor sum of the products e * t.",
+  "path": "lean/GoldbachCircleToolkit/DivisorFilterReindexKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorFilterReindexKit.sum_divisors_filter_dvd",
+    "GoldbachCircleToolkit.DivisorFilterReindexKit.sum_divisors_div",
+    "GoldbachCircleToolkit.DivisorFilterReindexKit.sum_divisors_filter_dvd_div",
+    "GoldbachCircleToolkit.DivisorFilterReindexKit.sum_divisors_mul_of_coprime"
+  ],
+  "references": [
+    "lean/Examples/DivisorFilterReindexKitDemo.lean",
+    "docs/attribution.d/DivisorFilterReindexKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorFilterReindexKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

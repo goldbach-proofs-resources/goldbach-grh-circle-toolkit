@@ -1,0 +1,40 @@
+{
+  "id": "BinaryLayerFourierKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Binary Hamming weight layers: explicit odd-modulus affine discrepancy, four-branch L1 Fourier bounds, exact coefficient extraction and finite sampling via interpolation. 二进制定权层的仿射剩余类误差、四分支收缩与傅里叶采样。",
+  "path": "lean/GoldbachCircleToolkit/BinaryLayerFourierKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BinaryLayerFourier.poly",
+    "GoldbachCircleToolkit.BinaryLayerFourier.expansion",
+    "GoldbachCircleToolkit.BinaryLayerFourier.polyBound",
+    "GoldbachCircleToolkit.BinaryLayerFourier.layerSum",
+    "GoldbachCircleToolkit.BinaryLayerFourier.layerBound",
+    "GoldbachCircleToolkit.BinaryLayerFourier.layer",
+    "GoldbachCircleToolkit.BinaryLayerFourier.layerCard",
+    "GoldbachCircleToolkit.BinaryLayerFourier.affineCount",
+    "GoldbachCircleToolkit.BinaryLayerFourier.discrepancy",
+    "GoldbachCircleToolkit.BinaryLayerFourier.fourBranches",
+    "GoldbachCircleToolkit.BinaryLayerFourier.orientedGrid",
+    "GoldbachCircleToolkit.BinaryLayerFourier.grid",
+    "GoldbachCircleToolkit.BinaryLayerFourier.gridLayer",
+    "GoldbachCircleToolkit.BinaryLayerFourier.gridKernel",
+    "GoldbachCircleToolkit.BinaryLayerFourier.gridKernel_eq",
+    "GoldbachCircleToolkit.BinaryLayerFourier.interpolate",
+    "GoldbachCircleToolkit.BinaryLayerFourier.sample"
+  ],
+  "references": [
+    "lean/Examples/BinaryLayerFourierKitDemo.lean",
+    "docs/attribution.d/BinaryLayerFourierKit.md"
+  ],
+  "imports": [
+    "GoldbachCircleToolkit.BinaryWeightSplitKit",
+    "GoldbachCircleToolkit.GridAliasBudgetKit",
+    "Mathlib.RingTheory.RootsOfUnity.Complex",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.FieldSimp"
+  ],
+  "import": "GoldbachCircleToolkit.BinaryLayerFourierKit"
+}

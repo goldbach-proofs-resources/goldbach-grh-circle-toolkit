@@ -1,0 +1,37 @@
+{
+  "id": "JointProjectionEntropyKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound conditional Shannon entropy using weighted counts of distinct projected pairs on subsets. Repeated observations may have arbitrary multiplicity.",
+  "path": "lean/GoldbachCircleToolkit/JointProjectionEntropyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProjectionEntropy.width",
+    "GoldbachCircleToolkit.ProjectionEntropy.width_pos",
+    "GoldbachCircleToolkit.ProjectionEntropy.width_at",
+    "GoldbachCircleToolkit.ProjectionEntropy.width_loss",
+    "GoldbachCircleToolkit.ProjectionEntropy.width_ratio",
+    "GoldbachCircleToolkit.ProjectionEntropy.load_mono",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.mono",
+    "GoldbachCircleToolkit.ProjectionEntropy.log_pair_bound",
+    "GoldbachCircleToolkit.ProjectionEntropy.bucket_single",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.one_bucket",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.all_buckets",
+    "GoldbachCircleToolkit.ProjectionEntropy.logFee",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.scaled",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.conditional",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.entropy_bound",
+    "GoldbachCircleToolkit.ProjectionEntropy.LogPairs.separated",
+    "GoldbachCircleToolkit.ProjectionEntropy.PairBound",
+    "GoldbachCircleToolkit.ProjectionEntropy.PairBound.logarithmic",
+    "GoldbachCircleToolkit.ProjectionEntropy.joint_collision_entropy"
+  ],
+  "import": "GoldbachCircleToolkit.JointProjectionEntropyKit",
+  "imports": [
+    "GoldbachCircleToolkit.ProjectionEntropyKit"
+  ],
+  "references": [
+    "lean/Examples/JointProjectionEntropyKitDemo.lean",
+    "docs/attribution.d/JointProjectionEntropyKit.md"
+  ]
+}

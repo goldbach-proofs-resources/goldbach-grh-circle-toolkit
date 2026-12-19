@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "gallagher-1970-large-sieve-density",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "A large sieve density estimate near sigma = 1",
+  "title_alt": [
+    "靠近 σ = 1 的大筛零点密度估计（Gallagher 引理 1、混合大筛与无对数密度界）"
+  ],
+  "authors": [
+    "Patrick X. Gallagher"
+  ],
+  "year": 1970,
+  "language": "en",
+  "venue": "Inventiones Mathematicae 11(4) (1970), 329–339",
+  "identifiers": {
+    "doi": "10.1007/bf01403187",
+    "arxiv_base": null,
+    "zbl": "0219.10048",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": "142061",
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "prime-distribution-explicit",
+      "exponential-sums-dispersion",
+      "sieve-theory"
+    ],
+    "methods": [
+      "large-sieve",
+      "zero-density-large-values",
+      "farey-sobolev",
+      "explicit-formula-zeros"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "P01-lemma-M-liouville-prime-multipliers"
+    ],
+    "related_toolkit_modules": [
+      "FareySobolevKit",
+      "FejerSamplingKit",
+      "LargeValuesRankinSieveKit",
+      "MixedLargeSieveKit",
+      "DIHybridLargeSieveKit"
+    ]
+  },
+  "one_line_takeaway": "11 页解析数论工具箱宝库：给出经典 Gallagher 引理 1（Dirichlet 级数与指数和短窗 Sobolev 均值不等式）、混合大筛以及靠近 sigma = 1 的无对数零点密度界（含 Deuring-Heilbronn 排斥），顺势给出 Linnik 最小素数定理的极简证明。",
+  "key_results": [
+    "Gallagher's Lemma 1 (additive and multiplicative mean-value / Sobolev inequalities): int_{-T}^T |sum c_n e(n*alpha)|^2 d alpha <= (pi*T)^2 * int_{-inf}^{inf} |sum_{x < n <= x + 1/(2T)} c_n|^2 dx, and the Dirichlet-series version int_{-T}^T |sum c_n n^{-it}|^2 dt << T^2 * int_0^{inf} |sum_{y < n <= y*e^{1/T}} c_n|^2 dy/y (exact constant pi/(2*sin^2(1/2)) ~ 6.834040).",
+    "Hybrid large sieve for Dirichlet polynomials across moduli q <= Q and primitive characters chi mod q integrated over [-T, T], combining additive/multiplicative orthogonality with Lemma 1.",
+    "Log-free zero-density estimate sum_{q <= Q} sum*_chi N_chi(sigma, T) << (Q^2 * T)^{c(1-sigma)} near sigma = 1 (with explicit Deuring-Heilbronn repulsion factor when an exceptional zero exists), yielding a streamlined proof of Linnik's theorem on the least prime in an arithmetic progression."
+  ],
+  "digest_path": "docs/literature/digests/gallagher-1970-large-sieve-density.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave5a-classic-pillars-audit (DOI 10.1007/bf01403187 / Zbl 0219.10048 / EuDML 142061 + pen-and-paper audit + verify_batch_5a.py)",
+    "summary": "解析数论工具使用频率最高的经典之一：Lemma 1 具有完全显式常数 (pi*T)^2 并经解析积分与 Simpson 积分双重核验；主要注意事项在于无对数零点密度指数 c 与 Linnik 指数在原文未追求最紧显式常数，且在短窗尺度 T >= 1/2 时加性窗口退化为单点 Parseval 界。",
+    "caveats": [
+      "局部显式 vs 全局渐近：Lemma 1 的加性常数 (pi*T)^2 与乘性常数 pi/(2*sin^2(1/2)) 完全显式；但后文的无对数零点密度定理与 Linnik 定理使用渐近 << 记号（constants_effective: false），工程显式常数须查阅 Xylouris (2011) 或现代显式 Linnik 文献。",
+      "短窗尺度边界（T >= 1/2）：对整数频率加性版，当 T >= 1/2 时窗口宽度 1/(2T) <= 1，每个短窗至多落入 1 个整数，此时不等式退化为 (pi^2/2)*T * sum |c_n|^2；真正的短窗相消威力体现在小区间 T << 1/2（如本仓 P01 Lemma M 与主弧积分）。",
+      "无对数密度界与例外零点：当存在 Landau-Siegel 例外零点 beta_1 时，无对数密度估计需乘以 Deuring-Heilbronn 排斥因子 (1 - beta_1) log(Q^2 T) 方可有效消除例外零点对主项的破坏。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "eudml_pdf",
+    "sources": [
+      {
+        "kind": "eudml_pdf",
+        "url": "https://eudml.org/doc/142061",
+        "notes": "EuDML / GDZ 开放获取全文入口（EuDML 142061，Invent. Math. 11 (1970), 329–339）。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/bf01403187",
+        "notes": "Springer Inventiones Mathematicae 官方 DOI 落地页。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0219.10048",
+        "notes": "zbMATH 权威书目索引（Zbl 0219.10048）。"
+      }
+    ],
+    "copyright_note": "1970 年 Inventiones Mathematicae 经典论文（EuDML / GDZ 历史开放数字馆）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查记录与官方指针，绝不镜像原 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1970-published",
+    "versions": [
+      {
+        "version": "1970-published",
+        "date": "1970",
+        "note": "Inventiones Mathematicae 11(4) (1970), 329-339"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

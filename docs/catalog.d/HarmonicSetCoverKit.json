@@ -1,0 +1,29 @@
+{
+  "id": "HarmonicSetCoverKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Round fractional weighted set covers using a single integral subcover and point charges, with a separate harmonic factor for each candidate.",
+  "path": "lean/GoldbachCircleToolkit/HarmonicSetCoverKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HarmonicSetCover.cheapest",
+    "GoldbachCircleToolkit.HarmonicSetCover.covered_drop",
+    "GoldbachCircleToolkit.HarmonicSetCover.extend",
+    "GoldbachCircleToolkit.HarmonicSetCover.extend_sum",
+    "GoldbachCircleToolkit.HarmonicSetCover.extend_bound",
+    "GoldbachCircleToolkit.HarmonicSetCover.certificate",
+    "GoldbachCircleToolkit.HarmonicSetCover.dual",
+    "GoldbachCircleToolkit.HarmonicSetCover.common_cover",
+    "GoldbachCircleToolkit.HarmonicSetCover.fractional_cover",
+    "GoldbachCircleToolkit.HarmonicSetCover.harmonic_mono",
+    "GoldbachCircleToolkit.HarmonicSetCover.bounded_rank",
+    "GoldbachCircleToolkit.HarmonicSetCover.fractional_card"
+  ],
+  "import": "GoldbachCircleToolkit.HarmonicSetCoverKit",
+  "imports": [
+    "GoldbachCircleToolkit.HarmonicDeletionKit"
+  ],
+  "references": [
+    "lean/Examples/HarmonicSetCoverKitDemo.lean",
+    "docs/attribution.d/HarmonicSetCoverKit.md"
+  ]
+}

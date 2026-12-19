@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "bai-2026-unconditional-forcing-goldbach",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Unconditional explicit forcing bounds and double-composite divisor correlations for Goldbach complements",
+  "title_alt": [
+    "哥德巴赫补数的无条件显式强迫界与双合数除数相关性（白梦阮研究稿 B）"
+  ],
+  "authors": [
+    "Mengruan Bai (白梦阮)"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "Independent Research Archive (bmryggdrasil/goldbach-research; contact: zhuyf58@mail2.sysu.edu.cn)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "sieve-theory",
+      "parity-barrier"
+    ],
+    "methods": [
+      "selberg-sieve",
+      "linear-sieve",
+      "bombieri-vinogradov",
+      "large-sieve",
+      "interval-arithmetic-cert"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": false,
+    "related_barriers": [
+      "B01-rough-pigeonhole",
+      "B02-chebyshev-product-log",
+      "B05-pan-double-moebius-region-Q"
+    ],
+    "related_toolkit_modules": [
+      "MoebiusDivisorComplementKit",
+      "MoebiusLogDivisorsKit",
+      "SelbergSieveKit",
+      "RecentGoldbachSieveMomentsKit"
+    ]
+  },
+  "one_line_takeaway": "无条件构造素数与两类截断 Möbius 合数权的 3x3 相关矩阵（偏差秩至多 1，由 g-1 唯一控制），证得若单点偶数满足 g(H)<=0.0004 则必在至多 40,000 个预设无权形状区中强迫出 22.3%/21.4%/29.7%/8.7% 偏差，但不排除异常存在性。",
+  "key_results": [
+    "Theorem 1.1 (Rank-1 correlation matrix, unconditional): For X = (theta, E, R), b = (1, 1/2, 3)^T, w = (1, -1/2, -1)^T, and delta = 1 - (1 + log log 2)/log 2 = 0.08607..., ([X_i, X_j]_H) = b b^T + (g - 1) w w^T + O(L^(-delta+o(1))) at every large even H, with lower-right block linking double-composite correlations directly to g(H).",
+    "Theorem 1.2 (2- and 3-factor forcing): Unconditionally g + S_23 >= 3.82692 - o(1) (3.79888 - o(1) at square-root distribution level); if g(H) <= 0.0004, one of <= 40,000 unweighted regions B_{k,j} (k=2,3) exceeds its mean benchmark by > 22.3% (> 21.4% at square-root level only).",
+    "Theorem 1.3 (Two-sided & double-composite forcing, square-root level only): For every large even H with g(H) <= 0.0004, predetermined families of <= 40,000 positive-measure regions (39,772 for double-composite) force simultaneous deviations > 25.8% (prime + positive composite), > 29.7% (prime + signed composite), and > 8.7% (double-composite n, m)."
+  ],
+  "digest_path": "docs/literature/digests/bai-2026-unconditional-forcing-goldbach.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + paper-B.pdf 27 pp. full text + scope.tex + VERIFICATION.md + verify_batch_11b.py §6)",
+    "summary": "已通读 Paper B 全文 27 页并在 verify_batch_11b.py §6 精确核验了秩 1 相关矩阵、Ford-Tenenbaum 指数 delta、闭合积分 D_3/D_5/U、Theorem 1.2/1.3 全部强迫门槛（22.3%, 21.4%, 25.8%, 29.7%, 8.7%）、Eq. (4.5) 1<=k'<=200 有理二项和 >= 1/8 及 Eq. (4.10) 4 - e^(-gamma) + 0.06^2 < 3.44215；审计捕获两处元信息与归档瑕疵：(1) VERIFICATION.md 表中误将 Paper B 的外部依赖写作 Bettin-Chandee，而 PDF 原文实际调用的是 Lichtman (2023) Prop. 5.2 + Iwaniec 线性筛 + 初等四阶矩 Kloosterman（Bettin-Chandee 见于 Paper III）；(2) 正文引用的 verify.py 未随公开仓库归档，且全篇解析推导未评审、起算点 H_0 未显式化、二元哥猜仍开放。",
+    "caveats": [
+      "二元哥德巴赫猜想仍完全开放：本文所有结论均为 g(H) <= 0.0004 的逐点必要条件（forcing bounds），明确不证明所强迫的偏差不可能出现，亦未给出有效起点 H_0。",
+      "VERIFICATION.md 外部依赖表与原文核对偏差（实测排雷）：公开仓库 VERIFICATION.md 第 55 行将 Paper B 的外部输入列为 'Bettin-Chandee'，但逐页核对 paper-B.pdf 全文 27 页及参考文献表可见，Paper B 实际使用的是 BV、Selberg 筛、初等四阶矩 Kloosterman 界（Lemma 3.2 Eq. (3.8)）以及（仅用于 22.3% 精化版的）Lichtman (2023, arXiv:2309.08522) Prop. 5.2 + Iwaniec 线性筛，并未引用 Bettin-Chandee（Bettin-Chandee 实际用于 Paper III）。",
+      "公开归档缺失配套证书脚本：正文 §§4.4, 5.6, 6.5 与末页提及用于认证 U_7..U_19 平方积分与 13 档双合数分箱有理上界的 verify.py 未打包入 bmryggdrasil/goldbach-research 仓库（本次审计已独立复算秩 1 矩阵、Eq. (4.5) 全部 200 项、D_3/D_5、Eq. (4.6)/(4.10) 与强迫不等式余量，但未重放 p. 22 表中 U_7..U_19 的 8192 节点有理积分）。",
+      "未同行评审独立研究稿（无 Lean 形式化）：§3 中央截断一致绝对界（Prop. 2.1）与 §4.5 移动剩余类调用 Lichtman Prop. 5.2 均为纸笔解析推导，尚待独立同行逐行审阅。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/papers/english/paper-B.pdf",
+        "notes": "公开归档英文稿 Paper B（27 pp.，2026-12-13）。"
+      },
+      {
+        "kind": "github_file",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/VERIFICATION.md",
+        "notes": "作者公开的核验范围与外部依赖边界总表（注意 §5 核查中记录的 Bettin-Chandee 引用核对修正）。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/bmryggdrasil/goldbach-research/blob/main/tex/goldbach-1214/scope.tex",
+        "notes": "量词、外部输入与三份英文稿对比附录源码。"
+      }
+    ],
+    "copyright_note": "作者公开归档于 bmryggdrasil/goldbach-research 的独立研究草稿（联系邮箱：zhuyf58@mail2.sysu.edu.cn）；本仓不镜像原 PDF，仅收录独立纸笔核查摘要、勘误说明与公开指针。"
+  },
+  "lifecycle": {
+    "latest_version": "draft-B-2026-12-13",
+    "versions": [
+      {
+        "version": "draft-B-2026-12-13",
+        "date": "2026-12-13",
+        "note": "Publicly archived English manuscript Paper B (27 pp.; full text audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

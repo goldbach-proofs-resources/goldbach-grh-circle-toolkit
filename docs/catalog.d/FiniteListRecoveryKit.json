@@ -1,0 +1,29 @@
+{
+  "id": "FiniteListRecoveryKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Finite list recovery with a separate alphabet and list at each coordinate. Counts eligible words using scores, list sizes and an agreement bound. Includes a finite set intersection inequality and an equality example.",
+  "path": "lean/GoldbachCircleToolkit/FiniteListRecoveryKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteListRecovery.hits",
+    "GoldbachCircleToolkit.FiniteListRecovery.agreement",
+    "GoldbachCircleToolkit.FiniteListRecovery.incidence_bound",
+    "GoldbachCircleToolkit.FiniteListRecovery.uniform_bound",
+    "GoldbachCircleToolkit.FiniteListRecovery.intersection_bound",
+    "GoldbachCircleToolkit.FiniteListRecovery.pair_bound"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteListRecoveryKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Combinatorics.Enumerative.DoubleCounting",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Tactic.Choose",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/FiniteListRecoveryKitDemo.lean",
+    "docs/attribution.d/FiniteListRecoveryKit.md"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "weil-1948-exponential-sums",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On some exponential sums",
+  "title_alt": [
+    "韦伊（1948）关于若干指数和（克鲁斯特曼和与多项式指数和的尖锐平方根韦伊界）"
+  ],
+  "authors": [
+    "André Weil"
+  ],
+  "year": 1948,
+  "language": "en",
+  "venue": "Proceedings of the National Academy of Sciences of the United States of America 34(5) (1948), 204-207",
+  "identifiers": {
+    "doi": "10.1073/pnas.34.5.204",
+    "arxiv_base": null,
+    "zbl": "0032.26102",
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "exponential-sums-dispersion"
+    ],
+    "methods": [
+      "kloosterman-dispersion"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B13-kloosterman-fractions-and-level-gt-half"
+    ],
+    "related_toolkit_modules": [
+      "WeilDispersionKit",
+      "DIWeilBranchKit",
+      "KloostermanDispersionKit"
+    ]
+  },
+  "one_line_takeaway": "以 4 页短文从有限域曲线黎曼猜想直接导出克鲁斯特曼和的尖锐平方根界 |S(m, n; p)| <= 2 sqrt(p) 与多项式指数和界 (deg f - 1) sqrt(p)，确立逐点指数和估计的终极天花板。",
+  "key_results": [
+    "Proves the sharp Weil bound for complete Kloosterman sums over prime fields: |S(m, n; p)| <= 2 sqrt(p) for every prime p and p nmid gcd(m, n) (extended by Estermann 1961 to composite moduli |S(m, n; q)| <= tau(q) gcd(m, n, q)^(1/2) sqrt(q)).",
+    "Proves the sharp Weil bound for additive polynomial exponential sums: |sum_{x in F_p} e(f(x)/p)| <= (deg f - 1) sqrt(p) whenever deg f >= 1 and p nmid lc(f).",
+    "Supersedes Kloosterman (1926)'s elementary 2^(1/4) p^(3/4) exponent for all primes p >= 11 (exact crossover at p = 8), while hitting the pointwise square-root ceiling that forces cross-modulus spectral cancellation (Kuznetsov/DI) to break q = X^(1/2) (B13)."
+  ],
+  "digest_path": "docs/literature/digests/weil-1948-exponential-sums.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-11",
+    "auditor": "wave6a-classic-audit (DOI 10.1073/pnas.34.5.204 + Zbl 0032.26102 + direct inspection of DIWeilBranchKit.lean & WeilDispersionKit.lean + verify_batch_6a.py Kloosterman/cubic Weil checks)",
+    "summary": "解析数论与代数几何交汇处最具影响力的 4 页经典论文：其 2 sqrt(p) 与 (deg f - 1) sqrt(p) 界均为最优平方根界且经 Stepanov-Bombieri 初等重证完全确认；两大工程与理论注意事项为：Lean 4/Mathlib 尚缺 p >= 11 的曲线 RH 形式化（故本仓 DIWeilBranchKit 以参数化接口引入），且逐点 1/2 界本身无法突破 B13 的 q = X^(1/2) 屏障。",
+    "caveats": [
+      "Lean 4 形式化工程缺口（DIWeilBranchKit 实证）：当前 Mathlib 尚无有限域曲线黎曼猜想或 Stepanov-Bombieri 证明的形式化；本仓 DIWeilBranchKit 仅借 KloostermanDispersionKit 的初等 1926 四阶矩界无条件证得 p <= 7 的 2 sqrt(p) 界（因 2p^3 <= 16p^2 <=> p <= 8），而对 p >= 11 与一般合数模在 WeilDispersionKit / DIWeilBranchKit 中以显式假设接口参数化。",
+      "逐点平方根天花板与 B13 障碍：2 sqrt(p) 已是单个 Kloosterman 和的渐近精确极限（Sato-Tate 分布支撑于 [-2 sqrt(p), 2 sqrt(p)]），故任何仅调用逐点 Weil 界的色散论证均难以超越 q = X^(1/2)；打破 B13 屏障必须引入跨模数 Kloosterman 和的谱相消（Kuznetsov 迹公式 / Deshouillers-Iwaniec）。",
+      "特征退化与合数扩张边界：多项式界要求 p nmid deg(f)（严格地，在特征 p 下须保证 f(x) 不与低次 Artin-Schreier 形式同余，即 deg f < p 且 p nmid lc(f)）；合数模推广 |S(m, n; q)| <= tau(q)(m, n, q)^(1/2) sqrt(q) 须结合 CRT 与 Estermann (1961) 的素数幂 p^k (k >= 2) 初等平稳相位估计。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "CAVEAT",
+      "citation_and_errata": "PASS",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "closed_bibliographic_only",
+    "text_provenance": "metadata_and_secondary_verified",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1073/pnas.34.5.204",
+        "notes": "PNAS 34(5) (1948), 204-207 官方 DOI 页面。"
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://zbmath.org/0032.26102",
+        "notes": "zbMATH 书目记录（Zbl 0032.26102）。"
+      }
+    ],
+    "copyright_note": "PNAS 1948 历史期刊论文（DOI: 10.1073/pnas.34.5.204）；本仓坚持严格非营利公益学术定位，仅收录以 MIT/Apache-2.0 兼容方式独立撰写的数学摘要、纸笔核查单与官方书目指针，不镜像原始 PDF。"
+  },
+  "lifecycle": {
+    "latest_version": "1948-published",
+    "versions": [
+      {
+        "version": "1948-published",
+        "date": "1948",
+        "note": "Proc. Natl. Acad. Sci. USA 34(5) (1948), 204-207"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-11",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-11"
+  }
+}

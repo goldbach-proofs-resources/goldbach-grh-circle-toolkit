@@ -1,0 +1,23 @@
+{
+  "id": "RestrictedFourSumKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Sharp bounds on the number of ordered quadruples whose signed sum lies in a finite set of targets, in terms of triple energies. Works over every additive commutative group, allows repeated labels and different input sets, and gives a bound for popular targets.",
+  "path": "lean/GoldbachCircleToolkit/RestrictedFourSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RestrictedFourSum.tripleEnergy",
+    "GoldbachCircleToolkit.RestrictedFourSum.solutions",
+    "GoldbachCircleToolkit.RestrictedFourSum.mixed_bound",
+    "GoldbachCircleToolkit.RestrictedFourSum.restricted_bound",
+    "GoldbachCircleToolkit.RestrictedFourSum.popular_bound"
+  ],
+  "import": "GoldbachCircleToolkit.RestrictedFourSumKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.PolynomialMomentBarrierKit"
+  ],
+  "references": [
+    "lean/Examples/RestrictedFourSumKitDemo.lean",
+    "docs/attribution.d/RestrictedFourSumKit.md"
+  ]
+}

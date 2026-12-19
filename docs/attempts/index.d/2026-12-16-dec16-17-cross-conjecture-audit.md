@@ -1,0 +1,3 @@
+| Date | Topic | Status | Record |
+| :--- | :--- | :--- | :--- |
+| 2026-12-16–17 | Cross-conjecture stage audit: Nyikos Problem 461 candidate answer; Erdős #82 status conflict; Green #24 prior accepted result; Fon-der-Flaass, Naslund crossing rank, Erdős #455/#727, conditional Vizing and Goldbach consequences | Records one strong open-problem candidate pending expert review, earlier formalizations and prior-art claims, and conditional results; 554 title-screened candidates were not individually audited | [2026-12-16-dec16-17-cross-conjecture-audit.md](../2026-12-16-dec16-17-cross-conjecture-audit.md) |

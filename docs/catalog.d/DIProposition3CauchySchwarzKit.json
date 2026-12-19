@@ -1,0 +1,20 @@
+{
+  "id": "DIProposition3CauchySchwarzKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "形式化印刷 p.256 的 Cauchy–Schwarz 步骤：|B_a(θ,c,N)|² ≦ ‖b_N‖₂² Σ_n η(n/N) |Σ_m b_m S_aa(m,n;c) e((2√(mn)/c)θ)|²。proposition3B_norm_sq_le_row_energy 给出不带截断权重的形式：‖proposition3B N θ c b S‖² ≤ proposition3CoefficientEnergy N b · Σ_{n∈dyadicIndices N} ‖Σ_{m∈dyadicIndices N} b m * S m n * diOscillatoryPhase θ c m n‖²，对 N、θ、c、核 S 与相位无任何假设。proposition3B_norm_sq_le_cutoff_row_energy 给出带 η(n/N) 权重的印刷行，其中 T 为任意包含 dyadicIndices N 的有限指标集，η ≥ 0 且 η = 1 于 (1,2]；假设 0 ≤ η 不是印刷的，是本模块自己的假设，且是必要的（印刷只写 η = 1 于 (1,2]、η = 0 于 (1/2,3) 之外，在 (1/2,1] ∪ (2,3) 上未约束）。proposition3B_norm_sq_le_cutoff_row_energy_Icc 取 T = {n : 0 ≤ n ≤ ⌊3N⌋}，在印刷的支集条件下该有限和恰为印刷的 Σ_n。本模块不证 (1.27)，不使用核 S 的任何估计，也不形式化 (2.14)–(2.16) 的 (α,δ) 分解",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3CauchySchwarzKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DIProposition3CauchySchwarz.proposition3B_norm_sq_le_row_energy",
+    "GoldbachCircleToolkit.DIProposition3CauchySchwarz.proposition3B_norm_sq_le_cutoff_row_energy",
+    "GoldbachCircleToolkit.DIProposition3CauchySchwarz.proposition3B_norm_sq_le_cutoff_row_energy_Icc"
+  ],
+  "references": [
+    "lean/Examples/DIProposition3CauchySchwarzKitDemo.lean",
+    "docs/attribution.d/DIProposition3CauchySchwarzKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3CauchySchwarzKit",
+  "imports": [
+    "GoldbachCircleToolkit.DIProposition3Kit"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "IncidencePrefixKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "For finite sets of multiplicity at most d, allocate disjoint subsets preserving at least the floor of a 1/d share at every score threshold, with independent scores per set.",
+  "path": "lean/GoldbachCircleToolkit/IncidencePrefixKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.IncidencePrefix.highest",
+    "GoldbachCircleToolkit.IncidencePrefix.highest_exists",
+    "GoldbachCircleToolkit.IncidencePrefix.balanced",
+    "GoldbachCircleToolkit.IncidencePrefix.small_balance",
+    "GoldbachCircleToolkit.IncidencePrefix.meets",
+    "GoldbachCircleToolkit.IncidencePrefix.add_block",
+    "GoldbachCircleToolkit.IncidencePrefix.Blocks",
+    "GoldbachCircleToolkit.IncidencePrefix.Blocks.more",
+    "GoldbachCircleToolkit.IncidencePrefix.partition",
+    "GoldbachCircleToolkit.IncidencePrefix.equal_size_hall",
+    "GoldbachCircleToolkit.IncidencePrefix.tickets",
+    "GoldbachCircleToolkit.IncidencePrefix.ticket_iff",
+    "GoldbachCircleToolkit.IncidencePrefix.degree",
+    "GoldbachCircleToolkit.IncidencePrefix.Shares",
+    "GoldbachCircleToolkit.IncidencePrefix.matching",
+    "GoldbachCircleToolkit.IncidencePrefix.distribute",
+    "GoldbachCircleToolkit.IncidencePrefix.balanced.tail",
+    "GoldbachCircleToolkit.IncidencePrefix.Shares.weight",
+    "GoldbachCircleToolkit.IncidencePrefix.Shares.tails"
+  ],
+  "import": "GoldbachCircleToolkit.IncidencePrefixKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Combinatorics.Hall.Finite",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "references": [
+    "lean/Examples/IncidencePrefixKitDemo.lean",
+    "docs/attribution.d/IncidencePrefixKit.md"
+  ]
+}

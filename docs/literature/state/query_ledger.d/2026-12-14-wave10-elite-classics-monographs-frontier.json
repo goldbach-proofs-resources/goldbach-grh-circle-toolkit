@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave10-elite-classics-monographs-frontier",
+  "executed_at_utc": "2026-12-13T18:55:00Z",
+  "queries": [
+    {
+      "source": "openalex",
+      "query": "wave10-elite-classics-and-monographs: Selberg 1950 ICM, Linnik 1951 Steklov, Halasz 1968 (10.1007/bf01894515), Richert 1969 (10.1112/s0025579300004563), Iwaniec 1971 (10.4064/aa-19-1-1-30), MV 1973 (10.1112/s0025579300004708), MV 1974 (10.1112/jlms/s2-8.1.73), Gallagher 1975 (10.1007/bf01390190), Vaughan 1975 (10.1112/jlms/s2-10.2.153), Fouvry 1984 (10.1007/bf02392198), Tenenbaum GSM 163 (10.1090/gsm/163), Koukoulopoulos GSM 203 (10.1090/gsm/203)",
+      "date_from": "1950-01-01",
+      "date_to": "2019-12-31",
+      "exhausted": true,
+      "raw_hits": 12,
+      "promoted_ids": [
+        "selberg-1950-general-sieve-parity",
+        "linnik-1951-primes-powers-two",
+        "halasz-1968-multiplicative-mean",
+        "richert-1969-selberg-sieve-weights",
+        "iwaniec-1971-linear-sieve-error",
+        "montgomery-vaughan-1973-large-sieve",
+        "montgomery-vaughan-1974-hilbert-inequality",
+        "gallagher-1975-primes-powers-two",
+        "vaughan-1975-mean-value-primes",
+        "fouvry-1984-bombieri-vinogradov",
+        "tenenbaum-2015-analytic-probabilistic-nt",
+        "koukoulopoulos-2019-distribution-primes"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "query": "wave10-elite-modern-frontier: 1011.3198, 1305.4618, 1405.2593, 1412.5029, 2405.12545, 2507.15184, 2512.15709, 2610.03707",
+      "date_from": "2010-01-01",
+      "date_to": "2026-12-13",
+      "exhausted": true,
+      "raw_hits": 8,
+      "promoted_ids": [
+        "languasco-zaccagnini-2012-goldbach-cesaro",
+        "harper-2013-sharp-zeta-moments",
+        "maynard-2016-dense-clusters-primes",
+        "fgkmt-2018-long-gaps-primes",
+        "bellotti-2024-log-free-zero-density",
+        "chourasiya-simonic-2025-explicit-ingham",
+        "chirre-helfgott-2025-optimal-arithmetic-sums",
+        "teravainen-2026-gowers-primes-5-8"
+      ]
+    }
+  ]
+}

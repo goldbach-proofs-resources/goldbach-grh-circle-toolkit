@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "chirre-hagen-2025-goldbach-short-intervals",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "On Goldbach numbers in short intervals",
+  "title_alt": [
+    "短区间中的哥德巴赫数（RH 下全显式常数 123 log^2 x）"
+  ],
+  "authors": [
+    "Andrés Chirre",
+    "Markus Valås Hagen"
+  ],
+  "year": 2025,
+  "language": "en",
+  "venue": "arXiv:2512.23534v1 (preprint, 2025-12-29)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": "2512.23534",
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "goldbach-binary",
+      "prime-distribution-explicit",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "rh"
+    ],
+    "constants_effective": true,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B12-green-tao-and-moments"
+    ],
+    "related_toolkit_modules": [
+      "GoldstonMontgomery1987Kit",
+      "ZetaSelbergMeanValueKit",
+      "ChebyshevThetaKit",
+      "ExplicitChebyshevMertensKit"
+    ]
+  },
+  "one_line_takeaway": "在 RH 下证明对一切实数 x >= 2，短区间 (x, x + 123 log^2 x] 内必含至少一个哥德巴赫数，将 Cully-Hugill-Dudek 的显式常数 9696 骤降 78 倍以上。",
+  "key_results": [
+    "Theorem 1 (arXiv:2512.23534v1): Assuming RH, for every real x >= 2 there exists a Goldbach number in (x, x + 123 log^2 x], improving Cully-Hugill-Dudek (2024) from 9696 to 123 (bridged for x < 4e18 by Oliveira e Silva-Herzog-Pardi 2014).",
+    "Theorem 2: Assuming RH, for x >= 10^13 and 0 < delta <= 10^(-13), J_psi(x, delta) <= 2.2258 * delta * log^2(2.0001 / delta) * x^2 via direct zero-sum explicit formula and Saffari-Vaughan averaging.",
+    "Theorem 3: Passing from J_psi to J_theta via Perron + Plancherel and explicit L^2 bounds for zeta'/zeta(1 + it) yields J_theta(x, delta) <= 2.5571 * delta * log^2(2.0001 / delta) * x^2 (with asymptotic constant 2.2259 in footnote 4), yielding C = 122.75 < 123 for x >= 1.1e18."
+  ],
+  "digest_path": "docs/literature/digests/chirre-hagen-2025-goldbach-short-intervals.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave11b-audit (Antigravity + arXiv:2512.23534v1 full-text HTML §§1-5 & Appendix A + verify_batch_11b.py §1)",
+    "summary": "已逐节精读 arXiv:2512.23534v1 全文 HTML 并在 verify_batch_11b.py §1 独立复算 Lemma 2.4、Theorem 2 极小化常数 2.22571...、Theorem 3 常数 2.5571、Section 5 阈值 C=122.75 (x>=1.1e18) 与 x in [2, 20000] 实测扫描；捕获 3 处原文小笔误（式 (4.5) 前将 0<=a<=b 误印为 a>=b>=0、§3 末误留西班牙语连词 y、Lemma 2.3 遗留未用记号 T_0），并指出 §4.2.1 有限区间积分 <= 8400 依赖非区间算术 mpmath.quad 数值积分。",
+    "caveats": [
+      "条件依赖 RH 与有限计算机验证：结论严格依赖黎曼猜想（仅需 zeta(s) 零点）及 Oliveira e Silva-Herzog-Pardi (2014) 至 4e18 的二元哥猜数值验证以弥合 2 <= x < 1.1e18 区间。",
+      "§4.2.1 脚注 5 的积分界 int_{1/2}^{10^4} |zeta'/zeta(1+it) + 1/(it)|^2 dt <= 8400 使用 Python mpmath.quad 浮点积分核验，未采用严格区间算术（如 Arb/FLINT）证书。",
+      "全文精读捕获三处轻微排版笔误（不破坏主定理正确性）：(a) §4.2 式 (4.5) 前将积分上下限条件误印为 a >= b >= 0（应为 0 <= a <= b）；(b) §3 末选参句误印西班牙语连词 'y'（lambda = 1.677 y eta = 5e-11）；(c) Lemma 2.3 证明中遗留未使用的 T_0 记号，参考文献 [10] 拼写误作 'Oliviera'。",
+      "与白梦阮 Paper A（0.64 log^2 H）定位不同：本文给出对所有 x >= 2 成立的全显式常数 123（但仅保证至少 1 个哥德巴赫数）；Paper A 为未显式起点 H_0 的渐近候选常数且要求更精细协方差证书。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "html_verified",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/e-print/2512.23534",
+        "notes": "arXiv 原生 LaTeX 源码包（arXiv:2512.23534v1）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2512.23534.pdf",
+        "notes": "arXiv 官方开放 PDF（arXiv:2512.23534v1，2025-12-29）。"
+      }
+    ],
+    "copyright_note": "arXiv 公开预印本（CC BY 4.0，arXiv:2512.23534v1）；本仓坚持严格非营利公益学术定位，不镜像原文 PDF，仅保存官方指针、纸笔核查摘要与独立验算脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2512.23534v1",
+    "versions": [
+      {
+        "version": "arXiv:2512.23534v1",
+        "date": "2025-12-29",
+        "note": "Initial arXiv preprint (full HTML audited)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "monthly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

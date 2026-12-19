@@ -1,0 +1,22 @@
+{
+  "id": "LogDerivAnalyticKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Local structure of the logarithmic derivative of a holomorphic function near a zero of finite order: it is analytic away from the zeros, near a zero of order m it is the simple pole m / (z - w) plus the logarithmic derivative of a non-vanishing analytic factor, (z - w) * logDeriv F z tends to the order m, the weighted expression logDeriv F * K has polar part m * K w / (z - w), and after subtracting the principal parts at all zeros in a finite set it extends analytically.",
+  "path": "lean/GoldbachCircleToolkit/LogDerivAnalyticKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LogDerivAnalytic.analyticAt_logDeriv_of_ne_zero",
+    "GoldbachCircleToolkit.LogDerivAnalytic.logDeriv_local_polar_part",
+    "GoldbachCircleToolkit.LogDerivAnalytic.logDeriv_mul_local_polar_part",
+    "GoldbachCircleToolkit.LogDerivAnalytic.tendsto_mul_logDeriv_eq_order",
+    "GoldbachCircleToolkit.LogDerivAnalytic.logDeriv_mul_exists_analytic_remainder"
+  ],
+  "references": [
+    "lean/Examples/LogDerivAnalyticKitDemo.lean",
+    "docs/attribution.d/LogDerivAnalyticKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LogDerivAnalyticKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

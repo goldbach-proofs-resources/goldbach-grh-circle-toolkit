@@ -1,0 +1,31 @@
+{
+  "id": "TwistedRegularizedLKit",
+  "kind": "lean",
+  "stage": "zeta",
+  "summary": "Pure-Mathlib regularized L-function of a Dirichlet character (the L-function for a nonprincipal character, the pole at s = 1 multiplied away for the principal one): entirety, nonvanishing at s = 1 and on Re s >= 1, the uniform 1/4 lower bound on Re s = 2, the logarithmic derivative identity with the pole term and its L-series form for the von Mangoldt-twisted coefficients, finite analytic order everywhere with the divisor equal to that order, and finiteness of the zero set on every compact rectangle.",
+  "path": "lean/GoldbachCircleToolkit/TwistedRegularizedLKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL",
+    "GoldbachCircleToolkit.TwistedRegularizedL.principalFlag",
+    "GoldbachCircleToolkit.TwistedRegularizedL.twistedCoefficient",
+    "GoldbachCircleToolkit.TwistedRegularizedL.analytic_regularizedL",
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL_ne_zero_at_one",
+    "GoldbachCircleToolkit.TwistedRegularizedL.norm_regularizedL_anchor",
+    "GoldbachCircleToolkit.TwistedRegularizedL.logDeriv_regularizedL_eq",
+    "GoldbachCircleToolkit.TwistedRegularizedL.LSeries_twistedCoefficient_eq_neg_logDeriv_regularizedL",
+    "GoldbachCircleToolkit.TwistedRegularizedL.analyticOrderNatAt_pos_iff_of_analyticAt_ne_top",
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL_analyticOrder_ne_top",
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL_analyticOrderNatAt_pos_iff",
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL_divisor_apply",
+    "GoldbachCircleToolkit.TwistedRegularizedL.regularizedL_ne_zero_ge_one",
+    "GoldbachCircleToolkit.TwistedRegularizedL.finite_box_zeros"
+  ],
+  "import": "GoldbachCircleToolkit.TwistedRegularizedLKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/TwistedRegularizedLKitDemo.lean",
+    "docs/attribution.d/TwistedRegularizedLKit.md"
+  ]
+}

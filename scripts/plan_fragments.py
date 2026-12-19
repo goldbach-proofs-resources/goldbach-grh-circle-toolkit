@@ -23,6 +23,7 @@ any file.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 import json
 import sys
 from pathlib import Path
@@ -103,39 +104,68 @@ def plan_fragments(catalog: dict, module_id: str) -> list[str]:
     order: list[str] = []
     status: dict[str, int] = {}  # 1 = on the DFS stack, 2 = finished
     stack: list[str] = []
+    frames: list[tuple[str, Iterator[str]]] = []
 
-    def visit(entry_id: str) -> None:
-        state = status.get(entry_id, 0)
-        if state == 2:
-            return
-        if state == 1:
-            cycle = stack[stack.index(entry_id):] + [entry_id]
-            raise PlanError(f"dependency cycle detected while planning {module_id!r}: " + " -> ".join(cycle))
+    def push(entry_id: str) -> None:
         status[entry_id] = 1
         stack.append(entry_id)
         imports = by_id[entry_id].get("imports", [])
         if not isinstance(imports, list):
             raise PlanError(f"malformed catalog: entry {entry_id!r} has a non-list 'imports' field")
-        for import_name in imports:
-            if not isinstance(import_name, str) or not import_name:
-                raise PlanError(f"malformed catalog: entry {entry_id!r} has an invalid import {import_name!r}")
-            if _is_external_library(import_name):
-                continue
-            dependency = by_import.get(import_name)
-            if dependency is None:
-                raise PlanError(_dependency_error(module_id, entry_id, import_name, local_roots))
-            visit(dependency)
-        stack.pop()
-        status[entry_id] = 2
-        order.append(entry_id)
+        frames.append((entry_id, iter(imports)))
 
-    visit(module_id)
+    push(module_id)
+    while frames:
+        entry_id, imports = frames[-1]
+        try:
+            import_name = next(imports)
+        except StopIteration:
+            frames.pop()
+            stack.pop()
+            status[entry_id] = 2
+            order.append(entry_id)
+            continue
+        if not isinstance(import_name, str) or not import_name:
+            raise PlanError(f"malformed catalog: entry {entry_id!r} has an invalid import {import_name!r}")
+        if _is_external_library(import_name):
+            continue
+        dependency = by_import.get(import_name)
+        if dependency is None:
+            raise PlanError(_dependency_error(module_id, entry_id, import_name, local_roots))
+        state = status.get(dependency, 0)
+        if state == 1:
+            cycle = stack[stack.index(dependency):] + [dependency]
+            raise PlanError(f"dependency cycle detected while planning {module_id!r}: " + " -> ".join(cycle))
+        if state == 0:
+            push(dependency)
     return order
 
 
 def load_catalog(path: Path | str = DEFAULT_CATALOG) -> dict:
-    """Load a tool catalog JSON document."""
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    """Load a tool catalog JSON document, merging sibling catalog.d/*.json shards when present."""
+    cat_path = Path(path)
+    data = json.loads(cat_path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and isinstance(data.get("entries"), list):
+        shard_dir = cat_path.parent / "catalog.d"
+        if shard_dir.is_dir() and cat_path.name == "tool_catalog.json":
+            merged = list(data["entries"])
+            for sp in sorted(shard_dir.glob("*.json")):
+                if not sp.is_file():
+                    continue
+                try:
+                    obj = json.loads(sp.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    print(f"warning: skipping malformed catalog shard {sp}: {exc}", file=sys.stderr)
+                    continue
+                if not isinstance(obj, dict) or "entries" in obj or not isinstance(obj.get("id"), str) or not obj.get("id"):
+                    print(
+                        f"warning: skipping malformed catalog shard {sp}: expected a single entry object with 'id'",
+                        file=sys.stderr,
+                    )
+                    continue
+                merged.append(obj)
+            data = dict(data, entries=merged)
+    return data
 
 
 def main(argv: list[str] | None = None) -> int:

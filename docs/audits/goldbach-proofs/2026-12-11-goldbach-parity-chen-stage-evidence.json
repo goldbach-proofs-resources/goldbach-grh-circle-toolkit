@@ -1,0 +1,37 @@
+{
+  "snapshot": "6d003e867af9b40493c41a2684201f7b3c2570f2",
+  "tree": "cdd6061075511d9fad7be05f29be8f9df45b96a0",
+  "scope": "five source blobs and endpoint/call-site review; no full Lean build or transitive axiom audit",
+  "files": [
+    {
+      "path": "lean/Conjectures/Goldbach/ShiftedPrimeSquareLayers.lean",
+      "git_blob": "5f7f434668b6c6439d4038665f75a953b8602e72",
+      "sha256": "b87467481718f196d93b5c573855737c348e5bab427719dab648b4ca559840b2",
+      "lines": 36578
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/LiouvilleShiftedPrimes.lean",
+      "git_blob": "a605de577a344492846b6b147c5941cbdcd8b817",
+      "sha256": "07a926adee93b106a83f8df8033d1a914a004ca7e57ac46e6182bc929cca3c2b",
+      "lines": 525
+    },
+    {
+      "path": "lean/Conjectures/TwinPrimes/LiouvilleShiftTwoMoments.lean",
+      "git_blob": "6d77755ce9bf5a196f050eb97aea38b69e610af6",
+      "sha256": "c0e7edddf33ee3330bfb87f73f097a46eb2e20a3abd5423ffdd89d6ff38bef04",
+      "lines": 34227
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/ChenCoprimeShiftProducts.lean",
+      "git_blob": "23eb525a524f12b2153780e8e5c65c5545be8719",
+      "sha256": "c845ae925a5e8739976b45b21799068a1380a84b29d536058fe4191c640ba351",
+      "lines": 37621
+    },
+    {
+      "path": "lean/Conjectures/Goldbach/ChenPairAdmissibleShifts.lean",
+      "git_blob": "863978211682f85f1cd048851fe270e8b4f40933",
+      "sha256": "961aeef206846945c64ff1787c58e68ecb5b7d1cc418fccc932007bad9ac3e3f",
+      "lines": 5846
+    }
+  ]
+}

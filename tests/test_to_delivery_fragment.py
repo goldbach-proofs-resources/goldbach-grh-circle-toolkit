@@ -23,7 +23,7 @@ sys.path.insert(0, str(SCRIPT.parent))
 from to_delivery_fragment import to_delivery_fragment  # noqa: E402
 
 HEADER_SRC = (
-    "/-\nCopyright (c) 2026 Example. All rights reserved.\n-\n\n"
+    "/-\nCopyright (c) 2026 Example. All rights reserved.\n-/\n\n"
     "import Mathlib\nimport GoldbachCircleToolkit.Example\n\n"
     "lemma demo : True := trivial\n"
 )
@@ -47,6 +47,30 @@ class ToDeliveryFragmentTest(unittest.TestCase):
     def test_keep_header_retains_the_leading_block(self) -> None:
         out = to_delivery_fragment(HEADER_SRC, drop_header=False)
         self.assertIn("Copyright (c) 2026 Example", out)
+        self.assertEqual(out.splitlines()[0], "import Mathlib")
+        self.assertEqual(out.splitlines().count("import Mathlib"), 1)
+        self.assertNotIn("import GoldbachCircleToolkit.Example", out)
+
+    def test_keep_header_and_local_imports_are_independent(self) -> None:
+        out = to_delivery_fragment(HEADER_SRC, drop_header=False, drop_local_imports=False)
+        self.assertEqual(out.splitlines()[:2], ["import Mathlib", "import GoldbachCircleToolkit.Example"])
+        self.assertEqual(out.count("import Mathlib"), 1)
+        self.assertIn("Copyright (c) 2026 Example", out)
+
+    def test_import_spelling_in_a_header_comment_is_not_a_command(self) -> None:
+        comment = "/- Copyright\n/- nested comment -/\nimport Example.InComment\n-/"
+        src = comment + "\nimport Mathlib\n\nlemma demo : True := trivial\n"
+        self.assertEqual(to_delivery_fragment(src), "import Mathlib\n\nlemma demo : True := trivial\n")
+        kept = to_delivery_fragment(src, drop_header=False)
+        self.assertTrue(kept.startswith("import Mathlib\n"))
+        self.assertIn(comment, kept)
+
+    def test_filtered_local_only_import_falls_back_to_mathlib(self) -> None:
+        src = HEADER_SRC.replace("import Mathlib\n", "")
+        kept = to_delivery_fragment(src, drop_header=False)
+        self.assertEqual(kept.splitlines()[0], "import Mathlib")
+        self.assertNotIn("import GoldbachCircleToolkit.Example", kept)
+        self.assertIn("Copyright (c) 2026 Example", kept)
 
 
 class CliTest(unittest.TestCase):
@@ -66,13 +90,41 @@ class CliTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("--keep-header", proc.stdout)
 
+    def test_explicit_cli_checkout_checks_each_fragment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "proofs"
+            repo.mkdir()
+            package = root / "custom-cli" / "goldbach_cli"
+            package.mkdir(parents=True)
+            (package / "__init__.py").touch()
+            (package / "lean_guard.py").write_text(
+                "def local_check_proof(raw, gap, repo):\n"
+                "    assert raw.startswith(b'import Mathlib') and repo.name == 'proofs'\n"
+                "    raise SystemExit('fixture guard rejected fragment')\n",
+                encoding="utf-8",
+            )
+            args = ("--module", "GreedyHittingSet", "--repo", str(repo))
+            proc = self.run_cli(*args, "--cli-repo", str(package.parent))
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertIn("fixture guard rejected fragment", proc.stderr)
+
+            legacy = repo / "tools" / "goldbach.py"
+            legacy.parent.mkdir()
+            legacy.write_text("raise AssertionError('unexpected legacy import')\n", encoding="utf-8")
+            proc = self.run_cli(*args)
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertIn("--cli-repo", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+
     def test_cli_exports_module_with_keep_header(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            proc = self.run_cli("--module", "FareySobolevKit", "--keep-header", "--out", tmp)
+            proc = self.run_cli("--module", "LinnikZeroDiagMajorantKit", "--keep-header", "--out", tmp)
             self.assertEqual(proc.returncode, 0, proc.stderr)
-            text = (Path(tmp) / "FareySobolevKit.lean").read_text(encoding="utf-8")
+            text = (Path(tmp) / "LinnikZeroDiagMajorantKit.lean").read_text(encoding="utf-8")
             self.assertIn("Copyright", text)
             self.assertNotIn("\ufeff", text)
+            self.assertEqual([line for line in text.splitlines() if line.startswith("import ")], ["import Mathlib"])
 
 
 if __name__ == "__main__":

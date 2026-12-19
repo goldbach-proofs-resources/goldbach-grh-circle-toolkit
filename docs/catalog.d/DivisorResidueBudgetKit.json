@@ -1,0 +1,30 @@
+{
+  "id": "DivisorResidueBudgetKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Coprime CRT residue-and-divisibility interval counts, exact q=d*m reindexing for sigma_1(q)/q <= 2Q and tau(q)/q <= H_Q^2 averages, residue-class double-sum budgets for divisor-majorized kernels, and linear sine-kernel composition bounds.",
+  "path": "lean/GoldbachCircleToolkit/DivisorResidueBudgetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorResidueBudget.harmonicCutoff",
+    "GoldbachCircleToolkit.DivisorResidueBudget.sineKernelWeightedSum",
+    "GoldbachCircleToolkit.DivisorResidueBudget.card_residue_and_dvd_le",
+    "GoldbachCircleToolkit.DivisorResidueBudget.divisor_quotient_reindex",
+    "GoldbachCircleToolkit.DivisorResidueBudget.sigma_one_average_reindex",
+    "GoldbachCircleToolkit.DivisorResidueBudget.sigma_one_average_le_two_mul",
+    "GoldbachCircleToolkit.DivisorResidueBudget.divisor_count_average_le_square",
+    "GoldbachCircleToolkit.DivisorResidueBudget.abs_divisor_moebius_sum_le",
+    "GoldbachCircleToolkit.DivisorResidueBudget.residue_sum_of_divisor_majorant",
+    "GoldbachCircleToolkit.DivisorResidueBudget.summed_residue_budget",
+    "GoldbachCircleToolkit.DivisorResidueBudget.summed_residue_budget_prime_modulus",
+    "GoldbachCircleToolkit.DivisorResidueBudget.sine_kernel_weighted_abs_le",
+    "GoldbachCircleToolkit.DivisorResidueBudget.sine_kernel_residue_sum_of_budget"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorResidueBudgetKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/DivisorResidueBudgetKitDemo.lean",
+    "docs/attribution.d/DivisorResidueBudgetKit.md"
+  ]
+}

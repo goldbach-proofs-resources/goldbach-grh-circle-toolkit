@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "axiommath-2026-erh-totally-real-lean",
+  "track": "frontier",
+  "resource_type": "lean4_toolkit",
+  "title": "The extended Riemann hypothesis for totally real fields (Lean 4)",
+  "title_alt": [
+    "全实域与 CM 域推广黎曼猜想（ERH）Lean 4 形式化仓（AxiomMath/erh-totally-real）"
+  ],
+  "authors": [
+    "Axiom Math"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (AxiomMath/erh-totally-real, Apache-2.0, pinned commit c578e9b1b80b7d649bde82eb8f0ff02d176ae301, 2,613 .lean files, Lean v4.36.0; companion preprint AxiomMath/erh-preprint@529cccf451fb)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": "AxiomMath/erh-totally-real"
+  },
+  "taxonomy": {
+    "domains": [
+      "zero-density-grh",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization",
+      "explicit-formula-zeros",
+      "mellin-plancherel"
+    ],
+    "hypotheses": [
+      "conditional-other"
+    ],
+    "constants_effective": null,
+    "related_barriers": [
+      "B09-grh-pointwise-single-log-gap",
+      "B10-even-odd-character-covariance",
+      "B11-beyond-grh-zero-conjectures"
+    ],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "build_grh_stub",
+      "DirichletLRightHalfPlaneKit",
+      "COMMUNITY_TOOLS_CATALOG",
+      "PARITY_BARRIERS_AND_2026_ROUTES"
+    ]
+  },
+  "one_line_takeaway": "Axiom Math 开源（Apache-2.0）的 2,613 文件 Lean v4.36.0 形式化仓（工具链与本仓完全一致），在隔离于 external.lean 的 3 条文献公理（Yuan-Zhang 平均 Colmez、Dasgupta-Kakde 奇素数与 DKSW 2-adic Brumer-Stark）下导出 7 条全实/CM/中心共轭域非零定理；本次核查未在本地编译 2,613 文件。",
+  "key_results": [
+    "Exports 7 public nonvanishing theorems in main.lean (namespace LiteratureERH) on 1/2 < Re s for pole-removed entireRayHeckeL (not gamma-completed): totallyReal_normTwist, totallyReal_poleRemovedZeta, totallyReal_uniformSign, cm_normTwist, cm_poleRemovedZeta, centralConj_normTwist, and centralConj_poleRemovedZeta.",
+    "Strictly isolates all 3 external mathematical axioms in external.lean (alongside standard [propext, Classical.choice, Quot.sound]): External.averagedColmez (Yuan-Zhang, Ann. of Math. 187 (2018) Thm 1.1 + 2023 Erratum), External.dasguptaKakde (Dasgupta-Kakde, Ann. of Math. 197 (2023) Thm 1.3 eq. (6)), and External.dkswDyadicUnits (Dasgupta-Kakde-Silliman-Wang, arXiv:2310.16399v1 Thm 1.1 eq. (3)).",
+    "Uses leanprover/lean4:v4.36.0 (exact match to this repository's Lean toolchain), Apache-2.0 license, Mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842, and AxiomMath/DedekindZetaZeroFree rev 15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4 across 2,613 .lean files; paired with companion LaTeX repo AxiomMath/erh-preprint (commit 529cccf451fb)."
+  ],
+  "digest_path": "docs/literature/digests/axiommath-2026-erh-totally-real-lean.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "FORMAL_CODE_TOOL",
+    "unrefereed": true,
+    "audited_at": "2026-12-14",
+    "auditor": "wave9b-audit (Antigravity + direct inspection of pinned commit c578e9b1b80b README.md, main.lean, external.lean, lakefile.toml, lean-toolchain + verify_batch_9b.py)",
+    "summary": "直接审读了锁定提交 c578e9b1b80b 的 README.md、main.lean、external.lean、lakefile.toml 与 lean-toolchain，确认其工具链精准匹配本仓 Lean v4.36.0、Apache-2.0 协议清晰、且 3 条外部文献公理全部透明集中于 external.lean；但存在四项必须明示的审计边界：未在本机编译全部 2,613 个 .lean 文件、三条公理之一 dkswDyadicUnits 源自未同行评审 arXiv:2310.16399v1 预印本、顶层声明使用自定义 entireRayHeckeL（源自 DedekindZetaZeroFree，非 Mathlib 原生 dedekindZeta）、且不突破二元哥德巴赫 B09-B11 屏障。",
+    "caveats": [
+      "未在本机编译 2,613 个 .lean 文件且依赖重型构建配置：本次核查仅静态直读根目录顶层文件（README.md、main.lean、external.lean、lakefile.toml、lean-toolchain），未在本地运行 lake build 或独立内核检查器（如 nanoda / lean4lean）复验；且 lakefile.toml 设置了 --tstack=400000 与 maxHeartbeats = 4000000。",
+      "显式条件于 3 条外部公理（其中 1 条为未同行评审预印本）：与零自定义公理的 sernau-alpoge-2026-grh-lean 不同，本仓每条主定理均依赖 external.lean 中的 External.averagedColmez（Ann. of Math. 2018/2023）、External.dasguptaKakde（Ann. of Math. 2023）以及 External.dkswDyadicUnits（arXiv:2310.16399v1 预印本，尚未见正式期刊刊载）；其适配器（ExternalAdapters / DyadicUnitAdapter）与论文原文陈述的语义忠实性亦需独立人工核验。",
+      "顶层数学对象依赖自定义包 DedekindZetaZeroFree：main.lean 中 7 条定理均以 entireRayHeckeL k (normRayClassChar k chi) ρ ≠ 0 表述（去极点整函数而非 Gamma 完备化函数），未直接绑定 Mathlib 原生 DirichletCharacter.LFunction / dedekindZeta；跨仓复用前须补全语义桥接与非空洞性审核。",
+      "与二元哥德巴赫屏障的关系：本仓构建在 Alpöge Dirichlet GRH 证明架构之上并将其推进至全实域/CM 域，但即便全实/CM ERH 全部成立，仍不直接消解二元哥猜次弧单对数缺口（B09）、单点奇偶特征协方差（B10）与超越 GRH 的零点结构障碍（B11）。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "git_source",
+    "preferred_source": "github_repo",
+    "sources": [
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/AxiomMath/erh-totally-real",
+        "pinned_commit": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+        "notes": "Apache-2.0；Lean v4.36.0，2,613 个 .lean 文件，顶层声明位于 main.lean，全部 3 条外部公理隔离于 external.lean。"
+      },
+      {
+        "kind": "github_repo",
+        "url": "https://github.com/AxiomMath/erh-preprint",
+        "pinned_commit": "529cccf451fb",
+        "notes": "配套 LaTeX 预印本仓库（含 rank-32 椭圆曲线应用目录）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（Axiom Math，基于 Levent Alpöge 的 Lean GRH 证明）；本子系统坚持严格非营利公益学术定位，绝不镜像任何第三方 .lean 源码文件，仅存独立元数据、公理边界审计与可复现验证脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+    "versions": [
+      {
+        "version": "commit:c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+        "date": "2026-12",
+        "note": "Pinned Apache-2.0 Lean v4.36.0 release (2,613 .lean files, 7 public theorems in main.lean, 3 isolated axioms in external.lean)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-14",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-14"
+  }
+}

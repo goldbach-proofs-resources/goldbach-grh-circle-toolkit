@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-14-wave9-elite-classics-and-frontier",
+  "executed_at_utc": "2026-12-13T18:30:00Z",
+  "queries": [
+    {
+      "source": "openalex",
+      "query": "wave9-elite-classics: Riemann 1859, dlVP 1899, Hardy-Littlewood 1924 (10.1112/plms/s2-22.1.46), Vinogradov 1958, Montgomery 1973 (10.1090/pspum/024/9944), Heath-Brown 1982 (10.4153/cjm-1982-095-9), KPP 1993+1995 corrigendum (10.1007/bf01301533), Green-Tao 2008 (10.4007/annals.2008.167.481), Soundararajan 2009 (10.1515/crelle.2009.044), Lu 2010 (10.1016/j.jnt.2010.03.017)",
+      "date_from": "1859-01-01",
+      "date_to": "2010-12-31",
+      "exhausted": true,
+      "raw_hits": 10,
+      "promoted_ids": [
+        "riemann-1859-primzahlen",
+        "dlvp-1899-zeta-zero-free",
+        "hardy-littlewood-1924-partitio-v",
+        "vinogradov-1958-zeta-estimate",
+        "montgomery-1973-pair-correlation",
+        "heath-brown-1982-generalized-vaughan",
+        "kaczorowski-perelli-pintz-1993-goldbach-short",
+        "green-tao-2008-primes-ap",
+        "soundararajan-2009-mobius-partial",
+        "lu-2010-goldbach-exceptional-set"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "query": "wave9-elite-frontier: 1410.7015, 2101.12263, 2204.01980, 2212.06867, 2306.10680, 2508.02041, 2608.14777, 2610.15559, 2612.00545",
+      "date_from": "2014-01-01",
+      "date_to": "2026-12-13",
+      "exhausted": true,
+      "raw_hits": 9,
+      "promoted_ids": [
+        "buthe-2016-partial-rh-pi",
+        "kadiri-lumley-ng-2018-explicit-zero-density",
+        "johnston-yang-2023-explicit-pnt-error",
+        "mossinghoff-trudgian-yang-2024-zero-free",
+        "bellotti-2024-explicit-kv-zero-free",
+        "bellotti-2025-zero-density-pnt",
+        "maynard-pandey-radziwill-2026-exponential-sums-primes",
+        "pintz-althoefer-2026-goldbach-7-12",
+        "liu-2026-erh-totally-real-cm"
+      ]
+    },
+    {
+      "source": "github",
+      "query": "wave9-lean4: AxiomMath/erh-totally-real@c578e9b1b80b7d649bde82eb8f0ff02d176ae301 (Apache-2.0, Lean v4.36.0, 2613 .lean files)",
+      "date_from": "2026-11-01",
+      "date_to": "2026-12-13",
+      "exhausted": true,
+      "raw_hits": 1,
+      "promoted_ids": [
+        "axiommath-2026-erh-totally-real-lean"
+      ]
+    }
+  ]
+}

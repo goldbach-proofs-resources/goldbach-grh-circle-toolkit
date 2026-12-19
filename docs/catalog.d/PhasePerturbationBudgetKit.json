@@ -1,0 +1,26 @@
+{
+  "id": "PhasePerturbationBudgetKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "逐项系数与逐项相位的复指数和扰动预算、10 次 Taylor 截断尾界及 chirp 相位恒等式（phase := exp(ix)，自持，区别于全局 exp(2πix)；adapted 自 research_handoff/chebyshev-certificates/lean/PhaseAlgebra.lean）",
+  "path": "lean/GoldbachCircleToolkit/PhasePerturbationBudgetKit.lean",
+  "import": "GoldbachCircleToolkit.PhasePerturbationBudgetKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/PhasePerturbationBudgetKitDemo.lean",
+    "docs/attribution.d/PhasePerturbationBudgetKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PhasePerturbation.phase",
+    "GoldbachCircleToolkit.PhasePerturbation.sum_phase_error",
+    "GoldbachCircleToolkit.PhasePerturbation.weighted_phase_shift",
+    "GoldbachCircleToolkit.PhasePerturbation.weighted_phase_taylor",
+    "GoldbachCircleToolkit.PhasePerturbation.exp_tail_factorial",
+    "GoldbachCircleToolkit.PhasePerturbation.tenth_degree_phase_budget",
+    "GoldbachCircleToolkit.PhasePerturbation.chirp_convolution",
+    "GoldbachCircleToolkit.PhasePerturbation.chirp_even_period",
+    "GoldbachCircleToolkit.PhasePerturbation.binned_phase_split"
+  ]
+}

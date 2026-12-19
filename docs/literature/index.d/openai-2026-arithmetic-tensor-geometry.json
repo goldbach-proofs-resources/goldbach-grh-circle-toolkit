@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "openai-2026-arithmetic-tensor-geometry",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Arithmetic tensor geometry",
+  "title_alt": [
+    "算术张量几何"
+  ],
+  "authors": [
+    "OpenAI"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "GitHub (openai/math, Family 382-1, December 11/12, 2026 release, pinned commit 0a7d702ba75db81ba09de7600adeefcd637588c1, Apache-2.0; 104 pp.)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null,
+    "zbl": null,
+    "mr": null,
+    "openalex": null,
+    "s2": null,
+    "eudml": null,
+    "numdam": null,
+    "zenodo_concept_doi": null,
+    "aixiv_id": null,
+    "hal_id": null,
+    "isbn": null,
+    "github_repo": null
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "zero-density-grh"
+    ],
+    "methods": [
+      "bilinear-type-ii"
+    ],
+    "hypotheses": [
+      "unconditional",
+      "conditional-other"
+    ],
+    "constants_effective": null,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "GRH_EXPLICIT_BOUNDS",
+      "COMMUNITY_TOOLS_CATALOG"
+    ]
+  },
+  "one_line_takeaway": "OpenAI Family 382/384 的共享核心引擎（104 页未审预印本，无 Lean Comparator 覆盖）：建立平面放置张量在欧氏范数与 2^q 整除双误差下的凸包半周长线容量下界、CAT(0) 谱空间几何及阿贝尔码高斯切口公式，被 ERH 与 adelic 比较论文直接调用。",
+  "key_results": [
+    "Theorem 1.1 (thm:geometric-cost) & Corollary 1.2 (cor:no-saving): Establishes planar spectral functionals H with H(D_I(d)) = Delta(I) log_2 d (convex-hull half-perimeter cost) and proves stability under simultaneous Frobenius error L and 2^q-divisible error G for dyadic approximations Z in 2^{-b} Z, yielding the asymptotic wire-capacity lower bound >= n w(Y) - o(n) (e.g., 3n/2 - o(n) bits for an equilateral triangle).",
+    "Theorem 2.1 (thm:robust-cut-rank): Proves the explicit two-error flattening rank bound R >= (1 - eps^2) r (q - log_2(1 + eps / sqrt(1 - eps^2))) / (q + b) for Y = Z + G + E with ||E||_F <= eps ||Y||_F.",
+    "Theorem 3.4 (spatial:thm:cat0-midpoint) & Theorem 4.2 (spatial:thm:flatlaw): Shows every complete geodesic spectral space is CAT(0) (obeying the squared midpoint inequality) and identifies the diagonal weight on any embedded Euclidean flat with the Gaussian mean width W(V) = sqrt(2 pi) E max_{v in V} G . v.",
+    "Section 8 (Theorem 8.1), Section 16 (Theorem 16.4 & Theorem 16.6 / thm:A3), Appendix A (Theorem A.1 Gaussian cut formula for abelian codes & eq. (A.3)), and Appendix B (Theorem B.1 weighted exterior powers) serve as direct logical inputs to Adelic comparison (382-2) and ERH (384-1)."
+  ],
+  "digest_path": "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md",
+  "audit": {
+    "status": "VERIFIED_WITH_CAVEATS",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-13",
+    "auditor": "wave7a-openai-audit (Antigravity + pinned commit 0a7d702ba75d LaTeX inspection + verify_batch_7a_openai_erh.py)",
+    "summary": "基于原生 LaTeX 源码（8,156 行）核查了核心定理（Theorem 1.1、2.1、3.4、4.2 与 Appendix A/B）的表述、证明骨架与下游引用接口，并通过 Python 独立验算了凸包半周长成本、CAT(0) 中点不等式及双误差切口秩临界噪声阈值；但属未经同行评审的 AI 预印本，无 Lean Comparator 挑战覆盖，且引用了多篇同源及外部未审 AI 预印本。",
+    "caveats": [
+      "原始 AI 生成预印本（标注日期 December 9, 2026，随 2026-12-12 仓库发布），未经任何同行评审。",
+      "据仓库 lean/docs/382.md，本文的一般张量几何界与双误差稳定性定理并未被 Lean Comparator 挑战直接覆盖；且 PR #8 明示 Lean 与 Comparator 均未运行、formalization.yaml 标为 unchecked。",
+      "核心几何构造强依赖尚未同行评审的早期 AI 预印本，包括 OpenAI 2026-11-24 的 Euclidean geometry in the asymptotic spectrum of tensors、The matrix multiplication exponent is nine fourths、Circuit lower bounds 等，以及参考文献 [Crossing]（Hexagon 2610.00577v1）与 [Khoruzhii]（2026-11）。",
+      "本文在 Parts I–III 默认使用以 2 为底的对数（log_2），而在 Appendix B 及下游 382-2 / 384-1 中改用自然对数（ln），跨文献换算须显式乘以 ln 2。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "CAVEAT",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "CAVEAT",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "CAVEAT"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "latex_src",
+    "sources": [
+      {
+        "kind": "latex_src",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "Apache-2.0；382-1 原生 LaTeX 源码（8,156 行，104 页 PDF 源文件）。"
+      },
+      {
+        "kind": "oa_pdf",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "notes": "官方编译 PDF（104 pp.）。"
+      }
+    ],
+    "copyright_note": "Apache-2.0 开源仓库（OpenAI）；本子系统坚持严格非营利公益学术定位，不镜像任何第三方 PDF/TeX 原文，仅存独立元数据索引、审慎摘要与可复现 Python 数值核查脚本。"
+  },
+  "lifecycle": {
+    "latest_version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "versions": [
+      {
+        "version": "commit:0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "date": "2026-12-12",
+        "note": "Initial OpenAI Math Release preprint (382-1, December 9/11, 2026 edition; 104 pp., no Lean Comparator coverage)"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-13",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": "2026-12-13"
+  }
+}

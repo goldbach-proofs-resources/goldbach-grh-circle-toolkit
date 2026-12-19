@@ -1,0 +1,23 @@
+{
+  "id": "RosserPackingReserveKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Convert alternating prefix bounds on nonincreasing weights into cubic bounds using a parity cutoff. Partition the weighted list and a separately bounded tail into three bins with a smaller sufficient reserve in some cases.",
+  "path": "lean/GoldbachCircleToolkit/RosserPackingReserveKit.lean",
+  "imports": [
+    "GoldbachCircleToolkit.RosserPackingKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RosserPacking.cubic_of_parity_reserve",
+    "GoldbachCircleToolkit.RosserPacking.cubic_of_even_reserve",
+    "GoldbachCircleToolkit.RosserPacking.cubic_of_odd_reserve",
+    "GoldbachCircleToolkit.RosserPacking.alternating_weight_le",
+    "GoldbachCircleToolkit.RosserPacking.partition_even_reserve_tail",
+    "GoldbachCircleToolkit.RosserPacking.partition_odd_reserve_tail"
+  ],
+  "references": [
+    "lean/Examples/RosserPackingReserveKitDemo.lean",
+    "docs/attribution.d/RosserPackingReserveKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.RosserPackingReserveKit"
+}

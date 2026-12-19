@@ -1,0 +1,21 @@
+{
+  "id": "JunkValueKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Mathlib 垃圾值约定（发散 ∑'=0、不可积 ∫=0、deriv、x/0、ℕ 截断减法、riemannZeta 1 等）逐条成定理，Li–Liu 前提击穿机制与守卫形式",
+  "path": "lean/GoldbachCircleToolkit/JunkValueKit.lean",
+  "symbols": [
+    "unguarded_l2_holds_at_every_scale",
+    "spike_eLpNorm_two",
+    "tsum_harmonic",
+    "zeta_at_one",
+    "integrable_of_integral_ne_zero"
+  ],
+  "references": [
+    "docs/guides/JUNK_VALUES.md"
+  ],
+  "import": "GoldbachCircleToolkit.JunkValueKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

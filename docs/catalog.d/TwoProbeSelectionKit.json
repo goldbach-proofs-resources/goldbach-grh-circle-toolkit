@@ -1,0 +1,28 @@
+{
+  "id": "TwoProbeSelectionKit",
+  "kind": "lean",
+  "stage": "assemble",
+  "summary": "Count allowed ordered pairs of soft tests preserving both weighted signal and its fraction of the surviving mass, from a first and a second moment.",
+  "path": "lean/GoldbachCircleToolkit/TwoProbeSelectionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.pairMass",
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.pair_mass_sum",
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.selected",
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.surplus_bound",
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.two_probe_selection",
+    "GoldbachCircleToolkit.TwoProbeSelectionKit.quarter_selection"
+  ],
+  "references": [
+    "docs/attribution.d/TwoProbeSelectionKit.md",
+    "lean/Examples/TwoProbeSelectionKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.TwoProbeSelectionKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity"
+  ]
+}

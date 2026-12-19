@@ -2,7 +2,7 @@
 """Quantitative negative result: the verified Abel bridge cannot deliver
 `L-goldbach-mertens-mid-range-upper`.
 
-Task statement (frozen, platform `movan.tech/goldbach`, 65 pt):
+Task statement (frozen, platform `movan.tech/goldbach`):
 
     let M0 := eulerMascheroniConstant + sum'_p (log (1 - 1/p) + 1/p)
     forall x, exp 10 < x -> x <= 10^12 ->
@@ -15,14 +15,9 @@ any such statement to a theta error envelope E on an interval [x0, x]:
       <= E x / (x log x) + E x0 / (x0 log x0)
          + integral_{x0}^{x} E t * (log t + 1) / (t^2 * (log t)^2) dt
 
-This script shows that route is *structurally* unable to close the task:
-the endpoint term E x0 / (x0 log x0) alone already consumes a fixed share of
-the decreasing target envelope 2 / (sqrt x log x), so no E of size c*sqrt(t)
-(which is what the platform's verified psi/theta bounds actually supply)
-can fit, for any x0 < x.
-
-Reproduce:  python abel_bridge_gap.py
-Requires:   Python 3.10+ with scipy (or fall back to the closed-form notes below).
+This is a numerical comparison of interval and tail error budgets for
+selected inputs. The endpoint at x must also be included in the tail bound.
+Uses only the Python standard library. No rigorous quadrature is claimed.
 """
 
 from __future__ import annotations
@@ -36,12 +31,22 @@ def budget(x: float) -> float:
 
 
 def _integral_sqrt_weight(x0: float, x: float) -> float:
-    """int_{x0}^{x} sqrt(t) * (log t + 1) / (t^2 log^2 t) dt, via scipy."""
-    from scipy.integrate import quad  # local import: optional dependency
+    """Integrate after t = x0 * exp(2u), with a decaying dimensionless kernel."""
+    stop = min(45.0, 0.5 * math.log(x / x0))
+    n = 4096
+    h = stop / n
+    log_x0 = math.log(x0)
 
-    f = lambda t: math.sqrt(t) * (math.log(t) + 1.0) / (t * t * math.log(t) ** 2)
-    val, _ = quad(f, x0, x, limit=400)
-    return val
+    def term(i: int) -> float:
+        u = i * h
+        v = log_x0 + 2 * u
+        return math.exp(-u) * (v + 1) / (v * v)
+
+    # Composite Simpson rule. The omitted tail after u=45 is exponentially small.
+    total = term(0) + term(n) + math.fsum(
+        (4 if i % 2 else 2) * term(i) for i in range(1, n)
+    )
+    return (2 / math.sqrt(x0)) * (h / 3) * total
 
 
 def bridge_error(c: float, x0: float, x: float) -> float:
@@ -53,26 +58,13 @@ def bridge_error(c: float, x0: float, x: float) -> float:
 
 
 def tail_error(c: float, x: float) -> float:
-    """Tail route: int_{x}^{inf} c sqrt(t) (log t + 1)/(t^2 log^2 t) dt."""
-    from scipy.integrate import quad
-
-    f = lambda t: c * math.sqrt(t) * (math.log(t) + 1.0) / (t * t * math.log(t) ** 2)
-    val, _ = quad(f, x, math.inf, limit=500)
-    return val
+    """Absolute envelope for the endpoint and the tail integral combined."""
+    return c * (budget(x) / 2 + _integral_sqrt_weight(x, math.inf))
 
 
-def max_fitting_c(x0: float, x: float, iters: int = 80) -> float:
-    """Largest c such that the Abel bridge fits the target budget."""
-    lo, hi = 0.0, 1.0
-    if bridge_error(hi, x0, x) <= budget(x):
-        return hi
-    for _ in range(iters):
-        mid = 0.5 * (lo + hi)
-        if bridge_error(mid, x0, x) <= budget(x):
-            lo = mid
-        else:
-            hi = mid
-    return lo
+def max_fitting_c(x0: float, x: float) -> float:
+    """The bound is linear in c."""
+    return budget(x) / bridge_error(1.0, x0, x)
 
 
 def main() -> int:
@@ -92,21 +84,16 @@ def main() -> int:
     print()
     print("TABLE 2 - largest c that still fits, bridging 1e10 -> 1e12")
     c_max = max_fitting_c(1e10, 1e12)
-    print(f"  c_max = {c_max:.5f}   (the verified bounds give 0.94, i.e. {0.94 / c_max:.1f}x too weak)")
+    print(f"  c_max = {c_max:.5f}   (compare c=0.94, i.e. {0.94 / c_max:.1f}x too weak)")
 
     print()
-    print("TABLE 3 - tail route int_x^inf, which does fit")
+    print("TABLE 3 - tail integral plus endpoint at x")
     for x in (1e10, 1e11, 1e12):
         tail, bud = tail_error(0.94, x), budget(x)
         print(f"  x={x:>6.0e}  correction={tail:.3e}  budget={bud:.3e}  ratio={tail / bud:.2e}")
 
     print()
-    print("WHY the interval bridge cannot work:")
-    print("  endpoint term E(x0)/(x0 log x0) = c/(sqrt(x0) log x0)")
-    print("  is *larger* than c/(sqrt(x) log x) because x0 < x and f(t)=1/(sqrt t log t) decreases.")
-    print("  The budget 2/(sqrt x log x) shrinks as x grows, so the fixed endpoint share")
-    print("  grows in relative terms.  Only a *tail* identity (integrating to +inf,")
-    print("  where the endpoint at infinity vanishes) can absorb a sqrt-sized error.")
+    print("These sample bounds do not settle the underlying inequality.")
     return 0
 
 

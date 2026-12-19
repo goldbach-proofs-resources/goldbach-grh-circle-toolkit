@@ -1,0 +1,27 @@
+{
+  "id": "OrderKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Multiplicative order modulo a prime in an odd-perfect-number-friendly wrapper: orderMod q a = orderOf (a : ZMod q), with the order dividing q-1 (Fermat), the order equalling 1 exactly on the residue class 1, the order of a power, the divisibility consequence of a trivial power, the bridge to the unit order (ZMod.unitOfCoprime), the cyclotomic constraint ord | d from q | Phi_d(a), its exact form ord = d when q does not divide d, the prime-order certificate, and q = 1 mod d when ord = d.",
+  "path": "lean/GoldbachCircleToolkit/OrderKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OrderKit.orderMod",
+    "GoldbachCircleToolkit.OrderKit.orderMod_dvd_card_sub_one",
+    "GoldbachCircleToolkit.OrderKit.orderMod_eq_one_iff",
+    "GoldbachCircleToolkit.OrderKit.orderMod_pow",
+    "GoldbachCircleToolkit.OrderKit.orderMod_dvd_of_pow_eq_one",
+    "GoldbachCircleToolkit.OrderKit.orderOf_natCast_eq_orderOf_unitOfCoprime",
+    "GoldbachCircleToolkit.OrderKit.orderMod_dvd_of_cyclotomic_root",
+    "GoldbachCircleToolkit.OrderKit.orderMod_eq_of_cyclotomic_root_not_dvd",
+    "GoldbachCircleToolkit.OrderKit.orderMod_eq_prime",
+    "GoldbachCircleToolkit.OrderKit.orderMod_dvd_card_sub_one_of_eq"
+  ],
+  "references": [
+    "lean/Examples/OrderKitDemo.lean",
+    "docs/attribution.d/OrderKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OrderKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

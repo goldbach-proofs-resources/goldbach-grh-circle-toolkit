@@ -34,6 +34,13 @@ CATALOG_RELPATH = "docs/tool_catalog.json"
 CATALOG_SHARDS_DIR = "docs/catalog.d"
 SCHEMA_VERSION = 1
 KINDS = ("lean", "cli", "experiment", "document")
+LAYERS = (
+    "L0_HYGIENE_GUARD",
+    "L1_GENERAL_MATHLIB",
+    "L2_NUMBER_THEORY_CIRCLE_SIEVE",
+    "L3_CONDITIONAL_GRH_FRONTIER",
+)
+_FAMILY_RE = re.compile(r"\A[A-Za-z][A-Za-z0-9_-]*\Z")
 _WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
 
 
@@ -231,6 +238,24 @@ def _check_entry(root: Path, source_label: str, entry: object, seen: dict[str, s
     for field in ("stage", "summary"):
         if not _is_nonempty_str(entry.get(field)):
             problems.append(_problem("invalid-field", entry_id, field, "must be a non-empty string"))
+
+    if "layer" in entry:
+        layer = entry.get("layer")
+        if not isinstance(layer, str) or layer not in LAYERS:
+            problems.append(
+                _problem("invalid-layer", entry_id, "layer", f"must be one of: {', '.join(LAYERS)}; found {layer!r}")
+            )
+    if "family" in entry:
+        family = entry.get("family")
+        if not isinstance(family, str) or not _FAMILY_RE.fullmatch(family):
+            problems.append(
+                _problem(
+                    "invalid-family",
+                    entry_id,
+                    "family",
+                    f"must match ^[A-Za-z][A-Za-z0-9_-]*$; found {family!r}",
+                )
+            )
 
     target = _repo_file(root, entry.get("path"), entry_id, "path", problems)
     references = entry.get("references")

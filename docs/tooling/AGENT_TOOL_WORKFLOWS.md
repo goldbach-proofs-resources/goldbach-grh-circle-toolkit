@@ -18,7 +18,7 @@ python scripts/kb_search.py 奇偶 障碍 --source attempts --source barriers
 | 当前任务 | 读取或调用 | 交给下一位 Agent |
 |---|---|---|
 | 选题与查重 | [八台指南](../guides/AGENT_RESEARCH_GUIDE.md)、[社区目录](COMMUNITY_TOOLS_CATALOG.md)、`scan_open_gaps`（本地；只列 catalogue 文件缺失、不判活；自动探测 `gaps.json` 与 `research/gaps.json`，可用 `--gaps` 覆盖）或 `build-agent-atlas`（联网） | 上游 commit、题号、冻结声明、直接依赖 |
-| 找可导入的定理 | 按主题筛选 `kind=lean`。把模块路径去掉 `lean/` 和扩展名，再将斜杠换成点，得到 Lean import。打开源码核对 namespace、参数、假设及直接 imports | import、完整声明名和适用条件。扭曲素数和另有[专用 API](../twisted_prime_sums_api.json) |
+| 找可导入的定理 | 按主题筛选 `kind=lean`。把模块路径去掉 `lean/` 和扩展名，再将斜杠换成点，得到 Lean import。打开源码核对 namespace、参数、假设及直接 imports；`python scripts/kit_card.py <id>` 一次列出主定理的假设与结论、文档注释、示例用法、依赖与交付顺序 | import、完整声明名和适用条件。扭曲素数和另有[专用 API](../twisted_prime_sums_api.json) |
 | 数值探索 | 在 `kind=experiment` 下选模型，按[会话交接](../archive/SESSION_HANDOFF_2026-12-01.md)核对参数与输入文件 | 运行参数、日志、证书或数值观察，以及仍需形式化的命题 |
 | 分层迭代 | `build_grh_stub` → `compile_fast`。可用 `--olean-out` 生成中间对象，用 `--` 传递 Lean 参数 | 源文件、依赖顺序、工具链版本和缓存对应的 checkout |
 | 单文件交付 | 对纯 Mathlib 模块先用 `plan_fragments` 取依赖顺序，再用 `to_delivery_fragment` 导出，并按该顺序用 `assemble_module` 拼接 | LF 单文件、目标声明、归属说明 |

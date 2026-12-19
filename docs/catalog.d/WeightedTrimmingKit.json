@@ -1,0 +1,41 @@
+{
+  "id": "WeightedTrimmingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Rank points by the weight they receive from incident finite sets. A single list controls all positive integral moments of the relative error from restricting a deletion to that list.",
+  "path": "lean/GoldbachCircleToolkit/WeightedTrimmingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedTrimming.load",
+    "GoldbachCircleToolkit.WeightedTrimming.heavy",
+    "GoldbachCircleToolkit.WeightedTrimming.load_nonneg",
+    "GoldbachCircleToolkit.WeightedTrimming.load_sum",
+    "GoldbachCircleToolkit.WeightedTrimming.load_bound",
+    "GoldbachCircleToolkit.WeightedTrimming.heavy_card",
+    "GoldbachCircleToolkit.WeightedTrimming.load_le",
+    "GoldbachCircleToolkit.WeightedTrimming.moment_term",
+    "GoldbachCircleToolkit.WeightedTrimming.moment",
+    "GoldbachCircleToolkit.WeightedTrimming.tail",
+    "GoldbachCircleToolkit.WeightedTrimming.restored",
+    "GoldbachCircleToolkit.WeightedTrimming.recover",
+    "GoldbachCircleToolkit.WeightedTrimming.tangent",
+    "GoldbachCircleToolkit.WeightedTrimming.split",
+    "GoldbachCircleToolkit.WeightedTrimming.weighted",
+    "GoldbachCircleToolkit.WeightedTrimming.ranked_tail",
+    "GoldbachCircleToolkit.WeightedTrimming.sharp"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedTrimmingKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Tauto"
+  ],
+  "references": [
+    "lean/Examples/WeightedTrimmingKitDemo.lean",
+    "docs/attribution.d/WeightedTrimmingKit.md"
+  ]
+}

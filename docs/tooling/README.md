@@ -9,6 +9,7 @@
 | :--- | :--- |
 | [`AGENT_TOOL_WORKFLOWS.md`](./AGENT_TOOL_WORKFLOWS.md) | Agent 工具入口：按任务类型（选题 / 找定理 / 数值探索 / 分层迭代 / 单文件交付 / 复验）给出调用顺序与交接字段。 |
 | [`KB_SEARCH.md`](./KB_SEARCH.md) | 一次检索全仓知识（尝试记录、路线障碍、工具目录、Lean 定理、文献），按来源排名并标注可信度；尝试记录可选的元数据块（`scripts/kb_search.py`）。 |
+| [`KIT_CARD.md`](./KIT_CARD.md) | 一个工具包的使用卡片：主定理的假设与结论、文档注释、真正用到它的示例、依赖与交付顺序（`scripts/kit_card.py`），按需从源码生成。 |
 | [`TOOLKIT_GUIDE.md`](./TOOLKIT_GUIDE.md) | 场景化工具实战引导：6 大场景的选型决策树、一键复验命令与高频踩坑清单。 |
 | [`COMMUNITY_TOOLS_CATALOG.md`](./COMMUNITY_TOOLS_CATALOG.md) | 上游与社区工具分类总目录（只做导航索引与互补选型对照，不拷贝第三方源码；归属见 [`ATTRIBUTION.md`](../../ATTRIBUTION.md)）。 |
 | [`WINDOWS_WORKFLOW.md`](./WINDOWS_WORKFLOW.md) | Windows + PowerShell 本地工作流：代理 / HTTP2 断流、工作区复用、提交前两道本地检查。 |

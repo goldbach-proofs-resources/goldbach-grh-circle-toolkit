@@ -595,6 +595,8 @@ def format_text(result: dict, width: int = 160) -> str:
                 if h.get("heading"):
                     out.append(f"     {_clip(h['heading'], width)}")
                 out.append(f"     {_clip(h['summary'], width)}")
+                if h.get("kind") == "lean":
+                    out.append(f"     card: python scripts/kit_card.py {h['id']}")
             elif s == "literature":
                 audit = f"; {h['audit']}" if h.get("audit") else ""
                 out.append(f"  {n}. {h['id']}  [{tag}{audit}]")

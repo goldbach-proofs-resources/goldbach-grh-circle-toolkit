@@ -8,7 +8,7 @@ namespace GoldbachCircleToolkit.Examples.SortedPairSum
 
 /-- Unequal coefficient sequences require the transposed kernel as well
 as the transposed, asymmetric cutoff in the second triangle. -/
-example (s : Finset ℕ) (X : ℕ) (a b : ℕ → ℂ) :
+theorem asymmetric_complex_split (s : Finset ℕ) (X : ℕ) (a b : ℕ → ℂ) :
     (∑ m ∈ s, ∑ n ∈ s.filter (fun n => 3*m ≤ n+2 ∧ m*n ≤ X), a m*b n) =
       (∑ m ∈ s, ∑ n ∈ s.filter (fun n => (3*m ≤ n+2 ∧ m*n ≤ X) ∧ m ≤ n), a m*b n)+
         (∑ m ∈ s, ∑ n ∈ s.filter (fun n => (3*n ≤ m+2 ∧ n*m ≤ X) ∧ m < n), a n*b m) := by
@@ -17,13 +17,13 @@ example (s : Finset ℕ) (X : ℕ) (a b : ℕ → ℂ) :
 
 /-- A concrete unequal pair of off-diagonal weights rules out replacing
 the decomposition by twice one of its triangles. -/
-example : (∑ m ∈ ({1,2} : Finset ℕ),
+theorem asymmetric_triangle_value : (∑ m ∈ ({1,2} : Finset ℕ),
     ∑ n ∈ ({1,2} : Finset ℕ).filter (fun n => m < n), (m+3*n : ℕ)) = 7 := by
   norm_num [Finset.sum_filter]
 
 /-- Known bounds for the two different orientations can be combined
 without asserting selector symmetry. -/
-example (s : Finset ℕ) (K : ℕ → ℕ → Prop) (F : ℕ → ℕ → ℂ)
+theorem asymmetric_norm_aggregation (s : Finset ℕ) (K : ℕ → ℕ → Prop) (F : ℕ → ℕ → ℂ)
     (B C : ℕ → ℝ)
     (hB : ∀ m ∈ s, ‖∑ n ∈ s.filter (fun n => K m n ∧ m ≤ n), F m n‖ ≤ B m)
     (hC : ∀ m ∈ s, ‖∑ n ∈ s.filter (fun n => K n m ∧ m < n), F n m‖ ≤ C m) :

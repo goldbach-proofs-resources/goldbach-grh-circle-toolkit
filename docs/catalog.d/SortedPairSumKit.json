@@ -1,0 +1,19 @@
+{
+  "id": "SortedPairSumKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact sorted finite pair sums with transposed asymmetric selectors and kernels, orientation monotonicity, larger-coordinate transfer, and aggregation of two row norm bounds",
+  "path": "lean/GoldbachCircleToolkit/SortedPairSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SortedPairSum.oriented",
+    "GoldbachCircleToolkit.SortedPairSum.CoordinateIncreasing",
+    "GoldbachCircleToolkit.SortedPairSum.oriented_mono_right",
+    "GoldbachCircleToolkit.SortedPairSum.oriented_large_inner",
+    "GoldbachCircleToolkit.SortedPairSum.sum_split",
+    "GoldbachCircleToolkit.SortedPairSum.sum_split_of_symmetric",
+    "GoldbachCircleToolkit.SortedPairSum.norm_sum_le_of_oriented_rows"
+  ],
+  "references": ["docs/attribution.d/SortedPairSumKit.md"],
+  "import": "GoldbachCircleToolkit.SortedPairSumKit",
+  "imports": ["Mathlib"]
+}

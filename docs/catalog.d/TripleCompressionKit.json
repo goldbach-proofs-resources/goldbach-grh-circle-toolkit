@@ -1,0 +1,25 @@
+{
+  "id": "TripleCompressionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Attain a minimum between the clipped spectral peak and three times that peak for complex-linear families of rectangular maps.",
+  "path": "lean/GoldbachCircleToolkit/TripleCompressionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCompression.pivot_cut",
+    "GoldbachCircleToolkit.TripleCompression.pivot_touch",
+    "GoldbachCircleToolkit.TripleCompression.corner_at_max",
+    "GoldbachCircleToolkit.TripleCompression.common_cut",
+    "GoldbachCircleToolkit.TripleCompression.finite_input",
+    "GoldbachCircleToolkit.TripleCompression.compression_witness",
+    "GoldbachCircleToolkit.TripleCompression.triple_compression",
+    "GoldbachCircleToolkit.TripleCompression.triple_compression_hilbert"
+  ],
+  "import": "GoldbachCircleToolkit.TripleCompressionKit",
+  "imports": [
+    "GoldbachCircleToolkit.ClippedPotentialKit",
+    "GoldbachCircleToolkit.HolomorphicContactKit",
+    "GoldbachCircleToolkit.ProjectionCostKit",
+    "GoldbachCircleToolkit.SchurSupportKit",
+    "GoldbachCircleToolkit.SingularComparisonKit"
+  ]
+}

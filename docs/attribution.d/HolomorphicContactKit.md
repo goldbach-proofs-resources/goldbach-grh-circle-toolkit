@@ -14,8 +14,9 @@ The logarithmic contact theorem `norm_sq_le_of_log_contact` accepts a
 local lower support touching the potential at zero. Its vector term
 a + w b - w² R(w) permits an analytic correction. The scalar factor d
 inside the log must be analytic and nonzero at zero. The theorem supplies
-the bound for b. Constructing this support from a particular matrix
-factorization is a separate step.
+the bound for b. For rectangular complex matrices,
+[SchurSupportKit](SchurSupportKit.md) constructs such a support and
+[TripleCompressionKit](TripleCompressionKit.md) applies this theorem.
 
 ## Attribution
 

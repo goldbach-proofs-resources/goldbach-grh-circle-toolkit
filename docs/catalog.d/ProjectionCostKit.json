@@ -1,0 +1,38 @@
+{
+  "id": "ProjectionCostKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound the clipped spectral peak by every two-sided compression cost and attain the minimum over orthogonal projections.",
+  "path": "lean/GoldbachCircleToolkit/ProjectionCostKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCompression.proj_adjoint",
+    "GoldbachCircleToolkit.TripleCompression.proj_idem",
+    "GoldbachCircleToolkit.TripleCompression.proj_finrank",
+    "GoldbachCircleToolkit.TripleCompression.mass_le_rank_add_hs2",
+    "GoldbachCircleToolkit.TripleCompression.rank_discarded_le",
+    "GoldbachCircleToolkit.TripleCompression.mass_le_cost",
+    "GoldbachCircleToolkit.TripleCompression.IsOrth",
+    "GoldbachCircleToolkit.TripleCompression.orthSet",
+    "GoldbachCircleToolkit.TripleCompression.mem_orthSet_iff",
+    "GoldbachCircleToolkit.TripleCompression.norm_le_one_of_mem_orthSet",
+    "GoldbachCircleToolkit.TripleCompression.isCompact_orthSet",
+    "GoldbachCircleToolkit.TripleCompression.continuousOn_rank",
+    "GoldbachCircleToolkit.TripleCompression.peak",
+    "GoldbachCircleToolkit.TripleCompression.cost",
+    "GoldbachCircleToolkit.TripleCompression.continuous_mass_comp",
+    "GoldbachCircleToolkit.TripleCompression.continuous_hs2",
+    "GoldbachCircleToolkit.TripleCompression.continuous_hs2_comp",
+    "GoldbachCircleToolkit.TripleCompression.mass_le_peak",
+    "GoldbachCircleToolkit.TripleCompression.hs2_corner_le",
+    "GoldbachCircleToolkit.TripleCompression.peak_le_cost",
+    "GoldbachCircleToolkit.TripleCompression.continuous_corner_sup",
+    "GoldbachCircleToolkit.TripleCompression.continuousOn_cost",
+    "GoldbachCircleToolkit.TripleCompression.cost_min"
+  ],
+  "import": "GoldbachCircleToolkit.ProjectionCostKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Trace",
+    "GoldbachCircleToolkit.ClippedPotentialKit",
+    "GoldbachCircleToolkit.SingularComparisonKit"
+  ]
+}

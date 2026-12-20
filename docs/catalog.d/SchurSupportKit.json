@@ -1,0 +1,33 @@
+{
+  "id": "SchurSupportKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Construct a local lower support for a spectral potential using the determinant of a pivot and the entire Schur residual.",
+  "path": "lean/GoldbachCircleToolkit/SchurSupportKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCompression.residual",
+    "GoldbachCircleToolkit.TripleCompression.residual_apply",
+    "GoldbachCircleToolkit.TripleCompression.block_residual",
+    "GoldbachCircleToolkit.TripleCompression.residual_apply_u",
+    "GoldbachCircleToolkit.TripleCompression.inner_residual",
+    "GoldbachCircleToolkit.TripleCompression.det_block_sum",
+    "GoldbachCircleToolkit.TripleCompression.pivot_product",
+    "GoldbachCircleToolkit.TripleCompression.schur_prefix_product",
+    "GoldbachCircleToolkit.TripleCompression.schur_support",
+    "GoldbachCircleToolkit.TripleCompression.analyticAt_block_det",
+    "GoldbachCircleToolkit.TripleCompression.analyticR",
+    "GoldbachCircleToolkit.TripleCompression.analyticAt_analyticR",
+    "GoldbachCircleToolkit.TripleCompression.corner_residual",
+    "GoldbachCircleToolkit.TripleCompression.residual_curve",
+    "GoldbachCircleToolkit.TripleCompression.residual_curve_eventually",
+    "GoldbachCircleToolkit.TripleCompression.continuousAt_residual",
+    "GoldbachCircleToolkit.TripleCompression.residual_sqv_eventually"
+  ],
+  "import": "GoldbachCircleToolkit.SchurSupportKit",
+  "imports": [
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+    "GoldbachCircleToolkit.ClippedPotentialKit",
+    "GoldbachCircleToolkit.SingularComparisonKit"
+  ]
+}

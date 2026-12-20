@@ -1,0 +1,25 @@
+{
+  "id": "ClippedPotentialKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Maximize a penalized spectral potential and translate shifted product inequalities into a logarithmic lower bound.",
+  "path": "lean/GoldbachCircleToolkit/ClippedPotentialKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCompression.phi_log_support",
+    "GoldbachCircleToolkit.TripleCompression.pot_of_products",
+    "GoldbachCircleToolkit.TripleCompression.continuous_sqv",
+    "GoldbachCircleToolkit.TripleCompression.continuous_sqv_comp",
+    "GoldbachCircleToolkit.TripleCompression.continuous_phi",
+    "GoldbachCircleToolkit.TripleCompression.continuous_pot_comp",
+    "GoldbachCircleToolkit.TripleCompression.phi_radial",
+    "GoldbachCircleToolkit.TripleCompression.sqv_smul_eq",
+    "GoldbachCircleToolkit.TripleCompression.pot_radial",
+    "GoldbachCircleToolkit.TripleCompression.pot_max",
+    "GoldbachCircleToolkit.TripleCompression.highTail_inner",
+    "GoldbachCircleToolkit.TripleCompression.highTail"
+  ],
+  "import": "GoldbachCircleToolkit.ClippedPotentialKit",
+  "imports": [
+    "GoldbachCircleToolkit.SingularComparisonKit"
+  ]
+}

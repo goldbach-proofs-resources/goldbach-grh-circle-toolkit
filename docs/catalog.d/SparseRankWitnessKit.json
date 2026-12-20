@@ -1,0 +1,28 @@
+{
+  "id": "SparseRankWitnessKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Detect rank above d in an unchanged partial sum of at most d+1 maps. Recover dimension-free rank bounds from local compressions.",
+  "path": "lean/GoldbachCircleToolkit/SparseRankWitnessKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SparseRankWitness.small_multilinear_witness",
+    "GoldbachCircleToolkit.SparseRankWitness.small_rank_witness",
+    "GoldbachCircleToolkit.SparseRankWitness.rank_le_of_cover",
+    "GoldbachCircleToolkit.SparseRankWitness.rank_le_of_compressions",
+    "GoldbachCircleToolkit.SparseRankWitness.rank_le_of_local_vanishing",
+    "GoldbachCircleToolkit.SparseRankWitness.degree_budget",
+    "GoldbachCircleToolkit.SparseRankWitness.coefficient_bound",
+    "GoldbachCircleToolkit.SparseRankWitness.zero_above_bound"
+  ],
+  "import": "GoldbachCircleToolkit.SparseRankWitnessKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Dimension.Finite",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.Dimension.Free",
+    "Mathlib.LinearAlgebra.Dimension.Constructions"
+  ]
+}

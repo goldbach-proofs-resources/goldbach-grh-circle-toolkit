@@ -1,0 +1,34 @@
+{
+  "id": "SubspaceSlopeFlagKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Find least and greatest maximizers of a dimension reward minus weighted image ranks, simultaneously at all real slopes.",
+  "path": "lean/GoldbachCircleToolkit/SubspaceSlopeFlagKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.d",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.c",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.descend",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.quotient_rank",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.quotient_cost",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.image_submodular",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.c_submodular",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.deficit",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.optimizers",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.finite_deficits",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.exists_optimizer",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.closed",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.nested",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.exists_extremes",
+    "GoldbachCircleToolkit.SubspaceSlopeFlag.exists_flags"
+  ],
+  "import": "GoldbachCircleToolkit.SubspaceSlopeFlagKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Set.Finite.Lemmas",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

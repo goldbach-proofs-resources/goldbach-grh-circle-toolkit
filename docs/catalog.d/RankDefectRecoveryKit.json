@@ -1,0 +1,29 @@
+{
+  "id": "RankDefectRecoveryKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Use one tight rank certificate and two adjunctions to recover the extremal defect spaces by bounded iteration.",
+  "path": "lean/GoldbachCircleToolkit/RankDefectRecoveryKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RankDefectRecovery.restricted_rank",
+    "GoldbachCircleToolkit.RankDefectRecovery.bound",
+    "GoldbachCircleToolkit.RankDefectRecovery.equality_iff",
+    "GoldbachCircleToolkit.RankDefectRecovery.recover",
+    "GoldbachCircleToolkit.RankDefectRecovery.stable_iterate",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.defect",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.Tight",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.forward",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.backward",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.lower",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.upper",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.accepts_iff",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.recover_extrema",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.recover_scaled",
+    "GoldbachCircleToolkit.RankDefectRecovery.Measurement.rounded_max"
+  ],
+  "import": "GoldbachCircleToolkit.RankDefectRecoveryKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ]
+}

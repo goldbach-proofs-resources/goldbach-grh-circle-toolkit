@@ -1,0 +1,26 @@
+{
+  "id": "CommonImageObstructionKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Realize simultaneous restriction ranks as exact minimal codimensions of common zero spaces for a family of rank-one bilinear forms.",
+  "path": "lean/GoldbachCircleToolkit/CommonImageObstructionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CommonImageObstruction.row",
+    "GoldbachCircleToolkit.CommonImageObstruction.VanishesOn",
+    "GoldbachCircleToolkit.CommonImageObstruction.codimensions",
+    "GoldbachCircleToolkit.CommonImageObstruction.vanishesOn_iff",
+    "GoldbachCircleToolkit.CommonImageObstruction.least_codim",
+    "GoldbachCircleToolkit.CommonImageObstruction.block",
+    "GoldbachCircleToolkit.CommonImageObstruction.block_finrank",
+    "GoldbachCircleToolkit.CommonImageObstruction.least_codim_block",
+    "GoldbachCircleToolkit.CommonImageObstruction.evaluateOn",
+    "GoldbachCircleToolkit.CommonImageObstruction.evaluateOn_rank",
+    "GoldbachCircleToolkit.CommonImageObstruction.least_codim_restrictions",
+    "GoldbachCircleToolkit.CommonImageObstruction.least_codim_top"
+  ],
+  "import": "GoldbachCircleToolkit.CommonImageObstructionKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.Dimension.Constructions"
+  ]
+}

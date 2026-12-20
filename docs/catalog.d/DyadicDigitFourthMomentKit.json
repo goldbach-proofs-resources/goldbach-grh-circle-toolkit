@@ -1,0 +1,34 @@
+{
+  "id": "DyadicDigitFourthMomentKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Fourth moment of a binary digit generating polynomial sampled at dyadic roots of unity. A three-state recurrence bounds the nonzero frequencies for a complex marker near one. 二进制数码和生成多项式在二次幂单位根上的非零频率四次矩与极限。",
+  "path": "lean/GoldbachCircleToolkit/DyadicDigitFourthMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.root",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.factor",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.prodF",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.grid_bound",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero_bound",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero_limit",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.weight",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.polynomial",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.digits_identity",
+    "GoldbachCircleToolkit.DyadicDigitFourthMoment.digits_bound"
+  ],
+  "references": [
+    "lean/Examples/DyadicDigitFourthMomentKitDemo.lean",
+    "docs/attribution.d/DyadicDigitFourthMomentKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DyadicDigitFourthMomentKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Data.Nat.Digits.Defs"
+  ]
+}

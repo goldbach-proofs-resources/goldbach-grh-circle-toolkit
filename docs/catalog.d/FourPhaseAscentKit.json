@@ -1,0 +1,20 @@
+{
+  "id": "FourPhaseAscentKit",
+  "kind": "lean",
+  "stage": "iterate",
+  "summary": "Bound the number of charged moves in a search with four trials and a quartic remainder, allowing an uncharged final witness.",
+  "path": "lean/GoldbachCircleToolkit/FourPhaseAscentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FourPhaseAscent.optimal_step",
+    "GoldbachCircleToolkit.FourPhaseAscent.phase_gain",
+    "GoldbachCircleToolkit.FourPhaseAscent.path",
+    "GoldbachCircleToolkit.FourPhaseAscent.bounded_search"
+  ],
+  "import": "GoldbachCircleToolkit.FourPhaseAscentKit",
+  "imports": [
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

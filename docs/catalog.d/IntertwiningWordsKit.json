@@ -1,0 +1,22 @@
+{
+  "id": "IntertwiningWordsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pass from one-letter discrepancies of two nonexpansive actions to a mean-square bound for words with correlated letters.",
+  "path": "lean/GoldbachCircleToolkit/IntertwiningWordsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.IntertwiningWords.left",
+    "GoldbachCircleToolkit.IntertwiningWords.right",
+    "GoldbachCircleToolkit.IntertwiningWords.commute",
+    "GoldbachCircleToolkit.IntertwiningWords.contract",
+    "GoldbachCircleToolkit.IntertwiningWords.word",
+    "GoldbachCircleToolkit.IntertwiningWords.word_sq",
+    "GoldbachCircleToolkit.IntertwiningWords.mean_word_sq"
+  ],
+  "import": "GoldbachCircleToolkit.IntertwiningWordsKit",
+  "imports": [
+    "Mathlib.Analysis.Normed.Module.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Fin"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "DistributionDiscrepancy",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound errors in integrals from discrepancies of cumulative counts on the real line. Separate total mass error from variation and compare product measures using a distinct variation bound on each coordinate.",
+  "path": "lean/GoldbachCircleToolkit/DistributionDiscrepancy.lean",
+  "import": "GoldbachCircleToolkit.DistributionDiscrepancy",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DistributionDiscrepancy.lower",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.antitone_bound",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.split_variation",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.integral_bound",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.integral_bound_of_mass_eq",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.Box",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.product_bound",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.corner_bound",
+    "GoldbachCircleToolkit.DistributionDiscrepancy.probability_bound"
+  ],
+  "references": [
+    "lean/Examples/DistributionDiscrepancyDemo.lean",
+    "docs/attribution.d/DistributionDiscrepancy.md"
+  ]
+}

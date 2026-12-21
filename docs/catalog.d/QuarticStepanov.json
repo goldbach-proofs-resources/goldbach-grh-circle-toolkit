@@ -1,0 +1,24 @@
+{
+  "id": "QuarticStepanov",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Count solutions of P(y) = Q(x) over a prime field when the separated equation is geometrically irreducible, P has degree four and Q has degree one to four. The count differs from p by at most 52 times the square root of p. The proof uses Stepanov’s method.",
+  "path": "lean/GoldbachCircleToolkit/QuarticStepanov.lean",
+  "import": "GoldbachCircleToolkit.QuarticStepanov",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.QuarticStepanov.Forms",
+    "GoldbachCircleToolkit.QuarticStepanov.Forms.eqn",
+    "GoldbachCircleToolkit.QuarticStepanov.Forms.count",
+    "GoldbachCircleToolkit.QuarticStepanov.Forms.extend",
+    "GoldbachCircleToolkit.QuarticStepanov.count_estimate",
+    "GoldbachCircleToolkit.QuarticStepanov.estimate",
+    "GoldbachCircleToolkit.QuarticStepanov.estimate_of_degree"
+  ],
+  "references": [
+    "lean/Examples/QuarticStepanovDemo.lean",
+    "docs/attribution.d/QuarticStepanov.md"
+  ]
+}

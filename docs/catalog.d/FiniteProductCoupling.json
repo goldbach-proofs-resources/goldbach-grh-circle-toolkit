@@ -1,0 +1,28 @@
+{
+  "id": "FiniteProductCoupling",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "A partial Latin square with dense rows admits positive rational weights with uniform marginals. Restrict each alphabet of a Latin square or finite group product by at most one seventh.",
+  "path": "lean/GoldbachCircleToolkit/FiniteProductCoupling.lean",
+  "import": "GoldbachCircleToolkit.FiniteProductCoupling",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteProductCoupling.row",
+    "GoldbachCircleToolkit.FiniteProductCoupling.marginal",
+    "GoldbachCircleToolkit.FiniteProductCoupling.RowBounds",
+    "GoldbachCircleToolkit.FiniteProductCoupling.IsCoupling",
+    "GoldbachCircleToolkit.FiniteProductCoupling.normalize",
+    "GoldbachCircleToolkit.FiniteProductCoupling.exists_coupling",
+    "GoldbachCircleToolkit.FiniteProductCoupling.IsLatin",
+    "GoldbachCircleToolkit.FiniteProductCoupling.Triples",
+    "GoldbachCircleToolkit.FiniteProductCoupling.HasCoupling",
+    "GoldbachCircleToolkit.FiniteProductCoupling.exists_latin_coupling",
+    "GoldbachCircleToolkit.FiniteProductCoupling.exists_product_coupling"
+  ],
+  "references": [
+    "lean/Examples/FiniteProductCouplingDemo.lean",
+    "docs/attribution.d/FiniteProductCoupling.md"
+  ]
+}

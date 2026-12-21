@@ -34,8 +34,39 @@ def hs2 (A : E →ₗ[ℂ] F) : ℝ := spectral id A
 def block {ι κ : Type} (u : ι → E) (v : κ → F) (A : E →ₗ[ℂ] F) :
     Matrix κ ι ℂ := fun i j => ⟪v i, A (u j)⟫
 
+/-- The finite frame operator. For an orthonormal family this is the
+orthogonal projection onto its span. -/
 def proj {ι : Type} [Fintype ι] (u : ι → E) : E →ₗ[ℂ] E :=
-  ∑ i, (innerSL ℂ (u i)).toLinearMap.smulRight (u i)
+  (∑ i, InnerProductSpace.rankOne ℂ (u i) (u i)).toLinearMap
+
+omit [FiniteDimensional ℂ E] in
+theorem proj_apply {ι : Type} [Fintype ι] (u : ι → E) (x : E) :
+    proj u x = ∑ i, ⟪u i, x⟫ • u i := by
+  simp only [proj, ContinuousLinearMap.coe_coe, sum_apply,
+    InnerProductSpace.rankOne_apply]
+
+/-- Identify the finite frame operator with Mathlib's projection on the span. -/
+theorem proj_eq_starProjection {ι : Type} [Fintype ι] {u : ι → E} (hu : Orthonormal ℂ u) :
+    proj u = (Submodule.span ℂ (Set.range u)).starProjection.toLinearMap := by
+  classical
+  have h := (OrthonormalBasis.span hu Finset.univ).starProjection_eq_sum_rankOne
+  simp only [OrthonormalBasis.span_apply, Finset.coe_image,
+    Finset.coe_univ, Set.image_univ] at h
+  rw [Finset.sum_coe_sort (Finset.univ : Finset ι)
+    (fun i => InnerProductSpace.rankOne ℂ (u i) (u i))] at h
+  exact congrArg ContinuousLinearMap.toLinearMap h.symm
+
+theorem isStarProjection_proj {ι : Type} [Fintype ι] {u : ι → E} (hu : Orthonormal ℂ u) :
+    IsStarProjection (proj u) := by
+  have := FiniteDimensional.completeSpace ℂ E
+  rw [proj_eq_starProjection hu]
+  exact LinearMap.isStarProjection_toContinuousLinearMap_iff.mp isStarProjection_starProjection
+
+/-- The projection rank is the cardinality of the orthonormal frame. -/
+theorem proj_finrank {ι : Type} [Fintype ι] {u : ι → E} (hu : Orthonormal ℂ u) :
+    finrank ℂ (proj u).range = Fintype.card ι := by
+  rw [proj_eq_starProjection hu, Submodule.range_starProjection,
+    finrank_span_eq_card hu.linearIndependent]
 
 def corner {ι : Type} [Fintype ι] (u : ι → E) (v : ι → F) (A : E →ₗ[ℂ] F) : E →ₗ[ℂ] F :=
   (LinearMap.id - proj v) ∘ₗ A ∘ₗ (LinearMap.id - proj u)

@@ -2,7 +2,7 @@
   "id": "SchurSupportKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Construct a local lower support for a spectral potential using the determinant of a pivot and the entire Schur residual.",
+  "summary": "TripleCompression Schur residual, determinant bound and analytic correction for the clipped potential.",
   "path": "lean/GoldbachCircleToolkit/SchurSupportKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.TripleCompression.residual",

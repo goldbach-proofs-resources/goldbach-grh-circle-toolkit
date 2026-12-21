@@ -9,7 +9,8 @@ import Mathlib.Algebra.BigOperators.Fin
 Left and right actions are nonexpansive on a common pseudometric space.
 Only opposite sides commute. For matrices, use left and right multiplication
 on a rectangular matrix space with the Frobenius distance. Both products
-use the written order of the word.
+use the written order of the word. The left action folds from the right,
+while the right action folds from the left with the argument order reversed.
 
 The finite measure in `mean_word_sq` need not be normalized. Its coordinate
 marginals agree as tested against arbitrary real functions. No product law
@@ -20,29 +21,19 @@ namespace GoldbachCircleToolkit.IntertwiningWords
 
 variable {A V : Type*} (L R : A → V → V)
 
-/-- Left multiplication by the ordered product. -/
-def left : List A → V → V
-  | [], x => x
-  | a :: w, x => L a (left w x)
-
-/-- Right multiplication by the same ordered product. -/
-def right : List A → V → V
-  | [], x => x
-  | a :: w, x => right w (R a x)
-
 /-- A single left action passes through a whole right word. -/
 theorem commute (h : ∀ a b x, L a (R b x) = R b (L a x))
     (a : A) (w : List A) (x : V) :
-    L a (right R w x) = right R w (L a x) := by
+    L a (w.foldl (flip R) x) = w.foldl (flip R) (L a x) := by
   induction w generalizing x with
   | nil => rfl
-  | cons b w ih => rw [right, right, ih, h]
+  | cons b w ih => simp only [List.foldl_cons, flip, ih, h]
 
 variable [PseudoMetricSpace V]
 
 /-- Successive right actions remain nonexpansive. -/
 theorem contract (hR : ∀ a x y, dist (R a x) (R a y) ≤ dist x y)
-    (w : List A) (x y : V) : dist (right R w x) (right R w y) ≤ dist x y := by
+    (w : List A) (x y : V) : dist (w.foldl (flip R) x) (w.foldl (flip R) y) ≤ dist x y := by
   induction w generalizing x y with
   | nil => exact le_rfl
   | cons b w ih => exact (ih (R b x) (R b y)).trans (hR b x y)
@@ -51,12 +42,12 @@ theorem contract (hR : ∀ a x y, dist (R a x) (R a y) ≤ dist x y)
 theorem word (hL : ∀ a x y, dist (L a x) (L a y) ≤ dist x y)
     (hR : ∀ a x y, dist (R a x) (R a y) ≤ dist x y)
     (h : ∀ a b x, L a (R b x) = R b (L a x)) (J : V) (w : List A) :
-    dist (left L w J) (right R w J) ≤ (w.map fun a => dist (L a J) (R a J)).sum := by
+    dist (w.foldr L J) (w.foldl (flip R) J) ≤ (w.map fun a => dist (L a J) (R a J)).sum := by
   induction w with
-  | nil => simp [left, right]
+  | nil => simp
   | cons a w ih =>
-    rw [left, right, List.map_cons, List.sum_cons, add_comm]
-    refine (dist_triangle _ (L a (right R w J)) _).trans
+    rw [List.foldr_cons, List.foldl_cons, List.map_cons, List.sum_cons, add_comm]
+    refine (dist_triangle _ (L a (w.foldl (flip R) J)) _).trans
       (add_le_add ((hL a _ _).trans ih) ?_)
     rw [commute L R h]
     exact contract R hR w _ _
@@ -65,7 +56,7 @@ theorem word (hL : ∀ a x y, dist (L a x) (L a y) ≤ dist x y)
 theorem word_sq (hL : ∀ a x y, dist (L a x) (L a y) ≤ dist x y)
     (hR : ∀ a x y, dist (R a x) (R a y) ≤ dist x y)
     (h : ∀ a b x, L a (R b x) = R b (L a x)) (J : V) (w : List A) :
-    dist (left L w J) (right R w J) ^ 2 ≤
+    dist (w.foldr L J) (w.foldl (flip R) J) ^ 2 ≤
       w.length * (w.map fun a => dist (L a J) (R a J) ^ 2).sum := by
   refine (pow_le_pow_left₀ (dist_nonneg) (word L R hL hR h J w) 2).trans ?_
   rw [← Fin.sum_univ_fun_getElem, ← Fin.sum_univ_fun_getElem]
@@ -83,7 +74,8 @@ theorem mean_word_sq {Ω : Type*} [Fintype Ω] [Fintype A] {n : ℕ}
     (J : V) (w : Ω → Fin n → A) (p : Ω → ℝ) (μ : A → ℝ)
     (hp : ∀ ω, 0 ≤ p ω)
     (hm : ∀ (i : Fin n) (f : A → ℝ), ∑ ω, p ω * f (w ω i) = ∑ a, μ a * f a) :
-    ∑ ω, p ω * dist (left L (List.ofFn (w ω)) J) (right R (List.ofFn (w ω)) J) ^ 2 ≤
+    ∑ ω, p ω * dist ((List.ofFn (w ω)).foldr L J)
+        ((List.ofFn (w ω)).foldl (flip R) J) ^ 2 ≤
       (n : ℝ) ^ 2 * ∑ a, μ a * dist (L a J) (R a J) ^ 2 := by
   let e := fun a => dist (L a J) (R a J) ^ 2
   calc

@@ -6,6 +6,17 @@ Attain a minimum between the clipped spectral peak and three times that peak for
 
 All declarations are in `GoldbachCircleToolkit.TripleCompression`.
 
+| Where to look | Definitions and entry points |
+| --- | --- |
+| [SingularComparisonKit](SingularComparisonKit.md) | `sqv`, `phi`, `mass`, `pot`, `hs2`, `proj`, `corner` |
+| [ClippedPotentialKit](ClippedPotentialKit.md) | `pot_max`, `highTail`, `pot_of_products` |
+| [SchurSupportKit](SchurSupportKit.md) | `residual`, `schur_support`, `residual_curve` |
+| [ProjectionCostKit](ProjectionCostKit.md) | `peak`, `cost`, `orthSet`, `cost_min` |
+| This module | `common_cut`, `compression_witness`, `triple_compression`, `triple_compression_hilbert` |
+
+All projection conclusions and the minimum comparison use Mathlib's
+`IsStarProjection` directly.
+
 Start with `triple_compression A hz`. Here A maps V linearly over ℂ
 into the linear maps E → F, and hz proves z > 0. All spaces are
 finite-dimensional complex inner product spaces. Write

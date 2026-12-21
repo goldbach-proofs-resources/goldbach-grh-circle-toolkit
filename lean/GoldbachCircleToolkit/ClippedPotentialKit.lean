@@ -243,16 +243,10 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDi
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
 omit [FiniteDimensional ℂ E] in
-private theorem tail_proj {r : ℕ} (u : Fin r → E) (x : E) :
-    proj u x = ∑ i, ⟪u i, x⟫ • u i := by
-  rw [proj, LinearMap.sum_apply]
-  rfl
-
-omit [FiniteDimensional ℂ E] in
 private theorem tail_orth {r : ℕ} {u : Fin r → E} {x : E} (h : ∀ i, ⟪u i, x⟫ = 0) :
     (LinearMap.id - proj u : E →ₗ[ℂ] E) x = x ∧ ∀ y, ⟪x, (LinearMap.id - proj u : E →ₗ[ℂ] E) y⟫ = ⟪x, y⟫ := by
   have h' (i) : ⟪x, u i⟫ = 0 := inner_eq_zero_symm.mp (h i)
-  simp [tail_proj, h, inner_sub_right, inner_sum, inner_smul_right, h']
+  simp [proj_apply, h, inner_sub_right, inner_sum, inner_smul_right, h']
 
 /-- In the original right singular basis the corner Gram form is diagonal, with
 the deleted eigenvalues replaced by zeros. -/
@@ -277,7 +271,7 @@ theorem highTail_inner (M : E →ₗ[ℂ] F) {r : ℕ} {u : Fin r → E} {v : Fi
   · let i : Fin r := ⟨j.val, lt_of_not_ge hj⟩
     have hi : u i = stdFrame M j := (hstd i).choose_spec
     have hfix : proj u (u i) = u i := by
-      simp [tail_proj, orthonormal_iff_ite.mp hu, ite_smul]
+      simp [proj_apply, orthonormal_iff_ite.mp hu, ite_smul]
     simp [corner, ← hi, hfix, hj]
 
 /-- At a cut with all retained values strictly below the threshold, the corner has

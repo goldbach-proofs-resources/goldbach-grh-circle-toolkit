@@ -191,14 +191,14 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDime
 /-- One pair of equal-rank projections controls all directions. The two
 rank charges and the residual are each bounded by the same peak. -/
 theorem compression_witness (A : V →ₗ[ℂ] E →ₗ[ℂ] F) {z : ℝ} (hz : 0 < z) :
-    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsOrth L ∧ IsOrth R ∧
+    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsStarProjection L ∧ IsStarProjection R ∧
       finrank ℂ L.range = finrank ℂ R.range ∧ (finrank ℂ L.range : ℝ) * z ≤ peak z A ∧
       (∀ y, hs2 ((LinearMap.id - L) ∘ₗ (A y) ∘ₗ (LinearMap.id - R)) ≤ peak z A * ‖y‖ ^ 2) ∧
       cost z A L R ≤ 3 * peak z A := by
   obtain ⟨_, r, u, v, _, hu, hv, _, _, _, _, hr, hall⟩ := common_cut A hz (mass_le_peak z A)
   have hL : finrank ℂ (proj v).range = r := (proj_finrank hv).trans (Fintype.card_fin r)
   have hR : finrank ℂ (proj u).range = r := (proj_finrank hu).trans (Fintype.card_fin r)
-  refine ⟨proj v, proj u, ⟨proj_adjoint v, proj_idem hv⟩, ⟨proj_adjoint u, proj_idem hu⟩,
+  refine ⟨proj v, proj u, isStarProjection_proj hv, isStarProjection_proj hu,
     hL.trans hR.symm, by rwa [hL], hall, ?_⟩
   have hs : 0 ≤ peak z A := le_trans (mul_nonneg (Nat.cast_nonneg _) hz.le) hr
   have : Nonempty (Metric.closedBall (0 : V) 1) := ⟨⟨0, by simp⟩⟩
@@ -213,9 +213,9 @@ theorem compression_witness (A : V →ₗ[ℂ] E →ₗ[ℂ] F) {z : ℝ} (hz : 
 /-- The minimum is attained. The minimizing projections need not be the
 equal-rank pair produced by the singular-value construction. -/
 theorem triple_compression (A : V →ₗ[ℂ] E →ₗ[ℂ] F) {z : ℝ} (hz : 0 < z) :
-    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsOrth L ∧ IsOrth R ∧
+    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsStarProjection L ∧ IsStarProjection R ∧
       peak z A ≤ cost z A L R ∧ cost z A L R ≤ 3 * peak z A ∧
-      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsOrth L' → IsOrth R' →
+      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsStarProjection L' → IsStarProjection R' →
         cost z A L R ≤ cost z A L' R' := by
   obtain ⟨L, R, hL, hR, hm⟩ := cost_min z A
   obtain ⟨P, Q, hP, hQ, _, _, _, h⟩ := compression_witness A hz
@@ -226,9 +226,9 @@ The two matrix spaces are still finite dimensional. -/
 theorem triple_compression_hilbert {X : Type} [NormedAddCommGroup X]
     [InnerProductSpace ℂ X] [CompleteSpace X] (A : X →ₗ[ℂ] E →ₗ[ℂ] F)
     (hc : Continuous (fun x => (A x).toContinuousLinearMap)) {z : ℝ} (hz : 0 < z) :
-    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsOrth L ∧ IsOrth R ∧
+    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsStarProjection L ∧ IsStarProjection R ∧
       peak z A ≤ cost z A L R ∧ cost z A L R ≤ 3 * peak z A ∧
-      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsOrth L' → IsOrth R' →
+      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsStarProjection L' → IsStarProjection R' →
         cost z A L R ≤ cost z A L' R' := by
   obtain ⟨U, hU, hrep⟩ := finite_input A hc
   let B := A.domRestrict U

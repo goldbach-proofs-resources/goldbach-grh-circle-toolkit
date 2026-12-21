@@ -5,8 +5,6 @@
   "summary": "Pass from one-letter discrepancies of two nonexpansive actions to a mean-square bound for words with correlated letters.",
   "path": "lean/GoldbachCircleToolkit/IntertwiningWordsKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.IntertwiningWords.left",
-    "GoldbachCircleToolkit.IntertwiningWords.right",
     "GoldbachCircleToolkit.IntertwiningWords.commute",
     "GoldbachCircleToolkit.IntertwiningWords.contract",
     "GoldbachCircleToolkit.IntertwiningWords.word",

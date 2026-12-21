@@ -4,6 +4,9 @@ Pass from one-letter discrepancies of two nonexpansive actions to a mean-square 
 
 [Lean module](../../lean/GoldbachCircleToolkit/IntertwiningWordsKit.lean) · [Worked example](../../lean/Examples/IntertwiningWordsKitDemo.lean)
 
+For a word w, the left action is `w.foldr L J` and the right action is
+`w.foldl (flip R) J`. These folds preserve the written product order.
+
 Use `mean_word_sq` on a pseudometric space and a fixed base point J.
 Every left action must commute with every right action. The order
 within each side matters. For words of length n drawn from a finite

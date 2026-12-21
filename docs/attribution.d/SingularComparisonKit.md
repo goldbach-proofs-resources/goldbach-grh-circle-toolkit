@@ -6,6 +6,15 @@ Compare singular values under low-rank or operator-norm perturbations and bound 
 
 All declarations are in `GoldbachCircleToolkit.TripleCompression`.
 
+This file defines `sqv` (squared singular values), `phi` (scalar potential),
+`mass` (clipped sum), `pot` (sum of potentials), `hs2`, `proj` and `corner`.
+For the associated unit-ball suprema see [ProjectionCostKit](ProjectionCostKit.md).
+
+`proj_eq_starProjection` applies Mathlib's
+`OrthonormalBasis.starProjection_eq_sum_rankOne` on the span of the
+frame. The projection predicate and rank then follow from Mathlib's
+projection and range theorems.
+
 Use `sqv_bound` and `exists_sqv_bound` for the subspace formulation of
 the minimax principle. Indices start at zero and the squared singular
 values continue by zero. A perturbation of rank at most k shifts the

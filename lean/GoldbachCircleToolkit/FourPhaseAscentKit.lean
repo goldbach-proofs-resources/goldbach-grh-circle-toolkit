@@ -20,7 +20,7 @@ the chosen domain, including any normalization of trial points.
 namespace GoldbachCircleToolkit.FourPhaseAscent
 
 /-- The best guaranteed quadratic gain, as a function of squared step size. -/
-theorem optimal_step {N z b : ℝ} (hN : 0 < N) (hz : 0 < z) (u : ℝ) :
+private theorem optimal_step {N z b : ℝ} (hN : 0 < N) (hz : 0 < z) (u : ℝ) :
     u * b - u ^ 2 * N ^ 2 / z =
       z * b ^ 2 / (4 * N ^ 2) - (u - z * b / (2 * N ^ 2)) ^ 2 * N ^ 2 / z := by
   field_simp

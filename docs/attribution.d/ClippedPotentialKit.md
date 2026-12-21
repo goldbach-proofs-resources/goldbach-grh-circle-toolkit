@@ -6,6 +6,10 @@ Maximize a penalized spectral potential and translate shifted product inequaliti
 
 All declarations are in `GoldbachCircleToolkit.TripleCompression`.
 
+Use [SingularComparisonKit](SingularComparisonKit.md) for the definitions
+of `phi`, `mass` and `pot`, and [TripleCompressionKit](TripleCompressionKit.md)
+for their application to a simultaneous cut.
+
 For z > 0, use the potential with scalar value x up to z and
 z + z log(x/z) above z. Its radial growth is controlled by the sum
 of min(x,z) over squared singular values. Given a bound s for this sum

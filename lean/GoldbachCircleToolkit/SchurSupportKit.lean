@@ -241,20 +241,14 @@ theorem analyticAt_analyticR (h : (block u v M).det ≠ 0) (x : E) :
   exact curve_inv _ (analyticAt_block_entry u v M B) (by simpa using h) i j
 
 omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
-private theorem curve_proj_apply (x : E) :
-    proj u x = ∑ i, ⟪u i, x⟫ • u i := by
-  simp only [proj, LinearMap.sum_apply, LinearMap.smulRight_apply, ContinuousLinearMap.coe_coe,
-    innerSL_apply_apply]
-
-omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 private theorem curve_proj_fixed (hu : Orthonormal ℂ u) (i : Fin r) :
     (LinearMap.id - proj u : E →ₗ[ℂ] E) (u i) = 0 := by
-  simp [LinearMap.sub_apply, curve_proj_apply, orthonormal_iff_ite.mp hu]
+  simp [LinearMap.sub_apply, proj_apply, orthonormal_iff_ite.mp hu]
 
 omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 private theorem curve_inner_zero (hu : Orthonormal ℂ u) (i : Fin r) (x : E) :
     ⟪u i, (LinearMap.id - proj u : E →ₗ[ℂ] E) x⟫ = 0 := by
-  simp [LinearMap.sub_apply, curve_proj_apply, inner_sub_right, inner_sum, inner_smul_right,
+  simp [LinearMap.sub_apply, proj_apply, inner_sub_right, inner_sum, inner_smul_right,
     orthonormal_iff_ite.mp hu]
 
 omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
@@ -262,7 +256,7 @@ theorem corner_residual (h : IsUnit (block u v M).det) :
     corner u v (residual u v M) = residual u v M := by
   ext x
   simp only [corner, LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
-    curve_proj_apply, map_sub, map_sum, map_smul, residual_apply_u u v M h,
+    proj_apply, map_sub, map_sum, map_smul, residual_apply_u u v M h,
     smul_zero, Finset.sum_const_zero, sub_zero, inner_residual u v M h, zero_smul]
 
 variable (hu : Orthonormal ℂ u) (hv : Orthonormal ℂ v)

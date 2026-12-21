@@ -5,7 +5,6 @@
   "summary": "Bound the number of charged moves in a search with four trials and a quartic remainder, allowing an uncharged final witness.",
   "path": "lean/GoldbachCircleToolkit/FourPhaseAscentKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.FourPhaseAscent.optimal_step",
     "GoldbachCircleToolkit.FourPhaseAscent.phase_gain",
     "GoldbachCircleToolkit.FourPhaseAscent.path",
     "GoldbachCircleToolkit.FourPhaseAscent.bounded_search"

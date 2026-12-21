@@ -6,6 +6,10 @@ Construct a local lower support for a spectral potential using the determinant o
 
 All declarations are in `GoldbachCircleToolkit.TripleCompression`.
 
+The pivot uses `block` from [SingularComparisonKit](SingularComparisonKit.md).
+The input of the logarithmic estimate is `residual`, defined here.
+[TripleCompressionKit](TripleCompressionKit.md) proves equality at the chosen input.
+
 Given orthonormal frames u,v of equal length r, write C for the
 matrix with entries ⟨vᵢ,A uⱼ⟩. Keep the Schur residual S on the original
 spaces, extending it by zero on the pivot directions. For det C ≠ 0,

@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import Mathlib.Analysis.CStarAlgebra.Basic
 import Mathlib.LinearAlgebra.Trace
 import GoldbachCircleToolkit.ClippedPotentialKit
 import GoldbachCircleToolkit.SingularComparisonKit
@@ -13,51 +14,6 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-
-section Frames
-
-variable {ι : Type} [Fintype ι]
-
-private theorem proj_eval_sum (u : ι → E) (x : E) :
-    proj u x = ∑ i, ⟪u i, x⟫ • u i := by
-  simp [proj, LinearMap.sum_apply]
-
-/-- The frame operator is self-adjoint even before imposing orthonormality. -/
-theorem proj_adjoint [FiniteDimensional ℂ E] (u : ι → E) : (proj u).adjoint = proj u := by
-  apply LinearMap.ext
-  intro x
-  apply ext_inner_right ℂ
-  intro y
-  rw [adjoint_inner_left, proj_eval_sum, proj_eval_sum, inner_sum, sum_inner]
-  simp only [inner_smul_right, inner_smul_left, inner_conj_symm, mul_comm]
-
-private theorem proj_fix_frame {u : ι → E} (hu : Orthonormal ℂ u) (j : ι) :
-    proj u (u j) = u j := by
-  classical
-  simp [proj_eval_sum, orthonormal_iff_ite.mp hu, ite_smul]
-
-/-- An orthonormal frame gives an idempotent. -/
-theorem proj_idem {u : ι → E} (hu : Orthonormal ℂ u) : proj u ∘ₗ proj u = proj u := by
-  apply LinearMap.ext
-  intro x
-  rw [comp_apply, proj_eval_sum u x, map_sum]
-  simp only [map_smul, proj_fix_frame hu]
-
-/-- The projection rank is exactly the number of frame vectors. -/
-theorem proj_finrank {u : ι → E} (hu : Orthonormal ℂ u) :
-    finrank ℂ (proj u).range = Fintype.card ι := by
-  have h : (proj u).range = Submodule.span ℂ (Set.range u) := by
-    apply le_antisymm
-    · rintro _ ⟨x, rfl⟩
-      rw [proj_eval_sum]
-      exact Submodule.sum_mem _ fun i _ =>
-        Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self i))
-    · apply Submodule.span_le.mpr
-      rintro _ ⟨i, rfl⟩
-      exact ⟨u i, proj_fix_frame hu i⟩
-  rw [h, finrank_span_eq_card hu.linearIndependent]
-
-end Frames
 
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 
@@ -125,47 +81,29 @@ noncomputable section
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- A self-adjoint idempotent on the original Hilbert space. -/
-def IsOrth (P : E →ₗ[ℂ] E) : Prop := P.adjoint = P ∧ P ∘ₗ P = P
-
 /-- All orthogonal projections, with the operator norm topology. -/
 def orthSet (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] : Set (E →L[ℂ] E) := {P | IsOrth P.toLinearMap}
-
-theorem mem_orthSet_iff (P : E →L[ℂ] E) :
-    have := FiniteDimensional.completeSpace ℂ E
-    P ∈ orthSet E ↔ P.adjoint = P ∧ P * P = P := by
-  have := FiniteDimensional.completeSpace ℂ E
-  change (P.toLinearMap.adjoint = P.toLinearMap ∧
-    (P.comp P).toLinearMap = P.toLinearMap) ↔ _
-  rw [ContinuousLinearMap.adjoint_toLinearMap, ContinuousLinearMap.coe_inj,
-    ContinuousLinearMap.coe_inj]
-  rfl
-
-theorem norm_le_one_of_mem_orthSet {P : E →L[ℂ] E} (h : P ∈ orthSet E) : ‖P‖ ≤ 1 := by
-  have := FiniteDimensional.completeSpace ℂ E
-  obtain ⟨hs, hi⟩ := (mem_orthSet_iff P).mp h
-  have hnorm := P.norm_adjoint_comp_self
-  change P.comp P = P at hi
-  rw [hs, hi] at hnorm
-  by_contra! h'
-  exact (lt_mul_of_one_lt_right (zero_lt_one.trans h') h').ne hnorm
+    [FiniteDimensional ℂ E] : Set (E →L[ℂ] E) := {P | IsStarProjection P.toLinearMap}
 
 variable (E)
 
 theorem isCompact_orthSet : IsCompact (orthSet E) := by
   have := FiniteDimensional.completeSpace ℂ E
   have := FiniteDimensional.proper ℂ (E →L[ℂ] E)
-  have he : orthSet E = {P : E →L[ℂ] E | P.adjoint = P} ∩ {P | P * P = P} :=
-    Set.ext mem_orthSet_iff
+  have he : orthSet E = {P : E →L[ℂ] E | P * P = P} ∩ {P | P.adjoint = P} := by
+    ext P
+    change IsStarProjection P.toLinearMap ↔ P * P = P ∧ P.adjoint = P
+    exact (LinearMap.isStarProjection_toContinuousLinearMap_iff (T := P.toLinearMap)).symm.trans
+      (isStarProjection_iff P)
   have hc : IsClosed (orthSet E) := by
     rw [he]
-    exact (isClosed_eq ContinuousLinearMap.adjoint.continuous continuous_id).inter
-      (isClosed_eq (continuous_id.mul continuous_id) continuous_id)
+    exact (isClosed_eq (continuous_id.mul continuous_id) continuous_id).inter
+      (isClosed_eq ContinuousLinearMap.adjoint.continuous continuous_id)
   apply (isCompact_closedBall (0 : E →L[ℂ] E) 1).of_isClosed_subset hc
   intro P hP
   rw [Metric.mem_closedBall, dist_zero_right]
-  exact norm_le_one_of_mem_orthSet hP
+  change IsStarProjection P.toLinearMap at hP
+  exact (LinearMap.isStarProjection_toContinuousLinearMap_iff.mpr hP).norm_le
 
 /-- On projections, the real part of the trace computes the rank. -/
 theorem continuousOn_rank :
@@ -174,7 +112,7 @@ theorem continuousOn_rank :
     (LinearMap.trace ℂ E).comp (ContinuousLinearMap.coeLM ℂ)
   refine (Complex.continuous_re.comp t.continuous_of_finiteDimensional).continuousOn.congr ?_
   intro P hP
-  have hi : IsIdempotentElem P.toLinearMap := (show IsOrth P.toLinearMap from hP).2
+  have hi : IsIdempotentElem P.toLinearMap := (show IsStarProjection P.toLinearMap from hP).isIdempotentElem
   change _ = (LinearMap.trace ℂ E P.toLinearMap).re
   rw [hi.isProj_range.trace, Complex.natCast_re]
 
@@ -306,8 +244,7 @@ theorem continuousOn_cost (z : ℝ) (A : V →ₗ[ℂ] E →ₗ[ℂ] F) :
   exact (continuousOn_const.mul (hl.add hr)).add (continuous_corner_sup A).continuousOn
 
 private theorem orthSet_nonempty : (orthSet E).Nonempty := by
-  have := FiniteDimensional.completeSpace ℂ E
-  exact ⟨0, (mem_orthSet_iff _).mpr (by simp)⟩
+  exact ⟨0, IsStarProjection.zero (E →ₗ[ℂ] E)⟩
 
 private theorem attained_clm (z : ℝ) (A : V →ₗ[ℂ] E →ₗ[ℂ] F) :
     ∃ p ∈ orthSet F ×ˢ orthSet E,
@@ -316,7 +253,7 @@ private theorem attained_clm (z : ℝ) (A : V →ₗ[ℂ] E →ₗ[ℂ] F) :
   ((isCompact_orthSet F).prod (isCompact_orthSet E)).exists_isMinOn
     (orthSet_nonempty.prod orthSet_nonempty) (continuousOn_cost z A)
 
-private theorem lift_orth {T : E →ₗ[ℂ] E} (h : IsOrth T) :
+private theorem lift_orth {T : E →ₗ[ℂ] E} (h : IsStarProjection T) :
     ∃ P ∈ orthSet E, P.toLinearMap = T := by
   refine ⟨T.toContinuousLinearMap, ?_, rfl⟩
   exact h
@@ -325,7 +262,7 @@ private theorem least_of_clm (g : (F →ₗ[ℂ] F) → (E →ₗ[ℂ] E) → �
     (p : (F →L[ℂ] F) × (E →L[ℂ] E))
     (hm : IsMinOn (fun q : (F →L[ℂ] F) × (E →L[ℂ] E) =>
       g q.1.toLinearMap q.2.toLinearMap) (orthSet F ×ˢ orthSet E) p)
-    (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E) (hL : IsOrth L') (hR : IsOrth R') :
+    (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E) (hL : IsStarProjection L') (hR : IsStarProjection R') :
     g p.1.toLinearMap p.2.toLinearMap ≤ g L' R' := by
   obtain ⟨l, hl, el⟩ := lift_orth hL
   obtain ⟨r, hr, er⟩ := lift_orth hR
@@ -334,8 +271,8 @@ private theorem least_of_clm (g : (F →ₗ[ℂ] F) → (E →ₗ[ℂ] E) → �
 
 /-- A pair of orthogonal projections realizes the least cost for any real rank price. -/
 theorem cost_min (z : ℝ) (A : V →ₗ[ℂ] E →ₗ[ℂ] F) :
-    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsOrth L ∧ IsOrth R ∧
-      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsOrth L' → IsOrth R' →
+    ∃ (L : F →ₗ[ℂ] F) (R : E →ₗ[ℂ] E), IsStarProjection L ∧ IsStarProjection R ∧
+      ∀ (L' : F →ₗ[ℂ] F) (R' : E →ₗ[ℂ] E), IsStarProjection L' → IsStarProjection R' →
         cost z A L R ≤ cost z A L' R' := by
   obtain ⟨p, hp, hm⟩ := attained_clm z A
   exact ⟨p.1.toLinearMap, p.2.toLinearMap, hp.1, hp.2, least_of_clm (cost z A) p hm⟩

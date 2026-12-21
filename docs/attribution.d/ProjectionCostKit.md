@@ -6,6 +6,12 @@ Bound the clipped spectral peak by every two-sided compression cost and attain t
 
 All declarations are in `GoldbachCircleToolkit.TripleCompression`.
 
+This file defines `peak`, `cost` and `orthSet`. Projections are expressed
+with Mathlib's `IsStarProjection`. Compactness uses
+`LinearMap.isStarProjection_toContinuousLinearMap_iff` and
+`IsStarProjection.norm_le`. For `mass` and `hs2` see
+[SingularComparisonKit](SingularComparisonKit.md).
+
 For a complex-linear family A, `peak z A` takes the supremum of the
 clipped mass over the closed unit ball. `cost z A L R` charges z
 times the sum of the ranks plus the supremum of the squared

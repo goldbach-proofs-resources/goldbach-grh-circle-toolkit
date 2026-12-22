@@ -1,0 +1,29 @@
+{
+  "id": "MobiusPrimePairBlockKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact five-region prime-pair divisor-block profiles, whole-tail signed reconstruction, profile-weight bounds, and ordered factorization coverage.",
+  "path": "lean/GoldbachCircleToolkit/MobiusPrimePairBlockKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.prime_pair_four_terms",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_middle",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_eq_profile",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_abs_le_profileWeight",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.truncatedLog_eq_sum_profile",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_neg_sum_profile",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_le_profileMass",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_abs_eq_profileWeight",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.profileMass_le_smallerSide",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.exists_prime_pair_factor",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.least_prime_pair_factor",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_canonical_profile"
+  ],
+  "references": [
+    "docs/attribution.d/MobiusPrimePairBlockKit.md",
+    "lean/Examples/MobiusPrimePairBlockKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.MobiusPrimePairBlockKit",
+  "imports": [
+    "GoldbachCircleToolkit.MobiusDivisorBlockKit"
+  ]
+}

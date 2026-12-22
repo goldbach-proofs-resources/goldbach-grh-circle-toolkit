@@ -667,4 +667,175 @@ theorem logTail_four_primes_crossing_le_gap (Z p q r s : ℕ)
       Real.log_le_sub_one_of_pos (div_pos hA hsR)
     _ = _ := by field_simp
 
+/-- Cofactor divisors in the common constant-profile crossing band. -/
+def fourPrimeBand (Z p q r s t : ℕ) : Finset ℕ :=
+  t.divisors.filter (fun b => (q*r)*b ≤ Z ∧ s*b ≤ Z ∧
+    Z < ((p*q)*r)*b ∧ Z < (p*s)*b)
+
+/-- The signed integer coefficient of the complete constant-profile band. -/
+def bandMobius (Z p q r s t : ℕ) : ℤ :=
+  ∑ b ∈ fourPrimeBand Z p q r s t, ArithmeticFunction.moebius b
+
+theorem bandMobius_abs_le_card (Z p q r s t : ℕ) :
+    |(bandMobius Z p q r s t : ℝ)| ≤ (fourPrimeBand Z p q r s t).card := by
+  unfold bandMobius
+  push_cast
+  apply (abs_sum_le_sum_abs _ _).trans
+  calc
+    _ ≤ ∑ _b ∈ fourPrimeBand Z p q r s t, (1 : ℝ) := by
+      exact sum_le_sum (fun b _ => by
+        exact_mod_cast ArithmeticFunction.abs_moebius_le_one (n := b))
+    _ = _ := by simp
+
+theorem fourPrimeBand_block (Z p q r s t b : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t))
+    (hb : b ∈ fourPrimeBand Z p q r s t) :
+    partialBlock Z ((p*q)*(r*s)) t b = (ArithmeticFunction.moebius b : ℝ) *
+      (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := by
+  obtain ⟨hbt, h1, h2, h3, h4⟩ := mem_filter.mp hb
+  have hbp := Nat.pos_of_mem_divisors hbt
+  exact partialBlock_four_primes_crossing Z p q r s t b hp hq hr hs hpq hqr hsf hbt
+    ((Nat.le_div_iff_mul_le hbp).mpr h1) ((Nat.le_div_iff_mul_le hbp).mpr h2)
+    ((Nat.div_lt_iff_lt_mul hbp).mpr h3) ((Nat.div_lt_iff_lt_mul hbp).mpr h4)
+
+theorem fourPrimeBand_subset_crossingBoundary (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t)) :
+    fourPrimeBand Z p q r s t ⊆ crossingBoundary Z ((p*q)*(r*s)) t := by
+  intro b hb
+  obtain ⟨hbt, h1, h2, h3, h4⟩ := mem_filter.mp hb
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hbp := Nat.pos_of_mem_divisors hbt
+  have hlog : Real.log (s : ℝ) < Real.log (((p*q)*r : ℕ) : ℝ) := by
+    apply Real.log_lt_log (by exact_mod_cast hs.pos)
+    exact_mod_cast (show s < (p*q)*r by nlinarith)
+  have hmu : |(ArithmeticFunction.moebius b : ℝ)| = 1 := by
+    exact_mod_cast ArithmeticFunction.abs_moebius_eq_one_of_squarefree
+      (hf.2.2.squarefree_of_dvd (Nat.dvd_of_mem_divisors hbt))
+  apply mem_filter.mpr
+  refine ⟨mem_filter.mpr ⟨hbt, ?_, ?_⟩, ?_⟩
+  · nlinarith [hs.two_le]
+  · have hcore : (p*q)*r ≤ (p*q)*(r*s) := by nlinarith [hs.two_le]
+    exact h3.trans_le (Nat.mul_le_mul_right b hcore)
+  · intro hc
+    have hz := partialBlock_zero_on_lifted_crossing_region Z ((p*q)*(r*s)) t b
+      hf.2.1 hf.2.2.ne_zero.bot_lt hf.1 hbt hc
+    rw [fourPrimeBand_block Z p q r s t b hp hq hr hs hpq hqr hsf hb] at hz
+    have hn : (ArithmeticFunction.moebius b : ℝ) ≠ 0 := by
+      intro hh
+      simp [hh] at hmu
+    exact (mul_ne_zero hn (sub_ne_zero.mpr (ne_of_lt hlog))) hz
+
+/-- The complete band is summed before taking absolute values. -/
+theorem logTail_eq_crossingBand (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t)) :
+    logTail Z (((p*q)*(r*s))*t) =
+      -(bandMobius Z p q r s t : ℝ) *
+        (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) -
+      ∑ b ∈ SDiff.sdiff (crossingBoundary Z ((p*q)*(r*s)) t) (fourPrimeBand Z p q r s t),
+        partialBlock Z ((p*q)*(r*s)) t b := by
+  have hsub := fourPrimeBand_subset_crossingBoundary Z p q r s t hp hq hr hs hpq hqr hsf
+  have hpqgt : 1 < p*q := by nlinarith [hp.two_le, hq.two_le]
+  have hk : 1 < (p*q)*(r*s) := hpqgt.trans_le (by
+    simpa using Nat.mul_le_mul_left (p*q) (show 1 ≤ r*s by nlinarith [hr.two_le, hs.two_le]))
+  have hknp : ¬((p*q)*(r*s)).Prime :=
+    Nat.not_prime_mul (by nlinarith [hp.two_le, hq.two_le])
+      (by nlinarith [hr.two_le, hs.two_le])
+  have hnp : ¬(((p*q)*(r*s))*t).Prime := by
+    intro hh
+    rcases Nat.prime_mul_iff.mp hh with ⟨h, _⟩ | ⟨_, h⟩
+    · exact hknp h
+    · omega
+  rw [logTail_eq_neg_crossingBoundary Z ((p*q)*(r*s)) t hsf hnp hk hknp,
+    ← sum_sdiff hsub]
+  have heq : (∑ b ∈ fourPrimeBand Z p q r s t, partialBlock Z ((p*q)*(r*s)) t b) =
+      (bandMobius Z p q r s t : ℝ) *
+        (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := by
+    simp only [bandMobius, Int.cast_sum, sum_mul]
+    exact sum_congr rfl (fun b hb => fourPrimeBand_block Z p q r s t b hp hq hr hs hpq hqr hsf hb)
+  rw [heq]
+  ring
+
+noncomputable def crossingBandBound (Z p q r s t : ℕ) : ℝ :=
+  |(bandMobius Z p q r s t : ℝ)| *
+      |Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)| +
+    (∑ b ∈ SDiff.sdiff (crossingBoundary Z ((p*q)*(r*s)) t) (fourPrimeBand Z p q r s t),
+      (smallerSide Z ((p*q)*(r*s)) b : ℝ)) * Real.log ((((p*q)*(r*s))*t : ℕ) : ℝ)
+
+theorem crossingBandBound_nonneg (Z p q r s t : ℕ) :
+    0 ≤ crossingBandBound Z p q r s t := by
+  exact add_nonneg (mul_nonneg (abs_nonneg _) (abs_nonneg _))
+    (mul_nonneg (sum_nonneg (fun _ _ => Nat.cast_nonneg _)) (Real.log_natCast_nonneg _))
+
+theorem logTail_abs_le_crossingBandBound (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t)) :
+    |logTail Z (((p*q)*(r*s))*t)| ≤ crossingBandBound Z p q r s t := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hpqgt : 1 < p*q := by nlinarith [hp.two_le, hq.two_le]
+  have hk : 1 < (p*q)*(r*s) := hpqgt.trans_le (by
+    simpa using Nat.mul_le_mul_left (p*q) (show 1 ≤ r*s by nlinarith [hr.two_le, hs.two_le]))
+  have hknp : ¬((p*q)*(r*s)).Prime :=
+    Nat.not_prime_mul (by nlinarith [hp.two_le, hq.two_le])
+      (by nlinarith [hr.two_le, hs.two_le])
+  rw [logTail_eq_crossingBand Z p q r s t hp hq hr hs hpq hqr hsf]
+  apply (abs_sub _ _).trans
+  unfold crossingBandBound
+  rw [abs_mul, abs_neg]
+  apply add_le_add le_rfl
+  rw [sum_mul]
+  apply (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro b hb
+  have hbt := (mem_filter.mp (crossingBoundary_subset Z ((p*q)*(r*s)) t (mem_sdiff.mp hb).1)).1
+  exact partialBlock_abs_le_smallerSide Z ((p*q)*(r*s)) t b hk hf.2.2.ne_zero.bot_lt hf.1
+    hbt (vonMangoldt_zero_of_squarefree_nonprime _ hf.2.1 hknp)
+
+/-- The explicit saving is measured against the previous surviving-boundary
+majorant for the same core. No estimate for an outer average is asserted. -/
+theorem crossingBandBound_add_saving_le_crossingMass (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t)) :
+    crossingBandBound Z p q r s t +
+      ((fourPrimeBand Z p q r s t).card - |(bandMobius Z p q r s t : ℝ)|) *
+        |Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)| ≤
+      crossingMass Z ((p*q)*(r*s)) t * Real.log ((((p*q)*(r*s))*t : ℕ) : ℝ) := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hpqgt : 1 < p*q := by nlinarith [hp.two_le, hq.two_le]
+  have hk : 1 < (p*q)*(r*s) := hpqgt.trans_le (by
+    simpa using Nat.mul_le_mul_left (p*q) (show 1 ≤ r*s by nlinarith [hr.two_le, hs.two_le]))
+  have hknp : ¬((p*q)*(r*s)).Prime :=
+    Nat.not_prime_mul (by nlinarith [hp.two_le, hq.two_le])
+      (by nlinarith [hr.two_le, hs.two_le])
+  have hsub := fourPrimeBand_subset_crossingBoundary Z p q r s t hp hq hr hs hpq hqr hsf
+  have hband : (fourPrimeBand Z p q r s t).card *
+      |Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)| ≤
+      (∑ b ∈ fourPrimeBand Z p q r s t, (smallerSide Z ((p*q)*(r*s)) b : ℝ)) *
+        Real.log ((((p*q)*(r*s))*t : ℕ) : ℝ) := by
+    rw [sum_mul, ← nsmul_eq_mul, ← sum_const]
+    apply sum_le_sum
+    intro b hb
+    have hbt := (mem_filter.mp hb).1
+    have hmu : |(ArithmeticFunction.moebius b : ℝ)| = 1 := by
+      exact_mod_cast ArithmeticFunction.abs_moebius_eq_one_of_squarefree
+        (hf.2.2.squarefree_of_dvd (Nat.dvd_of_mem_divisors hbt))
+    have hh := partialBlock_abs_le_smallerSide Z ((p*q)*(r*s)) t b hk hf.2.2.ne_zero.bot_lt hf.1
+      hbt (vonMangoldt_zero_of_squarefree_nonprime _ hf.2.1 hknp)
+    rw [fourPrimeBand_block Z p q r s t b hp hq hr hs hpq hqr hsf hb, abs_mul, hmu, one_mul] at hh
+    exact hh
+  unfold crossingBandBound crossingMass
+  rw [← sum_sdiff hsub, add_mul]
+  nlinarith [hband]
+
+theorem crossingBandBound_le_crossingMass (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r) (hsf : Squarefree (((p*q)*(r*s))*t)) :
+    crossingBandBound Z p q r s t ≤
+      crossingMass Z ((p*q)*(r*s)) t * Real.log ((((p*q)*(r*s))*t : ℕ) : ℝ) := by
+  have hsave := mul_nonneg (sub_nonneg.mpr (bandMobius_abs_le_card Z p q r s t))
+    (abs_nonneg (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)))
+  have hh := crossingBandBound_add_saving_le_crossingMass Z p q r s t hp hq hr hs hpq hqr hsf
+  linarith
+
 end GoldbachCircleToolkit.MobiusPrimePairBlock

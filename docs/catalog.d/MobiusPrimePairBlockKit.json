@@ -2,7 +2,7 @@
   "id": "MobiusPrimePairBlockKit",
   "kind": "lean",
   "stage": "sieve-linnik",
-  "summary": "Exact prime-pair profiles, lifted crossing cancellation, local zero-block removal with arbitrary coprime complements, and a smaller surviving-boundary majorant.",
+  "summary": "Exact prime-pair profiles, local zero-block removal, and signed constant-band grouping with an explicit saving over the surviving-boundary majorant.",
   "path": "lean/GoldbachCircleToolkit/MobiusPrimePairBlockKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.MobiusPrimePairBlock.prime_pair_four_terms",
@@ -39,7 +39,18 @@
     "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass_nonneg",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass_le_boundaryMass",
-    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_le_crossingMass"
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_le_crossingMass",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.fourPrimeBand",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.bandMobius",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.bandMobius_abs_le_card",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.fourPrimeBand_block",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.fourPrimeBand_subset_crossingBoundary",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_crossingBand",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBandBound",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBandBound_nonneg",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_le_crossingBandBound",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBandBound_add_saving_le_crossingMass",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBandBound_le_crossingMass"
   ],
   "references": [
     "docs/attribution.d/MobiusPrimePairBlockKit.md",

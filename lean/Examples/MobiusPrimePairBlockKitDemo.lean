@@ -271,4 +271,68 @@ theorem local_strict_mass_improvement : crossingMass 2697 55021497 2 <
   rw [local_mass_example.1, local_mass_example.2]
   norm_num
 
+private theorem band_squarefree : Squarefree (((3*5)*(7*67))*418 : ℕ) := by
+  have hf : (418 : ℕ) = 2*(11*19) := by norm_num
+  rw [hf, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff,
+    Nat.squarefree_mul_iff, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff]
+  exact ⟨by decide,
+    ⟨by decide,
+      ⟨by decide, (by norm_num : Nat.Prime 3).squarefree,
+        (by norm_num : Nat.Prime 5).squarefree⟩,
+      ⟨by decide, (by norm_num : Nat.Prime 7).squarefree,
+        (by norm_num : Nat.Prime 67).squarefree⟩⟩,
+    ⟨by decide, (by norm_num : Nat.Prime 2).squarefree,
+      ⟨by decide, (by norm_num : Nat.Prime 11).squarefree,
+        (by norm_num : Nat.Prime 19).squarefree⟩⟩⟩
+
+/-- The two cancelling divisors do not divide one another. -/
+theorem non_nested_band : fourPrimeBand 1500 3 5 7 67 418 = {19,22} ∧
+    ¬(19 : ℕ) ∣ 22 ∧ ¬(22 : ℕ) ∣ 19 := by decide
+
+private theorem mu_twenty_two : ArithmeticFunction.moebius 22 = 1 := by
+  rw [show (22 : ℕ) = 2*11 by norm_num,
+    ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime (by decide),
+    ArithmeticFunction.moebius_apply_prime (by norm_num : Nat.Prime 2),
+    ArithmeticFunction.moebius_apply_prime (by norm_num : Nat.Prime 11)]
+  norm_num
+
+theorem non_nested_band_coefficient : bandMobius 1500 3 5 7 67 418 = 0 := by
+  norm_num [bandMobius, non_nested_band.1, mu_twenty_two,
+    ArithmeticFunction.moebius_apply_prime (by norm_num : Nat.Prime 19)]
+
+theorem non_nested_band_block_values :
+    partialBlock 1500 7035 418 19 = Real.log 105 - Real.log 67 ∧
+    partialBlock 1500 7035 418 22 = Real.log 67 - Real.log 105 := by
+  have h1 := fourPrimeBand_block 1500 3 5 7 67 418 19
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) band_squarefree (by rw [non_nested_band.1]; simp)
+  have h2 := fourPrimeBand_block 1500 3 5 7 67 418 22
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) band_squarefree (by rw [non_nested_band.1]; simp)
+  norm_num [mu_twenty_two,
+    ArithmeticFunction.moebius_apply_prime (by norm_num : Nat.Prime 19)] at h1 h2
+  exact ⟨by linarith [h1], h2⟩
+
+theorem non_nested_band_cancels :
+    0 < partialBlock 1500 7035 418 19 ∧ partialBlock 1500 7035 418 22 < 0 ∧
+    partialBlock 1500 7035 418 19 + partialBlock 1500 7035 418 22 = 0 := by
+  rw [non_nested_band_block_values.1, non_nested_band_block_values.2]
+  have hlog : Real.log (67 : ℝ) < Real.log (105 : ℝ) :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  exact ⟨sub_pos.mpr hlog, sub_neg.mpr hlog, by ring⟩
+
+/-- Strict improvement relative to the latest surviving-boundary majorant,
+with a cutoff below the square root of the ambient integer. -/
+theorem non_nested_band_strict_improvement : (1500 : ℕ)^2 < 2940630 ∧
+    crossingBandBound 1500 3 5 7 67 418 <
+      crossingMass 1500 7035 418 * Real.log 2940630 := by
+  refine ⟨by norm_num, ?_⟩
+  have hh := crossingBandBound_add_saving_le_crossingMass 1500 3 5 7 67 418
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) band_squarefree
+  norm_num [non_nested_band.1, non_nested_band_coefficient] at hh
+  have hgap : 0 < |Real.log (67 : ℝ) - Real.log (105 : ℝ)| :=
+    abs_pos.mpr (sub_ne_zero.mpr (ne_of_lt (Real.log_lt_log (by norm_num) (by norm_num))))
+  linarith
+
 end GoldbachCircleToolkit.MobiusPrimePairBlockDemo

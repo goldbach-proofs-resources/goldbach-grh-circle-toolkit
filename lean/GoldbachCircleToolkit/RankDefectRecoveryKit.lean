@@ -18,11 +18,12 @@ variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
     [AddCommGroup W] [Module K W] [FiniteDimensional K V]
     {M : V →ₗ[K] W} {U : Submodule K V} {C : Submodule K W}
 
+/-- Finite rank-nullity on a subspace, allowing different source and target
+universes via the lifted form of Mathlib's rank identity. -/
 theorem restricted_rank (M : V →ₗ[K] W) (U : Submodule K V) :
     finrank K (U.map M) + finrank K ↥(U ⊓ LinearMap.ker M) = finrank K U := by
-  have h := (M.comp U.subtype).finrank_range_add_finrank_ker
-  rwa [LinearMap.range_comp, range_subtype, LinearMap.ker_comp,
-    ← finrank_map_subtype_eq U, map_comap_subtype] at h
+  simpa only [← finrank_eq_rank, Cardinal.lift_natCast, ← Nat.cast_add, Nat.cast_inj] using
+    M.lift_rank_map_add_rank_inf_ker U
 
 variable [FiniteDimensional K W]
 

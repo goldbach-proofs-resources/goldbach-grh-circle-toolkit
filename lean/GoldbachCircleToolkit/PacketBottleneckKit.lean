@@ -11,7 +11,7 @@ import Mathlib.Order.Bounds.Defs
 A query may be satisfied by any one of its rows. Each branch adds a chosen
 row to the path. At a leaf, prices must pay for every packet, including those
 absent from the restricted optimization. A separate crossing argument treats
-trajectories in a bounded partial order.
+trajectories in a bounded poset.
 
 Main entry points: crossing_lower, crossing_minimax.
 See docs/attribution.d/PacketBottleneckKit.md for scope and provenance.
@@ -128,7 +128,7 @@ variable {S : Type*} [PartialOrder S] [BoundedOrder S] (P : ℕ → S)
 include start finish
 
 /-- The first exit from a proper principal lower set comes with the entire
-prefix inside it. The path need not be monotone. -/
+preceding path inside it. The path need not be monotone. -/
 theorem first_crossing (Q : S) (hq : Q ≠ ⊤) :
     ∃ n < m, (∀ i ≤ n, P i ≤ Q) ∧ ¬ P (n + 1) ≤ Q := by
   classical

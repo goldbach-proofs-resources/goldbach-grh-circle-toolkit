@@ -1,7 +1,7 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import GoldbachCircleToolkit.RankDefectRecoveryKit
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Data.Finset.Powerset
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -9,10 +9,10 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
-# Detecting rank excess by a small partial sum
+# Detecting rank excess by a small subsum
 
 The main theorem `small_rank_witness` extracts a subset of at most d + 1
-indices whose partial sum still has rank above d. The summands are unchanged.
+indices whose subsum still has rank above d. The summands are unchanged.
 Group multilinear terms by their exact sets of indices so cancellation within
 a fiber survives. No division by a factorial or assumption on field size.
 See docs/attribution.d/SparseRankWitnessKit.md for scope and provenance.
@@ -149,10 +149,7 @@ theorem rank_le_of_compressions {H : Type*} (S : H → Finset α) (A : α → V 
     dsimp [B]
     rw [LinearMap.sum_apply]
     exact (Z i).sum_mem fun a ha => maps i a (ht ha) x hx
-  have eq : finrank K ((Y i).map B) + finrank K ↥(Y i ⊓ LinearMap.ker B) = finrank K (Y i) := by
-    have e := (B.comp (Y i).subtype).finrank_range_add_finrank_ker
-    rwa [LinearMap.range_comp, range_subtype, LinearMap.ker_comp,
-      ← finrank_map_subtype_eq (Y i), map_comap_subtype] at e
+  have eq := RankDefectRecovery.restricted_rank B (Y i)
   have h₁ := finrank_mono incl
   have h₂ := finrank_mono (inf_le_right : Y i ⊓ LinearMap.ker B ≤ LinearMap.ker B)
   have h₃ := B.finrank_range_add_finrank_ker

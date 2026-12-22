@@ -1,12 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
-import Mathlib.Algebra.Order.Monoid.Defs
-import Mathlib.Tactic.Ring
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Nat.Find
+import GoldbachCircleToolkit.LinearProgramPackingDualityKit
 
 /-!
 # Flag packing and covering certificates
@@ -26,54 +19,26 @@ section FiniteDuality
 variable {I H : Type*} [Fintype I] [Fintype H]
     (r : I → H → ℝ) (d : I → ℝ) (k w : H → ℝ) (u : I → ℝ)
 
-/-- The gap splits algebraically even for signed data and infeasible weights. -/
-theorem gap :
-    (∑ h, w h * k h) - (∑ i, u i * d i) =
-      (∑ h, w h * (k h - ∑ i, u i * r i h)) +
-      ∑ i, u i * ((∑ h, w h * r i h) - d i) := by
-  have cross : (∑ h, w h * ∑ i, u i * r i h) = ∑ i, u i * ∑ h, w h * r i h := by
-    simp only [Finset.mul_sum]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun h _ => mul_left_comm _ _ _
-  simp only [mul_sub, Finset.sum_sub_distrib, cross]
-  linarith
-
 variable (hw : ∀ h, 0 ≤ w h) (hu : ∀ i, 0 ≤ u i)
     (cover : ∀ i, d i ≤ ∑ h, w h * r i h)
     (pack : ∀ h, (∑ i, u i * r i h) ≤ k h)
 
 include hw hu cover pack
 
-/-- A feasible packing gives a lower bound on every feasible cover. -/
-theorem weak : (∑ i, u i * d i) ≤ ∑ h, w h * k h := by
-  rw [← sub_nonneg, gap r d k w u]
-  exact add_nonneg
-    (Finset.sum_nonneg fun h _ => mul_nonneg (hw h) (sub_nonneg.mpr (pack h)))
-    (Finset.sum_nonneg fun i _ => mul_nonneg (hu i) (sub_nonneg.mpr (cover i)))
-
-/-- Equal objectives are equivalent to all weighted slacks vanishing. -/
-theorem complementary :
-    (∑ h, w h * k h) = (∑ i, u i * d i) ↔
-      (∀ h, w h * (k h - ∑ i, u i * r i h) = 0) ∧
-      (∀ i, u i * ((∑ h, w h * r i h) - d i) = 0) := by
-  have hp (h : H) : 0 ≤ w h * (k h - ∑ i, u i * r i h) :=
-    mul_nonneg (hw h) (sub_nonneg.mpr (pack h))
-  have hc (i : I) : 0 ≤ u i * ((∑ h, w h * r i h) - d i) :=
-    mul_nonneg (hu i) (sub_nonneg.mpr (cover i))
-  rw [← sub_eq_zero, gap r d k w u,
-    add_eq_zero_iff_of_nonneg (Finset.sum_nonneg fun h _ => hp h)
-      (Finset.sum_nonneg fun i _ => hc i),
-    Finset.sum_eq_zero_iff_of_nonneg (fun h _ => hp h),
-    Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hc i)]
-  simp
-
 /-- Matching values force equality on the positive supports. -/
 theorem tight (heq : (∑ h, w h * k h) = ∑ i, u i * d i) :
     (∀ h, 0 < w h → (∑ i, u i * r i h) = k h) ∧
     (∀ i, 0 < u i → (∑ h, w h * r i h) = d i) := by
-  obtain ⟨hp, hc⟩ := (complementary r d k w u hw hu cover pack).mp heq
-  exact ⟨fun h hh => (sub_eq_zero.mp ((mul_eq_zero.mp (hp h)).resolve_left hh.ne')).symm,
-    fun i hi => sub_eq_zero.mp ((mul_eq_zero.mp (hc i)).resolve_left hi.ne')⟩
+  have hdual := LinearProgramPackingDuality.lp_weak_duality_eq_iff_complementary_slackness
+    Finset.univ Finset.univ (fun h i => r i h) k d u w (fun i _ => hu i) (fun h _ => hw h)
+    (fun h _ => by simpa only [mul_comm] using pack h) (fun i _ => cover i)
+  obtain ⟨hp, hc⟩ := hdual.mp (by simpa only [mul_comm] using heq.symm)
+  constructor
+  · intro h hh
+    have he := sub_eq_zero.mp ((mul_eq_zero.mp (hp h (Finset.mem_univ h))).resolve_right hh.ne')
+    simpa only [mul_comm] using he.symm
+  · intro i hi
+    exact sub_eq_zero.mp ((mul_eq_zero.mp (hc i (Finset.mem_univ i))).resolve_right hi.ne')
 
 end FiniteDuality
 

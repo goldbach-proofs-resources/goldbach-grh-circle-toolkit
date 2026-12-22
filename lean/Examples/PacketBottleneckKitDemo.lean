@@ -9,7 +9,7 @@ both Boolean rows. Removing the true row produces a different problem, even
 though the dual certificate on the remaining leaf is valid.
 -/
 
-namespace GoldbachCircleToolkit.PacketBottleneck
+namespace GoldbachCircleToolkit.PacketBottleneck.Demo
 
 private def reward (r : Bool) (_ : Unit) : ℝ := if r then 1 else 0
 
@@ -54,4 +54,4 @@ theorem missing_branch_optimum :
     · simp [capacity]
     · exact fun _ => ⟨false, Finset.mem_singleton_self _, by simp⟩
 
-end GoldbachCircleToolkit.PacketBottleneck
+end GoldbachCircleToolkit.PacketBottleneck.Demo

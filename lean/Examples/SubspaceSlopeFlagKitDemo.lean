@@ -4,7 +4,7 @@ import GoldbachCircleToolkit.SubspaceSlopeFlagKit
 /-! A rank jump at one slope excludes every optimizer of that rank
 at a strictly earlier slope if the least optimizer has smaller rank. -/
 
-namespace GoldbachCircleToolkit.SubspaceSlopeFlag
+namespace GoldbachCircleToolkit.SubspaceSlopeFlag.Demo
 
 open Module
 
@@ -21,4 +21,4 @@ theorem earlier_dimension (A : ι → V →ₗ[K] W) {w : ι → ℝ} (hw : ∀ 
   have hle := (hn t s ht).trans ((he s).1.2 hx)
   exact ⟨H t, (he t).2, Submodule.finrank_lt_finrank_of_lt (hle.trans_lt hxy)⟩
 
-end GoldbachCircleToolkit.SubspaceSlopeFlag
+end GoldbachCircleToolkit.SubspaceSlopeFlag.Demo

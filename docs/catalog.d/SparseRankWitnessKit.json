@@ -18,7 +18,7 @@
   "imports": [
     "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
     "Mathlib.LinearAlgebra.Dimension.Finite",
-    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "GoldbachCircleToolkit.RankDefectRecoveryKit",
     "Mathlib.LinearAlgebra.Basis.VectorSpace",
     "Mathlib.Data.Finset.Powerset",
     "Mathlib.LinearAlgebra.Dual.Lemmas",

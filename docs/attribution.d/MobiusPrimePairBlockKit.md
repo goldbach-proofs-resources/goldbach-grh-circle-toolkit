@@ -14,4 +14,8 @@ The module proves the four-term expansion, every region including endpoints, an 
 
 The [examples](../../lean/Examples/MobiusPrimePairBlockKitDemo.lean) check all cutoff endpoints, evaluate a complete nonzero tail, prove strict improvement over the earlier smaller-side bound in the middle region, and exhibit a zero block which still crosses the cutoff.
 
-Canonical reconstruction takes the least prime factor twice and proves the factorization and ordering explicitly. The resulting whole-tail formula needs no externally chosen prime pair. The bounds apply pointwise. They do not establish a uniform saving for a prime average, the final signed outer second moment, or the complete long-row comparison. No external analytic hypothesis is introduced.
+Canonical reconstruction takes the least prime factor twice and proves the factorization and ordering explicitly. The resulting whole-tail formula needs no externally chosen prime pair.
+
+For squarefree n=(pq)(rs), with primes p,q,r,s and p≤q≤r, the band qr≤Z, s≤Z, Z<pqr, Z<ps has two nonzero blocks of opposite signs. The full tail is log(pqr)-log(s), while the absolute profile mass is log(pqr)+log(s). Thus taking absolute values separately loses exactly 2log(s), and the squared profile majorant exceeds the squared tail by 4log(pqr)log(s). The module also bounds the tail by (pqr-s)/s using the standard inequality log(x)≤x-1. The example n=3255=3·5·7·31, Z=35 proves strict improvement with Z²<n. These are elementary consequences of the exact profile, not a new asymptotic theorem.
+
+The bounds apply pointwise. They do not establish a uniform saving for a prime average, the final signed outer second moment, or the complete long-row comparison. No external analytic hypothesis is introduced.

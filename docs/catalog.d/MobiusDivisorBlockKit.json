@@ -23,6 +23,6 @@
   "import": "GoldbachCircleToolkit.MobiusDivisorBlockKit",
   "imports": [
     "Mathlib",
-    "Mathlib.Data.Finset.NatDivisors"
+    "GoldbachCircleToolkit.DivisorFilterReindexKit"
   ]
 }

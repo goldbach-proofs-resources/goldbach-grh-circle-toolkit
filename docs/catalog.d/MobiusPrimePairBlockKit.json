@@ -2,7 +2,7 @@
   "id": "MobiusPrimePairBlockKit",
   "kind": "lean",
   "stage": "sieve-linnik",
-  "summary": "Exact five-region prime-pair divisor-block profiles, whole-tail signed reconstruction, profile-weight bounds, and ordered factorization coverage.",
+  "summary": "Exact prime-pair divisor-block profiles, whole-tail reconstruction, profile-weight bounds, and explicit cancellation with squared deficits in a four-prime crossing band.",
   "path": "lean/GoldbachCircleToolkit/MobiusPrimePairBlockKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.MobiusPrimePairBlock.prime_pair_four_terms",
@@ -16,7 +16,13 @@
     "GoldbachCircleToolkit.MobiusPrimePairBlock.profileMass_le_smallerSide",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.exists_prime_pair_factor",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.least_prime_pair_factor",
-    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_canonical_profile"
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_canonical_profile",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_four_primes_crossing",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.profileMass_four_primes_crossing",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_add_four_primes_saving",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_sq_add_four_primes_deficit",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_lt_profileMass_four_primes",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_four_primes_crossing_le_gap"
   ],
   "references": [
     "docs/attribution.d/MobiusPrimePairBlockKit.md",

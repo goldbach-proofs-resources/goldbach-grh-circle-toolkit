@@ -28,8 +28,7 @@ theorem partialBlock_factor (Z s t b : ℕ)
       (ArithmeticFunction.moebius u : ℝ) * (ArithmeticFunction.moebius b : ℝ) := by
     exact_mod_cast ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime
       ((hc.coprime_dvd_left hus).coprime_dvd_right hbt)
-  rw [quotient_product s t u b hus hbt
-    (Nat.pos_of_mem_divisors hu) (Nat.pos_of_mem_divisors hb), hmu]
+  rw [← Nat.div_mul_div_comm hus hbt, hmu]
   split_ifs <;> ring
 
 theorem prime_pair_four_terms (Z p q t b : ℕ) (hp : p.Prime) (hq : q.Prime)
@@ -40,7 +39,7 @@ theorem prime_pair_four_terms (Z p q t b : ℕ) (hp : p.Prime) (hq : q.Prime)
        (if q*b ≤ Z then Real.log ((p*(t/b) : ℕ) : ℝ) else 0) +
        (if (p*q)*b ≤ Z then Real.log ((t/b : ℕ) : ℝ) else 0)) := by
   rw [partialBlock_factor Z (p*q) t b hc hb,
-    sum_divisors_coprime p q hpq, hp.divisors, hq.divisors]
+    DivisorFilterReindexKit.sum_divisors_mul_of_coprime hpq, hp.divisors, hq.divisors]
   have hmu : ArithmeticFunction.moebius (p*q) = 1 := by
     rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hpq,
       ArithmeticFunction.moebius_apply_prime hp, ArithmeticFunction.moebius_apply_prime hq]
@@ -165,7 +164,7 @@ theorem truncatedLog_eq_sum_profile (Z p q t : ℕ) (hp : p.Prime) (hq : q.Prime
   have hblocks : truncatedLog Z ((p*q)*t) =
       ∑ b ∈ t.divisors, partialBlock Z (p*q) t b := by
     unfold truncatedLog partialBlock
-    rw [sum_filter, sum_divisors_coprime (p*q) t hc, sum_comm]
+    rw [sum_filter, DivisorFilterReindexKit.sum_divisors_mul_of_coprime hc, sum_comm]
   rw [hblocks]
   exact sum_congr rfl (fun b hb => partialBlock_eq_profile Z p q t b hp hq hpq hle ht hc hb)
 
@@ -286,5 +285,130 @@ theorem logTail_eq_canonical_profile (Z n : ℕ) (hn : 2 ≤ n)
   have hh := logTail_eq_neg_sum_profile Z n.minFac (n/n.minFac).minFac
     ((n/n.minFac)/(n/n.minFac).minFac) hp hq hle (hprod ▸ hsf)
   exact (congrArg (logTail Z) hprod).trans hh
+
+private theorem four_prime_crossing_profiles (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    profile Z p q (r*s) 1 = 0 ∧
+      profile Z p q (r*s) r = -Real.log (s : ℝ) ∧
+      profile Z p q (r*s) s = Real.log (((p*q)*r : ℕ) : ℝ) ∧
+      profile Z p q (r*s) (r*s) = 0 := by
+  have hpqZ : p*q ≤ Z := by nlinarith [Nat.mul_le_mul_left q (hpq.trans hqr)]
+  have hpZ : p ≤ Z := (by nlinarith [hq.two_le] : p ≤ p*q).trans hpqZ
+  have hqZ : q ≤ Z := (by nlinarith [hp.two_le] : q ≤ p*q).trans hpqZ
+  have hrZ : r ≤ Z := (by nlinarith [hq.two_le] : r ≤ q*r).trans hqrZ
+  have hprZ : p*r ≤ Z := (Nat.mul_le_mul_right r hpq).trans hqrZ
+  have hZqs : Z < q*s := hZps.trans_le (Nat.mul_le_mul_right s hpq)
+  have hZrs : Z < r*s := hZqs.trans_le (Nat.mul_le_mul_right s hqr)
+  have hs0 : 0 < s := Nat.pos_of_ne_zero (by intro h; simp [h] at hZps)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [profile, not_lt.mpr (show 1 ≤ Z by nlinarith [hp.two_le]),
+      not_lt.mpr hpZ, not_lt.mpr hqZ, not_lt.mpr hpqZ]
+  · simp [profile, not_lt.mpr hrZ, not_lt.mpr hprZ, not_lt.mpr hqrZ,
+      hZpqr, Nat.mul_div_cancel_left s hr.pos]
+  · simp [profile, not_lt.mpr hsZ, hZps, Nat.mul_div_cancel r hs0]
+  · simp [profile, hZrs]
+
+/-- Two surviving blocks have opposite signs; this keeps their cancellation. -/
+theorem logTail_four_primes_crossing (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    logTail Z ((p*q)*(r*s)) =
+      Real.log (((p*q)*r : ℕ) : ℝ) - Real.log (s : ℝ) := by
+  have hrsc := (Nat.squarefree_mul_iff.mp (Nat.squarefree_mul_iff.mp hsf).2.2).1
+  obtain ⟨h1, hrp, hsp, hrsp⟩ :=
+    four_prime_crossing_profiles Z p q r s hp hq hr hpq hqr hqrZ hsZ hZpqr hZps
+  rw [logTail_eq_neg_sum_profile Z p q (r*s) hp hq hpq hsf,
+    DivisorFilterReindexKit.sum_divisors_mul_of_coprime hrsc, hr.divisors, hs.divisors]
+  simp only [sum_insert, mem_singleton, hr.ne_one.symm, hs.ne_one.symm,
+    not_false_eq_true, sum_singleton, one_mul, mul_one, h1, hrp, hsp, hrsp,
+    ArithmeticFunction.moebius_apply_prime hr, ArithmeticFunction.moebius_apply_prime hs,
+    Int.cast_neg, Int.cast_one, mul_zero]
+  ring
+
+/-- The old absolute profile sum keeps both logarithms instead of their difference. -/
+theorem profileMass_four_primes_crossing (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    profileMass Z p q (r*s) =
+      Real.log (((p*q)*r : ℕ) : ℝ) + Real.log (s : ℝ) := by
+  have hrsc := (Nat.squarefree_mul_iff.mp (Nat.squarefree_mul_iff.mp hsf).2.2).1
+  obtain ⟨h1, hrp, hsp, hrsp⟩ :=
+    four_prime_crossing_profiles Z p q r s hp hq hr hpq hqr hqrZ hsZ hZpqr hZps
+  unfold profileMass
+  simp_rw [←abs_profile]
+  rw [DivisorFilterReindexKit.sum_divisors_mul_of_coprime hrsc, hr.divisors, hs.divisors]
+  simp only [sum_insert, mem_singleton, hr.ne_one.symm, hs.ne_one.symm,
+    not_false_eq_true, sum_singleton, one_mul, mul_one, h1, hrp, hsp, hrsp,
+    abs_zero, abs_neg, abs_of_nonneg (Real.log_natCast_nonneg _), zero_add, add_zero]
+
+/-- Exact positive loss from taking absolute values separately in this band. -/
+theorem logTail_abs_add_four_primes_saving (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    |logTail Z ((p*q)*(r*s))| + 2*Real.log (s : ℝ) = profileMass Z p q (r*s) := by
+  have hlog : Real.log (s : ℝ) ≤ Real.log (((p*q)*r : ℕ) : ℝ) :=
+    Real.log_le_log (by exact_mod_cast hs.pos) (by exact_mod_cast hsZ.trans hZpqr.le)
+  rw [logTail_four_primes_crossing Z p q r s hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps,
+    profileMass_four_primes_crossing Z p q r s hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps,
+    abs_of_nonneg (sub_nonneg.mpr hlog)]
+  ring
+
+/-- The squared bound retains the explicit positive cross-term deficit. -/
+theorem logTail_sq_add_four_primes_deficit (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    (logTail Z ((p*q)*(r*s)))^2 +
+        4*Real.log (((p*q)*r : ℕ) : ℝ)*Real.log (s : ℝ) =
+      (profileMass Z p q (r*s))^2 := by
+  rw [logTail_four_primes_crossing Z p q r s hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps,
+    profileMass_four_primes_crossing Z p q r s hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps]
+  ring
+
+/-- This finite crossing band strictly improves the absolute profile majorant. -/
+theorem logTail_abs_lt_profileMass_four_primes (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    |logTail Z ((p*q)*(r*s))| < profileMass Z p q (r*s) := by
+  have heq := logTail_abs_add_four_primes_saving Z p q r s
+    hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps
+  have hlog : 0 < Real.log (s : ℝ) := Real.log_pos (by exact_mod_cast hs.one_lt)
+  linarith
+
+/-- A relative factor-gap bound, retaining the original arithmetic band conditions. -/
+theorem logTail_four_primes_crossing_le_gap (Z p q r s : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s)))
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    logTail Z ((p*q)*(r*s)) ≤
+      ((((p*q)*r : ℕ) : ℝ) - (s : ℝ)) / (s : ℝ) := by
+  have hA : (0 : ℝ) < ((p*q)*r : ℕ) := by
+    exact_mod_cast Nat.mul_pos (Nat.mul_pos hp.pos hq.pos) hr.pos
+  have hsR : (0 : ℝ) < s := by exact_mod_cast hs.pos
+  rw [logTail_four_primes_crossing Z p q r s
+    hp hq hr hs hpq hqr hsf hqrZ hsZ hZpqr hZps, ←Real.log_div hA.ne' hsR.ne']
+  calc
+    _ ≤ ((((p*q)*r : ℕ) : ℝ) / (s : ℝ)) - 1 :=
+      Real.log_le_sub_one_of_pos (div_pos hA hsR)
+    _ = _ := by field_simp
 
 end GoldbachCircleToolkit.MobiusPrimePairBlock

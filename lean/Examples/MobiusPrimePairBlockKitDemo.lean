@@ -60,4 +60,45 @@ theorem upper_boundary_zero :
       (by decide) (by norm_num)
     simpa [profile] using hh
 
+private theorem crossing_squarefree : Squarefree ((3*5)*(7*31) : ℕ) := by
+  rw [Nat.squarefree_mul_iff, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff]
+  exact ⟨by decide,
+    ⟨by decide, (by norm_num : Nat.Prime 3).squarefree,
+      (by norm_num : Nat.Prime 5).squarefree⟩,
+    ⟨by decide, (by norm_num : Nat.Prime 7).squarefree,
+      (by norm_num : Nat.Prime 31).squarefree⟩⟩
+
+/-- A nonzero whole tail after cancellation between distinct surviving blocks. -/
+theorem crossing_tail_example : logTail 35 3255 = Real.log 105 - Real.log 31 := by
+  exact logTail_four_primes_crossing 35 3 5 7 31
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) crossing_squarefree
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem crossing_mass_example :
+    profileMass 35 3 5 (7*31) = Real.log 105 + Real.log 31 := by
+  exact profileMass_four_primes_crossing 35 3 5 7 31
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) crossing_squarefree
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- The cancellation band is compatible with a cutoff below the square root. -/
+theorem crossing_strict_improvement_example :
+    (35 : ℕ)^2 < 3255 ∧
+      |logTail 35 3255| < profileMass 35 3 5 (7*31) := by
+  refine ⟨by norm_num, ?_⟩
+  rw [crossing_tail_example, crossing_mass_example]
+  have hle : Real.log 31 ≤ Real.log 105 := Real.log_le_log (by norm_num) (by norm_num)
+  rw [abs_of_nonneg (sub_nonneg.mpr hle)]
+  have hpos : 0 < Real.log 31 := Real.log_pos (by norm_num)
+  linarith
+
+theorem crossing_squared_deficit_example :
+    (logTail 35 3255)^2 + 4*Real.log 105*Real.log 31 =
+      (profileMass 35 3 5 (7*31))^2 := by
+  exact logTail_sq_add_four_primes_deficit 35 3 5 7 31
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) crossing_squarefree
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 end GoldbachCircleToolkit.MobiusPrimePairBlockDemo

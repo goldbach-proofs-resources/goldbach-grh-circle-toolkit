@@ -3,7 +3,7 @@ Copyright (c) 2026 hongwei-2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
-import Mathlib.Data.Finset.NatDivisors
+import GoldbachCircleToolkit.DivisorFilterReindexKit
 
 /-! Finite boundary identities for truncated Möbius logarithmic divisor sums.
 Complete blocks with vanishing von Mangoldt value cancel exactly. These
@@ -21,6 +21,7 @@ noncomputable def logTail (Z n : ℕ) : ℝ :=
   ∑ d ∈ n.divisors.filter (fun d => Z < d),
     (ArithmeticFunction.moebius d : ℝ) * Real.log ((n / d : ℕ) : ℝ)
 
+/-- Includes the zero case; compare SelbergSieve.sum_moebius_divisors_eq_ite. -/
 theorem sum_moebius_divisors (s : ℕ) :
     (∑ d ∈ s.divisors, (ArithmeticFunction.moebius d : ℝ)) = if s = 1 then 1 else 0 := by
   have h := congrArg (fun F : ArithmeticFunction ℤ => F s)
@@ -28,6 +29,8 @@ theorem sum_moebius_divisors (s : ℕ) :
   rw [ArithmeticFunction.coe_mul_zeta_apply,ArithmeticFunction.one_apply] at h
   exact_mod_cast h
 
+/-- The quotient-log form, including s ≤ 1, of
+MoebiusLogDivisors.full_moebius_weight. -/
 theorem full_log_sum (s : ℕ) :
     (∑ k ∈ s.divisors, (ArithmeticFunction.moebius k : ℝ)*Real.log ((s/k : ℕ) : ℝ)) =
       ArithmeticFunction.vonMangoldt s := by
@@ -38,19 +41,6 @@ theorem full_log_sum (s : ℕ) :
   rw [Nat.sum_divisorsAntidiagonal (fun a b =>
     (ArithmeticFunction.moebius a : ℝ)*Real.log (b : ℝ))] at hh
   exact hh
-
-theorem sum_divisors_coprime {α : Type*} [AddCommMonoid α]
-    (A b : ℕ) (hc : A.Coprime b) (F : ℕ → α) :
-    (∑ d ∈ (A*b).divisors, F d) = ∑ u ∈ A.divisors, ∑ v ∈ b.divisors, F (u*v) := by
-  rw [Nat.divisors_mul,Finset.mul_def,sum_image hc.mul_injOn_divisors,sum_product]
-
-theorem quotient_product (A b u v : ℕ) (hu : u ∣ A) (hv : v ∣ b) (hu0 : 0 < u) (hv0 : 0 < v) :
-    (A*b)/(u*v) = (A/u)*(b/v) := by
-  apply Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hu0 hv0)
-  calc
-    _ = A*b := Nat.mul_div_cancel' (Nat.mul_dvd_mul hu hv)
-    _ = (u*(A/u))*(v*(b/v)) := by rw [Nat.mul_div_cancel' hu,Nat.mul_div_cancel' hv]
-    _ = _ := by ring
 
 theorem complete_block (s m : ℕ) (hs : 1 < s) (hm : 0 < m) :
     (∑ u ∈ s.divisors, (ArithmeticFunction.moebius u : ℝ)*
@@ -92,14 +82,13 @@ theorem complete_partialBlock (Z s t b : ℕ) (hs : 1 < s) (ht : 0 < t)
       apply sum_congr rfl
       intro u hu
       have hus := Nat.dvd_of_mem_divisors hu
-      have hup := Nat.pos_of_mem_divisors hu
       have huZ := (Nat.mul_le_mul_right b (Nat.le_of_dvd (by omega) hus)).trans hcut
       have hmu : (ArithmeticFunction.moebius (u*b) : ℝ) =
           (ArithmeticFunction.moebius u : ℝ)*(ArithmeticFunction.moebius b : ℝ) := by
         exact_mod_cast ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime
           ((hc.coprime_dvd_left hus).coprime_dvd_right hbt)
       rw [ite_eq_left huZ,hmu,
-        quotient_product s t u b hus hbt hup hbp]
+        ← Nat.div_mul_div_comm hus hbt]
       ring
     _ = _ := by rw [complete_block s (t/b) hs
       (Nat.div_pos (Nat.le_of_dvd ht hbt) hbp)]
@@ -154,7 +143,7 @@ theorem truncatedLog_eq_boundary (Z s t : ℕ) (hs : 1 < s) (ht : 0 < t)
   have hshort : truncatedLog Z (s*t) =
       ∑ b ∈ t.divisors, partialBlock Z s t b := by
     unfold truncatedLog partialBlock
-    rw [sum_filter, sum_divisors_coprime s t hc, sum_comm]
+    rw [sum_filter, DivisorFilterReindexKit.sum_divisors_mul_of_coprime hc, sum_comm]
   rw [hshort]
   symm
   apply sum_subset (filter_subset _ _)

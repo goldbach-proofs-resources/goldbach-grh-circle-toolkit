@@ -2,7 +2,7 @@
   "id": "MobiusPrimePairBlockKit",
   "kind": "lean",
   "stage": "sieve-linnik",
-  "summary": "Exact prime-pair divisor-block profiles, whole-tail reconstruction, profile-weight bounds, and explicit cancellation with squared deficits in a four-prime crossing band.",
+  "summary": "Exact prime-pair divisor profiles, signed crossing cancellation, block scaling and coarsening, and complete cofactor cancellation in a lifted crossing region.",
   "path": "lean/GoldbachCircleToolkit/MobiusPrimePairBlockKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.MobiusPrimePairBlock.prime_pair_four_terms",
@@ -22,7 +22,15 @@
     "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_add_four_primes_saving",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_sq_add_four_primes_deficit",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_lt_profileMass_four_primes",
-    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_four_primes_crossing_le_gap"
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_four_primes_crossing_le_gap",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_mul_core",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_scale",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_four_prime_unit",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_four_primes_crossing",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.truncatedLog_lifted_crossing_zero",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_lifted_crossing_zero",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.liftedCrossingRegion",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_zero_on_lifted_crossing_region"
   ],
   "references": [
     "docs/attribution.d/MobiusPrimePairBlockKit.md",

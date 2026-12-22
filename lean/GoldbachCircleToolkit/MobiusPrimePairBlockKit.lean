@@ -286,6 +286,174 @@ theorem logTail_eq_canonical_profile (Z n : ℕ) (hn : 2 ≤ n)
     ((n/n.minFac)/(n/n.minFac).minFac) hp hq hle (hprod ▸ hsf)
   exact (congrArg (logTail Z) hprod).trans hh
 
+/-- Coarsen a coprime product of core factors without changing any term. -/
+theorem partialBlock_mul_core (Z a c t b : ℕ) (hac : a.Coprime c) :
+    partialBlock Z (a*c) t b =
+      ∑ v ∈ c.divisors, partialBlock Z a (c*t) (v*b) := by
+  unfold partialBlock
+  rw [DivisorFilterReindexKit.sum_divisors_mul_of_coprime hac, sum_comm]
+  simp only [Nat.mul_assoc]
+
+/-- The exact integer quotient cutoff retains the block coefficient. -/
+theorem partialBlock_scale (Z s t b : ℕ) (hc : s.Coprime t)
+    (hb : b ∈ t.divisors) :
+    partialBlock Z s t b = (ArithmeticFunction.moebius b : ℝ) *
+      partialBlock (Z/b) s (t/b) 1 := by
+  have hbp := Nat.pos_of_mem_divisors hb
+  have hbt := Nat.dvd_of_mem_divisors hb
+  have htp := Nat.pos_of_ne_zero (Nat.mem_divisors.mp hb).2
+  have htb := Nat.div_pos (Nat.le_of_dvd htp hbt) hbp
+  have hcd := hc.coprime_dvd_right (Nat.div_dvd_of_dvd hbt)
+  rw [partialBlock_factor Z s t b hc hb,
+    partialBlock_factor (Z/b) s (t/b) 1 hcd (Nat.one_mem_divisors.mpr htb.ne')]
+  simp only [ArithmeticFunction.moebius_apply_one, Int.cast_one, one_mul,
+    mul_one, Nat.div_one, Nat.le_div_iff_mul_le hbp]
+
+private theorem lifted_crossing_profiles (Z p q r s m : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    profile Z p q ((r*s)*m) 1 = 0 ∧
+      profile Z p q ((r*s)*m) r = -Real.log ((s*m : ℕ) : ℝ) ∧
+      profile Z p q ((r*s)*m) s = Real.log ((((p*q)*r)*m : ℕ) : ℝ) ∧
+      profile Z p q ((r*s)*m) (r*s) = 0 := by
+  have hpqZ : p*q ≤ Z := by nlinarith [Nat.mul_le_mul_left q (hpq.trans hqr)]
+  have hpZ : p ≤ Z := (by nlinarith [hq.two_le] : p ≤ p*q).trans hpqZ
+  have hqZ : q ≤ Z := (by nlinarith [hp.two_le] : q ≤ p*q).trans hpqZ
+  have hrZ : r ≤ Z := (by nlinarith [hq.two_le] : r ≤ q*r).trans hqrZ
+  have hprZ : p*r ≤ Z := (Nat.mul_le_mul_right r hpq).trans hqrZ
+  have hZqs : Z < q*s := hZps.trans_le (Nat.mul_le_mul_right s hpq)
+  have hZrs : Z < r*s := hZqs.trans_le (Nat.mul_le_mul_right s hqr)
+  have hs0 : 0 < s := Nat.pos_of_ne_zero (by intro h; simp [h] at hZps)
+  have hdr : ((r*s)*m)/r = s*m := by
+    rw [Nat.mul_assoc, Nat.mul_div_cancel_left _ hr.pos]
+  have hds : ((r*s)*m)/s = r*m := by
+    rw [show (r*s)*m = s*(r*m) by ring, Nat.mul_div_cancel_left _ hs0]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [profile, not_lt.mpr (show 1 ≤ Z by nlinarith [hp.two_le]),
+      not_lt.mpr hpZ, not_lt.mpr hqZ, not_lt.mpr hpqZ]
+  · simp [profile, not_lt.mpr hrZ, not_lt.mpr hprZ, not_lt.mpr hqrZ, hZpqr, hdr]
+  · simp only [profile, ite_eq_right (not_lt.mpr hsZ), ite_eq_left hZps, hds]
+    simp only [Nat.mul_assoc]
+  · simp [profile, hZrs]
+
+/-- The complementary logarithmic scale cancels in a four-prime crossing block. -/
+theorem partialBlock_four_prime_unit (Z p q r s m : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree ((p*q)*(r*s))) (hm : 0 < m)
+    (hc : ((p*q)*(r*s)).Coprime m)
+    (hqrZ : q*r ≤ Z) (hsZ : s ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    partialBlock Z ((p*q)*(r*s)) m 1 =
+      Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ) := by
+  have hparts := Nat.squarefree_mul_iff.mp hsf
+  have hpqc := (Nat.squarefree_mul_iff.mp hparts.2.1).1
+  have hrsc := (Nat.squarefree_mul_iff.mp hparts.2.2).1
+  have hpqm := hc.coprime_dvd_left (dvd_mul_right (p*q) (r*s))
+  have hcop : (p*q).Coprime ((r*s)*m) := hparts.1.mul_right hpqm
+  have hrsm : 0 < (r*s)*m := Nat.mul_pos (Nat.mul_pos hr.pos hs.pos) hm
+  obtain ⟨h1, hrp, hsp, hrsp⟩ :=
+    lifted_crossing_profiles Z p q r s m hp hq hr hpq hqr hqrZ hsZ hZpqr hZps
+  calc
+    _ = ∑ c ∈ (r*s).divisors, (ArithmeticFunction.moebius c : ℝ) *
+        profile Z p q ((r*s)*m) c := by
+      rw [partialBlock_mul_core Z (p*q) (r*s) m 1 hparts.1]
+      apply sum_congr rfl
+      intro c hcd
+      rw [mul_one]
+      exact partialBlock_eq_profile Z p q ((r*s)*m) c hp hq hpqc hpq hrsm hcop
+        (Nat.mem_divisors.mpr ⟨dvd_mul_of_dvd_left (Nat.dvd_of_mem_divisors hcd) m, hrsm.ne'⟩)
+    _ = Real.log ((s*m : ℕ) : ℝ) - Real.log ((((p*q)*r)*m : ℕ) : ℝ) := by
+      rw [DivisorFilterReindexKit.sum_divisors_mul_of_coprime hrsc, hr.divisors, hs.divisors]
+      simp only [sum_insert, mem_singleton, hr.ne_one.symm, hs.ne_one.symm,
+        not_false_eq_true, sum_singleton, one_mul, mul_one, h1, hrp, hsp, hrsp,
+        ArithmeticFunction.moebius_apply_prime hr, ArithmeticFunction.moebius_apply_prime hs,
+        Int.cast_neg, Int.cast_one, mul_zero]
+      ring
+    _ = _ := by
+      have hA : (0 : ℝ) < ((p*q)*r : ℕ) := by
+        exact_mod_cast Nat.mul_pos (Nat.mul_pos hp.pos hq.pos) hr.pos
+      rw [Nat.cast_mul, Real.log_mul (by exact_mod_cast hs.ne_zero) (by exact_mod_cast hm.ne'),
+        Nat.cast_mul, Real.log_mul hA.ne' (by exact_mod_cast hm.ne')]
+      ring
+
+/-- A scaled crossing block is independent of the remaining cofactor quotient. -/
+theorem partialBlock_four_primes_crossing (Z p q r s t b : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree (((p*q)*(r*s))*t)) (hb : b ∈ t.divisors)
+    (hqrZ : q*r ≤ Z/b) (hsZ : s ≤ Z/b)
+    (hZpqr : Z/b < (p*q)*r) (hZps : Z/b < p*s) :
+    partialBlock Z ((p*q)*(r*s)) t b = (ArithmeticFunction.moebius b : ℝ) *
+      (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hbt := Nat.dvd_of_mem_divisors hb
+  rw [partialBlock_scale Z ((p*q)*(r*s)) t b hf.1 hb]
+  rw [partialBlock_four_prime_unit (Z/b) p q r s (t/b) hp hq hr hs hpq hqr hf.2.1
+    (Nat.div_pos (Nat.le_of_dvd hf.2.2.ne_zero.bot_lt hbt) (Nat.pos_of_mem_divisors hb))
+    (hf.1.coprime_dvd_right (Nat.div_dvd_of_dvd hbt)) hqrZ hsZ hZpqr hZps]
+
+/-- All cofactor divisors lie in a common constant-profile band. Their full
+Möbius sum cancels when the additional cofactor is greater than one. -/
+theorem truncatedLog_lifted_crossing_zero (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree (((p*q)*(r*s))*t)) (ht : 1 < t)
+    (hqrZ : (q*r)*t ≤ Z) (hsZ : s*t ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    truncatedLog Z (((p*q)*(r*s))*t) = 0 := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hblock (b : ℕ) (hb : b ∈ t.divisors) :
+      partialBlock Z ((p*q)*(r*s)) t b = (ArithmeticFunction.moebius b : ℝ) *
+        (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := by
+    have hbp := Nat.pos_of_mem_divisors hb
+    have hbt := Nat.le_of_dvd hf.2.2.ne_zero.bot_lt (Nat.dvd_of_mem_divisors hb)
+    exact partialBlock_four_primes_crossing Z p q r s t b
+      hp hq hr hs hpq hqr hsf hb
+      ((Nat.le_div_iff_mul_le hbp).mpr ((Nat.mul_le_mul_left (q*r) hbt).trans hqrZ))
+      ((Nat.le_div_iff_mul_le hbp).mpr ((Nat.mul_le_mul_left s hbt).trans hsZ))
+      ((Nat.div_le_self Z b).trans_lt hZpqr) ((Nat.div_le_self Z b).trans_lt hZps)
+  calc
+    _ = ∑ b ∈ t.divisors, partialBlock Z ((p*q)*(r*s)) t b := by
+      unfold truncatedLog partialBlock
+      rw [sum_filter, DivisorFilterReindexKit.sum_divisors_mul_of_coprime hf.1, sum_comm]
+    _ = ∑ b ∈ t.divisors, (ArithmeticFunction.moebius b : ℝ) *
+        (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := sum_congr rfl hblock
+    _ = 0 := by
+      rw [←sum_mul, sum_moebius_divisors, ite_eq_right (by omega : t ≠ 1), zero_mul]
+
+theorem logTail_lifted_crossing_zero (Z p q r s t : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree (((p*q)*(r*s))*t)) (ht : 1 < t)
+    (hqrZ : (q*r)*t ≤ Z) (hsZ : s*t ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    logTail Z (((p*q)*(r*s))*t) = 0 := by
+  have hPQ : 1 < p*q := by nlinarith [hp.two_le, hq.two_le]
+  have hRS : 0 < r*s := Nat.mul_pos hr.pos hs.pos
+  have hS : 1 < (p*q)*(r*s) := hPQ.trans_le
+    (by nlinarith [Nat.mul_le_mul_left (p*q) (show 1 ≤ r*s by omega)])
+  have hh := truncatedLog_add_logTail Z (((p*q)*(r*s))*t)
+  rw [truncatedLog_lifted_crossing_zero Z p q r s t
+      hp hq hr hs hpq hqr hsf ht hqrZ hsZ hZpqr hZps,
+    vonMangoldt_zero_of_squarefree_nonprime _ hsf
+      (Nat.not_prime_mul (by omega : (p*q)*(r*s) ≠ 1) (by omega : t ≠ 1)), zero_add] at hh
+  exact hh
+
+/-- A full cofactor divisor family lies inside one constant crossing band. -/
+def liftedCrossingRegion (Z n : ℕ) : Prop :=
+  ∃ p q r s t : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ s.Prime ∧
+    p ≤ q ∧ q ≤ r ∧ n = ((p*q)*(r*s))*t ∧ 1 < t ∧
+      (q*r)*t ≤ Z ∧ s*t ≤ Z ∧ Z < (p*q)*r ∧ Z < p*s
+
+theorem logTail_zero_on_lifted_crossing_region (Z n : ℕ)
+    (hsf : Squarefree n) (hc : liftedCrossingRegion Z n) : logTail Z n = 0 := by
+  obtain ⟨p, q, r, s, t, hp, hq, hr, hs, hpq, hqr, rfl, ht, hqrZ, hsZ, hZpqr, hZps⟩ := hc
+  exact logTail_lifted_crossing_zero Z p q r s t
+    hp hq hr hs hpq hqr hsf ht hqrZ hsZ hZpqr hZps
+
 private theorem four_prime_crossing_profiles (Z p q r s : ℕ)
     (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     (hpq : p ≤ q) (hqr : q ≤ r)
@@ -295,21 +463,8 @@ private theorem four_prime_crossing_profiles (Z p q r s : ℕ)
       profile Z p q (r*s) r = -Real.log (s : ℝ) ∧
       profile Z p q (r*s) s = Real.log (((p*q)*r : ℕ) : ℝ) ∧
       profile Z p q (r*s) (r*s) = 0 := by
-  have hpqZ : p*q ≤ Z := by nlinarith [Nat.mul_le_mul_left q (hpq.trans hqr)]
-  have hpZ : p ≤ Z := (by nlinarith [hq.two_le] : p ≤ p*q).trans hpqZ
-  have hqZ : q ≤ Z := (by nlinarith [hp.two_le] : q ≤ p*q).trans hpqZ
-  have hrZ : r ≤ Z := (by nlinarith [hq.two_le] : r ≤ q*r).trans hqrZ
-  have hprZ : p*r ≤ Z := (Nat.mul_le_mul_right r hpq).trans hqrZ
-  have hZqs : Z < q*s := hZps.trans_le (Nat.mul_le_mul_right s hpq)
-  have hZrs : Z < r*s := hZqs.trans_le (Nat.mul_le_mul_right s hqr)
-  have hs0 : 0 < s := Nat.pos_of_ne_zero (by intro h; simp [h] at hZps)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · simp [profile, not_lt.mpr (show 1 ≤ Z by nlinarith [hp.two_le]),
-      not_lt.mpr hpZ, not_lt.mpr hqZ, not_lt.mpr hpqZ]
-  · simp [profile, not_lt.mpr hrZ, not_lt.mpr hprZ, not_lt.mpr hqrZ,
-      hZpqr, Nat.mul_div_cancel_left s hr.pos]
-  · simp [profile, not_lt.mpr hsZ, hZps, Nat.mul_div_cancel r hs0]
-  · simp [profile, hZrs]
+  simpa only [mul_one] using
+    lifted_crossing_profiles Z p q r s 1 hp hq hr hpq hqr hqrZ hsZ hZpqr hZps
 
 /-- Two surviving blocks have opposite signs; this keeps their cancellation. -/
 theorem logTail_four_primes_crossing (Z p q r s : ℕ)

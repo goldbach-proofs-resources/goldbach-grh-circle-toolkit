@@ -101,4 +101,76 @@ theorem crossing_squared_deficit_example :
     (by norm_num) (by norm_num) crossing_squarefree
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
+private theorem lifted_squarefree : Squarefree (((23*29)*(31*887))*3 : ℕ) := by
+  rw [Nat.squarefree_mul_iff, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff,
+    Nat.squarefree_mul_iff]
+  exact ⟨by decide,
+    ⟨by decide,
+      ⟨by decide, (by norm_num : Nat.Prime 23).squarefree,
+        (by norm_num : Nat.Prime 29).squarefree⟩,
+      ⟨by decide, (by norm_num : Nat.Prime 31).squarefree,
+        (by norm_num : Nat.Prime 887).squarefree⟩⟩,
+    (by norm_num : Nat.Prime 3).squarefree⟩
+
+theorem lifted_tail_example : logTail 2697 55021497 = 0 := by
+  exact logTail_lifted_crossing_zero 2697 23 29 31 887 3
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) lifted_squarefree
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem lifted_region_example : liftedCrossingRegion 2697 55021497 := by
+  refine ⟨23, 29, 31, 887, 3, ?_⟩
+  norm_num
+
+theorem lifted_example_below_power : (2697 : ℕ)^9 < 55021497^4 := by norm_num
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
+/-- Every composite-factor decomposition still has an incomplete divisor block. -/
+theorem lifted_example_has_boundary (c : ℕ)
+    (hc : c ∈ (55021497 : ℕ).divisors) (hc1 : 1 < c) (hcnp : ¬c.Prime) :
+    ∃ b ∈ (55021497/c).divisors, b ≤ 2697 ∧ 2697 < c*b := by
+  have hd : (55021497 : ℕ).divisors = {1, 3, 23, 29, 31, 69, 87, 93, 667, 713, 887, 899, 2001, 2139, 2661, 2697, 20401, 20677, 25723, 27497, 61203, 62031, 77169, 82491, 591629, 632431, 797413, 1774887, 1897293, 2392239, 18340499, 55021497} := by
+    change ((((23*29)*(31*887))*3 : ℕ).divisors) = _
+    rw [Nat.divisors_mul, Nat.divisors_mul, Nat.divisors_mul, Nat.divisors_mul,
+      (by norm_num : Nat.Prime 23).divisors, (by norm_num : Nat.Prime 29).divisors,
+      (by norm_num : Nat.Prime 31).divisors, (by norm_num : Nat.Prime 887).divisors,
+      (by norm_num : Nat.Prime 3).divisors]
+    decide
+  rw [hd] at hc
+  simp only [mem_insert, mem_singleton] at hc
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · norm_num at hc1
+  · exact (hcnp (by norm_num)).elim
+  · exact (hcnp (by norm_num)).elim
+  · exact (hcnp (by norm_num)).elim
+  · exact (hcnp (by norm_num)).elim
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact (hcnp (by norm_num)).elim
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨23, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨887, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+  · exact ⟨1, by norm_num [Nat.mem_divisors], by norm_num, by norm_num⟩
+
 end GoldbachCircleToolkit.MobiusPrimePairBlockDemo

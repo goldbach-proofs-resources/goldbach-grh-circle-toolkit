@@ -2,7 +2,7 @@
   "id": "MobiusPrimePairBlockKit",
   "kind": "lean",
   "stage": "sieve-linnik",
-  "summary": "Exact prime-pair divisor profiles, signed crossing cancellation, block scaling and coarsening, and complete cofactor cancellation in a lifted crossing region.",
+  "summary": "Exact prime-pair profiles, lifted crossing cancellation, local zero-block removal with arbitrary coprime complements, and a smaller surviving-boundary majorant.",
   "path": "lean/GoldbachCircleToolkit/MobiusPrimePairBlockKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.MobiusPrimePairBlock.prime_pair_four_terms",
@@ -30,7 +30,16 @@
     "GoldbachCircleToolkit.MobiusPrimePairBlock.truncatedLog_lifted_crossing_zero",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_lifted_crossing_zero",
     "GoldbachCircleToolkit.MobiusPrimePairBlock.liftedCrossingRegion",
-    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_zero_on_lifted_crossing_region"
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_zero_on_lifted_crossing_region",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_lifted_crossing_unit",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.partialBlock_zero_on_lifted_crossing_region",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBoundary",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingBoundary_subset",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_eq_neg_crossingBoundary",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass_nonneg",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.crossingMass_le_boundaryMass",
+    "GoldbachCircleToolkit.MobiusPrimePairBlock.logTail_abs_le_crossingMass"
   ],
   "references": [
     "docs/attribution.d/MobiusPrimePairBlockKit.md",

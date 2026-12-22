@@ -454,6 +454,107 @@ theorem logTail_zero_on_lifted_crossing_region (Z n : ℕ)
   exact logTail_lifted_crossing_zero Z p q r s t
     hp hq hr hs hpq hqr hsf ht hqrZ hsZ hZpqr hZps
 
+/-- A lifted crossing core cancels inside an arbitrary coprime complementary
+factor; the complementary logarithm is retained until the block cancels. -/
+theorem partialBlock_lifted_crossing_unit (Z p q r s t m : ℕ)
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p ≤ q) (hqr : q ≤ r)
+    (hsf : Squarefree (((p*q)*(r*s))*t)) (ht : 1 < t)
+    (hm : 0 < m) (hc : (((p*q)*(r*s))*t).Coprime m)
+    (hqrZ : (q*r)*t ≤ Z) (hsZ : s*t ≤ Z)
+    (hZpqr : Z < (p*q)*r) (hZps : Z < p*s) :
+    partialBlock Z (((p*q)*(r*s))*t) m 1 = 0 := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  have hcorem := hc.coprime_dvd_left (dvd_mul_right ((p*q)*(r*s)) t)
+  have hcop := hf.1.mul_right hcorem
+  have htm : 0 < t*m := Nat.mul_pos (by omega) hm
+  have hblock (b : ℕ) (hb : b ∈ t.divisors) :
+      partialBlock Z ((p*q)*(r*s)) (t*m) b =
+        (ArithmeticFunction.moebius b : ℝ) *
+          (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := by
+    have hbp := Nat.pos_of_mem_divisors hb
+    have hbt := Nat.dvd_of_mem_divisors hb
+    have hble := Nat.le_of_dvd (by omega : 0 < t) hbt
+    have hbmem : b ∈ (t*m).divisors :=
+      Nat.mem_divisors.mpr ⟨dvd_mul_of_dvd_left hbt m, htm.ne'⟩
+    rw [partialBlock_scale Z ((p*q)*(r*s)) (t*m) b hcop hbmem]
+    rw [partialBlock_four_prime_unit (Z/b) p q r s ((t*m)/b)
+      hp hq hr hs hpq hqr hf.2.1
+      (Nat.div_pos (Nat.le_of_dvd htm (Nat.dvd_of_mem_divisors hbmem)) hbp)
+      (hcop.coprime_dvd_right (Nat.div_dvd_of_dvd (Nat.dvd_of_mem_divisors hbmem)))
+      ((Nat.le_div_iff_mul_le hbp).mpr ((Nat.mul_le_mul_left (q*r) hble).trans hqrZ))
+      ((Nat.le_div_iff_mul_le hbp).mpr ((Nat.mul_le_mul_left s hble).trans hsZ))
+      ((Nat.div_le_self Z b).trans_lt hZpqr) ((Nat.div_le_self Z b).trans_lt hZps)]
+  rw [partialBlock_mul_core Z ((p*q)*(r*s)) t m 1 hf.1]
+  simp only [mul_one]
+  calc
+    _ = ∑ b ∈ t.divisors, (ArithmeticFunction.moebius b : ℝ) *
+        (Real.log (s : ℝ) - Real.log (((p*q)*r : ℕ) : ℝ)) := sum_congr rfl hblock
+    _ = 0 := by
+      rw [←sum_mul, sum_moebius_divisors, ite_eq_right (by omega : t ≠ 1), zero_mul]
+
+/-- The zero criterion applies to a local block at its exact quotient cutoff,
+without imposing the crossing inequalities on the complete ambient integer. -/
+theorem partialBlock_zero_on_lifted_crossing_region (Z k m b : ℕ)
+    (hsf : Squarefree k) (hm : 0 < m) (hc : k.Coprime m)
+    (hb : b ∈ m.divisors) (hcross : liftedCrossingRegion (Z/b) k) :
+    partialBlock Z k m b = 0 := by
+  rw [partialBlock_scale Z k m b hc hb]
+  obtain ⟨p, q, r, s, t, hp, hq, hr, hs, hpq, hqr, rfl, ht,
+    hqrZ, hsZ, hZpqr, hZps⟩ := hcross
+  rw [partialBlock_lifted_crossing_unit (Z/b) p q r s t (m/b)
+    hp hq hr hs hpq hqr hsf ht
+    (Nat.div_pos (Nat.le_of_dvd hm (Nat.dvd_of_mem_divisors hb)) (Nat.pos_of_mem_divisors hb))
+    (hc.coprime_dvd_right (Nat.div_dvd_of_dvd (Nat.dvd_of_mem_divisors hb)))
+    hqrZ hsZ hZpqr hZps, mul_zero]
+
+/-- Boundary blocks after removing every locally proved crossing zero. -/
+noncomputable def crossingBoundary (Z k m : ℕ) : Finset ℕ :=
+  (boundary Z k m).filter (fun b => ¬liftedCrossingRegion (Z/b) k)
+
+theorem crossingBoundary_subset (Z k m : ℕ) :
+    crossingBoundary Z k m ⊆ boundary Z k m := filter_subset _ _
+
+/-- Exact localization for the complete signed tail, including all surviving
+blocks. In particular the ambient tail need not vanish. -/
+theorem logTail_eq_neg_crossingBoundary (Z k m : ℕ)
+    (hsf : Squarefree (k*m)) (hnp : ¬(k*m).Prime) (hk : 1 < k) (hknp : ¬k.Prime) :
+    logTail Z (k*m) = -∑ b ∈ crossingBoundary Z k m, partialBlock Z k m b := by
+  rw [logTail_eq_neg_boundary Z k m hsf hnp hk hknp]
+  congr 1
+  symm
+  apply sum_subset (crossingBoundary_subset Z k m)
+  intro b hb hnot
+  have hcross : liftedCrossingRegion (Z/b) k := by
+    by_contra hh
+    exact hnot (mem_filter.mpr ⟨hb, hh⟩)
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  exact partialBlock_zero_on_lifted_crossing_region Z k m b hf.2.1
+    hf.2.2.ne_zero.bot_lt hf.1 (mem_filter.mp hb).1 hcross
+
+noncomputable def crossingMass (Z k m : ℕ) : ℝ :=
+  ∑ b ∈ crossingBoundary Z k m, (smallerSide Z k b : ℝ)
+
+theorem crossingMass_nonneg (Z k m : ℕ) : 0 ≤ crossingMass Z k m :=
+  sum_nonneg (fun _ _ => Nat.cast_nonneg _)
+
+theorem crossingMass_le_boundaryMass (Z k m : ℕ) :
+    crossingMass Z k m ≤ ∑ b ∈ boundary Z k m, (smallerSide Z k b : ℝ) := by
+  apply sum_le_sum_of_subset_of_nonneg (crossingBoundary_subset Z k m)
+  intro b _hb _hnot
+  exact Nat.cast_nonneg _
+
+theorem logTail_abs_le_crossingMass (Z k m : ℕ)
+    (hsf : Squarefree (k*m)) (hnp : ¬(k*m).Prime) (hk : 1 < k) (hknp : ¬k.Prime) :
+    |logTail Z (k*m)| ≤ crossingMass Z k m * Real.log ((k*m : ℕ) : ℝ) := by
+  have hf := Nat.squarefree_mul_iff.mp hsf
+  rw [logTail_eq_neg_crossingBoundary Z k m hsf hnp hk hknp, abs_neg, crossingMass, sum_mul]
+  apply (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro b hb
+  exact partialBlock_abs_le_smallerSide Z k m b hk hf.2.2.ne_zero.bot_lt hf.1
+    (mem_filter.mp (crossingBoundary_subset Z k m hb)).1
+    (vonMangoldt_zero_of_squarefree_nonprime k hf.2.1 hknp)
+
 private theorem four_prime_crossing_profiles (Z p q r s : ℕ)
     (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     (hpq : p ≤ q) (hqr : q ≤ r)

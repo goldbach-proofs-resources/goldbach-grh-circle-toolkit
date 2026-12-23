@@ -78,6 +78,27 @@ class ReviewStages(unittest.TestCase):
         self.assertEqual(gh.call_args.args[0][:3], ["gh", "pr", "list"])
         self.assertEqual(json.loads(out.getvalue())["counts"], {"REVIEW_NOW": 1})
 
+    def test_queue_retries_truncated_responses_without_returning_partial_data(self):
+        from subprocess import CompletedProcess
+        truncated = CompletedProcess([], 1, "", "unexpected end of JSON input")
+        partial = CompletedProcess([], 0, '[{"number": 1},', "")
+        valid = CompletedProcess([], 0, '[{"number": 2}]', "")
+        with patch.object(gate.time, "sleep") as sleep, patch.object(
+            gate.subprocess, "run", side_effect=[truncated, partial, valid]
+        ):
+            self.assertEqual(gate._list_queue_prs(None, 50), [{"number": 2}])
+            self.assertEqual(sleep.call_count, 2)
+        with patch.object(gate.time, "sleep"), patch.object(
+            gate.subprocess, "run", return_value=truncated
+        ) as run:
+            with self.assertRaisesRegex(RuntimeError, "unexpected end of JSON"):
+                gate._list_queue_prs(None, 50)
+            self.assertEqual(run.call_count, 3)
+        with patch.object(gate.subprocess, "run", return_value=CompletedProcess([], 1, "", "HTTP 403")) as run:
+            with self.assertRaisesRegex(RuntimeError, "403"):
+                gate._list_queue_prs(None, 50)
+            run.assert_called_once()
+
     def test_full_queue_rejects_head_drift_and_keeps_fetch_errors(self):
         from subprocess import CompletedProcess
         with tempfile.TemporaryDirectory() as td, \

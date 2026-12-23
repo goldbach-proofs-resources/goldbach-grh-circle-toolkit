@@ -2099,12 +2099,17 @@ def _gh_json_with_retry(cmd: list[str], retries: int = 3) -> Any:
     for attempt in range(retries):
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode == 0:
-            return json.loads(res.stdout)
-        last_err = (res.stderr or res.stdout).strip()
-        if any(code in last_err for code in ("502", "503", "504")) and attempt + 1 < retries:
+            try:
+                return json.loads(res.stdout)
+            except json.JSONDecodeError as exc:
+                last_err = f"invalid JSON from gh: {exc}"
+        else:
+            last_err = (res.stderr or res.stdout).strip()
+            # gh can itself fail to decode a truncated GraphQL response.
+            if not any(msg in last_err for msg in ("502", "503", "504", "unexpected end of JSON input")):
+                break
+        if attempt + 1 < retries:
             time.sleep(1.5 * (attempt + 1))
-            continue
-        break
     raise RuntimeError(f"gh command failed: {last_err}")
 
 

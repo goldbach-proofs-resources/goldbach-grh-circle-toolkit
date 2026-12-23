@@ -1,0 +1,28 @@
+{
+  "id": "MobiusDivisorBlockKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Coprime Möbius logarithmic divisor blocks, exact cutoff-boundary localization, gap cancellation, and bounds using the smaller complementary divisor population.",
+  "path": "lean/GoldbachCircleToolkit/MobiusDivisorBlockKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MobiusDivisorBlock.complete_block",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.complete_partialBlock",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.truncatedLog_eq_boundary",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.logTail_eq_neg_boundary",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.partialBlock_complement",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.partialBlock_abs_le_smallerSide",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.two_mul_smallerSide_le",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.truncatedLog_abs_le_boundary_mass",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.logTail_abs_le_boundary_mass",
+    "GoldbachCircleToolkit.MobiusDivisorBlock.truncatedLog_zero_of_block_gap"
+  ],
+  "references": [
+    "docs/attribution.d/MobiusDivisorBlockKit.md",
+    "lean/Examples/MobiusDivisorBlockKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.MobiusDivisorBlockKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.DivisorFilterReindexKit"
+  ]
+}

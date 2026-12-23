@@ -1,0 +1,30 @@
+{
+  "id": "QuadraticSignSumKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Autocorrelation, exact squared sign sum and vanishing criterion for binary affine quadratic phases on finite abelian groups, including even order.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticSignSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticSignSum.bitSign",
+    "GoldbachCircleToolkit.QuadraticSignSum.bitSign_add",
+    "GoldbachCircleToolkit.QuadraticSignSum.polar",
+    "GoldbachCircleToolkit.QuadraticSignSum.radical",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias_eq_card_sub_card",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias_eq_zero_of_shift",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias_additive",
+    "GoldbachCircleToolkit.QuadraticSignSum.correlation",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias_sq",
+    "GoldbachCircleToolkit.QuadraticSignSum.bias_eq_zero_iff"
+  ],
+  "references": [
+    "docs/attribution.d/QuadraticSignSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.QuadraticSignSumKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Positivity"
+  ]
+}

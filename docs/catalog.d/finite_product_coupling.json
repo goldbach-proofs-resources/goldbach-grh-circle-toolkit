@@ -1,0 +1,17 @@
+{
+  "id": "finite_product_coupling",
+  "kind": "cli",
+  "stage": "combinatorics",
+  "summary": "Construct and check positive rational weights on triples with a prescribed group sum or Latin square and uniform marginals. Deleting at most one seventh of each label set guarantees success.",
+  "path": "scripts/finite_product_coupling.py",
+  "argv": [
+    "python",
+    "scripts/finite_product_coupling.py",
+    "--help"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON with total weight and weighted triples, or a check result. Exit 1 for an inconclusive solve and 2 for invalid input or certificate.",
+  "references": [
+    "docs/attribution.d/FiniteProductCoupling.md"
+  ]
+}

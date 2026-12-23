@@ -1,0 +1,21 @@
+{
+  "id": "WholeBlockRetentionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Round a fractional dimension budget to whole blocks with a sharp loss factor for any integer number of spare dimensions.",
+  "path": "lean/GoldbachCircleToolkit/WholeBlockRetentionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WholeBlockRetention.threshold",
+    "GoldbachCircleToolkit.WholeBlockRetention.relative_budget",
+    "GoldbachCircleToolkit.WholeBlockRetention.integer_budget",
+    "GoldbachCircleToolkit.WholeBlockRetention.single_block_sharp"
+  ],
+  "import": "GoldbachCircleToolkit.WholeBlockRetentionKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

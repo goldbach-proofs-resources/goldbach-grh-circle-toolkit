@@ -1,0 +1,21 @@
+{
+  "id": "CollatzAffineDescentKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "压缩 Collatz 映射在模 2^k 的等差数列上的仿射迭代公式。通过代表元和斜率的有限比较，判定整个数列是否在第 k 步首次严格下降。",
+  "path": "lean/GoldbachCircleToolkit/CollatzAffineDescentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CollatzAffine.step",
+    "GoldbachCircleToolkit.CollatzAffine.oddCount",
+    "GoldbachCircleToolkit.CollatzAffine.FirstDescent",
+    "GoldbachCircleToolkit.CollatzAffine.step_add_two_mul",
+    "GoldbachCircleToolkit.CollatzAffine.iterate_dyadic",
+    "GoldbachCircleToolkit.CollatzAffine.iterate_dyadic_of_le",
+    "GoldbachCircleToolkit.CollatzAffine.affine_le_iff",
+    "GoldbachCircleToolkit.CollatzAffine.affine_lt_iff",
+    "GoldbachCircleToolkit.CollatzAffine.no_drop_iff",
+    "GoldbachCircleToolkit.CollatzAffine.first_descent_iff"
+  ],
+  "import": "GoldbachCircleToolkit.CollatzAffineDescentKit",
+  "imports": ["Mathlib.Logic.Function.Iterate"]
+}

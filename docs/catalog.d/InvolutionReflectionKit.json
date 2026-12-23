@@ -1,0 +1,20 @@
+{
+  "id": "InvolutionReflectionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "An involution exchanging two generators of a connected action fixes at most two points. The proof works on arbitrary types using first visits in a reversible orbit.",
+  "path": "lean/GoldbachCircleToolkit/InvolutionReflectionKit.lean",
+  "import": "GoldbachCircleToolkit.InvolutionReflectionKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.InvolutionReflection.Connected",
+    "GoldbachCircleToolkit.InvolutionReflection.iterate_reflection",
+    "GoldbachCircleToolkit.InvolutionReflection.first_visit_le",
+    "GoldbachCircleToolkit.InvolutionReflection.not_connected_of_three_fixed",
+    "GoldbachCircleToolkit.InvolutionReflection.fixed_points_eq_pair"
+  ],
+  "references": [
+    "lean/Examples/InvolutionReflectionKitDemo.lean",
+    "docs/attribution.d/InvolutionReflectionKit.md"
+  ]
+}

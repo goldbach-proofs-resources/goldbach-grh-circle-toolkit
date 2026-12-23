@@ -1,0 +1,32 @@
+{
+  "id": "ReflectedDivisorMomentKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Ordered factor-count square moments, correlations along injections between independent prefixes, affine reflections, and complete triple-source divisor averages with explicit harmonic powers",
+  "path": "lean/GoldbachCircleToolkit/ReflectedDivisorMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.reciprocalSum_le_log",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_factorization",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_prime_pow",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_sq_le",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_harmonic_le",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_sum_le",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_sq_sum_le",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.injection_correlation_sq_le",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.reflected_prefix_average",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.triple_fiber_card",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_triple_sum",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_outer_average",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_outer_average_le_correlation",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.reflected_tuple_average_le_quotient",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_outer_average_le_quotient"
+  ],
+  "references": [
+    "lean/Examples/ReflectedDivisorMomentKitDemo.lean",
+    "docs/attribution.d/ReflectedDivisorMomentKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ReflectedDivisorMomentKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "PacketBottleneckKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Certify a max-min allocation with disjunctive rows by a complete price tree, or detect a column violating the proposed prices.",
+  "path": "lean/GoldbachCircleToolkit/PacketBottleneckKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PacketBottleneck.achievable",
+    "GoldbachCircleToolkit.PacketBottleneck.Certified",
+    "GoldbachCircleToolkit.PacketBottleneck.supported_bound",
+    "GoldbachCircleToolkit.PacketBottleneck.violation",
+    "GoldbachCircleToolkit.PacketBottleneck.branch_bound",
+    "GoldbachCircleToolkit.PacketBottleneck.branch_optimal",
+    "GoldbachCircleToolkit.PacketBottleneck.first_crossing",
+    "GoldbachCircleToolkit.PacketBottleneck.crossing_lower",
+    "GoldbachCircleToolkit.PacketBottleneck.crossing_minimax"
+  ],
+  "import": "GoldbachCircleToolkit.PacketBottleneckKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.Order.Bounds.Defs"
+  ]
+}

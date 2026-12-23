@@ -2258,7 +2258,8 @@ def _matches_group(base: Path, candidate: Path, base_sha: str, head_sha: str) ->
         if not (path / ".git").exists():
             return False
         git = ["git", "-C", str(path)]
-        head = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True)
+        head = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
         if head.returncode or head.stdout.strip() != expected:
             return False
         status = subprocess.run(git + ["status", "--porcelain"], capture_output=True)

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [788]
+        sample: [784, 771, 788]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -39,10 +39,3 @@ jobs:
           lake env lean --version
           cd "$GITHUB_WORKSPACE"
           python3 -B -u .github/p1/measure.py ${{ matrix.sample }}
-      - name: Time local archive packing without saving a cache
-        if: always()
-        run: |
-          set -eo pipefail
-          cd "$RUNNER_TEMP/lean-mathlib-env"
-          du -sh "$HOME/.elan" .lake
-          /usr/bin/time -f 'Packing wall=%e cpu_user=%U cpu_sys=%S rss_kib=%M' bash -o pipefail -c 'tar --posix -cf - "$HOME/.elan" .lake | zstd -q -T0 -3 -c | wc -c'

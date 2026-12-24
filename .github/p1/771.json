@@ -1,0 +1,129 @@
+{
+  "pr": 771,
+  "squash_sha": "001998127405b4f32712e6ba59b2a1d2dc49377a",
+  "squash_tree_sha": "3cb7ba920774fffc553332546d0d6316f2f02a31",
+  "lean_files": [
+    "lean/Examples/RealProdSumBasicKitDemo.lean",
+    "lean/GoldbachCircleToolkit/RealProdSumBasicKit.lean"
+  ],
+  "compiled_modules": [
+    "GoldbachCircleToolkit.RealProdSumBasicKit",
+    "Examples.RealProdSumBasicKitDemo"
+  ],
+  "audited_modules": [
+    "Examples.RealProdSumBasicKitDemo",
+    "GoldbachCircleToolkit.RealProdSumBasicKit"
+  ],
+  "verified_constants": 16,
+  "related_pairs": [
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.prod_one_sub_ge_one_sub_sum",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.FiniteProductBounds.one_sub_sum_le_prod_one_sub",
+      "old_module": "GoldbachCircleToolkit.FiniteProductBoundsKit",
+      "score": 1.0,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.nat_log_two_le",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.ChebyshevKernelSieve.log_le_tangent",
+      "old_module": "GoldbachCircleToolkit.ChebyshevKernelSieveKit",
+      "score": 0.816,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.ev_rpow",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.EpsilonPowerBounds.eventually_mul_rpow_le",
+      "old_module": "GoldbachCircleToolkit.EpsilonPowerBoundsKit",
+      "score": 0.752,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.rpow_eq_sqrt_rpow_mul_two",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.mul_sqrt_eq_rpow",
+      "old_module": "GoldbachCircleToolkit.DimensionlessSupremumKit",
+      "score": 0.742,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.real_prod_le_one",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.DistinctRatioProduct.prod_div_sub_one_le",
+      "old_module": "GoldbachCircleToolkit.DistinctRatioProductKit",
+      "score": 0.688,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.RealProdSumBasic.finset_prod_rpow",
+      "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+      "old": "GoldbachCircleToolkit.SelbergSieve.totient_prod_pow",
+      "old_module": "GoldbachCircleToolkit.SelbergSieveKit",
+      "score": 0.638,
+      "unfold": []
+    }
+  ],
+  "related_confirmation": {
+    "status": "DONE",
+    "elapsed_seconds": 86.91,
+    "results": [
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.prod_one_sub_ge_one_sub_sum",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.FiniteProductBounds.one_sub_sum_le_prod_one_sub",
+        "old_module": "GoldbachCircleToolkit.FiniteProductBoundsKit",
+        "score": 1.0,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.nat_log_two_le",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.ChebyshevKernelSieve.log_le_tangent",
+        "old_module": "GoldbachCircleToolkit.ChebyshevKernelSieveKit",
+        "score": 0.816,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.ev_rpow",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.EpsilonPowerBounds.eventually_mul_rpow_le",
+        "old_module": "GoldbachCircleToolkit.EpsilonPowerBoundsKit",
+        "score": 0.752,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.rpow_eq_sqrt_rpow_mul_two",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.mul_sqrt_eq_rpow",
+        "old_module": "GoldbachCircleToolkit.DimensionlessSupremumKit",
+        "score": 0.742,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.real_prod_le_one",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.DistinctRatioProduct.prod_div_sub_one_le",
+        "old_module": "GoldbachCircleToolkit.DistinctRatioProductKit",
+        "score": 0.688,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.RealProdSumBasic.finset_prod_rpow",
+        "new_module": "GoldbachCircleToolkit.RealProdSumBasicKit",
+        "old": "GoldbachCircleToolkit.SelbergSieve.totient_prod_pow",
+        "old_module": "GoldbachCircleToolkit.SelbergSieveKit",
+        "score": 0.638,
+        "unfold": [],
+        "result": null
+      }
+    ],
+    "notes": []
+  }
+}

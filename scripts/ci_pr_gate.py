@@ -65,6 +65,7 @@ import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any
 
@@ -1353,6 +1354,83 @@ RELATED_GATE5_DEADLINE_S = 900
 RELATED_MIN_CONFIRM_S = 60
 
 
+def _prepare_related_modules(
+    pairs: list[dict[str, Any]], ordered: list[tuple[str, Path]], compiled: list[str],
+    lean_root: Path, build_dir: Path, lean_exe: str, lean_project: Path,
+    run_env: dict[str, str], compile_end: float,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Build only missing neighbours, after the kernel checks have finished.
+
+    The coordinator owns the dependency state. Workers write distinct outputs
+    and never wait on each other. Preserve pair priority, including in reports.
+    """
+    paths = dict(ordered)
+    have = set(compiled)
+    unreadable: set[str] = set()
+    ancestors = _compute_module_ancestors(ordered, unreadable=unreadable)
+    failed = {m: f"{m} did not compile" for m in unreadable - have}
+    needs: list[list[str] | None] = []
+    for pair in pairs:
+        old = pair["old_module"]
+        if old not in paths or pair["new_module"] not in have:
+            needs.append(None)
+            continue
+        extra = (ancestors[old] | {old}) - have
+        needs.append([m for m in paths if m in extra])
+
+    def compile_one(mod: str) -> str | None:
+        out = build_dir.joinpath(*mod.split(".")).with_suffix(".olean")
+        try:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            remaining = compile_end - time.perf_counter()
+            if remaining <= 5:
+                return "compile budget used up"
+            res = subprocess.run(
+                [lean_exe, "-R", str(lean_root), "-o", str(out), str(paths[mod])],
+                cwd=lean_project, env=run_env, capture_output=True, text=True,
+                encoding="utf-8", errors="replace", timeout=remaining,
+            )
+        except subprocess.TimeoutExpired:
+            return f"compiling {mod} exceeded the budget"
+        except OSError:
+            return f"{mod} did not compile"
+        return None if res.returncode == 0 else f"{mod} did not compile"
+
+    jobs = 1 if run_env.get("GOLDBACH_RELATED_JOBS") == "1" else 2
+    running = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while True:
+            for need in needs:
+                if not need or any(m in failed for m in need):
+                    continue
+                for mod in need:
+                    if len(running) == jobs:
+                        break
+                    if mod not in have and mod not in running.values() and ancestors[mod] <= have:
+                        running[pool.submit(compile_one, mod)] = mod
+            if not running:
+                break
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in done:
+                mod = running.pop(future)
+                error = future.result()
+                if error:
+                    failed[mod] = error
+                else:
+                    have.add(mod)
+
+    usable, notes = [], []
+    for pair, need in zip(pairs, needs):
+        if need is None:
+            notes.append(f"{pair['new']}: module not in the compile plan")
+        elif all(m in have for m in need):
+            usable.append(pair)
+        else:
+            reason = next((failed[m] for m in need if m in failed), "unresolved module dependencies")
+            notes.append(f"{pair['new']}: {reason}")
+    return usable, notes
+
+
 def _confirm_related_pairs(
     pairs: list[dict[str, Any]],
     ordered: list[tuple[str, Path]],
@@ -1376,57 +1454,9 @@ def _confirm_related_pairs(
                 "notes": [f"less than {RELATED_MIN_CONFIRM_S}s of the G5 time budget left"]}
     compile_end = min(t0 + RELATED_COMPILE_BUDGET_S, deadline - RELATED_MIN_CONFIRM_S)
     L = _load_module_from(SCRIPT_DIR / "lemma_index.py", "_gate5_lemma_index")
-    mod_to_path = dict(ordered)
-    import_re = re.compile(r"^\s*(?:public\s+|meta\s+)*import\s+(GoldbachCircleToolkit(?:\.[A-Za-z0-9_']+)?)\b")
-    deps: dict[str, set[str]] = {}
-    for mod_name, src in ordered:
-        deps[mod_name] = {
-            m.group(1)
-            for line in src.read_text(encoding="utf-8", errors="replace").splitlines()
-            if (m := import_re.match(line)) and m.group(1) in mod_to_path
-        }
-    have = set(compiled)
-    usable: list[dict[str, Any]] = []
-    notes: list[str] = []
-    for pair in pairs:
-        need: set[str] = set()
-        todo = [pair["new_module"], pair["old_module"]]
-        while todo:
-            cur = todo.pop()
-            if cur not in need:
-                need.add(cur)
-                todo.extend(deps.get(cur, ()))
-        if not need <= set(mod_to_path):
-            notes.append(f"{pair['new']}: module not in the compile plan")
-            continue
-        ok = True
-        for mod_name, src in ordered:
-            if mod_name not in need or mod_name in have:
-                continue
-            remaining = compile_end - time.perf_counter()
-            if remaining <= 5:
-                notes.append(f"{pair['new']}: compile budget used up")
-                ok = False
-                break
-            out_olean = build_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
-            out_olean.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                res = subprocess.run(
-                    [lean_exe, "-R", str(lean_root), "-o", str(out_olean), str(src)],
-                    cwd=lean_project, env=run_env, capture_output=True, text=True,
-                    encoding="utf-8", errors="replace", timeout=remaining,
-                )
-            except subprocess.TimeoutExpired:
-                notes.append(f"{pair['new']}: compiling {mod_name} exceeded the budget")
-                ok = False
-                break
-            if res.returncode != 0:
-                notes.append(f"{pair['new']}: {mod_name} did not compile")
-                ok = False
-                break
-            have.add(mod_name)
-        if ok:
-            usable.append(pair)
+    usable, notes = _prepare_related_modules(
+        pairs, ordered, compiled, lean_root, build_dir, lean_exe, lean_project, run_env, compile_end,
+    )
     results: list[Any] = []
     confirm_timeout = min(RELATED_CONFIRM_TIMEOUT_S, deadline - time.perf_counter())
     if usable and confirm_timeout < 10:
@@ -1465,7 +1495,9 @@ def _confirm_related_pairs(
     }
 
 
-def _compute_module_ancestors(plan: list[tuple[str, Path]]) -> dict[str, set[str]]:
+def _compute_module_ancestors(
+    plan: list[tuple[str, Path]], *, unreadable: set[str] | None = None,
+) -> dict[str, set[str]]:
     """Return `{mod_name: transitive_ancestor_modules_in_plan}` from `import` headers."""
     import_line_re = re.compile(r"^\s*(?:public\s+|meta\s+)*import\s+(.*)$")
     mod_tok_re = re.compile(r"\b((?:GoldbachCircleToolkit|Examples)(?:\.[A-Za-z0-9_']+)*)\b")
@@ -1473,7 +1505,14 @@ def _compute_module_ancestors(plan: list[tuple[str, Path]]) -> dict[str, set[str
     direct_deps: dict[str, set[str]] = {m: set() for m, _ in plan}
     for mod_name, src in plan:
         in_block = 0
-        for raw_line in src.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            lines = src.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            if unreadable is None:
+                raise  # Kernel replay must never ignore a missing input.
+            unreadable.add(mod_name)
+            continue
+        for raw_line in lines:
             if in_block > 0:
                 in_block += raw_line.count("/-") - raw_line.count("-/")
                 if in_block < 0:

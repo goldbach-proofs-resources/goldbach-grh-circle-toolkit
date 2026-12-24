@@ -1,4 +1,6 @@
 import Mathlib
+import GoldbachCircleToolkit.DivisorResidueBudgetKit
+import GoldbachCircleToolkit.DivisorHyperbolaKit
 
 /-!
 # Reflected divisor moments
@@ -12,24 +14,19 @@ The results are finite magnitude estimates and do not assert signed cancellation
 
 Author: hongwei-2026, with Warp assistance (OpenAI gpt-6.1-sol).
 Independently formalized from standard divisor convolution and Cauchy inequalities.
+Reuses the toolkit's harmonic cutoff and harmonic convolution bound.
 Released under Apache-2.0; see the attribution card for mathematical provenance.
 -/
 open Finset ArithmeticFunction
+open GoldbachCircleToolkit.DivisorResidueBudget (harmonicCutoff)
 open scoped Classical
 
 namespace GoldbachCircleToolkit.ReflectedDivisorMomentKit
 
-noncomputable def reciprocalSum (N : ℕ) : ℝ :=
-  ∑ d ∈ Icc 1 N, (1 : ℝ)/(d : ℝ)
-
-theorem reciprocalSum_nonneg (N : ℕ) : 0 ≤ reciprocalSum N :=
+theorem harmonicCutoff_nonneg (N : ℕ) : 0 ≤ harmonicCutoff N :=
   sum_nonneg (fun _ _ => by positivity)
 
-theorem reciprocalSum_le_log (N : ℕ) : reciprocalSum N ≤ 1+Real.log (N : ℝ) := by
-  have hh := harmonic_le_one_add_log N
-  simpa only [reciprocalSum,harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast,one_div] using hh
-
-theorem reciprocalSum_mono {M N : ℕ} (hMN : M ≤ N) : reciprocalSum M ≤ reciprocalSum N :=
+theorem harmonicCutoff_mono {M N : ℕ} (hMN : M ≤ N) : harmonicCutoff M ≤ harmonicCutoff N :=
   sum_le_sum_of_subset_of_nonneg (Icc_subset_Icc le_rfl hMN) (by intros; positivity)
 
 theorem factor_product (v q d : ℕ) (hvq : v ∣ q) (hd : d ∣ q/v) :
@@ -178,34 +175,8 @@ theorem sum_product_by_value (P : Finset ℕ) (F : ℕ × ℕ → ℝ) :
   intro x hxm hxn
   exact hmn ((Nat.mem_divisorsAntidiagonal.mp hxm).1.symm.trans (Nat.mem_divisorsAntidiagonal.mp hxn).1)
 
-private theorem harmonic_convolution_le (f g : ArithmeticFunction ℕ) (N : ℕ) :
-    (∑ n ∈ Icc 1 N, ((f*g) n : ℝ)/(n : ℝ)) ≤
-      (∑ a ∈ Icc 1 N, (f a : ℝ)/(a : ℝ))*(∑ b ∈ Icc 1 N, (g b : ℝ)/(b : ℝ)) := by
-  calc
-    _ = ∑ n ∈ Icc 1 N, ∑ z ∈ n.divisorsAntidiagonal,
-        ((f z.1 : ℝ)/(z.1 : ℝ))*((g z.2 : ℝ)/(z.2 : ℝ)) := by
-      apply sum_congr rfl
-      intro n _
-      rw [ArithmeticFunction.mul_apply,Nat.cast_sum,sum_div]
-      apply sum_congr rfl
-      intro z hz
-      rw [←(Nat.mem_divisorsAntidiagonal.mp hz).1,Nat.cast_mul,Nat.cast_mul,div_mul_div_comm]
-    _ ≤ ∑ z ∈ Icc 1 N ×ˢ Icc 1 N, ((f z.1 : ℝ)/(z.1 : ℝ))*((g z.2 : ℝ)/(z.2 : ℝ)) := by
-      rw [sum_product_by_value]
-      apply sum_le_sum_of_subset_of_nonneg _ (by intros; positivity)
-      intro z hz
-      obtain ⟨n,hn,hz⟩ := mem_biUnion.mp hz
-      obtain ⟨he,_⟩ := Nat.mem_divisorsAntidiagonal.mp hz
-      obtain ⟨hn1,hnN⟩ := mem_Icc.mp hn
-      have hn0 : n ≠ 0 := (show 0 < n from hn1).ne'
-      have ha : 0 < z.1 := Nat.pos_of_ne_zero (left_ne_zero_of_mul (he.trans_ne hn0))
-      have hb : 0 < z.2 := Nat.pos_of_ne_zero (right_ne_zero_of_mul (he.trans_ne hn0))
-      exact mem_product.mpr ⟨mem_Icc.mpr ⟨ha,(Nat.le_of_dvd hn1 ⟨z.2,he.symm⟩).trans hnN⟩,
-        mem_Icc.mpr ⟨hb,(Nat.le_of_dvd hn1 ⟨z.1,by rw [mul_comm,he]⟩).trans hnN⟩⟩
-    _ = _ := by rw [sum_product,sum_mul_sum]
-
 theorem tuples_harmonic_le (k N : ℕ) :
-    (∑ n ∈ Icc 1 N, (tuples k n : ℝ)/(n : ℝ)) ≤ (reciprocalSum N)^k := by
+    (∑ n ∈ Icc 1 N, (tuples k n : ℝ)/(n : ℝ)) ≤ (harmonicCutoff N)^k := by
   induction k with
   | zero =>
     simp only [tuples,pow_zero,ArithmeticFunction.one_apply,Nat.cast_ite,Nat.cast_one,Nat.cast_zero,
@@ -215,19 +186,20 @@ theorem tuples_harmonic_le (k N : ℕ) :
     · have h : N = 0 := by omega
       simp [h]
   | succ k ih =>
-    have hz : (∑ n ∈ Icc 1 N, (ArithmeticFunction.zeta n : ℝ)/(n : ℝ)) = reciprocalSum N := by
-      unfold reciprocalSum
+    have hz : (∑ n ∈ Icc 1 N, (ArithmeticFunction.zeta n : ℝ)/(n : ℝ)) = harmonicCutoff N := by
+      unfold harmonicCutoff
       exact sum_congr rfl fun n hn => by
         rw [zeta_apply_ne (show 0 < n from (mem_Icc.mp hn).1).ne',Nat.cast_one]
-    have hb := harmonic_convolution_le (ArithmeticFunction.zeta^k) ArithmeticFunction.zeta N
+    have hb := GoldbachCircleToolkit.DivisorHyperbola.harmonic_convolution_le
+      (ArithmeticFunction.zeta^k) ArithmeticFunction.zeta N
     rw [hz] at hb
     exact (by simpa only [tuples,pow_succ] using hb :
       (∑ n ∈ Icc 1 N, (tuples (k+1) n : ℝ)/(n : ℝ)) ≤
-        (∑ n ∈ Icc 1 N, (tuples k n : ℝ)/(n : ℝ))*reciprocalSum N).trans
-      ((mul_le_mul_of_nonneg_right ih (reciprocalSum_nonneg N)).trans_eq (pow_succ _ _).symm)
+        (∑ n ∈ Icc 1 N, (tuples k n : ℝ)/(n : ℝ))*harmonicCutoff N).trans
+      ((mul_le_mul_of_nonneg_right ih (harmonicCutoff_nonneg N)).trans_eq (pow_succ _ _).symm)
 
 theorem tuples_sum_le (k N : ℕ) :
-    (∑ n ∈ Icc 1 N, (tuples (k+1) n : ℝ)) ≤ (N : ℝ)*(reciprocalSum N)^k := by
+    (∑ n ∈ Icc 1 N, (tuples (k+1) n : ℝ)) ≤ (N : ℝ)*(harmonicCutoff N)^k := by
   have he : (∑ n ∈ Icc 1 N, (tuples (k+1) n : ℝ)) =
       ∑ d ∈ Icc 1 N, (tuples k d : ℝ)*((N/d : ℕ) : ℝ) := by
     symm
@@ -253,7 +225,7 @@ theorem tuples_sum_le (k N : ℕ) :
     _ ≤ _ := by rw [←mul_sum]; exact mul_le_mul_of_nonneg_left (tuples_harmonic_le k N) (by positivity)
 
 theorem tuples_four_sq_sum_le (N : ℕ) :
-    (∑ n ∈ Icc 1 N, (tuples 4 n : ℝ)^2) ≤ (N : ℝ)*(reciprocalSum N)^15 := by
+    (∑ n ∈ Icc 1 N, (tuples 4 n : ℝ)^2) ≤ (N : ℝ)*(harmonicCutoff N)^15 := by
   apply (sum_le_sum (g := fun n => (tuples 16 n : ℝ)) fun n _ => ?_).trans (tuples_sum_le 15 N)
   exact_mod_cast (tuples_sq_le 3 n)
 
@@ -308,7 +280,7 @@ theorem weighted_triple_sum (S : Finset Index) (N : ℕ) (G : ℕ → ℝ)
 
 theorem reflected_tuple_average (N a : ℕ) (ha : 1 ≤ a) :
     (∑ m ∈ (Icc 1 N).filter (fun m => a*m < N),
-      (tuples 4 m : ℝ)*(tuples 4 (N-a*m) : ℝ)) ≤ (N : ℝ)*(reciprocalSum N)^15 := by
+      (tuples 4 m : ℝ)*(tuples 4 (N-a*m) : ℝ)) ≤ (N : ℝ)*(harmonicCutoff N)^15 := by
   let P := (Icc 1 N).filter (fun m => a*m < N)
   let f := fun m => (tuples 4 m : ℝ)
   let g := fun m => N-a*m
@@ -322,10 +294,10 @@ theorem reflected_tuple_average (N a : ℕ) (ha : 1 ≤ a) :
     have hm' := (mem_filter.mp hm).2
     have hn' := (mem_filter.mp hn).2
     exact Nat.eq_of_mul_eq_mul_left ha (by omega)
-  have hf : (∑ m ∈ P, (f m)^2) ≤ (N : ℝ)*(reciprocalSum N)^15 :=
+  have hf : (∑ m ∈ P, (f m)^2) ≤ (N : ℝ)*(harmonicCutoff N)^15 :=
     (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => sq_nonneg _)).trans
       (tuples_four_sq_sum_le N)
-  have hg : (∑ m ∈ P, (f (g m))^2) ≤ (N : ℝ)*(reciprocalSum N)^15 := by
+  have hg : (∑ m ∈ P, (f (g m))^2) ≤ (N : ℝ)*(harmonicCutoff N)^15 := by
     have he : (∑ n ∈ P.image g, (f n)^2) = ∑ m ∈ P, (f (g m))^2 := sum_image hinj
     rw [←he]
     exact (sum_le_sum_of_subset_of_nonneg hmap (fun _ _ _ => sq_nonneg _)).trans
@@ -398,14 +370,14 @@ theorem weighted_outer_average_le_correlation (N a R : ℕ) (ha : 1 ≤ a) (hR :
 
 theorem weighted_outer_average (N a R : ℕ) (ha : 1 ≤ a) (hR : 1 ≤ R) :
     (∑ r ∈ Ico R (2*R), ∑ q ∈ Icc 1 N, (tuples 3 q : ℝ)*reflectedWeight N a r q) ≤
-      (N : ℝ)*(reciprocalSum N)^15 :=
+      (N : ℝ)*(harmonicCutoff N)^15 :=
   (weighted_outer_average_le_correlation N a R ha hR).trans (reflected_tuple_average N a ha)
 
 
 /-- Mean square for every positive ordered factor count. -/
 theorem tuples_sq_sum_le (k N : ℕ) :
     (∑ n ∈ Icc 1 N, (tuples (k+1) n : ℝ)^2) ≤
-      (N : ℝ)*(reciprocalSum N)^((k+1)^2-1) := by
+      (N : ℝ)*(harmonicCutoff N)^((k+1)^2-1) := by
   have hk : 1 ≤ (k+1)^2 :=
     Nat.one_le_iff_ne_zero.mpr (pow_ne_zero 2 (Nat.succ_ne_zero k))
   have hmean := tuples_sum_le ((k+1)^2-1) N
@@ -417,25 +389,25 @@ theorem tuples_sq_sum_le (k N : ℕ) :
 theorem injection_correlation_sq_le (k l X Y : ℕ) (S : Finset ℕ) (f : ℕ → ℕ)
     (hS : S ⊆ Icc 1 X) (hmap : S.image f ⊆ Icc 1 Y) (hinj : Set.InjOn f (↑S)) :
     (∑ n ∈ S, (tuples (k+1) n : ℝ)*(tuples (l+1) (f n) : ℝ))^2 ≤
-      ((X : ℝ)*(reciprocalSum X)^((k+1)^2-1))*
-        ((Y : ℝ)*(reciprocalSum Y)^((l+1)^2-1)) := by
+      ((X : ℝ)*(harmonicCutoff X)^((k+1)^2-1))*
+        ((Y : ℝ)*(harmonicCutoff Y)^((l+1)^2-1)) := by
   have hf : (∑ n ∈ S, (tuples (k+1) n : ℝ)^2) ≤
-      (X : ℝ)*(reciprocalSum X)^((k+1)^2-1) :=
+      (X : ℝ)*(harmonicCutoff X)^((k+1)^2-1) :=
     (sum_le_sum_of_subset_of_nonneg hS (by intros; positivity)).trans (tuples_sq_sum_le k X)
   have hg : (∑ n ∈ S, (tuples (l+1) (f n) : ℝ)^2) ≤
-      (Y : ℝ)*(reciprocalSum Y)^((l+1)^2-1) := by
+      (Y : ℝ)*(harmonicCutoff Y)^((l+1)^2-1) := by
     rw [←sum_image hinj (f := fun n => (tuples (l+1) n : ℝ)^2)]
     exact (sum_le_sum_of_subset_of_nonneg hmap (by intros; positivity)).trans (tuples_sq_sum_le l Y)
   exact (sum_mul_sq_le_sq_mul_sq S (fun n => (tuples (k+1) n : ℝ))
     (fun n => (tuples (l+1) (f n) : ℝ))).trans
       (mul_le_mul hf hg (by positivity)
-        (mul_nonneg (Nat.cast_nonneg X) (pow_nonneg (reciprocalSum_nonneg X) _)))
+        (mul_nonneg (Nat.cast_nonneg X) (pow_nonneg (harmonicCutoff_nonneg X) _)))
 
 /-- Retain a smaller source prefix when bounding an affine reflected average. -/
 theorem reflected_prefix_average (N a X : ℕ) (ha : 1 ≤ a) (hX : X ≤ N) :
     (∑ m ∈ (Icc 1 X).filter (fun m => a*m < N),
       (tuples 4 m : ℝ)*(tuples 4 (N-a*m) : ℝ)) ≤
-      Real.sqrt ((X : ℝ)*(N : ℝ))*(reciprocalSum N)^15 := by
+      Real.sqrt ((X : ℝ)*(N : ℝ))*(harmonicCutoff N)^15 := by
   let S := (Icc 1 X).filter (fun m => a*m < N)
   let f := fun m => N-a*m
   have hmap : S.image f ⊆ Icc 1 N := by
@@ -448,31 +420,31 @@ theorem reflected_prefix_average (N a X : ℕ) (ha : 1 ≤ a) (hX : X ≤ N) :
     have hm' := (mem_filter.mp hm).2
     have hn' := (mem_filter.mp hn).2
     exact Nat.eq_of_mul_eq_mul_left ha (by omega)
-  have hf : (∑ m ∈ S, (tuples 4 m : ℝ)^2) ≤ (X : ℝ)*(reciprocalSum N)^15 :=
+  have hf : (∑ m ∈ S, (tuples 4 m : ℝ)^2) ≤ (X : ℝ)*(harmonicCutoff N)^15 :=
     ((sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (by intros; positivity)).trans
       (tuples_four_sq_sum_le X)).trans
-        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (reciprocalSum_nonneg X) (reciprocalSum_mono hX) 15)
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (harmonicCutoff_nonneg X) (harmonicCutoff_mono hX) 15)
           (Nat.cast_nonneg X))
-  have hg : (∑ m ∈ S, (tuples 4 (f m) : ℝ)^2) ≤ (N : ℝ)*(reciprocalSum N)^15 := by
+  have hg : (∑ m ∈ S, (tuples 4 (f m) : ℝ)^2) ≤ (N : ℝ)*(harmonicCutoff N)^15 := by
     rw [←sum_image hinj (f := fun n => (tuples 4 n : ℝ)^2)]
     exact (sum_le_sum_of_subset_of_nonneg hmap (by intros; positivity)).trans (tuples_four_sq_sum_le N)
   calc
     _ ≤ Real.sqrt (∑ m ∈ S, (tuples 4 m : ℝ)^2)*Real.sqrt (∑ m ∈ S, (tuples 4 (f m) : ℝ)^2) :=
       Real.sum_mul_le_sqrt_mul_sqrt S (fun m => (tuples 4 m : ℝ)) (fun m => (tuples 4 (f m) : ℝ))
-    _ ≤ Real.sqrt ((X : ℝ)*(reciprocalSum N)^15)*Real.sqrt ((N : ℝ)*(reciprocalSum N)^15) :=
+    _ ≤ Real.sqrt ((X : ℝ)*(harmonicCutoff N)^15)*Real.sqrt ((N : ℝ)*(harmonicCutoff N)^15) :=
       mul_le_mul (Real.sqrt_le_sqrt hf) (Real.sqrt_le_sqrt hg) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     _ = _ := by
-      rw [←Real.sqrt_mul (mul_nonneg (Nat.cast_nonneg X) (pow_nonneg (reciprocalSum_nonneg N) 15)),
-        show ((X : ℝ)*(reciprocalSum N)^15)*((N : ℝ)*(reciprocalSum N)^15) =
-          ((X : ℝ)*(N : ℝ))*((reciprocalSum N)^15)^2 by ring,
+      rw [←Real.sqrt_mul (mul_nonneg (Nat.cast_nonneg X) (pow_nonneg (harmonicCutoff_nonneg N) 15)),
+        show ((X : ℝ)*(harmonicCutoff N)^15)*((N : ℝ)*(harmonicCutoff N)^15) =
+          ((X : ℝ)*(N : ℝ))*((harmonicCutoff N)^15)^2 by ring,
         Real.sqrt_mul (by positivity : 0 ≤ (X : ℝ)*(N : ℝ)),
-        Real.sqrt_sq (pow_nonneg (reciprocalSum_nonneg N) 15)]
+        Real.sqrt_sq (pow_nonneg (harmonicCutoff_nonneg N) 15)]
 
 /-- Positive affine support itself supplies a shorter source prefix. -/
 theorem reflected_tuple_average_le_quotient (N a : ℕ) (ha : 1 ≤ a) :
     (∑ m ∈ (Icc 1 N).filter (fun m => a*m < N),
       (tuples 4 m : ℝ)*(tuples 4 (N-a*m) : ℝ)) ≤
-      Real.sqrt (((N/a : ℕ) : ℝ)*(N : ℝ))*(reciprocalSum N)^15 := by
+      Real.sqrt (((N/a : ℕ) : ℝ)*(N : ℝ))*(harmonicCutoff N)^15 := by
   have hs : (Icc 1 N).filter (fun m => a*m < N) =
       (Icc 1 (N/a)).filter (fun m => a*m < N) := by
     ext m
@@ -488,7 +460,7 @@ theorem reflected_tuple_average_le_quotient (N a : ℕ) (ha : 1 ≤ a) :
 /-- The complete dyadic average retains the support saving in the affine slope. -/
 theorem weighted_outer_average_le_quotient (N a R : ℕ) (ha : 1 ≤ a) (hR : 1 ≤ R) :
     (∑ r ∈ Ico R (2*R), ∑ q ∈ Icc 1 N, (tuples 3 q : ℝ)*reflectedWeight N a r q) ≤
-      Real.sqrt (((N/a : ℕ) : ℝ)*(N : ℝ))*(reciprocalSum N)^15 :=
+      Real.sqrt (((N/a : ℕ) : ℝ)*(N : ℝ))*(harmonicCutoff N)^15 :=
   (weighted_outer_average_le_correlation N a R ha hR).trans
     (reflected_tuple_average_le_quotient N a ha)
 

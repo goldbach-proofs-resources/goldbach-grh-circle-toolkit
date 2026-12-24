@@ -5,7 +5,8 @@
   "summary": "Ordered factor-count square moments, correlations along injections between independent prefixes, affine reflections, and complete triple-source divisor averages with explicit harmonic powers",
   "path": "lean/GoldbachCircleToolkit/ReflectedDivisorMomentKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.reciprocalSum_le_log",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.harmonicCutoff_nonneg",
+    "GoldbachCircleToolkit.ReflectedDivisorMomentKit.harmonicCutoff_mono",
     "GoldbachCircleToolkit.ReflectedDivisorMomentKit.weighted_factorization",
     "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_prime_pow",
     "GoldbachCircleToolkit.ReflectedDivisorMomentKit.tuples_sq_le",
@@ -23,10 +24,14 @@
   ],
   "references": [
     "lean/Examples/ReflectedDivisorMomentKitDemo.lean",
-    "docs/attribution.d/ReflectedDivisorMomentKit.md"
+    "docs/attribution.d/ReflectedDivisorMomentKit.md",
+    "lean/GoldbachCircleToolkit/DivisorResidueBudgetKit.lean",
+    "lean/GoldbachCircleToolkit/DivisorHyperbolaKit.lean"
   ],
   "import": "GoldbachCircleToolkit.ReflectedDivisorMomentKit",
   "imports": [
-    "Mathlib"
+    "Mathlib",
+    "GoldbachCircleToolkit.DivisorResidueBudgetKit",
+    "GoldbachCircleToolkit.DivisorHyperbolaKit"
   ]
 }

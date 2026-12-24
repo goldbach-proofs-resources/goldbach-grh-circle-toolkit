@@ -1,0 +1,48 @@
+name: P1 Lean measurements
+on:
+  push:
+    branches: [experiment/p1-lean-measure]
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [788]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage locked project
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean-mathlib-env"
+          cp .github/ci-lean-env/{lean-toolchain,lakefile.toml,lake-manifest.json} "$RUNNER_TEMP/lean-mathlib-env/"
+          git diff --exit-code 70e6f4c52e0cc20cd70afcf9b7919b636da425d5 -- .github/ci-lean-env/
+      - name: Install elan and hydrate the pinned Mathlib cache
+        run: |
+          set -eo pipefail
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/lean-mathlib-env"
+          lake exe cache get
+      - name: Replay the historical kernel gate
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/lean-mathlib-env"
+          lake env lean --version
+          cd "$GITHUB_WORKSPACE"
+          python3 -B -u .github/p1/measure.py ${{ matrix.sample }}
+      - name: Time local archive packing without saving a cache
+        if: always()
+        run: |
+          set -eo pipefail
+          cd "$RUNNER_TEMP/lean-mathlib-env"
+          du -sh "$HOME/.elan" .lake
+          /usr/bin/time -f 'Packing wall=%e cpu_user=%U cpu_sys=%S rss_kib=%M' bash -o pipefail -c 'tar --posix -cf - "$HOME/.elan" .lake | zstd -q -T0 -3 -c | wc -c'

@@ -1,0 +1,105 @@
+{
+  "pr": 788,
+  "squash_sha": "deac2a17c2ad7589476aeb179fd9d0c607d73bb0",
+  "squash_tree_sha": "dcf20b48bad9f669cb155ad36e4948f42216e80b",
+  "lean_files": [
+    "lean/Examples/TripleDifferenceMomentKitDemo.lean",
+    "lean/GoldbachCircleToolkit/TripleDifferenceMomentKit.lean"
+  ],
+  "compiled_modules": [
+    "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+    "Examples.TripleDifferenceMomentKitDemo"
+  ],
+  "audited_modules": [
+    "Examples.TripleDifferenceMomentKitDemo",
+    "GoldbachCircleToolkit.TripleDifferenceMomentKit"
+  ],
+  "verified_constants": 131,
+  "related_pairs": [
+    {
+      "new": "GoldbachCircleToolkit.TripleDifferenceMoment.load_mono",
+      "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+      "old": "GoldbachCircleToolkit.ProjectionEntropy.load_mono",
+      "old_module": "GoldbachCircleToolkit.JointProjectionEntropyKit",
+      "score": 0.744,
+      "unfold": [
+        "GoldbachCircleToolkit.CubicLayerDivisor.J3CDW.T",
+        "GoldbachCircleToolkit.TripleDifferenceMoment.load",
+        "GoldbachCircleToolkit.ProjectionEntropy.load"
+      ]
+    },
+    {
+      "new": "GoldbachCircleToolkit.TripleDifferenceMoment.pairs_mem",
+      "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+      "old": "GoldbachCircleToolkit.ProjectionEntropy.pair_mem",
+      "old_module": "GoldbachCircleToolkit.ProjectionEntropyKit",
+      "score": 0.599,
+      "unfold": [
+        "GoldbachCircleToolkit.FejerSpectralEnvelope.p",
+        "GoldbachCircleToolkit.TripleDifferenceMoment.pairs",
+        "GoldbachCircleToolkit.ProjectionEntropy.pairs"
+      ]
+    },
+    {
+      "new": "GoldbachCircleToolkit.TripleDifferenceMoment.total",
+      "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+      "old": "GoldbachCircleToolkit.CommonTranslate.total_frequency",
+      "old_module": "GoldbachCircleToolkit.CommonTranslateKit",
+      "score": 0.51,
+      "unfold": [
+        "GoldbachCircleToolkit.TripleDifferenceMoment.rangeDiff",
+        "GoldbachCircleToolkit.TripleDifferenceMoment.pairs",
+        "GoldbachCircleToolkit.CommonTranslate.frequency"
+      ]
+    }
+  ],
+  "related_confirmation": {
+    "status": "DONE",
+    "elapsed_seconds": 28.5,
+    "results": [
+      {
+        "new": "GoldbachCircleToolkit.TripleDifferenceMoment.load_mono",
+        "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+        "old": "GoldbachCircleToolkit.ProjectionEntropy.load_mono",
+        "old_module": "GoldbachCircleToolkit.JointProjectionEntropyKit",
+        "score": 0.744,
+        "unfold": [
+          "GoldbachCircleToolkit.CubicLayerDivisor.J3CDW.T",
+          "GoldbachCircleToolkit.TripleDifferenceMoment.load",
+          "GoldbachCircleToolkit.ProjectionEntropy.load"
+        ],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.TripleDifferenceMoment.pairs_mem",
+        "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+        "old": "GoldbachCircleToolkit.ProjectionEntropy.pair_mem",
+        "old_module": "GoldbachCircleToolkit.ProjectionEntropyKit",
+        "score": 0.599,
+        "unfold": [
+          "GoldbachCircleToolkit.FejerSpectralEnvelope.p",
+          "GoldbachCircleToolkit.TripleDifferenceMoment.pairs",
+          "GoldbachCircleToolkit.ProjectionEntropy.pairs"
+        ],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.TripleDifferenceMoment.total",
+        "new_module": "GoldbachCircleToolkit.TripleDifferenceMomentKit",
+        "old": "GoldbachCircleToolkit.CommonTranslate.total_frequency",
+        "old_module": "GoldbachCircleToolkit.CommonTranslateKit",
+        "score": 0.51,
+        "unfold": [
+          "GoldbachCircleToolkit.TripleDifferenceMoment.rangeDiff",
+          "GoldbachCircleToolkit.TripleDifferenceMoment.pairs",
+          "GoldbachCircleToolkit.CommonTranslate.frequency"
+        ],
+        "result": {
+          "attempt": "exact?",
+          "detail": "[apply] (expose_names; exact String.Pos.Raw.mk_le_mk.mp"
+        }
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,38 @@
+name: Lean feedback on two frozen sources
+on:
+  push:
+    branches: [experiment/p1-error-feedback]
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [PowerRangeSieveKit, TripleDifferenceMomentKit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage locked project
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean-mathlib-env"
+          cp .github/ci-lean-env/{lean-toolchain,lakefile.toml,lake-manifest.json} "$RUNNER_TEMP/lean-mathlib-env/"
+          git diff --exit-code 70e6f4c52e0cc20cd70afcf9b7919b636da425d5 -- .github/ci-lean-env/
+      - name: Install elan and hydrate the pinned Mathlib cache
+        run: |
+          set -eo pipefail
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/lean-mathlib-env"
+          lake exe cache get
+      - name: Compare first visible error and complete diagnostics
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -B -u .github/measure_feedback.py ${{ matrix.sample }}

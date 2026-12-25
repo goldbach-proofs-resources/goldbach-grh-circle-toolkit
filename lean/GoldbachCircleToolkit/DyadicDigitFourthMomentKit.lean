@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Nat.Digits.Defs
+import GoldbachCircleToolkit.BinaryWeightSplitKit
 
 /-!
 # A fourth moment for the binary digit generating polynomial
@@ -273,16 +273,12 @@ theorem offZero_limit (z : ℕ → ℂ) (hz : ∀ᶠ n in atTop, ‖z n‖ ≤ 1
     (Eventually.of_forall fun n => by unfold offZero; positivity)
     (hz.mono fun n hn => offZero_bound _ hn n)
 
-def weight (j : ℕ) := (Nat.digits 2 j).sum
-
 private theorem append_bit (a b : ℕ) (hb : b < 2) :
-    weight (a*2+b) = b + weight a := by
-  by_cases h : b ≠ 0 ∨ a ≠ 0
-  · unfold weight
-    rw [add_comm, Nat.mul_comm a 2, Nat.digits_add 2 (by decide) b a hb h, List.sum_cons]
-  · have hb0 : b = 0 := by omega
-    have ha0 : a = 0 := by omega
-    simp [hb0,ha0]
+    BinaryWeightSplit.w (a*2+b) = b + BinaryWeightSplit.w a := by
+  have hcases : b = 0 ∨ b = 1 := by omega
+  rcases hcases with rfl | rfl
+  · simpa [Nat.mul_comm] using BinaryWeightSplit.wDouble a
+  · simpa [Nat.mul_comm] using BinaryWeightSplit.wOdd a
 
 private theorem split_bits (f : ℕ → ℂ) (N : ℕ) :
     ∑ j ∈ range (N*2), f j = ∑ j ∈ range N, (f (j*2) + f (j*2+1)) := by
@@ -293,7 +289,7 @@ private theorem split_bits (f : ℕ → ℂ) (N : ℕ) :
     ring
 
 def polynomial (s t : ℂ) (n : ℕ) :=
-  ∑ j ∈ range (2^n), s ^ weight j * t^j
+  ∑ j ∈ range (2^n), s ^ BinaryWeightSplit.w j * t^j
 
 private theorem poly_step (s t : ℂ) (n : ℕ) :
     polynomial s t (n+1) = (1+s*t) * polynomial s (t^2) n := by
@@ -310,7 +306,7 @@ private theorem poly_step (s t : ℂ) (n : ℕ) :
 theorem digits_identity (s t : ℂ) (hs : 1+s ≠ 0) (n : ℕ) :
     polynomial s t n = (1+s)^n * prodF ((1-s)/(1+s)) n t := by
   induction n generalizing t with
-  | zero => simp [polynomial,prodF,show weight 0=0 by rfl]
+  | zero => simp [polynomial,prodF,show BinaryWeightSplit.w 0=0 by rfl]
   | succ n ih =>
     have hf : 1+s*t = (1+s)*factor ((1-s)/(1+s)) t := by
       unfold factor

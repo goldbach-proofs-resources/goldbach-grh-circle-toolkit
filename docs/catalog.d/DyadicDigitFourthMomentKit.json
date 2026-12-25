@@ -12,7 +12,6 @@
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero",
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero_bound",
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.offZero_limit",
-    "GoldbachCircleToolkit.DyadicDigitFourthMoment.weight",
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.polynomial",
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.digits_identity",
     "GoldbachCircleToolkit.DyadicDigitFourthMoment.digits_bound"
@@ -29,6 +28,6 @@
     "Mathlib.Tactic.LinearCombination",
     "Mathlib.Tactic.FieldSimp",
     "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
-    "Mathlib.Data.Nat.Digits.Defs"
+    "GoldbachCircleToolkit.BinaryWeightSplitKit"
   ]
 }

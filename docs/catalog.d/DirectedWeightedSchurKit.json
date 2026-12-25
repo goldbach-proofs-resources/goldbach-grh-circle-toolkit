@@ -1,0 +1,21 @@
+{
+  "id": "DirectedWeightedSchurKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Weighted Young and Schur estimates for a finite directed relation, keeping row and column degrees separate before symmetrization.",
+  "path": "lean/GoldbachCircleToolkit/DirectedWeightedSchurKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DirectedWeightedSchur.mass",
+    "GoldbachCircleToolkit.DirectedWeightedSchur.weighted_young_le",
+    "GoldbachCircleToolkit.DirectedWeightedSchur.symmetrized_le_twice",
+    "GoldbachCircleToolkit.DirectedWeightedSchur.symmetrized_sqrt_le"
+  ],
+  "references": [
+    "lean/Examples/DirectedWeightedSchurKitDemo.lean",
+    "docs/attribution.d/DirectedWeightedSchurKit.md"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.DirectedWeightedSchurKit"
+}

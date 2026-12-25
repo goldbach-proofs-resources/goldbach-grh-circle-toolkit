@@ -1,0 +1,6 @@
+# Attribution for `super_gate_xray`
+
+- **Contributor and license**: `@buyixian`, Apache-2.0.
+- **Files**: [`scripts/super_gate_xray.py`](../../scripts/super_gate_xray.py), [`tests/test_super_gate_xray.py`](../../tests/test_super_gate_xray.py), and [`docs/catalog.d/super_gate_xray.json`](../catalog.d/super_gate_xray.json).
+- **Nature & scope**: Standalone Python 3.10+ standard-library offline CLI for research pre-flight screening (Tier-3 diagnostic tooling; not a Lean proof). Directly orchestrates repository-local JSON/Markdown barrier ledgers, `docs/literature/rejected.d/`, and `scripts/audit_statements.py`, and implements 7 deterministic finite/rational adversarial probe checks derived from public repository notes and formal kits (`2026-12-16-b22-separated-six-cycle.md`, `2026-12-16-gs05-fixed-target.md`, `DIZeroFrequencyPrintRefuteKit.lean`, `runbo-li-2024-chen-goldbach-ii.json`, `HadicTaperedSlotKit.lean`, `ROMANOFF_SIEVE_GL2_BARRIERS.md`).
+- **Model / Harness & verification**: Written with Gemini in Antigravity; independently tested via `python scripts/super_gate_xray.py probes`, `screen`, `checklist`, `python -m unittest discover -s tests`, `main_guard.py`, `check_tool_catalog.py`, and `check_links.py`.

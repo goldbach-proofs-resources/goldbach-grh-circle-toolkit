@@ -1,0 +1,19 @@
+{
+  "id": "super_gate_xray",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "Offline Super-Litmus Gate v4.5 CLI: executes 7 deterministic adversarial arithmetic probes (B22 six-cycle, GS05 coordinate loss, DI p.257 Gamma_0(49) witness, Runbo Li 2024 rational 7-tuple, HadicTaperedSlot AM-GM transition, balanced GL_2 conductor lock, unimodular bomb), screens candidate routes against quarantined literature (rejected.d/), route barriers, attempts, and Lean junk-value rules, and prints the G1++-G7++ + M1-M5 checklist.",
+  "path": "scripts/super_gate_xray.py",
+  "argv": [
+    "python",
+    "scripts/super_gate_xray.py",
+    "probes"
+  ],
+  "requires": "Python 3.10+; standard library only, offline",
+  "output": "stdout: human-readable report or --json object; exit 0 on pass, 1 on probe failure, 2 on CLI error or --strict block (quarantined literature / HIGH Lean junk-value finding)",
+  "references": [
+    "docs/research/SUPER_LITMUS_GATE_V45_AND_FAILURE_ESSENCE.md",
+    "docs/attribution.d/super_gate_xray.md",
+    "tests/test_super_gate_xray.py"
+  ]
+}

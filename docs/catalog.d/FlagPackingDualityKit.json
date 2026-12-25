@@ -1,0 +1,25 @@
+{
+  "id": "FlagPackingDualityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Uncross a finite multiset into a flag preserving total rank while weakly decreasing all submodular loads. Certify optimality by a matching cover.",
+  "path": "lean/GoldbachCircleToolkit/FlagPackingDualityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FlagPackingDuality.tight",
+    "GoldbachCircleToolkit.FlagPackingDuality.square_gain",
+    "GoldbachCircleToolkit.FlagPackingDuality.total",
+    "GoldbachCircleToolkit.FlagPackingDuality.energy",
+    "GoldbachCircleToolkit.FlagPackingDuality.uncross",
+    "GoldbachCircleToolkit.FlagPackingDuality.improve",
+    "GoldbachCircleToolkit.FlagPackingDuality.energy_le",
+    "GoldbachCircleToolkit.FlagPackingDuality.exists_flag",
+    "GoldbachCircleToolkit.FlagPackingDuality.cover_total",
+    "GoldbachCircleToolkit.FlagPackingDuality.packing_bound",
+    "GoldbachCircleToolkit.FlagPackingDuality.packing_tight",
+    "GoldbachCircleToolkit.FlagPackingDuality.exists_optimal_flag"
+  ],
+  "import": "GoldbachCircleToolkit.FlagPackingDualityKit",
+  "imports": [
+    "GoldbachCircleToolkit.LinearProgramPackingDualityKit"
+  ]
+}

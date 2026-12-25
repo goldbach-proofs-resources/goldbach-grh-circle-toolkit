@@ -1,0 +1,17 @@
+{
+  "id": "MeshCeilingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Weighted step-function or mesh-ceiling sandwich: if every nonnegative product x i * y i fits in M cells of width h, the staircase sum V over strictly exceeded cells and the weighted product sum U satisfy 0 <= V - U <= h * sum of weights. Includes the exact ceiling count of exceeded levels.",
+  "path": "lean/GoldbachCircleToolkit/MeshCeilingKit.lean",
+  "import": "GoldbachCircleToolkit.MeshCeilingKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.MeshCeiling.mesh_ceiling_sandwich",
+    "GoldbachCircleToolkit.MeshCeiling.card_filter_lt"
+  ],
+  "references": [
+    "lean/Examples/MeshCeilingKitDemo.lean",
+    "docs/attribution.d/MeshCeilingKit.md"
+  ]
+}

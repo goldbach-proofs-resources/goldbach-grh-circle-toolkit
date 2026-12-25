@@ -49,9 +49,10 @@ def _canonical_vars(text: str) -> str:
 
 
 def _split_arrows(text: str) -> list[str]:
-    """Split on top-level ``→`` only, so a nested implication is not a boundary."""
+    """Split on top-level ``→`` or ``->`` only, so a nested implication is not a boundary."""
     parts, depth, cur = [], 0, []
-    for ch in text:
+    # Keep the ASCII biconditional <-> intact.
+    for ch in re.sub(r"(?<!<)->", "→", text):
         if ch in "([{":
             depth += 1
         elif ch in ")]}":

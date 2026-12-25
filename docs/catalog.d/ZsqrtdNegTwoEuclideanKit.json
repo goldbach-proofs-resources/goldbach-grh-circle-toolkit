@@ -1,0 +1,17 @@
+{
+  "id": "ZsqrtdNegTwoEuclideanKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Norm-Euclidean division in Mathlib's Zsqrtd (-2): the norm on Z[sqrt(-2)] expands to x^2 + 2y^2 and every nonzero divisor returns a quotient and remainder whose absolute norm is strictly smaller.",
+  "path": "lean/GoldbachCircleToolkit/ZsqrtdNegTwoEuclideanKit.lean",
+  "import": "GoldbachCircleToolkit.ZsqrtdNegTwoEuclideanKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.ZsqrtdNegTwoEuclidean.norm_mk",
+    "GoldbachCircleToolkit.ZsqrtdNegTwoEuclidean.div_remainder"
+  ],
+  "references": [
+    "lean/Examples/ZsqrtdNegTwoEuclideanKitDemo.lean",
+    "docs/attribution.d/ZsqrtdNegTwoEuclideanKit.md"
+  ]
+}

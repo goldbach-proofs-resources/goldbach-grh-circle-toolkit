@@ -1,0 +1,33 @@
+name: Paired related-module memory measurement
+on:
+  push:
+    branches: [experiment/p1-related-memory]
+permissions:
+  contents: read
+jobs:
+  paired:
+    name: Test 1 and 2 workers on PR 784
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare the pinned Mathlib project
+        run: |
+          set -eo pipefail
+          git diff --exit-code 70e6f4c52e0cc20cd70afcf9b7919b636da425d5 -- .github/ci-lean-env/
+          mkdir -p "$RUNNER_TEMP/lean-mathlib-env"
+          cp .github/ci-lean-env/{lean-toolchain,lakefile.toml,lake-manifest.json} "$RUNNER_TEMP/lean-mathlib-env/"
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -fsS --retry 3 https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/lean-mathlib-env"
+          lake exe cache get
+          lake env lean --version
+      - name: Replay the same frozen gate twice on one machine
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -B -u .github/p1/measure.py

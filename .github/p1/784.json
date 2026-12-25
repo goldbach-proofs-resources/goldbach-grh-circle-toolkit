@@ -1,0 +1,134 @@
+{
+  "pr": 784,
+  "gate_run_id": 49738656535,
+  "artifact_id": 16972131152,
+  "gate_workflow_elapsed_seconds": 483,
+  "base_sha": "7ca079273f4edb7f954f99c3a23c229ea63482bc",
+  "pr_head_sha": "3aadfdb28c6a5e909d19cec867e4c5bd4d0f5ded",
+  "squash_sha": "6ddc608f2f504e1a1e89dfdbf83e9acff6ecbf12",
+  "squash_tree_sha": "61550f9857c695b59b84f703456543774908cbc8",
+  "lean_files": [
+    "lean/Examples/MonomialCongruenceKitDemo.lean",
+    "lean/GoldbachCircleToolkit/MonomialCongruenceKit.lean"
+  ],
+  "compiled_modules": [
+    "GoldbachCircleToolkit.MonomialCongruenceKit",
+    "Examples.MonomialCongruenceKitDemo"
+  ],
+  "audited_modules": [
+    "Examples.MonomialCongruenceKitDemo",
+    "GoldbachCircleToolkit.MonomialCongruenceKit"
+  ],
+  "verified_constants": 41,
+  "g5_elapsed_seconds": 250.91,
+  "related_pairs": [
+    {
+      "new": "GoldbachCircleToolkit.MonomialCongruence.common",
+      "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+      "old": "GoldbachCircleToolkit.PolynomialProgressionPreimage.common_step",
+      "old_module": "GoldbachCircleToolkit.PolynomialProgressionPreimageKit",
+      "score": 0.56,
+      "unfold": [
+        "TwistedGRH.S"
+      ]
+    },
+    {
+      "new": "GoldbachCircleToolkit.MonomialCongruence.product_height",
+      "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+      "old": "GoldbachCircleToolkit.BitPlaneBookKit.cancel",
+      "old_module": "GoldbachCircleToolkit.BitPlaneBookKit",
+      "score": 0.541,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.MonomialCongruence.interval_packing",
+      "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+      "old": "GoldbachCircleToolkit.CubicPairSumFiber.card_le_two_of_pair_sum",
+      "old_module": "GoldbachCircleToolkit.CubicPairSumFiberKit",
+      "score": 0.475,
+      "unfold": []
+    },
+    {
+      "new": "GoldbachCircleToolkit.MonomialCongruence.strip_both",
+      "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+      "old": "GoldbachCircleToolkit.ParityDilationObstruction.qn_dispersion_offdiag_empty_of_gt",
+      "old_module": "GoldbachCircleToolkit.ParityDilationObstructionKit",
+      "score": 0.455,
+      "unfold": [
+        "GoldbachCircleToolkit.SignedFoldedLagsKit.FoldedLags.e"
+      ]
+    },
+    {
+      "new": "GoldbachCircleToolkit.MonomialCongruence.image_count",
+      "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+      "old": "GoldbachCircleToolkit.IncidenceCollinearity.noThreeCollinear_grid_card_le_two_mul",
+      "old_module": "GoldbachCircleToolkit.IncidenceCollinearityKit",
+      "score": 0.451,
+      "unfold": [
+        "GoldbachCircleToolkit.SignedFoldedLagsKit.FoldedLags.e",
+        "GoldbachCircleToolkit.MonomialCongruence.admissible",
+        "GoldbachCircleToolkit.IncidenceCollinearity.noThreeCollinear"
+      ]
+    }
+  ],
+  "related_confirmation": {
+    "status": "DONE",
+    "elapsed_seconds": 229.02,
+    "results": [
+      {
+        "new": "GoldbachCircleToolkit.MonomialCongruence.common",
+        "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+        "old": "GoldbachCircleToolkit.PolynomialProgressionPreimage.common_step",
+        "old_module": "GoldbachCircleToolkit.PolynomialProgressionPreimageKit",
+        "score": 0.56,
+        "unfold": [
+          "TwistedGRH.S"
+        ],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.MonomialCongruence.product_height",
+        "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+        "old": "GoldbachCircleToolkit.BitPlaneBookKit.cancel",
+        "old_module": "GoldbachCircleToolkit.BitPlaneBookKit",
+        "score": 0.541,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.MonomialCongruence.interval_packing",
+        "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+        "old": "GoldbachCircleToolkit.CubicPairSumFiber.card_le_two_of_pair_sum",
+        "old_module": "GoldbachCircleToolkit.CubicPairSumFiberKit",
+        "score": 0.475,
+        "unfold": [],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.MonomialCongruence.strip_both",
+        "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+        "old": "GoldbachCircleToolkit.ParityDilationObstruction.qn_dispersion_offdiag_empty_of_gt",
+        "old_module": "GoldbachCircleToolkit.ParityDilationObstructionKit",
+        "score": 0.455,
+        "unfold": [
+          "GoldbachCircleToolkit.SignedFoldedLagsKit.FoldedLags.e"
+        ],
+        "result": null
+      },
+      {
+        "new": "GoldbachCircleToolkit.MonomialCongruence.image_count",
+        "new_module": "GoldbachCircleToolkit.MonomialCongruenceKit",
+        "old": "GoldbachCircleToolkit.IncidenceCollinearity.noThreeCollinear_grid_card_le_two_mul",
+        "old_module": "GoldbachCircleToolkit.IncidenceCollinearityKit",
+        "score": 0.451,
+        "unfold": [
+          "GoldbachCircleToolkit.SignedFoldedLagsKit.FoldedLags.e",
+          "GoldbachCircleToolkit.MonomialCongruence.admissible",
+          "GoldbachCircleToolkit.IncidenceCollinearity.noThreeCollinear"
+        ],
+        "result": null
+      }
+    ],
+    "notes": []
+  }
+}

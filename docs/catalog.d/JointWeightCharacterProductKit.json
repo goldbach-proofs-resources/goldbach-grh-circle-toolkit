@@ -1,0 +1,27 @@
+{
+  "id": "JointWeightCharacterProductKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "任意联合权重的乘积特征二阶矩：行包络误差界、无混叠平均恒等式，以及带显式支持集代价的单特征和特征依赖权重估计。",
+  "path": "lean/GoldbachCircleToolkit/JointWeightCharacterProductKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.fiberEnergy",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.averagedMoment",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.sum_eq_fiberwise",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.pointwise_le_card_fiberEnergy",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.character_pointwise_le",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.coupled_character_family_le",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.coupled_character_domains_le",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.averaged_eq_energy_of_no_alias",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.jointSum",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.joint_pointwise_le",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.masked_row_bound",
+    "GoldbachCircleToolkit.JointWeightCharacterProduct.joint_moment_discrepancy_le"
+  ],
+  "references": [
+    "docs/attribution.d/JointWeightCharacterProductKit.md",
+    "lean/Examples/JointWeightCharacterProductKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.JointWeightCharacterProductKit",
+  "imports": ["Mathlib"]
+}

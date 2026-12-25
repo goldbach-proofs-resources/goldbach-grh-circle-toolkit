@@ -1,0 +1,18 @@
+{
+  "id": "GoldenUnitComplementKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Units of the golden quadratic order QuadraticAlgebra Z 1 1: the norm is a^2 + a*b - b^2, isUnit_iff_norm is the +/-1 criterion, and a complete iff classification shows that exactly six units u have 1 - u also a unit.",
+  "path": "lean/GoldbachCircleToolkit/GoldenUnitComplementKit.lean",
+  "import": "GoldbachCircleToolkit.GoldenUnitComplementKit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.GoldenUnits.norm_mk",
+    "GoldbachCircleToolkit.GoldenUnits.isUnit_iff_norm",
+    "GoldbachCircleToolkit.GoldenUnits.classification"
+  ],
+  "references": [
+    "lean/Examples/GoldenUnitComplementKitDemo.lean",
+    "docs/attribution.d/GoldenUnitComplementKit.md"
+  ]
+}

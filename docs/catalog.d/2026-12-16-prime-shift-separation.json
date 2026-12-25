@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-16-prime-shift-separation",
+  "kind": "document",
+  "stage": "verify",
+  "summary": "Isolate individual coprime integer positions by intersections of exterior prime shifts. Gives deletion tolerance and matching leading bounds for distinguishing almost all positions. Informal, without Lean verification.",
+  "path": "docs/attempts/2026-12-16-prime-shift-separation.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-16-prime-shift-separation.md",
+    "docs/attribution.d/2026-12-16-prime-shift-separation.md"
+  ]
+}

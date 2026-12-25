@@ -1,0 +1,22 @@
+{
+  "id": "WeightedPrefixMomentKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Bound weighted moments on a finite linearly ordered set from upper bounds on inclusive prefix sums. The sharper inequality retains the unused part of the total bound.",
+  "path": "lean/GoldbachCircleToolkit/WeightedPrefixMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedPrefixMoment.power_increment",
+    "GoldbachCircleToolkit.WeightedPrefixMoment.weighted_moment_with_remainder",
+    "GoldbachCircleToolkit.WeightedPrefixMoment.weighted_moment_le"
+  ],
+  "references": [
+    "lean/Examples/WeightedPrefixMomentKitDemo.lean",
+    "docs/attribution.d/WeightedPrefixMomentKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedPrefixMomentKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max"
+  ]
+}

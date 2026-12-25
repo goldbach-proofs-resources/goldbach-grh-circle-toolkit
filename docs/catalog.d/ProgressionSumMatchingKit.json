@@ -1,0 +1,38 @@
+{
+  "id": "ProgressionSumMatchingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Partition pairs of natural numbers whose sums lie in a finite arithmetic progression into matchings by adding residue-class ranks modulo a degree bound.",
+  "path": "lean/GoldbachCircleToolkit/ProgressionSumMatchingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.Hit",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.hit_iff",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.neighbors",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.edges",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.earlier",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.rank",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.rank_gap",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.rank_unique",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.color",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.batch",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.Matching",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.Degrees",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.mem_batch",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.matching",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.partition",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.large",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.unique_class",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.reps",
+    "GoldbachCircleToolkit.ProgressionSumMatchingKit.by_target"
+  ],
+  "references": [
+    "lean/Examples/ProgressionSumMatchingKitDemo.lean",
+    "docs/attribution.d/ProgressionSumMatchingKit.md"
+  ],
+  "imports": [
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+  ],
+  "import": "GoldbachCircleToolkit.ProgressionSumMatchingKit"
+}

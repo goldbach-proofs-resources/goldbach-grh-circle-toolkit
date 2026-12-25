@@ -1,0 +1,25 @@
+{
+  "id": "OrderedIntegral",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Split a list of iterated interval integrals at any intermediate time. Bound signed weights by a common density on each cell and propagate suffix bounds with a factorial saving.",
+  "path": "lean/GoldbachCircleToolkit/OrderedIntegral.lean",
+  "import": "GoldbachCircleToolkit.OrderedIntegral",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.OrderedIntegral.iter",
+    "GoldbachCircleToolkit.OrderedIntegral.continuous_iter",
+    "GoldbachCircleToolkit.OrderedIntegral.iter_split",
+    "GoldbachCircleToolkit.OrderedIntegral.abs_iter_le_iter",
+    "GoldbachCircleToolkit.OrderedIntegral.integral_mass_pow",
+    "GoldbachCircleToolkit.OrderedIntegral.iter_scaled",
+    "GoldbachCircleToolkit.OrderedIntegral.abs_iter_le",
+    "GoldbachCircleToolkit.OrderedIntegral.propagate"
+  ],
+  "references": [
+    "lean/Examples/OrderedIntegralDemo.lean",
+    "docs/attribution.d/OrderedIntegral.md"
+  ]
+}

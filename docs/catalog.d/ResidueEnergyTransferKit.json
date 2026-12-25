@@ -1,0 +1,19 @@
+{
+  "id": "ResidueEnergyTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Bound the sum of squared row norms for a two-sided reciprocal residue kernel. A shifted divisor sum gives a gcd-weighted bound uniform in the number of rows for coprime moduli.",
+  "path": "lean/GoldbachCircleToolkit/ResidueEnergyTransferKit.lean",
+  "import": "GoldbachCircleToolkit.ResidueEnergyTransferKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.divisor_sum_le",
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.weight",
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.row_mass_le",
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.gcd_mass_le",
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.energy_le_of_envelope",
+    "GoldbachCircleToolkit.ResidueEnergyTransferKit.energy_le"
+  ]
+}

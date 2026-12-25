@@ -1,0 +1,22 @@
+{
+  "id": "proof_obligations",
+  "kind": "cli",
+  "stage": "discover",
+  "summary": "从根命题反查缺失的 Lean 前提，区分等价循环、条件归约与独立证明，导出可验算的 Lean 组合。",
+  "path": "scripts/proof_obligations.py",
+  "argv": [
+    "python",
+    "scripts/proof_obligations.py",
+    "docs/tooling/three_layer_obligations.json",
+    "--format",
+    "json"
+  ],
+  "requires": "Python 3.10+, standard library. Checking emitted Lean requires the compiled source modules.",
+  "output": "Read-only dependency plan, JSON, or Lean proof contracts.",
+  "references": [
+    "docs/tooling/three_layer_obligations.json",
+    "docs/attribution.d/proof_obligations.md",
+    "lean/Examples/ReflectionParityGramKitDemo.lean",
+    "tests/test_proof_obligations.py"
+  ]
+}

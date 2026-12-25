@@ -1,0 +1,19 @@
+{
+  "id": "NestedSpectralSweepKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Select a positive eigenvalue threshold that retains both mass and dimension and controls unweighted mean error.",
+  "path": "lean/GoldbachCircleToolkit/NestedSpectralSweepKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NestedSpectralSweep.exists_widths",
+    "GoldbachCircleToolkit.NestedSpectralSweep.layer_sum",
+    "GoldbachCircleToolkit.NestedSpectralSweep.exists_threshold"
+  ],
+  "import": "GoldbachCircleToolkit.NestedSpectralSweepKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

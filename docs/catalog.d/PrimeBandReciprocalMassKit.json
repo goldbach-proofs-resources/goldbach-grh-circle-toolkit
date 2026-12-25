@@ -1,0 +1,18 @@
+{
+  "id": "PrimeBandReciprocalMassKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Finite Mangoldt reciprocal upper bound, arbitrary prime subsets of power intervals, and constant product normalizers for independently punctured prime bands",
+  "path": "lean/GoldbachCircleToolkit/PrimeBandReciprocalMassKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.puncturedBand",
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.vonMangoldt_reciprocal_sum_le",
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.prime_set_reciprocal_sum_le",
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.prime_set_power_interval_le",
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.quadratic_band_reciprocal_mass_le_four",
+    "GoldbachCircleToolkit.PrimeBandReciprocalMass.finite_band_product_le"
+  ],
+  "references": ["docs/attribution.d/PrimeBandReciprocalMassKit.md"],
+  "import": "GoldbachCircleToolkit.PrimeBandReciprocalMassKit",
+  "imports": ["Mathlib"]
+}

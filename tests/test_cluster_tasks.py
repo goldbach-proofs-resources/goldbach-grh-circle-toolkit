@@ -52,6 +52,15 @@ class MaskStatementTest(unittest.TestCase):
         self.assertNotEqual(ct.mask_statement(c), ct.mask_statement(d),
                             "a genuinely different statement must stay separate")
 
+    def test_ascii_arrows_preserve_guards_and_mask_only_the_conclusion(self):
+        shape = ct.mask_statement("10 < x -> x < 20 -> P x ≤ 2")
+        self.assertEqual(shape, ct.mask_statement("10 < x → x < 20 → P x ≤ 3"))
+        self.assertNotEqual(shape, ct.mask_statement("11 < x -> x < 20 -> P x ≤ 2"))
+        self.assertNotEqual(shape, ct.mask_statement("10 < x → x < 21 -> P x ≤ 2"))
+
+    def test_nested_ascii_arrow_and_biconditional_are_not_boundaries(self):
+        self.assertEqual(ct._split_arrows("(P -> Q) -> R <-> S"), ["(P → Q)", "R <-> S"])
+
     def test_guard_ranges_are_not_masked(self):
         """Two different ranges are two different statements, exponents or not.
 

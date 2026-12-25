@@ -1,0 +1,20 @@
+{
+  "id": "HolomorphicContactKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Control a directional derivative at a local maximum of a harmonic correction plus a squared norm minus a quadratic penalty.",
+  "path": "lean/GoldbachCircleToolkit/HolomorphicContactKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HolomorphicContact.norm_sq_le_of_centered_bound",
+    "GoldbachCircleToolkit.HolomorphicContact.norm_deriv_sq_le_of_isLocalMax_re",
+    "GoldbachCircleToolkit.HolomorphicContact.norm_deriv_sq_le_of_isLocalMax_harmonic",
+    "GoldbachCircleToolkit.HolomorphicContact.norm_deriv_sq_le_of_isLocalMax_log_norm_sq",
+    "GoldbachCircleToolkit.HolomorphicContact.norm_sq_le_of_log_contact"
+  ],
+  "import": "GoldbachCircleToolkit.HolomorphicContactKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.AbsMax",
+    "Mathlib.Analysis.Complex.Harmonic.Analytic",
+    "Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions"
+  ]
+}

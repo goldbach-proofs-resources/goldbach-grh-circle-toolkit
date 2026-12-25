@@ -1,0 +1,28 @@
+{
+  "id": "ClippedAllocationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Construct an optimal capped allocation under energy and mass budgets and a matching one-price upper certificate.",
+  "path": "lean/GoldbachCircleToolkit/ClippedAllocationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ClippedAllocation.price",
+    "GoldbachCircleToolkit.ClippedAllocation.dual_bound",
+    "GoldbachCircleToolkit.ClippedAllocation.budget_bound",
+    "GoldbachCircleToolkit.ClippedAllocation.Certificate",
+    "GoldbachCircleToolkit.ClippedAllocation.Certificate.value",
+    "GoldbachCircleToolkit.ClippedAllocation.certified_optimal",
+    "GoldbachCircleToolkit.ClippedAllocation.fill",
+    "GoldbachCircleToolkit.ClippedAllocation.threshold_certificate",
+    "GoldbachCircleToolkit.ClippedAllocation.exists_certificate",
+    "GoldbachCircleToolkit.ClippedAllocation.exists_optimal"
+  ],
+  "import": "GoldbachCircleToolkit.ClippedAllocationKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

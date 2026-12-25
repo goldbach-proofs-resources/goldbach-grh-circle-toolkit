@@ -1,0 +1,22 @@
+{
+  "id": "TwoSidedSpectralCoverKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Round two retention profiles into one pair of row and column deletions for every nonnegative table in a family.",
+  "path": "lean/GoldbachCircleToolkit/TwoSidedSpectralCoverKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.paid",
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.rectangle",
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.traceCost",
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.roundCover",
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.eight",
+    "GoldbachCircleToolkit.TwoSidedSpectralCover.clipped_bound"
+  ],
+  "import": "GoldbachCircleToolkit.TwoSidedSpectralCoverKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

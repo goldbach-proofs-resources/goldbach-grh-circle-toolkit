@@ -1,0 +1,33 @@
+{
+  "id": "ProjectionCostKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "TripleCompression peak, cost and orthSet. Bound peak by every compression cost and attain the minimum over IsStarProjection pairs.",
+  "path": "lean/GoldbachCircleToolkit/ProjectionCostKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TripleCompression.mass_le_rank_add_hs2",
+    "GoldbachCircleToolkit.TripleCompression.rank_discarded_le",
+    "GoldbachCircleToolkit.TripleCompression.mass_le_cost",
+    "GoldbachCircleToolkit.TripleCompression.orthSet",
+    "GoldbachCircleToolkit.TripleCompression.isCompact_orthSet",
+    "GoldbachCircleToolkit.TripleCompression.continuousOn_rank",
+    "GoldbachCircleToolkit.TripleCompression.peak",
+    "GoldbachCircleToolkit.TripleCompression.cost",
+    "GoldbachCircleToolkit.TripleCompression.continuous_mass_comp",
+    "GoldbachCircleToolkit.TripleCompression.continuous_hs2",
+    "GoldbachCircleToolkit.TripleCompression.continuous_hs2_comp",
+    "GoldbachCircleToolkit.TripleCompression.mass_le_peak",
+    "GoldbachCircleToolkit.TripleCompression.hs2_corner_le",
+    "GoldbachCircleToolkit.TripleCompression.peak_le_cost",
+    "GoldbachCircleToolkit.TripleCompression.continuous_corner_sup",
+    "GoldbachCircleToolkit.TripleCompression.continuousOn_cost",
+    "GoldbachCircleToolkit.TripleCompression.cost_min"
+  ],
+  "import": "GoldbachCircleToolkit.ProjectionCostKit",
+  "imports": [
+    "Mathlib.Analysis.CStarAlgebra.Basic",
+    "Mathlib.LinearAlgebra.Trace",
+    "GoldbachCircleToolkit.ClippedPotentialKit",
+    "GoldbachCircleToolkit.SingularComparisonKit"
+  ]
+}

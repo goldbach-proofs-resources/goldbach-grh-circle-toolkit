@@ -2,7 +2,7 @@
   "id": "compile_fast",
   "kind": "cli",
   "stage": "iterate",
-  "summary": "增量类型检查及分层 olean 生成",
+  "summary": "增量类型检查、分层 olean 生成及可选的 Lean 诊断实时输出",
   "path": "scripts/compile_fast.py",
   "argv": [
     "python",
@@ -14,5 +14,5 @@
     "Proof.olean"
   ],
   "requires": "已构建上游 Lean 项目。可选桩和缓存",
-  "output": "Lean 诊断、退出码及可选 olean"
+  "output": "Lean 诊断、退出码及可选 olean。--stream-diagnostics 将首条定位错误和检查结束的耗时写入 stderr"
 }

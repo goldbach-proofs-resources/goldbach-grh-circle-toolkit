@@ -1,0 +1,64 @@
+{
+  "module": "Examples.ReflectionParityGramKitDemo",
+  "namespace": "GoldbachCircleToolkitExamples.ThreeLayer",
+  "root": "Goldbach",
+  "nodes": {
+    "Goldbach": {
+      "summary": "Every even natural number N ≥ 4 is a sum of two primes."
+    },
+    "AtFour": {
+      "summary": "The endpoint 4 = 2 + 2.",
+      "proof": "pair4"
+    },
+    "TailPairs": {
+      "summary": "A prime pair for every even N ≥ 6."
+    },
+    "TailMargins": {
+      "summary": "For every even N ≥ 6, find z with N ≤ z^4, 2z < N and strictly positive margin."
+    },
+    "TailBounds": {
+      "summary": "Supply uniform same-window bounds for |C|, L and P₃ with strict slack for every even N ≥ 6. Finite checks alone do not supply this input.",
+      "evidence": "numerical"
+    },
+    "At128": {
+      "summary": "An independent witness 128 = 19 + 109.",
+      "proof": "pair128"
+    },
+    "Margin128": {
+      "summary": "Positive margin at N = 128, z = 4 only."
+    },
+    "InvalidFour": {
+      "summary": "The strict margin fails at N = 4, z = 2.",
+      "proof": "not_margin4"
+    }
+  },
+  "rules": [
+    {
+      "needs": [
+        "AtFour",
+        "TailPairs"
+      ],
+      "goal": "Goldbach",
+      "theorem": "goldbach_of_split"
+    },
+    {
+      "needs": [
+        "TailBounds"
+      ],
+      "goal": "TailMargins",
+      "theorem": "margins_of_bounds"
+    }
+  ],
+  "equivalences": [
+    {
+      "left": "TailPairs",
+      "right": "TailMargins",
+      "theorem": "tail_iff_margins"
+    },
+    {
+      "left": "At128",
+      "right": "Margin128",
+      "theorem": "at128_iff_margin"
+    }
+  ]
+}

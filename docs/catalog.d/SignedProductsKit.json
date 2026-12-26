@@ -1,0 +1,24 @@
+{
+  "id": "SignedProductsKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Lower bounds for sums of signed monomials over downward-closed finite set families. A one-index deletion charges the negative products against the positive mass.",
+  "path": "lean/GoldbachCircleToolkit/SignedProductsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedProducts.lower",
+    "GoldbachCircleToolkit.SignedProducts.lower_of_empty_mem",
+    "GoldbachCircleToolkit.SignedProducts.charge",
+    "GoldbachCircleToolkit.SignedProducts.erased_sum",
+    "GoldbachCircleToolkit.SignedProducts.gain",
+    "GoldbachCircleToolkit.SignedProducts.loss",
+    "GoldbachCircleToolkit.SignedProducts.cost"
+  ],
+  "import": "GoldbachCircleToolkit.SignedProductsKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/SignedProductsKitDemo.lean",
+    "docs/attribution.d/SignedProductsKit.md"
+  ]
+}

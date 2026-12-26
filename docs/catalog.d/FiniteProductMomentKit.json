@@ -1,0 +1,27 @@
+{
+  "id": "FiniteProductMomentKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Compute the first additive moment of a subset product expansion and bound the mass removed by a cost cutoff, including a signed tail estimate.",
+  "path": "lean/GoldbachCircleToolkit/FiniteProductMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteProductMoment.formula",
+    "GoldbachCircleToolkit.FiniteProductMoment.absolute_tail",
+    "GoldbachCircleToolkit.FiniteProductMoment.left_mass",
+    "GoldbachCircleToolkit.FiniteProductMoment.insert_moment",
+    "GoldbachCircleToolkit.FiniteProductMoment.total",
+    "GoldbachCircleToolkit.FiniteProductMoment.moment",
+    "GoldbachCircleToolkit.FiniteProductMoment.location",
+    "GoldbachCircleToolkit.FiniteProductMoment.weight",
+    "GoldbachCircleToolkit.FiniteProductMoment.full",
+    "GoldbachCircleToolkit.FiniteProductMoment.cutoff"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteProductMomentKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/FiniteProductMomentKitDemo.lean",
+    "docs/attribution.d/FiniteProductMomentKit.md"
+  ]
+}

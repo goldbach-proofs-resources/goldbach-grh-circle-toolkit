@@ -1,0 +1,25 @@
+{
+  "id": "DivisorIntervalKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Average a finite product of signed prime-divisibility weights on any translated interval. The discrepancy is bounded by a product of one plus each absolute coefficient, independent of both endpoints.",
+  "path": "lean/GoldbachCircleToolkit/DivisorIntervalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorInterval.estimate",
+    "GoldbachCircleToolkit.DivisorInterval.step",
+    "GoldbachCircleToolkit.DivisorInterval.divide_range",
+    "GoldbachCircleToolkit.DivisorInterval.invariant",
+    "GoldbachCircleToolkit.DivisorInterval.weight",
+    "GoldbachCircleToolkit.DivisorInterval.total",
+    "GoldbachCircleToolkit.DivisorInterval.mean",
+    "GoldbachCircleToolkit.DivisorInterval.error"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorIntervalKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/DivisorIntervalKitDemo.lean",
+    "docs/attribution.d/DivisorIntervalKit.md"
+  ]
+}

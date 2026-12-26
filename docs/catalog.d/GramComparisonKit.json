@@ -1,0 +1,39 @@
+{
+  "id": "GramComparisonKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Average Bessel bounds from one-sided synthesis comparisons at the analysis coefficients. A square-summable error pairs with the fourth moments of the test vectors.",
+  "path": "lean/GoldbachCircleToolkit/GramComparisonKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GramComparison.Schur.synthesis",
+    "GoldbachCircleToolkit.GramComparison.Schur.bessel_at",
+    "GoldbachCircleToolkit.GramComparison.Schur.bessel",
+    "GoldbachCircleToolkit.GramComparison.bessel_of_comparison",
+    "GoldbachCircleToolkit.GramComparison.bessel",
+    "GoldbachCircleToolkit.GramComparison.Blend.gram_expansion",
+    "GoldbachCircleToolkit.GramComparison.Blend.decorrelate",
+    "GoldbachCircleToolkit.GramComparison.Sample.expand",
+    "GoldbachCircleToolkit.GramComparison.Sample.covariance",
+    "GoldbachCircleToolkit.GramComparison.Sample.symmetric_bound",
+    "GoldbachCircleToolkit.GramComparison.Sample.weighted",
+    "GoldbachCircleToolkit.GramComparison.Coherence.mass",
+    "GoldbachCircleToolkit.GramComparison.Coherence.expand",
+    "GoldbachCircleToolkit.GramComparison.Coherence.pair",
+    "GoldbachCircleToolkit.GramComparison.Coherence.remove",
+    "GoldbachCircleToolkit.GramComparison.Coherence.distinct",
+    "GoldbachCircleToolkit.GramComparison.Coherence.rows",
+    "GoldbachCircleToolkit.GramComparison.Blocks.overlap",
+    "GoldbachCircleToolkit.GramComparison.Blocks.disjoint_blocks"
+  ],
+  "import": "GoldbachCircleToolkit.GramComparisonKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Chebyshev",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

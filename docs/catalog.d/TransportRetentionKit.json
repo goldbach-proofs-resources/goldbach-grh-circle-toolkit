@@ -1,0 +1,29 @@
+{
+  "id": "TransportRetentionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Certify signed Gram mass after arbitrary edge-dependent symmetric deletions in a transport of complex row differences, allowing marginal error.",
+  "path": "lean/GoldbachCircleToolkit/TransportRetentionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TransportRetention.transport",
+    "GoldbachCircleToolkit.TransportRetention.defect",
+    "GoldbachCircleToolkit.TransportRetention.loss",
+    "GoldbachCircleToolkit.TransportRetention.signal",
+    "GoldbachCircleToolkit.TransportRetention.degree",
+    "GoldbachCircleToolkit.TransportRetention.joint",
+    "GoldbachCircleToolkit.TransportRetention.separate",
+    "GoldbachCircleToolkit.TransportRetention.mask_cost",
+    "GoldbachCircleToolkit.TransportRetention.kept",
+    "GoldbachCircleToolkit.TransportRetention.masked_energy",
+    "GoldbachCircleToolkit.TransportRetention.edge_energy",
+    "GoldbachCircleToolkit.TransportRetention.retained_signal"
+  ],
+  "import": "GoldbachCircleToolkit.TransportRetentionKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

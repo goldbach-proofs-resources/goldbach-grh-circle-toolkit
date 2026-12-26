@@ -1,0 +1,11 @@
+{
+  "id": "WindowDiscrepancyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "将前缀和的统一误差转为反射窗口乘积的单层误差和二幂层总误差，允许任意缺层。",
+  "path": "lean/GoldbachCircleToolkit/WindowDiscrepancyKit.lean",
+  "import": "GoldbachCircleToolkit.WindowDiscrepancyKit",
+  "imports": ["Mathlib"],
+  "symbols": ["inc", "reflected", "inc_sub_le", "reflected_sub_le", "dyadic_sqrt_sum_le", "dyadic_reflected_sub_le"],
+  "references": ["lean/Examples/WindowDiscrepancyKitDemo.lean", "docs/attribution.d/WindowDiscrepancyKit.md"]
+}

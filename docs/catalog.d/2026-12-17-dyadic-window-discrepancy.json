@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-17-dyadic-window-discrepancy",
+  "kind": "document",
+  "stage": "harmonic",
+  "summary": "研究稿。构造固定稀疏序列，在逐窗平方根抵消、固定模数分布及两类配对上界下，多个二幂层仍同向叠加。",
+  "path": "docs/attempts/2026-12-17-dyadic-window-discrepancy.md",
+  "references": [
+    "docs/attempts/index.d/2026-12-17-dyadic-window-discrepancy.md",
+    "docs/attribution.d/2026-12-17-dyadic-window-discrepancy.md",
+    "docs/attempts/2026-12-17-dyadic-window-discrepancy/wave_check.py",
+    "lean/GoldbachCircleToolkit/WindowDiscrepancyKit.lean"
+  ]
+}

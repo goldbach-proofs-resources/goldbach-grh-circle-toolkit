@@ -1,0 +1,11 @@
+{
+  "id": "super_litmus_gate_v45",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "Cross-workstation Super-Litmus Gate v4.5 (G1++-G7++), 9 irreducible failure archetypes (A1-A9 across all 394 goldbach-frontier entries + toolkit barriers/attempts/literature), distilled positive invariants, and 5 dual Must-Achieve crossing conditions (M1-M5).",
+  "path": "docs/research/SUPER_LITMUS_GATE_V45_AND_FAILURE_ESSENCE.md",
+  "references": [
+    "scripts/super_gate_xray.py",
+    "docs/attribution.d/super_litmus_gate_v45.md"
+  ]
+}

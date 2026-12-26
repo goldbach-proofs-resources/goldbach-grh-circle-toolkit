@@ -46,7 +46,7 @@ theorem malformed :
     scan marked upperRoot 0 8 (leftRows ++ [(9, 3)]) = none := by
   decide +kernel
 
-theorem sqrt_sum_le :
+theorem sqrtSumLeDemo :
     (∑ i ∈ Ico (0 : ℕ) 16, if 3 ∣ i then Real.sqrt i else 0) ≤ 16 := by
   have hs (i w v : ℕ) (_ : marked i = true) (hv : upperRoot i w = some v) :
       Real.sqrt i ≤ Nat.castAddMonoidHom ℝ v := by

@@ -44,7 +44,7 @@ theorem boundary_energy :
   norm_num [restrictTo]
 
 /-- With congruent shifts, the bound uses one class regardless of the modulus. -/
-theorem same_class (h : (a : ZMod q) = (b : ZMod q))
+theorem sameClassDemo (h : (a : ZMod q) = (b : ZMod q))
     (J : ZMod q → ℝ) (f : ℤ → ℝ) (hJ : ∀ r, |J r| ≤ 1) (hf : ∀ x, |f x| ≤ 1) :
     (∑ p ∈ W, J p * D p * (f (p + a) - f (p + b))) ^ 2 ≤
       ((outputs (difference a b) W).card : ℝ) *

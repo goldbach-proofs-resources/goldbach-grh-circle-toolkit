@@ -55,3 +55,29 @@ python scripts/ci_pr_gate.py evaluate --pr 161 --fail-on-blocked
 # 4. 零 Token 扫描全仓待处理 PR 队列并计算无冲突连续合并批次
 python scripts/ci_pr_gate.py queue
 ```
+
+## 四、提前评审与候选组复核
+
+先用只读概览找出当前可以开始审阅的主分支 PR。命令只调用 `gh pr list`，不拉取 PR 代码，不执行测试，不批准或合并。默认最多 30 条，可按需提高上限。
+
+```bash
+python scripts/ci_pr_gate.py queue --overview --limit 50
+python scripts/ci_pr_gate.py queue --overview --limit 50 --json
+```
+
+| 下一步 | 含义 |
+|---|---|
+| `REVIEW_NOW` | 两项必需检查均由预期工作流报告成功。即使落后 main，也可先看数学与归属。优先显示距检查通过最久的项。 |
+| `SYNC_AND_RECHECK` | GitHub 显示已批准但落后 main。同步后必须按新 SHA 重查审批和所有检查。 |
+| `WAIT_CHECKS` / `FIX_CHECKS` | 检查不全、未完成或需要修改。跳过的检查不能证明通过。 |
+| `DRAFT` / `AUTHOR_CHANGES` / `RESOLVE_CONFLICT` | 等待作者处理。 |
+| `CHECK_PROTECTION` / `REFRESH` | 保护规则仍有阻挡或快照不确定，须复核最新状态。 |
+| `VERIFY_FOR_QUEUE` | 查阅 GitHub 上的独立审批和门禁回执，确认能否进入队列。概览没有逐文件所有者信息。 |
+
+`seconds_since_checks` 从两项必需检查中较晚的完成时间计算。缺少可靠时间时为 null。它可能包含草稿时间，不能代表人工等待。完整 `queue` 还会抓取分支、核对 head、模拟候选树并报告 `OWNER_REVIEW` 或 `FIX_LOCAL_GATES`。其文本无冲突批次没有验证组合后的数学依赖。两种队列都不能签发合并许可，完整队列每项的 `weak_model_can_approve_and_merge` 均为 false。单 PR 的正式 evaluate 回执规则保持不变。
+
+### 启用 GitHub 合并队列之前
+
+两项必需工作流监听 [merge_group](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#merge_group) 的检查请求。组内较早的 PR 可能已经在最后一次合并的第一父提交中。工作流按事件提供的 base 和 head 核对祖先关系与实际 checkout，并从受信基准比较整个组。缺少或不一致的 SHA 必须失败。组检查需要完整历史，普通 PR 仍只取两层。
+
+受信 main 必须先包含支持 `evaluate --merge-group` 的脚本。组检查成功只对该候选组合有效，不能替代任何单独 PR 的批准。前项失败、退出或更新后须重新检查新组合。变更不会启用队列、修改分支保护或自动合并。可先查看[组织沙箱回放](https://github.com/goldbach-proofs-resources/ci-auto-merge-sandbox/pull/7)核对审批时间对并行收益的影响。

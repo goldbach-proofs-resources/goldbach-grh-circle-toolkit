@@ -1,0 +1,24 @@
+{
+  "id": "RowwiseBilinearReconstructionKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Finite complex bilinear reconstruction under arbitrary bounded joint weights, with row-dependent l1 budgets for both mixed terms and the quadratic error; no symmetry or weight separation is required.",
+  "path": "lean/GoldbachCircleToolkit/RowwiseBilinearReconstructionKit.lean",
+  "import": "GoldbachCircleToolkit.RowwiseBilinearReconstructionKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/RowwiseBilinearReconstructionKitDemo.lean",
+    "docs/attribution.d/RowwiseBilinearReconstructionKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.rowMass",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.correlate",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.norm_correlate_le_of_rows",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.reconstruction_identity",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.reconstruction_error_le",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.mixed_reconstruction_error_le",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.mixed_reconstruction_error_left_le",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.quadratic_reconstruction_error_le",
+    "GoldbachCircleToolkit.RowwiseBilinearReconstruction.component_reconstruction_error_le"
+  ]
+}

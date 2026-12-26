@@ -1,0 +1,40 @@
+{
+  "id": "DivisorProfileKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Factor weighted least-common-multiple kernels, retain complex cancellation and control overlapping divisor clusters.",
+  "path": "lean/GoldbachCircleToolkit/DivisorProfileKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorProfile.DivisorGram.incidence_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorGram.divisor_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorGram.gcd_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.kernel_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.weighted_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.feature",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.gram_eq",
+    "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.nonneg_iff",
+    "GoldbachCircleToolkit.DivisorProfile.ProfileGram.sum_eq",
+    "GoldbachCircleToolkit.DivisorProfile.ProfileGram.lcm_sum_eq",
+    "GoldbachCircleToolkit.DivisorProfile.ClusterTail.cluster_sq",
+    "GoldbachCircleToolkit.DivisorProfile.ClusterTail.weighted_le",
+    "GoldbachCircleToolkit.DivisorProfile.ClusterTail.total_le",
+    "GoldbachCircleToolkit.DivisorProfile.ClusterTail.divisor_tail_le",
+    "GoldbachCircleToolkit.DivisorProfile.PhaseSieve.weighted_cs",
+    "GoldbachCircleToolkit.DivisorProfile.PhaseSieve.sparse_split",
+    "GoldbachCircleToolkit.DivisorProfile.PhaseSieve.combine_rows",
+    "GoldbachCircleToolkit.DivisorProfile.ProfileDual.pairing_sq",
+    "GoldbachCircleToolkit.DivisorProfile.ProfileDual.response_sq",
+    "GoldbachCircleToolkit.DivisorProfile.SignWitness.extract",
+    "GoldbachCircleToolkit.DivisorProfile.SignWitness.point_le",
+    "GoldbachCircleToolkit.DivisorProfile.SignWitness.total_le",
+    "GoldbachCircleToolkit.DivisorProfile.SignWitness.exists_net"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorProfileKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.Tactic.Ring"
+  ]
+}

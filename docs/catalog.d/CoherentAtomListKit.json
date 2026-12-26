@@ -1,0 +1,38 @@
+{
+  "id": "CoherentAtomListKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Choose one exceptional list for arbitrarily many atom families with a finite label set and inter-label coherence. Bound the total positive excess and transfer it to weighted incidence estimates.",
+  "path": "lean/GoldbachCircleToolkit/CoherentAtomListKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CoherentAtomList.ListBound.card_mul_sq_le",
+    "GoldbachCircleToolkit.CoherentAtomList.ListBound.card_mul_sub_le",
+    "GoldbachCircleToolkit.CoherentAtomList.ExcessList.sum_excess_le",
+    "GoldbachCircleToolkit.CoherentAtomList.UniformList.exists_list",
+    "GoldbachCircleToolkit.CoherentAtomList.IncidenceBound.incidence",
+    "GoldbachCircleToolkit.CoherentAtomList.RowTransfer.row_transfer",
+    "GoldbachCircleToolkit.CoherentAtomList.CommonWitness.exists_global",
+    "GoldbachCircleToolkit.CoherentAtomList.CommonWitness.mean_le_tail",
+    "GoldbachCircleToolkit.CoherentAtomList.GreedyFit.step",
+    "GoldbachCircleToolkit.CoherentAtomList.GreedyFit.approx",
+    "GoldbachCircleToolkit.CoherentAtomList.PacketSplit.energy_error",
+    "GoldbachCircleToolkit.CoherentAtomList.SignChoice.choose_step",
+    "GoldbachCircleToolkit.CoherentAtomList.SignChoice.exists_signs_on",
+    "GoldbachCircleToolkit.CoherentAtomList.SignChoice.exists_signs",
+    "GoldbachCircleToolkit.CoherentAtomList.SignChoice.exists_subset",
+    "GoldbachCircleToolkit.CoherentAtomList.Families.joint_list",
+    "GoldbachCircleToolkit.CoherentAtomList.Families.signed_witness",
+    "GoldbachCircleToolkit.CoherentAtomList.Families.joint_incidence"
+  ],
+  "import": "GoldbachCircleToolkit.CoherentAtomListKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "GoldbachCircleToolkit.CyclicSupportEnergyKit"
+  ]
+}

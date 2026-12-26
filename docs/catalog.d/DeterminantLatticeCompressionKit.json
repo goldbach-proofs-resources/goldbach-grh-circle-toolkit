@@ -1,0 +1,29 @@
+{
+  "id": "DeterminantLatticeCompressionKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Normalize determinants on an integer congruence lattice by an exact shear and division, construct a common slope from a coprime pivot, and transport primitive vectors, finite cardinalities and arbitrary joint weighted sums without separating their weights.",
+  "path": "lean/GoldbachCircleToolkit/DeterminantLatticeCompressionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.det",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.InLattice",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.expand",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.compress",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.expand_compress",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.compress_expand",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.compress_injOn",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.card_image_compress",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.det_compress",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.normalized_det",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.exists_common_slope",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.primitive_compress_iff",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.joint_sum_compress",
+    "GoldbachCircleToolkit.DeterminantLatticeCompression.weighted_det_compress"
+  ],
+  "references": [
+    "lean/Examples/DeterminantLatticeCompressionKitDemo.lean",
+    "docs/attribution.d/DeterminantLatticeCompressionKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DeterminantLatticeCompressionKit",
+  "imports": ["Mathlib"]
+}

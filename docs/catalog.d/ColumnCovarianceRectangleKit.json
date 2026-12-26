@@ -1,0 +1,50 @@
+{
+  "id": "ColumnCovarianceRectangleKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Lower bound a four-corner average using a bounded column test, extract a rectangle of ones in a binary matrix, and recover a common center for shifted product labels.",
+  "path": "lean/GoldbachCircleToolkit/ColumnCovarianceRectangleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.avg",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.avg_le",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.avg_const",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.scale",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.scaleR",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.subAvg",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.exchange",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.cs",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.square",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.col",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.density",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.C4",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.cov",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.twoCopies",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.moment",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.varId",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.centered",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.refined",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.gain",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.cell",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.corners",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.center",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.mixed",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.natCenter",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.off",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.avg_congr",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.loose",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.distinctGain",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.positiveCell",
+    "GoldbachCircleToolkit.ColumnCovarianceRectangleKit.extract"
+  ],
+  "references": [
+    "lean/Examples/ColumnCovarianceRectangleKitDemo.lean",
+    "docs/attribution.d/ColumnCovarianceRectangleKit.md"
+  ],
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.ColumnCovarianceRectangleKit"
+}

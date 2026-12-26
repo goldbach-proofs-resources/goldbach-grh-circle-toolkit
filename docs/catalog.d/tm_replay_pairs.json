@@ -1,0 +1,19 @@
+{
+  "id": "tm_replay_pairs",
+  "kind": "experiment",
+  "stage": "verify",
+  "summary": "重放用户提供的二符号数对机，核对头相对整带。参考模式另测 Cryptids 19 态机的单轮计时与过界序列。",
+  "path": "docs/attempts/2026-12-26-tm-boundary-capacity/replay_pairs.py",
+  "argv": [
+    "python",
+    "docs/attempts/2026-12-26-tm-boundary-capacity/replay_pairs.py",
+    "machine.txt",
+    "--reference"
+  ],
+  "requires": "Python 3.10+ standard library; supply the documented reference table",
+  "output": "有限轨迹及核对结果；达到步数上限时返回未定，不是全称证明。",
+  "references": [
+    "docs/attempts/2026-12-26-tm-boundary-capacity.md",
+    "docs/attribution.d/tm_replay_pairs.md"
+  ]
+}

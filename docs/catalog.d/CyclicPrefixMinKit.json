@@ -1,0 +1,35 @@
+{
+  "id": "CyclicPrefixMinKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "For a periodic real sequence, sum the positive parts of the least nonempty prefix sums over all cyclic starts. The result is the positive part of the period sum.",
+  "path": "lean/GoldbachCircleToolkit/CyclicPrefixMinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.nonemptyRange",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.windowMin",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.positiveMin",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.lower",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.at_offset",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.at_start",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.bounds",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.shift",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.recur",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.increment",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.total",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.partialSum",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.forward",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.spec",
+    "GoldbachCircleToolkit.CyclicPrefixMinKit.cyclic"
+  ],
+  "references": [
+    "lean/Examples/CyclicPrefixMinKitDemo.lean",
+    "docs/attribution.d/CyclicPrefixMinKit.md"
+  ],
+  "imports": [
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "import": "GoldbachCircleToolkit.CyclicPrefixMinKit"
+}

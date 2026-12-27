@@ -1,0 +1,47 @@
+{
+  "id": "PolynomialSumMomentKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound equal polynomial sums on integer tuples by the number of feasible lower power sum differences times the number of simultaneous moment equalities.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialSumMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.pairs",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.fiber",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.by_value",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.twice_mul",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.cross",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.translate",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.diff",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.joint",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.possible",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.Determines",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.one_difference",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.transfer",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.covered",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.coefficient",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.linear",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.moment",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.lower",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.combine",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.poly",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.total",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.expand",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.system",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.system_eq",
+    "GoldbachCircleToolkit.PolynomialSumMomentKit.polynomial"
+  ],
+  "references": [
+    "lean/Examples/PolynomialSumMomentKitDemo.lean",
+    "docs/attribution.d/PolynomialSumMomentKit.md"
+  ],
+  "imports": [
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Algebra.Group.Prod",
+    "Mathlib.Algebra.Group.Pi.Basic",
+    "Mathlib.Algebra.Group.Hom.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialSumMomentKit"
+}

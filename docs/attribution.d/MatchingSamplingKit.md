@@ -22,8 +22,8 @@ cells sharing a row or column, and q/(q−1) otherwise.
 For other sampling designs supply the pair matrix in `matching_second`.
 Writing S for the total, E for the sum of squares, and R and C for
 the sums of squared row and column totals, the result is
-(N+L)E + L(S²−R−C). Use `collision_eq` to convert each ordered-pair
-sum into a sum over labels. With N > 1 rows and L = N/(N−1),
+(N+L)E + L(S²−R−C). Use `SignedCollisionKit.collision_energy` to convert
+each ordered-pair sum into a sum over labels. With N > 1 rows and L = N/(N−1),
 `matching_variance_le` bounds the second moment minus S². To interpret
 this difference as a variance, check normalization and unbiasedness.
 For the affine sampler, `estimate_variance_eq` gives that step explicitly.
@@ -35,6 +35,8 @@ developed for this project with OpenAI Codex (GPT-6.3 Astra).
 The methods are classical inverse-probability weighting, affine
 interpolation, finite second moments and Cauchy–Schwarz.
 No mathematical priority is claimed. No third-party proof code was
-copied or adapted. This module imports only Mathlib and uses only
-the standard kernel axiom allowance.
+copied or adapted. Alongside Mathlib this module reuses the toolkit’s
+[SignedCollisionKit](../../lean/GoldbachCircleToolkit/SignedCollisionKit.lean)
+by @Asaiuta for the ordered collision sets, the column energy identity
+and the row bound via `collision_cauchy`. It uses only the standard kernel axioms.
 No independent human verification is claimed.

@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.SignedCollisionKit
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
@@ -30,26 +31,14 @@ private theorem expand :
   refine sum_congr rfl fun j _ => ?_
   exact sum_congr rfl fun t _ => by ring
 
-/-- The ordered pairs include the diagonal. -/
-noncomputable def collision [DecidableEq ρ] (p : ι → ρ) : ℝ :=
-  ∑ i ∈ I, ∑ j ∈ I, A i * A j * (if p i = p j then 1 else 0)
-
-/-- Empty rows may be included in the set of row labels. -/
-theorem collision_eq [DecidableEq ρ] (p : ι → ρ) (U : Finset ρ)
-    (hp : ∀ i ∈ I, p i ∈ U) :
-    collision I A p = ∑ u ∈ U, (∑ i ∈ I, if p i = u then A i else 0) ^ 2 := by
-  unfold collision
-  simp only [sq, sum_mul, mul_sum]
-  rw [sum_comm (s := U)]
-  refine sum_congr rfl fun i hi => ?_
-  rw [sum_comm (s := U)]
-  refine sum_congr rfl fun j _ => ?_
-  rw [sum_eq_single_of_mem (p i) (hp i hi)]
-  · by_cases he : p i = p j
-    · simp [he, mul_comm]
-    · simp [he, Ne.symm he]
-  · intro u _ hu
-    simp [Ne.symm hu]
+private theorem expand_collisions [DecidableEq ρ] (p : ι → ρ) :
+    (∑ e ∈ SignedCollisionKit.collisions I p, A e.1 * A e.2) =
+      ∑ i ∈ I, ∑ j ∈ I, A i * A j * (if p i = p j then 1 else 0) := by
+  rw [SignedCollisionKit.collisions, sum_filter, sum_product]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  by_cases h : p i = p j
+  · simp [h]
+  · simp [h, Ne.symm h]
 
 variable [DecidableEq ι] [DecidableEq ρ] [DecidableEq σ]
     (r : ι → ρ) (c : ι → σ) {N L : ℝ}
@@ -63,25 +52,21 @@ theorem matching_second
       L * (1 - (if r i = r j then 1 else 0) - (if c i = c j then 1 else 0))) :
     ∑ t ∈ T, w t * (∑ i ∈ I, A i * X i t) ^ 2 =
       (N + L) * (∑ i ∈ I, A i ^ 2) +
-      L * ((∑ i ∈ I, A i) ^ 2 - collision I A r - collision I A c) := by
+      L * ((∑ i ∈ I, A i) ^ 2 -
+        (∑ e ∈ SignedCollisionKit.collisions I r, A e.1 * A e.2) -
+        (∑ e ∈ SignedCollisionKit.collisions I c, A e.1 * A e.2)) := by
   have diag : (∑ i ∈ I, A i ^ 2) =
       ∑ i ∈ I, ∑ j ∈ I, A i * A j * (if i = j then 1 else 0) := by
     refine sum_congr rfl fun i hi => ?_
     simp [mul_ite, hi, sq]
   rw [expand, diag, sq]
-  unfold collision
+  rw [expand_collisions I A r, expand_collisions I A c]
   simp only [sum_mul, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
   refine sum_congr rfl fun i hi => sum_congr rfl fun j hj => ?_
   rw [← mul_sum, h i hi j hj]
   ring
 
 end Moments
-
-/-- Apply to the row totals of the array. -/
-private theorem row_energy {α : Type*} (T : Finset α) (r : α → ℝ) :
-    (∑ i ∈ T, r i) ^ 2 ≤ (T.card : ℝ) * ∑ i ∈ T, (r i) ^ 2 := by
-  simpa only [one_mul, one_pow, sum_const, nsmul_eq_mul, mul_one] using
-    sum_mul_sq_le_sq_mul_sq T (fun _ => (1 : ℝ)) r
 
 /-- The supplied second moment retains both row and column exclusions. -/
 private theorem variance_le {N S E R C B : ℝ} (hN : 1 < N)
@@ -106,18 +91,13 @@ theorem matching_variance_le {ι τ ρ σ : Type*}
       N / (N - 1) * (1 - (if r i = r j then 1 else 0) - (if c i = c j then 1 else 0))) :
     (∑ t ∈ T, w t * (∑ i ∈ I, A i * X i t) ^ 2) - (∑ i ∈ I, A i) ^ 2 ≤
        N ^ 2 / (N - 1) * ∑ i ∈ I, A i ^ 2 := by
-  refine variance_le (R := collision I A r)
-    (C := collision I A c) hN ?_ ?_ ?_
+  refine variance_le (R := ∑ e ∈ SignedCollisionKit.collisions I r, A e.1 * A e.2)
+    (C := ∑ e ∈ SignedCollisionKit.collisions I c, A e.1 * A e.2) hN ?_ ?_ ?_
   · rw [matching_second I T A w X r c (N := N) (L := N / (N-1)) h]
     ring
-  · have he := row_energy U (fun u => ∑ i ∈ I, if r i = u then A i else 0)
-    have ht : (∑ u ∈ U, ∑ i ∈ I, if r i = u then A i else 0) = ∑ i ∈ I, A i := by
-      rw [sum_comm]
-      exact sum_congr rfl fun i hi => by simp [hr i hi]
-    rw [ht, hcard] at he
-    rw [collision_eq I A r U hr]
-    exact he
-  · rw [collision_eq I A c V hc]
+  · rw [← hcard]
+    exact SignedCollisionKit.collision_cauchy I r A U hr
+  · rw [SignedCollisionKit.collision_energy I c A V hc]
     exact sum_nonneg fun i _ => sq_nonneg _
 
 section Affine

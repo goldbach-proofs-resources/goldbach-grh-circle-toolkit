@@ -5,8 +5,6 @@
   "summary": "Compute the second moment of a signed array under a prescribed matching pair law. Uniform nonconstant affine maps of a finite field realize the law and give an unbiased total estimator with a mean squared error bound.",
   "path": "lean/GoldbachCircleToolkit/MatchingSamplingKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.MatchingSampling.collision",
-    "GoldbachCircleToolkit.MatchingSampling.collision_eq",
     "GoldbachCircleToolkit.MatchingSampling.matching_second",
     "GoldbachCircleToolkit.MatchingSampling.matching_variance_le",
     "GoldbachCircleToolkit.MatchingSampling.two_hits",
@@ -24,6 +22,7 @@
   ],
   "import": "GoldbachCircleToolkit.MatchingSamplingKit",
   "imports": [
+    "GoldbachCircleToolkit.SignedCollisionKit",
     "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
     "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
     "Mathlib.Basic.Real.Basic",

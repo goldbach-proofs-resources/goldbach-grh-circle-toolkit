@@ -503,52 +503,6 @@ theorem threshold (n : ℕ) (A T : ℕ → E) (b : ℕ → ℝ) {δ : ℝ}
 
 end EnergyDecrement
 
-/-! Weighted scatter and independent resampling of a whole vector. -/
-namespace WeightedScatter
-open Finset
-open scoped RealInnerProductSpace
-
-variable {I E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- Normalization alone suffices, including for signed real weights. -/
-theorem parallel_axis (s : Finset I) (p : I → ℝ) (hp : ∑ i ∈ s, p i = 1)
-    (x : I → E) (y : E) :
-    (∑ i ∈ s, p i * ‖x i - y‖ ^ 2) =
-      (∑ i ∈ s, p i * ‖x i - ∑ j ∈ s, p j • x j‖ ^ 2) +
-        ‖(∑ j ∈ s, p j • x j) - y‖ ^ 2 := by
-  have expand (z : E) :
-      (∑ i ∈ s, p i * ‖x i - z‖ ^ 2) =
-        (∑ i ∈ s, p i * ‖x i‖ ^ 2) - 2 * ⟪∑ i ∈ s, p i • x i, z⟫ + ‖z‖ ^ 2 := by
-    have term (i : I) : p i * ‖x i - z‖ ^ 2 =
-        p i * ‖x i‖ ^ 2 - 2 * ⟪p i • x i, z⟫ + p i * ‖z‖ ^ 2 := by
-      rw [norm_sub_sq_real, real_inner_smul_left]
-      ring
-    simp only [term, sum_add_distrib, sum_sub_distrib, ← sum_inner, ← mul_sum,
-      ← sum_mul, hp, one_mul]
-  rw [expand y, expand, real_inner_self_eq_norm_sq, norm_sub_sq_real]
-  ring
-
-/-- Ordered independent draws include the diagonal. -/
-theorem scatter (s : Finset I) (p : I → ℝ) (hp : ∑ i ∈ s, p i = 1) (x : I → E) :
-    (∑ i ∈ s, p i * ‖x i - ∑ j ∈ s, p j • x j‖ ^ 2) =
-      (1 / 2 : ℝ) * ∑ i ∈ s, ∑ j ∈ s, p i * p j * ‖x i - x j‖ ^ 2 := by
-  let m := ∑ j ∈ s, p j • x j
-  let V := ∑ i ∈ s, p i * ‖x i - m‖ ^ 2
-  have pairs : (∑ i ∈ s, ∑ j ∈ s, p i * p j * ‖x i - x j‖ ^ 2) =
-      ∑ j ∈ s, (V * p j + p j * ‖x j - m‖ ^ 2) := by
-    rw [sum_comm]
-    refine sum_congr rfl fun j _ => ?_
-    rw [norm_sub_rev (x j) m, mul_comm V, ← mul_add]
-    change _ = p j * ((∑ i ∈ s, p i * ‖x i - m‖ ^ 2) + ‖m - x j‖ ^ 2)
-    unfold m
-    rw [← parallel_axis s p hp x (x j), mul_sum]
-    exact sum_congr rfl fun i _ => by ring
-  rw [pairs, sum_add_distrib, ← mul_sum, hp]
-  change V = (1 / 2 : ℝ) * (V * 1 + V)
-  ring
-
-end WeightedScatter
-
 /-! Exact weighted least squares along a common unit direction. -/
 namespace CenteredCost
 open Finset

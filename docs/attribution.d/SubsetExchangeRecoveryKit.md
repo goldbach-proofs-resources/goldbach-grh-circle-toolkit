@@ -17,6 +17,8 @@ retains at least D (B/D)^(-θ) in average product mass. The same data bound
 the sum of the weighted coordinate losses by D log(B/D). The proof combines
 `SubsetExchange.subset_exchange`, `PowerRecovery.recover_of_exp_le` and
 `LogExchange.product_loss`. The subset choices may be dependent.
+The exponential comparison in `subset_exchange` uses Mathlib's
+`convexOn_exp.map_sum_le` directly.
 `DegreeCost.weighted` pays for a factor of two per selected coordinate,
 which gives a 2^(-k) tail once the corresponding moment is bounded.
 

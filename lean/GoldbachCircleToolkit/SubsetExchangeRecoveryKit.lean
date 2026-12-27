@@ -41,7 +41,7 @@ noncomputable def R (w : A → G → ℝ) (b : G → E) (a : A) : E :=
 variable {w : A → G → ℝ}
 
 omit [Fintype A] in
-theorem marginal_nonneg (hw : ∀ a g, 0 ≤ w a g) (a : A) : 0 ≤ marginal w a :=
+private theorem marginal_nonneg (hw : ∀ a g, 0 ≤ w a g) (a : A) : 0 ≤ marginal w a :=
   sum_nonneg fun g _ => hw a g
 
 omit [Fintype A] in
@@ -342,11 +342,6 @@ open Finset
 
 variable {A K : Type*}
 
-theorem weighted_exp (t : Finset A) (w y : A → ℝ)
-    (hw : ∀ a ∈ t, 0 ≤ w a) (hw1 : ∑ a ∈ t, w a = 1) :
-    Real.exp (∑ a ∈ t, w a * y a) ≤ ∑ a ∈ t, w a * Real.exp (y a) := by
-  exact convexOn_exp.map_sum_le (p := y) hw hw1 (fun _ _ => Set.mem_univ _)
-
 variable [DecidableEq K]
 
 theorem log_average (s : Finset K) (t : Finset A) (S : A → Finset K)
@@ -378,9 +373,10 @@ theorem subset_exchange (s : Finset K) (t : Finset A) (S : A → Finset K)
     (hm : ∀ k ∈ s, ∑ a ∈ t with k ∈ S a, w a ≤ θ) :
     Real.exp (θ * ∑ k ∈ s, Real.log (x k)) ≤ ∑ a ∈ t, w a * ∏ k ∈ S a, x k := by
   refine (Real.exp_le_exp.mpr (log_average s t S w x hS hx hm)).trans ?_
-  refine (weighted_exp t w (fun a => Real.log (∏ k ∈ S a, x k)) hw hw1).trans_eq ?_
+  refine (convexOn_exp.map_sum_le (p := fun a => Real.log (∏ k ∈ S a, x k))
+    hw hw1 (fun _ _ => Set.mem_univ _)).trans_eq ?_
   refine sum_congr rfl fun a ha => ?_
-  rw [Real.exp_log (prod_pos fun k hk => (hx k (hS a ha hk)).1)]
+  rw [smul_eq_mul, Real.exp_log (prod_pos fun k hk => (hx k (hS a ha hk)).1)]
 
 end SubsetExchange
 

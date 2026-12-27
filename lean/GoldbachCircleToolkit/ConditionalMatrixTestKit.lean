@@ -553,7 +553,8 @@ open Finset
 
 variable {K A D : Type*} [DecidableEq K]
 
-/-- Two small supports must jointly miss some coordinate of a larger mismatch set. -/
+/-- Use this witness when one uncovered coordinate suffices. For several
+missing coordinates, `pair_sum` charges their individual costs directly. -/
 theorem missing_axis {B I J : Finset K} (h : I.card + J.card < B.card) :
     (B \ (I ∪ J)).Nonempty := by
   obtain ⟨b, hb, hn⟩ := not_subset.mp (show ¬ B ⊆ I ∪ J from fun hs =>

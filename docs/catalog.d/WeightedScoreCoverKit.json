@@ -27,8 +27,6 @@
     "GoldbachCircleToolkit.WeightedScoreCover.EnergyDecrement.step",
     "GoldbachCircleToolkit.WeightedScoreCover.EnergyDecrement.iterate",
     "GoldbachCircleToolkit.WeightedScoreCover.EnergyDecrement.threshold",
-    "GoldbachCircleToolkit.WeightedScoreCover.WeightedScatter.parallel_axis",
-    "GoldbachCircleToolkit.WeightedScoreCover.WeightedScatter.scatter",
     "GoldbachCircleToolkit.WeightedScoreCover.CenteredCost.L",
     "GoldbachCircleToolkit.WeightedScoreCover.CenteredCost.D",
     "GoldbachCircleToolkit.WeightedScoreCover.CenteredCost.expand",

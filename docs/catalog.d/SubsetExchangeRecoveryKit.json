@@ -7,7 +7,6 @@
   "symbols": [
     "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.marginal",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.R",
-    "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.marginal_nonneg",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.row_inner",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.adjoint",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.ExchangeKernel.variance",
@@ -29,7 +28,6 @@
     "GoldbachCircleToolkit.SubsetExchangeRecovery.LazyExchange.product_lower",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.LazyExchange.weighted",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.LazyExchange.noisy",
-    "GoldbachCircleToolkit.SubsetExchangeRecovery.SubsetExchange.weighted_exp",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.SubsetExchange.log_average",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.SubsetExchange.subset_exchange",
     "GoldbachCircleToolkit.SubsetExchangeRecovery.PowerRecovery.tangent",

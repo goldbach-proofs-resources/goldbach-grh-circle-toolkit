@@ -1,0 +1,23 @@
+{
+  "id": "OddPerfectFamily385Kit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unconditional cubic-edge density bounds and 12-stage Family-385 structural reduction (sources, core, load, peeling, return, spectral, transfer, matching, and clean support) for odd perfect upward-order graphs.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectFamily385Kit.lean",
+  "import": "GoldbachCircleToolkit.OddPerfectFamily385Kit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrderCoreKit"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectFamily385KitDemo.lean",
+    "docs/attribution.d/OddPerfectFamily385Kit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.cubic_density",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.core_bound",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.local_transfer",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.clean_upper",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.clean_shared"
+  ]
+}

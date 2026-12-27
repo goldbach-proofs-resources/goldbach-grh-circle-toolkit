@@ -1,0 +1,35 @@
+{
+  "id": "SignedLevelSetKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound a signed weighted sum by comparing counts in opposite tails on each upper level set. It suffices to check observed real values and the two upper endpoints.",
+  "path": "lean/GoldbachCircleToolkit/SignedLevelSetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedLevelSetKit.upper",
+    "GoldbachCircleToolkit.SignedLevelSetKit.endpoint",
+    "GoldbachCircleToolkit.SignedLevelSetKit.layers",
+    "GoldbachCircleToolkit.SignedLevelSetKit.tailSign",
+    "GoldbachCircleToolkit.SignedLevelSetKit.excess",
+    "GoldbachCircleToolkit.SignedLevelSetKit.levelExcess",
+    "GoldbachCircleToolkit.SignedLevelSetKit.levelSize",
+    "GoldbachCircleToolkit.SignedLevelSetKit.tailSign_eq",
+    "GoldbachCircleToolkit.SignedLevelSetKit.sum_tailSign",
+    "GoldbachCircleToolkit.SignedLevelSetKit.threshold_loss",
+    "GoldbachCircleToolkit.SignedLevelSetKit.unweighted_bound",
+    "GoldbachCircleToolkit.SignedLevelSetKit.Test",
+    "GoldbachCircleToolkit.SignedLevelSetKit.weighted_bound",
+    "GoldbachCircleToolkit.SignedLevelSetKit.weighted_bound_of_all"
+  ],
+  "references": [
+    "lean/Examples/SignedLevelSetKitDemo.lean",
+    "docs/attribution.d/SignedLevelSetKit.md"
+  ],
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.SignedLevelSetKit"
+}

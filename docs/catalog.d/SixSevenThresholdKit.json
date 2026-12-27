@@ -1,0 +1,38 @@
+{
+  "id": "SixSevenThresholdKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Peak bounds for a nonlinear two-neighbour recurrence on finite permutations. With isolated full sites, a peak of 1/4 forces a stride-two run of seven. Includes a fifteen-cycle example and a fixed-point lift for general neighbour maps.",
+  "path": "lean/GoldbachCircleToolkit/SixSevenThresholdKit.lean",
+  "import": "GoldbachCircleToolkit.SixSevenThresholdKit",
+  "imports": [
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Algebra.Ring.Fin",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Logic.Equiv.Defs",
+    "Mathlib.Logic.Function.Iterate",
+    "Mathlib.Order.CompleteLatticeIntervals",
+    "Mathlib.Order.FixedPoints",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.SplitIfs"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.SixSevenThreshold.subsolution_le_supersolution",
+    "GoldbachCircleToolkit.SixSevenThreshold.six_bound",
+    "GoldbachCircleToolkit.SixSevenThreshold.equilibrium_above",
+    "GoldbachCircleToolkit.SixSevenThreshold.sevenField",
+    "GoldbachCircleToolkit.SixSevenThreshold.sevenNumerator",
+    "GoldbachCircleToolkit.SixSevenThreshold.seven_integer_certificate",
+    "GoldbachCircleToolkit.SixSevenThreshold.seven_integer_tight",
+    "GoldbachCircleToolkit.SixSevenThreshold.seven_pattern",
+    "GoldbachCircleToolkit.SixSevenThreshold.sevenLower",
+    "GoldbachCircleToolkit.SixSevenThreshold.seven_lower_certificate",
+    "GoldbachCircleToolkit.SixSevenThreshold.seven_attained"
+  ],
+  "references": [
+    "lean/Examples/SixSevenThresholdKitDemo.lean",
+    "docs/attribution.d/SixSevenThresholdKit.md"
+  ]
+}

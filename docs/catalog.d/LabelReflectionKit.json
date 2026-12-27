@@ -1,0 +1,22 @@
+{
+  "id": "LabelReflectionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Restrict real Gram sums to equal labels and bound one orientation from below using a nonempty finite label cover and an upper bound for the remainder.",
+  "path": "lean/GoldbachCircleToolkit/LabelReflectionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LabelReflection.group_pair",
+    "GoldbachCircleToolkit.LabelReflection.group_sq",
+    "GoldbachCircleToolkit.LabelReflection.label_bound",
+    "GoldbachCircleToolkit.LabelReflection.vector_bound",
+    "GoldbachCircleToolkit.LabelReflection.split_sum",
+    "GoldbachCircleToolkit.LabelReflection.oriented_lower",
+    "GoldbachCircleToolkit.LabelReflection.skew_bound"
+  ],
+  "import": "GoldbachCircleToolkit.LabelReflectionKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

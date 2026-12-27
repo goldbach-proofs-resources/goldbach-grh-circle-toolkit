@@ -1,0 +1,23 @@
+{
+  "id": "tm_boundary_capacity",
+  "kind": "experiment",
+  "stage": "explicit-bounds",
+  "summary": "在预置纸带上用 18 态二符号减法机核对安全不变量的行容量上限；可另查小范围的封闭性反例。不是空带哥猜机。",
+  "path": "docs/attempts/2026-12-26-tm-boundary-capacity/capacity18.py",
+  "argv": [
+    "python",
+    "docs/attempts/2026-12-26-tm-boundary-capacity/capacity18.py",
+    "--rule",
+    "p**2 >= q**2",
+    "--power",
+    "64",
+    "--cutoff",
+    "48"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON，给出有限反例（若有）及独立的容量判别；限步未定。不检验开放题的完整解答。",
+  "references": [
+    "docs/attempts/2026-12-26-tm-boundary-capacity.md",
+    "docs/attribution.d/tm_boundary_capacity.md"
+  ]
+}

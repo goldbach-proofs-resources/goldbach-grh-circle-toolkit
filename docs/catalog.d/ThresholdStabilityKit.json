@@ -1,0 +1,24 @@
+{
+  "id": "ThresholdStabilityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Choose one threshold from a separated finite set to bound the weighted mass of crossings for every later perturbation of a real signal or a seminorm.",
+  "path": "lean/GoldbachCircleToolkit/ThresholdStabilityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ThresholdStability.sum_slices",
+    "GoldbachCircleToolkit.ThresholdStability.exists_slice",
+    "GoldbachCircleToolkit.ThresholdStability.crossing_mass",
+    "GoldbachCircleToolkit.ThresholdStability.norm_crossing_mass",
+    "GoldbachCircleToolkit.ThresholdStability.pair",
+    "GoldbachCircleToolkit.ThresholdStability.pair_perturbation",
+    "GoldbachCircleToolkit.ThresholdStability.simultaneous_norm",
+    "GoldbachCircleToolkit.ThresholdStability.simultaneous_real"
+  ],
+  "import": "GoldbachCircleToolkit.ThresholdStabilityKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

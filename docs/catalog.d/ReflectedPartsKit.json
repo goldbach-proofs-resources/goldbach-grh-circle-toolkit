@@ -1,0 +1,21 @@
+{
+  "id": "ReflectedPartsKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Move a forward difference or a derivative across a reflected bilinear pairing. The formulas retain both boundary terms and preserve the order of multiplication. The interval version permits integrable endpoint singularities.",
+  "path": "lean/GoldbachCircleToolkit/ReflectedPartsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedParts.sum_reflected_sub",
+    "GoldbachCircleToolkit.ReflectedParts.sum_reflected_sub_mul",
+    "GoldbachCircleToolkit.ReflectedParts.integral_reflected_deriv",
+    "GoldbachCircleToolkit.ReflectedParts.integral_reflected_deriv_mul"
+  ],
+  "import": "GoldbachCircleToolkit.ReflectedPartsKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/ReflectedPartsKitDemo.lean",
+    "docs/attribution.d/ReflectedPartsKit.md"
+  ]
+}

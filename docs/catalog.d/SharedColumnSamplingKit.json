@@ -1,0 +1,18 @@
+{
+  "id": "SharedColumnSamplingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Combine two finite Bessel bounds with a column energy bound and contractive block selection. A diagonal covariance identity handles complex amplitudes under shared colouring.",
+  "path": "lean/GoldbachCircleToolkit/SharedColumnSamplingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SharedColumnSampling.pair_sampling",
+    "GoldbachCircleToolkit.SharedColumnSampling.block_selection",
+    "GoldbachCircleToolkit.SharedColumnSampling.colour_variance",
+    "GoldbachCircleToolkit.SharedColumnSampling.masked_readout"
+  ],
+  "import": "GoldbachCircleToolkit.SharedColumnSamplingKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Ring"
+  ]
+}

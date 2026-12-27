@@ -1,0 +1,27 @@
+{
+  "id": "GaussianJacobiKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Evaluate quadratic symbols over the Gaussian integers at inert and split primes. Exchange odd primes after normalizing their real coordinates, use the supplementary laws for i and 1+i, and transfer square-root solvability between primes in a progression.",
+  "path": "lean/GoldbachCircleToolkit/GaussianJacobiKit.lean",
+  "import": "GoldbachCircleToolkit.GaussianJacobiKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GaussianJacobi.sym",
+    "GoldbachCircleToolkit.GaussianJacobi.Upright",
+    "GoldbachCircleToolkit.GaussianJacobi.sym_inert",
+    "GoldbachCircleToolkit.GaussianJacobi.sym_split",
+    "GoldbachCircleToolkit.GaussianJacobi.reciprocity",
+    "GoldbachCircleToolkit.GaussianJacobi.sym_i",
+    "GoldbachCircleToolkit.GaussianJacobi.sym_pi",
+    "GoldbachCircleToolkit.GaussianJacobi.IsSymbol",
+    "GoldbachCircleToolkit.GaussianJacobi.character",
+    "GoldbachCircleToolkit.GaussianJacobi.same_splitting"
+  ],
+  "references": [
+    "lean/Examples/GaussianJacobiKitDemo.lean",
+    "docs/attribution.d/GaussianJacobiKit.md"
+  ]
+}

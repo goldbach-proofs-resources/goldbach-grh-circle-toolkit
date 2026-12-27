@@ -1,0 +1,31 @@
+{
+  "id": "ResidueShiftEnergyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限窗口上带周期乘子的有符号平移和。按加法同态的像分组，把同类平移的截断相关和精确写成平方和，再给出仅依赖实际输出点和已用类数的 Cauchy 界。允许重复平移和负权。",
+  "path": "lean/GoldbachCircleToolkit/ResidueShiftEnergyKit.lean",
+  "import": "GoldbachCircleToolkit.ResidueShiftEnergyKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ResidueShift.Stencil",
+    "GoldbachCircleToolkit.ResidueShift.restrictTo",
+    "GoldbachCircleToolkit.ResidueShift.correlation",
+    "GoldbachCircleToolkit.ResidueShift.outputs",
+    "GoldbachCircleToolkit.ResidueShift.classes",
+    "GoldbachCircleToolkit.ResidueShift.pairing",
+    "GoldbachCircleToolkit.ResidueShift.fiber",
+    "GoldbachCircleToolkit.ResidueShift.energy",
+    "GoldbachCircleToolkit.ResidueShift.sum_translate",
+    "GoldbachCircleToolkit.ResidueShift.pairing_eq_sum_fiber",
+    "GoldbachCircleToolkit.ResidueShift.energy_eq_sum_sq",
+    "GoldbachCircleToolkit.ResidueShift.energy_nonneg",
+    "GoldbachCircleToolkit.ResidueShift.pairing_sq_le",
+    "GoldbachCircleToolkit.ResidueShift.pairing_sq_le_of_bounded"
+  ],
+  "references": [
+    "lean/Examples/ResidueShiftEnergyKitDemo.lean",
+    "docs/attribution.d/ResidueShiftEnergyKit.md"
+  ]
+}

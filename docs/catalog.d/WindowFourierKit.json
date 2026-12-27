@@ -1,0 +1,30 @@
+{
+  "id": "WindowFourierKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Compute finite windows of restricted energy coefficients through translated complex Fourier samples and successive positive-degree fibre averages.",
+  "path": "lean/GoldbachCircleToolkit/WindowFourierKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WindowFourier.avg",
+    "GoldbachCircleToolkit.WindowFourier.compose",
+    "GoldbachCircleToolkit.WindowFourier.avg_wave",
+    "GoldbachCircleToolkit.WindowFourier.poly",
+    "GoldbachCircleToolkit.WindowFourier.avg_poly",
+    "GoldbachCircleToolkit.WindowFourier.nested_poly",
+    "GoldbachCircleToolkit.WindowFourier.descendant",
+    "GoldbachCircleToolkit.WindowFourier.coeff",
+    "GoldbachCircleToolkit.WindowFourier.translated",
+    "GoldbachCircleToolkit.WindowFourier.nested_energy"
+  ],
+  "import": "GoldbachCircleToolkit.WindowFourierKit",
+  "imports": [
+    "GoldbachCircleToolkit.BlaschkeEnvelopeKit",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+    "Mathlib.Algebra.Ring.GeomSum",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.MeasureTheory.Integral.IntegrableOn",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+  ]
+}

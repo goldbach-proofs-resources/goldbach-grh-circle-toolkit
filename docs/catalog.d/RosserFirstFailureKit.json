@@ -1,0 +1,35 @@
+{
+  "id": "RosserFirstFailureKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Finite Rosser lower sieve: recover the exact remainder at the first failed cubic prefix test and transfer signed, separately priced bounds for the residual suffixes.",
+  "path": "lean/GoldbachCircleToolkit/RosserFirstFailureKit.lean",
+  "symbols": [
+    "Leaf",
+    "clean",
+    "clean_indicator",
+    "clean_nonneg",
+    "walk",
+    "lower",
+    "leaves",
+    "walk_exact",
+    "walk_add",
+    "walk_smul",
+    "walk_mono",
+    "exact_remainder",
+    "lower_le_clean",
+    "signed_leaf_transfer"
+  ],
+  "references": [
+    "docs/attribution.d/RosserFirstFailureKit.md",
+    "lean/Examples/RosserFirstFailureKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.RosserFirstFailureKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.SplitIfs"
+  ]
+}

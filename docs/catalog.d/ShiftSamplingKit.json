@@ -1,0 +1,28 @@
+{
+  "id": "ShiftSamplingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound exceptional common shifts of finite complex rows from bandwise dual majorants or nonnegative tests with a linear error term.",
+  "path": "lean/GoldbachCircleToolkit/ShiftSamplingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ShiftSampling.Bands.weighted",
+    "GoldbachCircleToolkit.ShiftSampling.Bands.sampling",
+    "GoldbachCircleToolkit.ShiftSampling.Rows.main_energy",
+    "GoldbachCircleToolkit.ShiftSampling.Rows.exceptional_sharp",
+    "GoldbachCircleToolkit.ShiftSampling.Clip.excess_energy",
+    "GoldbachCircleToolkit.ShiftSampling.Clip.decompose",
+    "GoldbachCircleToolkit.ShiftSampling.Clip.complex_split",
+    "GoldbachCircleToolkit.ShiftSampling.Restricted.selected",
+    "GoldbachCircleToolkit.ShiftSampling.Restricted.exceptional",
+    "GoldbachCircleToolkit.ShiftSampling.exceptional_shifts",
+    "GoldbachCircleToolkit.ShiftSampling.clipped_exceptional"
+  ],
+  "import": "GoldbachCircleToolkit.ShiftSamplingKit",
+  "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ]
+}

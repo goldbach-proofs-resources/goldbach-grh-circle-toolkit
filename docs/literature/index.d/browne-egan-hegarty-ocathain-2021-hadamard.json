@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "browne-egan-hegarty-ocathain-2021-hadamard",
+  "track": "classic",
+  "resource_type": "survey",
+  "title": "A Survey of the Hadamard Maximal Determinant Problem",
+  "authors": [
+    "Patrick Browne",
+    "Ronan Egan",
+    "Fintan Hegarty",
+    "Padraig Ó Catháin"
+  ],
+  "year": 2021,
+  "language": "en",
+  "venue": "The Electronic Journal of Combinatorics 28(4) (2021), #P4.41. Theorem numbering from arXiv:2104.06756v4.",
+  "identifiers": {
+    "arxiv_base": "2104.06756",
+    "doi": "10.37236/10367"
+  },
+  "taxonomy": {
+    "domains": [
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "HadamardDeterminantKit"
+    ]
+  },
+  "one_line_takeaway": "用行向量的长度乘积或 Frobenius 范数控制行列式，再将均方根界用于受扰矩阵的任意方形子式。",
+  "key_results": [
+    "第 2–3 页定理 1。单位圆盘内取值的 n 阶复矩阵满足 |det A| ≤ (√n)ⁿ。其证明中的 Gram 行列式界给出一般行长度乘积界。",
+    "对行范数至多 c 的矩阵，加入 Frobenius 范数至多 √s·δ 的扰动后，任一 s 阶子式的模不超过 (c+δ)ˢ。"
+  ],
+  "digest_path": "docs/literature/digests/browne-egan-hegarty-ocathain-2021-hadamard.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_RECENT",
+    "unrefereed": false,
+    "audited_at": "2026-12-26",
+    "auditor": "OpenAI GPT-6 / Codex，核对期刊目录、v4 正文和独立 Lean 证明，尚无人工复核。",
+    "summary": "核查定理 1 的行长度界。以 Gram 矩阵的非负特征值和算术—几何平均不等式独立证明，再处理单位圆盘、误差预算与任意选取的行列。",
+    "caveats": [
+      "只验证定理 1 的上界和列明的推论，不涉及 Hadamard 矩阵的存在性或综述其余极值问题。",
+      "页码按 arXiv v4。零行和奇异矩阵直接从半正定性处理，不假定所有 Gram 矩阵正定。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2104.06756v4",
+        "notes": "Theorem 1, pp. 2–3. See especially the consequence of Eq. (2) on p. 3."
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.37236/10367",
+        "notes": "Electronic Journal of Combinatorics 28(4), #P4.41 (2021)."
+      }
+    ],
+    "copyright_note": "第三方著作权归原权利人。只提供出处和独立数学转述，原创索引及文献笔记按文献库 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2104.06756v4",
+    "versions": [
+      {
+        "version": "arXiv:2104.06756v1",
+        "date": "2021-04-14"
+      },
+      {
+        "version": "arXiv:2104.06756v2",
+        "date": "2021-04-19"
+      },
+      {
+        "version": "arXiv:2104.06756v3",
+        "date": "2021-08-07"
+      },
+      {
+        "version": "arXiv:2104.06756v4",
+        "date": "2021-11-03"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-26",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

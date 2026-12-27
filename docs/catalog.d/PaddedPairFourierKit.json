@@ -1,0 +1,29 @@
+{
+  "id": "PaddedPairFourierKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Recover the weighted coefficient of a product from a padded DFT on two finite sets of natural exponents. Count ordered pairs with a prescribed sum or split the samples into any two complementary blocks.",
+  "path": "lean/GoldbachCircleToolkit/PaddedPairFourierKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PaddedPairFourierKit.root",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.transform",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.block",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.pairs",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.root_pow_eq_one_iff",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.orthogonality",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.weighted_pairs",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.split_pairs",
+    "GoldbachCircleToolkit.PaddedPairFourierKit.pair_count"
+  ],
+  "references": [
+    "lean/Examples/PaddedPairFourierKitDemo.lean",
+    "docs/attribution.d/PaddedPairFourierKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.Field.GeomSum",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.PaddedPairFourierKit"
+}

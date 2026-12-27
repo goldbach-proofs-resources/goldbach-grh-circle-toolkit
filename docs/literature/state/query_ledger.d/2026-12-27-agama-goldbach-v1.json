@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-27-agama-goldbach-v1",
+  "executed_at_utc": "2026-12-27T05:23:36Z",
+  "queries": [
+    {
+      "source": "arxiv",
+      "query": "id:1803.09155v1",
+      "exhausted": true,
+      "raw_hits": 1,
+      "results_reviewed": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "rejected_ids": [
+        "agama-2018-goldbach-coprime-v1"
+      ],
+      "notes": "单篇定版核查。仅更新此修订稿的水位，不覆盖全站检索，也不对同编号其他题名作结论。"
+    }
+  ]
+}

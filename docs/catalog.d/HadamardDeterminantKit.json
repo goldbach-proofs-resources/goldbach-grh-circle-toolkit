@@ -1,0 +1,23 @@
+{
+  "id": "HadamardDeterminantKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Hadamard determinant bounds (行列式的行范数与均方根界). Control real and complex determinants by row lengths or Frobenius norm and bound non-principal minors under perturbation.",
+  "path": "lean/GoldbachCircleToolkit/HadamardDeterminantKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HadamardDeterminant.norm_det_le_pow_of_frobenius_le",
+    "GoldbachCircleToolkit.HadamardDeterminant.norm_det_le_prod_row_norm",
+    "GoldbachCircleToolkit.HadamardDeterminant.norm_det_submatrix_sub_le"
+  ],
+  "references": [
+    "docs/attribution.d/HadamardDeterminantKit.md",
+    "docs/literature/digests/browne-egan-hegarty-ocathain-2021-hadamard.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.HadamardDeterminantKit",
+  "imports": [
+    "Mathlib.Analysis.Matrix.PosDef",
+    "Mathlib.Analysis.Matrix.Normed",
+    "Mathlib.Analysis.MeanInequalities"
+  ]
+}

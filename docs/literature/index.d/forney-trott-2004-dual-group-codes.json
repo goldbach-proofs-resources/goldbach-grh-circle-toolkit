@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "forney-trott-2004-dual-group-codes",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "The Dynamics of Group Codes: Dual Abelian Group Codes and Systems",
+  "authors": [
+    "G. David Forney, Jr.",
+    "Mitchell D. Trott"
+  ],
+  "year": 2004,
+  "language": "en",
+  "venue": "IEEE Transactions on Information Theory 50(12) (2004), 2935–2965",
+  "identifiers": {
+    "doi": "10.1109/tit.2004.838340",
+    "arxiv_base": "cs/0408038"
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "AbelianCodeCutRankKit"
+    ]
+  },
+  "one_line_takeaway": "有限阿贝尔群码在二切口处的状态用两个单侧子码之和取商。状态数给出码张量展平矩阵的秩，仿射平移不改变结果。",
+  "key_results": [
+    "§V-A，定理 5.1 前的商群定义与定理 5.2 的单侧描述。对有限码，两个单侧子码分别是互补投影的核。",
+    "本仓推论结合 Arithmetic tensor geometry 的式 (A.7)。对仿射群码，展平秩乘以码大小等于两个投影大小之积。"
+  ],
+  "digest_path": "docs/literature/digests/forney-trott-2004-dual-group-codes.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-26",
+    "auditor": "OpenAI GPT-6 / Codex，核对 arXiv v1 与独立 Lean 证明。未作人工复核。",
+    "summary": "核对 §V-A 的状态商和投影核。用单位子矩阵和代表列张成独立证明有限切口秩公式，并在非平凡交换环上检查。",
+    "caveats": [
+      "只核查有限离散切口所用的代数部分。矩阵秩公式来自后续文献，原文的最小实现、拓扑和对偶结论均未在本条形式化。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "N/A",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "mixed",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/cs/0408038v1",
+        "notes": "§V-A, p. 12, display immediately before Theorem 5.1 and discussion before Theorem 5.2."
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1109/TIT.2004.838340"
+      }
+    ],
+    "copyright_note": "第三方论文版权归原权利人。仅链接合法版本。独立中文摘要和核查记录按文献库 MIT 协议发布。"
+  },
+  "lifecycle": {
+    "latest_version": "2004-published",
+    "versions": [
+      {
+        "version": "arXiv:cs/0408038v1",
+        "date": "2004-08-16"
+      },
+      {
+        "version": "2004-published",
+        "note": "IEEE Transactions on Information Theory, December 2004"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-26",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

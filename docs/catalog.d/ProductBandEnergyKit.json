@@ -1,0 +1,25 @@
+{
+  "id": "ProductBandEnergyKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Control masked energy on a finite product set by its restricted divisor multiplicities. A pointwise bound on the sum of squared weights yields a bilinear estimate.",
+  "path": "lean/GoldbachCircleToolkit/ProductBandEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProductBandEnergy.band",
+    "GoldbachCircleToolkit.ProductBandEnergy.load",
+    "GoldbachCircleToolkit.ProductBandEnergy.load_le",
+    "GoldbachCircleToolkit.ProductBandEnergy.energy_eq",
+    "GoldbachCircleToolkit.ProductBandEnergy.energy",
+    "GoldbachCircleToolkit.ProductBandEnergy.multiplier",
+    "GoldbachCircleToolkit.ProductBandEnergy.weighted_energy",
+    "GoldbachCircleToolkit.ProductBandEnergy.bilinear_bound",
+    "GoldbachCircleToolkit.ProductBandEnergy.signed_bound",
+    "GoldbachCircleToolkit.ProductBandEnergy.common_band"
+  ],
+  "import": "GoldbachCircleToolkit.ProductBandEnergyKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+  ]
+}

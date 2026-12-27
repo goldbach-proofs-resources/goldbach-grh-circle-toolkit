@@ -1,0 +1,23 @@
+{
+  "id": "LocalPhaseSamplingKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Transfer large values of finite exponential sums to nearby samples by a common phase rotation and a squared angular error bound.",
+  "path": "lean/GoldbachCircleToolkit/LocalPhaseSamplingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LocalPhaseSampling.compare_sq",
+    "GoldbachCircleToolkit.LocalPhaseSampling.phase",
+    "GoldbachCircleToolkit.LocalPhaseSampling.phase_shift",
+    "GoldbachCircleToolkit.LocalPhaseSampling.local_sq",
+    "GoldbachCircleToolkit.LocalPhaseSampling.step_difference",
+    "GoldbachCircleToolkit.LocalPhaseSampling.sample_lower",
+    "GoldbachCircleToolkit.LocalPhaseSampling.peak_count"
+  ],
+  "import": "GoldbachCircleToolkit.LocalPhaseSamplingKit",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

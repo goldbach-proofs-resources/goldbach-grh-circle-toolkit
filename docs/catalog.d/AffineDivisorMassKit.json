@@ -1,0 +1,27 @@
+{
+  "id": "AffineDivisorMassKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Weighted affine-divisor sums on arbitrary finite intervals, with gcd-reduced spacing, insolubility detection, interval-length caps, and arbitrary joint coefficients or moving supports.",
+  "path": "lean/GoldbachCircleToolkit/AffineDivisorMassKit.lean",
+  "import": "GoldbachCircleToolkit.AffineDivisorMassKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/AffineDivisorMassKitDemo.lean",
+    "docs/attribution.d/AffineDivisorMassKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.AffineDivisorMass.hits",
+    "GoldbachCircleToolkit.AffineDivisorMass.budget",
+    "GoldbachCircleToolkit.AffineDivisorMass.card_le_spacing",
+    "GoldbachCircleToolkit.AffineDivisorMass.gcd_dvd_of_mem_hits",
+    "GoldbachCircleToolkit.AffineDivisorMass.hits_eq_empty_of_not_dvd",
+    "GoldbachCircleToolkit.AffineDivisorMass.hits_card_le_spacing",
+    "GoldbachCircleToolkit.AffineDivisorMass.hits_card_le_budget",
+    "GoldbachCircleToolkit.AffineDivisorMass.hits_card_le_of_coprime_target",
+    "GoldbachCircleToolkit.AffineDivisorMass.sum_norm_le_hit_count",
+    "GoldbachCircleToolkit.AffineDivisorMass.sum_norm_le_budget",
+    "GoldbachCircleToolkit.AffineDivisorMass.norm_sum_le_budget",
+    "GoldbachCircleToolkit.AffineDivisorMass.sum_norm_le_unit_target"
+  ]
+}

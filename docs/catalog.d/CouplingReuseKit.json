@@ -1,0 +1,28 @@
+{
+  "id": "CouplingReuseKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Compare two nonnegative arrays with matching marginals by swap_bound, then use shared to extract a repeatedly used label of positive mass.",
+  "path": "lean/GoldbachCircleToolkit/CouplingReuseKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CouplingReuse.center",
+    "GoldbachCircleToolkit.CouplingReuse.marginal_energy",
+    "GoldbachCircleToolkit.CouplingReuse.swap_bound",
+    "GoldbachCircleToolkit.CouplingReuse.split_budget",
+    "GoldbachCircleToolkit.CouplingReuse.shared",
+    "GoldbachCircleToolkit.CouplingReuse.Columns.budget",
+    "GoldbachCircleToolkit.CouplingReuse.Columns.column",
+    "GoldbachCircleToolkit.CouplingReuse.Columns.exceptional",
+    "GoldbachCircleToolkit.CouplingReuse.Overlap.single",
+    "GoldbachCircleToolkit.CouplingReuse.Overlap.two",
+    "GoldbachCircleToolkit.CouplingReuse.Overlap.witness"
+  ],
+  "import": "GoldbachCircleToolkit.CouplingReuseKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

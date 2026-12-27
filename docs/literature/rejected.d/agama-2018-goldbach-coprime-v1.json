@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "agama-2018-goldbach-coprime-v1",
+  "track": "frontier",
+  "title": "A remark on the strong Goldbach conjecture",
+  "authors": [
+    "Theophilus Agama"
+  ],
+  "year": 2018,
+  "venue": "arXiv:1803.09155v1 [math.GM], 2018-03-24 (this version only)",
+  "identifiers": {
+    "doi": null,
+    "arxiv_base": null
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "latex_src",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1803.09155v1",
+        "sha256": "84829c933132a0b302c028e524ef624504448d7413ca2ed8b12ec4bd87834979",
+        "notes": "核查第 2 页权重、第 3 页定理 3.4 证明及第 4–5 页 (3.1) 后的展开。仅以版本化 PDF 和内容指纹去重，不占用跨题名的 arxiv_base 或 DOI。"
+      },
+      {
+        "kind": "latex_src",
+        "url": "https://arxiv.org/src/1803.09155v1",
+        "notes": "已与 v1 原生 TeX 核对：平方权重、第二个等号的分母、对角项的两份对数。"
+      }
+    ]
+  },
+  "audit": {
+    "status": "QUARANTINED_ERRONEOUS",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-27",
+    "auditor": "YueNing0327 · OpenAI GPT-6 / Codex Desktop (codex-cli 0.180.0)：AI 辅助原文比对、独立数学复核和两路枚举。未确认逐行人工审阅，非形式化证明。",
+    "summary": "仅核查 v1 的两处等式。对有序正整数对 a+b=N，令 T_N 为 Υ(a)Υ(b) 的总和，E_N 为其中 gcd(a,b)=1 的部分。第 3 页按互质性拆分正确，随后把 E_N 换成约 π²T_N/(6N²) 不成立。未评价其他版本，也不据此否定哥德巴赫猜想或所有可能的替代证明。",
+    "rejection_reasons": [
+      "第 3 页定理 3.4 证明的第二个等号：任取素数 p>7，从 5、7 中选唯一的 r 使 4 | N=9+rp。N>6 且不是素数两倍；9 与 rp 互质，按第 2 页权重及交换次序有 E_N ≥ 2 log(3) log(rp) > 0。原式和 T_N ≤ N(log N)² 却给出 E_N = O((log N)²/N) → 0。p 无上界，故这不是小样本偏差。",
+      "第 4–5 页式 (3.1) 后的对数展开：N=18 的共同素因子 3 对角项是 9+9。第 2 页定义给 Υ(9)²=(log 3)²；代入展开中的 p_s=p_i=p_j=3 却得 (2 log 3)²。若不允许相等就会漏掉此项，必须单列平方权重。"
+    ],
+    "related_barriers": [],
+    "checklist": {
+      "quantifiers_uniformity": "FAIL",
+      "log_and_boundary_terms": "FAIL",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "CAVEAT",
+      "circularity_hidden_assumptions": "FAIL",
+      "scaling_edge_cases": "FAIL",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "FAIL"
+    },
+    "checklist_notes": {
+      "quantifiers_uniformity": "反例族同时满足证明开头的 N≠2q（q 为素数）、T_N>0；5p 与 7p 模 4 取遍 1 和 3，可取任意大的 N。",
+      "log_and_boundary_terms": "不同素数的乘积权重为 log(pr)，平方只计 log p。N=18 的对角项只计一次，不能按两个不同素因子相加。",
+      "sign_and_parity": "限于所查拆分：权重非负，E_N 与非互质项相加为 T_N；构造的 N 为偶数。没有依赖抵消或假定奇偶屏障已解决。",
+      "effectiveness_clarity": "原稿第 3 页允许 α、β 依赖 N。这里不用它们，也不从未量化的 o(1) 指定某个有限 N 的误差阈值。",
+      "circularity_hidden_assumptions": "固定和上 gcd(a,N−a)=gcd(a,N)，不是正方形里的独立取样。未经证明的替换是隐藏假设；不主张存在循环引用。",
+      "scaling_edge_cases": "原式要求 N²E_N/T_N → π²/6，但反例族上该量至少为 2N log(3) log(N−9)/(log N)² → ∞。不涉及除以零。",
+      "citation_and_errata": "第 2 页引理 3.2 与第 3 页注 3.3 的互质格点渐近不提供固定和加权估计。v2 已改为 Ulam 序列，v9 为 Brocard 问题，均非本条核查对象或该等式的勘误。",
+      "empirical_or_formal_check": "FAIL 指原展开不通过 9+9 的精确代入，不是脚本运行失败。另按有序 gcd 和无序素因子集合（非对角加倍）独立数值复算至 10000，核验 261 个反例族样本。有限复算不代替极限证明。"
+    },
+    "aggregate_check": [
+      "另算累计量：只取 6<N≤X 中非素数两倍的偶数。令 C_N=T_N−E_N。用切比雪夫估计和素数倒数和，W(x)=Σ_{m≤x}Υ(m)=Σ_{p≤x/2}θ(x/p) ≍ x log log x。上界取 W(X)²，下界取两端均为不超过 X/2 的奇半素数；偶半素数权重仅 O(X)，剔除和为 2q 的表示至多损失 π(X/2)W(X)log X。因此 ΣT_N ≍ X²(log log X)²。",
+      "对共同素因子 p，两端均是 p 乘素数，故 ΣC_N ≤ Σ_{p≤X/2}(π(X/p)log X)²。按 p≤√X 与 p>√X 分开，分别为 O(X²) 与 O(X^(3/2)log²X)。只取 (2p,2r)，p,r 为 ≤X/4 的奇素数，得同阶下界，故 ΣC_N ≍ X²。",
+      "从而 1−ΣE_N/ΣT_N ≍ (log log X)⁻²。累计互质权重占比趋于 1，不是逐点结论，也不是占比的算术平均。X=100、1000、10000 时分别约为 9.9684%、51.9824%、73.9198%。"
+    ],
+    "reproduction": {
+      "proof": "https://github.com/YueNing0327/math-archaeology/blob/126190ded5b723b6dddf0c0efb18f404b0907c2a/prime-pairs/coprime-mass.md",
+      "finite_check": "https://github.com/YueNing0327/math-archaeology/blob/126190ded5b723b6dddf0c0efb18f404b0907c2a/prime-pairs/coprime_mass.py",
+      "command": "在 YueNing0327/math-archaeology 的 126190ded5b723b6dddf0c0efb18f404b0907c2a 版本根目录，以 Python 3.11+ 运行 python -B prime-pairs/coprime_mass.py。N=18 的平方项按上文直接代入。"
+    }
+  },
+  "re_audit_trigger": "仅在同题修订稿给出固定和互质权重的新论证并按定义处理平方和对角项时复审。此记录只针对 arXiv:1803.09155v1；不要把同编号的异题稿件视为该文的错误版本。"
+}

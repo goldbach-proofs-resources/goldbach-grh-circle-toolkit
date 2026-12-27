@@ -1,0 +1,23 @@
+{
+  "id": "AbelianCodeCutRankKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Abelian group code tensor cut rank (群码切口秩). Count states via a quotient of the parameter group or via the projection sizes of an affine subgroup code, over any nontrivial commutative ring.",
+  "path": "lean/GoldbachCircleToolkit/AbelianCodeCutRankKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AbelianCodeCutRank.cutMatrix",
+    "GoldbachCircleToolkit.AbelianCodeCutRank.rank_cutMatrix_range",
+    "GoldbachCircleToolkit.AbelianCodeCutRank.rank_cutMatrix_mul_card"
+  ],
+  "references": [
+    "docs/attribution.d/AbelianCodeCutRankKit.md",
+    "docs/literature/digests/forney-trott-2004-dual-group-codes.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.AbelianCodeCutRankKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.GroupTheory.Index",
+    "Mathlib.GroupTheory.QuotientGroup.Basic"
+  ]
+}

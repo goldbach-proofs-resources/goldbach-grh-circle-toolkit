@@ -1,0 +1,23 @@
+{
+  "id": "PolynomialRankDropKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Rank drops of polynomial matrices under specialization (多项式矩阵特化降秩). Bound the total loss of rank by generic rank times degree via determinant divisibility under congruence.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialRankDropKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialRankDrop.pow_dvd_det_of_dvd_sub",
+    "GoldbachCircleToolkit.PolynomialRankDrop.pow_dvd_det_of_eval",
+    "GoldbachCircleToolkit.PolynomialRankDrop.sum_rank_drop_le"
+  ],
+  "references": [
+    "docs/attribution.d/PolynomialRankDropKit.md",
+    "docs/literature/digests/chen-ye-2026-partition-rank.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialRankDropKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.FieldTheory.RatFunc.Basic"
+  ]
+}

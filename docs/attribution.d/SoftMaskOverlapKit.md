@@ -33,5 +33,8 @@ for the truncated factorial moment.
 ZanyDReam, Apache-2.0. Original Lean implementation and example developed
 for this project with OpenAI Codex (GPT-6.3 Astra). No mathematical
 priority is claimed. No third-party proof code was copied or adapted.
-The module imports only Mathlib and uses only the standard kernel axiom
-allowance. No independent human verification is claimed.
+The module uses Mathlib's `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`
+for both weighted Cauchy bounds and the toolkit's
+`SignedFoldedLagsKit.FrequencyBlocks.sq_weighted_sum_le_weighted_sum_sq`
+for the normalized second moment. It uses only the standard kernel
+axiom allowance. No independent human verification is claimed.

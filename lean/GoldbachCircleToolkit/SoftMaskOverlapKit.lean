@@ -6,6 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.SignedFoldedLagsKit
 
 /-!
 Convert pairwise overlap and class estimates into half-coverage bounds for soft masks. Includes noisy active-count bounds, collision estimates and recovery from truncated moments.
@@ -19,17 +20,14 @@ open Finset
 
 variable {I : Type*}
 
-theorem weighted_cs (s : Finset I) (w a b : I → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
+private theorem weighted_cs (s : Finset I) (w a b : I → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
     (∑ i ∈ s, w i * a i * b i) ^ 2 ≤
       (∑ i ∈ s, w i * a i ^ 2) * ∑ i ∈ s, w i * b i ^ 2 := by
-  have prod_eq (i : I) (hi : i ∈ s) :
-      √(w i) * a i * (√(w i) * b i) = w i * a i * b i := by
-    rw [mul_mul_mul_comm, ← sq, Real.sq_sqrt (hw i hi), mul_assoc]
-  have sq_eq (v : I → ℝ) : (∑ i ∈ s, (√(w i) * v i) ^ 2) = ∑ i ∈ s, w i * v i ^ 2 := by
-    refine sum_congr rfl fun i hi => ?_
-    rw [mul_pow, Real.sq_sqrt (hw i hi)]
-  have h := sum_mul_sq_le_sq_mul_sq s (fun i => √(w i) * a i) (fun i => √(w i) * b i)
-  rwa [sum_congr rfl prod_eq, sq_eq a, sq_eq b] at h
+  refine sum_sq_le_sum_mul_sum_of_sq_le_mul s
+    (fun i hi => mul_nonneg (hw i hi) (sq_nonneg _))
+    (fun i hi => mul_nonneg (hw i hi) (sq_nonneg _)) ?_
+  intro i _
+  exact le_of_eq (by ring)
 
 variable (s : Finset I) (t u e g : I → ℝ) (ht : ∀ i ∈ s, 0 ≤ t i) (hu : ∀ i ∈ s, 0 ≤ u i)
 include ht hu
@@ -280,13 +278,10 @@ theorem energy_nonneg : 0 ≤ energy μ L :=
   sum_nonneg fun x _ => mul_nonneg (hμ x) (sq_nonneg _)
 
 include hμ in
-theorem weighted_cs :
+private theorem weighted_cs :
     ∑ x, μ x * L x * R x ≤ Real.sqrt (energy μ L) * Real.sqrt (energy μ R) := by
-  have h := Real.sum_mul_le_sqrt_mul_sqrt univ
-    (fun x => Real.sqrt (μ x) * L x) (fun x => Real.sqrt (μ x) * R x)
-  simp only [mul_pow, Real.sq_sqrt (hμ _)] at h
-  refine le_trans (sum_le_sum fun x _ => le_of_eq ?_) h
-  rw [mul_mul_mul_comm (Real.sqrt _) _ (Real.sqrt _), Real.mul_self_sqrt (hμ x), mul_assoc]
+  rw [← Real.sqrt_mul (energy_nonneg μ L hμ)]
+  exact Real.le_sqrt_of_sq_le (MaskNoise.weighted_cs univ μ L R (fun x _ => hμ x))
 
 include hμ hL in
 /-- Deduce a necessary second-moment bound with an additive error in the weighted norm. -/
@@ -307,14 +302,6 @@ theorem noisy (e : Ω → ℝ) (hp : ∀ x, m * L x ≤ R x + e x)
       (mul_le_mul_of_nonneg_left (hp x) (mul_nonneg (hμ x) (hL x)))
   · rw [Real.sqrt_eq_zero_of_nonpos (le_of_not_gt hb), mul_zero]
     exact add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-
-include hμ hL in
-theorem avg_sq (hn : ∑ x, μ x = 1) : avg μ L ^ 2 ≤ energy μ L := by
-  have h := weighted_cs μ L (fun _ => 1) hμ
-  simp only [energy, one_pow, mul_one, hn, Real.sqrt_one] at h
-  have hc := pow_le_pow_left₀ (sum_nonneg (s := univ)
-    (f := fun x => μ x * L x) (fun x _ => mul_nonneg (hμ x) (hL x))) h 2
-  exact hc.trans_eq (Real.sq_sqrt (energy_nonneg μ L hμ))
 
 variable (hm : 0 < m) (hgap : u < m ^ 2) (hp : ∀ x, m * L x ≤ R x)
     (hr : energy μ R ≤ avg μ L + u * (energy μ L - avg μ L))
@@ -343,7 +330,9 @@ theorem clean_avg_or_zero :
   right
   apply le_of_mul_le_mul_right _ h
   rw [← pow_two]
-  exact (avg_sq μ L hμ hL hn).trans (clean_energy μ L R hμ hL hm hgap hp hr)
+  have hs := SignedFoldedLagsKit.FrequencyBlocks.sq_weighted_sum_le_weighted_sum_sq
+    univ μ L (fun x _ => hμ x) hn
+  exact hs.trans (clean_energy μ L R hμ hL hm hgap hp hr)
 
 include hμ hL hm hgap hp hr hn in
 /-- Cap the mean active count, including the zero-count branch. -/

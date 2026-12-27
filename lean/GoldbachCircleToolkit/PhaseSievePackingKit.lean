@@ -1,8 +1,10 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -374,22 +376,77 @@ theorem weighted_phases :
 
 end OddTriangle
 
+/-! Lower tests for the real phase polynomial on finite weighted samples. -/
+namespace LocalSign
+open Finset
+
+noncomputable def P (x : ℝ) := x ^ 2 * (1 - x)
+
+theorem nonneg {x : ℝ} (hx : x ≤ 1) : 0 ≤ P x :=
+  mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hx)
+
+theorem two_signs {a b c x : ℝ} (ha : c ≤ a) (hb : c ≤ b) (hx : |x| ≤ 1) :
+    2 * c * x ^ 2 ≤ a * P x + b * P (-x) := by
+  calc
+    _ = c * P x + c * P (-x) := by unfold P; ring
+    _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right ha (nonneg (abs_le.mp hx).2))
+      (mul_le_mul_of_nonneg_right hb (nonneg ((neg_le_abs _).trans hx)))
+
+variable {Ω : Type*} (S : Finset Ω) (w t : Ω → ℝ)
+
+/-- Positive mass at both signs forces a quadratic contribution to the cubic cost. -/
+theorem sign_mass {x c : ℝ} (hw : ∀ i ∈ S, 0 ≤ w i) (ht : ∀ i ∈ S, t i ≤ 1)
+    (hx : |x| ≤ 1) (hp : c ≤ ∑ i ∈ S with t i = x, w i)
+    (hn : c ≤ ∑ i ∈ S with t i = -x, w i) :
+    2 * c * x ^ 2 ≤ ∑ i ∈ S, w i * P (t i) := by
+  by_cases hz : x = 0
+  · rw [hz, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero]
+    exact sum_nonneg fun i hi => mul_nonneg (hw i hi) (nonneg (ht i hi))
+  refine (two_signs hp hn hx).trans ?_
+  rw [sum_mul, sum_mul, sum_filter, sum_filter, ← sum_add_distrib]
+  refine sum_le_sum fun i hi => ?_
+  by_cases h : t i = x
+  · rw [ite_eq_left h, ite_eq_right (show t i ≠ -x by intro he; apply hz; linarith), h, add_zero]
+  rw [ite_eq_right h, zero_add]
+  by_cases h' : t i = -x
+  · rw [ite_eq_left h', h']
+  rw [ite_eq_right h']
+  exact mul_nonneg (hw i hi) (nonneg (ht i hi))
+
+/-- Mass separated from the zeros of the cubic contributes a uniform positive amount. -/
+theorem away_mass {s d c : ℝ} (hw : ∀ i ∈ S, 0 ≤ w i) (ht : ∀ i ∈ S, t i ≤ 1)
+    (hs : 0 ≤ s) (hd : 0 ≤ d)
+    (hm : c ≤ ∑ i ∈ S with s ≤ |t i| ∧ d ≤ 1 - t i, w i) :
+    c * (s ^ 2 * d) ≤ ∑ i ∈ S, w i * P (t i) := by
+  refine (mul_le_mul_of_nonneg_right hm (mul_nonneg (sq_nonneg _) hd)).trans ?_
+  rw [sum_mul, sum_filter]
+  refine sum_le_sum fun i hi => ?_
+  split
+  · rename_i h
+    refine mul_le_mul_of_nonneg_left ?_ (hw i hi)
+    have he := pow_le_pow_left₀ hs h.1 2
+    rw [sq_abs] at he
+    exact mul_le_mul he h.2 hd (sq_nonneg _)
+  · exact mul_nonneg (hw i hi) (nonneg (ht i hi))
+
+end LocalSign
+
 /-! A nonnegative cubic on the unit circle and its weighted second-moment consequence. -/
 namespace PhasePolynomial
 open Finset
 
-noncomputable def P (z : ℂ) : ℝ := z.re ^ 2 * (1 - z.re)
+noncomputable def P (z : ℂ) : ℝ := LocalSign.P z.re
 
 variable (z : ℂ) (hz : ‖z‖ = 1)
 
 theorem add_re : P z + z.re = z.re ^ 2 + z.re * (1 - z.re ^ 2) := by
-  unfold P
+  unfold P LocalSign.P
   ring
 
 include hz
 
 theorem nonneg : 0 ≤ P z :=
-  mul_nonneg (sq_nonneg _) (sub_nonneg.mpr ((Complex.re_le_norm z).trans_eq hz))
+  LocalSign.nonneg ((Complex.re_le_norm z).trans_eq hz)
 
 theorem unit_sq : z.re ^ 2 + z.im ^ 2 = 1 := by
   simpa only [Complex.normSq_apply, pow_two, hz, one_mul] using
@@ -397,7 +454,7 @@ theorem unit_sq : z.re ^ 2 + z.im ^ 2 = 1 := by
 
 theorem expansion :
     P z = 1 / 2 + (z ^ 2).re / 2 - 3 * z.re / 4 - (z ^ 3).re / 4 := by
-  unfold P
+  unfold P LocalSign.P
   rw [pow_succ z 2, pow_two z]
   simp only [Complex.mul_re, Complex.mul_im]
   linarith only [unit_sq z hz, congrArg (fun a => z.re * a) (unit_sq z hz)]
@@ -417,7 +474,7 @@ theorem at_imaginary (r : ℂ) (hr : r.re = 0) : P z ≤ 2 * ‖z - r‖ ^ 2 := 
   have hx := (neg_le_abs _).trans ((Complex.abs_re_le_norm z).trans_eq hz)
   have hs := pow_le_pow_left₀ (abs_nonneg _) h 2
   rw [sq_abs] at hs
-  rw [P, mul_comm]
+  rw [P, LocalSign.P, mul_comm]
   exact mul_le_mul (by linarith only [hx]) hs (sq_nonneg _) zero_le_two
 
 /-- Squared distance to any of the three allowed vertices bounds the cubic cost. -/
@@ -431,7 +488,7 @@ theorem distance_le (r : ℂ) (hr : r = 1 ∨ r = Complex.I ∨ r = -Complex.I) 
 theorem error_sq : (z.re ^ 2 - z.re) ^ 2 ≤ 2 * P z := by
   have hx := (neg_le_abs _).trans ((Complex.abs_re_le_norm z).trans_eq hz)
   calc
-    _ = (1 - z.re) * P z := by unfold P; ring
+    _ = (1 - z.re) * P z := by unfold P LocalSign.P; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hx]) (nonneg z hz)
 
 theorem second_le : z.re ^ 2 ≤ z.re + Real.sqrt (2 * P z) :=
@@ -469,18 +526,8 @@ open Finset PhasePolynomial
 
 variable {G : Type*} [Group G] [Fintype G] (η : G →* ℂ) (c : ℂ)
 
-theorem character_sum (hη : η ≠ 1) : ∑ g, η g = 0 := by
-  by_contra hs
-  apply hη
-  ext g
-  apply mul_right_cancel₀ hs
-  change η g * (∑ x, η x) = 1 * (∑ x, η x)
-  rw [one_mul, mul_sum]
-  simp only [← map_mul]
-  exact Equiv.sum_comp (Equiv.mulLeft g) η
-
 theorem real_sum (hη : η ≠ 1) : ∑ g, (c * η g).re = 0 := by
-  rw [← Complex.re_sum, ← mul_sum, character_sum η hη, mul_zero, Complex.zero_re]
+  rw [← Complex.re_sum, ← mul_sum, sum_hom_units_eq_zero η hη, mul_zero, Complex.zero_re]
 
 /-- A nontrivial character with nontrivial square has average cubic cost at least one quarter. -/
 theorem nonquadratic (hη : η ≠ 1) (h₂ : η ^ 2 ≠ 1)
@@ -509,7 +556,7 @@ theorem quadratic (hη : η ≠ 1) (h₂ : η ^ 2 = 1) :
     have he : η g ^ 2 = 1 := by
       simpa only [MonoidHom.pow_apply, MonoidHom.one_apply] using DFunLike.congr_fun h₂ g
     rcases sq_eq_one_iff.mp he with h | h <;> simp [h]
-  simp only [P, hsq]
+  simp only [P, LocalSign.P, hsq]
   rw [← mul_sum, sum_sub_distrib, real_sum η c hη, sum_const, card_univ,
     nsmul_eq_mul, mul_one, sub_zero, mul_comm]
 
@@ -771,7 +818,7 @@ theorem character_bias {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     ‖(∑ a ∈ univ \ D, χ a) / ((univ \ D).card : ℂ)‖ ≤
       (D.card : ℝ) / ((Fintype.card G : ℝ) - D.card) := by
   simpa only [card_univ] using deleted_bias univ D χ (subset_univ D) (by simpa using hlt)
-    (HaarObstruction.character_sum χ (by obtain ⟨a, h⟩ := hne; exact fun he => h (by rw [he]; rfl))) (fun a _ => (character_norm χ a).le)
+    (sum_hom_units_eq_zero χ (by obtain ⟨a, h⟩ := hne; exact fun he => h (by rw [he]; rfl))) (fun a _ => (character_norm χ a).le)
 
 end SieveMoment
 
@@ -779,66 +826,63 @@ end SieveMoment
 Deleted entries initially have value zero and the original denominator is retained. -/
 namespace SieveLift
 open Finset
+open scoped BigOperators
 
 variable {X J I : Type*}
-
-noncomputable def avg (s : Finset X) (F : X → ℝ) : ℝ :=
-  (∑ x ∈ s, F x) / s.card
-
-theorem avg_nonneg {s : Finset X} {F : X → ℝ} (hF : ∀ x ∈ s, 0 ≤ F x) :
-    0 ≤ avg s F := div_nonneg (sum_nonneg hF) (Nat.cast_nonneg _)
 
 /-- The number of terms, with multiplicities if present, bounds the
 peak-to-mean ratio. Orthogonality is needed only upstream of this lemma. -/
 theorem fourier_cap (s : Finset X) (F : X → ℝ) (t : Finset J) (r : ℕ)
     (c : J → ℂ) (χ : J → X → ℂ) (hr : t.card ≤ r)
-    (hF : ∀ x ∈ s, 0 ≤ F x) (hc : ∀ j ∈ t, ‖c j‖ ≤ avg s F)
+    (hF : ∀ x ∈ s, 0 ≤ F x) (hc : ∀ j ∈ t, ‖c j‖ ≤ (𝔼 y ∈ s, F y))
     (hχ : ∀ j ∈ t, ∀ x ∈ s, ‖χ j x‖ ≤ 1)
     (hexp : ∀ x ∈ s, (F x : ℂ) = ∑ j ∈ t, c j * χ j x) (x : X) (hx : x ∈ s) :
-    F x ≤ (r : ℝ) * avg s F := by
+    F x ≤ (r : ℝ) * (𝔼 y ∈ s, F y) := by
   calc
     F x = ‖(F x : ℂ)‖ := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hF x hx)]
     _ ≤ ∑ j ∈ t, ‖c j * χ j x‖ := by rw [hexp x hx]; exact norm_sum_le _ _
-    _ ≤ ∑ _j ∈ t, avg s F := by
+    _ ≤ ∑ _j ∈ t, (𝔼 y ∈ s, F y) := by
       refine sum_le_sum fun j hj => ?_
       rw [norm_mul]
       exact (mul_le_mul (hc j hj) (hχ j hj x hx) (norm_nonneg _)
-        (avg_nonneg hF)).trans_eq (mul_one _)
+        (expect_nonneg hF)).trans_eq (mul_one _)
     _ ≤ _ := by
       rw [sum_const, nsmul_eq_mul]
-      exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hr) (avg_nonneg hF)
+      exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hr) (expect_nonneg hF)
 
 theorem removed_mean {s d : Finset X} {F : X → ℝ} {K : ℝ} {k : ℕ}
     (hd : d ⊆ s) (hk : d.card ≤ k) (hK : 0 ≤ K) (hF : ∀ x ∈ s, 0 ≤ F x)
-    (hcap : ∀ x ∈ s, F x ≤ K * avg s F) :
-    (∑ x ∈ d, F x) / s.card ≤ K * k / s.card * avg s F := by
+    (hcap : ∀ x ∈ s, F x ≤ K * (𝔼 y ∈ s, F y)) :
+    (∑ x ∈ d, F x) / s.card ≤ K * k / s.card * (𝔼 y ∈ s, F y) := by
   calc
-    _ ≤ (∑ _x ∈ d, K * avg s F) / s.card :=
+    _ ≤ (∑ _x ∈ d, K * (𝔼 y ∈ s, F y)) / s.card :=
       div_le_div_of_nonneg_right (sum_le_sum fun x hx => hcap x (hd hx)) (Nat.cast_nonneg _)
-    _ ≤ (k : ℝ) * (K * avg s F) / s.card := by
+    _ ≤ (k : ℝ) * (K * (𝔼 y ∈ s, F y)) / s.card := by
       rw [sum_const, nsmul_eq_mul]
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
-        (Nat.cast_le.mpr hk) (mul_nonneg hK (avg_nonneg hF))) (Nat.cast_nonneg _)
+        (Nat.cast_le.mpr hk) (mul_nonneg hK (expect_nonneg hF))) (Nat.cast_nonneg _)
     _ = _ := by ring
 
 variable [DecidableEq X]
 
 theorem retained_mean {s d : Finset X} {F : X → ℝ} {K : ℝ} {k : ℕ}
     (hd : d ⊆ s) (hk : d.card ≤ k) (hK : 0 ≤ K) (hF : ∀ x ∈ s, 0 ≤ F x)
-    (hcap : ∀ x ∈ s, F x ≤ K * avg s F) :
-    (1 - K * k / s.card) * avg s F ≤ (∑ x ∈ s \ d, F x) / s.card := by
+    (hcap : ∀ x ∈ s, F x ≤ K * (𝔼 y ∈ s, F y)) :
+    (1 - K * k / s.card) * (𝔼 y ∈ s, F y) ≤ (∑ x ∈ s \ d, F x) / s.card := by
   have h := removed_mean hd hk hK hF hcap
   rw [eq_sub_iff_add_eq.mpr (sum_sdiff hd (f := F)), sub_div, sub_mul, one_mul]
+  rw [← expect_eq_sum_div_card s F]
   exact sub_le_sub_left h _
 
 /-- Renormalisation on the survivors gives at least the same lower bound. -/
 theorem survivor_mean {s d : Finset X} {F : X → ℝ} {K : ℝ} {k : ℕ}
     (hd : d ⊆ s) (hk : d.card ≤ k) (hK : 0 ≤ K) (hF : ∀ x ∈ s, 0 ≤ F x)
-    (hcap : ∀ x ∈ s, F x ≤ K * avg s F) :
-    (1 - K * k / s.card) * avg s F ≤ avg (s \ d) F := by
+    (hcap : ∀ x ∈ s, F x ≤ K * (𝔼 y ∈ s, F y)) :
+    (1 - K * k / s.card) * (𝔼 y ∈ s, F y) ≤ (𝔼 y ∈ s \ d, F y) := by
   refine (retained_mean hd hk hK hF hcap).trans ?_
   rcases (s \ d).eq_empty_or_nonempty with he | he
-  · simp [he, avg]
+  · simp [he]
+  rw [expect_eq_sum_div_card]
   exact div_le_div_of_nonneg_left (sum_nonneg fun x hx => hF x (mem_sdiff.mp hx).1)
     (Nat.cast_pos.mpr (card_pos.mpr he)) (Nat.cast_le.mpr (card_le_card sdiff_subset))
 
@@ -848,8 +892,8 @@ theorem weighted_retained (t : Finset I) (w : I → ℝ) (s : Finset X)
     (d : I → Finset X) (F : I → X → ℝ) {K : ℝ} {k : ℕ}
     (hw : ∀ i ∈ t, 0 ≤ w i) (hd : ∀ i ∈ t, d i ⊆ s) (hk : ∀ i ∈ t, (d i).card ≤ k)
     (hK : 0 ≤ K) (hF : ∀ i ∈ t, ∀ x ∈ s, 0 ≤ F i x)
-    (hcap : ∀ i ∈ t, ∀ x ∈ s, F i x ≤ K * avg s (F i)) :
-    (1 - K * k / s.card) * (∑ i ∈ t, w i * avg s (F i)) ≤
+    (hcap : ∀ i ∈ t, ∀ x ∈ s, F i x ≤ K * (𝔼 y ∈ s, F i y)) :
+    (1 - K * k / s.card) * (∑ i ∈ t, w i * (𝔼 y ∈ s, F i y)) ≤
       ∑ i ∈ t, w i * ((∑ x ∈ s \ d i, F i x) / s.card) := by
   rw [mul_sum]
   refine sum_le_sum fun i hi => ?_
@@ -858,61 +902,6 @@ theorem weighted_retained (t : Finset I) (w : I → ℝ) (s : Finset X)
     (retained_mean (hd i hi) (hk i hi) hK (hF i hi) (hcap i hi)) (hw i hi)
 
 end SieveLift
-
-/-! Lower tests for the real phase polynomial on finite weighted samples. -/
-namespace LocalSign
-open Finset
-
-noncomputable def P (x : ℝ) := x ^ 2 * (1 - x)
-
-theorem nonneg {x : ℝ} (hx : x ≤ 1) : 0 ≤ P x :=
-  mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hx)
-
-theorem two_signs {a b c x : ℝ} (ha : c ≤ a) (hb : c ≤ b) (hx : |x| ≤ 1) :
-    2 * c * x ^ 2 ≤ a * P x + b * P (-x) := by
-  calc
-    _ = c * P x + c * P (-x) := by unfold P; ring
-    _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right ha (nonneg (abs_le.mp hx).2))
-      (mul_le_mul_of_nonneg_right hb (nonneg ((neg_le_abs _).trans hx)))
-
-variable {Ω : Type*} (S : Finset Ω) (w t : Ω → ℝ)
-
-/-- Positive mass at both signs forces a quadratic contribution to the cubic cost. -/
-theorem sign_mass {x c : ℝ} (hw : ∀ i ∈ S, 0 ≤ w i) (ht : ∀ i ∈ S, t i ≤ 1)
-    (hx : |x| ≤ 1) (hp : c ≤ ∑ i ∈ S with t i = x, w i)
-    (hn : c ≤ ∑ i ∈ S with t i = -x, w i) :
-    2 * c * x ^ 2 ≤ ∑ i ∈ S, w i * P (t i) := by
-  by_cases hz : x = 0
-  · rw [hz, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero]
-    exact sum_nonneg fun i hi => mul_nonneg (hw i hi) (nonneg (ht i hi))
-  refine (two_signs hp hn hx).trans ?_
-  rw [sum_mul, sum_mul, sum_filter, sum_filter, ← sum_add_distrib]
-  refine sum_le_sum fun i hi => ?_
-  by_cases h : t i = x
-  · rw [ite_eq_left h, ite_eq_right (show t i ≠ -x by intro he; apply hz; linarith), h, add_zero]
-  rw [ite_eq_right h, zero_add]
-  by_cases h' : t i = -x
-  · rw [ite_eq_left h', h']
-  rw [ite_eq_right h']
-  exact mul_nonneg (hw i hi) (nonneg (ht i hi))
-
-/-- Mass separated from the zeros of the cubic contributes a uniform positive amount. -/
-theorem away_mass {s d c : ℝ} (hw : ∀ i ∈ S, 0 ≤ w i) (ht : ∀ i ∈ S, t i ≤ 1)
-    (hs : 0 ≤ s) (hd : 0 ≤ d)
-    (hm : c ≤ ∑ i ∈ S with s ≤ |t i| ∧ d ≤ 1 - t i, w i) :
-    c * (s ^ 2 * d) ≤ ∑ i ∈ S, w i * P (t i) := by
-  refine (mul_le_mul_of_nonneg_right hm (mul_nonneg (sq_nonneg _) hd)).trans ?_
-  rw [sum_mul, sum_filter]
-  refine sum_le_sum fun i hi => ?_
-  split
-  · rename_i h
-    refine mul_le_mul_of_nonneg_left ?_ (hw i hi)
-    have he := pow_le_pow_left₀ hs h.1 2
-    rw [sq_abs] at he
-    exact mul_le_mul he h.2 hd (sq_nonneg _)
-  · exact mul_nonneg (hw i hi) (nonneg (ht i hi))
-
-end LocalSign
 
 /-! Positive lower sieve by a sum of products with one factor replaced. -/
 namespace PositiveTransfer

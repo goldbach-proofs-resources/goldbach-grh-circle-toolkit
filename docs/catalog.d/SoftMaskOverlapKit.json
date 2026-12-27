@@ -5,7 +5,6 @@
   "summary": "Convert pairwise overlap and class estimates into half-coverage bounds for soft masks. Includes noisy active-count bounds, collision estimates and recovery from truncated moments.",
   "path": "lean/GoldbachCircleToolkit/SoftMaskOverlapKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.SoftMaskOverlap.MaskNoise.weighted_cs",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskNoise.masked_sq",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskNoise.masked_fourth",
     "GoldbachCircleToolkit.SoftMaskOverlap.PositiveClasses.radius_sq",
@@ -23,9 +22,7 @@
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.avg",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.energy",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.energy_nonneg",
-    "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.weighted_cs",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.noisy",
-    "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.avg_sq",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.clean_energy",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.clean_avg_or_zero",
     "GoldbachCircleToolkit.SoftMaskOverlap.MaskedGram.clean_avg_max",
@@ -55,6 +52,7 @@
     "Mathlib.Analysis.InnerProductSpace.Basic",
     "Mathlib.Analysis.Real.Sqrt",
     "Mathlib.Tactic.Linarith",
-    "Mathlib.Tactic.Ring"
+    "Mathlib.Tactic.Ring",
+    "GoldbachCircleToolkit.SignedFoldedLagsKit"
   ]
 }

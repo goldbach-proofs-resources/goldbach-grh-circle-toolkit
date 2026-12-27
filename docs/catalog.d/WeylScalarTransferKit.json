@@ -28,7 +28,6 @@
     "GoldbachCircleToolkit.WeylScalarTransfer.ScalarRank.trace_le_of_mul_zero",
     "GoldbachCircleToolkit.WeylScalarTransfer.ScalarBudget.weighted_sq",
     "GoldbachCircleToolkit.WeylScalarTransfer.ScalarBudget.majorant_sq",
-    "GoldbachCircleToolkit.WeylScalarTransfer.ScalarSupport.support_moment",
     "GoldbachCircleToolkit.WeylScalarTransfer.ScalarSupport.support_sq",
     "GoldbachCircleToolkit.WeylScalarTransfer.ScalarSupport.weighted_sq",
     "GoldbachCircleToolkit.WeylScalarTransfer.PhaseCapacity.pairing_sq",

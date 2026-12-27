@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.CyclicDftMaskKit
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.Analysis.Real.Sqrt
@@ -104,35 +105,6 @@ theorem prime_split (N P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p)
 
 end PrimeSplit
 
-/-! Column Gram identities for finite complex arrays. The two row spaces may differ. -/
-namespace Gram
-open Finset
-open scoped ComplexConjugate
-
-variable {J K X Y : Type*} [Fintype J] [Fintype K] [Fintype X] [Fintype Y]
-
-/-- Column kernel, linear in its first column. -/
-private def gram (A : J → X → ℂ) (x y : X) : ℂ :=
-  ∑ j, A j x * conj (A j y)
-
-private theorem polarized (A : J → X → ℂ) (f g : X → ℂ) :
-    (∑ j, (∑ x, A j x * f x) * conj (∑ y, A j y * g y)) =
-      ∑ x, ∑ y, gram A x y * (f x * conj (g y)) := by
-  conv_rhs => rw [sum_comm]
-  simp only [gram, map_sum, map_mul, sum_mul, mul_sum]
-  rw [sum_comm]
-  refine sum_congr rfl fun _ _ => ?_
-  rw [sum_comm]
-  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ac_rfl
-
-private theorem energy_eq (A : J → X → ℂ) (f : X → ℂ) :
-    (∑ j, ‖∑ x, A j x * f x‖ ^ 2) =
-      ∑ x, ∑ y, (gram A x y * (f x * conj (f y))).re := by
-  simpa only [Complex.re_sum, Complex.mul_conj, Complex.ofReal_re,
-    Complex.normSq_eq_norm_sq] using congrArg Complex.re (polarized A f f)
-
-end Gram
-
 /-! Common-address transfer with a cyclic Fourier expansion of reciprocal degrees. -/
 namespace DegreePhase
 open Finset ZMod AddChar
@@ -168,8 +140,7 @@ theorem phase_add (k r t : ZMod N) : phase k (r + t) = phase k r * phase k t := 
 
 /-- Distinct cyclic phases are orthogonal for the counting measure. -/
 theorem phase_gram (k l : ZMod N) :
-    Gram.gram (fun r i => phase i r) k l = if k = l then (N : ℂ) else 0 := by
-  unfold Gram.gram
+    (∑ r, phase k r * conj (phase l r)) = if k = l then (N : ℂ) else 0 := by
   by_cases h : k = l
   · subst l
     simp [Complex.mul_conj, Complex.normSq_eq_norm_sq, phase_unit, ZMod.card]
@@ -187,21 +158,11 @@ theorem phase_gram (k l : ZMod N) :
 noncomputable def profile (r : ZMod N) : ℂ := 1 / ((r.val : ℂ) + 1)
 noncomputable def coeff (k : ZMod N) : ℂ := dft.symm profile k
 
-/-- Exact energy of the reciprocal profile coefficients, using the Gram expansion
-at this particular input. For arbitrary cyclic data see CyclicDftMaskKit. -/
+/-- Parseval for the inverse transform of the reciprocal profile. -/
 theorem coeff_energy : (N : ℝ) * ∑ k : ZMod N, ‖coeff k‖ ^ 2 =
     ∑ r : ZMod N, ‖profile r‖ ^ 2 := by
   have hc : dft (coeff (N := N)) = profile := dft.apply_symm_apply _
-  conv_rhs => rw [← hc]
-  symm
-  change (∑ r, ‖∑ i, phase i r * coeff i‖ ^ 2) = _
-  rw [Gram.energy_eq (fun r i => phase i r) coeff, mul_sum]
-  refine sum_congr rfl fun i _ => ?_
-  rw [sum_eq_single_of_mem i (mem_univ _)]
-  · rw [phase_gram, ite_eq_left rfl, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-    rw [← Complex.ofReal_natCast, ← Complex.ofReal_mul, Complex.ofReal_re]
-  · intro j _ hj
-    rw [phase_gram, ite_eq_right (Ne.symm hj), zero_mul, Complex.zero_re]
+  rw [← CyclicDftMask.parseval, hc]
 
 /-- Expand the reciprocal degree exactly below the modulus. -/
 theorem expansion (n : ℕ) (hn : n < N) :
@@ -210,6 +171,8 @@ theorem expansion (n : ℕ) (hn : n < N) :
   rw [dft_apply] at he
   simpa only [profile, val_natCast_of_lt hn, coeff, phase, smul_eq_mul, mul_comm] using he.symm
 
+/-- Retain the endpoint saving in the uniform bound of
+`DIProposition3Oscillatory.sum_range_shift_inv_sq_le_two`. -/
 theorem reciprocal_sq (n : ℕ) :
     ∑ r ∈ range n, (1 / ((r : ℝ) + 1)) ^ 2 ≤ 2 - 2 / (n + 1 : ℝ) := by
   induction n with

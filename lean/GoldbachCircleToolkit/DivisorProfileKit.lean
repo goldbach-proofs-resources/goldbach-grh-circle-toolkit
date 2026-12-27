@@ -1,4 +1,6 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.LargeSieveDispersionKitCore
+import GoldbachCircleToolkit.SignedFoldedLagsKit
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Real.Sqrt
@@ -127,22 +129,7 @@ namespace ProfileGram
 open Finset
 open scoped ComplexConjugate
 
-variable {I T : Type*}
-
-/-- Sum the Gram decomposition with all complex phases intact. -/
-theorem sum_eq (S : Finset I) (D : Finset T) (K : I → I → ℝ) (v : I → T → ℝ)
-    (a : I → ℂ) (hK : ∀ i j, K i j = ∑ d ∈ D, v i d * v j d) :
-    (∑ i ∈ S, ∑ j ∈ S, a i * conj (a j) * (K i j : ℂ)) =
-      ((∑ d ∈ D, ‖∑ i ∈ S, a i * (v i d : ℂ)‖ ^ 2 : ℝ) : ℂ) := by
-  have hs (z : ℂ) : ((‖z‖ ^ 2 : ℝ) : ℂ) = z * conj z := by
-    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  conv_lhs => rw [sum_comm]
-  simp only [hK, Complex.ofReal_sum, hs, Complex.ofReal_mul, map_sum, map_mul,
-    Complex.conj_ofReal, sum_mul, mul_sum]
-  conv_rhs => rw [sum_comm]
-  refine sum_congr rfl fun i _ => ?_
-  conv_rhs => rw [sum_comm]
-  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ac_rfl
+variable {I : Type*}
 
 /-- The lcm kernel has a sum-of-squares certificate whenever the divisor
 weights on the covering set are nonnegative. -/
@@ -153,23 +140,19 @@ theorem lcm_sum_eq (S : Finset I) (g J : ℕ → ℝ) (hg : ∀ n, 0 < n → 0 <
     (hD : ∀ i, (b i).divisors ⊆ D) (hn : ∀ d ∈ D, 0 ≤ J d) (a : I → ℂ) :
     (∑ i ∈ S, ∑ j ∈ S, a i * conj (a j) *
       ((g (Nat.lcm (b i) (b j)) / (Nat.lcm (b i) (b j) : ℝ) : ℝ) : ℂ)) =
-      ((∑ d ∈ D, ‖∑ i ∈ S, a i * (DivisorKernel.feature g J b i d : ℂ)‖ ^ 2 : ℝ) : ℂ) :=
-  sum_eq S D (fun i j => g (Nat.lcm (b i) (b j)) / (Nat.lcm (b i) (b j) : ℝ))
-    (DivisorKernel.feature g J b) a
-    (DivisorKernel.gram_eq g J hg hm hJ b D hb hD hn)
+      ((∑ d ∈ D, ‖∑ i ∈ S, a i * (DivisorKernel.feature g J b i d : ℂ)‖ ^ 2 : ℝ) : ℂ) := by
+  simpa only [DivisorKernel.gram_eq g J hg hm hJ b D hb hD hn, Complex.ofReal_sum,
+    Complex.ofReal_mul, Complex.star_def, Complex.conj_ofReal] using
+    LargeSieveDispersion.bilinear_dispersion_energy_eq D S a
+      (fun d i => (DivisorKernel.feature g J b i d : ℂ))
 
 end ProfileGram
 
 /-! Weighted cluster tails. No disjointness or regularity of cluster sizes is required. -/
 namespace ClusterTail
-open Finset
+open Finset SignedFoldedLagsKit.SparseRows
 
 variable {I X : Type*} (c : I → ℂ)
-
-theorem cluster_sq (s : Finset I) :
-    ‖∑ i ∈ s, c i‖ ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖c i‖ ^ 2 := by
-  refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le s c) 2).trans ?_
-  simpa using sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun i => ‖c i‖)
 
 variable (D : Finset X) (S : X → Finset I) (w : X → ℝ)
     (hw : ∀ d ∈ D, 0 ≤ w d)
@@ -180,7 +163,8 @@ theorem weighted_le [Fintype I] [DecidableEq I] :
       ∑ i, ‖c i‖ ^ 2 * ∑ d ∈ D with i ∈ S d, w d * (S d).card := by
   calc
     _ ≤ ∑ d ∈ D, w d * ((S d).card * ∑ i ∈ S d, ‖c i‖ ^ 2) :=
-      sum_le_sum fun d hd => mul_le_mul_of_nonneg_left (cluster_sq c (S d)) (hw d hd)
+      sum_le_sum fun d hd =>
+        mul_le_mul_of_nonneg_left (sq_norm_sum_le_card_mul_sum_sq_norm (S d) c) (hw d hd)
     _ = _ := by
       simp only [mul_sum]
       conv_rhs =>
@@ -196,7 +180,7 @@ theorem total_le {K : ℝ} (hc : ∀ i, ‖c i‖ ≤ 1)
     (∑ d ∈ D, w d * ‖∑ i ∈ S d, c i‖ ^ 2) ≤ K * ∑ d ∈ D, ((S d).card : ℝ) := by
   rw [mul_sum]
   refine sum_le_sum fun d hd => ?_
-  refine (mul_le_mul_of_nonneg_left (cluster_sq c (S d)) (hw d hd)).trans ?_
+  refine (mul_le_mul_of_nonneg_left (sq_norm_sum_le_card_mul_sum_sq_norm (S d) c) (hw d hd)).trans ?_
   rw [← mul_assoc]
   have hs : ∑ i ∈ S d, ‖c i‖ ^ 2 ≤ ((S d).card : ℝ) := by
     simpa using sum_le_sum (s := S d) (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hc i) 2)

@@ -40,6 +40,7 @@
   ],
   "import": "GoldbachCircleToolkit.CofactorPhaseKit",
   "imports": [
+    "GoldbachCircleToolkit.CyclicDftMaskKit",
     "Mathlib.Analysis.Complex.Basic",
     "Mathlib.Analysis.Fourier.ZMod",
     "Mathlib.Analysis.Real.Sqrt",

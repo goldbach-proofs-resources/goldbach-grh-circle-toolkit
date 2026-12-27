@@ -247,7 +247,7 @@ open Finset
 variable {X : Type*} {p q A M : ℝ}
 
 /-- Hölder against the constant one, with no condition outside s. -/
-theorem support_moment (s : Finset X) (h : X → ℝ)
+private theorem support_moment (s : Finset X) (h : X → ℝ)
     (hpq : Real.HolderConjugate p q) (hh : ∀ x ∈ s, 0 ≤ h x) :
     ∑ x ∈ s, h x ≤ (s.card : ℝ) ^ (1 / q) * (∑ x ∈ s, h x ^ p) ^ (1 / p) := by
   simpa using Real.inner_le_Lp_mul_Lq_of_nonneg s (f := fun _ => (1 : ℝ))

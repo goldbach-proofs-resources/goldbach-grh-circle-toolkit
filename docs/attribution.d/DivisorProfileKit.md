@@ -12,6 +12,7 @@ For positive indices use `DivisorKernel.kernel_eq` with g positive, g(lcm)g(gcd)
 
 ZanyDReam, Apache-2.0. Original Lean implementation and examples by this project
 with OpenAI Codex (GPT-6.3 Astra). No mathematical priority is claimed.
-No third-party proof code was copied or adapted. The module imports only
-Mathlib and uses only the standard kernel axiom allowance.
+No third-party proof code was copied or adapted. The lcm energy uses `LargeSieveDispersion.bilinear_dispersion_energy_eq`.
+Cluster estimates use `SignedFoldedLagsKit.SparseRows.sq_norm_sum_le_card_mul_sum_sq_norm`.
+The module uses only the standard kernel axiom allowance.
 No independent human verification is claimed.

@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.ClassMassPerturbations
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Complex.Basic
@@ -354,10 +355,7 @@ end Leverage
 namespace WeightedClip
 open Finset
 
-noncomputable def clip (b x : ℝ) : ℝ := max (-b) (min b x)
-
-theorem abs_clip_le (b y : ℝ) (hb : 0 ≤ b) : |clip b y| ≤ b :=
-  abs_le.mpr ⟨le_max_left _ _, max_le (neg_le_self hb) (min_le_left _ _)⟩
+open ClassMassPerturbations (clip clip_mem)
 
 theorem pointwise (b x y : ℝ) :
     |x - clip b y| ≤ |x - y| + max (|x| - b) 0 := by
@@ -416,7 +414,7 @@ theorem weighted_energy (p y : I → ℝ) (τ M : ℝ) (hp : ∀ i, 0 ≤ p i)
   rw [mul_sum, ← div_pow]
   refine sum_le_sum fun i _ => ?_
   rw [mul_comm]
-  have h := (abs_clip_le _ (y i) (div_nonneg (hp i) hτ.le)).trans
+  have h := (abs_le.mpr (clip_mem (z := y i) (div_nonneg (hp i) hτ.le))).trans
     (div_le_div_of_nonneg_right (hM i) hτ.le)
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) h _) (sq_nonneg _)
 
@@ -425,6 +423,7 @@ end WeightedClip
 /-! A deterministic failure count using a uniform subset bound for signed projections. -/
 namespace Majority
 open Finset WeightedClip
+open ClassMassPerturbations (clip)
 
 variable {I X : Type*} [Fintype I] [Fintype X] {t s B E : ℝ}
 

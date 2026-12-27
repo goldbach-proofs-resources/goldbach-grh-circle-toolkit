@@ -28,7 +28,7 @@ theorem joint_budgetDemo {I C E H : Type*} [Fintype I] [Fintype C] [DecidableEq 
 /-- Clip an attempted fit. A price-weighted discrepancy then lower-bounds the original loss. -/
 theorem obstructionDemo {I : Type*} [Fintype I] (p x y : I → ℝ) (τ B D : ℝ)
     (hp : ∀ i, 0 ≤ p i) (ht : 0 < τ) (hx : ∑ i, x i ^ 2 ≤ B)
-    (hd : D ≤ ∑ i, p i * |x i - WeightedClip.clip (p i / τ) (y i)|) :
+    (hd : D ≤ ∑ i, p i * |x i - ClassMassPerturbations.clip (p i / τ) (y i)|) :
     D - τ / 4 * B ≤ ∑ i, p i * |x i - y i| := by
   apply sub_le_iff_le_add.mpr
   exact (hd.trans (WeightedClip.weighted_error p x y τ hp ht)).trans

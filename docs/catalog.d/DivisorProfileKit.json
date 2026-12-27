@@ -13,9 +13,7 @@
     "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.feature",
     "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.gram_eq",
     "GoldbachCircleToolkit.DivisorProfile.DivisorKernel.nonneg_iff",
-    "GoldbachCircleToolkit.DivisorProfile.ProfileGram.sum_eq",
     "GoldbachCircleToolkit.DivisorProfile.ProfileGram.lcm_sum_eq",
-    "GoldbachCircleToolkit.DivisorProfile.ClusterTail.cluster_sq",
     "GoldbachCircleToolkit.DivisorProfile.ClusterTail.weighted_le",
     "GoldbachCircleToolkit.DivisorProfile.ClusterTail.total_le",
     "GoldbachCircleToolkit.DivisorProfile.ClusterTail.divisor_tail_le",
@@ -31,6 +29,8 @@
   ],
   "import": "GoldbachCircleToolkit.DivisorProfileKit",
   "imports": [
+    "GoldbachCircleToolkit.LargeSieveDispersionKitCore",
+    "GoldbachCircleToolkit.SignedFoldedLagsKit",
     "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
     "Mathlib.Analysis.Complex.Basic",
     "Mathlib.Analysis.Real.Sqrt",

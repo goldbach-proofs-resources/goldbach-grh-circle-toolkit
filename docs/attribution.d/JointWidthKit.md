@@ -14,6 +14,6 @@ For lower bounds `Leverage.distance_of_leverage` charges d/τ for downweighted c
 
 ZanyDReam, Apache-2.0. Original Lean implementation and examples by this project
 with OpenAI Codex (GPT-6.3 Astra). No mathematical priority is claimed.
-No third-party proof code was copied or adapted. The module imports only
-Mathlib and uses only the standard kernel axiom allowance.
+No third-party proof code was copied or adapted. Weighted clipping uses `ClassMassPerturbations.clip` and `ClassMassPerturbations.clip_mem`.
+The module uses only the standard kernel axiom allowance.
 No independent human verification is claimed.

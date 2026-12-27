@@ -7,7 +7,6 @@
   "symbols": [
     "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.gram",
     "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.polarized",
-    "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.energy_eq",
     "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.energy_sub",
     "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.energy_eq_of_gram_eq",
     "GoldbachCircleToolkit.CyclicSupportEnergy.ColumnGram.energy_eq_reindex",
@@ -62,6 +61,7 @@
   ],
   "import": "GoldbachCircleToolkit.CyclicSupportEnergyKit",
   "imports": [
-    "GoldbachCircleToolkit.HermitianFormKit"
+    "GoldbachCircleToolkit.HermitianFormKit",
+    "GoldbachCircleToolkit.LargeSieveDispersionKitCore"
   ]
 }

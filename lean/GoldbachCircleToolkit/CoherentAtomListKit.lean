@@ -361,7 +361,7 @@ theorem energy_error (label : I → L) (f : I → V → ℂ) (a : I → ℂ)
     simp only [B, mul_comm]
   have hg (i j : I) : ‖gram A i j - gram B i j‖ ≤ η := by
     have heq : gram A i j = if label j = label i then gram B i j else 0 := by
-      unfold gram
+      unfold gram LargeSieveDispersion.gramEntry
       rw [Fintype.sum_prod_type, sum_eq_single (label i)]
       · by_cases hij : label j = label i <;> simp [A, B, hij]
       · intro l _ hl
@@ -371,7 +371,7 @@ theorem energy_error (label : I → L) (f : I → V → ℂ) (a : I → ℂ)
     split
     · simpa using hη
     · rename_i hij
-      simpa [gram, B] using h i j (Ne.symm hij)
+      simpa [gram, LargeSieveDispersion.gramEntry, Complex.star_def, B] using h i j (Ne.symm hij)
   rw [hA, hB, energy_sub]
   calc
     _ ≤ ∑ i, ∑ j, η * (‖a i‖ * ‖a j‖) := by

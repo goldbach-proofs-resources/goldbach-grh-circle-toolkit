@@ -34,6 +34,9 @@ The off-diagonal overlap is two and the largest row sum is eight.
 ZanyDReam, Apache-2.0. Original Lean implementation and worked example
 developed for this project with OpenAI Codex (GPT-6.3 Astra).
 No mathematical priority is claimed. No third-party proof code was
-copied or adapted. This module imports HermitianFormKit, which imports Mathlib,
-and uses only the standard kernel axiom allowance.
+copied or adapted. This module imports HermitianFormKit and
+LargeSieveDispersionKitCore, using the standard kernel axiom allowance.
+The column kernel uses the latter kit's gramEntry on the transpose.
+The private energy expansion takes the real part of its
+bilinear_dispersion_energy_eq.
 No independent human verification is claimed.

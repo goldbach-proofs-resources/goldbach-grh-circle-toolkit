@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
 import GoldbachCircleToolkit.HermitianFormKit
+import GoldbachCircleToolkit.LargeSieveDispersionKitCore
 
 /-! Turn support intersections into Gram bounds, including periodic support grids and one-sided Fourier estimates. -/
 
@@ -12,25 +13,27 @@ open scoped ComplexConjugate
 
 variable {J K X Y : Type*} [Fintype J] [Fintype K] [Fintype X] [Fintype Y]
 
-/-- Column kernel, linear in its first column. -/
+/-- The row Gram kernel of the transpose, linear in its first column. -/
 def gram (A : J → X → ℂ) (x y : X) : ℂ :=
-  ∑ j, A j x * conj (A j y)
+  LargeSieveDispersion.gramEntry (fun x j => A j x) x y
 
 theorem polarized (A : J → X → ℂ) (f g : X → ℂ) :
     (∑ j, (∑ x, A j x * f x) * conj (∑ y, A j y * g y)) =
       ∑ x, ∑ y, gram A x y * (f x * conj (g y)) := by
   conv_rhs => rw [sum_comm]
-  simp only [gram, map_sum, map_mul, sum_mul, mul_sum]
+  simp only [gram, LargeSieveDispersion.gramEntry, Complex.star_def, map_sum, map_mul, sum_mul, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun _ _ => ?_
   rw [sum_comm]
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ac_rfl
 
-theorem energy_eq (A : J → X → ℂ) (f : X → ℂ) :
+private theorem energy_eq (A : J → X → ℂ) (f : X → ℂ) :
     (∑ j, ‖∑ x, A j x * f x‖ ^ 2) =
       ∑ x, ∑ y, (gram A x y * (f x * conj (f y))).re := by
-  simpa only [Complex.re_sum, Complex.mul_conj, Complex.ofReal_re,
-    Complex.normSq_eq_norm_sq] using congrArg Complex.re (polarized A f f)
+  have h := congrArg Complex.re
+    (LargeSieveDispersion.bilinear_dispersion_energy_eq univ univ f A).symm
+  simpa only [gram, LargeSieveDispersion.gramEntry, Complex.star_def, Complex.re_sum,
+    Complex.ofReal_re, mul_comm] using h
 
 /-- Signed energy difference, retaining every phase. -/
 theorem energy_sub (A : J → X → ℂ) (B : K → X → ℂ) (f : X → ℂ) :
@@ -67,14 +70,16 @@ omit [Fintype I] in
 theorem gram_norm_symm (A : J → I → ℂ) (i k : I) :
     ‖gram A k i‖ = ‖gram A i k‖ := by
   have h : gram A k i = conj (gram A i k) := by
-    simp only [gram, map_sum, map_mul, starRingEnd_self_apply]
+    simp only [gram, LargeSieveDispersion.gramEntry, Complex.star_def, map_sum, map_mul,
+      starRingEnd_self_apply]
     exact sum_congr rfl fun _ _ => mul_comm _ _
   rw [h, Complex.norm_conj]
 
 omit [Fintype I] in
 theorem gram_norm_diag (A : J → I → ℂ) (i : I) :
     ‖gram A i i‖ = ∑ j, ‖A j i‖ ^ 2 := by
-  simp only [gram, Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_sum,
+  simp only [gram, LargeSieveDispersion.gramEntry, Complex.star_def, Complex.mul_conj,
+    Complex.normSq_eq_norm_sq, ← Complex.ofReal_sum,
     Complex.norm_real, Real.norm_eq_abs]
   exact abs_of_nonneg (sum_nonneg fun _ _ => sq_nonneg _)
 

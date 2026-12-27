@@ -1,0 +1,22 @@
+{
+  "id": "HeckePoleBandsEvenKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib label-band discrepancy, even-kernel tensor energy, spectral-mode L2 power bounds, and mid-curve packing toolkit for normalized Hecke trace sums.",
+  "path": "lean/GoldbachCircleToolkit/HeckePoleBandsEvenKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePoleBandsEvenKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.HeckePoleBaseKit"
+  ],
+  "references": [
+    "lean/Examples/HeckePoleBandsEvenKitDemo.lean",
+    "docs/attribution.d/HeckePoleBandsEvenKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.clean_band",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.EvenKernel.power_eq",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.EvenKernel.difference",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.EvenKernel.power_bound"
+  ]
+}

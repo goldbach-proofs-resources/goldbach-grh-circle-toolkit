@@ -1,0 +1,24 @@
+{
+  "id": "HeckePoleScanKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Pure-Mathlib spacing, volume, budget, cubic-log exception count, and density-1 window scanning toolkit for Hecke-shadow moment repair.",
+  "path": "lean/GoldbachCircleToolkit/HeckePoleScanKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePoleScanKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.HeckePoleBaseKit",
+    "GoldbachCircleToolkit.HeckePoleRepairRadialKit"
+  ],
+  "references": [
+    "lean/Examples/HeckePoleScanKitDemo.lean",
+    "docs/attribution.d/HeckePoleScanKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Scan.task_iff",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Scan.task_block",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Scan.task_density",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Scan.window_missed",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Scan.window_exists"
+  ]
+}

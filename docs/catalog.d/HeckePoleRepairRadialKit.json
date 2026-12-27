@@ -1,0 +1,22 @@
+{
+  "id": "HeckePoleRepairRadialKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Pure-Mathlib partial-repair, volume, certificate, and radial interpolation/covering/sampling toolkit reducing paired-fibre readiness to simultaneous moment repair.",
+  "path": "lean/GoldbachCircleToolkit/HeckePoleRepairRadialKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePoleRepairRadialKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.HeckePoleBaseKit"
+  ],
+  "references": [
+    "lean/Examples/HeckePoleRepairRadialKitDemo.lean",
+    "docs/attribution.d/HeckePoleRepairRadialKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Radial.inner_estimate",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Radial.inner_large",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Radial.lonely_max",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Radial.goal_of_neighbours"
+  ]
+}

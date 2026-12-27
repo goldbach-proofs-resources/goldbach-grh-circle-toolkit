@@ -1,0 +1,30 @@
+{
+  "id": "HeckePoleLongModelKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Pure-Mathlib long-step prime-power mean decay (H = n^6), failure-window structure, and explicit n^(11/2) flat-barrier model separation for normalized Hecke eigenvalues.",
+  "path": "lean/GoldbachCircleToolkit/HeckePoleLongModelKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePoleLongModelKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.HeckePoleBandsEvenKit",
+    "GoldbachCircleToolkit.HeckePolePrimeKit"
+  ],
+  "references": [
+    "lean/Examples/HeckePoleLongModelKitDemo.lean",
+    "docs/attribution.d/HeckePoleLongModelKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.long_explicit",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.data_long",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.long_mean",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.sixth_power",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.long_steps_exist",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.usable_self",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.failure_windows",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.from_distinct",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.near_zero_phase",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.flat_short",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Pole.model_separation"
+  ]
+}

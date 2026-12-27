@@ -44,7 +44,8 @@
     "related_barriers": [],
     "related_toolkit_modules": [
       "GRH_EXPLICIT_BOUNDS",
-      "COMMUNITY_TOOLS_CATALOG"
+      "COMMUNITY_TOOLS_CATALOG",
+      "AbelianCodeCutRankKit"
     ]
   },
   "one_line_takeaway": "OpenAI Family 382/384 的共享核心引擎（104 页未审预印本，无 Lean Comparator 覆盖）：建立平面放置张量在欧氏范数与 2^q 整除双误差下的凸包半周长线容量下界、CAT(0) 谱空间几何及阿贝尔码高斯切口公式，被 ERH 与 adelic 比较论文直接调用。",

@@ -31,6 +31,8 @@
    - **Appendix A（Theorem A.1 与 eq. `(A.3)`）**：有限阿贝尔子群码张量 $T_C$ 的高斯切口公式 $H(T_C; x) = \frac{\sqrt{2\pi}}{2}\mathbb{E}_g \int_{\mathbb{R}} \log_2 r_{T_C}(\{j : g \cdot x_j > t\})\,dt$ 与复制增量上界，被 [`openai-2026-erh-dedekind-zeta`](./openai-2026-erh-dedekind-zeta.md) 直接调用；
    - **Appendix B（Theorem B.1）**：带权外幂（weighted exterior powers）在自然对数标度下的极限谱值公式与 $s\Delta_x \ln(n+1)$ 有限长误差界，同样被 [`openai-2026-erh-dedekind-zeta`](./openai-2026-erh-dedekind-zeta.md) 调用。
 
+**已独立形式化的有限部分（2026-12-26）**　定理 A.1 第 92 页的秩公式见第 96 页式 (A.7)。[`AbelianCodeCutRankKit`](../../../lean/GoldbachCircleToolkit/AbelianCodeCutRankKit.lean) 证明任意仿射群码切口满足 $r\cdot |C|=|\pi_S C|\cdot|\pi_{S^c} C|$，并将 $r$ 识别为[Forney–Trott 状态商](./forney-trott-2004-dual-group-codes.md)的大小。证明适用于非平凡交换环。此次核查不涵盖式 (A.1) 的高斯积分，全文的审计等级不变。
+
 ## 4. 关键方法机制与本仓工具库衔接
 
 1. **为什么单切口秩积分不够用**：第 2 节反例清晰展示了直接对切口对数秩积分无法满足域迹论证所需的「和界仅加常数 $\Delta(S)$ 而非两项之和」的加和律（直线上 $0, 1, 2$ 两段标签直和产生 $2\log_2(d+1) > \log_2 d + 2$ 失控增长）；同时小 Coppersmith–Winograd 张量在等边三角形上全部切口秩均为 $d$，但 $\mathcal{P}(U) \le \log_2(d-1) + \frac{3}{2}\log_2 3 < \frac{3}{2}\log_2 d = w(Y)$，证明必须依赖对直和可加的 Strassen 谱点对数。

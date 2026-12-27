@@ -1,0 +1,38 @@
+{
+  "id": "QuadraticOffsetCollisionKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Bounds for ordered near-collisions of C(m) + d² with spaced real centres, and of 2m² + u(m) + a ± d² with bounded sample errors. Includes a single rounding of the enlarged window and an unequal-value bound for unperturbed samples.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticOffsetCollisionKit.lean",
+  "import": "GoldbachCircleToolkit.QuadraticOffsetCollisionKit",
+  "imports": [
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.Inside",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.Spaced",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.collisions",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.tauMax",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.fixed_gap_card",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.fiber_bound",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.collision_cap",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.moving_norm_bound",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.short_norm_bound",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.cap_linear",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.moving_norm_scale",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.short_norm_scale",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.unequal_norm_scale",
+    "GoldbachCircleToolkit.QuadraticOffsetCollision.real_window_bound"
+  ],
+  "references": [
+    "lean/Examples/QuadraticOffsetCollisionKitDemo.lean",
+    "docs/attribution.d/QuadraticOffsetCollisionKit.md"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ShiftedPrimeFiberKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Project solutions of two signed shift equations onto cofactors and recover logarithmic weights from squarefree linear forms.",
+  "path": "lean/GoldbachCircleToolkit/ShiftedPrimeFiberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.cut",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.cut_sub_cut",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.cut_eq_tail",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.tail_card_le_one",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.cut_eq_log",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.cut_mul",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.Solves",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.signed_identity",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.address_ne_zero",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.address_dvd",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.collision_dvd",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.unique_of_lt",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.unique_of_sqrt",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.card_eq_image",
+    "GoldbachCircleToolkit.ShiftedPrimeFiber.sum_log_eq_image"
+  ],
+  "import": "GoldbachCircleToolkit.ShiftedPrimeFiberKit",
+  "imports": [
+    "Mathlib.Data.Nat.Squarefree",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Tactic.Ring"
+  ]
+}

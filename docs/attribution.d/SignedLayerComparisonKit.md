@@ -24,6 +24,8 @@ WR ≤ Q(W−R) with 0 ≤ R ≤ W and Q ≥ 0, together with vertex capacities.
 constraints. `Budget.exists_round` retains half the target mass in a
 single positive-probability outcome when each second moment is at most
 twice the squared mean. It assumes the target is bounded by that mean.
+`Budget.exists_budget` applies the coordinatewise upper bound to
+preserve any family of linear budgets with nonnegative coefficients.
 
 The examples specialize the comparison to a reversed edge and derive a
 one-sided inequality whose equality occurs at x = 2y for y ≥ 0.

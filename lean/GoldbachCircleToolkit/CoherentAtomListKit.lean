@@ -1,11 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.HermitianFormKit
 import GoldbachCircleToolkit.CyclicSupportEnergyKit
 
 /-! Choose one list of labels before testing any of a family of complex arrays against a common input. -/
@@ -27,9 +21,11 @@ theorem card_mul_sq_le (f : I → V → ℂ) (w : V → ℂ) (B D t : ℝ)
     (hrow : ∀ i, (∑ k, ‖gram (fun v j => f j v) i k‖) ≤ D)
     (ht : 0 ≤ t) (hlarge : ∀ i, t ≤ ‖∑ v, f i v * w v‖) :
     (Fintype.card I : ℝ) * t ^ 2 ≤ B * D := by
-  have hs := SupportBound.transpose (fun v i => f i v) D hD
-    (fun x => WeightedGram.energy_le _ x (fun _ => 1) D (fun _ => zero_lt_one)
-      (fun i => by simpa only [mul_one] using hrow i)) w
+  have hs : (∑ i, ‖∑ v, f i v * w v‖ ^ 2) ≤ D * ∑ v, ‖w v‖ ^ 2 := by
+    simpa only [mul_comm] using HermitianForm.finite_finset_duality univ univ f hD
+      (fun x => by
+        simpa only [mul_comm] using WeightedGram.energy_le (fun v i => f i v) x
+          (fun _ => 1) D (fun _ => zero_lt_one) (fun i => by simpa only [mul_one] using hrow i)) w
   calc
     _ = ∑ _i : I, t ^ 2 := by rw [sum_const, card_univ, nsmul_eq_mul]
     _ ≤ ∑ i, ‖∑ v, f i v * w v‖ ^ 2 :=
@@ -91,10 +87,11 @@ theorem sum_excess_le (f : L → V → ℂ) (w : V → ℂ) (η : ℝ)
       _ ≤ ∑ _k : S, η := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => hη)
       _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul]
   have he : (∑ i : S, E i) ≤ D := by
-    have hs := SupportBound.transpose A D hD
-      (fun x => WeightedGram.energy_le A x (fun _ => 1) D (fun _ => zero_lt_one)
-        (fun i => by simpa only [mul_one] using hr i)) w
-    exact hs.trans (mul_le_of_le_one_right hD hw)
+    refine le_trans ?_ (mul_le_of_le_one_right hD hw)
+    simpa only [E, A, mul_comm] using HermitianForm.finite_finset_duality univ univ
+      (fun i v => A v i) hD (fun x => by
+        simpa only [mul_comm] using WeightedGram.energy_le A x (fun _ => 1) D
+          (fun _ => zero_lt_one) (fun i => by simpa only [mul_one] using hr i)) w
   calc
     _ = ∑ l ∈ S, max (E l - η) 0 := by
       refine (sum_subset (subset_univ S) ?_).symm

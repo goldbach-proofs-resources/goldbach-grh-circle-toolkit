@@ -1,17 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Fourier.ZMod
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Range
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.HermitianFormKit
 
 /-! Turn support intersections into Gram bounds, including periodic support grids and one-sided Fourier estimates. -/
 
@@ -139,45 +127,6 @@ open scoped ComplexConjugate
 
 variable {T B : Type*} [Fintype T] [Fintype B]
 
-/-- Transposition preserves the squared operator bound. We use the conjugate
-of the output as a test vector so that the transpose carries no conjugation. -/
-theorem transpose (F : T → B → ℂ) (K : ℝ) (hK : 0 ≤ K)
-    (h : ∀ x : B → ℂ, (∑ t, ‖∑ b, F t b * x b‖ ^ 2) ≤ K * ∑ b, ‖x b‖ ^ 2)
-    (y : T → ℂ) :
-    (∑ b, ‖∑ t, F t b * y t‖ ^ 2) ≤ K * ∑ t, ‖y t‖ ^ 2 := by
-  let v (b : B) := ∑ t, F t b * y t
-  let w (t : T) := ∑ b, F t b * conj (v b)
-  let E := ∑ b, ‖v b‖ ^ 2
-  change E ≤ _
-  have hE : 0 ≤ E := sum_nonneg fun _ _ => sq_nonneg _
-  rcases hE.eq_or_lt with he | he
-  · exact he.symm.le.trans (mul_nonneg hK (sum_nonneg fun _ _ => sq_nonneg _))
-  have hp : (E : ℂ) = ∑ t, w t * y t := by
-    calc
-      _ = ∑ b, v b * conj (v b) := by
-        simp only [Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_sum, E]
-      _ = _ := by
-        unfold w
-        simp only [sum_mul]
-        rw [sum_comm (s := (univ : Finset T))]
-        refine sum_congr rfl fun b _ => ?_
-        change (∑ t, F t b * y t) * conj (v b) = _
-        rw [sum_mul]
-        exact sum_congr rfl fun _ _ => mul_right_comm _ _ _
-  have hpair : E ≤ ∑ t, ‖w t‖ * ‖y t‖ := by
-    have hn := norm_sum_le univ (fun t => w t * y t)
-    rw [← hp, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hE] at hn
-    simpa only [norm_mul] using hn
-  have hw : (∑ t, ‖w t‖ ^ 2) ≤ K * E := by
-    simpa only [Complex.norm_conj] using h (fun b => conj (v b))
-  apply le_of_mul_le_mul_left _ he
-  calc
-    E * E = E ^ 2 := (sq _).symm
-    _ ≤ (∑ t, ‖w t‖ * ‖y t‖) ^ 2 := pow_le_pow_left₀ hE hpair _
-    _ ≤ _ := (sum_mul_sq_le_sq_mul_sq univ (fun t => ‖w t‖) (fun t => ‖y t‖)).trans
-      ((mul_le_mul_of_nonneg_right hw (sum_nonneg fun _ _ => sq_nonneg _)).trans_eq
-        (by ac_rfl))
-
 variable [DecidableEq T] (F : T → B → ℂ) (S : B → Finset T) (L : B → ℝ)
     (hL : ∀ b, 0 ≤ L b) (hs : ∀ b t, t ∉ S b → F t b = 0)
     (hf : ∀ b, ∀ t ∈ S b, ‖F t b‖ ≤ L b)
@@ -216,8 +165,10 @@ theorem synthesis (x : B → ℂ) :
 
 /-- Transfer the weighted support-overlap estimate to the transposed array. -/
 theorem analysis (hK : 0 ≤ K) (y : T → ℂ) :
-    (∑ b, ‖∑ t, F t b * y t‖ ^ 2) ≤ K * ∑ t, ‖y t‖ ^ 2 :=
-  transpose F K hK (synthesis F S L hL hs hf z K hz hr) y
+    (∑ b, ‖∑ t, F t b * y t‖ ^ 2) ≤ K * ∑ t, ‖y t‖ ^ 2 := by
+  have bound := synthesis F S L hL hs hf z K hz hr
+  simpa only [mul_comm] using HermitianForm.finite_finset_duality univ univ
+    (fun b t => F t b) hK (fun x => by simpa only [mul_comm] using bound x) y
 
 end SupportBound
 
@@ -241,44 +192,19 @@ theorem inter_grid (R : ℕ) [NeZero R] (d e : ℕ) :
   ext x
   rw [mem_inter, mem_iff_dvd, mem_iff_dvd, mem_iff_dvd, ← Nat.dvd_gcd_iff, Nat.gcd_mul_right]
 
-/-- The d residues are represented by 0, R/d, ..., (d-1)R/d. -/
-theorem card_grid (hd : d ∣ R) : (grid R d).card = d := by
-  have hR := NeZero.pos R
-  have hdpos := Nat.pos_of_dvd_of_pos hd hR
-  obtain ⟨q, heq⟩ := hd
-  have hq : 0 < q := Nat.pos_of_dvd_of_pos (heq.symm ▸ dvd_mul_left q d : q ∣ R) hR
-  have hlt (k : ℕ) : q * k < R ↔ k < d := by
-    rw [heq, Nat.mul_comm d q, Nat.mul_lt_mul_left hq]
-  have hmem (x : ZMod R) : x ∈ grid R d ↔ q ∣ x.val := by
-    rw [mem_iff_dvd]
-    exact (show R ∣ d * x.val ↔ q ∣ x.val by
-      conv_lhs => lhs; rw [heq]
-      exact Nat.mul_dvd_mul_iff_left hdpos)
-  suffices (range d).card = (grid R d).card by simpa using this.symm
-  refine card_bij (fun k _ => ((q * k : ℕ) : ZMod R)) ?_ ?_ ?_
-  · intro k hk
-    rw [hmem, ZMod.val_natCast_of_lt ((hlt k).mpr (mem_range.mp hk))]
-    exact dvd_mul_right q k
-  · intro k hk j hj he
-    have h := congrArg ZMod.val he
-    rw [ZMod.val_natCast_of_lt ((hlt k).mpr (mem_range.mp hk)),
-      ZMod.val_natCast_of_lt ((hlt j).mpr (mem_range.mp hj))] at h
-    exact Nat.mul_left_cancel hq h
-  · intro x hx
-    obtain ⟨k, hk⟩ := (hmem x).mp hx
-    refine ⟨k, mem_range.mpr ((hlt k).mp (hk ▸ x.val_lt)), ?_⟩
-    rw [← hk, ZMod.natCast_zmod_val]
-
-/-- For periods which need not divide the ambient order. -/
+/-- Count the kernel of multiplication by d, even when d does not divide R. -/
 theorem card_grid_gcd (R : ℕ) [NeZero R] (d : ℕ) :
     (grid R d).card = Nat.gcd d R := by
-  have hall : grid R R = univ := by
-    ext x
-    rw [mem_iff_dvd, iff_true_intro (mem_univ x)]
-    exact iff_of_true (dvd_mul_right R x.val) trivial
-  have h := inter_grid R d R
-  rw [hall, inter_univ] at h
-  rw [h, card_grid (Nat.gcd_dvd_right d R)]
+  calc
+    _ = Nat.card ↥(grid R d) := by rw [Nat.card_eq_fintype_card, Fintype.card_coe]
+    _ = Nat.card (nsmulAddMonoidHom (α := ZMod R) d).ker :=
+      Nat.card_congr (Equiv.subtypeEquivRight fun x => mem_grid x d)
+    _ = _ := by rw [IsAddCyclic.card_nsmulAddMonoidHom_ker, Nat.card_eq_fintype_card,
+      ZMod.card, Nat.gcd_comm]
+
+/-- A period dividing the ambient order gives exactly d residues. -/
+theorem card_grid (hd : d ∣ R) : (grid R d).card = d := by
+  rw [card_grid_gcd, Nat.gcd_eq_left hd]
 
 /-- Compute intersection size without assuming the periods divide the ambient order. -/
 theorem card_inter_gcd (R : ℕ) [NeZero R] (d e : ℕ) :
@@ -527,12 +453,10 @@ open Finset
 
 variable {B D T : Type*}
 
-theorem block_sq (s : Finset T) (X : T → ℝ) (n : ℝ) (hn : (s.card : ℝ) ≤ n) :
+private theorem block_sq (s : Finset T) (X : T → ℝ) (n : ℝ) (hn : (s.card : ℝ) ≤ n) :
     (∑ t ∈ s, X t) ^ 2 ≤ n * ∑ t ∈ s, X t ^ 2 := by
-  refine le_trans ?_ (mul_le_mul_of_nonneg_right hn (sum_nonneg fun _ _ => sq_nonneg _))
-  simpa using sum_sq_le_sum_mul_sum_of_sq_le_mul s
-    (f := fun _ => (1 : ℝ)) (g := fun t => X t ^ 2) (r := X)
-    (fun _ _ => zero_le_one) (fun _ _ => sq_nonneg _) (fun _ _ => by simp)
+  exact (sq_sum_le_card_mul_sum_sq (s := s) (f := X)).trans
+    (mul_le_mul_of_nonneg_right hn (sum_nonneg fun _ _ => sq_nonneg _))
 
 variable [Fintype B] [Fintype D] [DecidableEq D]
 
@@ -734,8 +658,10 @@ theorem weighted_sq (F : V → Q → ℂ) (z : Q → ℝ) (B : ℝ)
     (max ((∑ q, c q * ‖Y q‖) - maxWeight * D) 0) ^ 2 ≤
       (∑ q, c q ^ 2) * B * ∑ v, ‖w v‖ ^ 2 := by
   let X (q : Q) := ∑ v, F v q * w v
-  have hx : ∑ q, ‖X q‖ ^ 2 ≤ B * ∑ v, ‖w v‖ ^ 2 :=
-    SupportBound.transpose F B hB (fun x => WeightedGram.energy_le F x z B hz hr) w
+  have hx : ∑ q, ‖X q‖ ^ 2 ≤ B * ∑ v, ‖w v‖ ^ 2 := by
+    simpa only [X, mul_comm] using HermitianForm.finite_finset_duality univ univ
+      (fun q v => F v q) hB
+      (fun x => by simpa only [mul_comm] using WeightedGram.energy_le F x z B hz hr) w
   have row (q : Q) : c q * ‖Y q‖ ≤ c q * ‖X q‖ + maxWeight * ‖Y q - X q‖ := by
     have hh := sub_le_iff_le_add'.mp (norm_sub_norm_le (Y q) (X q))
     refine (mul_le_mul_of_nonneg_left hh (hc q)).trans ?_

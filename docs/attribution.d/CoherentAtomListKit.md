@@ -34,6 +34,7 @@ in aggregate. There is no separate guarantee for each coordinate.
 ZanyDReam, Apache-2.0. Original Lean implementation and worked example
 developed for this project with OpenAI Codex (GPT-6.3 Astra).
 No mathematical priority is claimed. No third-party proof code was
-copied or adapted. This module imports Mathlib and CyclicSupportEnergyKit
-and uses only the standard kernel axiom allowance.
+copied or adapted. This module imports CyclicSupportEnergyKit and
+HermitianFormKit, applying `HermitianForm.finite_finset_duality` to the
+weighted Gram estimate. It uses only the standard kernel axiom allowance.
 No independent human verification is claimed.

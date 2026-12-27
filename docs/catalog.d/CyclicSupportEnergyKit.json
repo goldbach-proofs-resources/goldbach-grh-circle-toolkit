@@ -15,7 +15,6 @@
     "GoldbachCircleToolkit.CyclicSupportEnergy.WeightedGram.gram_norm_diag",
     "GoldbachCircleToolkit.CyclicSupportEnergy.WeightedGram.energy_le",
     "GoldbachCircleToolkit.CyclicSupportEnergy.WeightedGram.energy_le_offdiag",
-    "GoldbachCircleToolkit.CyclicSupportEnergy.SupportBound.transpose",
     "GoldbachCircleToolkit.CyclicSupportEnergy.SupportBound.gram_le",
     "GoldbachCircleToolkit.CyclicSupportEnergy.SupportBound.synthesis",
     "GoldbachCircleToolkit.CyclicSupportEnergy.SupportBound.analysis",
@@ -23,8 +22,8 @@
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.mem_grid",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.mem_iff_dvd",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.inter_grid",
-    "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_grid",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_grid_gcd",
+    "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_grid",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_inter_gcd",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_inter_of_dvd",
     "GoldbachCircleToolkit.CyclicSupportEnergy.FrequencyGrid.card_inter",
@@ -43,7 +42,6 @@
     "GoldbachCircleToolkit.CyclicSupportEnergy.Residue.row_sq",
     "GoldbachCircleToolkit.CyclicSupportEnergy.Residue.energy_le",
     "GoldbachCircleToolkit.CyclicSupportEnergy.Residue.energy_of_residues",
-    "GoldbachCircleToolkit.CyclicSupportEnergy.Denominator.block_sq",
     "GoldbachCircleToolkit.CyclicSupportEnergy.Denominator.sum_by_denominator",
     "GoldbachCircleToolkit.CyclicSupportEnergy.Denominator.energy_le",
     "GoldbachCircleToolkit.CyclicSupportEnergy.Denominator.energy_union",
@@ -64,18 +62,6 @@
   ],
   "import": "GoldbachCircleToolkit.CyclicSupportEnergyKit",
   "imports": [
-    "Mathlib.Algebra.BigOperators.Intervals",
-    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-    "Mathlib.Analysis.Complex.Basic",
-    "Mathlib.Analysis.Complex.Norm",
-    "Mathlib.Analysis.Fourier.ZMod",
-    "Mathlib.Analysis.Normed.Group.Basic",
-    "Mathlib.Basic.Complex.BigOperators",
-    "Mathlib.Data.Finset.Card",
-    "Mathlib.Data.Finset.Range",
-    "Mathlib.Data.Fintype.BigOperators",
-    "Mathlib.Data.ZMod.Basic",
-    "Mathlib.Tactic.Linarith",
-    "Mathlib.Tactic.Ring"
+    "GoldbachCircleToolkit.HermitianFormKit"
   ]
 }

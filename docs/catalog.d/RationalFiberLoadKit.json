@@ -5,7 +5,6 @@
   "summary": "Bound vector-valued sums on finite multigraphs by weighted loads. Rational spacing, congruence fibers and divisor counts provide computable right loads even for repeated edges.",
   "path": "lean/GoldbachCircleToolkit/RationalFiberLoadKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.RationalFiberLoad.EdgeLoad.row",
     "GoldbachCircleToolkit.RationalFiberLoad.EdgeLoad.load_le",
     "GoldbachCircleToolkit.RationalFiberLoad.EdgeLoad.load",
     "GoldbachCircleToolkit.RationalFiberLoad.EdgePrice.y",

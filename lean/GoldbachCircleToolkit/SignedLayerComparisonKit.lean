@@ -554,14 +554,13 @@ theorem clip_mean (p Y : Ω → ℝ) (f μ : ℝ)
       refine Finset.sum_le_sum fun w _ => ?_
       linarith only [mul_le_mul_of_nonneg_left (clip_bound hf hm (hY w)) (hp w)]
 
-/-- One positive-probability outcome works for every budget. -/
+/-- One positive-probability outcome retains at least half the target mass after clipping. -/
 theorem exists_round (p : Ω → ℝ) (Y : Ω → ι → ℝ) (f μ : ι → ℝ)
     (hp : ∀ w, 0 ≤ p w) (ht : ∑ w, p w = 1)
     (hY : ∀ w i, 0 ≤ Y w i) (hf : ∀ i, 0 ≤ f i) (hm : ∀ i, f i ≤ μ i)
     (h₁ : ∀ i, ∑ w, p w * Y w i = μ i)
-    (h₂ : ∀ i, ∑ w, p w * Y w i ^ 2 ≤ 2 * μ i ^ 2)
-    (P : (ι → ℝ) → Prop) (down : ∀ g, (∀ i, 0 ≤ g i) → (∀ i, g i ≤ f i) → P g) :
-    ∃ w, ∃ g : ι → ℝ, 0 < p w ∧ P g ∧ (∀ i, 0 ≤ g i) ∧ (∀ i, g i ≤ f i) ∧
+    (h₂ : ∀ i, ∑ w, p w * Y w i ^ 2 ≤ 2 * μ i ^ 2) :
+    ∃ w, ∃ g : ι → ℝ, 0 < p w ∧ (∀ i, 0 ≤ g i) ∧ (∀ i, g i ≤ f i) ∧
       (∀ i, g i ≤ Y w i) ∧ (∑ i, f i) / 2 ≤ ∑ i, g i := by
   let G := fun w i => min (f i) (Y w i)
   have hav : (∑ i, f i) / 2 ≤ ∑ w, p w * ∑ i, G w i := by
@@ -588,7 +587,7 @@ theorem exists_round (p : Ω → ℝ) (Y : Ω → ι → ℝ) (f μ : ι → ℝ
   obtain ⟨w, hw, hwG⟩ := hex
   have h0 : ∀ i, 0 ≤ G w i := fun i => le_min (hf i) (hY w i)
   have hle : ∀ i, G w i ≤ f i := fun i => min_le_left _ _
-  exact ⟨w, G w, hw, down _ h0 hle, h0, hle, fun i => min_le_right _ _, hwG⟩
+  exact ⟨w, G w, hw, h0, hle, fun i => min_le_right _ _, hwG⟩
 
 /-- The clipped allocation retains half of the target mass under simultaneous linear budgets. -/
 theorem exists_budget {κ : Type*} (p : Ω → ℝ) (Y : Ω → ι → ℝ) (f μ : ι → ℝ)
@@ -600,8 +599,9 @@ theorem exists_budget {κ : Type*} (p : Ω → ℝ) (Y : Ω → ι → ℝ) (f �
     (hd : ∀ k, ∑ i, C k i * f i ≤ d k) :
     ∃ w, ∃ g : ι → ℝ, 0 < p w ∧ (∀ k, ∑ i, C k i * g i ≤ d k) ∧ (∀ i, 0 ≤ g i) ∧
       (∀ i, g i ≤ f i) ∧ (∀ i, g i ≤ Y w i) ∧ (∑ i, f i) / 2 ≤ ∑ i, g i := by
-  apply exists_round p Y f μ hp ht hY hf hm h₁ h₂ (fun g => ∀ k, ∑ i, C k i * g i ≤ d k)
-  intro g _ hle k
+  obtain ⟨w, g, hw, h0, hle, hgy, hmass⟩ := exists_round p Y f μ hp ht hY hf hm h₁ h₂
+  refine ⟨w, g, hw, ?_, h0, hle, hgy, hmass⟩
+  intro k
   exact (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hle i) (hC k i)).trans (hd k)
 
 end Budget

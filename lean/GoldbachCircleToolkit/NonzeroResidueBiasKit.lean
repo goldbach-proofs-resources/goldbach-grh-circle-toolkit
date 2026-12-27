@@ -82,7 +82,9 @@ theorem card_nonzero : (card (univ.erase (0 : ZMod d)) : ℂ) = (d : ℂ) - 1 :=
     Nat.cast_one]
 
 /-- Average the transform over all nonzero arguments, including nonunits. -/
-theorem mean : (∑ r ∈ (univ.erase (0 : ZMod d)), K a s w r) / (card (univ.erase (0 : ZMod d)) : ℂ) = bias d s w := by
+theorem mean (_hd : 1 < d) :
+    (∑ r ∈ (univ.erase (0 : ZMod d)), K a s w r) /
+      (card (univ.erase (0 : ZMod d)) : ℂ) = bias d s w := by
   rw [card_nonzero, show (∑ r ∈ (univ.erase (0 : ZMod d)), K a s w r) = _ from NonzeroSum.sum_nat a s w]
   rfl
 
@@ -90,7 +92,7 @@ theorem centered (hd : 1 < d) : ∑ r ∈ (univ.erase (0 : ZMod d)), (K a s w r 
   have hn : (card (univ.erase (0 : ZMod d)) : ℂ) ≠ 0 := by
     rw [card_nonzero, sub_ne_zero]
     exact_mod_cast hd.ne'
-  rw [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mean a s w, mul_div_cancel₀ _ hn, sub_self]
+  rw [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mean a s w hd, mul_div_cancel₀ _ hn, sub_self]
 
 /-- The front weights can be centered at any constant, in particular at their mean. -/
 theorem split_sum (hd : 1 < d) (U : ZMod d → ℂ) (c : ℂ) :

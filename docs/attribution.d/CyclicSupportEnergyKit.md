@@ -9,7 +9,8 @@ coefficient bound L. The absolute Gram entry for columns b and c is
 bounded by |S(b) ∩ S(c)| L(b)L(c). A positive test vector bounding the
 row sums of this matrix by K times itself gives a squared norm bound K
 via `SupportBound.synthesis`. For K ≥ 0, `SupportBound.analysis` gives
-the same bound on the transpose. No orthogonality is assumed.
+the same bound on the transpose via
+`HermitianForm.finite_finset_duality`. No orthogonality is assumed.
 
 `FrequencyGrid.card_inter_gcd` computes the overlap of two torsion
 grids of periods d and e in a cyclic group of order R > 0. It is
@@ -33,6 +34,6 @@ The off-diagonal overlap is two and the largest row sum is eight.
 ZanyDReam, Apache-2.0. Original Lean implementation and worked example
 developed for this project with OpenAI Codex (GPT-6.3 Astra).
 No mathematical priority is claimed. No third-party proof code was
-copied or adapted. This module imports only Mathlib
+copied or adapted. This module imports HermitianFormKit, which imports Mathlib,
 and uses only the standard kernel axiom allowance.
 No independent human verification is claimed.

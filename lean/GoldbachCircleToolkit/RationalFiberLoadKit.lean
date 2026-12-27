@@ -28,7 +28,7 @@ open Finset
 
 variable {E B T : Type*}
 
-theorem row (s : Finset E) (A w z : E → ℝ) (hw : ∀ e ∈ s, 0 < w e) :
+private theorem row (s : Finset E) (A w z : E → ℝ) (hw : ∀ e ∈ s, 0 < w e) :
     (∑ e ∈ s, A e * z e) ^ 2 ≤ (∑ e ∈ s, w e) * ∑ e ∈ s, A e ^ 2 / w e * z e ^ 2 := by
   refine sum_sq_le_sum_mul_sum_of_sq_le_mul s (fun e he => (hw e he).le)
     (fun e he => mul_nonneg (div_nonneg (sq_nonneg _) (hw e he).le) (sq_nonneg _)) ?_
@@ -252,7 +252,8 @@ theorem gcd_load (v D : ℕ) (w h : I → ℕ) (hv : 0 < v)
   have hp : 0 < D := Nat.pos_of_mul_pos_left (Nat.zero_le _ |>.trans_lt hlt)
   exact (Nat.div_lt_iff_lt_mul hp).mpr hlt
 
-/-- Each positive divisor d of w accounts for at most floor(N / d) terms. -/
+/-- Each positive divisor d of w accounts for at most floor(N / d) terms.
+This extends `RamanujanGcdBound.sum_gcd_le_mul_card_divisors` to subsets of [1, N]. -/
 theorem sum_gcd_le (t : Finset ℕ) (N w : ℕ) (hw : 0 < w)
     (ht : ∀ v ∈ t, 0 < v ∧ v ≤ N) :
     (∑ v ∈ t, Nat.gcd v w) ≤ N * w.divisors.card := by

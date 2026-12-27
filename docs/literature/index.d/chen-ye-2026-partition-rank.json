@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "chen-ye-2026-partition-rank",
+  "track": "frontier",
+  "resource_type": "preprint",
+  "title": "Partition rank and analytic rank over finite field",
+  "title_alt": [
+    "Partition rank is linearly equivalent to analytic rank over finite fields"
+  ],
+  "authors": [
+    "Qiyuan Chen",
+    "Ke Ye"
+  ],
+  "year": 2026,
+  "language": "en",
+  "venue": "arXiv:2611.30721v2 [math.CO], 11 December 2026",
+  "identifiers": {
+    "arxiv_base": "2611.30721"
+  },
+  "taxonomy": {
+    "domains": [
+      "additive-combinatorics-moments",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "PolynomialRankDropKit"
+    ]
+  },
+  "one_line_takeaway": "取一个一般秩为 q 的单变量多项式矩阵，若各项次数至多 d，则在任意有限点集上的秩损失之和至多 qd。",
+  "key_results": [
+    "v2 引理 4.1，第 6 页。若 δ 个不同点的秩均至多 b，且 δ > d，则 (δ−d)q ≤ δb。",
+    "本仓保留逐点损失并按重数计数。整环上同余于低秩矩阵的行列式具有相应的幂整除性。"
+  ],
+  "digest_path": "docs/literature/digests/chen-ye-2026-partition-rank.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "ARXIV_PREPRINT",
+    "unrefereed": true,
+    "audited_at": "2026-12-26",
+    "auditor": "OpenAI GPT-6 / Codex，核对 v2 预印本与独立 Lean 证明，尚无人工复核。",
+    "summary": "未使用预印本的主定理。独立验证最大非零子式、逐点重数下界及次数上界，得到引理 4.1 的逐点求和形式及自然数推论。",
+    "caveats": [
+      "只核查 v2 引理 4.1。论文关于划分秩与解析秩的主结论未形式化。",
+      "arXiv 元数据和 v2 PDF 标题不同。正文定位按 v2 PDF，未把不同版本视为独立条目。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/2611.30721v2",
+        "notes": "Lemma 4.1 and proof, §4, p. 6. Use the v2 numbering."
+      }
+    ],
+    "copyright_note": "论文版权归原权利人。只提供版本链接与独立转述，原创索引和核查记录遵循文献库 MIT 许可。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:2611.30721v2",
+    "versions": [
+      {
+        "version": "arXiv:2611.30721v1",
+        "date": "2026-11-23"
+      },
+      {
+        "version": "arXiv:2611.30721v2",
+        "date": "2026-12-11"
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-26",
+    "watch_for_updates": true,
+    "update_cadence": "weekly"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

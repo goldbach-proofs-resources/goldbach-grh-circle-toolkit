@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "blum-hopcroft-kannan-2020-foundations",
+  "track": "classic",
+  "resource_type": "monograph",
+  "title": "Foundations of Data Science",
+  "authors": [
+    "Avrim Blum",
+    "John Hopcroft",
+    "Ravindran Kannan"
+  ],
+  "year": 2020,
+  "language": "en",
+  "venue": "Cambridge University Press (2020), Chapter 3. Numbering from the author version dated 2020-02-27.",
+  "identifiers": {
+    "doi": "10.1017/9781108755528",
+    "isbn": "9781108485067"
+  },
+  "taxonomy": {
+    "domains": [
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "FrobeniusApproximationKit"
+    ]
+  },
+  "one_line_takeaway": "矩形矩阵的秩至多 k 的最佳近似，其 Frobenius 误差平方恰好等于从零基下标 k 开始的奇异值平方尾和。",
+  "key_results": [
+    "作者版第 47–48 页引理 3.5 与定理 3.6。保留前 k 个右奇异方向给出 Frobenius 范数下的最佳低秩逼近。",
+    "独立证明实、复矩阵上的尖锐误差界及取等构造。若 A 在单位球面上的像的范数平方至少为 c，则 B 每缺一秩至少花费 c 的误差平方。"
+  ],
+  "digest_path": "docs/literature/digests/blum-hopcroft-kannan-2020-foundations.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-26",
+    "auditor": "OpenAI GPT-6 / Codex，核查作者版、出版社目录与独立 Lean 证明，尚无人工复核。",
+    "summary": "仅核查 §3.5 的 Frobenius 范数结果。用近似矩阵核上的正交系、Bessel 不等式与谱权重直接证明下界，再构造截断算子达到下界。",
+    "caveats": [
+      "定理号与页码取自 2020-02-27 作者版，未按出版社版页码重编号。",
+      "教材采用实矩阵。Lean 证明独立覆盖复矩阵、零秩预算和超出列数的预算。没有验证其他范数、数值算法或教材其余章节。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "N/A",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "mixed",
+    "text_provenance": "born_digital",
+    "preferred_source": "publisher_doi",
+    "sources": [
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1017/9781108755528",
+        "notes": "Cambridge University Press, 2020. Chapter 3 DOI 10.1017/9781108755528.003."
+      },
+      {
+        "kind": "author_version",
+        "url": "https://ttic.edu/blum/book.pdf",
+        "notes": "Personal reading only. See §3.5, pp. 47–48 in the 2020-02-27 author version. Link only."
+      }
+    ],
+    "copyright_note": "教材版权归作者和相关权利人。作者版仅供个人阅读，不在仓库中转载或镜像。数学命题独立转述，原创条目按文献库 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "2020-published",
+    "versions": [
+      {
+        "version": "2020-published",
+        "date": "2020",
+        "note": "For numbering see the author version of 27 February 2020."
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-26",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

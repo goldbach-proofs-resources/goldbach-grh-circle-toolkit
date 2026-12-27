@@ -1,0 +1,27 @@
+{
+  "id": "FiniteScaleEnergyTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Finite complex multiscale energy transfer with row-dependent supports and exact weighted label costs; dyadic label budgets discard empty high scales.",
+  "path": "lean/GoldbachCircleToolkit/FiniteScaleEnergyTransferKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteScaleEnergyTransferKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/FiniteScaleEnergyTransferKitDemo.lean",
+    "docs/attribution.d/FiniteScaleEnergyTransferKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.blockEnergy",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.rowValue",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.labelCost",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.rowEnergy",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.row_norm_sq_le",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.familyEnergy",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.dualEnergy",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.pairing_sq_le",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.pairing_sq_le_uniformCost",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.dyadicCost",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.dyadicCost_truncate",
+    "GoldbachCircleToolkit.FiniteScaleEnergyTransfer.dyadicCost_le_active_count"
+  ]
+}

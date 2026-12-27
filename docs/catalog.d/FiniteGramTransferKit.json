@@ -1,0 +1,29 @@
+{
+  "id": "FiniteGramTransferKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Realize all pairings of a finite vector family and their signed defects from the coefficient dot product using one symmetric matrix, including linear images and shifted correlations on finite index sets.",
+  "path": "lean/GoldbachCircleToolkit/FiniteGramTransferKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteGramTransferKit",
+  "imports": [
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.Tactic.NoncommRing"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteGramTransfer.proxy",
+    "GoldbachCircleToolkit.FiniteGramTransfer.proxy_symmetric",
+    "GoldbachCircleToolkit.FiniteGramTransfer.high_gram",
+    "GoldbachCircleToolkit.FiniteGramTransfer.low_gram",
+    "GoldbachCircleToolkit.FiniteGramTransfer.high_bilinear",
+    "GoldbachCircleToolkit.FiniteGramTransfer.low_bilinear",
+    "GoldbachCircleToolkit.FiniteGramTransfer.realize_family",
+    "GoldbachCircleToolkit.FiniteGramTransfer.realize_linear_images",
+    "GoldbachCircleToolkit.FiniteGramTransfer.rowAct",
+    "GoldbachCircleToolkit.FiniteGramTransfer.realize_rows"
+  ],
+  "references": [
+    "lean/Examples/FiniteGramTransferKitDemo.lean",
+    "docs/attribution.d/FiniteGramTransferKit.md"
+  ]
+}

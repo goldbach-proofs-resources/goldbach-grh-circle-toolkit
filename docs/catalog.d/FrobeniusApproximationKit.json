@@ -1,0 +1,24 @@
+{
+  "id": "FrobeniusApproximationKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Best low-rank approximation in Frobenius norm (Frobenius 范数下最优低秩逼近). Bound the rank defect under an expansion hypothesis and attain the exact singular-value tail error over real or complex rectangular matrices.",
+  "path": "lean/GoldbachCircleToolkit/FrobeniusApproximationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FrobeniusApproximation.rank_defect_mul_le",
+    "GoldbachCircleToolkit.FrobeniusApproximation.singular_tail_le_frobenius_sq",
+    "GoldbachCircleToolkit.FrobeniusApproximation.exists_best_rank_le"
+  ],
+  "references": [
+    "docs/attribution.d/FrobeniusApproximationKit.md",
+    "docs/literature/digests/blum-hopcroft-kannan-2020-foundations.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.FrobeniusApproximationKit",
+  "imports": [
+    "Mathlib.Analysis.InnerProductSpace.SingularValues",
+    "Mathlib.Analysis.Matrix.Normed",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

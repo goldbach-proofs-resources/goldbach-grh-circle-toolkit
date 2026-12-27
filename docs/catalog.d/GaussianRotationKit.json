@@ -1,0 +1,22 @@
+{
+  "id": "GaussianRotationKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Bound the denominator in a Gaussian binary norm equation while preserving prescribed congruences. Short lattice vectors and a finite repetition argument also yield an oriented principal power of a split modulus.",
+  "path": "lean/GoldbachCircleToolkit/GaussianRotationKit.lean",
+  "import": "GoldbachCircleToolkit.GaussianRotationKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GaussianRotation.small_lift",
+    "GoldbachCircleToolkit.GaussianRotation.rotate",
+    "GoldbachCircleToolkit.GaussianRotation.reduce",
+    "GoldbachCircleToolkit.GaussianRotation.reduce_primitive",
+    "GoldbachCircleToolkit.GaussianRotation.principal_power"
+  ],
+  "references": [
+    "lean/Examples/GaussianRotationKitDemo.lean",
+    "docs/attribution.d/GaussianRotationKit.md"
+  ]
+}

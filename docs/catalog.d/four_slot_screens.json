@@ -1,0 +1,22 @@
+{
+  "id": "four_slot_screens",
+  "kind": "cli",
+  "stage": "verify",
+  "summary": "Pack or audit four-slot certificates for mutually intersecting active rows under one erasure, using five signed integer relations and complete clique coverage.",
+  "path": "scripts/four_slot_screens.py",
+  "argv": [
+    "python",
+    "scripts/four_slot_screens.py",
+    "--design",
+    "DESIGN.json",
+    "--vectors",
+    "VECTORS.json",
+    "--out",
+    "OUTPUT_DIRECTORY"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON summary on stdout. --out writes screens.json and summary.json; --audit SCREENS.json verifies without writing. Nonzero exit on failure.",
+  "references": [
+    "docs/attribution.d/four_slot_screens.md"
+  ]
+}

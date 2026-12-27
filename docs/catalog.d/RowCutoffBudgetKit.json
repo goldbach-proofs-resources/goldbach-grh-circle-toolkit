@@ -1,0 +1,26 @@
+{
+  "id": "RowCutoffBudgetKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Exact row-dependent integer cutoff budgets, finite critical-power coverage with explicit loss factors, and weighted transport of input mass estimates.",
+  "path": "lean/GoldbachCircleToolkit/RowCutoffBudgetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RowCutoffBudget.cutoff",
+    "GoldbachCircleToolkit.RowCutoffBudget.cutoff_budget",
+    "GoldbachCircleToolkit.RowCutoffBudget.nat_le_cutoff_iff",
+    "GoldbachCircleToolkit.RowCutoffBudget.floor_le_cutoff_of_budget",
+    "GoldbachCircleToolkit.RowCutoffBudget.cutoff_lower_of_ratio",
+    "GoldbachCircleToolkit.RowCutoffBudget.floor_le_cutoff_of_lower_budget",
+    "GoldbachCircleToolkit.RowCutoffBudget.critical_power_coverage",
+    "GoldbachCircleToolkit.RowCutoffBudget.mass_scaled_le",
+    "GoldbachCircleToolkit.RowCutoffBudget.sum_weighted_mass_scaled_le"
+  ],
+  "references": [
+    "lean/Examples/RowCutoffBudgetKitDemo.lean",
+    "docs/attribution.d/RowCutoffBudgetKit.md"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.RowCutoffBudgetKit"
+}

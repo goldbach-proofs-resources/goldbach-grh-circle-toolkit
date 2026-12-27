@@ -5,7 +5,12 @@
   "summary": "Finite complex multiscale energy transfer with row-dependent supports and exact weighted label costs; dyadic label budgets discard empty high scales.",
   "path": "lean/GoldbachCircleToolkit/FiniteScaleEnergyTransferKit.lean",
   "import": "GoldbachCircleToolkit.FiniteScaleEnergyTransferKit",
-  "imports": ["Mathlib"],
+  "imports": [
+    "GoldbachCircleToolkit.SignedFoldedLagsKit",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity"
+  ],
   "references": [
     "lean/Examples/FiniteScaleEnergyTransferKitDemo.lean",
     "docs/attribution.d/FiniteScaleEnergyTransferKit.md"

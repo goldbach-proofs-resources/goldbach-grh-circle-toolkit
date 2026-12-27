@@ -1,4 +1,7 @@
-import Mathlib
+import GoldbachCircleToolkit.SignedFoldedLagsKit
+import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 /-!
 Finite multiscale complex energy transfer with row-dependent supports.
@@ -6,19 +9,20 @@ The exact cost is the sum of label cardinalities times positive scale
 weights. Weighted sample energies and arbitrary complex right signals
 are retained. Dyadic costs truncate above the integer label budget.
 
-Independently developed from finite Cauchy-Schwarz inequalities in Mathlib.
+Uses the existing SignedFoldedLagsKit.SparseRows square-sum bound
+and finite Cauchy-Schwarz inequalities in Mathlib.
 Prepared for hongwei-2026 with OpenAI gpt-6.1-sol, Warp/Oz. Apache-2.0.
 No third-party proof file is adapted and no analytic cancellation is asserted.
 -/
 
 open Finset
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace GoldbachCircleToolkit.FiniteScaleEnergyTransfer
 
 variable {ι σ β : Type*}
 
-theorem complex_sum_sq_of_bounds (I : Finset ι) (z : ι → ℂ) (A B : ι → ℝ)
+private theorem complex_sum_sq_of_bounds (I : Finset ι) (z : ι → ℂ) (A B : ι → ℝ)
     (hA : ∀ i ∈ I, 0 ≤ A i) (hB : ∀ i ∈ I, 0 ≤ B i)
     (hz : ∀ i ∈ I, ‖z i‖^2 ≤ A i*B i) :
     ‖∑ i ∈ I, z i‖^2 ≤ (∑ i ∈ I, A i)*(∑ i ∈ I, B i) := by
@@ -28,18 +32,17 @@ theorem complex_sum_sq_of_bounds (I : Finset ι) (z : ι → ℂ) (A B : ι → 
 noncomputable def blockEnergy (B : Finset β) (F : β → ℂ) (v : β → ℝ) : ℝ :=
   ∑ b ∈ B, v b*‖F b‖^2
 
+/-- Nonnegative sample weights give a nonnegative block energy. -/
 theorem blockEnergy_nonneg (B : Finset β) (F : β → ℂ) (v : β → ℝ)
     (hv : ∀ b ∈ B, 0 ≤ v b) : 0 ≤ blockEnergy B F v :=
   sum_nonneg fun b hb => mul_nonneg (hv b hb) (sq_nonneg _)
 
-theorem block_norm_sq_le (B : Finset β) (F : β → ℂ) (v : β → ℝ)
+private theorem block_norm_sq_le (B : Finset β) (F : β → ℂ) (v : β → ℝ)
     (hv : ∀ b ∈ B, 1 ≤ v b) : ‖∑ b ∈ B, F b‖^2 ≤ (B.card : ℝ)*blockEnergy B F v := by
-  simpa only [sum_const,nsmul_eq_mul,mul_one,blockEnergy] using
-    complex_sum_sq_of_bounds B F (fun _ => (1 : ℝ)) (fun b => v b*‖F b‖^2)
-      (by intros; norm_num)
-      (fun b hb => mul_nonneg (zero_le_one.trans (hv b hb)) (sq_nonneg _))
-      (fun b hb => by
-        simpa only [one_mul] using mul_le_mul_of_nonneg_right (hv b hb) (sq_nonneg ‖F b‖))
+  apply (GoldbachCircleToolkit.SignedFoldedLagsKit.SparseRows.sq_norm_sum_le_card_mul_sum_sq_norm B F).trans
+  apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg B.card)
+  exact sum_le_sum fun b hb => by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right (hv b hb) (sq_nonneg ‖F b‖)
 
 noncomputable def rowValue (S : Finset σ) (B : σ → Finset β) (F : σ → β → ℂ) : ℂ :=
   ∑ s ∈ S, ∑ b ∈ B s, F s b
@@ -51,16 +54,19 @@ noncomputable def rowEnergy (S : Finset σ) (B : σ → Finset β) (F : σ → �
     (w : σ → ℝ) (v : σ → β → ℝ) : ℝ :=
   ∑ s ∈ S, blockEnergy (B s) (F s) (v s)/w s
 
+/-- Nonnegative scale weights give a nonnegative exact label cost. -/
 theorem labelCost_nonneg (S : Finset σ) (B : σ → Finset β) (w : σ → ℝ)
     (hw : ∀ s ∈ S, 0 ≤ w s) : 0 ≤ labelCost S B w :=
   sum_nonneg fun s hs => mul_nonneg (Nat.cast_nonneg _) (hw s hs)
 
+/-- Positive scale weights and sample weights at least one give nonnegative row energy. -/
 theorem rowEnergy_nonneg (S : Finset σ) (B : σ → Finset β) (F : σ → β → ℂ)
     (w : σ → ℝ) (v : σ → β → ℝ) (hw : ∀ s ∈ S, 0 < w s)
     (hv : ∀ s ∈ S, ∀ b ∈ B s, 1 ≤ v s b) : 0 ≤ rowEnergy S B F w v :=
   sum_nonneg fun s hs => div_nonneg
     (blockEnergy_nonneg _ _ _ (fun b hb => zero_le_one.trans (hv s hs b hb))) (hw s hs).le
 
+/-- Transfer a row sum to its normalized energy with the exact weighted label cost. -/
 theorem row_norm_sq_le (S : Finset σ) (B : σ → Finset β) (F : σ → β → ℂ)
     (w : σ → ℝ) (v : σ → β → ℝ) (hw : ∀ s ∈ S, 0 < w s)
     (hv : ∀ s ∈ S, ∀ b ∈ B s, 1 ≤ v s b) :
@@ -86,6 +92,7 @@ noncomputable def pairing (I : Finset ι) (S : ι → Finset σ)
     (B : ι → σ → Finset β) (F : ι → σ → β → ℂ) (g : ι → ℂ) : ℂ :=
   ∑ i ∈ I, rowValue (S i) (B i) (F i)*star (g i)
 
+/-- Sum the nonnegative normalized energies over a row-dependent scale family. -/
 theorem familyEnergy_nonneg (I : Finset ι) (S : ι → Finset σ)
     (B : ι → σ → Finset β) (F : ι → σ → β → ℂ)
     (w : ι → σ → ℝ) (v : ι → σ → β → ℝ)
@@ -94,6 +101,7 @@ theorem familyEnergy_nonneg (I : Finset ι) (S : ι → Finset σ)
     0 ≤ familyEnergy I S B F w v := sum_nonneg fun i hi =>
   rowEnergy_nonneg _ _ _ _ _ (hw i hi) (hv i hi)
 
+/-- Bound a complex pairing by the family energy and the individual-cost dual energy. -/
 theorem pairing_sq_le (I : Finset ι) (S : ι → Finset σ)
     (B : ι → σ → Finset β) (F : ι → σ → β → ℂ)
     (w : ι → σ → ℝ) (v : ι → σ → β → ℝ) (g : ι → ℂ)
@@ -110,11 +118,7 @@ theorem pairing_sq_le (I : Finset ι) (S : ι → Finset σ)
     exact (mul_le_mul_of_nonneg_right (row_norm_sq_le _ _ _ _ _ (hw i hi) (hv i hi))
       (sq_nonneg _)).trans_eq (by ring)
 
-theorem labelCost_le_card_mul (S : Finset σ) (B : σ → Finset β) (w : σ → ℝ) (Q : ℝ)
-    (hcap : ∀ s ∈ S, ((B s).card : ℝ)*w s ≤ Q) :
-    labelCost S B w ≤ (S.card : ℝ)*Q :=
-  (sum_le_sum hcap).trans_eq (by rw [sum_const,nsmul_eq_mul])
-
+/-- A common upper bound for all row costs factors out of the dual energy. -/
 theorem pairing_sq_le_uniformCost (I : Finset ι) (S : ι → Finset σ)
     (B : ι → σ → Finset β) (F : ι → σ → β → ℂ)
     (w : ι → σ → ℝ) (v : ι → σ → β → ℝ) (g : ι → ℂ) (C : ℝ)
@@ -134,9 +138,11 @@ theorem pairing_sq_le_uniformCost (I : Finset ι) (S : ι → Finset σ)
 noncomputable def dyadicCost (Q n : ℕ) : ℝ :=
   ∑ s ∈ range (n+1), ((Q/2^s : ℕ) : ℝ)*((2^s : ℕ) : ℝ)
 
+/-- The integer dyadic label cost is nonnegative. -/
 theorem dyadicCost_nonneg (Q n : ℕ) : 0 ≤ dyadicCost Q n :=
   sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
+/-- Delete all empty dyadic label blocks above the last active scale. -/
 theorem dyadicCost_truncate (Q n : ℕ) :
     dyadicCost Q n = ∑ s ∈ range (min (n+1) (Nat.log 2 Q+1)),
       ((Q/2^s : ℕ) : ℝ)*((2^s : ℕ) : ℝ) := by
@@ -150,6 +156,7 @@ theorem dyadicCost_truncate (Q n : ℕ) :
     (Nat.pow_le_pow_right (by decide : 1 ≤ (2 : ℕ)) hlog)
   simp only [Nat.div_eq_of_lt hpow,Nat.cast_zero,zero_mul]
 
+/-- Pay at most Q for each active scale, including the zero-budget case. -/
 theorem dyadicCost_le_active_count (Q n : ℕ) :
     dyadicCost Q n ≤ ((min (n+1) (Nat.log 2 Q+1) : ℕ) : ℝ)*(Q : ℝ) := by
   rw [dyadicCost_truncate]
@@ -158,11 +165,13 @@ theorem dyadicCost_le_active_count (Q n : ℕ) :
       sum_le_sum fun s _hs => by exact_mod_cast Nat.div_mul_le_self Q (2^s)
     _ = _ := by rw [sum_const,nsmul_eq_mul,card_range]
 
+/-- The active-scale cost also implies the coarser supplied-scale bound. -/
 theorem dyadicCost_le_full_count (Q n : ℕ) :
     dyadicCost Q n ≤ ((n+1 : ℕ) : ℝ)*(Q : ℝ) :=
   (dyadicCost_le_active_count Q n).trans (mul_le_mul_of_nonneg_right
     (by exact_mod_cast (min_le_left (n+1) (Nat.log 2 Q+1))) (Nat.cast_nonneg _))
 
+/-- A zero label budget has zero dyadic cost at every supplied depth. -/
 theorem dyadicCost_zero (n : ℕ) : dyadicCost 0 n = 0 := by simp [dyadicCost]
 
 end GoldbachCircleToolkit.FiniteScaleEnergyTransfer

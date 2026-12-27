@@ -5,7 +5,7 @@ shrinking label supports, arbitrary complex entries and sharp costs.
 Prepared for hongwei-2026 with OpenAI gpt-6.1-sol, Warp/Oz. Apache-2.0. -/
 
 open Finset
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace GoldbachCircleToolkit.FiniteScaleEnergyTransferDemo
 open FiniteScaleEnergyTransfer

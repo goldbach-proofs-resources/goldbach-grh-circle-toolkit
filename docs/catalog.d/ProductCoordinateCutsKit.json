@@ -26,7 +26,6 @@
     "GoldbachCircleToolkit.ProductCoordinateCuts.MatchTail.generating",
     "GoldbachCircleToolkit.ProductCoordinateCuts.MatchTail.tail",
     "GoldbachCircleToolkit.ProductCoordinateCuts.MatchTail.tail_exp",
-    "GoldbachCircleToolkit.ProductCoordinateCuts.RareUnion.exp_increment",
     "GoldbachCircleToolkit.ProductCoordinateCuts.RareUnion.centered_tail",
     "GoldbachCircleToolkit.ProductCoordinateCuts.RareUnion.rare_union",
     "GoldbachCircleToolkit.ProductCoordinateCuts.TailStep.tail",
@@ -39,7 +38,7 @@
     "GoldbachCircleToolkit.ProductCoordinateCuts.DisjointVotes.capacity",
     "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.packings",
     "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.packingNumber",
-    "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.mem_packings",
+    "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.mem_packings_iff_fixed",
     "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.card_le",
     "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.maximum",
     "GoldbachCircleToolkit.ProductCoordinateCuts.Packing.attained",
@@ -52,17 +51,6 @@
   ],
   "import": "GoldbachCircleToolkit.ProductCoordinateCutsKit",
   "imports": [
-    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
-    "Mathlib.Algebra.BigOperators.Ring.Finset",
-    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-    "Mathlib.Analysis.Complex.Exponential",
-    "Mathlib.Basic.Real.Basic",
-    "Mathlib.Data.Finset.Card",
-    "Mathlib.Data.Finset.Lattice.Fold",
-    "Mathlib.Data.Finset.Powerset",
-    "Mathlib.Data.Set.Pairwise.Basic",
-    "Mathlib.Tactic.Linarith",
-    "Mathlib.Tactic.Positivity",
-    "Mathlib.Tactic.Ring"
+    "GoldbachCircleToolkit.FinitePackingsKit"
   ]
 }

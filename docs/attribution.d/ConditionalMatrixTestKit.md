@@ -23,6 +23,12 @@ defect, or `TwoSided.mixed` to transfer vector estimates on different index
 sets. `DivisorSecond.lcm_factor` gives a signed application to positive
 integer labels when the indexing set covers their divisors.
 
+In `MismatchCover.pair_sum`, every pair leaves at least r > 0 axes
+uncovered. On each such axis b, its norm is bounded by c(b) times
+the two degree weights. Summing these inequalities before the triangle
+inequality gives the factor (∑ c(b))/r. A few costly axes can therefore
+be offset by many inexpensive ones.
+
 ## Attribution
 
 ZanyDReam, Apache-2.0. Original Lean implementation and examples developed

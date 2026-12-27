@@ -25,10 +25,14 @@ have score product at most τ² on each axis, their supports are disjoint,
 so their count is at most the matching number of the allowed family.
 The strict inequality is essential for disjointness.
 
+`Packing.mem_packings_iff_fixed` identifies membership in the family
+of all packings with membership in the corresponding size class of
+[FinitePackingsKit](../../lean/GoldbachCircleToolkit/FinitePackingsKit.lean).
+
 ## Attribution
 
 ZanyDReam, Apache-2.0. Original Lean implementation and examples developed
 by this project with OpenAI Codex (GPT-6.3 Astra). No mathematical priority
 is claimed. No third-party proof code was copied or adapted. The module
-imports only Mathlib and uses only the standard kernel axiom allowance.
+imports the toolkit’s FinitePackingsKit and uses only the standard kernel axiom allowance.
 No independent human verification is claimed.

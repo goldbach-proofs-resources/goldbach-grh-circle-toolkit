@@ -385,23 +385,15 @@ end DivisorSecond
 /-! Weighted complex tests against a random matrix of bounded squared HS norm. -/
 namespace SampleHS
 open Finset
+open scoped ComplexConjugate
 
 variable {I Ω : Type*}
 
 theorem weighted (T : Finset I) (w : I → ℝ) (a b : I → ℂ) (hw : ∀ i ∈ T, 0 ≤ w i) :
     ‖∑ i ∈ T, (w i : ℂ) * (a i * b i)‖ ^ 2 ≤
       (∑ i ∈ T, w i * ‖a i‖ ^ 2) * ∑ i ∈ T, w i * ‖b i‖ ^ 2 := by
-  have hs (v : I → ℂ) : (∑ i ∈ T, (√(w i) * ‖v i‖) ^ 2) =
-      ∑ i ∈ T, w i * ‖v i‖ ^ 2 := by
-    refine sum_congr rfl fun i hi => ?_
-    rw [mul_pow, Real.sq_sqrt (hw i hi)]
-  have h := sum_mul_sq_le_sq_mul_sq T (fun i => √(w i) * ‖a i‖) (fun i => √(w i) * ‖b i‖)
-  rw [hs a, hs b] at h
-  refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans ?_
-  refine le_trans (le_of_eq (congrArg (fun r : ℝ => r ^ 2) ?_)) h
-  refine sum_congr rfl fun i hi => ?_
-  rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hw i hi),
-    mul_mul_mul_comm, ← sq, Real.sq_sqrt (hw i hi)]
+  simpa only [mul_assoc, starRingEnd_self_apply, Complex.norm_conj] using
+    GramPerturb.cross T w hw a (fun i => conj (b i))
 
 variable [Fintype Ω] {p : Ω → ℝ} {d : ℝ}
 
@@ -555,7 +547,7 @@ theorem second (hB : ∑ i ∈ s, u i ≤ B) (hδ : 0 ≤ δ) (hp : ∀ ω ∈ t
 
 end MaskedBudget
 
-/-! An uncovered mismatch coordinate for each pair of low-degree terms. -/
+/-! Averaging axis-dependent costs over uncovered mismatch coordinates. -/
 namespace MismatchCover
 open Finset
 
@@ -568,16 +560,19 @@ theorem missing_axis {B I J : Finset K} (h : I.card + J.card < B.card) :
     (Nat.not_le_of_lt h) ((card_le_card hs).trans (card_union_le I J)))
   exact ⟨b, mem_sdiff.mpr ⟨hb, hn⟩⟩
 
-/-- Each pair may use a different mismatch coordinate. -/
+/-- If each pair misses at least `r` axes, its scaled norm is bounded by the
+total cost of the missed axes. Each axis may have its own error bound. -/
 theorem pair_sum (B : Finset K) (s : Finset A) (t : Finset D)
-    (I : A → Finset K) (J : D → Finset K) (z : A → D → ℂ)
-    {C U V : ℝ} (hC : 0 ≤ C)
-    (hd : ∀ i ∈ s, ∀ j ∈ t, (I i).card + (J j).card < B.card)
+    (I : A → Finset K) (J : D → Finset K) (z : A → D → ℂ) (c : K → ℝ)
+    {r : ℕ} (hr : 0 < r) {U V : ℝ} (hc : ∀ b ∈ B, 0 ≤ c b)
+    (hd : ∀ i ∈ s, ∀ j ∈ t, r + (I i).card + (J j).card ≤ B.card)
     (hz : ∀ i ∈ s, ∀ j ∈ t, ∀ b ∈ B \ (I i ∪ J j),
-      ‖z i j‖ ≤ C * 2 ^ ((I i).card + (J j).card))
+      ‖z i j‖ ≤ c b * 2 ^ ((I i).card + (J j).card))
     (hU : ∑ i ∈ s, (2 : ℝ) ^ (I i).card ≤ U)
     (hV : ∑ j ∈ t, (2 : ℝ) ^ (J j).card ≤ V) :
-    ‖∑ i ∈ s, ∑ j ∈ t, z i j‖ ≤ C * U * V := by
+    ‖∑ i ∈ s, ∑ j ∈ t, z i j‖ ≤ ((∑ b ∈ B, c b) / r) * U * V := by
+  have hr' : (0 : ℝ) < r := by exact_mod_cast hr
+  have hC := div_nonneg (sum_nonneg hc) hr'.le
   have hV0 : 0 ≤ V := (sum_nonneg fun _ _ => pow_nonneg zero_le_two _).trans hV
   refine (norm_sum_le _ _).trans ?_
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hU hC) hV0)
@@ -588,9 +583,25 @@ theorem pair_sum (B : Finset K) (s : Finset A) (t : Finset D)
     (mul_nonneg hC (pow_nonneg zero_le_two _)))
   rw [mul_sum]
   refine sum_le_sum fun j hj => ?_
-  obtain ⟨b, hb⟩ := missing_axis (hd i hi j hj)
-  rw [mul_assoc, ← pow_add]
-  exact hz i hi j hj b hb
+  let M := B \ (I i ∪ J j)
+  have hm : r ≤ M.card := by
+    have h := hd i hi j hj
+    have hu := card_union_le (I i) (J j)
+    have hs := le_card_sdiff (I i ∪ J j) B
+    unfold M
+    omega
+  rw [mul_assoc, ← pow_add, div_mul_eq_mul_div, le_div_iff₀ hr', mul_comm]
+  calc
+    _ ≤ (M.card : ℝ) * ‖z i j‖ :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast hm) (norm_nonneg _)
+    _ = ∑ _b ∈ M, ‖z i j‖ := by rw [sum_const, nsmul_eq_mul]
+    _ ≤ ∑ b ∈ M, c b * 2 ^ ((I i).card + (J j).card) :=
+      sum_le_sum (hz i hi j hj)
+    _ ≤ _ := by
+      rw [← sum_mul]
+      exact mul_le_mul_of_nonneg_right
+        (sum_le_sum_of_subset_of_nonneg sdiff_subset (fun b hb _ => hc b hb))
+        (pow_nonneg zero_le_two _)
 
 end MismatchCover
 

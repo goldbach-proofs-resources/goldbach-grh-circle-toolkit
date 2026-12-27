@@ -1,16 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Set.Pairwise.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.FinitePackingsKit
 
 /-!
 Control coordinate tails after independent or fixed-size deletion and bound lists of labels by support matchings.
@@ -325,9 +314,7 @@ theorem generating (s : Finset I) (a : I → ℝ) (z : ℝ) :
   calc
     _ = ∏ i ∈ s, (a i * z + (1 - a i)) := by
       rw [prod_add]
-      refine sum_congr rfl fun J _ => ?_
-      rw [prod_mul_distrib, prod_const]
-      ac_rfl
+      simp only [prod_mul_distrib, prod_const, mul_right_comm _ (z ^ _)]
     _ = _ := prod_congr rfl fun i _ => by ring
 
 theorem tail (ha : ∀ i ∈ s, 0 ≤ a i ∧ a i ≤ 1) (hz : 1 ≤ z) (k : ℕ) :
@@ -368,7 +355,7 @@ open Finset
 
 variable {I : Type*} {s : Finset I} {z : ℝ}
 
-theorem exp_increment (r : ℝ) : Real.exp r - 1 ≤ r * Real.exp r := by
+private theorem exp_increment (r : ℝ) : Real.exp r - 1 ≤ r * Real.exp r := by
   have h := mul_le_mul_of_nonneg_right (Real.one_sub_le_exp_neg r) (Real.exp_pos r).le
   rw [← Real.exp_add, neg_add_cancel, Real.exp_zero, sub_mul, one_mul] at h
   exact sub_le_comm.mp h
@@ -530,6 +517,7 @@ open Finset
 
 variable {I C : Type*}
 
+/-- Disjoint subfamilies of all sizes. See `FinitePackingsKit` for fixed sizes. -/
 noncomputable def packings (family : Finset (Finset I)) : Finset (Finset (Finset I)) := by
   classical
   exact family.powerset.filter fun D => (D : Set (Finset I)).PairwiseDisjoint id
@@ -537,10 +525,15 @@ noncomputable def packings (family : Finset (Finset I)) : Finset (Finset (Finset
 noncomputable def packingNumber (family : Finset (Finset I)) : ℕ :=
   (packings family).sup Finset.card
 
-theorem mem_packings {family D : Finset (Finset I)} :
-    D ∈ packings family ↔ D ⊆ family ∧ (D : Set (Finset I)).PairwiseDisjoint id := by
+/-- Recover the size-indexed membership test of `FinitePackingsKit`. -/
+theorem mem_packings_iff_fixed {family D : Finset (Finset I)} :
+    D ∈ packings family ↔ D ∈ FinitePackings.packings family D.card := by
   classical
-  simp only [packings, mem_filter, mem_powerset]
+  simp only [packings, mem_filter, mem_powerset, FinitePackings.mem_packings, true_and]
+
+private theorem mem_packings {family D : Finset (Finset I)} :
+    D ∈ packings family ↔ D ⊆ family ∧ (D : Set (Finset I)).PairwiseDisjoint id := by
+  simp only [mem_packings_iff_fixed, FinitePackings.mem_packings, true_and]
 
 theorem card_le (family : Finset (Finset I)) (s : Finset C) (B : C → Finset I)
     (hf : ∀ c ∈ s, B c ∈ family) (hne : ∀ c ∈ s, (B c).Nonempty)

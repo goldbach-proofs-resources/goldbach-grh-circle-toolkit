@@ -3,6 +3,8 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -113,18 +115,15 @@ end ExchangeKernel
 namespace SplitSpectrum
 open Finset
 
-/-- Includes the zero terms below k and also the case k > n. -/
-theorem hockey (n k : ℕ) :
-    (∑ j ∈ range (n + 1), j.choose k) = (n + 1).choose (k + 1) := by
-  induction n with
-  | zero => rw [Nat.choose_succ_succ 0 k]; simp
-  | succ n ih =>
-    rw [sum_range_succ, ih, Nat.add_comm, Nat.choose_succ_succ (n + 1) k]
-
 theorem average (n k : ℕ) :
     1 / ((n : ℝ) + 1) * ∑ j ∈ range (n + 1), (j.choose k : ℝ) =
       (n.choose k : ℝ) / (k + 1 : ℝ) := by
-  rw [← Nat.cast_sum, hockey, one_div, inv_mul_eq_div]
+  have h : (∑ j ∈ range (n + 1), j.choose k) = ∑ j ∈ Icc k n, j.choose k := by
+    refine (sum_subset (fun j hj => mem_range.mpr (Nat.lt_succ_of_le (mem_Icc.mp hj).2)) ?_).symm
+    intro j hj hn
+    exact Nat.choose_eq_zero_of_lt (lt_of_not_ge fun h =>
+      hn (mem_Icc.mpr ⟨h, Nat.le_of_lt_succ (mem_range.mp hj)⟩))
+  rw [← Nat.cast_sum, h, Nat.sum_Icc_choose, one_div, inv_mul_eq_div]
   apply (div_eq_div_iff (by positivity) (by positivity)).mpr
   rw [mul_comm (n.choose k : ℝ)]
   exact_mod_cast (Nat.add_one_mul_choose_eq n k).symm
@@ -346,20 +345,7 @@ variable {A K : Type*}
 theorem weighted_exp (t : Finset A) (w y : A → ℝ)
     (hw : ∀ a ∈ t, 0 ≤ w a) (hw1 : ∑ a ∈ t, w a = 1) :
     Real.exp (∑ a ∈ t, w a * y a) ≤ ∑ a ∈ t, w a * Real.exp (y a) := by
-  let m := ∑ a ∈ t, w a * y a
-  have hc : (∑ a ∈ t, w a * (y a - m + 1)) = 1 := by
-    simp only [mul_add, mul_sub, mul_one, sum_add_distrib, sum_sub_distrib,
-      ← sum_mul, hw1, one_mul, m, sub_self, zero_add]
-  calc
-    _ = ∑ a ∈ t, w a * (y a - m + 1) * Real.exp m := by
-      rw [← sum_mul, hc, one_mul]
-    _ ≤ _ := by
-      refine sum_le_sum fun a ha => ?_
-      rw [mul_assoc]
-      apply mul_le_mul_of_nonneg_left _ (hw a ha)
-      refine (mul_le_mul_of_nonneg_right (Real.add_one_le_exp (y a - m))
-        (Real.exp_pos m).le).trans_eq ?_
-      rw [← Real.exp_add, sub_add_cancel]
+  exact convexOn_exp.map_sum_le (p := y) hw hw1 (fun _ _ => Set.mem_univ _)
 
 variable [DecidableEq K]
 

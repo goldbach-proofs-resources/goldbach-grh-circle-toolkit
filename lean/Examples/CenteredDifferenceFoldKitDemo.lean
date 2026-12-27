@@ -8,7 +8,7 @@ import GoldbachCircleToolkit.CenteredDifferenceFoldKit
 open GoldbachCircleToolkit.CenteredDifferenceFold
 
 /-- The four-variable centered difference fold vanishes on the simplex. -/
-theorem centeredDifferenceFoldDemo (x1 x2 x3 x4 : ℝ) (h : x1 + x2 + x3 + x4 = 1) :
+theorem centeredDifferenceFoldDemo (x1 x2 x3 x4 : ℝ) (_h : x1 + x2 + x3 + x4 = 1) :
     bRaw [x1, x2, x3, x4] = 0 := by
   apply bRaw_even_zero
   · simp

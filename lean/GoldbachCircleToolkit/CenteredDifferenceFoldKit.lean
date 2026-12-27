@@ -214,7 +214,7 @@ theorem bRaw_three_expand (x1 x2 x3 : ℝ) :
 
 /-- On the simplex with the largest coordinate at most one half, the three-variable
 fold is the quadratic form `2 - 4 (x1^2 + x2^2 + x3^2)`. -/
-theorem bRaw_three_le_half (x1 x2 x3 : ℝ) (h1 : 0 ≤ x1) (h2 : 0 ≤ x2) (h3 : 0 ≤ x3)
+theorem bRaw_three_le_half (x1 x2 x3 : ℝ) (h1 : 0 ≤ x1) (_h2 : 0 ≤ x2) (_h3 : 0 ≤ x3)
     (h12 : x1 ≤ x2) (h23 : x2 ≤ x3) (hsum : x1 + x2 + x3 = 1) (hx3 : x3 ≤ 1/2) :
     bRaw [x1, x2, x3] = 2 - 4*(x1^2 + x2^2 + x3^2) := by
   rw [bRaw_three_expand]

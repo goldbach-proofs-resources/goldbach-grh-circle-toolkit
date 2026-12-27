@@ -32,6 +32,8 @@ No arithmetic cancellation estimate is assumed implicitly.
 
 ZanyDReam, Apache-2.0. The project developed the original Lean code and
 worked example with OpenAI Codex (GPT-6.3 Astra). No mathematical priority
-is claimed. No third-party proof code was copied or adapted. The module
-imports only Mathlib and uses the standard kernel axiom allowance.
+is claimed. No third-party proof code was copied or adapted. The module uses the standard kernel axiom allowance.
+For grouped vectors it applies the main toolkit's weighted centering
+identity from WeightedCovarianceKit and the row norm bound from
+SignedFoldedLagsKit to the fibre sums.
 No independent human verification is claimed.

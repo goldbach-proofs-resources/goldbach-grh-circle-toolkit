@@ -1,12 +1,6 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.WeightedCovarianceKit
+import GoldbachCircleToolkit.SignedFoldedLagsKit
 
 /-! Count labels simultaneously surviving rowwise exclusions and energy losses. Fold signed kernels before taking absolute values and separate diagonal from off-diagonal lag contributions. -/
 namespace GoldbachCircleToolkit.SharedResidualResponse
@@ -282,27 +276,20 @@ open scoped RealInnerProductSpace
 
 variable {I R E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem centered (t : Finset R) (Y : R → E) (μ : E)
-    (hm : ∑ r ∈ t, Y r = (t.card : ℝ) • μ) :
-    (∑ r ∈ t, ‖Y r - μ‖ ^ 2) =
-      (∑ r ∈ t, ‖Y r‖ ^ 2) - (t.card : ℝ) * ‖μ‖ ^ 2 := by
-  have term (r : R) : ‖Y r - μ‖ ^ 2 = ‖Y r‖ ^ 2 - 2 * ⟪Y r, μ⟫ + ‖μ‖ ^ 2 := by
-    rw [norm_sub_sq_real]
-  simp only [term, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← sum_inner, hm,
-    real_inner_smul_left, real_inner_self_eq_norm_sq, sum_const, nsmul_eq_mul]
-  ring
+open WeightedCovariance
 
 variable [DecidableEq R] {s : Finset I} {t : Finset R} {f : I → R}
 
 omit [InnerProductSpace ℝ E] in
+/-- Apply `SignedFoldedLagsKit.SparseRows.sq_norm_sum_le_card_mul_sum_sq_norm`
+to the fibre sums and allow an upper bound on the number of fibres. -/
 theorem energy (Z : I → E) (cover : ∀ i ∈ s, f i ∈ t) {K : ℕ} (hk : t.card ≤ K) :
     ‖∑ i ∈ s, Z i‖ ^ 2 ≤ (K : ℝ) * ∑ r ∈ t, ‖∑ i ∈ s with f i = r, Z i‖ ^ 2 := by
   rw [← sum_fiberwise_of_maps_to cover Z]
-  refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans ?_
-  refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hk)
-    (sum_nonneg fun _ _ => sq_nonneg _))
-  simpa using sum_mul_sq_le_sq_mul_sq t (fun _ => (1 : ℝ))
-    (fun r => ‖∑ i ∈ s with f i = r, Z i‖)
+  refine (SignedFoldedLagsKit.SparseRows.sq_norm_sum_le_card_mul_sum_sq_norm t
+    (fun r => ∑ i ∈ s with f i = r, Z i)).trans ?_
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hk)
+    (sum_nonneg fun _ _ => sq_nonneg _)
 
 /-- Identify the precise energy lost by subtracting the mean of the group sums. -/
 theorem centered_groups (Z : I → E) (cover : ∀ i ∈ s, f i ∈ t) :
@@ -310,12 +297,15 @@ theorem centered_groups (Z : I → E) (cover : ∀ i ∈ s, f i ∈ t) :
     (∑ r ∈ t, ‖(∑ i ∈ s with f i = r, Z i) - μ‖ ^ 2) =
       (∑ r ∈ t, ‖∑ i ∈ s with f i = r, Z i‖ ^ 2) - (t.card : ℝ) * ‖μ‖ ^ 2 := by
   intro μ
-  apply centered t (fun r => ∑ i ∈ s with f i = r, Z i) μ
   rcases t.eq_empty_or_nonempty with ht | ht
   · simp [ht]
-  have hn : (t.card : ℝ) ≠ 0 := ne_of_gt (by exact_mod_cast card_pos.mpr ht)
-  unfold μ
-  rw [sum_fiberwise_of_maps_to cover Z, smul_smul, mul_inv_cancel₀ hn, one_smul]
+  have hw : totalWeight t (fun _ => 1) ≠ 0 := by
+    simpa [totalWeight] using (card_pos.mpr ht).ne'
+  have h := weighted_centering_identity t (fun _ => 1)
+    (fun r => ∑ i ∈ s with f i = r, Z i) 0 hw
+  simp only [weightedEnergy, weightedMean, totalWeight, one_smul, zero_add, one_mul,
+    sum_const, nsmul_eq_mul, mul_one, sum_fiberwise_of_maps_to cover Z] at h
+  exact eq_sub_of_add_eq' h.symm
 
 end OrbitEnergy
 

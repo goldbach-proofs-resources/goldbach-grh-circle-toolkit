@@ -19,7 +19,6 @@
     "GoldbachCircleToolkit.SharedResidualResponse.FoldedSchur.folded",
     "GoldbachCircleToolkit.SharedResidualResponse.ResidualFrame.synthesis",
     "GoldbachCircleToolkit.SharedResidualResponse.ResidualFrame.gram",
-    "GoldbachCircleToolkit.SharedResidualResponse.OrbitEnergy.centered",
     "GoldbachCircleToolkit.SharedResidualResponse.OrbitEnergy.energy",
     "GoldbachCircleToolkit.SharedResidualResponse.OrbitEnergy.centered_groups",
     "GoldbachCircleToolkit.SharedResidualResponse.TubeBudget.heavy",
@@ -34,13 +33,7 @@
   ],
   "import": "GoldbachCircleToolkit.SharedResidualResponseKit",
   "imports": [
-    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
-    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-    "Mathlib.Analysis.Convex.Jensen",
-    "Mathlib.Analysis.Convex.Mul",
-    "Mathlib.Analysis.InnerProductSpace.Basic",
-    "Mathlib.Basic.Real.Basic",
-    "Mathlib.Tactic.Linarith",
-    "Mathlib.Tactic.Ring"
+    "GoldbachCircleToolkit.WeightedCovarianceKit",
+    "GoldbachCircleToolkit.SignedFoldedLagsKit"
   ]
 }

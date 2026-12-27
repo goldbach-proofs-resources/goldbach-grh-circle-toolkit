@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "gautschi-1962-vandermonde-inverses",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On inverses of Vandermonde and confluent Vandermonde matrices",
+  "authors": [
+    "Walter Gautschi"
+  ],
+  "year": 1962,
+  "language": "en",
+  "venue": "Numerische Mathematik 4 (1962), 117–123.",
+  "identifiers": {
+    "doi": "10.1007/bf01386302"
+  },
+  "taxonomy": {
+    "domains": [
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "BoundedInterpolationKit"
+    ]
+  },
+  "one_line_takeaway": "把逆 Vandermonde 矩阵的行和界写成 Lagrange 基多项式的加权系数界，再由球测度上界选择一组能稳定恢复全部系数的样本。",
+  "key_results": [
+    "第 118–119 页式 (1.4)、(2.1) 及定理 1 的式 (3.1)。固定节点 x 后，逆矩阵该行的绝对值之和至多为其余节点 y 对应的 (1+|y|)/|x−y| 之积。",
+    "工具推论。若 E 在半径 R 的闭球中，D 个半径 δ 的闭球的测度预算严格小于 E 的测度，则有 D+1 个共用采样点，恢复任意次数至多 D 的多项式的各项系数，乘子范数至多 ((1+R)/δ)^D。"
+  ],
+  "digest_path": "docs/literature/digests/gautschi-1962-vandermonde-inverses.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-27",
+    "auditor": "OpenAI GPT-6 / Codex，核对原刊扫描图、Crossref 书目、独立 Lean 证明和高斯整数样本，尚无人工复核。",
+    "summary": "核对定理 1 的逐行上界。以逐因子乘法证明加权形式，再与正测度集合的一元选点论证组合。",
+    "caveats": [
+      "作者的矩阵把节点放在列上。Lean 中逐个估计基多项式，不构造矩阵的逆，也不主张取等分类。",
+      "正测度集合上的选点是独立应用，关联算术张量几何引理 16.6 的一元步骤，不涉及合流节点或多元纤维选取。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "ocr_vlm_spot_checked",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://www.cs.purdue.edu/homes/wxg/selected_works/section_01/016.pdf",
+        "sha256": "1e3b9322e7b6afc32ab683d069d27d0f481b29bed2d738d77960864f4244301c",
+        "notes": "Author-hosted scan at Purdue. See pp. 118–119 (PDF pp. 2–3), (1.4), (2.1), Theorem 1 and (3.1)–(3.2)."
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.1007/BF01386302",
+        "notes": "Numerische Mathematik 4, 117–123 (1962)."
+      }
+    ],
+    "copyright_note": "第三方著作权归原权利人。只提供出处和独立数学转述，原创索引及文献笔记按文献库 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "1962-published",
+    "versions": [
+      {
+        "version": "1962-published",
+        "date": "1962-12",
+        "note": "Journal version, dated to the month in Crossref."
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-27",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

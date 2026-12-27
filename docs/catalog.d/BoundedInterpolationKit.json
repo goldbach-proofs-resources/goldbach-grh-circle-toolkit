@@ -1,0 +1,25 @@
+{
+  "id": "BoundedInterpolationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "估计 Lagrange 基的加权系数和。由球测度上界选取分离节点，用同一组带显式范数界的权重从 D+1 个样本恢复次数至多 D 的多项式的所有系数。",
+  "path": "lean/GoldbachCircleToolkit/BoundedInterpolationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BoundedInterpolation.sum_norm_coeff_basis_le",
+    "GoldbachCircleToolkit.BoundedInterpolation.exists_separated_of_measure",
+    "GoldbachCircleToolkit.BoundedInterpolation.exists_bounded_coeff_recovery"
+  ],
+  "references": [
+    "docs/attribution.d/BoundedInterpolationKit.md",
+    "docs/literature/digests/gautschi-1962-vandermonde-inverses.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.BoundedInterpolationKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.Analysis.Normed.Field.Basic",
+    "Mathlib.MeasureTheory.Measure.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity"
+  ]
+}

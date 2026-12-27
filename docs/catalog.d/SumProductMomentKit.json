@@ -1,0 +1,21 @@
+{
+  "id": "SumProductMomentKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Bound the mixed fourth moment of two finite systems whose products factor through labels determining coordinatewise sums and products. An upper frame bound on the labels incurs at most a factor of two per integral domain.",
+  "path": "lean/GoldbachCircleToolkit/SumProductMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SumProductMoment.card_le_of_tags",
+    "GoldbachCircleToolkit.SumProductMoment.merged_bound",
+    "GoldbachCircleToolkit.SumProductMoment.product_orthogonal",
+    "GoldbachCircleToolkit.SumProductMoment.sumProductBound",
+    "GoldbachCircleToolkit.SumProductMoment.orthogonalBound"
+  ],
+  "import": "GoldbachCircleToolkit.SumProductMomentKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring"
+  ]
+}

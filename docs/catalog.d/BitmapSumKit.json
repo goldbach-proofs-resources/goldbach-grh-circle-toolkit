@@ -1,0 +1,23 @@
+{
+  "id": "BitmapSumKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "按二进制位选择下标，在加法交换幺半群中计算带偏移的加权和。用平衡递归跳过空块，并将置位数、位图交集大小化为自然数运算。",
+  "path": "lean/GoldbachCircleToolkit/BitmapSumKit.lean",
+  "import": "GoldbachCircleToolkit.BitmapSumKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.BitmapSumKit.selected",
+    "GoldbachCircleToolkit.BitmapSumKit.weighted",
+    "GoldbachCircleToolkit.BitmapSumKit.weighted_eq_sum",
+    "GoldbachCircleToolkit.BitmapSumKit.count",
+    "GoldbachCircleToolkit.BitmapSumKit.count_eq_card",
+    "GoldbachCircleToolkit.BitmapSumKit.count_and_eq_card"
+  ],
+  "references": [
+    "lean/Examples/BitmapSumKitDemo.lean",
+    "docs/attribution.d/BitmapSumKit.md"
+  ]
+}

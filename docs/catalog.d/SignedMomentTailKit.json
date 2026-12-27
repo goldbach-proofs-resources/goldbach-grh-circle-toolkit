@@ -1,0 +1,21 @@
+{
+  "id": "SignedMomentTailKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound signed threshold events from below and complex projection events from above on finite measure spaces using first and second moments.",
+  "path": "lean/GoldbachCircleToolkit/SignedMomentTailKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedMomentTail.tail_bound",
+    "GoldbachCircleToolkit.SignedMomentTail.phase_subset",
+    "GoldbachCircleToolkit.SignedMomentTail.upper",
+    "GoldbachCircleToolkit.SignedMomentTail.phase_upper"
+  ],
+  "import": "GoldbachCircleToolkit.SignedMomentTailKit",
+  "imports": [
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.Algebra.QuadraticDiscriminant",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Positivity"
+  ]
+}

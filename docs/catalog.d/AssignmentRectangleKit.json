@@ -1,0 +1,19 @@
+{
+  "id": "AssignmentRectangleKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "The theorem rectangle turns a lower bound on every permutation cost in a bounded square array into a rectangle above a strict threshold.",
+  "path": "lean/GoldbachCircleToolkit/AssignmentRectangleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AssignmentRectangle.rectangle"
+  ],
+  "import": "GoldbachCircleToolkit.AssignmentRectangleKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Combinatorics.Hall.Finite",
+    "Mathlib.Data.Finset.Sum",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Tactic.Linarith"
+  ]
+}

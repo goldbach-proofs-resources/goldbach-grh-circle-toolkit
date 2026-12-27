@@ -1,0 +1,22 @@
+{
+  "id": "WeightedDivisorKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Transform complex weights on a finite set of positive moduli between divisibility tests and Ramanujan sums using a finite divisor cover.",
+  "path": "lean/GoldbachCircleToolkit/WeightedDivisorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedDivisor.weighted",
+    "GoldbachCircleToolkit.WeightedDivisor.weighted_moebius",
+    "GoldbachCircleToolkit.WeightedDivisor.ramanujan",
+    "GoldbachCircleToolkit.WeightedDivisor.complete_rows",
+    "GoldbachCircleToolkit.WeightedDivisor.Block.sum_zero",
+    "GoldbachCircleToolkit.WeightedDivisor.Block.center",
+    "GoldbachCircleToolkit.WeightedDivisor.Block.norm_le_sum",
+    "GoldbachCircleToolkit.WeightedDivisor.Block.uniform_bound"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedDivisorKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius"
+  ]
+}

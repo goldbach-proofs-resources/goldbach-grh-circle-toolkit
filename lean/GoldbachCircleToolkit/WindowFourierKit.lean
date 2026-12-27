@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.BlaschkeEnvelopeKit
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.FieldSimp
@@ -9,15 +10,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace GoldbachCircleToolkit.WindowFourier
+open BlaschkeBound (wave wave_add wave_norm)
 open Finset Complex MeasureTheory
 open scoped ComplexConjugate
 noncomputable section
 
 def avg (d : ℕ) (f : ℝ → ℂ) (y : ℝ) : ℂ :=
   (d : ℂ)⁻¹ * ∑ j ∈ range d, f ((y + j) / d)
-
-def wave (k : ℤ) (y : ℝ) : ℂ :=
-  exp ((k : ℂ) * y * (2 * Real.pi * I))
 
 private theorem blocks (d v : ℕ) (f : ℕ → ℂ) :
     ∑ i ∈ range v, ∑ j ∈ range d, f (i * d + j) =
@@ -49,7 +48,7 @@ theorem avg_wave {d : ℕ} (hd : 0 < d) (k : ℤ) (y : ℝ) :
   have hd' : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
   let t : ℂ := 2 * Real.pi * I
   let r : ℂ := exp ((k : ℂ) / d * t)
-  have fac (j : ℕ) : wave k ((y + j) / d) = exp ((k : ℂ) / d * y * t) * r ^ j := by
+  have fac (j : ℕ) : wave k ((y + j) / d) = exp ((k : ℂ) / d * t * y) * r ^ j := by
     unfold wave r
     rw [← Complex.exp_nat_mul, ← exp_add]
     congr 1
@@ -121,17 +120,6 @@ theorem descendant {v h : ℕ} (hv : 0 < v) (hh : 0 < h) (dvd : v ∣ h)
       ∑ k ∈ S.filter (fun k => (h : ℤ) ∣ k), a k * wave (k / h) y := by
   have hd : 0 < h / v := Nat.div_pos (Nat.le_of_dvd hh dvd) hv
   rw [compose hd hv, Nat.mul_div_cancel' dvd, avg_poly hh]
-
-
-private theorem wave_add (p k : ℤ) (x : ℝ) :
-    wave (p + k) x = wave p x * wave k x := by
-  simp only [wave, Int.cast_add, add_mul, Complex.exp_add]
-
-private theorem wave_norm (p : ℤ) (x : ℝ) : ‖wave p x‖ = 1 := by
-  rw [wave, show (p : ℂ) * x * (2 * Real.pi * I) =
-      I * ↑((p : ℝ) * x * (2 * Real.pi)) by push_cast; ring]
-  exact Complex.norm_exp_I_mul_ofReal _
-
 variable (μ : Measure ℝ) (G : Set ℝ)
 
 def coeff (f : ℝ → ℂ) (k : ℤ) : ℂ :=
@@ -150,7 +138,7 @@ theorem translated (P : Finset ℤ) (a : ℤ → ℂ) (k : ℤ)
     apply hF.mul_bdd (c := 1)
     · exact (show Continuous (fun x => conj (wave (p + k) x)) by
         unfold wave; fun_prop).aestronglyMeasurable
-    · exact Filter.Eventually.of_forall fun x => by simp [wave_norm]
+    · exact Filter.Eventually.of_forall fun x => by simp
   unfold coeff
   simp_rw [← integral_const_mul]
   rw [← integral_finsetSum P hi]

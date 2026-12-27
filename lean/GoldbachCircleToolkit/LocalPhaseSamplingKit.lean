@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.PhasePerturbationBudgetKit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
@@ -7,6 +8,7 @@ import Mathlib.Tactic.Linarith
 /-! Local Fourier comparisons with a common phase rotation. The frequencies
 are angular frequencies; for cycles insert the factor 2π in ω. -/
 namespace GoldbachCircleToolkit.LocalPhaseSampling
+open PhasePerturbation (phase)
 open Finset
 
 variable {ι : Type*} (s : Finset ι) (c : ι → ℂ)
@@ -22,10 +24,6 @@ theorem compare_sq (u v : ι → ℂ) (ζ : ℂ) (a : ι → ℝ)
   refine (norm_sum_le _ _).trans (sum_le_sum fun k hk => ?_)
   rw [mul_left_comm ζ, ← mul_sub, norm_mul]
   exact mul_le_mul_of_nonneg_left (h k hk) (norm_nonneg _)
-
-/-- Complex exponential of an angle measured in radians. -/
-noncomputable def phase (t : ℝ) : ℂ := Complex.exp (Complex.I * t)
-
 
 /-- Chord length is bounded by the angular displacement. -/
 theorem phase_shift (t t₀ : ℝ) : ‖phase (t + t₀) - phase t₀‖ ≤ |t| := by

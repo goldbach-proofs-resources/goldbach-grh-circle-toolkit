@@ -2,6 +2,7 @@
 import GoldbachCircleToolkit.LocalPhaseSamplingKit
 
 namespace GoldbachCircleToolkit.LocalPhaseSampling
+open PhasePerturbation (phase)
 open Finset
 
 /-- For a single angular frequency the rotated comparison is exact for

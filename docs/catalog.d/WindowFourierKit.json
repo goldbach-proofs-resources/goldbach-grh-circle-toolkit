@@ -6,7 +6,6 @@
   "path": "lean/GoldbachCircleToolkit/WindowFourierKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.WindowFourier.avg",
-    "GoldbachCircleToolkit.WindowFourier.wave",
     "GoldbachCircleToolkit.WindowFourier.compose",
     "GoldbachCircleToolkit.WindowFourier.avg_wave",
     "GoldbachCircleToolkit.WindowFourier.poly",
@@ -19,6 +18,7 @@
   ],
   "import": "GoldbachCircleToolkit.WindowFourierKit",
   "imports": [
+    "GoldbachCircleToolkit.BlaschkeEnvelopeKit",
     "Mathlib.Analysis.SpecialFunctions.Complex.Log",
     "Mathlib.Algebra.Ring.GeomSum",
     "Mathlib.Tactic.FieldSimp",

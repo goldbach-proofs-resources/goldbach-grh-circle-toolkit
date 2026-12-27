@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
+import GoldbachCircleToolkit.CollisionEntropyUncertaintyKit
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
@@ -6,19 +7,14 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 /-! Fourier energy on a finite multiplicative band. The divisor bound is
 needed only on the product image. The band may include frequency zero. -/
 namespace GoldbachCircleToolkit.ProductBandEnergy
+open CollisionEntropyUncertainty (mulSupport mulRepCount)
 open Finset
 
 variable (V K : Finset ℕ) (F : ℕ → ℂ) {d : ℕ}
 
-/-- Image of the multiplication map, including zero when attained. -/
-def band : Finset ℕ := (V ×ˢ K).image (fun p => p.1 * p.2)
-
-/-- Multiplicity inside the specified rectangle. -/
-def load (m : ℕ) : ℕ := ((V ×ˢ K).filter fun p => p.1 * p.2 = m).card
-
 /-- Each positive first coordinate determines at most one second coordinate. -/
 theorem load_le (hv : ∀ v ∈ V, 0 < v) (m : ℕ) :
-    load V K m ≤ (V.filter fun v => v ∣ m).card := by
+    mulRepCount V K m ≤ (V.filter fun v => v ∣ m).card := by
   refine card_le_card_of_injOn Prod.fst ?_ ?_
   · intro p hp
     obtain ⟨hs, he⟩ := mem_filter.mp hp
@@ -32,20 +28,20 @@ theorem load_le (hv : ∀ v ∈ V, 0 < v) (m : ℕ) :
 /-- Group squared norms by the exact product multiplicity. -/
 theorem energy_eq :
     (∑ v ∈ V, ∑ k ∈ K, ‖F (v * k)‖ ^ 2) =
-      ∑ m ∈ band V K, (load V K m : ℝ) * ‖F m‖ ^ 2 := by
-  have cover : ∀ p ∈ V ×ˢ K, p.1 * p.2 ∈ band V K :=
+      ∑ m ∈ mulSupport V K, (mulRepCount V K m : ℝ) * ‖F m‖ ^ 2 := by
+  have cover : ∀ p ∈ V ×ˢ K, p.1 * p.2 ∈ mulSupport V K :=
     fun p hp => mem_image.mpr ⟨p, hp, rfl⟩
   rw [← sum_product', ← sum_fiberwise_of_maps_to cover (fun p => ‖F (p.1 * p.2)‖ ^ 2)]
   refine sum_congr rfl fun m _ => ?_
-  unfold load
+  unfold mulRepCount
   rw [← nsmul_eq_mul, ← sum_const]
   exact sum_congr rfl fun p hp => by rw [(mem_filter.mp hp).2]
 
 /-- Bound multiplicity only for frequencies actually sampled. -/
 theorem energy (hv : ∀ v ∈ V, 0 < v)
-    (hd : ∀ m ∈ band V K, (V.filter fun v => v ∣ m).card ≤ d) :
+    (hd : ∀ m ∈ mulSupport V K, (V.filter fun v => v ∣ m).card ≤ d) :
     (∑ v ∈ V, ∑ k ∈ K, ‖F (v * k)‖ ^ 2) ≤
-      (d : ℝ) * ∑ m ∈ band V K, ‖F m‖ ^ 2 := by
+      (d : ℝ) * ∑ m ∈ mulSupport V K, ‖F m‖ ^ 2 := by
   rw [energy_eq, mul_sum]
   exact sum_le_sum fun m hm => mul_le_mul_of_nonneg_right
     (Nat.cast_le.mpr ((load_le V K hv m).trans (hd m hm))) (sq_nonneg _)
@@ -53,9 +49,9 @@ theorem energy (hv : ∀ v ∈ V, 0 < v)
 /-- Contractive masks may depend on both coordinates. -/
 theorem multiplier (a : ℕ → ℕ → ℂ) (ha : ∀ v ∈ V, ∀ k ∈ K, ‖a v k‖ ≤ 1)
     (hv : ∀ v ∈ V, 0 < v)
-    (hd : ∀ m ∈ band V K, (V.filter fun v => v ∣ m).card ≤ d) :
+    (hd : ∀ m ∈ mulSupport V K, (V.filter fun v => v ∣ m).card ≤ d) :
     (∑ v ∈ V, ∑ k ∈ K, ‖a v k * F (v * k)‖ ^ 2) ≤
-      (d : ℝ) * ∑ m ∈ band V K, ‖F m‖ ^ 2 := by
+      (d : ℝ) * ∑ m ∈ mulSupport V K, ‖F m‖ ^ 2 := by
   refine le_trans ?_ (energy V K F hv hd)
   refine sum_le_sum fun v h => sum_le_sum fun k hk =>
     pow_le_pow_left₀ (norm_nonneg _) ?_ 2
@@ -115,7 +111,7 @@ theorem common_band {Y : Type*} (V K : Finset ℕ) (t : Finset Y)
     (a b w : ℕ → Y → ℝ) (c : Y → ℝ) (F : ℕ → ℂ) (φ : ℕ → ℕ → ℂ)
     {d : ℕ} {D : ℝ} (hD : 0 ≤ D)
     (hv : ∀ v ∈ V, 0 < v)
-    (hd : ∀ m ∈ band V K, (V.filter fun v => v ∣ m).card ≤ d)
+    (hd : ∀ m ∈ mulSupport V K, (V.filter fun v => v ∣ m).card ≤ d)
     (hφ : ∀ v ∈ V, ∀ k ∈ K, ‖φ v k‖ ≤ 1)
     (ha : ∀ y ∈ t, ∀ v ∈ V, 0 ≤ a v y)
     (hc : ∀ y ∈ t, ∀ v ∈ V, a v y ≤ c y)
@@ -124,7 +120,7 @@ theorem common_band {Y : Type*} (V K : Finset ℕ) (t : Finset Y)
         ∑ v ∈ V, ∑ k ∈ K, ‖φ v k * F (v * k)‖ ^ 2) :
     (∑ y ∈ t, ∑ v ∈ V, w v y * a v y * b v y) ^ 2 ≤
        D * (∑ y ∈ t, c y ^ 2) *
-        ((d : ℝ) * ∑ m ∈ band V K, ‖F m‖ ^ 2) := by
+        ((d : ℝ) * ∑ m ∈ mulSupport V K, ‖F m‖ ^ 2) := by
   refine (bilinear_bound V t a b c w ha hc hw).trans ?_
   exact mul_le_mul_of_nonneg_left (hb.trans
     (multiplier V K F φ hφ hv hd))

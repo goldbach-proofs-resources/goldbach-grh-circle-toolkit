@@ -30,5 +30,7 @@ This calculation provides an identity for supplied samples only.
 ZanyDReam, Apache-2.0. Original Lean implementation and worked example
 developed for this project with OpenAI Codex (GPT-6.3 Astra).
 No mathematical priority is claimed. No third-party proof code was
-copied or adapted. This module imports only Mathlib.
+copied or adapted.
+This module imports Mathlib and `GoldbachCircleToolkit.BlaschkeEnvelopeKit`
+and uses `BlaschkeBound.wave`, `BlaschkeBound.wave_add`, `BlaschkeBound.wave_norm`.
 No independent human verification is claimed.

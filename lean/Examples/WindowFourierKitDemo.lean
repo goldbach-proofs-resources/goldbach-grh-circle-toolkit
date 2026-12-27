@@ -2,6 +2,7 @@
 import GoldbachCircleToolkit.WindowFourierKit
 
 namespace GoldbachCircleToolkit.WindowFourier
+open BlaschkeBound (wave)
 
 open MeasureTheory
 open scoped ComplexConjugate

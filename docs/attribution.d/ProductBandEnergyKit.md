@@ -22,4 +22,6 @@ when many products coincide.
 ZanyDReam, Apache-2.0. Original Lean implementation and worked example
 developed for this project with OpenAI Codex (GPT-6.3 Astra).
 No mathematical priority or independent human verification is claimed.
-No third-party proof code was copied or adapted. The module imports only Mathlib.
+No third-party proof code was copied or adapted.
+This module imports Mathlib and `GoldbachCircleToolkit.CollisionEntropyUncertaintyKit`
+and uses `CollisionEntropyUncertainty.mulSupport`, `CollisionEntropyUncertainty.mulRepCount`.

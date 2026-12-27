@@ -9,7 +9,7 @@
     "GoldbachCircleToolkit.SharedResidualResponse.DigitalMoment.diagonal",
     "GoldbachCircleToolkit.SharedResidualResponse.DigitalMoment.bound",
     "GoldbachCircleToolkit.SharedResidualResponse.HighPass.even_bound",
-    "GoldbachCircleToolkit.SharedResidualResponse.GraphCenter.B",
+    "GoldbachCircleToolkit.SharedResidualResponse.GraphCenter.bilinearForm",
     "GoldbachCircleToolkit.SharedResidualResponse.GraphCenter.rowSum",
     "GoldbachCircleToolkit.SharedResidualResponse.GraphCenter.center",
     "GoldbachCircleToolkit.SharedResidualResponse.GraphCenter.error",

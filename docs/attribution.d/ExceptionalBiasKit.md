@@ -15,6 +15,7 @@ and `ShellSum.shell_sum` control additive and exponential shell costs.
 
 For shared signed tests use `PooledBias.pooled` to preserve overlaps, or
 `ClippedBias.joint_gap` for a nonnegative combination of the constraints.
+The penalty `ClippedBias.clippedPotential` is max(t,0)² − max(t−a,0)².
 With nonnegative weights and 0 ≤ u ≤ a, this certificate also bounds the
 weighted squared distance from the clipped score. `PriceShift.remainder`
 allows a reference v and a score shift orthogonal to u−v.

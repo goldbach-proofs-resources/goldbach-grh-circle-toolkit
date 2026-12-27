@@ -22,8 +22,9 @@ kernel contributions before applying a weighted absolute row bound.
 weights, even when the off-diagonal upper bound is negative.
 `DigitalMoment.bound` uses an even-moment expansion supplied by the caller.
 `HighPass.even_bound` permits a multiplier in [δ,2] at cost 2ε for a
-uniform lower-bound error ε. The remaining estimates control row-sum
-errors of signed graphs, residual frames, energy of centered group sums
+uniform lower-bound error ε. `GraphCenter.bilinearForm` sums Wᵢⱼ uᵢ vⱼ over ordered
+vertex pairs. The remaining estimates control row-sum errors of signed
+graphs, residual frames, energy of centered group sums
 and the mass covered by cells selected using a second weight.
 No arithmetic cancellation estimate is assumed implicitly.
 

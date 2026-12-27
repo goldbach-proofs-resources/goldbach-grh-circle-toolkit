@@ -32,5 +32,9 @@ twisted energy and collision estimates must be supplied separately.
 ZanyDReam, Apache-2.0. The project developed the original Lean code and
 worked example with OpenAI Codex (GPT-6.3 Astra). No mathematical priority
 is claimed. No third-party proof code was copied or adapted. The module
-imports only Mathlib and uses the standard kernel axiom allowance.
+uses the standard kernel axiom allowance. Both `RevealGain.variance`
+and `ForbiddenGain.gain` use `WeightedCovariance.weighted_centering_identity`
+from [WeightedCovarianceKit](../../lean/GoldbachCircleToolkit/WeightedCovarianceKit.lean)
+with unit total weight and zero shift. `SplitGain.centered_gain` applies
+the same module’s `weighted_pairwise_variance_identity` on a two-point set.
 No independent human verification is claimed.

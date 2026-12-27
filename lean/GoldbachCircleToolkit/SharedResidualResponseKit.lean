@@ -98,7 +98,8 @@ namespace GraphCenter
 open Finset
 variable {I : Type*} [Fintype I]
 
-noncomputable def B (W : I → I → ℝ) (u v : I → ℝ) : ℝ :=
+/-- Bilinear form of a signed weight matrix on a finite vertex set. -/
+noncomputable def bilinearForm (W : I → I → ℝ) (u v : I → ℝ) : ℝ :=
   ∑ i, ∑ j, W i j * u i * v j
 
 noncomputable def rowSum (W : I → I → ℝ) (i : I) : ℝ := ∑ j, W i j
@@ -106,7 +107,7 @@ noncomputable def rowSum (W : I → I → ℝ) (i : I) : ℝ := ∑ j, W i j
 variable {W : I → I → ℝ}
 
 theorem center (hs : ∀ i j, W i j = W j i) (u : I → ℝ) :
-    B W u u = (∑ i, rowSum W i * u i ^ 2) -
+    bilinearForm W u u = (∑ i, rowSum W i * u i ^ 2) -
       1 / 2 * ∑ i, ∑ j, W i j * (u i - u j) ^ 2 := by
   have hrow : (∑ i, ∑ j, W i j * u i ^ 2) = ∑ i, rowSum W i * u i ^ 2 := by
     simp only [rowSum, sum_mul]
@@ -115,12 +116,12 @@ theorem center (hs : ∀ i j, W i j = W j i) (u : I → ℝ) :
     exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by rw [hs j i]
   have h (i j : I) : W i j * (u i - u j) ^ 2 =
       W i j * u i ^ 2 + W i j * u j ^ 2 - 2 * (W i j * u i * u j) := by ring
-  simp only [B, h, sum_sub_distrib, sum_add_distrib, ← mul_sum, hrow, hcol]
+  simp only [bilinearForm, h, sum_sub_distrib, sum_add_distrib, ← mul_sum, hrow, hcol]
   ring
 
 /-- For bounded inputs the row sums control the error in the squared-difference formula. -/
 theorem error (hs : ∀ i j, W i j = W j i) {u : I → ℝ} (hu : ∀ i, |u i| ≤ 1) :
-    |B W u u + 1 / 2 * ∑ i, ∑ j, W i j * (u i - u j) ^ 2| ≤ ∑ i, |rowSum W i| := by
+    |bilinearForm W u u + 1 / 2 * ∑ i, ∑ j, W i j * (u i - u j) ^ 2| ≤ ∑ i, |rowSum W i| := by
   rw [center hs, sub_add_cancel]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i _ => ?_)
   rw [abs_mul, abs_pow]

@@ -30,7 +30,6 @@
     "GoldbachCircleToolkit.HeldoutCapacity.CRTBalance.masked",
     "GoldbachCircleToolkit.HeldoutCapacity.CRTResidual.covariance",
     "GoldbachCircleToolkit.HeldoutCapacity.CRTResidual.mass",
-    "GoldbachCircleToolkit.HeldoutCapacity.CRTResidual.coprime",
     "GoldbachCircleToolkit.HeldoutCapacity.CRTResidual.residual"
   ],
   "import": "GoldbachCircleToolkit.HeldoutCapacityKit",

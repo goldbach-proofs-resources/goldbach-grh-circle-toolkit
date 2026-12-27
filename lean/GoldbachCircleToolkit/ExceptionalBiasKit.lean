@@ -467,11 +467,12 @@ namespace ClippedBias
 open Finset
 
 noncomputable def clip (a t : ℝ) : ℝ := min a (max t 0)
-noncomputable def H (a t : ℝ) : ℝ := max t 0 ^ 2 - max (t - a) 0 ^ 2
+/-- Difference of squared positive parts at the two clipping thresholds. -/
+noncomputable def clippedPotential (a t : ℝ) : ℝ := max t 0 ^ 2 - max (t - a) 0 ^ 2
 
 theorem identity (a t : ℝ) (ha : 0 ≤ a) :
-    2 * t * clip a t - clip a t ^ 2 = H a t := by
-  unfold clip H
+    2 * t * clip a t - clip a t ^ 2 = clippedPotential a t := by
+  unfold clip clippedPotential
   rcases le_total t 0 with ht | ht
   · rw [max_eq_right ht, min_eq_right ha, max_eq_right (sub_nonpos.mpr (ht.trans ha))]
     ring
@@ -483,7 +484,7 @@ theorem identity (a t : ℝ) (ha : 0 ≤ a) :
     ring
 
 theorem gap (a t u : ℝ) (hu : 0 ≤ u) (hua : u ≤ a) :
-    (u - clip a t) ^ 2 ≤ u ^ 2 - (2 * t * u - H a t) := by
+    (u - clip a t) ^ 2 ≤ u ^ 2 - (2 * t * u - clippedPotential a t) := by
   have ha := hu.trans hua
   have hp : 0 ≤ (clip a t - t) * (u - clip a t) := by
     unfold clip
@@ -503,7 +504,7 @@ theorem weighted_gap {I : Type*} (s : Finset I) (w a t u : I → ℝ)
     (hw : ∀ i ∈ s, 0 ≤ w i) (hu : ∀ i ∈ s, 0 ≤ u i) (hua : ∀ i ∈ s, u i ≤ a i) :
     (∑ i ∈ s, w i * (u i - clip (a i) (t i)) ^ 2) ≤
       (∑ i ∈ s, w i * u i ^ 2) -
-        ∑ i ∈ s, w i * (2 * t i * u i - H (a i) (t i)) := by
+        ∑ i ∈ s, w i * (2 * t i * u i - clippedPotential (a i) (t i)) := by
   rw [← sum_sub_distrib]
   refine sum_le_sum fun i hi => ?_
   rw [← mul_sub]
@@ -519,7 +520,7 @@ theorem joint_gap {I J : Type*} (s : Finset I) (d : Finset J) (w a u : I → ℝ
     (hreq : ∀ j ∈ d, η j ≤ ∑ i ∈ s, w i * x j i * u i) :
     (∑ i ∈ s, w i * (u i - clip (a i) (t i)) ^ 2) ≤
       (∑ i ∈ s, w i * u i ^ 2) -
-        (2 * (∑ j ∈ d, b j * η j) - ∑ i ∈ s, w i * H (a i) (t i)) := by
+        (2 * (∑ j ∈ d, b j * η j) - ∑ i ∈ s, w i * clippedPotential (a i) (t i)) := by
   have he : (∑ j ∈ d, b j * η j) ≤ ∑ i ∈ s, w i * t i * u i := by
     refine (sum_le_sum fun j hj => mul_le_mul_of_nonneg_left (hreq j hj) (hb j hj)).trans_eq ?_
     simp only [mul_sum]
@@ -528,7 +529,7 @@ theorem joint_gap {I J : Type*} (s : Finset I) (d : Finset J) (w a u : I → ℝ
     rw [ht i hi, mul_sum, sum_mul]
     exact sum_congr rfl fun j _ => by ring
   refine (weighted_gap s w a t u hw hu hua).trans (sub_le_sub_left ?_ _)
-  refine (sub_le_sub (mul_le_mul_of_nonneg_left he zero_le_two) (le_refl (∑ i ∈ s, w i * H (a i) (t i)))).trans_eq ?_
+  refine (sub_le_sub (mul_le_mul_of_nonneg_left he zero_le_two) (le_refl (∑ i ∈ s, w i * clippedPotential (a i) (t i)))).trans_eq ?_
   rw [mul_sum, ← sum_sub_distrib]
   exact sum_congr rfl fun i _ => by ring
 

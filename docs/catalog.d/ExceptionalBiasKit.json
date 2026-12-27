@@ -25,7 +25,7 @@
     "GoldbachCircleToolkit.ExceptionalBias.PositiveSupport.variation",
     "GoldbachCircleToolkit.ExceptionalBias.PositiveSupport.support",
     "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.clip",
-    "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.H",
+    "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.clippedPotential",
     "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.identity",
     "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.gap",
     "GoldbachCircleToolkit.ExceptionalBias.ClippedBias.weighted_gap",

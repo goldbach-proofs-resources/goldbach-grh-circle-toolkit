@@ -1,52 +1,22 @@
 /- Copyright (c) 2026 ZanyDReam. OpenAI Codex assisted. Released under Apache-2.0. -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import GoldbachCircleToolkit.WeightedCovarianceKit
 
 /-! Convert a signed phase sum on the support into a reciprocal block-size contribution plus exact squared deviations. Obtain a variance lower bound from forbidden outcomes. -/
 namespace GoldbachCircleToolkit.ForbiddenSpectrum
 
-/-! Exact one-step energy gain and its telescoping budget along a finite chain. -/
-namespace ConditionalGain
-open Finset
-open scoped RealInnerProductSpace
-
-variable {I H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-
-/-- Positivity of the weights is unnecessary for the identity. -/
-theorem decomposition (s : Finset I) (p : I → ℝ) (Y : I → H) (μ : H)
+open WeightedCovariance in
+private theorem centeredSum {I H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (s : Finset I) (p : I → ℝ) (Y : I → H) (μ : H)
     (hp : ∑ i ∈ s, p i = 1) (hm : μ = ∑ i ∈ s, p i • Y i) :
-    (∑ i ∈ s, p i * ‖Y i‖ ^ 2) =
-      ‖μ‖ ^ 2 + ∑ i ∈ s, p i * ‖Y i - μ‖ ^ 2 := by
-  have term (i : I) : p i * ‖Y i - μ‖ ^ 2 =
-      p i * ‖Y i‖ ^ 2 - 2 * ⟪p i • Y i, μ⟫ + p i * ‖μ‖ ^ 2 := by
-    rw [norm_sub_sq_real, real_inner_smul_left]
-    ring
-  simp only [term, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← sum_mul, hp,
-    one_mul, ← sum_inner, ← hm, real_inner_self_eq_norm_sq]
-  ring
-
-/-- Sum the exact increments of a finite refinement chain. -/
-theorem chain_identity (E gain : ℕ → ℝ) (N : ℕ)
-    (step : ∀ j < N, E (j + 1) = E j + gain j) :
-    ∑ j ∈ range N, gain j = E N - E 0 := by
-  refine Eq.trans ?_ (sum_range_sub E N)
-  refine sum_congr rfl fun j hj => ?_
-  rw [step j (mem_range.mp hj), add_sub_cancel_left]
-
-end ConditionalGain
+    (∑ i ∈ s, p i * ‖Y i - μ‖ ^ 2) = (∑ i ∈ s, p i * ‖Y i‖ ^ 2) - ‖μ‖ ^ 2 := by
+  have hw : totalWeight s p = 1 := hp
+  have h := weighted_centering_identity s p Y 0 (hw.trans_ne one_ne_zero)
+  simp only [weightedEnergy, weightedMean, hw, inv_one, one_smul, zero_add, one_mul, ← hm] at h
+  exact eq_sub_of_add_eq' h.symm
 
 /-! The variance of a constant-energy family and the gain from exposing one factor. -/
 namespace RevealGain
 open Finset
-open scoped RealInnerProductSpace
 
 variable {I H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -54,14 +24,8 @@ theorem variance (s : Finset I) (p : I → ℝ) (X : I → H) (μ : H) {B : ℝ}
     (hp : ∑ i ∈ s, p i = 1) (hm : μ = ∑ i ∈ s, p i • X i)
     (hb : ∀ i ∈ s, ‖X i‖ ^ 2 = B) :
     (∑ i ∈ s, p i * ‖X i - μ‖ ^ 2) = B - ‖μ‖ ^ 2 := by
-  have term (i : I) (hi : i ∈ s) : p i * ‖X i - μ‖ ^ 2 =
-      p i * B - 2 * ⟪p i • X i, μ⟫ + p i * ‖μ‖ ^ 2 := by
-    rw [norm_sub_sq_real, real_inner_smul_left, hb i hi]
-    ring
-  rw [sum_congr rfl term]
-  simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum, ← sum_mul, hp,
-    one_mul, ← sum_inner, ← hm, real_inner_self_eq_norm_sq]
-  ring
+  rw [centeredSum s p X μ hp hm,
+    sum_congr rfl (fun i hi => congrArg (p i * ·) (hb i hi)), ← sum_mul, hp, one_mul]
 
 /-- The gain formula uses no division, so a zero factor is allowed. -/
 theorem reveal [DecidableEq I] (s S : Finset I) (a : I → ℝ) {j : I}
@@ -96,12 +60,18 @@ private theorem offset (hpq : p + q = 1) (hμ : μ = p • x + q • y) :
 /-- Compute the centered energy of two conditional means without dividing by their weights. -/
 theorem centered_gain (hpq : p + q = 1) (hμ : μ = p • x + q • y) :
     p * ‖x - μ‖ ^ 2 + q * ‖y - μ‖ ^ 2 = p * q * ‖x - y‖ ^ 2 := by
-  have hy := offset (p := q) (q := p) (x := y) (y := x) (by rwa [add_comm])
-    (μ := μ) (hμ.trans (add_comm _ _))
-  rw [offset hpq hμ, hy, norm_smul, norm_smul, norm_sub_rev y x,
-    Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow, sq_abs, sq_abs]
-  rw [show q = 1 - p from eq_sub_of_add_eq' hpq]
-  ring
+  let w : Bool → ℝ := fun i => if i then p else q
+  let X : Bool → H := fun i => if i then x else y
+  have hw : WeightedCovariance.totalWeight Finset.univ w = 1 := by
+    simpa [WeightedCovariance.totalWeight, Fintype.sum_bool, w] using hpq
+  have hm : WeightedCovariance.weightedMean Finset.univ w X = μ := by
+    rw [WeightedCovariance.weightedMean, hw, inv_one, one_smul, Fintype.sum_bool]
+    exact hμ.symm
+  have h := WeightedCovariance.weighted_pairwise_variance_identity Finset.univ w X
+    (hw.trans_ne one_ne_zero)
+  rw [hm, WeightedCovariance.weightedCovarianceEnergy, hw] at h
+  simp [w, X, norm_sub_rev y x] at h
+  exact h.trans (by ring)
 
 /-- Express the squared weighted bias through the gain of a binary split. -/
 theorem bias (hpq : p + q = 1) (hμ : μ = p • x + q • y) (hb : b = p • (x - μ)) :
@@ -114,7 +84,6 @@ end SplitGain
 /-! Conditional variance forced by vanishing on forbidden outcomes. -/
 namespace ForbiddenGain
 open Finset
-open scoped RealInnerProductSpace
 
 variable {I E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (s A : Finset I) (w : I → ℝ) (x : I → E) (μ : E)
@@ -146,16 +115,7 @@ include h1
 theorem gain :
     (1 - ∑ i ∈ A, w i) * ‖μ‖ ^ 2 ≤
       (∑ i ∈ A, w i) * ∑ i ∈ s, w i * ‖x i - μ‖ ^ 2 := by
-  have term (i : I) : w i * ‖x i - μ‖ ^ 2 =
-      w i * ‖x i‖ ^ 2 - 2 * ⟪w i • x i, μ⟫ + w i * ‖μ‖ ^ 2 := by
-    rw [norm_sub_sq_real, real_inner_smul_left]
-    ring
-  have hd : (∑ i ∈ s, w i * ‖x i - μ‖ ^ 2) =
-      (∑ i ∈ s, w i * ‖x i‖ ^ 2) - ‖μ‖ ^ 2 := by
-    simp only [term, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← sum_mul, h1,
-      one_mul, ← sum_inner, ← hm, real_inner_self_eq_norm_sq]
-    ring
-  rw [hd]
+  rw [centeredSum s w x μ h1 hm]
   linarith only [mean_sq s A w x μ hA hw hz hm]
 
 /-- A positive allowed mass gives a variance lower bound with the forbidden-to-allowed ratio. -/
@@ -263,11 +223,6 @@ theorem identity :
       ∑ a ∈ S, ‖u a - (s / (S.card : ℝ)) • v‖ ^ 2 := by
   simpa only [hs, one_mul] using scaled S u v hS hu
 
-theorem lower :
-    ‖v‖ ^ 2 / (S.card : ℝ) ≤ ∑ a ∈ S, ‖u a‖ ^ 2 := by
-  rw [identity S u v hS hs hu]
-  exact le_add_of_nonneg_right (sum_nonneg fun _ _ => sq_nonneg _)
-
 end PrimitiveGain
 
 /-! Energy of the primitive twists, including the phase-corrected variance. -/
@@ -323,7 +278,7 @@ open Finset
 
 variable {I : Type*} {s : Finset I} {φ g e a b : I → ℝ} {Q B L ε : ℝ}
 
-theorem common (s : Finset I) (φ : I → ℝ) (Q : ℝ) :
+private theorem common (s : Finset I) (φ : I → ℝ) (Q : ℝ) :
     (∑ d ∈ s, Q / φ d) = (∑ d ∈ s, 1 / φ d) * Q := by
   rw [sum_mul]
   exact sum_congr rfl fun d _ => by rw [mul_comm, ← mul_div_assoc, mul_one]

@@ -352,7 +352,7 @@ theorem covariance (s : Finset Ω) (w X Y : Ω → ℝ) {a b t : ℝ}
 
 noncomputable def mass (g : ℕ) (h : ℤ) : ℝ := if (g : ℤ) ∣ h then g else 0
 
-theorem coprime (h : ℤ) (v w : ℝ) : (mass 1 h - 1) / (v * w) = 0 := by
+private theorem coprime (h : ℤ) (v w : ℝ) : (mass 1 h - 1) / (v * w) = 0 := by
   simp [mass]
 
 /-- Bound the residual by the contribution of pairs with nontrivial common divisor parameter. -/

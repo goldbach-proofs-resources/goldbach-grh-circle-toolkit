@@ -2,10 +2,9 @@
 import GoldbachCircleToolkit.AdaptiveWindowEnergyKit
 
 open Finset
-open scoped Classical
 open GoldbachCircleToolkit.AdaptiveWindowEnergy
 
-namespace GoldbachCircleToolkitExamples.AdaptiveWindowEnergyDemo
+namespace GoldbachCircleToolkit.AdaptiveWindowEnergyKitDemo
 
 /-- Each residue class chooses its own interval. The input point energy is paid once. -/
 theorem residueMovingWindowsDemo (q X : ℕ) (f : ℕ → ℂ) (lo hi : ℕ → ℕ) (E Z : ℝ)
@@ -45,4 +44,4 @@ theorem stepOneWindowsDemo {ι V : Type*} [SeminormedAddCommGroup V]
   simpa using adaptive_interval_energy I f X 1 lo hi E (pointEnergy I f X)
     (by decide) horder hhi hg le_rfl
 
-end GoldbachCircleToolkitExamples.AdaptiveWindowEnergyDemo
+end GoldbachCircleToolkit.AdaptiveWindowEnergyKitDemo

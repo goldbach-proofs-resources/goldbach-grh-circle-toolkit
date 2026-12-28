@@ -28,12 +28,12 @@ The examples use residue classes key(k)=k mod q, independently chosen intervals,
 
 ## Relation to existing work and scope
 
-The coarse-grid idea is related to [PrimeRowCutoffKit](../../lean/GoldbachCircleToolkit/PrimeRowCutoffKit.lean), which transfers sums of row norms using a sparse remainder hypothesis. This module independently develops squared energies, an explicit point-energy remainder, and mesh optimization. No source code was copied or adapted from that module. The proofs use finite-sum Cauchy-Schwarz, the triangle inequality, and elementary mesh arithmetic from Mathlib.
+The coarse-grid idea is related to [PrimeRowCutoffKit](../../lean/GoldbachCircleToolkit/PrimeRowCutoffKit.lean), which transfers sums of row norms using a sparse remainder hypothesis. This module independently develops squared energies, an explicit point-energy remainder, and mesh optimization. No source code was copied or adapted from that module. The tail estimate reuses the public finite-sum Cauchy-Schwarz theorem in [SignedFoldedLagsKit](../../lean/GoldbachCircleToolkit/SignedFoldedLagsKit.lean). Interval splitting uses Mathlib's Finset.sum_Ioc_consecutive directly. Elementary norm and rounding helpers are private.
 
 No new analytic assumptions, L-function hypotheses, or task-specific modules occur. Applying the tool to an arithmetic problem still requires proving its aggregate prefix and point bounds for the actual signal. This component does not prove the outstanding signed-correlation estimates in a Goldbach task.
 
 ## Attribution and license
 
-Authored for hongwei-2026 with assistance from OpenAI gpt-6.1-sol. The source and example are original formalizations built on Mathlib. The module imports Mathlib alone; its target toolchain is Lean 4.36.0 with only propext, Classical.choice and Quot.sound allowed in the transitive axiom audit.
+Authored for hongwei-2026 with assistance from OpenAI gpt-6.1-sol. The adaptive estimates and example are original formalizations built on Mathlib and the existing pure-Mathlib SignedFoldedLagsKit. The target toolchain is Lean 4.36.0 with only propext, Classical.choice and Quot.sound allowed in the transitive axiom audit.
 
 Released under the repository [Apache-2.0 license](../../LICENSE).

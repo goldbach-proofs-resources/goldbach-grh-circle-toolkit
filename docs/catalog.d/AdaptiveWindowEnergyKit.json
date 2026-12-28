@@ -10,7 +10,6 @@
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.pointEnergy",
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.intervalEnergy",
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.rounded",
-    "GoldbachCircleToolkit.AdaptiveWindowEnergy.rounded_spec",
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.rounded_prefix_energy",
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.trailing_energy",
     "GoldbachCircleToolkit.AdaptiveWindowEnergy.adaptive_prefix_energy",
@@ -27,6 +26,7 @@
   ],
   "import": "GoldbachCircleToolkit.AdaptiveWindowEnergyKit",
   "imports": [
-    "Mathlib"
+    "Mathlib",
+    "GoldbachCircleToolkit.SignedFoldedLagsKit"
   ]
 }

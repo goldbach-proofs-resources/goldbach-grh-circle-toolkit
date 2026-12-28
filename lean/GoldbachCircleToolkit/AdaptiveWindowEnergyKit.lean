@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 hongwei-2026. Released under Apache-2.0. -/
 import Mathlib
+import GoldbachCircleToolkit.SignedFoldedLagsKit
 
 /-!
 # Adaptive interval energy from fixed-endpoint and point energies
@@ -16,7 +17,6 @@ It supplies an energy transfer, not a cancellation input.
 -/
 
 open Finset
-open scoped Classical
 
 namespace GoldbachCircleToolkit.AdaptiveWindowEnergy
 
@@ -33,39 +33,24 @@ noncomputable def pointEnergy (I : Finset ι) (f : ι → ℕ → V) (X : ℕ) :
 noncomputable def intervalEnergy (I : Finset ι) (f : ι → ℕ → V)
     (lo hi : ι → ℕ) : ℝ := ∑ i ∈ I, ‖∑ k ∈ Ioc (lo i) (hi i), f i k‖^2
 
-theorem prefix_zero (f : ℕ → V) : partialSum f 0 = 0 := by simp [partialSum]
+private theorem prefix_zero (f : ℕ → V) : partialSum f 0 = 0 := by simp [partialSum]
 
-theorem prefix_split (f : ℕ → V) (a b : ℕ) (hab : a ≤ b) :
-    partialSum f b = partialSum f a+∑ k ∈ Ioc a b, f k := by
-  have hd : Disjoint (Ioc 0 a) (Ioc a b) := by
-    rw [disjoint_left]
-    intro k hk hk'
-    have := (mem_Ioc.mp hk).2
-    have := (mem_Ioc.mp hk').1
-    omega
-  unfold partialSum
-  rw [←Ioc_union_Ioc_eq_Ioc (Nat.zero_le a) hab,sum_union hd]
-
-theorem interval_eq_prefix_sub (f : ℕ → V) (a b : ℕ) (hab : a ≤ b) :
+private theorem interval_eq_prefix_sub (f : ℕ → V) (a b : ℕ) (hab : a ≤ b) :
     (∑ k ∈ Ioc a b, f k) = partialSum f b-partialSum f a := by
-  rw [prefix_split f a b hab]
-  abel
+  unfold partialSum
+  rw [eq_sub_iff_add_eq,add_comm]
+  exact sum_Ioc_consecutive f (Nat.zero_le a) hab
 
-theorem norm_add_sq_le (u v : V) : ‖u+v‖^2 ≤ 2*‖u‖^2+2*‖v‖^2 := by
+private theorem norm_add_sq_le (u v : V) : ‖u+v‖^2 ≤ 2*‖u‖^2+2*‖v‖^2 := by
   apply (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le u v) 2).trans
   nlinarith only [sq_nonneg (‖u‖-‖v‖)]
 
-theorem norm_sub_sq_le (u v : V) : ‖u-v‖^2 ≤ 2*‖u‖^2+2*‖v‖^2 := by
+private theorem norm_sub_sq_le (u v : V) : ‖u-v‖^2 ≤ 2*‖u‖^2+2*‖v‖^2 := by
   simpa only [sub_eq_add_neg,norm_neg] using norm_add_sq_le u (-v)
-
-theorem finite_sum_sq_le {α : Type*} (S : Finset α) (f : α → V) :
-    ‖∑ x ∈ S, f x‖^2 ≤ (S.card : ℝ)*∑ x ∈ S, ‖f x‖^2 :=
-  (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans
-    (sq_sum_le_card_mul_sum_sq (s := S) (f := fun x => ‖f x‖))
 
 def rounded (m Y : ℕ) : ℕ := m*(Y/m)
 
-theorem rounded_spec (m Y : ℕ) (hm : 0 < m) :
+private theorem rounded_spec (m Y : ℕ) (hm : 0 < m) :
     rounded m Y ≤ Y ∧ Y-rounded m Y ≤ m-1 := by
   have he := Nat.mod_add_div Y m
   have hr := Nat.mod_lt Y hm
@@ -106,7 +91,7 @@ theorem trailing_energy (I : Finset ι) (f : ι → ℕ → V)
     intro k hk
     exact mem_Ioc.mpr ⟨lt_of_le_of_lt (Nat.zero_le _) (mem_Ioc.mp hk).1,
       (mem_Ioc.mp hk).2.trans (hcut i hi)⟩
-  exact (finite_sum_sq_le _ (f i)).trans (mul_le_mul hc
+  exact (GoldbachCircleToolkit.SignedFoldedLagsKit.SparseRows.sq_norm_sum_le_card_mul_sum_sq_norm _ (f i)).trans (mul_le_mul hc
     (sum_le_sum_of_subset_of_nonneg hs (fun k _hk _hn => sq_nonneg _))
     (sum_nonneg fun k _hk => sq_nonneg _) (by positivity))
 
@@ -126,7 +111,8 @@ theorem adaptive_prefix_energy (I : Finset ι) (f : ι → ℕ → V)
         2*‖∑ k ∈ Ioc (rounded m (cut i)) (cut i), f i k‖^2) := by
       apply sum_le_sum
       intro i _hi
-      rw [prefix_split (f i) _ _ (rounded_spec m (cut i) hm).1]
+      change ‖∑ k ∈ Ioc 0 (cut i), f i k‖^2 ≤ _
+      rw [←sum_Ioc_consecutive (f i) (Nat.zero_le (rounded m (cut i))) (rounded_spec m (cut i) hm).1]
       exact norm_add_sq_le _ _
     _ = 2*(∑ i ∈ I, ‖partialSum (f i) (rounded m (cut i))‖^2)+
         2*(∑ i ∈ I, ‖∑ k ∈ Ioc (rounded m (cut i)) (cut i), f i k‖^2) := by

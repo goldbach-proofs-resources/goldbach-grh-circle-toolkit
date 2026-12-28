@@ -1,0 +1,20 @@
+{
+  "id": "WeightedFormStabilityKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Control a bounded complex multiplier on a finite set and the change in its sesquilinear form under two simultaneous approximations. Use bounds on the original functions alone or a sharper estimate with one approximant bound.",
+  "path": "lean/GoldbachCircleToolkit/WeightedFormStabilityKit.lean",
+  "import": "GoldbachCircleToolkit.WeightedFormStabilityKit",
+  "imports": [
+    "GoldbachCircleToolkit.TwistedFiberShiftsKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedFormStability.l2_form",
+    "GoldbachCircleToolkit.WeightedFormStability.l2_difference",
+    "GoldbachCircleToolkit.WeightedFormStability.l2_difference_cross"
+  ],
+  "references": [
+    "lean/Examples/WeightedFormStabilityKitDemo.lean",
+    "docs/attribution.d/WeightedFormStabilityKit.md"
+  ]
+}

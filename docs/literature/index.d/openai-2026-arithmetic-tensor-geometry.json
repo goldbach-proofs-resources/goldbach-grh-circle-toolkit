@@ -45,7 +45,9 @@
     "related_toolkit_modules": [
       "GRH_EXPLICIT_BOUNDS",
       "COMMUNITY_TOOLS_CATALOG",
-      "AbelianCodeCutRankKit"
+      "AbelianCodeCutRankKit",
+      "BoundedInterpolationKit",
+      "FiberInterpolationKit"
     ]
   },
   "one_line_takeaway": "OpenAI Family 382/384 的共享核心引擎（104 页未审预印本，无 Lean Comparator 覆盖）：建立平面放置张量在欧氏范数与 2^q 整除双误差下的凸包半周长线容量下界、CAT(0) 谱空间几何及阿贝尔码高斯切口公式，被 ERH 与 adelic 比较论文直接调用。",
@@ -53,7 +55,8 @@
     "Theorem 1.1 (thm:geometric-cost) & Corollary 1.2 (cor:no-saving): Establishes planar spectral functionals H with H(D_I(d)) = Delta(I) log_2 d (convex-hull half-perimeter cost) and proves stability under simultaneous Frobenius error L and 2^q-divisible error G for dyadic approximations Z in 2^{-b} Z, yielding the asymptotic wire-capacity lower bound >= n w(Y) - o(n) (e.g., 3n/2 - o(n) bits for an equilateral triangle).",
     "Theorem 2.1 (thm:robust-cut-rank): Proves the explicit two-error flattening rank bound R >= (1 - eps^2) r (q - log_2(1 + eps / sqrt(1 - eps^2))) / (q + b) for Y = Z + G + E with ||E||_F <= eps ||Y||_F.",
     "Theorem 3.4 (spatial:thm:cat0-midpoint) & Theorem 4.2 (spatial:thm:flatlaw): Shows every complete geodesic spectral space is CAT(0) (obeying the squared midpoint inequality) and identifies the diagonal weight on any embedded Euclidean flat with the Gaussian mean width W(V) = sqrt(2 pi) E max_{v in V} G . v.",
-    "Section 8 (Theorem 8.1), Section 16 (Theorem 16.4 & Theorem 16.6 / thm:A3), Appendix A (Theorem A.1 Gaussian cut formula for abelian codes & eq. (A.3)), and Appendix B (Theorem B.1 weighted exterior powers) serve as direct logical inputs to Adelic comparison (382-2) and ERH (384-1)."
+    "Lemma 16.6 (p. 82). Independent coefficient recovery on a positive-volume subset of a polydisc. FiberInterpolationKit gives an explicit multiplier bound and the example proves the positive-log bound without using Theorem 16.7.",
+    "Section 8 (Theorem 8.1), Section 16 (Theorem 16.4 & Theorem 16.7 / thm:A3), Appendix A (Theorem A.1 Gaussian cut formula for abelian codes & eq. (A.3)), and Appendix B (Theorem B.1 weighted exterior powers) serve as direct logical inputs to Adelic comparison (382-2) and ERH (384-1)."
   ],
   "digest_path": "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md",
   "audit": {

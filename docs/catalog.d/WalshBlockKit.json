@@ -1,0 +1,42 @@
+{
+  "id": "WalshBlockKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Compute the first possible total degree of a tensor product from its local coefficients. On the Walsh cube, a product of sign majorities has fourth moment one and its sharp degree cutoff has fourth moment (21/16)^k for k triples.",
+  "path": "lean/GoldbachCircleToolkit/WalshBlockKit.lean",
+  "import": "GoldbachCircleToolkit.WalshBlockKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.WalshBlockKit.pairing",
+    "GoldbachCircleToolkit.WalshBlockKit.tensor",
+    "GoldbachCircleToolkit.WalshBlockKit.pairing_tensor",
+    "GoldbachCircleToolkit.WalshBlockKit.cutoff_tensor",
+    "GoldbachCircleToolkit.WalshBlockKit.moment",
+    "GoldbachCircleToolkit.WalshBlockKit.moment_tensor",
+    "GoldbachCircleToolkit.WalshBlockKit.Block",
+    "GoldbachCircleToolkit.WalshBlockKit.spin",
+    "GoldbachCircleToolkit.WalshBlockKit.level",
+    "GoldbachCircleToolkit.WalshBlockKit.character",
+    "GoldbachCircleToolkit.WalshBlockKit.linear",
+    "GoldbachCircleToolkit.WalshBlockKit.majority",
+    "GoldbachCircleToolkit.WalshBlockKit.abs_majority",
+    "GoldbachCircleToolkit.WalshBlockKit.majority_below",
+    "GoldbachCircleToolkit.WalshBlockKit.linear_pairing",
+    "GoldbachCircleToolkit.WalshBlockKit.linear_fourth",
+    "GoldbachCircleToolkit.WalshBlockKit.walsh",
+    "GoldbachCircleToolkit.WalshBlockKit.majority_coefficients",
+    "GoldbachCircleToolkit.WalshBlockKit.character_sum",
+    "GoldbachCircleToolkit.WalshBlockKit.walsh_sum",
+    "GoldbachCircleToolkit.WalshBlockKit.walsh_inversion",
+    "GoldbachCircleToolkit.WalshBlockKit.cutoff",
+    "GoldbachCircleToolkit.WalshBlockKit.majority_cutoff",
+    "GoldbachCircleToolkit.WalshBlockKit.majority_moments",
+    "GoldbachCircleToolkit.WalshBlockKit.unbounded_fourth"
+  ],
+  "references": [
+    "lean/Examples/WalshBlockKitDemo.lean",
+    "docs/attribution.d/WalshBlockKit.md"
+  ]
+}

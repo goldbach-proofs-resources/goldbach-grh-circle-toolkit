@@ -1,0 +1,20 @@
+{
+  "id": "IntegerIntervalPartitionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Partition a closed integer interval into disjoint consecutive blocks of size n through 2n−1. At large scales the number of blocks stays bounded while their relative size stays positive and their diameter is controlled.",
+  "path": "lean/GoldbachCircleToolkit/IntegerIntervalPartitionKit.lean",
+  "import": "GoldbachCircleToolkit.IntegerIntervalPartitionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.IntegerIntervalPartition.Icc_chunks",
+    "GoldbachCircleToolkit.IntegerIntervalPartition.abs_sub_le_card_Icc",
+    "GoldbachCircleToolkit.IntegerIntervalPartition.Icc_split_atTop"
+  ],
+  "references": [
+    "lean/Examples/IntegerIntervalPartitionKitDemo.lean",
+    "docs/attribution.d/IntegerIntervalPartitionKit.md"
+  ]
+}

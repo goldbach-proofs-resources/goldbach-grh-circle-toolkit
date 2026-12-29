@@ -1,25 +1,35 @@
 /-
-Unconditional upward-order core, S={3,5} packing finite bound, local-balance obstruction,
-and unconditional order-3 deep prime-drop barrier for odd perfect numbers.
+Upward-order core, S={3,5} packing finite bound, local-balance obstruction, and
+`EffectiveAbc`-conditional order-3 deep prime-drop barrier for odd perfect numbers.
 
-Consolidates the foundational upward-order graph definitions (`UpwardOrder`, `OrderBalance`),
-local-balance negative controls and finite row-cut exclusion certificate (`LocalBalance.complete_avoiding`,
-`LocalBalance.exclude_witnesses`), the S={3,5} packing finite bound (`UpwardOrder.MD.bound_three_five`),
-and the unconditional order-3 deep-drop barrier (`UpwardOrder.Abc.deep_prime_drop`). Pure Mathlib,
-zero external axioms.
+Section breakdown (unconditional vs. conditional):
+- **Unconditional sections** (zero open conjectures; pure Mathlib + `CyclotomicFactorKit`):
+  `EulerCompletion`, `MDScale`, `UpwardOrder`, `OrderBalance`, `GlobalCut`, `ClosureCertificate`,
+  `MDArithmetic`, `MDStep`, `MDPacking`, `MDIndex`, `MDFinite` — including
+  `LocalBalance.complete_avoiding`, `LocalBalance.row_cut`, `LocalBalance.exclude_witnesses`,
+  and the S={3,5} packing finite bound `UpwardOrder.MD.bound_three_five` (as well as
+  `UpwardOrder.Abc.cubic_column`).
+- **Conditional sections** (parameterized by an explicit hypothesis `abc : EffectiveAbc`, the
+  open effective abc conjecture): `AbcInput`, `AbcRadical` (`log_bound`, `power_loss`),
+  `AbcCyclotomic` (`divisor_loss`, `log_cyclotomic`, `cyclotomic_radical`, `cubic_radical`,
+  `fifth_radical`), `AbcSlow` (`fixed_inputs`, `single`, `high_order_heavy`, `packing`), and
+  `AbcDrop` (`deep_prime_drop`).
+
+Pure Mathlib + `GoldbachCircleToolkit.CyclotomicFactorKit`, zero external axioms.
 
 Upstream license & adaptation notice (preserved per Apache-2.0):
-- The `OAI.NumberTheory.ABC` statement-only mirror (`AbcInput`) is adapted from
+- The `OAI.NumberTheory.ABC.Effective` statement-only mirror (`AbcInput`) is adapted from
   OpenAI/math `0a7d702ba75db81ba09de7600adeefcd637588c1` (SPDX-License-Identifier: Apache-2.0,
   https://www.apache.org/licenses/LICENSE-2.0), matching the statement-only mirror in
-  `goldbach-proofs` `7040a07fd2a8bffce28450ccca660b2d0a27f264`.
-- All remaining sections are adapted (repackaged into a Tier-1 toolkit module without changing
-  mathematical statements or proofs) from the contributor's own closed upstream PR
+  `goldbach-proofs` `7040a07fd2a8bffce28450ccca660b2d0a27f264`, using Mathlib's
+  `UniqueFactorizationMonoid.radical` in place of a duplicate local `radical` definition.
+- All remaining sections are adapted from the contributor's own closed upstream PR
   `CGandGameEngineLearner/goldbach-proofs#11347` (`Conjectures/OddPerfect/UpwardOrderUnconditional/`,
   Apache-2.0, see LICENSE). Full provenance lives in `docs/attribution.d/OddPerfectUpwardOrderCoreKit.md`.
 -/
 
 import Mathlib
+import GoldbachCircleToolkit.CyclotomicFactorKit
 
 namespace GoldbachCircleToolkit.OddPerfectUpwardOrder
 
@@ -30,18 +40,13 @@ SPDX-License-Identifier: Apache-2.0
 Adapted from OpenAI/math 0a7d702ba75db81ba09de7600adeefcd637588c1.
 https://www.apache.org/licenses/LICENSE-2.0
 Local statement-only mirror of goldbach-proofs 7040a07fd2a8bffce28450ccca660b2d0a27f264.
-Imports replaced by Mathlib. Only the radical definition from Part090Split
-and the declarations through EffectiveBound from EffectiveStatement are used.
+Imports replaced by Mathlib, reusing Mathlib's `UniqueFactorizationMonoid.radical`.
 Replace this mirror with the upstream dependency when linking an actual proof.
 -/
 
-namespace OAI.NumberTheory.ABC
-
-def radical (n : ℕ) : ℕ := n.primeFactors.prod id
-
-end OAI.NumberTheory.ABC
-
 namespace OAI.NumberTheory.ABC.Effective
+open UniqueFactorizationMonoid
+noncomputable section
 
 
 noncomputable def eta (δ : ℝ) : ℝ := δ / (1 + 2 * δ)
@@ -58,7 +63,7 @@ def LogRadicalBound : Prop :=
   ∀ η : ℝ, 0 < η → η < 1 / 2 → ∀ a b c : ℕ,
     0 < a → 0 < b → a + b = c → Nat.Coprime a b →
     (heightThreshold η : ℝ) ≤ Real.log c →
-    (1 - η) * Real.log c < Real.log (radical (a * b * c))
+    (1 - η) * Real.log c < Real.log (radical (a * b * c) : ℕ)
 
 
 abbrev RawTriple := ℕ × ℕ × ℕ
@@ -69,13 +74,13 @@ abbrev Admissible (t : RawTriple) : Prop :=
 def cut (δ : ℝ) : Set RawTriple := {t | Admissible t ∧ t.2.2 < cutoff δ}
 
 noncomputable def ratio (δ : ℝ) (t : RawTriple) : ℝ :=
-  (t.2.2 : ℝ) / (radical (t.1 * t.2.1 * t.2.2) : ℝ) ^ (1 + δ)
+  (t.2.2 : ℝ) / ((radical (t.1 * t.2.1 * t.2.2) : ℕ) : ℝ) ^ (1 + δ)
 
 noncomputable def optimum (δ : ℝ) : ℝ := sSup (ratio δ '' cut δ)
 
 def multipliers (δ : ℝ) : Set ℝ :=
   {C | ∀ a b c : ℕ, Admissible (a, b, c) →
-    (c : ℝ) ≤ C * (radical (a * b * c) : ℝ) ^ (1 + δ)}
+    (c : ℝ) ≤ C * ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + δ)}
 
 
 def threshold (p q : ℕ) : ℕ :=
@@ -111,7 +116,7 @@ def dyadic (q : ℕ) (v : ℕ × ℕ) (n : ℕ) : ℕ :=
 structure EffectiveBound : Prop where
   bound : ∀ δ : ℝ, 0 < δ → ∀ a b c : ℕ, 0 < a → 0 < b →
       a + b = c → Nat.Coprime a b →
-      (c : ℝ) ≤ (cutoff δ : ℝ) * (radical (a * b * c) : ℝ) ^ (1 + δ)
+      (c : ℝ) ≤ (cutoff δ : ℝ) * ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + δ)
   strict : ∀ δ : ℝ, 0 < δ → ∀ a b c : ℕ, Admissible (a, b, c) →
       cutoff δ ≤ c → ratio δ (a, b, c) < ratio δ (1, 1, 2)
   optimal : ∀ δ : ℝ, 0 < δ →
@@ -144,6 +149,7 @@ structure EffectiveBound : Prop where
       Primrec₂ maximumPower ∧
       Primrec (fun x : ℕ × (ℕ × ℕ) × ℕ => dyadic x.1 x.2.1 x.2.2)
 
+end
 end OAI.NumberTheory.ABC.Effective
 
 namespace UpwardOrder.Abc
@@ -160,31 +166,25 @@ end
 -- === Section: AbcRadical ===
 section
 namespace UpwardOrder.Abc
-open OAI.NumberTheory.ABC OAI.NumberTheory.ABC.Effective
+open OAI.NumberTheory.ABC.Effective UniqueFactorizationMonoid
 open Real
 noncomputable section
 
-def R := OAI.NumberTheory.ABC.radical
 def L (n : ℕ) : ℝ := log n
 
-theorem rpos (n : ℕ) : 0 < R n :=
-  Finset.prod_pos fun _ h => (Nat.mem_primeFactors.mp h).1.pos
-
-theorem rle {n : ℕ} (h : 0 < n) : R n ≤ n :=
-  Nat.le_of_dvd h (Nat.prod_primeFactors_dvd n)
-
-theorem rmul (a b : ℕ) : R (a*b) ≤ R a * R b := by
-  have e : R (a.gcd b) * R (a*b) = R a * R b :=
-    Nat.prod_primeFactors_gcd_mul_prod_primeFactors_mul a b id
+theorem rmul (a b : ℕ) : radical (a*b) ≤ radical a * radical b := by
+  have e : radical (a.gcd b) * radical (a*b) = radical a * radical b := by
+    simp only [Nat.radical_eq_prod_primeFactors]
+    exact Nat.prod_primeFactors_gcd_mul_prod_primeFactors_mul a b id
   rw [← e]
-  exact Nat.le_mul_of_pos_left _ (rpos _)
+  exact Nat.le_mul_of_pos_left _ (Nat.radical_pos _)
 
-theorem rpow {n : ℕ} (hn : 0 < n) (e : ℕ) : R (n^e) ≤ n := by
+theorem rpow {n : ℕ} (hn : 0 < n) (e : ℕ) : radical (n^e) ≤ n := by
   by_cases h : e = 0
-  · rw [h,pow_zero]
-    exact (rle (by decide : 0 < 1)).trans hn
-  simp only [R, OAI.NumberTheory.ABC.radical,Nat.primeFactors_pow n h]
-  exact rle hn
+  · rw [h, pow_zero]
+    exact (Nat.radical_le_self_iff.mpr one_ne_zero).trans hn
+  rw [Nat.radical_eq_prod_primeFactors, Nat.primeFactors_pow n h, ← Nat.radical_eq_prod_primeFactors]
+  exact Nat.radical_le_self_iff.mpr hn.ne'
 
 theorem lmono {a b : ℕ} (ha : 0 < a) (h : a ≤ b) : L a ≤ L b :=
   log_le_log (by exact_mod_cast ha) (by exact_mod_cast h)
@@ -200,25 +200,24 @@ theorem lpow (a d : ℕ) : L (a^d) = (d : ℝ)*L a := by
 theorem lnonneg {a : ℕ} (ha : 0 < a) : 0 ≤ L a :=
   log_nonneg (by exact_mod_cast ha : (1:ℝ) ≤ a)
 
-theorem lr_mul (a b : ℕ) : L (R (a*b)) ≤ L (R a) + L (R b) := by
-  rw [← lmul (rpos a) (rpos b)]
-  exact lmono (rpos _) (rmul a b)
+theorem lr_mul (a b : ℕ) : L (radical (a*b)) ≤ L (radical a) + L (radical b) := by
+  rw [← lmul (Nat.radical_pos a) (Nat.radical_pos b)]
+  exact lmono (Nat.radical_pos _) (rmul a b)
 
-theorem lr_pow {a : ℕ} (ha : 0 < a) (d : ℕ) : L (R (a^d)) ≤ L a :=
-  lmono (rpos _) (rpow ha d)
+theorem lr_pow {a : ℕ} (ha : 0 < a) (d : ℕ) : L (radical (a^d)) ≤ L a :=
+  lmono (Nat.radical_pos _) (rpow ha d)
 
-theorem lr_le {a : ℕ} (ha : 0 < a) : L (R a) ≤ L a :=
-  lmono (rpos _) (rle ha)
+theorem lr_le {a : ℕ} (ha : 0 < a) : L (radical a) ≤ L a :=
+  lmono (Nat.radical_pos _) (Nat.radical_le_self_iff.mpr ha.ne')
 
 theorem log_bound (abc : EffectiveAbc) {δ : ℝ} (hd : 0 < δ)
     {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (he : a + b = c) (hg : a.Coprime b) :
-    L c ≤ L (cutoff δ) + (1+δ) * L (R (a*b*c)) := by
+    L c ≤ L (cutoff δ) + (1+δ) * L (radical (a*b*c)) := by
   have h := abc.2.bound δ hd a b c ha hb he hg
-  change (c : ℝ) ≤ (cutoff δ : ℝ) * (R (a*b*c) : ℝ) ^ (1+δ) at h
   have hc : 0 < c := by omega
   have ht : (0 : ℝ) < cutoff δ := by
     exact_mod_cast (show 0 < cutoff δ from pow_pos (by decide : 0 < 3) _)
-  have hr : (0 : ℝ) < R (a*b*c) := by exact_mod_cast rpos _
+  have hr : (0 : ℝ) < radical (a*b*c) := by exact_mod_cast Nat.radical_pos _
   have hh := log_le_log (by positivity : (0:ℝ) < c) h
   rw [log_mul ht.ne' (by positivity), log_rpow hr] at hh
   exact hh
@@ -227,7 +226,7 @@ theorem log_bound (abc : EffectiveAbc) {δ : ℝ} (hd : 0 < δ)
 can be lost to repeated factors anywhere inside F. -/
 theorem power_loss (abc : EffectiveAbc) {x d F m : ℕ} (hx : 1 < x) (hd : 0 < d)
     (he : 1 + F*m = x^d) {δ : ℝ} (hδ : 0 < δ) :
-    L F - L (R F) ≤ L (cutoff δ) + (1 + d*δ)*L x := by
+    L F - L (radical F) ≤ L (cutoff δ) + (1 + d*δ)*L x := by
   have hp : 1 < x^d := one_lt_pow₀ hx hd.ne'
   have hm : 0 < F*m := by omega
   have hf : 0 < F := Nat.pos_of_mul_pos_right hm
@@ -242,9 +241,9 @@ theorem power_loss (abc : EffectiveAbc) {x d F m : ℕ} (hx : 1 < x) (hd : 0 < d
   have hx0 : 0 ≤ L x := lnonneg (by omega)
   have h1 := hs.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ht (by linarith)))
   by_contra! h
-  have h2 : (d:ℝ)*L x - L F + L (R F) + L x < (d:ℝ)*L x := by
+  have h2 : (d:ℝ)*L x - L F + L (radical F) + L x < (d:ℝ)*L x := by
     nlinarith [show 0 ≤ (d:ℝ)*δ*L x by positivity]
-  nlinarith [mul_le_mul_of_nonneg_left (show L (R F) + L m + L x ≤ d * L x by linarith) hδ.le]
+  nlinarith [mul_le_mul_of_nonneg_left (show L (radical F) + L m + L x ≤ d * L x by linarith) hδ.le]
 
 end
 end UpwardOrder.Abc
@@ -260,29 +259,24 @@ statement with a perfect-number hypothesis. The input m need not be a square.
 namespace LocalBalance
 open Finset
 
-def sigma (n : ℕ) := n.divisors.sum id
-
-theorem sigma_mul_prime {m e : ℕ} (hc : m.Coprime e) (he : e.Prime) :
-    sigma (m*e) = sigma m * (e+1) := by
-  have hs (n : ℕ) : sigma n = ArithmeticFunction.sigma 1 n :=
-    (ArithmeticFunction.sigma_one_apply n).symm
-  have hv : sigma e = e+1 := by
-    unfold sigma
-    rw [← pow_one e, Nat.sum_divisors_prime_pow he]
+private theorem sigma_mul_prime {m e : ℕ} (hc : m.Coprime e) (he : e.Prime) :
+    ArithmeticFunction.sigma 1 (m*e) = ArithmeticFunction.sigma 1 m * (e+1) := by
+  have hv : ArithmeticFunction.sigma 1 e = e+1 := by
+    rw [ArithmeticFunction.sigma_one_apply, ← pow_one e, Nat.sum_divisors_prime_pow he]
     simp [Finset.sum_range_succ, add_comm]
-  rw [hs, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc,
-    ← hs, ← hs, hv]
+  rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc, hv]
 
 /-- Adjoin a special prime while avoiding a prescribed odd product W,
 both in the integer and in its divisor sum. This is a negative control:
 the one valuation deliberately left unmatched is that at the new prime. -/
 theorem complete_avoiding {m B U W : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
-    (hpos : 0 < sigma m) (hbalance : B * sigma m = m * U)
+    (hpos : 0 < ArithmeticFunction.sigma 1 m) (hbalance : B * ArithmeticFunction.sigma 1 m = m * U)
     (hc : U.Coprime (6*m)) (ha : (2*B-1).Coprime (12*m*B)) (L : ℕ)
-    (hw : 0 < W) (hmodW : (12*m*B).Coprime W) (hW : (m*sigma m).Coprime W) :
+    (hw : 0 < W) (hmodW : (12*m*B).Coprime W) (hW : (m*ArithmeticFunction.sigma 1 m).Coprime W) :
     ∃ e C : ℕ, L < e ∧ m < e ∧ e.Prime ∧ e % 12 = 1 ∧
-      sigma (m*e) = 2*m*C ∧ C.Coprime (6*m*e) ∧
-      ¬ e ∣ sigma (m*e) ∧ ¬ (m*e).Perfect ∧ (m*e*sigma (m*e)).Coprime W := by
+      ArithmeticFunction.sigma 1 (m*e) = 2*m*C ∧ C.Coprime (6*m*e) ∧
+      ¬ e ∣ ArithmeticFunction.sigma 1 (m*e) ∧ ¬ (m*e).Perfect ∧
+      (m*e*ArithmeticFunction.sigma 1 (m*e)).Coprime W := by
   have hb : 0 < B := by omega
   obtain ⟨z,hza,hzw⟩ := Nat.chineseRemainder hmodW (2*B-1) 1
   have hz : z.Coprime (12*m*B*W) := by
@@ -290,7 +284,7 @@ theorem complete_avoiding {m B U W : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
     · exact hza.gcd_eq.trans ha.gcd_eq_one
     · exact hzw.gcd_eq.trans (Nat.coprime_one_left _).gcd_eq_one
   obtain ⟨e,he,hep,hz'⟩ := Nat.forall_exists_prime_gt_and_modEq
-    (L + m + sigma m + 2*B) (by positivity) hz
+    (L + m + ArithmeticFunction.sigma 1 m + 2*B) (by positivity) hz
   have hmod := (hz'.of_dvd (dvd_mul_right (12*m*B) W)).trans hza
   have hew := (hz'.of_dvd (dvd_mul_left W (12*m*B))).trans hzw
   have hec : e.Coprime W := hew.gcd_eq.trans (Nat.coprime_one_left _).gcd_eq_one
@@ -304,7 +298,7 @@ theorem complete_avoiding {m B U W : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
   have hcop : m.Coprime e := (hep.coprime_iff_not_dvd.mpr
     (Nat.not_dvd_of_pos_of_lt hm (by omega))).symm
   have hse := sigma_mul_prime hcop hep
-  have hne : ¬ e ∣ sigma (m*e) := by
+  have hne : ¬ e ∣ ArithmeticFunction.sigma 1 (m*e) := by
     rw [hse]
     apply hep.not_dvd_mul (Nat.not_dvd_of_pos_of_lt hpos (by omega))
     rw [Nat.dvd_add_right (dvd_refl e)]
@@ -312,23 +306,24 @@ theorem complete_avoiding {m B U W : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
   let C := U * (1+6*m*k)
   have hc' : C.Coprime (6*m) :=
     hc.mul_left ((Nat.coprime_add_mul_left_left 1 (6*m) k).mpr (Nat.coprime_one_left _))
-  have heq' : sigma (m*e) = 2*m*C := by
+  have heq' : ArithmeticFunction.sigma 1 (m*e) = 2*m*C := by
     rw [hse,heq]
     calc
-      _ = 2 * (B * sigma m) * (1+6*m*k) := by ring
+      _ = 2 * (B * ArithmeticFunction.sigma 1 m) * (1+6*m*k) := by ring
       _ = _ := by rw [hbalance]; unfold C; ring
   have hce : C.Coprime e := by
     apply Nat.Coprime.symm
     apply hep.coprime_iff_not_dvd.mpr
     intro hd
     exact hne (heq' ▸ dvd_mul_of_dvd_right hd (2*m))
-  have havoid : (m*e*sigma (m*e)).Coprime W := by
+  have havoid : (m*e*ArithmeticFunction.sigma 1 (m*e)).Coprime W := by
     rw [hse]
     exact (hW.coprime_mul_right.mul_left hec).mul_left (hW.coprime_mul_left.mul_left hec')
   refine ⟨e,C,by omega,by omega,hep,by omega,heq',hc'.mul_right hce,hne,?_,havoid⟩
   intro hperf
-  have hs : sigma (m*e) = 2*(m*e) :=
-    (Nat.perfect_iff_sum_divisors_eq_two_mul hperf.2).mp hperf
+  have hs : ArithmeticFunction.sigma 1 (m*e) = 2*(m*e) := by
+    rw [ArithmeticFunction.sigma_one_apply]
+    exact (Nat.perfect_iff_sum_divisors_eq_two_mul hperf.2).mp hperf
   apply hne
   rw [hs]
   exact dvd_mul_of_dvd_right (dvd_mul_left e m) _
@@ -337,11 +332,11 @@ theorem complete_avoiding {m B U W : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
 The old prime factors have exactly their required valuations, 2 has valuation
 one when m is odd, and e itself is missing from sigma (m*e). -/
 theorem complete_old_support {m B U : ℕ} (hm : 0 < m) (hB : B % 6 = 1)
-    (hpos : 0 < sigma m) (hbalance : B * sigma m = m * U)
+    (hpos : 0 < ArithmeticFunction.sigma 1 m) (hbalance : B * ArithmeticFunction.sigma 1 m = m * U)
     (hc : U.Coprime (6*m)) (ha : (2*B-1).Coprime (12*m*B)) (L : ℕ) :
     ∃ e C : ℕ, L < e ∧ m < e ∧ e.Prime ∧ e % 12 = 1 ∧
-      sigma (m*e) = 2*m*C ∧ C.Coprime (6*m*e) ∧
-      ¬ e ∣ sigma (m*e) ∧ ¬ (m*e).Perfect := by
+      ArithmeticFunction.sigma 1 (m*e) = 2*m*C ∧ C.Coprime (6*m*e) ∧
+      ¬ e ∣ ArithmeticFunction.sigma 1 (m*e) ∧ ¬ (m*e).Perfect := by
   obtain ⟨e,C,hL,hm',hp,h12,hs,hc',hne,hnot,_⟩ :=
     complete_avoiding hm hB hpos hbalance hc ha L (by decide : 0 < 1)
       (Nat.coprime_one_right _) (Nat.coprime_one_right _)
@@ -366,10 +361,10 @@ def fall (x y : ℕ) : ℝ := max 0 (height x - height y)
 def fast (x y : ℕ) : Prop := 1008 * L x < 1000 * L y
 def price (x y : ℕ) : ℝ := 3 + 340 * fall x y
 
-theorem Lpos {x : ℕ} (hx : 1 < x) : 0 < L x :=
+private theorem Lpos {x : ℕ} (hx : 1 < x) : 0 < L x :=
   Real.log_pos (by exact_mod_cast hx)
 
-theorem Lpow (x k : ℕ) : L (x ^ k) = k * L x := by
+private theorem Lpow (x k : ℕ) : L (x ^ k) = k * L x := by
   simp only [L, Abc.L, Nat.cast_pow, Real.log_pow]
 
 theorem step_height {x y : ℕ} {r : ℝ} (hx : 1 < x) (hy : 1 < y) (hr : 0 < r)
@@ -698,14 +693,9 @@ prime-power rows, including rows with arbitrarily large exponents.
 namespace LocalBalance
 open Finset
 
-theorem sigma_mul {a b : ℕ} (hc : a.Coprime b) :
-    sigma (a*b) = sigma a * sigma b := by
-  have hs (n : ℕ) : sigma n = ArithmeticFunction.sigma 1 n :=
-    (ArithmeticFunction.sigma_one_apply n).symm
-  rw [hs, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc, ← hs, ← hs]
-
 theorem divisor_budget {n d : ℕ} (hn : n.Perfect) (hd : d ∣ n) :
-    sigma d ≤ 2*d := by
+    ArithmeticFunction.sigma 1 d ≤ 2*d := by
+  rw [ArithmeticFunction.sigma_one_apply]
   obtain ⟨k,rfl⟩ := hd
   have hp := hn.2
   have hk : 0 < k := Nat.pos_of_ne_zero fun h => by simp [h] at hp
@@ -718,24 +708,28 @@ theorem divisor_budget {n d : ℕ} (hn : n.Perfect) (hd : d ∣ n) :
     (Nat.perfect_iff_sum_divisors_eq_two_mul hp).mp hn, ← mul_assoc] at hle
   exact Nat.le_of_mul_le_mul_right hle hk
 
-def num (m : ℕ) := sigma m / Nat.gcd (sigma m) m
-def den (m : ℕ) := m / Nat.gcd (sigma m) m
+def num (m : ℕ) := ArithmeticFunction.sigma 1 m / Nat.gcd (ArithmeticFunction.sigma 1 m) m
+def den (m : ℕ) := m / Nat.gcd (ArithmeticFunction.sigma 1 m) m
 
 /-- A normalized cut. For any coprime split m*x with odd sigma(m),
 the unknown x must contain the reduced numerator. Its divisor sum can
 be bounded using the reduced denominator alone. -/
-theorem cut {m x : ℕ} (hn : (m*x).Perfect) (hcop : m.Coprime x) (ho : Odd (sigma m)) :
-    num m ∣ x ∧ m.Coprime (num m) ∧ sigma (num m) ≤ 2 * den m := by
+theorem cut {m x : ℕ} (hn : (m*x).Perfect) (hcop : m.Coprime x)
+    (ho : Odd (ArithmeticFunction.sigma 1 m)) :
+    num m ∣ x ∧ m.Coprime (num m) ∧ ArithmeticFunction.sigma 1 (num m) ≤ 2 * den m := by
   have hm : 0 < m := Nat.pos_of_ne_zero fun h => by have := hn.2; simp [h] at this
-  have hs : 0 < sigma m := by have := Nat.odd_iff.mp ho; omega
-  let g := Nat.gcd (sigma m) m
+  have hs : 0 < ArithmeticFunction.sigma 1 m := by have := Nat.odd_iff.mp ho; omega
+  let g := Nat.gcd (ArithmeticFunction.sigma 1 m) m
   have hg : 0 < g := Nat.gcd_pos_of_pos_right _ hm
-  have he : sigma m = g * num m := (Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)).symm
+  have he : ArithmeticFunction.sigma 1 m = g * num m :=
+    (Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)).symm
   have hm' : m = g * den m := (Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)).symm
-  have hsm : sigma m ∣ m*x := by
+  have hsm : ArithmeticFunction.sigma 1 m ∣ m*x := by
     apply (Nat.coprime_two_right.mpr ho).dvd_of_dvd_mul_left
-    have hv : sigma (m*x) = 2*(m*x) := (Nat.perfect_iff_sum_divisors_eq_two_mul hn.2).mp hn
-    rw [← hv,sigma_mul hcop]
+    have hv : ArithmeticFunction.sigma 1 (m*x) = 2*(m*x) := by
+      rw [ArithmeticFunction.sigma_one_apply]
+      exact (Nat.perfect_iff_sum_divisors_eq_two_mul hn.2).mp hn
+    rw [← hv, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hcop]
     exact dvd_mul_right _ _
   have hd : num m ∣ x := by
     have hv : num m ∣ den m * x := by
@@ -745,11 +739,11 @@ theorem cut {m x : ℕ} (hn : (m*x).Perfect) (hcop : m.Coprime x) (ho : Odd (sig
     exact (Nat.coprime_div_gcd_div_gcd hg).dvd_of_dvd_mul_left hv
   have hc := hcop.coprime_dvd_right hd
   have hbud := divisor_budget hn (Nat.mul_dvd_mul_left m hd)
-  rw [sigma_mul hc] at hbud
+  rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc] at hbud
   have hs' : 0 < g * num m := he ▸ hs
   refine ⟨hd,hc,Nat.le_of_mul_le_mul_left ?_ hs'⟩
   calc
-    _ = sigma m * sigma (num m) := by rw [← he]
+    _ = ArithmeticFunction.sigma 1 m * ArithmeticFunction.sigma 1 (num m) := by rw [← he]
     _ ≤ 2*(m*num m) := hbud
     _ = 2*((g*den m)*num m) := congrArg (fun z => 2*(z*num m)) hm'
     _ = _ := by ring
@@ -758,7 +752,7 @@ theorem cut {m x : ℕ} (hn : (m*x).Perfect) (hcop : m.Coprime x) (ho : Odd (sig
 their product must itself have abundancy at most two. -/
 theorem row_cut {n F : ℕ} (hn : n.Perfect) (hF : Odd F) (s : Finset ℕ) (d : ℕ → ℕ)
     (hs : ∀ p ∈ s, p ∈ n.primeFactors ∧ d p ∣ n.factorization p + 1)
-    (hf : F ∣ ∏ p ∈ s, ∑ i ∈ range (d p), p^i) : sigma F ≤ 2*F := by
+    (hf : F ∣ ∏ p ∈ s, ∑ i ∈ range (d p), p^i) : ArithmeticFunction.sigma 1 F ≤ 2*F := by
   apply divisor_budget hn
   apply (Nat.coprime_two_right.mpr hF).dvd_of_dvd_mul_left
   rw [← UpwardOrder.perfect_rows hn]
@@ -789,9 +783,9 @@ def compatible : List ℕ → Bool
   | p :: tail => decide (1 < p) && decide (p.Coprime tail.prod) && compatible tail
 
 theorem compatible_bound (l : List ℕ) (h : compatible l = true) :
-    (l.map (fun p => p+1)).prod ≤ sigma l.prod := by
+    (l.map (fun p => p+1)).prod ≤ ArithmeticFunction.sigma 1 l.prod := by
   induction l with
-  | nil => simp [sigma]
+  | nil => simp
   | cons p t ih =>
     simp only [compatible, Bool.and_eq_true, decide_eq_true_eq] at h
     obtain ⟨⟨hp,hc⟩,ht⟩ := h
@@ -802,10 +796,12 @@ theorem compatible_bound (l : List ℕ) (h : compatible l = true) :
       · exact Nat.mem_divisors_self _ hn
       · rw [mem_singleton.mp hh]
         exact Nat.one_mem_divisors.mpr hn
-    have h1 : p+1 ≤ sigma p := by
+    have h1 : p+1 ≤ ArithmeticFunction.sigma 1 p := by
+      rw [ArithmeticFunction.sigma_one_apply]
       have ht' := sum_le_sum_of_subset (f := id) hsub
-      simpa [sigma, hp.ne'] using ht'
-    rw [List.map_cons, List.prod_cons, List.prod_cons, sigma_mul hc]
+      simpa [hp.ne'] using ht'
+    rw [List.map_cons, List.prod_cons, List.prod_cons,
+      ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc]
     exact Nat.mul_le_mul h1 (ih ht)
 
 def forced : List ℕ :=
@@ -835,7 +831,7 @@ theorem block_eq (p : ℕ) : (∑ i ∈ range (len p), p^i) = block p := by
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1000000
 
-theorem forced_abundant : 2*forced.prod < sigma forced.prod := by
+theorem forced_abundant : 2*forced.prod < ArithmeticFunction.sigma 1 forced.prod := by
   refine lt_of_lt_of_le ?_ (compatible_bound forced (by decide +kernel))
   decide +kernel
 
@@ -867,13 +863,10 @@ open scoped Classical
 noncomputable section
 
 def idx (x y : ℕ) := if deg x y = 1 then y else deg x y
-def phiVal (d x : ℕ) := ((cyclotomic d ℤ).eval (x : ℤ)).natAbs
 def cubic (x : ℕ) := x^2 + x + 1
 
-theorem phi_three (x : ℕ) : phiVal 3 x = cubic x := by
-  simp only [phiVal, cyclotomic_three, eval_add, eval_pow, eval_X, eval_one]
-  change _ = x ^ 2 + x + 1
-  exact congrArg Int.natAbs (show (x : ℤ)^2 + x + 1 = ((x^2+x+1 : ℕ) : ℤ) by simp)
+private theorem phi_three (x : ℕ) : CyclotomicFactorKit.cyclotomicNat 3 x = cubic x := by
+  rw [CyclotomicFactorKit.cyclotomicNat_three]; rfl
 
 theorem totient_four {d : ℕ} (hd : 5 ≤ d) (ho : Odd d) : 4 ≤ d.totient := by
   have hc : d.Coprime 2 := (Nat.coprime_two_left.mpr ho).symm
@@ -898,7 +891,7 @@ theorem totient_four {d : ℕ} (hd : 5 ≤ d) (ho : Odd d) : 4 ≤ d.totient := 
   omega
 
 theorem phi_big {d x : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hx : 16 ≤ x) :
-    x ^ 3 < phiVal d x := by
+    x ^ 3 < CyclotomicFactorKit.cyclotomicNat d x := by
   have h1 := sub_one_pow_totient_lt_natAbs_cyclotomic_eval
     (n := d) (q := x) (by omega) (by omega)
   have h2 : (x-1)^4 ≤ (x-1)^d.totient :=
@@ -912,7 +905,7 @@ theorem phi_big {d x : ℕ} (hd : 5 ≤ d) (ho : Odd d) (hx : 16 ≤ x) :
   exact lt_of_le_of_lt (h3.trans h2) h1
 
 theorem phi_sq {d x : ℕ} (hd : 1 < d) (ho : Odd d) (hx : 16 ≤ x) :
-    x ^ 2 < phiVal d x := by
+    x ^ 2 < CyclotomicFactorKit.cyclotomicNat d x := by
   by_cases d3 : d = 3
   · rw [d3,phi_three,cubic]
     omega
@@ -923,7 +916,8 @@ theorem phi_sq {d x : ℕ} (hd : 1 < d) (ho : Odd d) (hx : 16 ≤ x) :
 theorem ordered_edge {n x y : ℕ} (hin : x ∈ incoming n y) (hy : y.Prime)
     (he : Even (n.factorization x)) :
     1 < idx x y ∧ Odd (idx x y) ∧ idx x y ∣ n.factorization x + 1 ∧
-    y ∣ phiVal (idx x y) x ∧ phiVal (idx x y) x ∣ row n x := by
+    y ∣ CyclotomicFactorKit.cyclotomicNat (idx x y) x ∧
+    CyclotomicFactorKit.cyclotomicNat (idx x y) x ∣ row n x := by
   let : Fact y.Prime := ⟨hy⟩
   obtain ⟨hxm, _, hr⟩ := mem_filter.mp hin
   have hx := Nat.prime_of_mem_primeFactors hxm
@@ -980,26 +974,18 @@ end
 -- === Section: AbcCyclotomic ===
 section
 namespace UpwardOrder.Abc
-open OAI.NumberTheory.ABC.Effective Polynomial
+open OAI.NumberTheory.ABC.Effective UniqueFactorizationMonoid Polynomial
 noncomputable section
 
-theorem phi_dvd {x : ℕ} (hx : 1 < x) (d : ℕ) : MD.phiVal d x ∣ x^d - 1 := by
-  have h := map_dvd (evalRingHom (x : ℤ)) (cyclotomic.dvd_X_pow_sub_one d ℤ)
-  simp only [coe_evalRingHom,eval_sub,eval_pow,eval_X,eval_one] at h
-  have e : (x : ℤ)^d - 1 = ((x^d - 1 : ℕ) : ℤ) := by
-    rw [Nat.cast_sub (Nat.one_le_pow _ _ (by omega : 0 < x)),Nat.cast_pow,Nat.cast_one]
-  rw [e] at h
-  exact Int.natAbs_dvd_natAbs.mpr h
-
 theorem divisor_loss (abc : EffectiveAbc) {x d F : ℕ} (hx : 1 < x) (hd : 0 < d)
-    (hf : F ∣ MD.phiVal d x) {δ : ℝ} (hδ : 0 < δ) :
-    L F - L (R F) ≤ L (cutoff δ) + (1 + d*δ)*L x := by
-  obtain ⟨m,hm⟩ := hf.trans (phi_dvd hx d)
+    (hf : F ∣ CyclotomicFactorKit.cyclotomicNat d x) {δ : ℝ} (hδ : 0 < δ) :
+    L F - L (radical F) ≤ L (cutoff δ) + (1 + d*δ)*L x := by
+  obtain ⟨m,hm⟩ := hf.trans (CyclotomicFactorKit.cyclotomicNat_dvd_pow_sub_one hd dvd_rfl hx.le)
   have h1 := one_lt_pow₀ hx hd.ne'
   exact power_loss abc hx hd (m := m) (by omega) hδ
 
 theorem phi_lower {x d : ℕ} (hx : 1 < x) (hd : 1 < d) :
-    (d.totient : ℝ) * (L x - L 2) ≤ L (MD.phiVal d x) := by
+    (d.totient : ℝ) * (L x - L 2) ≤ L (CyclotomicFactorKit.cyclotomicNat d x) := by
   have h := sub_one_pow_totient_lt_natAbs_cyclotomic_eval hd hx.ne'
   have hp : 0 < x-1 := by omega
   have ht := lmono (pow_pos hp d.totient) h.le
@@ -1012,7 +998,7 @@ theorem phi_lower {x d : ℕ} (hx : 1 < x) (hd : 1 < d) :
 theorem log_cyclotomic (abc : EffectiveAbc) {x d : ℕ} (hx : 1 < x) (hd : 1 < d)
     {ε : ℝ} (he : 0 < ε) :
     ((d.totient : ℝ) - 1 - ε)*L x ≤
-      L (R (MD.phiVal d x)) + L (cutoff (ε/d)) + d.totient * L 2 := by
+      L (radical (CyclotomicFactorKit.cyclotomicNat d x)) + L (cutoff (ε/d)) + d.totient * L 2 := by
   have hdp : (0:ℝ) < d := by exact_mod_cast (by omega : 0 < d)
   have hs := divisor_loss abc hx (by omega : 0 < d) dvd_rfl (div_pos he hdp)
   rw [mul_div_cancel₀ _ hdp.ne'] at hs
@@ -1021,9 +1007,10 @@ theorem log_cyclotomic (abc : EffectiveAbc) {x d : ℕ} (hx : 1 < x) (hd : 1 < d
 theorem cyclotomic_radical (abc : EffectiveAbc) {x d : ℕ} (hx : 1 < x) (hd : 1 < d)
     {ε : ℝ} (he : 0 < ε) :
     (x:ℝ) ^ ((d.totient:ℝ) - 1 - ε) ≤
-      (R (MD.phiVal d x) : ℝ) * cutoff (ε/d) * (2:ℝ)^d.totient := by
+      ((radical (CyclotomicFactorKit.cyclotomicNat d x) : ℕ) : ℝ) * cutoff (ε/d) * (2:ℝ)^d.totient := by
   have ht : 0 < cutoff (ε/d) := pow_pos (by decide : 0 < 3) _
-  have hr := rpos (MD.phiVal d x)
+  have hr : (0 : ℝ) < (radical (CyclotomicFactorKit.cyclotomicNat d x) : ℕ) :=
+    by exact_mod_cast Nat.radical_pos (CyclotomicFactorKit.cyclotomicNat d x)
   have hxp : (0:ℝ) < x := by exact_mod_cast (by omega : 0 < x)
   apply (Real.log_le_log_iff (by positivity) (by positivity)).mp
   rw [Real.log_rpow hxp, Real.log_mul (by positivity) (by positivity),
@@ -1032,7 +1019,7 @@ theorem cyclotomic_radical (abc : EffectiveAbc) {x d : ℕ} (hx : 1 < x) (hd : 1
 
 theorem cubic_radical (abc : EffectiveAbc) {x : ℕ} (hx : 1 < x)
     {ε : ℝ} (he : 0 < ε) :
-    (x:ℝ) ^ (1-ε) ≤ (R (MD.cubic x) : ℝ) * cutoff (ε/3) * 4 := by
+    (x:ℝ) ^ (1-ε) ≤ ((radical (MD.cubic x) : ℕ) : ℝ) * cutoff (ε/3) * 4 := by
   have h := cyclotomic_radical abc hx (by decide : 1 < 3) he
   rw [MD.phi_three, show Nat.totient 3 = 2 by decide] at h
   norm_num at h
@@ -1040,7 +1027,7 @@ theorem cubic_radical (abc : EffectiveAbc) {x : ℕ} (hx : 1 < x)
 
 theorem fifth_radical (abc : EffectiveAbc) {x : ℕ} (hx : 1 < x)
     {ε : ℝ} (he : 0 < ε) :
-    (x:ℝ) ^ (3-ε) ≤ (R (MD.phiVal 5 x) : ℝ) * cutoff (ε/5) * 16 := by
+    (x:ℝ) ^ (3-ε) ≤ ((radical (CyclotomicFactorKit.cyclotomicNat 5 x) : ℕ) : ℝ) * cutoff (ε/5) * 16 := by
   have h := cyclotomic_radical abc hx (by decide : 1 < 5) he
   rw [show Nat.totient 5 = 4 by decide] at h
   norm_num at h
@@ -1061,7 +1048,7 @@ noncomputable section
 
 def part (S : Finset ℕ) (m : ℕ) := ∏ p ∈ S, p ^ m.factorization p
 def residual (S : Finset ℕ) (x y : ℕ) : ℕ :=
-  let u := phiVal (idx x y) x / y
+  let u := CyclotomicFactorKit.cyclotomicNat (idx x y) x / y
   u / part S u
 def heavy (S : Finset ℕ) (x y : ℕ) : Prop :=
   ¬ fast x y ∧ L x < 1000 * L (residual S x y)
@@ -1069,7 +1056,7 @@ def heavy (S : Finset ℕ) (x y : ℕ) : Prop :=
 /-- Constant-free form of the upper estimate for S-parts, for large x. -/
 def Single (S : Finset ℕ) (X : ℕ) : Prop :=
   ∀ x : ℕ, x.Prime → X ≤ x → ∀ d : ℕ, 1 < d → Odd d →
-    1000 * L (part S (phiVal d x)) ≤ 1001 * L x
+    1000 * L (part S (CyclotomicFactorKit.cyclotomicNat d x)) ≤ 1001 * L x
 
 /-- The exclusion of simultaneous approximations, MD (4), above a threshold. -/
 def Separate (S : Finset ℕ) (X : ℕ) : Prop :=
@@ -1107,10 +1094,11 @@ theorem part_mono (S : Finset ℕ) {m k : ℕ} (hm : 0 < m) (hk : 0 < k) (hd : m
   exact prod_dvd_prod_of_dvd _ _ fun p _ => pow_dvd_pow p (hs p)
 
 theorem row_split (S : Finset ℕ) {x y : ℕ} (hy : 0 < y)
-    (hp : 0 < phiVal (idx x y) x) (hd : y ∣ phiVal (idx x y) x) :
-    L (phiVal (idx x y) x) ≤
-      L y + L (part S (phiVal (idx x y) x)) + L (residual S x y) := by
-  let m := phiVal (idx x y) x
+    (hp : 0 < CyclotomicFactorKit.cyclotomicNat (idx x y) x)
+    (hd : y ∣ CyclotomicFactorKit.cyclotomicNat (idx x y) x) :
+    L (CyclotomicFactorKit.cyclotomicNat (idx x y) x) ≤
+      L y + L (part S (CyclotomicFactorKit.cyclotomicNat (idx x y) x)) + L (residual S x y) := by
+  let m := CyclotomicFactorKit.cyclotomicNat (idx x y) x
   let u := m / y
   have he : y * u = m := Nat.mul_div_cancel' hd
   have hu : 0 < u := Nat.div_pos (Nat.le_of_dvd hp hd) hy
@@ -1341,14 +1329,14 @@ noncomputable section
 variable {x p d : ℕ}
 
 theorem phi_dvd_iff (d x p : ℕ) :
-    p ∣ phiVal d x ↔ (cyclotomic d (ZMod p)).IsRoot (x : ZMod p) := by
+    p ∣ CyclotomicFactorKit.cyclotomicNat d x ↔ (cyclotomic d (ZMod p)).IsRoot (x : ZMod p) := by
   have hc := cyclotomic.eval_apply (x : ℤ) d (Int.castRingHom (ZMod p))
   simp only [map_natCast,Int.coe_castRingHom] at hc
   rw [IsRoot.def,hc,ZMod.intCast_zmod_eq_zero_iff_dvd]
   exact (Int.natAbs_dvd_natAbs (a := (p : ℤ)) (b := (cyclotomic d ℤ).eval (x : ℤ)))
 
 theorem phi_order {d x p : ℕ} (hd : 1 < d) (hp : p.Prime)
-    (h : p ∣ phiVal d x) :
+    (h : p ∣ CyclotomicFactorKit.cyclotomicNat d x) :
     (x : ZMod p) ^ d = 1 ∧ (x : ZMod p) ≠ 0 := by
   have rt := (phi_dvd_iff d x p).mp h
   have hu := (Polynomial.dvd_iff_isRoot.mpr rt).trans
@@ -1362,7 +1350,7 @@ theorem phi_order {d x p : ℕ} (hd : 1 < d) (hp : p.Prime)
   exact zero_ne_one hh
 
 theorem phi_order_dvd {d x p : ℕ} (hd : 1 < d) (hp : p.Prime)
-    (h : p ∣ phiVal d x) (hnd : ¬p ∣ d) : d ∣ p-1 := by
+    (h : p ∣ CyclotomicFactorKit.cyclotomicNat d x) (hnd : ¬p ∣ d) : d ∣ p-1 := by
   let : Fact p.Prime := ⟨hp⟩
   let : NeZero (d : ZMod p) := ⟨fun he => hnd ((ZMod.natCast_eq_zero_iff _ _).mp he)⟩
   have ht := (isRoot_cyclotomic_iff.mp ((phi_dvd_iff d x p).mp h)).eq_orderOf
@@ -1370,7 +1358,7 @@ theorem phi_order_dvd {d x p : ℕ} (hd : 1 < d) (hp : p.Prime)
   exact ht ▸ orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hh)
 
 theorem div_product {k : ℕ} (hkd : k ∣ d) (hlt : k < d) (hx : 1 < x) :
-    (x^k - 1) * phiVal d x ∣ x^d - 1 := by
+    (x^k - 1) * CyclotomicFactorKit.cyclotomicNat d x ∣ x^d - 1 := by
   have hv := map_dvd (evalRingHom (x : ℤ))
     (X_pow_sub_one_mul_cyclotomic_dvd_X_pow_sub_one_of_dvd ℤ
       (Nat.mem_properDivisors.mpr ⟨hkd,hlt⟩))
@@ -1385,8 +1373,8 @@ theorem div_product {k : ℕ} (hkd : k ∣ d) (hlt : k < d) (hx : 1 < x) :
 
 theorem index_val {x d p : ℕ} (hx : 1 < x) (hd : 1 < d)
     (ho : Odd d) (hp : p.Prime) (hpd : p ∣ d) :
-    (phiVal d x).factorization p ≤ 1 := by
-  by_cases hdv : p ∣ phiVal d x
+    (CyclotomicFactorKit.cyclotomicNat d x).factorization p ≤ 1 := by
+  by_cases hdv : p ∣ CyclotomicFactorKit.cyclotomicNat d x
   · let : Fact p.Prime := ⟨hp⟩
     have hp' := hp.one_lt
     have hop := ho.of_dvd_nat hpd
@@ -1414,7 +1402,7 @@ theorem index_val {x d p : ℕ} (hx : 1 < x) (hd : 1 < d)
       simpa only [Nat.factorization_def _ hp,one_pow] using h
     rw [hp.factorization_self] at hm
     have hdiv := div_product (show k ∣ d from ⟨p,hk⟩) hlt hx
-    have hφ : (phiVal d x) ≠ 0 :=
+    have hφ : (CyclotomicFactorKit.cyclotomicNat d x) ≠ 0 :=
       (lt_of_le_of_lt (Nat.zero_le _) (sub_one_lt_natAbs_cyclotomic_eval hd hx.ne')).ne'
     have hk' := (Nat.sub_pos_of_lt hkn).ne'
     have hdd := (Nat.sub_pos_of_lt (one_lt_pow₀ hx (show d ≠ 0 by omega))).ne'
@@ -1427,12 +1415,12 @@ theorem index_val {x d p : ℕ} (hx : 1 < x) (hd : 1 < d)
 theorem part_bound {S : Finset ℕ} (pr : ∀ p ∈ S, Nat.Prime p)
     (hx : 1 < x) (hd : 1 < d) (ho : Odd d)
     (avoid : ∀ p ∈ S, ¬ d ∣ p-1) :
-    part S (phiVal d x) ≤ ∏ p ∈ S, p := by
+    part S (CyclotomicFactorKit.cyclotomicNat d x) ≤ ∏ p ∈ S, p := by
   unfold part
   refine prod_le_prod ?_
   intro p hm
   refine (Nat.pow_le_pow_right (pr p hm).pos (j := 1) ?_).trans (pow_one p).le
-  by_cases h : p ∣ phiVal d x
+  by_cases h : p ∣ CyclotomicFactorKit.cyclotomicNat d x
   · have hp := pr p hm
     exact index_val hx hd ho hp (by
       by_contra he
@@ -1460,7 +1448,7 @@ def relevant (S : Finset ℕ) (d : ℕ) : Prop :=
 
 def FixedInputs (S : Finset ℕ) (X : ℕ) : Prop :=
   ∀ d, relevant S d → ∀ x : ℕ, x.Prime → X ≤ x →
-    1000 * L (part S (phiVal d x)) ≤ 1001 * L x
+    1000 * L (part S (CyclotomicFactorKit.cyclotomicNat d x)) ≤ 1001 * L x
 
 variable {S : Finset ℕ} {x d X n : ℕ}
 
@@ -1473,10 +1461,10 @@ theorem relevant_finite (S : Finset ℕ) (pr : ∀ p ∈ S, Nat.Prime p) :
 
 theorem small_part (pr : ∀ p ∈ S, Nat.Prime p)
     (hx : x.Prime) (hX : threshold S ≤ x) (hd : 1 < d) (ho : Odd d)
-    (avoid : ¬relevant S d) : 2 * L (part S (phiVal d x)) ≤ L x := by
+    (avoid : ¬relevant S d) : 2 * L (part S (CyclotomicFactorKit.cyclotomicNat d x)) ≤ L x := by
   have h := part_bound pr hx.one_lt hd ho (fun p hp h => avoid ⟨hd,ho,p,hp,h⟩)
   have hsq := (Nat.pow_le_pow_left h 2).trans ((le_max_right _ _).trans hX)
-  have hpos : 0 < phiVal d x :=
+  have hpos : 0 < CyclotomicFactorKit.cyclotomicNat d x :=
     lt_of_le_of_lt (Nat.zero_le _) (Polynomial.sub_one_lt_natAbs_cyclotomic_eval hd hx.one_lt.ne')
   have le := Abc.lmono (pow_pos (Nat.pos_of_dvd_of_pos (part_dvd S hpos) hpos) 2) hsq
   rw [Abc.lpow] at le
@@ -1559,10 +1547,10 @@ theorem base_pos (pr : ∀ p ∈ S, Nat.Prime p) : 0 < base S :=
   prod_pos fun p hp => (pr p hp).pos
 
 theorem part_radical (pr : ∀ p ∈ S, Nat.Prime p) (m : ℕ) :
-    R (MD.part S m) ≤ base S := by
+    UniqueFactorizationMonoid.radical (MD.part S m) ≤ base S := by
   classical
   induction S using Finset.induction_on with
-  | empty => simp [R, OAI.NumberTheory.ABC.radical, MD.part,base]
+  | empty => simp [MD.part, base]
   | @insert p S hp ih =>
     have ht := ih (fun q hq => pr q (mem_insert_of_mem hq))
     have h := rpow (pr p (mem_insert_self _ _)).pos (m.factorization p)
@@ -1588,12 +1576,12 @@ theorem fixed_inputs (abc : EffectiveAbc) (pr : ∀ p ∈ S, Nat.Prime p) :
     ((le_max_right _ _).trans hX)
   rw [lpow,lmul ht hbp] at hlo
   norm_num only [Nat.cast_ofNat] at hlo
-  have hF : 0 < MD.phiVal d x :=
+  have hF : 0 < CyclotomicFactorKit.cyclotomicNat d x :=
     (Nat.zero_le _).trans_lt (Polynomial.sub_one_lt_natAbs_cyclotomic_eval hd hx.one_lt.ne')
   have hl := divisor_loss abc hx.one_lt (by omega : 0 < d) (MD.part_dvd S hF) hδ
-  have hr := lmono (rpos _) (part_radical pr (MD.phiVal d x))
+  have hr := lmono (Nat.radical_pos _) (part_radical pr (CyclotomicFactorKit.cyclotomicNat d x))
   have hc := mul_le_mul_of_nonneg_right hcoef (lnonneg hx.pos)
-  change 1000 * L (MD.part S (MD.phiVal d x)) ≤ 1001 * L x
+  change 1000 * L (MD.part S (CyclotomicFactorKit.cyclotomicNat d x)) ≤ 1001 * L x
   linarith
 
 theorem single (abc : EffectiveAbc) (pr : ∀ p ∈ S, Nat.Prime p) :
@@ -1612,7 +1600,7 @@ theorem high_order_heavy (abc : EffectiveAbc) (pr : ∀ p ∈ S, Nat.Prime p)
   have hh := MD.phi_big h5 ho h16
   have h3 := pow_pos px.pos 3
   have hb := MD.row_split S hy.pos (h3.trans hh) hdv
-  have ht : MD.L (x^3) < MD.L (MD.phiVal (MD.idx x y) x) :=
+  have ht : MD.L (x^3) < MD.L (CyclotomicFactorKit.cyclotomicNat (MD.idx x y) x) :=
     Real.log_lt_log (by exact_mod_cast h3) (by exact_mod_cast hh)
   rw [MD.Lpow] at ht
   norm_num only [Nat.cast_ofNat] at ht
@@ -1650,7 +1638,7 @@ theorem cubic_column (B : ℕ) :
   have ht : 0 < t := Nat.factorial_pos _
   obtain ⟨y,hy,hdy⟩ := Nat.exists_prime_and_dvd
     (show MD.cubic t ≠ 1 by unfold MD.cubic; omega)
-  have hphi : y ∣ MD.phiVal 3 t := by rwa [MD.phi_three]
+  have hphi : y ∣ CyclotomicFactorKit.cyclotomicNat 3 t := by rwa [MD.phi_three]
   have hn := (MD.phi_order (by decide : 1 < 3) hy hphi).2
   have hgt : B+3 < y := by
     by_contra! h
@@ -1686,11 +1674,12 @@ theorem deep_prime_drop (abc : EffectiveAbc) {S : Finset ℕ}
   have hX : start S ≤ x := (le_max_left _ _).trans h1.le
   have hK : y^(K+2) < x := lt_of_le_of_lt (le_max_right _ _) h1
   have hi : MD.idx x y = 3 := by simp [MD.idx,hdeg]
-  have hm : y ∣ MD.phiVal (MD.idx x y) x := by rwa [hi,MD.phi_three]
+  have hm : y ∣ CyclotomicFactorKit.cyclotomicNat (MD.idx x y) x := by rwa [hi,MD.phi_three]
   have hL : MD.L (y^2) < MD.L x := by
     have h := (Nat.pow_le_pow_right hy.pos (by omega : 2 ≤ K+2)).trans_lt hK
     exact Real.log_lt_log (by exact_mod_cast pow_pos hy.pos 2) (by exact_mod_cast h)
-  have h2 : x^2 < MD.phiVal (MD.idx x y) x := by rw [hi,MD.phi_three,MD.cubic]; omega
+  have h2 : x^2 < CyclotomicFactorKit.cyclotomicNat (MD.idx x y) x := by
+    rw [hi,MD.phi_three,MD.cubic]; omega
   have hl := Abc.lmono (pow_pos hx.pos 2) h2.le
   rw [MD.Lpow] at hL
   rw [lpow] at hl

@@ -2,7 +2,7 @@
   "id": "OddPerfectFamily385Kit",
   "kind": "lean",
   "stage": "algebra",
-  "summary": "Unconditional cubic-edge density bounds and 12-stage Family-385 structural reduction (sources, core, load, peeling, return, spectral, transfer, matching, and clean support) for odd perfect upward-order graphs.",
+  "summary": "Unconditional cubic-edge density bounds plus conditional 12-stage Family-385 structural reductions (parameterized by explicit hypotheses Nagell, PrimeOrders, Beal, Dihedral, EvenPowerEstimate, and EffectiveAbc) for odd perfect upward-order graphs.",
   "path": "lean/GoldbachCircleToolkit/OddPerfectFamily385Kit.lean",
   "import": "GoldbachCircleToolkit.OddPerfectFamily385Kit",
   "imports": [

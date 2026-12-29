@@ -1,10 +1,10 @@
 import GoldbachCircleToolkit.OddPerfectUpwardOrderCoreKit
 
 /-!
-End-to-end demo for `OddPerfectUpwardOrderCoreKit`: exercises the finite 30-row exclusion
-certificate `LocalBalance.exclude_witnesses`, the S={3,5} packing finite bound
-`UpwardOrder.MD.bound_three_five`, and the order-3 deep-drop obstruction
-`UpwardOrder.Abc.deep_prime_drop`.
+End-to-end demo for `OddPerfectUpwardOrderCoreKit`: exercises the unconditional finite 30-row
+exclusion certificate `LocalBalance.exclude_witnesses`, the unconditional S={3,5} packing finite
+bound `UpwardOrder.MD.bound_three_five`, and the `EffectiveAbc`-conditional order-3 deep-drop
+barrier `UpwardOrder.Abc.deep_prime_drop`.
 -/
 
 namespace GoldbachCircleToolkitExamples.OddPerfectUpwardOrderCore
@@ -28,7 +28,18 @@ theorem oddPerfectBoundThreeFiveDemo {n : ℕ} (D : ℕ) (hodd : Odd n) (hn : n.
 
 /-- Concrete verification of `LocalBalance.forced_abundant`. -/
 theorem oddPerfectForcedAbundantDemo :
-    2 * LocalBalance.forced.prod < LocalBalance.sigma LocalBalance.forced.prod :=
+    2 * LocalBalance.forced.prod < ArithmeticFunction.sigma 1 LocalBalance.forced.prod :=
   LocalBalance.forced_abundant
+
+/-- Interface check for the `EffectiveAbc`-conditional order-3 deep-drop barrier. -/
+theorem oddPerfectDeepPrimeDropDemo (abc : UpwardOrder.Abc.EffectiveAbc) (B K : ℕ) :
+    ∃ y : ℕ, y.Prime ∧ B < y ∧
+      ∀ N : ℕ, ∃ x : ℕ, x.Prime ∧ N < x ∧ y ^ (K + 2) < x ∧ UpwardOrder.deg x y = 3 ∧
+        y ∣ UpwardOrder.MD.cubic x ∧ UpwardOrder.MD.heavy {3, 5} x y ∧
+        499 * UpwardOrder.MD.L x < 1000 * UpwardOrder.MD.L (UpwardOrder.MD.residual {3, 5} x y) :=
+  UpwardOrder.Abc.deep_prime_drop abc (by
+    intro p hp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp with rfl | rfl <;> decide) B K
 
 end GoldbachCircleToolkitExamples.OddPerfectUpwardOrderCore

@@ -24,8 +24,7 @@ theorem oddPerfectMarkedCutDemo {n : ℕ} (ho : Odd n) (hn : n.Perfect) (D : ℕ
 
 /-- Concrete abundance check on the five-row certificate mass. -/
 theorem oddPerfectFiveRowsMassAbundantDemo :
-    2 * forcedMass <
-      GoldbachCircleToolkit.OddPerfectUpwardOrder.LocalBalance.sigma forcedMass :=
+    2 * forcedMass < ArithmeticFunction.sigma 1 forcedMass :=
   forced_mass_abundant
 
 end GoldbachCircleToolkitExamples.OddPerfectUpShareCut

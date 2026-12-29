@@ -1,13 +1,27 @@
 /-
-Unconditional cubic-edge and Family-385 peeling, return, spectral, load, transfer, matching,
-and clean-support toolkit for odd perfect number upward-order graphs.
+Cubic-edge bounds (unconditional) and conditional Family-385 structural reductions
+(sources, core, load, peeling, return, spectral, transfer, matching, and clean support)
+for odd perfect number upward-order graphs.
 
-Builds on `OddPerfectUpwardOrderCoreKit` to formalize cubic-edge density/high-exponent bounds
-and the 12-stage Family-385 structural reduction (`UpwardOrder.Family385.*`). Pure Mathlib,
-zero external axioms.
+Section breakdown (unconditional vs. conditional):
+- **Unconditional sections / theorems**: `CubicEdges` (`cubic_density` and all order-3 edge
+  bounds), `Family385Load` (`core_load`, etc.), and unconditional lemmas such as `clean_upper`.
+- **Conditional sections / theorems** (taking explicit `Prop` hypotheses rather than axioms):
+  - `Nagell` (open Nagell–Ljunggren equation): `Family385Sources` (`single_value`, ...),
+    `Family385Core` (`core_bound`, `source_iff_core`, ...), `Family385Peel` (`extract`,
+    `source_iff_expands`, ...).
+  - `Beal` (open Beal conjecture): `no_high_power` in `Family385Input`.
+  - `PrimeOrders`: `Family385Return` (`long_cover`, `return_count`, `high_return`, ...).
+  - `EffectiveAbc` (open effective abc conjecture) and/or `EvenPowerEstimate`:
+    `Family385Simple` (`abc_simple`, `even_simple`), `Family385Weight` (`abc_return`,
+    `euler_return`, ...), `Family385Clean` (`large_simple`, `clean_shared`).
+  - `Dihedral` (proposed extension) and `EvenPowerEstimate`: `Family385Spectral`,
+    `Family385Transfer` (`charge`, `core_transfer`, `card_transfer`, `all_rows`), and
+    `Family385Matching` (`local_transfer`).
 
-Attribution: adapted (repackaged into a Tier-1 toolkit module without changing mathematical
-statements or proofs) from the contributor's own closed upstream PR
+Pure Mathlib + `OddPerfectUpwardOrderCoreKit`, zero external axioms.
+
+Attribution: adapted from the contributor's own closed upstream PR
 `CGandGameEngineLearner/goldbach-proofs#11347` (`Conjectures/OddPerfect/UpwardOrderUnconditional/CubicEdges.lean`
 and `Family385*.lean`, Apache-2.0, see LICENSE). Full provenance lives in
 `docs/attribution.d/OddPerfectFamily385Kit.md`.
@@ -178,7 +192,7 @@ theorem rep_large (hx : 1 < x) (hm : 1 < m) : 1 < rep x m := by
   exact lt_of_lt_of_le (show 1 < x^1 by simpa)
     (single_le_sum (f := fun i => x^i) (fun _ _ => Nat.zero_le _) (mem_range.mpr hm))
 
-theorem rep_mul (hx : 1 < x) (m : ℕ) : rep x m * (x-1) = x^m - 1 :=
+private theorem rep_mul (hx : 1 < x) (m : ℕ) : rep x m * (x-1) = x^m - 1 :=
   geom_sum_mul_of_one_le hx.le _
 
 theorem rep_dvd (hx : 1 < x) (hd : d ∣ m) : rep x d ∣ rep x m := by
@@ -781,10 +795,11 @@ variable {a b n x m : ℕ}
 theorem simple_pos (a : ℕ) : 0 < simple a :=
   prod_pos fun _ h => (Nat.prime_of_mem_primeFactors (mem_filter.mp h).1).pos
 
-theorem simple_lower (ha : 0 < a) : R a ^ 2 ≤ simple a * a := by
+theorem simple_lower (ha : 0 < a) :
+    UniqueFactorizationMonoid.radical a ^ 2 ≤ simple a * a := by
   calc
     _ = ∏ p ∈ a.primeFactors, p ^ 2 := by
-      simp only [R,OAI.NumberTheory.ABC.radical,prod_pow,id_eq]
+      simp only [Nat.radical_eq_prod_primeFactors, prod_pow]
     _ ≤ ∏ p ∈ a.primeFactors, (if a.factorization p = 1 then p else 1) * p ^ a.factorization p := by
       apply prod_le_prod
       intro p hp
@@ -838,7 +853,7 @@ theorem abc_simple (abc : EffectiveAbc) {δ : ℝ} (hδ : 0 < δ) (hx : 1 < x) (
     exact Nat.add_sub_of_le (Nat.one_le_pow _ _ hx.le)
   have hlo := power_loss abc hx (by omega : 0 < m+1) he hδ
   rw [Nat.cast_succ] at hlo
-  have hr := lmono (pow_pos (rpos _) _) (simple_lower h)
+  have hr := lmono (pow_pos (Nat.radical_pos _) _) (simple_lower h)
   rw [lpow,Nat.cast_ofNat,lmul (simple_pos _) h] at hr
   have hg := lmono (pow_pos (show 0 < x by omega) m)
     (show x^m ≤ rep x (m+1) from single_le_sum (f := fun j => x^j)
@@ -1002,10 +1017,9 @@ theorem low_sum (a : ℕ) {U : Finset ℕ} (hu : a.primeFactors ⊆ U) :
 
 theorem low_le (ha : 0 < a) : low a ≤ L a := by
   apply le_trans _ (lr_le ha)
-  have he : L (R a) = ∑ r ∈ a.primeFactors, L r := by
-    unfold L R OAI.NumberTheory.ABC.radical
-    rw [Nat.cast_prod,Real.log_prod]
-    · rfl
+  have he : L (UniqueFactorizationMonoid.radical a) = ∑ r ∈ a.primeFactors, L r := by
+    unfold L
+    rw [Nat.radical_eq_prod_primeFactors, Nat.cast_prod, Real.log_prod]
     intro r hr
     exact_mod_cast (Nat.prime_of_mem_primeFactors hr).ne_zero
   rw [he]

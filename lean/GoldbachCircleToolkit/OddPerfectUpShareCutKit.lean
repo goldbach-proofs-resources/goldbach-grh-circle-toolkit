@@ -1,17 +1,20 @@
 /-
-Unconditional all-exponent-2 cycle peak external-input, band-count, arbitrary-order global
-weighted cut, and five-row exclusion certificate toolkit for odd perfect number upward-order graphs.
+All-exponent-2 cycle peak external-input, band-count, arbitrary-order global weighted cut,
+five-row exclusion certificate, and `EffectiveAbc`-conditional weight bounds for odd perfect
+number upward-order graphs.
 
-Builds on `OddPerfectUpwardOrderCoreKit` and `OddPerfectFamily385Kit` to establish:
-- `UpwardOrder.Family385.peak_alternative` / `peak_cases` (external feeder & spacing bifurcation);
-- `UpwardOrder.Family385.band_bound` (multiple-band peak/source counting bound);
-- `UpwardOrder.Family385.weighted_cut` / `target_pay` / `marked_cut` (arbitrary subset & arbitrary
-  order D global unconditional weighted cut);
-- `UpwardOrder.Family385.five_rows_impossible` (explicit 5-row abundance certificate).
-Pure Mathlib, zero external axioms.
+Section breakdown (unconditional vs. conditional):
+- **Unconditional sections** (zero open conjectures):
+  `UpShareRoots`, `UpShareCertificate` (`five_rows_impossible`), `UpShareGap`, `UpShareParent`,
+  `UpShareRow`, `UpShareCut` (`weighted_cut`, `target_pay`, `marked_cut`), `UpSharePeak`
+  (`peak_alternative`), `UpShareBoundary`, `UpShareMiddle` (`peak_cases`), and `UpShareBand`
+  (`band_bound`).
+- **Conditional section** (parameterized by `abc : EffectiveAbc`, the open effective abc
+  conjecture): `UpShareWeight` (`weight_large`, `source_weight`, `few_failures`).
 
-Attribution: adapted (repackaged into a Tier-1 toolkit module without changing mathematical
-statements or proofs) from the contributor's own closed upstream PR
+Pure Mathlib + `OddPerfectUpwardOrderCoreKit` + `OddPerfectFamily385Kit`, zero external axioms.
+
+Attribution: adapted from the contributor's own closed upstream PR
 `CGandGameEngineLearner/goldbach-proofs#11347` (`Conjectures/OddPerfect/UpwardOrderUnconditional/UpShare*.lean`,
 Apache-2.0, see LICENSE). Full provenance lives in `docs/attribution.d/OddPerfectUpShareCutKit.md`.
 -/
@@ -262,17 +265,20 @@ def fiveRows : List ℕ := [19,5419,331,292969,163]
 def forcedRest : List ℕ := [19,31,61,67,127,139,163,313]
 def forcedMass : ℕ := 3^5 * 7^2 * forcedRest.prod
 
-theorem forced_mass_abundant : 2 * forcedMass < LocalBalance.sigma forcedMass := by
+theorem forced_mass_abundant : 2 * forcedMass < ArithmeticFunction.sigma 1 forcedMass := by
   have hb := LocalBalance.compatible_bound forcedRest (by decide +kernel)
-  have h3 : LocalBalance.sigma (3^5) = 364 := by
-    rw [LocalBalance.sigma,Nat.sum_divisors_prime_pow Nat.prime_three]
+  have hmul : ∀ {a b : ℕ}, a.Coprime b →
+      ArithmeticFunction.sigma 1 (a * b) =
+        ArithmeticFunction.sigma 1 a * ArithmeticFunction.sigma 1 b :=
+    fun h => ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime h
+  have h3 : ArithmeticFunction.sigma 1 (3^5) = 364 := by
+    rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_prime_pow Nat.prime_three]
     decide
-  have h7 : LocalBalance.sigma (7^2) = 57 := by
-    rw [LocalBalance.sigma,Nat.sum_divisors_prime_pow (by decide : Nat.Prime 7)]
+  have h7 : ArithmeticFunction.sigma 1 (7^2) = 57 := by
+    rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_prime_pow (by decide : Nat.Prime 7)]
     decide
-  rw [forcedMass, LocalBalance.sigma_mul (by decide +kernel :
-    (3^5*7^2 : ℕ).Coprime forcedRest.prod),
-    LocalBalance.sigma_mul (by decide : (3^5 : ℕ).Coprime (7^2)),h3,h7]
+  rw [forcedMass, hmul (by decide +kernel : (3^5*7^2 : ℕ).Coprime forcedRest.prod),
+    hmul (by decide : (3^5 : ℕ).Coprime (7^2)), h3, h7]
   exact lt_of_lt_of_le (by decide +kernel) (Nat.mul_le_mul_left (364*57) hb)
 
 theorem forced_mass_dvd : forcedMass ∣ ∏ p ∈ fiveRows.toFinset, ∑ i ∈ range 3, p^i := by

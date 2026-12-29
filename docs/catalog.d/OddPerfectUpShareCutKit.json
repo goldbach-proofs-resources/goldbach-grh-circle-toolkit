@@ -2,7 +2,7 @@
   "id": "OddPerfectUpShareCutKit",
   "kind": "lean",
   "stage": "algebra",
-  "summary": "Unconditional all-exponent-2 cycle peak external-input and spacing bifurcation, band-count bound, arbitrary-order global weighted cut, and five-row exclusion certificate for odd perfect numbers.",
+  "summary": "Unconditional all-exponent-2 cycle peak external-input and spacing bifurcation, band-count bound, arbitrary-order global weighted cut, and five-row exclusion certificate, plus EffectiveAbc-conditional weight bounds (UpShareWeight) for odd perfect numbers.",
   "path": "lean/GoldbachCircleToolkit/OddPerfectUpShareCutKit.lean",
   "import": "GoldbachCircleToolkit.OddPerfectUpShareCutKit",
   "imports": [

@@ -80,16 +80,11 @@ section
 /- Uniqueness of the sum of two triangular numbers attached to a prime. -/
 namespace HeckeShadow.Jacobi
 
-theorem no_square {p a : ℕ} (hp : Nat.Prime p) (he : a^2 = p) : False := by
-  have h := hp.dvd_of_dvd_pow (show p ∣ a^2 by rw [he])
-  have h₁ := hp.two_le
-  have ha : 0 < a := by by_contra! hn; interval_cases a; simp at he; omega
-  nlinarith [Nat.le_of_dvd ha h]
-
 theorem unique_norm {p a b c d : ℕ} (hp : p.Prime) (h₁ : a^2+b^2 = p) (h₂ : c^2+d^2 = p)
     (hab : b < a) (hcd : d < c) : a = c ∧ b = d := by
   have : Fact p.Prime := ⟨hp⟩
-  have h₀ : 0 < b := Nat.pos_of_ne_zero (fun h => no_square hp (a:=a) (by simpa [h] using h₁))
+  have h₀ : 0 < b := Nat.pos_of_ne_zero (fun h =>
+    hp.prime.not_isSquare ⟨a, by rw [← sq]; simpa [h] using h₁.symm⟩)
   have hpos : 0 < a*d+b*c := by
     have : 0 < c := by omega
     positivity
@@ -149,7 +144,8 @@ theorem prime_tri {n : ℕ} (hp : (4*n+1).Prime) :
     rcases le_total y x with h|h
     · exact ⟨x,y,hxy,h⟩
     · exact ⟨y,x,by rw [add_comm,hxy],h⟩
-  have hb : 0 < b := Nat.pos_of_ne_zero (fun h => no_square hp (a:=a) (by simpa [h] using he))
+  have hb : 0 < b := Nat.pos_of_ne_zero (fun h =>
+    hp.prime.not_isSquare ⟨a, by rw [← sq]; simpa [h] using he.symm⟩)
   have odd : (a+b) % 2 = 1 := by
     have h (x : ℕ) : x^2 % 2 = x % 2 := by
       rw [Nat.pow_mod]
@@ -174,14 +170,10 @@ section
 noncomputable section
 namespace HeckeShadow.Jacobi
 
-theorem prime_mod_four [HeckeShadow.HeckeDeligneData] {p : ℕ} (hp : p.Prime) (h : p % 4 = 1) :
-    coeffTau p ≡ 2 [ZMOD 4] :=
-  HeckeDeligneData.prime_mod_four hp h
-
 theorem prime_nonzero [HeckeShadow.HeckeDeligneData] {p : ℕ} (hp : p.Prime) (h : p % 4 = 1) :
     coeffTau p ≠ 0 := by
   intro he
-  have hm := prime_mod_four hp h
+  have hm := HeckeDeligneData.prime_mod_four hp h
   rw [he] at hm
   exact (by decide : ¬ (0 : ℤ) ≡ 2 [ZMOD 4]) hm
 
@@ -244,11 +236,6 @@ open scoped Classical
 def strip (n : ℕ) (a : Fin 60) :=
   ((Ioc (n/3) (5*n/12)).filter Nat.Prime).filter fun p => p % 60 = a.val
 
-theorem residue_error [HeckeShadow.PrimeResidueLowerData] :
-    ∀ᶠ N : ℕ in atTop, ∀ a : Fin 60, Nat.Coprime a.val 60 →
-      |residuePrefix vonMangoldt N 60 a.val - (N:ℝ)/16| ≤ (N:ℝ)/2048 :=
-  PrimeResidueLowerData.mod60
-
 theorem residue_mass (n : ℕ) (a : Fin 60) :
     residuePrefix vonMangoldt (5*n/12) 60 a.val - residuePrefix vonMangoldt (n/3) 60 a.val
       ≤ (strip n a).card * Real.log n + (Chebyshev.psi n - Chebyshev.theta n) := by
@@ -294,7 +281,7 @@ theorem strip_lower [HeckeShadow.PrimeResidueLowerData] : ∀ᶠ n : ℕ in atTo
     a.val.Coprime 60 →
     (n:ℝ)^(1/2:ℝ) ≤ (strip n a).card ∧
     (n:ℝ) ≤ 512 * (strip n a).card * Real.log n := by
-  obtain ⟨N,hN⟩ := eventually_atTop.mp residue_error
+  obtain ⟨N,hN⟩ := eventually_atTop.mp PrimeResidueLowerData.mod60
   have small := (isLittleO_log_rpow_atTop (by norm_num : (0:ℝ) < 1/2)).bound
     (by norm_num : (0:ℝ) < 1/2048)
   filter_upwards [eventually_ge_atTop (3*N+4032),
@@ -366,7 +353,7 @@ theorem sample_nonzero [HeckeShadow.HeckeDeligneData] {n p : ℕ} {a : Fin 30} (
     coeffTau p ≡ 2 [ZMOD 4] ∧ value p ≠ 0 := by
   obtain ⟨_,_,pr,_,hr⟩ := sample_info ha hp
   have h₁ := pr.pos
-  exact ⟨prime_mod_four pr hr,div_ne_zero (by exact_mod_cast prime_nonzero pr hr) (by positivity)⟩
+  exact ⟨HeckeDeligneData.prime_mod_four pr hr,div_ne_zero (by exact_mod_cast prime_nonzero pr hr) (by positivity)⟩
 
 theorem abs_inj [HeckeShadow.HeckeDeligneData] {n : ℕ} {a : Fin 30} (ha : a.val.Coprime 30) :
     Set.InjOn (fun p => |value p|) (samples n a) := by
@@ -981,11 +968,14 @@ theorem loss_bound [HeckeShadow.HeckeDeligneData] {Y i j : ℕ} (hY : 1 ≤ Real
     have hz : 0 < (Y:ℝ) := by exact_mod_cast hx.trans_le hp'
     have hd := (pool_proper Y).diff hi hj hn
     have he : 1 ≤ |(4*(i:ℝ)^11*j^11)*(value i^2-value j^2)| := by
-      refine Scan.integer_lower (mul_ne_zero (by positivity) hd)
-        ⟨coeffTau i ^ 2 * (j:ℤ)^11 - coeffTau j ^ 2 * (i:ℤ)^11,?_⟩
-      rw [mul_sub,square_integer hx,mul_right_comm (4:ℝ),square_integer hy]
-      push_cast
-      rfl
+      set a : ℤ := coeffTau i ^ 2 * (j:ℤ)^11 - coeffTau j ^ 2 * (i:ℤ)^11
+      have ha_eq : (4*(i:ℝ)^11*j^11)*(value i^2-value j^2) = (a : ℝ) := by
+        rw [mul_sub, square_integer hx, mul_right_comm (4:ℝ), square_integer hy]
+        push_cast [a]
+        rfl
+      rw [ha_eq]
+      exact_mod_cast Int.one_le_abs (by
+        exact_mod_cast (ha_eq ▸ mul_ne_zero (by positivity) hd : (a : ℝ) ≠ 0) : a ≠ 0)
     have hs := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) he 2
     rw [one_pow,sq_abs,mul_pow] at hs
     have hu : 16/(value i^2-value j^2)^2 ≤ 256*(Y:ℝ)^44 := by
@@ -1002,9 +992,16 @@ theorem loss_bound [HeckeShadow.HeckeDeligneData] {Y i j : ℕ} (hY : 1 ≤ Real
 
 theorem pool_energy [HeckeShadow.HeckeDeligneData] : ∀ᶠ Y : ℕ in atTop,
     Real.log Y * energy (pool Y) ≤ 832*(Y:ℝ)^2 := by
-  filter_upwards [primes_upper,
+  have hx : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  filter_upwards [hx.eventually (Chebyshev.eventually_primeCounting_le (show (0:ℝ) < 1 by norm_num)),
+    eventually_ge_atTop 2,
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually (eventually_ge_atTop 1)]
-    with Y hπ hl
+    with Y hπ0 hY2 hl
+  rw [Nat.floor_natCast] at hπ0
+  have hlog_pos := Real.log_pos (show (1:ℝ) < Y by exact_mod_cast (show 1 < Y by omega))
+  have hπ : (Y.primeCounting:ℝ) * Real.log Y ≤ 4 * Y :=
+    ((le_div_iff₀ hlog_pos).mp hπ0).trans (mul_le_mul_of_nonneg_right
+      (by linarith [Real.log_le_sub_one_of_pos (show (0:ℝ) < 4 by norm_num)]) (Nat.cast_nonneg _))
   change 1 ≤ Real.log Y at hl
   have hL := Real.log_natCast_nonneg Y
   have hc : ((pool Y).card:ℝ)*Real.log Y ≤ 4*Y := by

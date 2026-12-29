@@ -629,11 +629,6 @@ open Filter Finset ArithmeticFunction OAI.LargePrimeGaps HeckeSparseMoments
 open scoped Classical
 noncomputable section
 
-theorem residue_error [HeckeShadow.PrimeResidueLowerData] :
-    ∀ᶠ N : ℕ in atTop, ∀ a : Fin 30, Nat.Coprime a.val 30 →
-      |residuePrefix vonMangoldt N 30 a.val - (N:ℝ)/8| ≤ (N:ℝ)/512 :=
-  PrimeResidueLowerData.mod30
-
 theorem residue_mass (n : ℕ) (a : Fin 30) :
     residuePrefix vonMangoldt (2*n/3) 30 a.val - residuePrefix vonMangoldt (n/3) 30 a.val
       ≤ (cls (central n) a).card * Real.log n + (Chebyshev.psi n - Chebyshev.theta n) := by
@@ -679,7 +674,7 @@ theorem central_lower [HeckeShadow.PrimeResidueLowerData] : ∀ᶠ n : ℕ in at
     (cls (central n) a).Nonempty →
     (n:ℝ)^(1/2:ℝ) ≤ (cls (central n) a).card ∧
     (n:ℝ) ≤ 64 * (cls (central n) a).card * Real.log n := by
-  obtain ⟨N,hN⟩ := eventually_atTop.mp residue_error
+  obtain ⟨N,hN⟩ := eventually_atTop.mp PrimeResidueLowerData.mod30
   have small := (isLittleO_log_rpow_atTop (by norm_num : (0:ℝ) < 1/2)).bound
     (by norm_num : (0:ℝ) < 1/512)
   filter_upwards [eventually_ge_atTop (3*N+4032),
@@ -965,7 +960,7 @@ theorem cap_fits (A : ℕ) : ∀ᶠ n : ℕ in atTop,
   have h2 := mul_le_mul_of_nonneg_right hu (by linarith : 0 ≤ t)
   linarith [pow_le_pow_right₀ ht1 (show 2 ≤ 7 by decide), Real.add_one_le_exp (t^7/32)]
 
-theorem primes_upper : ∀ᶠ n : ℕ in atTop, (n.primeCounting:ℝ)*Real.log n ≤ 4*n := by
+private theorem primes_upper : ∀ᶠ n : ℕ in atTop, (n.primeCounting:ℝ)*Real.log n ≤ 4*n := by
   have hx : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   filter_upwards [hx.eventually (Chebyshev.eventually_primeCounting_le (show (0:ℝ) < 1 by norm_num)),
     eventually_ge_atTop 2] with n h hn
@@ -1284,10 +1279,6 @@ theorem twice_cos_angle [HeckeShadow.HeckeDeligneData] {p : ℕ} (hp : p.Prime) 
   rw [angle, Real.cos_arccos hl hr, value, normalizedTau]
   ring
 
-theorem trace_expansion (m : ℕ) (t : ℝ) :
-    Vaaler.U m t = ∑ j ∈ range (m+1), Real.cos ((2*(j:ℝ)-m)*t) :=
-  Vaaler.U_cos m t
-
 theorem trace_rec (m : ℕ) (t : ℝ) :
     Vaaler.U (m+2) t = 2 * Real.cos t * Vaaler.U (m+1) t - Vaaler.U m t := by
   let f (j : ℕ) := Real.cos ((2*(j:ℝ)-((m+2:ℕ):ℝ))*t)
@@ -1299,12 +1290,12 @@ theorem trace_rec (m : ℕ) (t : ℝ) :
         Real.cos_sub, Real.cos_add]
     ring
   have hm : Vaaler.U m t = ∑ j ∈ range (m+1), f (j+1) := by
-    rw [trace_expansion]
+    rw [Vaaler.U_cos]
     refine sum_congr rfl fun j _ => ?_
     unfold f
     push_cast
     ring_nf
-  rw [hm, trace_expansion, trace_expansion, mul_sum]
+  rw [hm, Vaaler.U_cos, Vaaler.U_cos, mul_sum]
   simp_rw [hs, sum_add_distrib]
   change ∑ j ∈ range (m+2+1), f j = (∑ j ∈ range (m+2), f j) +
     (∑ j ∈ range (m+2), f (j+1)) - _
@@ -1315,9 +1306,9 @@ theorem trace_prime_power [HeckeShadow.HeckeDeligneData] {p : ℕ} (hp : p.Prime
     Vaaler.U m (angle p) = normalizedTau (p^m) := by
   induction m using Nat.twoStepInduction with
   | zero =>
-    simp [trace_expansion, normalizedTau, coeffTau_one]
+    simp [Vaaler.U_cos, normalizedTau, coeffTau_one]
   | one =>
-    rw [pow_one, ← twice_cos_angle hp, trace_expansion]
+    rw [pow_one, ← twice_cos_angle hp, Vaaler.U_cos]
     norm_num [sum_range_succ]
     ring
   | more k ih ih' =>

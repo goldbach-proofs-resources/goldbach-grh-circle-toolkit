@@ -2,7 +2,7 @@
   "id": "HeckePoleBandsEvenKit",
   "kind": "lean",
   "stage": "harmonic",
-  "summary": "Pure-Mathlib label-band discrepancy, even-kernel tensor energy, spectral-mode L2 power bounds, and mid-curve packing toolkit for normalized Hecke trace sums.",
+  "summary": "Pure-Mathlib label-band discrepancy, even-kernel tensor energy, spectral-mode L2 power bounds, and mid-curve packing toolkit for normalized Hecke trace sums; conditional reductions (from_bands, from_tensor, from_even, etc.) take explicit typeclass inputs including the open TH-8004 class HeckeUniformShadowData.",
   "path": "lean/GoldbachCircleToolkit/HeckePoleBandsEvenKit.lean",
   "import": "GoldbachCircleToolkit.HeckePoleBandsEvenKit",
   "imports": [

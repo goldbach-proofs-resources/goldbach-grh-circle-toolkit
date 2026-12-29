@@ -21,7 +21,7 @@ No nonvanishing conjecture about Ramanujan's coefficients is required. -/
 noncomputable section
 namespace HeckeShadow.Scan
 
-theorem integer_lower {x : ℝ} (hx : x ≠ 0) (hi : ∃ a : ℤ, x = a) : 1 ≤ |x| := by
+private theorem integer_lower {x : ℝ} (hx : x ≠ 0) (hi : ∃ a : ℤ, x = a) : 1 ≤ |x| := by
   obtain ⟨a,rfl⟩ := hi
   exact_mod_cast Int.one_le_abs (by exact_mod_cast hx : a ≠ 0)
 

@@ -392,7 +392,7 @@ open scoped Classical Topology
 theorem class_lower [HeckeShadow.PrimeResidueLowerData] : ∀ᶠ n : ℕ in atTop, ∀ a : Fin 30,
     (cls (central n) a).Nonempty →
     (n:ℝ) ≤ 27 * (cls (central n) a).card * Real.log n := by
-  obtain ⟨N,hN⟩ := eventually_atTop.mp residue_error
+  obtain ⟨N,hN⟩ := eventually_atTop.mp PrimeResidueLowerData.mod30
   have small := (isLittleO_log_rpow_atTop (by norm_num : (0:ℝ) < 1/2)).bound
     (by norm_num : (0:ℝ) < 1/2048)
   filter_upwards [eventually_ge_atTop (3*N+4032),
@@ -850,7 +850,7 @@ def arithCos (p : ℕ) : ℕ → ℝ
 
 private theorem shift (m : ℕ) (t : ℝ) :
     Vaaler.U (m+2) t = Vaaler.U m t + 2 * Real.cos (((m+2:ℕ):ℝ)*t) := by
-  rw [trace_expansion, trace_expansion, sum_range_succ, sum_range_succ']
+  rw [Vaaler.U_cos, Vaaler.U_cos, sum_range_succ, sum_range_succ']
   have h (i : ℕ) : 2*((i+1:ℕ):ℝ)-((m+2:ℕ):ℝ) = 2*(i:ℝ)-m := by push_cast; ring
   rw [show 2*((m+2:ℕ):ℝ)-((m+2:ℕ):ℝ) = ((m+2:ℕ):ℝ) by ring]
   simp only [h,Nat.cast_zero,mul_zero,zero_sub,neg_mul,Real.cos_neg]

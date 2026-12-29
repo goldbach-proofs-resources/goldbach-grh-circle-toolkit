@@ -2,7 +2,7 @@
   "id": "HeckePoleLongModelKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Pure-Mathlib long-step prime-power mean decay (H = n^6), failure-window structure, and explicit n^(11/2) flat-barrier model separation for normalized Hecke eigenvalues.",
+  "summary": "Pure-Mathlib long-step prime-power mean decay (H = n^6), failure-window structure, and unconditional n^(11/2) flat-barrier model separation for normalized Hecke eigenvalues; conditional decay/discrepancy reductions take explicit typeclass inputs (HeckeDeligneData, PrimeResidueLowerData, and open TH-8004 classes HeckeUniformShadowData / ProgressionMomentsData).",
   "path": "lean/GoldbachCircleToolkit/HeckePoleLongModelKit.lean",
   "import": "GoldbachCircleToolkit.HeckePoleLongModelKit",
   "imports": [

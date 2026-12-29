@@ -2,7 +2,7 @@
   "id": "HeckePoleBaseKit",
   "kind": "lean",
   "stage": "harmonic",
-  "summary": "Pure-Mathlib base for Ramanujan Δ Hecke-shadow reductions: Vaaler Chebyshev trace sums, Mahler-measure separation and Hahn-Banach repair, and explicit arithmetic interface classes (Deligne bound, Hecke recurrence, mod-30/60 prime counts, progression moments, Vaaler sandwich).",
+  "summary": "Pure-Mathlib base for Ramanujan Δ Hecke-shadow reductions: unconditional Vaaler Chebyshev trace sums, Mahler-measure separation and Hahn-Banach repair, plus conditional reductions parameterized by explicit typeclass inputs (known Deligne/PNT-in-AP classes and open TH-8004 inputs ProgressionMomentsData / HeckeUniformShadowData).",
   "path": "lean/GoldbachCircleToolkit/HeckePoleBaseKit.lean",
   "import": "GoldbachCircleToolkit.HeckePoleBaseKit",
   "imports": [

@@ -1,0 +1,21 @@
+{
+  "id": "MixedTailSumKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Bound how often a weighted sum exceeds a threshold on finite samples with varying active indices. Combine inverse-square and inverse-square-root bounds with separate constants, including geometric damping and polynomial losses.",
+  "path": "lean/GoldbachCircleToolkit/MixedTailSumKit.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.MixedTailSumKit.above",
+    "GoldbachCircleToolkit.MixedTailSumKit.weighted_tail",
+    "GoldbachCircleToolkit.MixedTailSumKit.geometric_tail",
+    "GoldbachCircleToolkit.MixedTailSumKit.polynomial_tail"
+  ],
+  "references": [
+    "lean/Examples/MixedTailSumKitDemo.lean",
+    "docs/attribution.d/MixedTailSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.MixedTailSumKit"
+}

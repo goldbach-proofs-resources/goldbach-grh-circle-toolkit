@@ -1,0 +1,23 @@
+{
+  "id": "SmallOrderBoundsKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "用素数幂因数上的乘法阶控制复合模数的整体阶，给出 Carmichael 指数的整除界。用互异阶之和控制有限个模数的最小公倍数。",
+  "path": "lean/GoldbachCircleToolkit/SmallOrderBoundsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SmallOrderBounds.order_index_dvd_lcm",
+    "GoldbachCircleToolkit.SmallOrderBounds.carmichael_mul_prod_order_dvd",
+    "GoldbachCircleToolkit.SmallOrderBounds.log_lcm_le_sum_orders"
+  ],
+  "references": [
+    "docs/attribution.d/SmallOrderBoundsKit.md",
+    "docs/literature/digests/kurlberg-pomerance-2005-multiplicative-orders.md"
+  ],
+  "import": "GoldbachCircleToolkit.SmallOrderBoundsKit",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.Carmichael",
+    "Mathlib.Data.ZMod.Units",
+    "Mathlib.Algebra.GCDMonoid.Finset",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+  ]
+}

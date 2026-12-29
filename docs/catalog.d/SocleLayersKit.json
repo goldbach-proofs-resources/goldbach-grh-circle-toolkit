@@ -1,0 +1,14 @@
+{
+  "id": "SocleLayersKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Characterize stable subspaces admitting a prescribed number of semisimple layers.",
+  "path": "lean/GoldbachCircleToolkit/SocleLayersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SocleLayers.classify"
+  ],
+  "import": "GoldbachCircleToolkit.SocleLayersKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "TraceRigidityKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Construct an intertwining equivalence between completely reducible representations with equal traces.",
+  "path": "lean/GoldbachCircleToolkit/TraceRigidityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TraceRigidity.brauer"
+  ],
+  "import": "GoldbachCircleToolkit.TraceRigidityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

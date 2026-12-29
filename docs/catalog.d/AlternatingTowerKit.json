@@ -1,0 +1,17 @@
+{
+  "id": "AlternatingTowerKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Descend alternating vectors through successive restrictions with injective lifts.",
+  "path": "lean/GoldbachCircleToolkit/AlternatingTowerKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AlternatingTower.Alternating",
+    "GoldbachCircleToolkit.AlternatingTower.Step",
+    "GoldbachCircleToolkit.AlternatingTower.descend",
+    "GoldbachCircleToolkit.AlternatingTower.vanish_of_steps"
+  ],
+  "import": "GoldbachCircleToolkit.AlternatingTowerKit",
+  "imports": [
+    "Mathlib.Algebra.Group.Hom.Basic"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "TensorContractionKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Recover the span of a finite module-valued array from products of slotwise tests.",
+  "path": "lean/GoldbachCircleToolkit/TensorContractionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TensorContraction.contract",
+    "GoldbachCircleToolkit.TensorContraction.expand_slot",
+    "GoldbachCircleToolkit.TensorContraction.contract_delta",
+    "GoldbachCircleToolkit.TensorContraction.span_eq"
+  ],
+  "import": "GoldbachCircleToolkit.TensorContractionKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+    "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+    "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Module.Submodule.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Logic.Equiv.Prod",
+    "Mathlib.LinearAlgebra.Span.Basic"
+  ]
+}

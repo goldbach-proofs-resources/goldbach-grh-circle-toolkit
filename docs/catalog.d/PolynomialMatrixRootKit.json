@@ -1,0 +1,20 @@
+{
+  "id": "PolynomialMatrixRootKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Lift square roots modulo split polynomials and construct polynomial square roots of invertible matrices.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialMatrixRootKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialMatrixRoot.simple_zero",
+    "GoldbachCircleToolkit.PolynomialMatrixRoot.lift_linear_factor",
+    "GoldbachCircleToolkit.PolynomialMatrixRoot.sqrt_mod",
+    "GoldbachCircleToolkit.PolynomialMatrixRoot.sqrt_of_annihilator",
+    "GoldbachCircleToolkit.PolynomialMatrixRoot.exists_polynomial_sqrt"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialMatrixRootKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+    "Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs",
+    "Mathlib.Tactic.LinearCombination"
+  ]
+}

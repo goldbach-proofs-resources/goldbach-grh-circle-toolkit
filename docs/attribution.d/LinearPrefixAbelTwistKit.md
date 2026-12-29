@@ -32,8 +32,13 @@ The module imports the existing
 and invokes its abel_discrete_Ioc_from theorem. That theorem's upstream
 copyright, license, and adaptation notices remain in the imported module;
 its proof is not copied here. The logarithmic estimate uses Mathlib's
-Real.log_le_sub_one_of_pos, and phase variation uses
-Real.norm_exp_I_mul_ofReal_sub_one_le.
+Real.log_le_sub_one_of_pos. The phase is the existing
+[PhasePerturbation.phase](../../lean/GoldbachCircleToolkit/PhasePerturbationBudgetKit.lean),
+and its norm is supplied directly by Mathlib's Complex.norm_exp_I_mul_ofReal.
+The forward-difference estimate invokes the existing
+[LocalPhaseSampling.phase_shift](../../lean/GoldbachCircleToolkit/LocalPhaseSamplingKit.lean)
+after substituting the difference of the two phase arguments. The duplicate
+phase definition and norm and difference lemmas are not retained.
 
 This is a pure Mathlib tool for Lean 4.36.0. It imports no GRH closure
 and no research-task-specific assumptions.

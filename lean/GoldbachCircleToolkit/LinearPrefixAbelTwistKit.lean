@@ -7,6 +7,7 @@ in that imported module. The weighted estimate and phase bounds below are
 proved using Mathlib; no GRH or problem-specific analytic input is imported.
 -/
 import GoldbachCircleToolkit.AbelSummationKit
+import GoldbachCircleToolkit.LocalPhaseSamplingKit
 
 /-! If all positive prefixes of a complex sequence have norm at most C*y/D,
 a weight with endpoint norm at most one and k times its forward difference
@@ -14,9 +15,6 @@ at most B costs only 1+B. For n^(I*t)*exp(I*theta*n), the explicit cost is
 1+abs(t)+abs(theta)*X. All sums exclude zero, and X=0 is allowed. -/
 
 open Finset
-open scoped Classical
-set_option maxRecDepth 8192
-set_option maxHeartbeats 1000000
 
 namespace GoldbachCircleToolkit.LinearPrefixAbelTwist
 
@@ -65,36 +63,11 @@ theorem linear_prefix_weighted (a f : ℕ → ℂ) (X : ℕ) (C D B : ℝ)
     exact (norm_sum_le _ _).trans ((sum_le_sum hterm).trans_eq (by simp))
   exact (add_le_add hend hsum).trans_eq (by ring)
 
-noncomputable def unitPhase (u : ℝ) : ℂ := Complex.exp (Complex.I*(u : ℂ))
-
-theorem unitPhase_norm (u : ℝ) : ‖unitPhase u‖ = 1 := by
-  simp [unitPhase,Complex.norm_exp]
-
-theorem unitPhase_sub_le (u v : ℝ) : ‖unitPhase u-unitPhase v‖ ≤ |u-v| := by
-  have he : unitPhase u-unitPhase v = (unitPhase (u-v)-1)*unitPhase v := by
-    rw [sub_mul,one_mul]
-    unfold unitPhase
-    rw [←Complex.exp_add]
-    congr 1
-    push_cast
-    ring
-  rw [he,norm_mul,unitPhase_norm,mul_one]
-  exact Real.norm_exp_I_mul_ofReal_sub_one_le
-
 noncomputable def twist (t θ : ℝ) (m : ℕ) : ℂ :=
-  unitPhase (t*Real.log (m : ℝ)+θ*(m : ℝ))
+  PhasePerturbation.phase (t*Real.log (m : ℝ)+θ*(m : ℝ))
 
-theorem twist_norm (t θ : ℝ) (m : ℕ) : ‖twist t θ m‖ = 1 := unitPhase_norm _
-
-theorem twist_mul (t θ : ℝ) (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
-    twist t θ (m*n) = twist t (θ*(n : ℝ)) m*twist t 0 n := by
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-  simp only [twist,unitPhase,Nat.cast_mul,Real.log_mul hm0.ne' hn0.ne',zero_mul,add_zero]
-  rw [←Complex.exp_add]
-  congr 1
-  push_cast
-  ring
+theorem twist_norm (t θ : ℝ) (m : ℕ) : ‖twist t θ m‖ = 1 :=
+  Complex.norm_exp_I_mul_ofReal _
 
 theorem twist_step (t θ : ℝ) (k : ℕ) (hk : 1 ≤ k) :
     ‖twist t θ (k+1)-twist t θ k‖ ≤ |t|/(k : ℝ)+|θ| := by
@@ -102,7 +75,12 @@ theorem twist_step (t θ : ℝ) (k : ℕ) (hk : 1 ≤ k) :
   have hlog : |Real.log ((k+1 : ℕ) : ℝ)-Real.log (k : ℝ)| ≤ 1/(k : ℝ) := by
     simpa only [Nat.cast_add,Nat.cast_one,add_sub_cancel_left,abs_one] using
       log_lipschitz_above (k : ℝ) (k+1) k hk0 (by linarith) le_rfl
-  apply (unitPhase_sub_le _ _).trans
+  unfold twist
+  have hphase := LocalPhaseSampling.phase_shift
+    ((t*Real.log ((k+1 : ℕ) : ℝ)+θ*((k+1 : ℕ) : ℝ))-
+      (t*Real.log (k : ℝ)+θ*(k : ℝ))) (t*Real.log (k : ℝ)+θ*(k : ℝ))
+  simp only [sub_add_cancel] at hphase
+  apply hphase.trans
   have he : (t*Real.log ((k+1 : ℕ) : ℝ)+θ*((k+1 : ℕ) : ℝ))-
       (t*Real.log (k : ℝ)+θ*(k : ℝ)) =
       t*(Real.log ((k+1 : ℕ) : ℝ)-Real.log (k : ℝ))+θ := by push_cast; ring
@@ -143,7 +121,7 @@ theorem twist_eq_cpow (t θ : ℝ) (m : ℕ) (hm : 0 < m) :
   have hlog : Complex.log (m : ℂ) = (Real.log (m : ℝ) : ℂ) :=
     (Complex.ofReal_log hm0.le).symm
   rw [hlog]
-  unfold twist unitPhase
+  unfold twist PhasePerturbation.phase
   rw [Complex.ofReal_add,mul_add,Complex.exp_add]
   congr 2
   push_cast

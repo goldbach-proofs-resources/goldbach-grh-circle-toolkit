@@ -9,7 +9,6 @@
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.linear_prefix_twist",
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist",
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_norm",
-    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_mul",
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_step",
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_weighted_step",
     "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_eq_cpow"
@@ -19,7 +18,8 @@
     "lean/Examples/LinearPrefixAbelTwistKitDemo.lean"
   ],
   "imports": [
-    "GoldbachCircleToolkit.AbelSummationKit"
+    "GoldbachCircleToolkit.AbelSummationKit",
+    "GoldbachCircleToolkit.LocalPhaseSamplingKit"
   ],
   "import": "GoldbachCircleToolkit.LinearPrefixAbelTwistKit"
 }

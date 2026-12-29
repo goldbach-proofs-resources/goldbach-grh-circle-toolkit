@@ -1,0 +1,27 @@
+{
+  "id": "NilpotenceBoundKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Extract finite fiber dimension tests over a Noetherian base and a uniform exponent from finite truncations.",
+  "path": "lean/GoldbachCircleToolkit/NilpotenceBoundKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NilpotenceBound.exists_presentation_matrix",
+    "GoldbachCircleToolkit.NilpotenceBound.exists_fiber_bound",
+    "GoldbachCircleToolkit.NilpotenceBound.finite_fiber_tests",
+    "GoldbachCircleToolkit.NilpotenceBound.finite_truncation",
+    "GoldbachCircleToolkit.NilpotenceBound.pow_eq_zero_of_fiber",
+    "GoldbachCircleToolkit.NilpotenceBound.exists_uniform_exponent"
+  ],
+  "import": "GoldbachCircleToolkit.NilpotenceBoundKit",
+  "imports": [
+    "Mathlib.RingTheory.TensorProduct.Finite",
+    "Mathlib.RingTheory.TensorProduct.Quotient",
+    "Mathlib.RingTheory.TensorProduct.Free",
+    "Mathlib.RingTheory.Finiteness.Cardinality",
+    "Mathlib.RingTheory.Noetherian.Basic",
+    "Mathlib.RingTheory.Nakayama",
+    "Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+  ]
+}

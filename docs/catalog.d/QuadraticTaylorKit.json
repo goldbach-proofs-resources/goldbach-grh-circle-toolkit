@@ -1,0 +1,24 @@
+{
+  "id": "QuadraticTaylorKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Construct an étale parameter chart for a quadratic algebra by square-zero Taylor lifting.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticTaylorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticTaylor.taylor",
+    "GoldbachCircleToolkit.QuadraticTaylor.represent",
+    "GoldbachCircleToolkit.QuadraticTaylor.implicit_lift",
+    "GoldbachCircleToolkit.QuadraticTaylor.chart_et"
+  ],
+  "import": "GoldbachCircleToolkit.QuadraticTaylorKit",
+  "imports": [
+    "Mathlib.Algebra.QuadraticAlgebra.Basic",
+    "Mathlib.RingTheory.RingHom.Etale",
+    "Mathlib.RingTheory.RingHom.FinitePresentation",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.RingTheory.Localization.Away.Basic",
+    "Mathlib.CategoryTheory.Preadditive.Basic",
+    "Mathlib.RingTheory.Finiteness.ModuleFinitePresentation"
+  ]
+}

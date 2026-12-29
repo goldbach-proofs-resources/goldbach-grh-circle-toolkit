@@ -1,0 +1,24 @@
+{
+  "id": "TriangularSamplingKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Sample a random slice of the triangular grid of nonnegative integer triples summing to n. A second trial biased toward the ends of the same slice raises the success probability from m to at least m + m(1−m)²/64. The bound holds for every n and every success function with values in [0,1].",
+  "path": "lean/GoldbachCircleToolkit/TriangularSamplingKit.lean",
+  "import": "GoldbachCircleToolkit.TriangularSamplingKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.TriangularSampling.sum_firstWeight",
+    "GoldbachCircleToolkit.TriangularSampling.sum_retryWeight",
+    "GoldbachCircleToolkit.TriangularSampling.directional_eq",
+    "GoldbachCircleToolkit.TriangularSampling.mean_sq_le",
+    "GoldbachCircleToolkit.TriangularSampling.success_ge",
+    "GoldbachCircleToolkit.TriangularSampling.exists_direction",
+    "GoldbachCircleToolkit.TriangularSampling.success_ge_indicator"
+  ],
+  "references": [
+    "lean/Examples/TriangularSamplingKitDemo.lean",
+    "docs/attribution.d/TriangularSamplingKit.md"
+  ]
+}

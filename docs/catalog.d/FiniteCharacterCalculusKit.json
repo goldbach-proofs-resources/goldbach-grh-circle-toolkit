@@ -1,0 +1,23 @@
+{
+  "id": "FiniteCharacterCalculusKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Apply real functional calculus to a Hermitian matrix on a finite abelian group using its character eigenvectors. Express the sesquilinear and quadratic forms as uniform character averages, including for sharp cutoffs.",
+  "path": "lean/GoldbachCircleToolkit/FiniteCharacterCalculusKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteCharacterCalculusKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.cfc_vector",
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.charVec",
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.char_parseval",
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.char_mass",
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.char_cfc_pair",
+    "GoldbachCircleToolkit.FiniteCharacterCalculus.char_cfc"
+  ],
+  "references": [
+    "lean/Examples/FiniteCharacterCalculusKitDemo.lean",
+    "docs/attribution.d/FiniteCharacterCalculusKit.md"
+  ]
+}

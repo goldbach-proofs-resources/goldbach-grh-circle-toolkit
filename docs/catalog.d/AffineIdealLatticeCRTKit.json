@@ -1,0 +1,33 @@
+{
+  "id": "AffineIdealLatticeCRTKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Pure-Mathlib arbitrary-dimension affine ideal-lattice CRT box averaging without rational norm coprimality: for any commutative ring R, coprime ideals M, b with finite R/b, m*R <= b, and finite Z-basis e of M, proves surjectivity of (iota -> ZMod m) ->+ R/b, exact m^|iota| period-cube averages, and box-averaging error <= 2*(sum m/N_i)*sup|Phi|.",
+  "path": "lean/GoldbachCircleToolkit/AffineIdealLatticeCRTKit.lean",
+  "import": "GoldbachCircleToolkit.AffineIdealLatticeCRTKit",
+  "imports": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.LinearAlgebra.Basis.Defs",
+    "Mathlib.Order.Interval.Finset.Box",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.RingTheory.Ideal.Quotient.Defs",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.crtHom",
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.crtHom_surjective",
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.sum_surj_addHom",
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.boxPi",
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.ideal_crt_cube_sum",
+    "GoldbachCircleToolkit.AffineIdealLatticeCRT.ideal_crt_basis_box_avg"
+  ],
+  "references": [
+    "lean/Examples/AffineIdealLatticeCRTKitDemo.lean",
+    "docs/attribution.d/AffineIdealLatticeCRTKit.md"
+  ]
+}

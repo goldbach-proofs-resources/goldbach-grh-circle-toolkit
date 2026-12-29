@@ -27,11 +27,24 @@
 3. **Theorem 3.4（`spatial:thm:cat0-midpoint`，$\operatorname{CAT}(0)$ 中点不等式）**：任意完备测地谱空间均是 $\operatorname{CAT}(0)$ 空间，对中点 $m = [x, y]_{1/2}$ 满足 Bruhat–Tits 平方中点不等式 $d(z, m)^2 \le \frac{1}{2} d(z, x)^2 + \frac{1}{2} d(z, y)^2 - \frac{1}{4} d(x, y)^2$。
 4. **Theorem 4.2（`spatial:thm:flatlaw`，平坦对角律）**：若 $\mathbb{R}^D$ 中凸子集等距嵌入某谱空间，则对任意非空有限子集 $V$ 均有 $\delta(V) = \Delta(V) = W(V) = \sqrt{2\pi}\,\mathbb{E}\max_{v \in V} G \cdot v$（$G \sim N(0, I_D)$，对应 Bryant–Tupper 平均宽度多样性）。
 5. **下游直接调用的关键章节与附录**：
-   - **Section 8（Theorem 8.1）与 Section 16（Theorems 16.4, `thm:A3`）**：多维欧氏模比较与阿基米德/有限素位域迹转移定理，被 [`openai-2026-adelic-tensor-comparison`](./openai-2026-adelic-tensor-comparison.md) 直接引用（连同 Propositions 3.1/3.3、Theorems 3.4/4.2 与 §5.1）；
+   - **Section 8（Theorem 8.1）与 Section 16（Theorems 16.4, 16.7 (`thm:A3`)）**：多维欧氏模比较与阿基米德/有限素位域迹转移定理，被 [`openai-2026-adelic-tensor-comparison`](./openai-2026-adelic-tensor-comparison.md) 直接引用（连同 Propositions 3.1/3.3、Theorems 3.4/4.2 与 §5.1）；
    - **Appendix A（Theorem A.1 与 eq. `(A.3)`）**：有限阿贝尔子群码张量 $T_C$ 的高斯切口公式 $H(T_C; x) = \frac{\sqrt{2\pi}}{2}\mathbb{E}_g \int_{\mathbb{R}} \log_2 r_{T_C}(\{j : g \cdot x_j > t\})\,dt$ 与复制增量上界，被 [`openai-2026-erh-dedekind-zeta`](./openai-2026-erh-dedekind-zeta.md) 直接调用；
    - **Appendix B（Theorem B.1）**：带权外幂（weighted exterior powers）在自然对数标度下的极限谱值公式与 $s\Delta_x \ln(n+1)$ 有限长误差界，同样被 [`openai-2026-erh-dedekind-zeta`](./openai-2026-erh-dedekind-zeta.md) 调用。
 
 **已独立形式化的有限部分（2026-12-26）**　定理 A.1 第 92 页的秩公式见第 96 页式 (A.7)。[`AbelianCodeCutRankKit`](../../../lean/GoldbachCircleToolkit/AbelianCodeCutRankKit.lean) 证明任意仿射群码切口满足 $r\cdot |C|=|\pi_S C|\cdot|\pi_{S^c} C|$，并将 $r$ 识别为[Forney–Trott 状态商](./forney-trott-2004-dual-group-codes.md)的大小。证明适用于非平凡交换环。此次核查不涵盖式 (A.1) 的高斯积分，全文的审计等级不变。
+
+### 第 82 页引理 16.6 的独立形式化
+
+[原文定位](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6173-L6197) · [`FiberInterpolationKit`](../../../lean/GoldbachCircleToolkit/FiberInterpolationKit.lean) · [示例](../../../lean/Examples/FiberInterpolationKitDemo.lean) · [归属](../../attribution.d/FiberInterpolationKit.md)。这一条的对象是正测度集合上的多项式插值。紧接其后的有限素数转移是**定理 16.7**，标签为 `thm:A3`，两个结果不可混同。
+
+给定正半径闭多圆盘 $\prod_i\overline B(c_i,r_i)\subset\mathbb C^n$ 和其中一个相对体积至少为 $\theta>0$ 的可测集合 $E$，可以在 $E$ 中一次选出 $(D+1)^n$ 个点 $s$，使每个总次数至多 $D$ 的多项式都满足
+$[X^k]p=\sum_{z\in s}p(z)a_{z,k}.$
+`exists_coeff_recovery_polydisc` 允许任意中心和满足 `NullMeasurableSet` 的集合，给出明确上界
+$|a_{z,k}|\le\prod_i\left(\frac{1+\lVert c_i\rVert+r_i}{r_i\sqrt{\theta/(nD+1)}}\right)^D.$
+
+`lt_measure_large_fibers` 将 Fubini 选点写成不含除法的估计。设截面测度超过第一轴总测度的 $u$ 倍的底点集为 $T$。对截面测度作常数加 $T$ 的指示函数的上界。若总体比例大于 $u+v$，则 $T$ 的比例大于 $v$。在 `exists_coeff_recovery_pi` 中，每一轴上半径 $\delta_i$ 的闭球占比至多为 $V_i$，总预算为 $\sum_i d_i V_i$，其中 $d_i$ 是各变量的次数上限。先在底点集递归恢复系数，再在各底点上用 [Gautschi 型一元界](./gautschi-1962-vandermonde-inverses.md)。不同底点使用的取样坐标可以不同。复多圆盘取 $V_i=\theta/(nD+1)$，总预算严格小于 $\theta$。
+
+`polydiscLogDemo` 证明 $\log^+|a_{z,k}|\le C(D+1)\log((D+2)/\theta)$。当 $0<\theta\le1$ 时，令 $K_i=(n+1)(1+\lVert c_i\rVert+r_i)/r_i$，可取 $C=\sum_i(2\log^+ K_i+1)$，只依赖多圆盘。示例两边同用自然对数，换底因子相消。`polydiscCoefficientDemo` 给出 $E$ 上函数值一致有界时的系数界。未形式化定理 16.7、算术转移和谱估计，也未将它们作为插值的假设。
 
 ## 4. 关键方法机制与本仓工具库衔接
 
@@ -61,6 +74,8 @@
     - 凸包半周长 $\Delta(I)$：单点为 `0`、线段（含内点）为精确长度 $d$、单位等边三角形为 `1.5`、单位正方形为 `2.0`，半径 $R = 2.5$ 的正 $k$-边形单调收敛至 $\pi R$（$k = 3600$ 时比值 `0.99999987`），并验证交集次可加性、Minkowski 和可加性及小 CW 张量缺口（$d = 1024$ 时缺口 $> 2.6$）；
     - $\operatorname{CAT}(0)$ 平方中点不等式（`spatial:thm:cat0-midpoint`）：在有理坐标 $\mathbb{R}^2$ 上用 `Fraction` 精确验证等号成立，并在单位臂三叉树（tripod，本文 §1.1 提及）上验证严格不等式 $1 < 3$；
     - 双误差切口秩下界（`thm:robust-cut-rank`）：验证 $\epsilon = 0$ 精确退化为 $r \cdot q/(q+b)$、在 $(\epsilon, b, q)$ 网格上严格单调，并精确验证临界噪声阈值 $\epsilon_{\mathrm{crit}}(1) = 1/\sqrt{2} \approx 0.707107$、$\epsilon_{\mathrm{crit}}(3) \approx 0.989949$ 等处的零点穿越。
+
+**引理 16.6 补充核查（2026-12-28，OpenAI GPT-6 / Codex，尚无人工复核）**。固定版本的 PDF 第 82 页与源码相符。量词先固定多圆盘和常数，再取次数、测度比例和集合，样本与权重先于输入多项式选定。零维只取空元组，零次只需一个点，零乘子用 `Real.posLog` 处理。分离半径为正，体积按半径平方缩放，对完成测度可测的集合先取等测度的可测子集。没有使用预印本其他结论。Lean 4.36.0 编译和标准公理审计通过。另用有理数核对 1463 个有限样本集上的 9900 个单项式矩以及 1116 组测度预算。例如从 $0,3,\ldots,18$ 中选坐标，保留 $(x-y)/3\bmod7\in\{0,1,3\}$ 的点。共 21 点，不含完整的二乘二直积网格。各坐标次数至多一时，在 $(0,0),(3,0),(3,3),(6,3)$ 上即可恢复四个系数。此次局部核查不改变全文审计等级。
 
 ## 7. L3 正文与源码获取指引
 

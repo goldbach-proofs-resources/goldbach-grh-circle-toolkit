@@ -1,0 +1,27 @@
+{
+  "id": "PairedPfaffianKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Prove cancellation of a matching-sum Pfaffian under a transposition preserving the matrix.",
+  "path": "lean/GoldbachCircleToolkit/PairedPfaffianKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairedPfaffian.pf",
+    "GoldbachCircleToolkit.PairedPfaffian.canon",
+    "GoldbachCircleToolkit.PairedPfaffian.term_eq",
+    "GoldbachCircleToolkit.PairedPfaffian.swap_zero"
+  ],
+  "import": "GoldbachCircleToolkit.PairedPfaffianKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Dual.Defs",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Data.Fin.Tuple.Sort",
+    "Mathlib.RingTheory.Ideal.BigOperators",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.GroupTheory.Perm.Sign",
+    "Mathlib.RingTheory.Ideal.Quotient.Nilpotent",
+    "Mathlib.Order.Preorder.Finite"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "PrimeProductRatioFibersKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Counts tuples of primes whose product is close to a fixed rational multiple. Separate coordinate thresholds bound the large-prime divisor lists, and the bound is linear in the multiplier and error cutoffs.",
+  "path": "lean/GoldbachCircleToolkit/PrimeProductRatioFibersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeProductRatioFibers.ratioBand",
+    "GoldbachCircleToolkit.PrimeProductRatioFibers.ratioBand_comm",
+    "GoldbachCircleToolkit.PrimeProductRatioFibers.card_largePrimeFactors_le",
+    "GoldbachCircleToolkit.PrimeProductRatioFibers.card_ratioBand_le"
+  ],
+  "import": "GoldbachCircleToolkit.PrimeProductRatioFibersKit",
+  "imports": ["Mathlib"],
+  "references": [
+    "lean/Examples/PrimeProductRatioFibersKitDemo.lean",
+    "docs/attribution.d/PrimeProductRatioFibersKit.md"
+  ]
+}

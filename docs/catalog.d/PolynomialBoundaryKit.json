@@ -1,0 +1,22 @@
+{
+  "id": "PolynomialBoundaryKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Compute the top two coefficients of a product at individually prescribed degree bounds, including varying multiplicities for the top coefficient.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialBoundaryKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialBoundary.reflect_prod",
+    "GoldbachCircleToolkit.PolynomialBoundary.coeff_prod_at_bound",
+    "GoldbachCircleToolkit.PolynomialBoundary.coeff_prod_powers_at_bound",
+    "GoldbachCircleToolkit.PolynomialBoundary.coeff_prod_below_bound"
+  ],
+  "references": [
+    "docs/attribution.d/PolynomialBoundaryKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Reverse",
+    "Mathlib.Algebra.Polynomial.Derivative",
+    "Mathlib.Algebra.Polynomial.BigOperators"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialBoundaryKit"
+}

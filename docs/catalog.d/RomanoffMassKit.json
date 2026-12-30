@@ -1,0 +1,20 @@
+{
+  "id": "RomanoffMassKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Reciprocal mass of divisors and moduli with bounded multiplicative order. Gives explicit logarithmic bounds and convergence of the Romanoff series with any integer base above one and any positive real exponent on the order.",
+  "path": "lean/GoldbachCircleToolkit/RomanoffMassKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RomanoffMass.sum_divisors_reciprocal_le",
+    "GoldbachCircleToolkit.RomanoffMass.sum_reciprocal_of_order_le",
+    "GoldbachCircleToolkit.RomanoffMass.summable_reciprocal_order_rpow"
+  ],
+  "references": [
+    "docs/attribution.d/RomanoffMassKit.md",
+    "docs/literature/digests/ford-2023-sieve-methods.md"
+  ],
+  "import": "GoldbachCircleToolkit.RomanoffMassKit",
+  "imports": [
+    "GoldbachCircleToolkit.MertensElementaryKit"
+  ]
+}

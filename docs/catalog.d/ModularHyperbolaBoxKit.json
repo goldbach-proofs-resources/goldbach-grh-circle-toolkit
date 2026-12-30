@@ -1,0 +1,43 @@
+{
+  "id": "ModularHyperbolaBoxKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Self-contained pure-Mathlib bounds for modular hyperbola rectangle and divisibility-scaled box counting over squarefree moduli, via elementary Kloosterman fourth moments, Chinese-remainder multiplicativity, and L1/divisor-weighted discrete Fourier bounds on interval indicator waves.",
+  "path": "lean/GoldbachCircleToolkit/ModularHyperbolaBoxKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ModularHyperbolaBox.kloosterman_four_le",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.squarefree_modular",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.prefix_nonzero",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.weighted_modes",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.rectangle_count",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.scaled_box_estimate",
+    "GoldbachCircleToolkit.ModularHyperbolaBox.sieve_box"
+  ],
+  "import": "GoldbachCircleToolkit.ModularHyperbolaBoxKit",
+  "imports": [
+    "Mathlib.Algebra.Group.AddChar",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.RCLike.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.NumberTheory.LegendreSymbol.AddCharacter",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Algebra.Group.Prod",
+    "Mathlib.Algebra.Group.Units.Equiv",
+    "Mathlib.Data.Nat.Squarefree",
+    "Mathlib.Data.Nat.PrimeFin",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.Order.Interval.Finset.Nat"
+  ],
+  "references": [
+    "lean/Examples/ModularHyperbolaBoxKitDemo.lean",
+    "docs/attribution.d/ModularHyperbolaBoxKit.md"
+  ]
+}

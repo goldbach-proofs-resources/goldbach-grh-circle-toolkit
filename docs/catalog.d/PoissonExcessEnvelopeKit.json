@@ -1,0 +1,43 @@
+{
+  "id": "PoissonExcessEnvelopeKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Exact excess-over-4 telescoping identity against inhomogeneous Bernoulli references, convex Poisson excess upper envelopes with explicit chord and cap bounds (0.67 at mean 3.79, 0.68 at mean 3.8), eight-weight Abel bounds for paired monotone gate paths, and grid-sampled L2 initial-segment supremum bounds.",
+  "path": "lean/GoldbachCircleToolkit/PoissonExcessEnvelopeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.refVal",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.pivot_row",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.slope",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.slope_bounds",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.gateWeight",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.slope_gates",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.envelope",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.envelope_step",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.ref_envelope",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.ref_cap",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.ref_cap_wide",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.ref_chord",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.gate_path_eight",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.prefix_cost",
+    "GoldbachCircleToolkit.PoissonExcessEnvelope.lower_prefix"
+  ],
+  "import": "GoldbachCircleToolkit.PoissonExcessEnvelopeKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "references": [
+    "lean/Examples/PoissonExcessEnvelopeKitDemo.lean",
+    "docs/attribution.d/PoissonExcessEnvelopeKit.md"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "SmoothRationalPointKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Find a rational point in a basic open containing a smooth prime over a separably closed field. Prove Zariski density and equality by evaluation, test simultaneous nonvanishing, and deduce reducedness over arbitrary fields.",
+  "path": "lean/GoldbachCircleToolkit/SmoothRationalPointKit.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.SmoothRationalPointKit.exists_point_avoiding",
+    "GoldbachCircleToolkit.SmoothRationalPointKit.mem_closure_rational",
+    "GoldbachCircleToolkit.SmoothRationalPointKit.reduced_of_smooth",
+    "GoldbachCircleToolkit.SmoothRationalPointKit.dense_rational",
+    "GoldbachCircleToolkit.SmoothRationalPointKit.eq_of_eval_eq",
+    "GoldbachCircleToolkit.SmoothRationalPointKit.exists_simultaneous_iff"
+  ],
+  "references": [
+    "lean/Examples/SmoothRationalPointKitDemo.lean",
+    "docs/attribution.d/SmoothRationalPointKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothRationalPointKit"
+}

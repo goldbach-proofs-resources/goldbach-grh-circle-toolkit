@@ -1,0 +1,19 @@
+{
+  "id": "HaarMatrixKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Compute the Haar multiplier of an invertible matrix on a finite coordinate space via its determinant.",
+  "path": "lean/GoldbachCircleToolkit/HaarMatrixKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HaarMatrix.mulVecEquiv",
+    "GoldbachCircleToolkit.HaarMatrix.character_eq",
+    "GoldbachCircleToolkit.HaarMatrix.integral_mulVec"
+  ],
+  "import": "GoldbachCircleToolkit.HaarMatrixKit",
+  "imports": [
+    "GoldbachCircleToolkit.HaarDilationKit",
+    "Mathlib.LinearAlgebra.Matrix.Transvection",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.Topology.Instances.Matrix"
+  ]
+}

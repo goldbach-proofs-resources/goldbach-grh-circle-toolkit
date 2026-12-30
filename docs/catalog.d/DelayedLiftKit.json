@@ -1,0 +1,21 @@
+{
+  "id": "DelayedLiftKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Construct a reverse linear map for an intertwiner when powers cover the desired image and kill the ambiguity of lifting.",
+  "path": "lean/GoldbachCircleToolkit/DelayedLiftKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DelayedLift.unique_lift",
+    "GoldbachCircleToolkit.DelayedLift.reverse_on_submodule"
+  ],
+  "references": [
+    "docs/attribution.d/DelayedLiftKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Module.Submodule.Ker",
+    "Mathlib.Algebra.Module.Submodule.Range",
+    "Mathlib.Algebra.Module.LinearMap.End",
+    "Mathlib.Logic.Function.Iterate"
+  ],
+  "import": "GoldbachCircleToolkit.DelayedLiftKit"
+}

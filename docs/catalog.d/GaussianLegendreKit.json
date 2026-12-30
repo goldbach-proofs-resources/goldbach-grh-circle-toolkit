@@ -1,0 +1,24 @@
+{
+  "id": "GaussianLegendreKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Prove solubility of a ternary diagonal form over the Gaussian rationals from primitive solutions modulo every odd Gaussian prime power. Elementary descent gives integral coordinates, with a nonzero last coordinate for nonsquare first coefficient.",
+  "path": "lean/GoldbachCircleToolkit/GaussianLegendreKit.lean",
+  "import": "GoldbachCircleToolkit.GaussianLegendreKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GaussianLegendre.Local",
+    "GoldbachCircleToolkit.GaussianLegendre.Soluble",
+    "GoldbachCircleToolkit.GaussianLegendre.Local.removeSquare",
+    "GoldbachCircleToolkit.GaussianLegendre.Local.pivot",
+    "GoldbachCircleToolkit.GaussianLegendre.Soluble.pivot",
+    "GoldbachCircleToolkit.GaussianLegendre.legendre",
+    "GoldbachCircleToolkit.GaussianLegendre.legendre_nonsquare"
+  ],
+  "references": [
+    "lean/Examples/GaussianLegendreKitDemo.lean",
+    "docs/attribution.d/GaussianLegendreKit.md"
+  ]
+}

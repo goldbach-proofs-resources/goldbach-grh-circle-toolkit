@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "schauz-2008-grid-coefficients",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "Algebraically Solvable Problems: Describing Polynomials as Equivalent to Explicit Solutions",
+  "authors": [
+    "Uwe Schauz"
+  ],
+  "year": 2008,
+  "language": "en",
+  "venue": "The Electronic Journal of Combinatorics 15(1) (2008), #R10. See also Quantitative Combinatorial Nullstellensatz, arXiv:1212.5694v1 (2012).",
+  "identifiers": {
+    "doi": "10.37236/734",
+    "arxiv_base": "1212.5694"
+  },
+  "taxonomy": {
+    "domains": [
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "GridCoefficientKit"
+    ]
+  },
+  "one_line_takeaway": "在有限直积网格上用 Lagrange 权重恢复指定系数。其余单项式只需各有一个可区分的坐标，允许其他坐标的次数任意大。",
+  "key_results": [
+    "定理 3.2(i)，第 14–15 页。若目标指数在网格次数范围内，且每个其他支撑指数都在某个未越界的坐标上与它不同，则相应系数是网格取值的显式加权和。",
+    "定理 3.3(i)，第 16 页。总次数不超过各坐标次数上界之和时，最高混合项系数可用非零节点差的乘积作分母恢复。"
+  ],
+  "digest_path": "docs/literature/digests/schauz-2008-grid-coefficients.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-27",
+    "auditor": "OpenAI GPT-6 / Codex，核对期刊记录、arXiv v1 的证明、Lean 编译、公理依赖及小素域枚举，尚无人工复核。",
+    "summary": "检验定义 3.1 的量词次序。直接展开单项式并分离各坐标的有限和，得到域上的两条系数公式，另给出一般交换半环上的线性化步骤。",
+    "caveats": [
+      "原文允许一般的整网格，本模块的直积公式只在域上使用除法。",
+      "期刊与 arXiv 题名不同，引用的页码和公式编号按 2012 年上传的 arXiv v1。没有验证图论和永久式等应用。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://arxiv.org/pdf/1212.5694v1",
+        "sha256": "bbf4628c52309b9c3f83f1dc76fc42e031a0cece3fefc12d7b84e84e0d5202b9",
+        "notes": "Quantitative Combinatorial Nullstellensatz. See Lemma 1.3, Theorem 2.5, Definition 3.1, Theorems 3.2 and 3.3, and (33)–(35)."
+      },
+      {
+        "kind": "publisher_doi",
+        "url": "https://doi.org/10.37236/734",
+        "notes": "Algebraically Solvable Problems: Describing Polynomials as Equivalent to Explicit Solutions. 2008, #R10."
+      }
+    ],
+    "copyright_note": "第三方著作权归原权利人。仅提供定位与独立数学转述，原创索引和摘要按文献库 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "arXiv:1212.5694v1",
+    "versions": [
+      {
+        "version": "2008-published",
+        "date": "2008-01-07"
+      },
+      {
+        "version": "arXiv:1212.5694v1",
+        "date": "2012-12-22",
+        "note": "Later archive deposit with a different title and an explicit journal reference."
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-27",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

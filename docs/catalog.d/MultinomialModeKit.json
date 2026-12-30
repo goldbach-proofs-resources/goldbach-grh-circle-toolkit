@@ -1,0 +1,23 @@
+{
+  "id": "MultinomialModeKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "自然数上的多项分布众数与类型计数：比较同总数的频数向量，以精确剖面数或 (n+1)^|s| 夹住加权多项式系数项；允许零频、零权及无限环境中的任意有限字母集。",
+  "path": "lean/GoldbachCircleToolkit/MultinomialModeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.MultinomialMode.factorial_mul_pow_le",
+    "GoldbachCircleToolkit.MultinomialMode.term_le_mode",
+    "GoldbachCircleToolkit.MultinomialMode.card_piAntidiag_le",
+    "GoldbachCircleToolkit.MultinomialMode.mode_bounds_card",
+    "GoldbachCircleToolkit.MultinomialMode.mode_bounds",
+    "GoldbachCircleToolkit.MultinomialMode.weighted_bounds"
+  ],
+  "references": [
+    "docs/attribution.d/MultinomialModeKit.md",
+    "lean/Examples/MultinomialModeKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.MultinomialModeKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

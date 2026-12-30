@@ -1,0 +1,25 @@
+{
+  "id": "SylvesterSequenceKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Sylvester's sequence s_0 = 2, s_{n+1} = s_n * (s_n - 1) + 1: every term is at least 2, the sequence is strictly increasing, the defining product identity s_0 * ... * s_{n-1} = s_n - 1 holds, distinct terms are pairwise coprime, and the reciprocals satisfy sum_{k<n} 1/s_k = 1 - 1/(s_n - 1).",
+  "path": "lean/GoldbachCircleToolkit/SylvesterSequenceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SylvesterSequence.sylvester",
+    "GoldbachCircleToolkit.SylvesterSequence.sylvester_zero",
+    "GoldbachCircleToolkit.SylvesterSequence.sylvester_succ",
+    "GoldbachCircleToolkit.SylvesterSequence.sylvester_ge_two",
+    "GoldbachCircleToolkit.SylvesterSequence.sylvester_strictMono",
+    "GoldbachCircleToolkit.SylvesterSequence.prod_sylvester_range",
+    "GoldbachCircleToolkit.SylvesterSequence.coprime_sylvester",
+    "GoldbachCircleToolkit.SylvesterSequence.sum_inv_sylvester_range"
+  ],
+  "references": [
+    "lean/Examples/SylvesterSequenceKitDemo.lean",
+    "docs/attribution.d/SylvesterSequenceKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SylvesterSequenceKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "CyclicEigenvectorKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Test for a prescribed character eigenvector in a finite-dimensional cyclic submodule via the annihilator.",
+  "path": "lean/GoldbachCircleToolkit/CyclicEigenvectorKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CyclicEigenvector.minimal_cyclic_image",
+    "GoldbachCircleToolkit.CyclicEigenvector.cyclic_eigenvector_iff"
+  ],
+  "import": "GoldbachCircleToolkit.CyclicEigenvectorKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.Algebra.Algebra.Bilinear",
+    "Mathlib.Order.WellFounded"
+  ]
+}

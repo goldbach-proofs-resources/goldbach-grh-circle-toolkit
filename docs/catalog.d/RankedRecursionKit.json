@@ -1,0 +1,20 @@
+{
+  "id": "RankedRecursionKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Expand weighted recurrences over a semiring on finitely branching graphs and recover a solution locally when natural ranks strictly decrease along edges.",
+  "path": "lean/GoldbachCircleToolkit/RankedRecursionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RankedRecursion.pull",
+    "GoldbachCircleToolkit.RankedRecursion.expand",
+    "GoldbachCircleToolkit.RankedRecursion.tail_zero",
+    "GoldbachCircleToolkit.RankedRecursion.expand_rank",
+    "GoldbachCircleToolkit.RankedRecursion.expand_leaves",
+    "GoldbachCircleToolkit.RankedRecursion.recover"
+  ],
+  "import": "GoldbachCircleToolkit.RankedRecursionKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Logic.Function.Iterate"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "WeightedInverseKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Invert triangular polynomial substitutions with unit diagonal coefficients by recursion on weights.",
+  "path": "lean/GoldbachCircleToolkit/WeightedInverseKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedInverse.homogeneous_bind",
+    "GoldbachCircleToolkit.WeightedInverse.StrictlyLower",
+    "GoldbachCircleToolkit.WeightedInverse.triangular",
+    "GoldbachCircleToolkit.WeightedInverse.solve",
+    "GoldbachCircleToolkit.WeightedInverse.triangular_inverse",
+    "GoldbachCircleToolkit.WeightedInverse.homogeneous_solve",
+    "GoldbachCircleToolkit.WeightedInverse.strictlyLower_of_homogeneous"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedInverseKit",
+  "imports": [
+    "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+    "Mathlib.Algebra.MvPolynomial.Monad"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "CocycleSectionsKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Identify equivariant sections on a transitive orbit with stabilizer-fixed values.",
+  "path": "lean/GoldbachCircleToolkit/CocycleSectionsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CocycleSections.equivariantSections",
+    "GoldbachCircleToolkit.CocycleSections.stabilizerFixed",
+    "GoldbachCircleToolkit.CocycleSections.evaluate_bijective",
+    "GoldbachCircleToolkit.CocycleSections.evaluationEquiv",
+    "GoldbachCircleToolkit.CocycleSections.evaluationEquiv_symm_apply"
+  ],
+  "import": "GoldbachCircleToolkit.CocycleSectionsKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Isomorphisms",
+    "Mathlib.GroupTheory.GroupAction.Basic"
+  ]
+}

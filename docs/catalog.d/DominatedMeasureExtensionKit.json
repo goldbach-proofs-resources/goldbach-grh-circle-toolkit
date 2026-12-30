@@ -1,0 +1,21 @@
+{
+  "id": "DominatedMeasureExtensionKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Represent a positive linear functional on continuous tests with vanishing relative tails. Derive the Riesz–Haviland moment theorem on closed sets and characterize null squares on the support of a probability measure.",
+  "path": "lean/GoldbachCircleToolkit/DominatedMeasureExtensionKit.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DominatedMeasureExtensionKit.represent",
+    "GoldbachCircleToolkit.DominatedMeasureExtensionKit.represent_algebra",
+    "GoldbachCircleToolkit.DominatedMeasureExtensionKit.polynomial_moments",
+    "GoldbachCircleToolkit.DominatedMeasureExtensionKit.polynomial_probability_iff"
+  ],
+  "references": [
+    "lean/Examples/DominatedMeasureExtensionKitDemo.lean",
+    "docs/attribution.d/DominatedMeasureExtensionKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DominatedMeasureExtensionKit"
+}

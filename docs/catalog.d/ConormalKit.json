@@ -1,0 +1,14 @@
+{
+  "id": "ConormalKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Obtain a principal relation ideal from a common conormal line over an algebraically closed field.",
+  "path": "lean/GoldbachCircleToolkit/ConormalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ConormalLine.conormal"
+  ],
+  "import": "GoldbachCircleToolkit.ConormalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

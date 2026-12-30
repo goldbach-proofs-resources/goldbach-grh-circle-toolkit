@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "ford-2023-sieve-methods",
+  "track": "classic",
+  "resource_type": "book_chapter",
+  "title": "Sieve Methods Lecture Notes, Spring 2023",
+  "authors": [
+    "Kevin Ford"
+  ],
+  "year": 2023,
+  "language": "en",
+  "venue": "University of Illinois Urbana-Champaign, Spring 2023 lecture notes, §2.2.4, pp. 23–25.",
+  "identifiers": {},
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "RomanoffMassKit"
+    ]
+  },
+  "one_line_takeaway": "用一个整数的因子覆盖小乘法阶模数，显式控制它们的倒数和，并证明任意正实数幂权重下的 Romanoff 级数收敛。",
+  "key_results": [
+    "第 25 页式 (2.14) 之后用到的因子和上界。对每个正整数 N，所有正因子的倒数和至多为 15 + 2 log(1 + log N)。常数由本模块独立给出。",
+    "第 24–25 页的 tₖ 估计。底数 a ≥ 2，门槛 t ≥ 1。一组与 a 互素、乘法阶至多为 t 的模数，其倒数之和至多为 15 + 2 log(1 + log a) + 4 log t。",
+    "第 24 页式 (2.13) 中的级数。将底数推广为 a ≥ 2，将阶的指数推广为任意 u > 0，在所有与 a 互素的正整数 m 上，1/(m ordₘ(a)ᵘ) 可和。"
+  ],
+  "digest_path": "docs/literature/digests/ford-2023-sieve-methods.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "HIGH_RISK_PREPRINT_OR_AI",
+    "unrefereed": true,
+    "audited_at": "2026-12-29",
+    "auditor": "OpenAI GPT-6 / Codex，核对作者讲义、Lean 证明和有限样本，尚无人工复核。",
+    "summary": "核查定理 2.8 证明中从小阶模数到收敛级数的一段。用对数矩证明显式因子和界，再按阶的二进区间求和。",
+    "caveats": [
+      "来源为作者公开课的讲义。现有枚举没有非期刊、非 arXiv 讲义专类，按未审稿材料保守登记。以日期和文件摘要定位。",
+      "只覆盖定理 2.8 证明中的级数部分。未形式化表示数的筛法估计、式 (2.14) 的等式链或正下密度定理。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "born_digital",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://ford126.web.illinois.edu/sieve2023.pdf",
+        "sha256": "3b907045673baef787cbcfca867a0b73e3fe402f43697595aeb1ff21473672f2",
+        "notes": "Spring 2023, §2.2.4. Theorem 2.8 on p. 23, (2.13) and (2.14) on p. 24, divisor bound on p. 25. Accessed 2026-12-29."
+      }
+    ],
+    "copyright_note": "讲义版权归原权利人。仅提供来源链接和独立数学转述，文献库原创条目按 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "Spring 2023",
+    "versions": [
+      {
+        "version": "Spring 2023",
+        "date": "2023",
+        "note": "University lecture notes, author's PDF."
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-29",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

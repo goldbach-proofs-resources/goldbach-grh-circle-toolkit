@@ -1,0 +1,32 @@
+{
+  "id": "TwoDirTriangleSamplingKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Pure-Mathlib finite proof of the two-direction, two-scale discrete triangle sampling gain: on any odd discrete triangle i + j <= 2h - 1 with uniform (dir, slice) marginal and corner-biased lower-half second stage, min(m, (1 - m)^2) <= 4648 * (T - m) and T >= m + m * (1 - m)^2 / 5000.",
+  "path": "lean/GoldbachCircleToolkit/TwoDirTriangleSamplingKit.lean",
+  "import": "GoldbachCircleToolkit.TwoDirTriangleSamplingKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Field.Basic",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.two_dir_two_scale_gain",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.sum_sq_sub_avg_le",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.avg_mul_one_sub_add_var",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.rowMean",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.colMean",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.rowBias",
+    "GoldbachCircleToolkit.TwoDirTriangleSampling.colBias"
+  ],
+  "references": [
+    "lean/Examples/TwoDirTriangleSamplingKitDemo.lean",
+    "docs/attribution.d/TwoDirTriangleSamplingKit.md"
+  ]
+}

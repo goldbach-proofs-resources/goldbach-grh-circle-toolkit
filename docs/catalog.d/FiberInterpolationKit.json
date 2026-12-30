@@ -1,0 +1,23 @@
+{
+  "id": "FiberInterpolationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "在正测度集合内沿纤维选取采样点。允许各坐标次数和分离半径不同，从同一组样本恢复所有系数并控制乘子范数。给出任意复多圆盘上的显式界。",
+  "path": "lean/GoldbachCircleToolkit/FiberInterpolationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiberInterpolation.lt_measure_large_fibers",
+    "GoldbachCircleToolkit.FiberInterpolation.exists_coeff_recovery_pi",
+    "GoldbachCircleToolkit.FiberInterpolation.exists_coeff_recovery_polydisc"
+  ],
+  "references": [
+    "docs/attribution.d/FiberInterpolationKit.md",
+    "docs/literature/digests/openai-2026-arithmetic-tensor-geometry.md"
+  ],
+  "import": "GoldbachCircleToolkit.FiberInterpolationKit",
+  "imports": [
+    "GoldbachCircleToolkit.BoundedInterpolationKit",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.Algebra.MvPolynomial.Equiv",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls"
+  ]
+}

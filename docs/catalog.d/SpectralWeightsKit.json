@@ -1,0 +1,19 @@
+{
+  "id": "SpectralWeightsKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Prescribe scalar actions on generalized eigenspaces and transport them across compatible bilinear maps.",
+  "path": "lean/GoldbachCircleToolkit/SpectralWeightsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SpectralWeights.iSup_eq_top_of_split",
+    "GoldbachCircleToolkit.SpectralWeights.generalized_induction",
+    "GoldbachCircleToolkit.SpectralWeights.existsUnique_weight",
+    "GoldbachCircleToolkit.SpectralWeights.map_bilinear"
+  ],
+  "import": "GoldbachCircleToolkit.SpectralWeightsKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Eigenspace.Zero",
+    "Mathlib.Algebra.DirectSum.Module",
+    "Mathlib.Tactic.Abel"
+  ]
+}

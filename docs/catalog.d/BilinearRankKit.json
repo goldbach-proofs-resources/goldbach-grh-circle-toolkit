@@ -1,0 +1,17 @@
+{
+  "id": "BilinearRankKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Control the rank of a bilinear form pulled back by two independent maps via the codimensions of their images.",
+  "path": "lean/GoldbachCircleToolkit/BilinearRankKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BilinearRank.rankLossExact",
+    "GoldbachCircleToolkit.BilinearRank.rankLoss",
+    "GoldbachCircleToolkit.BilinearRank.rankUpper",
+    "GoldbachCircleToolkit.BilinearRank.fullRank_iff"
+  ],
+  "import": "GoldbachCircleToolkit.BilinearRankKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Dual.Lemmas"
+  ]
+}

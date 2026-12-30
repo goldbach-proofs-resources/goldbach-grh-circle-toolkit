@@ -1,0 +1,24 @@
+{
+  "id": "OrderRegularKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Construct order-regular binary matrices using alternating displays of prefix parity along a Gray traversal. For every real 1 < c < 2 and all sufficiently large n, there are more than c^n rows in n columns. The upper bound is 2^n.",
+  "path": "lean/GoldbachCircleToolkit/OrderRegularKit.lean",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.OrderRegularKit.nextRow",
+    "GoldbachCircleToolkit.OrderRegularKit.Regular",
+    "GoldbachCircleToolkit.OrderRegularKit.Attains",
+    "GoldbachCircleToolkit.OrderRegularKit.Attains.le",
+    "GoldbachCircleToolkit.OrderRegularKit.Regular.attains",
+    "GoldbachCircleToolkit.OrderRegularKit.gray",
+    "GoldbachCircleToolkit.OrderRegularKit.alphabet",
+    "GoldbachCircleToolkit.OrderRegularKit.construct",
+    "GoldbachCircleToolkit.OrderRegularKit.eventual"
+  ],
+  "references": [
+    "lean/Examples/OrderRegularKitDemo.lean",
+    "docs/attribution.d/OrderRegularKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OrderRegularKit"
+}

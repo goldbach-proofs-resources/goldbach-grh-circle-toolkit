@@ -1,0 +1,21 @@
+{
+  "id": "TournamentHamiltonianKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Rédei's theorem: every finite tournament has a Hamiltonian path. A tournament is modelled as a complete asymmetric relation; inserting vertices one at a time into an existing path yields a repetition-free list containing every vertex with oriented consecutive pairs. The module also proves that such a path has length equal to the number of vertices.",
+  "path": "lean/GoldbachCircleToolkit/TournamentHamiltonianKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TournamentHamiltonian.Tournament",
+    "GoldbachCircleToolkit.TournamentHamiltonian.Tournament.IsHamiltonianPath",
+    "GoldbachCircleToolkit.TournamentHamiltonian.Tournament.exists_hamiltonianPath",
+    "GoldbachCircleToolkit.TournamentHamiltonian.Tournament.length_eq_card"
+  ],
+  "references": [
+    "lean/Examples/TournamentHamiltonianKitDemo.lean",
+    "docs/attribution.d/TournamentHamiltonianKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.TournamentHamiltonianKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "erdos-1950-integers-power-prime",
+  "track": "classic",
+  "resource_type": "journal_paper",
+  "title": "On integers of the form 2^k + p and some related problems",
+  "authors": [
+    "Paul Erdős"
+  ],
+  "year": 1950,
+  "language": "en",
+  "venue": "Summa Brasiliensis Mathematicae 2, fasc. 8 (1950), 113–123.",
+  "identifiers": {},
+  "taxonomy": {
+    "domains": [
+      "sieve-theory",
+      "formalization-lean4"
+    ],
+    "methods": [
+      "lean4-formalization"
+    ],
+    "hypotheses": [
+      "unconditional"
+    ],
+    "constants_effective": true,
+    "related_barriers": [],
+    "related_toolkit_modules": [
+      "PrimeSupportCountKit"
+    ]
+  },
+  "one_line_takeaway": "将允许的素因子限制在有限集合内，按不同素因子的个数分组，以指数累加值和素因子倒数和共同控制整数个数。",
+  "key_results": [
+    "第 118 页式 (16) 的有限加强版。每个不超过 X 的正整数若恰有相同的 j 个素因子且均至少为 b ≥ 2，则这样一组整数的大小至多为 C(⌊log_b X⌋, j)。",
+    "第 118 页式 (17) 的有限版本。如果每个正整数不超过 X，且有至少 r 个不同素因子来自 P，则个数至多为 X 乘 (∑_{p∈P} 1/p)^r 再除以 r!。允许有 P 之外的素因子。",
+    "结合第 117–118 页式 (15)–(17) 的分组思想，给出所有素因子均在 P 内的显式计数界。示例以幂差覆盖底数为二的小阶奇模数。"
+  ],
+  "digest_path": "docs/literature/digests/erdos-1950-integers-power-prime.md",
+  "audit": {
+    "status": "PARTIAL_TOOL_ONLY",
+    "provenance_tier": "PEER_REVIEWED_CLASSIC",
+    "unrefereed": false,
+    "audited_at": "2026-12-29",
+    "auditor": "OpenAI GPT-6 / Codex，核对原刊扫描页、独立 Lean 证明及小范围计数，尚无人工复核。",
+    "summary": "只提取定理 2 证明中的有限计数步骤。改用明确的整数阈值，将少素因子一侧的粗幂次计数细化为二项式，并在另一侧按互异素因子取积。",
+    "caveats": [
+      "原文公式由扫描页定位，关键步骤已对照第 117–118 页图像。沿用数学方法，未直接翻译原文渐近式。",
+      "没有形式化式 (14) 的加权收敛、最优参数选取或定理 2 的高阶矩结论。"
+    ],
+    "checklist": {
+      "quantifiers_uniformity": "PASS",
+      "log_and_boundary_terms": "PASS",
+      "sign_and_parity": "PASS",
+      "effectiveness_clarity": "PASS",
+      "circularity_hidden_assumptions": "PASS",
+      "scaling_edge_cases": "PASS",
+      "citation_and_errata": "CAVEAT",
+      "empirical_or_formal_check": "PASS"
+    }
+  },
+  "acquisition": {
+    "access": "open_access",
+    "text_provenance": "ocr_vlm_spot_checked",
+    "preferred_source": "oa_pdf",
+    "sources": [
+      {
+        "kind": "oa_pdf",
+        "url": "https://old.renyi.hu/~p_erdos/1950-07.pdf",
+        "sha256": "0dfabbd93f37c8fdbebf8130db0c8925bc1e0e91f0f47148366e6dc020e33f2f",
+        "notes": "Rényi Institute archive, accessed 2026-12-29. Theorem 2 and (3) on p. 113. See (15)–(17) on pp. 117–118, PDF pages 6–7. The formulas were checked visually against the scan."
+      }
+    ],
+    "copyright_note": "第三方著作权归原权利人。仅保留链接与独立数学转述，原创索引和摘要按文献库 MIT 许可发布。"
+  },
+  "lifecycle": {
+    "latest_version": "1950-published",
+    "versions": [
+      {
+        "version": "1950-published",
+        "date": "1950-11",
+        "note": "Vol. II, fasc. 8, November 1950."
+      }
+    ],
+    "superseded_by": [],
+    "last_checked_at": "2026-12-29",
+    "watch_for_updates": false,
+    "update_cadence": "static"
+  },
+  "crawl_state": {
+    "refs_expanded": false,
+    "cited_by_watermark": null
+  }
+}

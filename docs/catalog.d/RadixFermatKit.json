@@ -1,0 +1,31 @@
+{
+  "id": "RadixFermatKit",
+  "kind": "lean",
+  "stage": "verify",
+  "summary": "Certify nonprimality by comparing shifted Fermat residues. Encode exponents with mixed radix blocks of arbitrary width and evaluate the residues by modular iteration. The criterion also works when the test base and modulus have a common factor.",
+  "path": "lean/GoldbachCircleToolkit/RadixFermatKit.lean",
+  "import": "GoldbachCircleToolkit.RadixFermatKit",
+  "imports": [
+    "Mathlib.FieldTheory.Finite.Basic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.RadixFermatKit.Block",
+    "GoldbachCircleToolkit.RadixFermatKit.appendBlock",
+    "GoldbachCircleToolkit.RadixFermatKit.value",
+    "GoldbachCircleToolkit.RadixFermatKit.advance",
+    "GoldbachCircleToolkit.RadixFermatKit.advance_spec",
+    "GoldbachCircleToolkit.RadixFermatKit.update",
+    "GoldbachCircleToolkit.RadixFermatKit.update_spec",
+    "GoldbachCircleToolkit.RadixFermatKit.fold_spec",
+    "GoldbachCircleToolkit.RadixFermatKit.shifted",
+    "GoldbachCircleToolkit.RadixFermatKit.shifted_spec",
+    "GoldbachCircleToolkit.RadixFermatKit.period",
+    "GoldbachCircleToolkit.RadixFermatKit.rejects",
+    "GoldbachCircleToolkit.RadixFermatKit.rejects_iff",
+    "GoldbachCircleToolkit.RadixFermatKit.not_prime"
+  ],
+  "references": [
+    "lean/Examples/RadixFermatKitDemo.lean",
+    "docs/attribution.d/RadixFermatKit.md"
+  ]
+}

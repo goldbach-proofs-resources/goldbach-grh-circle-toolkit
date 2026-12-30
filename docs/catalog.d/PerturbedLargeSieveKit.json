@@ -1,0 +1,23 @@
+{
+  "id": "PerturbedLargeSieveKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Transfer a separated large-sieve bound to repeated, perturbed samples using local centre counts and fibre multiplicities. Includes a bilinear bound, explicit sup-metric packing and an orthogonal-kernel input.",
+  "path": "lean/GoldbachCircleToolkit/PerturbedLargeSieveKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PerturbedLargeSieve.exists_separated_sample",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.count_near_perturbations",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.count_le_one_of_separated",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.perturbed_energy",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.bilinear_perturbed_energy",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.count_sup_ball",
+    "GoldbachCircleToolkit.PerturbedLargeSieve.separated_energy_of_orthogonal"
+  ],
+  "references": [
+    "docs/attribution.d/PerturbedLargeSieveKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PerturbedLargeSieveKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

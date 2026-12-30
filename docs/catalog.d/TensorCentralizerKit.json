@@ -1,0 +1,30 @@
+{
+  "id": "TensorCentralizerKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Identify the two commuting spans of tensor powers and place permutations in characteristic zero.",
+  "path": "lean/GoldbachCircleToolkit/TensorCentralizerKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TensorCentralizer.density",
+    "GoldbachCircleToolkit.TensorCentralizer.schur",
+    "GoldbachCircleToolkit.TensorCentralizer.double",
+    "GoldbachCircleToolkit.TensorCentralizer.sw"
+  ],
+  "import": "GoldbachCircleToolkit.TensorCentralizerKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Algebra.CharZero.Infinite",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Projection",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.Data.Matrix.Basis",
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Card"
+  ]
+}

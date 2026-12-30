@@ -1,0 +1,32 @@
+{
+  "id": "AdaptiveWindowEnergyKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Transfer aggregate prefix-square and point energies to independently moving intervals. Includes an explicit coarse-mesh bound, square-root optimization, and disjoint-fiber estimates without an extra output-count factor.",
+  "path": "lean/GoldbachCircleToolkit/AdaptiveWindowEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.partialSum",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.prefixEnergy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.pointEnergy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.intervalEnergy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.rounded",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.rounded_prefix_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.trailing_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.adaptive_prefix_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.adaptive_interval_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.optimized_interval_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.fiberProfile",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.fiber_point_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.fiber_adaptive_interval_energy",
+    "GoldbachCircleToolkit.AdaptiveWindowEnergy.fiber_optimized_interval_energy"
+  ],
+  "references": [
+    "docs/attribution.d/AdaptiveWindowEnergyKit.md",
+    "lean/Examples/AdaptiveWindowEnergyKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.AdaptiveWindowEnergyKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SignedFoldedLagsKit"
+  ]
+}

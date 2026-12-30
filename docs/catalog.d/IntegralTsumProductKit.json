@@ -1,0 +1,18 @@
+{
+  "id": "IntegralTsumProductKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Interchange of an integral over [-1,1] with a double tsum indexed by N x N under a product majorant a n * b m, for integrands in any complete normed space E (covering complex and real integrands).",
+  "path": "lean/GoldbachCircleToolkit/IntegralTsumProductKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.IntegralTsumProduct.integral_tsum_prod_of_bound"
+  ],
+  "references": [
+    "docs/attribution.d/IntegralTsumProductKit.md",
+    "lean/Examples/IntegralTsumProductKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.IntegralTsumProductKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

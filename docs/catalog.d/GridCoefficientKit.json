@@ -1,0 +1,23 @@
+{
+  "id": "GridCoefficientKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "用有限加权样本的单项式矩提取多项式系数。对直积网格给出 Schauz 的指定系数公式，以及总次数受限时的最高系数公式。",
+  "path": "lean/GoldbachCircleToolkit/GridCoefficientKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GridCoefficient.coeff_eq_sum_of_moments",
+    "GoldbachCircleToolkit.GridCoefficient.coeff_eq_sum_grid_of_leading",
+    "GoldbachCircleToolkit.GridCoefficient.coeff_eq_sum_grid_top"
+  ],
+  "references": [
+    "docs/attribution.d/GridCoefficientKit.md",
+    "docs/literature/digests/schauz-2008-grid-coefficients.md"
+  ],
+  "import": "GoldbachCircleToolkit.GridCoefficientKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.Algebra.MvPolynomial.Degrees",
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Algebra.BigOperators.Ring.Finset"
+  ]
+}

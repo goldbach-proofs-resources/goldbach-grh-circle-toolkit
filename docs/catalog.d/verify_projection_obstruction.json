@@ -1,0 +1,18 @@
+{
+  "id": "verify_projection_obstruction",
+  "kind": "experiment",
+  "stage": "combinatorics",
+  "summary": "Check one-sided obstructions to extending proper binary decoder tables, including the seven-coordinate N10 example.",
+  "path": "research_handoff/tools/verify_projection_obstruction.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/verify_projection_obstruction.py",
+    "research_handoff/tools/projection_n10.json"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "Per-point sample and obstruction counts. Exit 0 only if every point has a certified obstruction for both message formats.",
+  "references": [
+    "research_handoff/reports/proper_projection.md",
+    "docs/attribution.d/verify_projection_obstruction.md"
+  ]
+}

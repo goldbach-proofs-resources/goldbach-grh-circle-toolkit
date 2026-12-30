@@ -1,0 +1,17 @@
+{
+  "id": "ConstructibleFibersKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Bound affine dimension from above or below using every fiber of a coordinate projection.",
+  "path": "lean/GoldbachCircleToolkit/ConstructibleFibersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AffineFiber.dim",
+    "GoldbachCircleToolkit.AffineFiber.dim_union",
+    "GoldbachCircleToolkit.AffineFiber.upper",
+    "GoldbachCircleToolkit.AffineFiber.lower"
+  ],
+  "import": "GoldbachCircleToolkit.ConstructibleFibersKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

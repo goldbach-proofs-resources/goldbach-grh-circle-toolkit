@@ -1,0 +1,22 @@
+{
+  "id": "CompactOpenAverageKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Express locally constant compactly supported functions of integral zero by translation differences.",
+  "path": "lean/GoldbachCircleToolkit/CompactOpenAverageKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CompactOpenAverage.finite_translates",
+    "GoldbachCircleToolkit.CompactOpenAverage.integral_character_eq_zero",
+    "GoldbachCircleToolkit.CompactOpenAverage.mem_of_integral_eq_zero",
+    "GoldbachCircleToolkit.CompactOpenAverage.mem_span_translate_sub"
+  ],
+  "import": "GoldbachCircleToolkit.CompactOpenAverageKit",
+  "imports": [
+    "Mathlib.NumberTheory.LocalField.Basic",
+    "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Measure.Haar.Basic",
+    "Mathlib.Topology.LocallyConstant.Basic",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set"
+  ]
+}

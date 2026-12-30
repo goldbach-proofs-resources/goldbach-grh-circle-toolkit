@@ -1,0 +1,15 @@
+{
+  "id": "GradedCountingKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Recover signed rank counts from a rational polynomial identity on natural numbers.",
+  "path": "lean/GoldbachCircleToolkit/GradedCountingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GradedCounting.interp"
+  ],
+  "import": "GoldbachCircleToolkit.GradedCountingKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Data.Rat.Cast.Order"
+  ]
+}

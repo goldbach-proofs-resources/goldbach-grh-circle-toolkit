@@ -1,0 +1,18 @@
+{
+  "kind": "lean",
+  "imports": [
+    "Mathlib.Tactic.Ring"
+  ],
+  "stage": "assemble",
+  "summary": "A B\u00e9zout criterion for the image of quadratic projection and determinant coordinates.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticDeterminantCoordinatesKit.lean",
+  "import": "GoldbachCircleToolkit.QuadraticDeterminantCoordinatesKit",
+  "references": [
+    "docs/attribution.d/QuadraticDeterminantCoordinatesKit.md",
+    "lean/Examples/QuadraticDeterminantCoordinatesKitDemo.lean"
+  ],
+  "id": "QuadraticDeterminantCoordinatesKit",
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticDeterminantCoordinates.lattice_iff"
+  ]
+}

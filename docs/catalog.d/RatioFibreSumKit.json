@@ -1,0 +1,22 @@
+{
+  "id": "RatioFibreSumKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Compute the joint distribution of the ratio and a linear difference of two nonzero finite-field elements.",
+  "path": "lean/GoldbachCircleToolkit/RatioFibreSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RatioFibreSum.sum_ratio_difference",
+    "GoldbachCircleToolkit.RatioFibreSum.sum_ratio_fibre",
+    "GoldbachCircleToolkit.RatioFibreSum.sum_ratio_mul_of_sum_eq_zero"
+  ],
+  "references": [
+    "docs/attribution.d/RatioFibreSumKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+    "Mathlib.Data.Fintype.BigOperators"
+  ],
+  "import": "GoldbachCircleToolkit.RatioFibreSumKit"
+}

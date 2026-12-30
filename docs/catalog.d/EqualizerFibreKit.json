@@ -1,0 +1,21 @@
+{
+  "id": "EqualizerFibreKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Parametrize nonempty fibres of the pointwise quotient of two group homomorphisms by their equalizer subgroup.",
+  "path": "lean/GoldbachCircleToolkit/EqualizerFibreKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EqualizerFibre.fibreEquiv",
+    "GoldbachCircleToolkit.EqualizerFibre.card_fibre",
+    "GoldbachCircleToolkit.EqualizerFibre.card_range_mul_equalizer"
+  ],
+  "references": [
+    "docs/attribution.d/EqualizerFibreKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker",
+    "Mathlib.Logic.Equiv.Sum",
+    "Mathlib.SetTheory.Cardinal.Finite"
+  ],
+  "import": "GoldbachCircleToolkit.EqualizerFibreKit"
+}

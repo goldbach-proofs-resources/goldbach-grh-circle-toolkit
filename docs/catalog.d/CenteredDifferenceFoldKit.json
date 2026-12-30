@@ -2,7 +2,7 @@
   "id": "CenteredDifferenceFoldKit",
   "kind": "lean",
   "stage": "combinatorics",
-  "summary": "Centered finite-difference folds on real lists: the iterated centered step, the one-sided hinge fold, its even/odd decomposition, vanishing on even lengths at least four, and explicit two- and three-variable formulas on the simplex",
+  "summary": "Centered finite-difference folds on real lists: the iterated centered step, the one-sided hinge fold, its even/odd decomposition, vanishing on even lengths at least four, and explicit two- and three-variable formulas",
   "path": "lean/GoldbachCircleToolkit/CenteredDifferenceFoldKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.CenteredDifferenceFold.bRaw_even_zero",

@@ -1,7 +1,9 @@
 /- A cover in the partition lattice, by ZanyDReam with OpenAI Codex. Apache-2.0. -/
 import GoldbachCircleToolkit.PartitionMergeKit
 
-namespace GoldbachCircleToolkit.PartitionMerge
+namespace GoldbachCircleToolkit.PartitionMergeExamples
+
+open PartitionMerge
 
 /-- A partition between a partition and an elementary merge is an endpoint. -/
 theorem coverDemo {n : ℕ} {R S : Rel n} (i j : I n)
@@ -13,4 +15,4 @@ theorem coverDemo {n : ℕ} {R S : Rel n} (i j : I n)
   · exact Or.inl e.symm
   · exact Or.inr (eq_of_rk k (by rw [rk_merge h₀]; exact rk_strict lt))
 
-end GoldbachCircleToolkit.PartitionMerge
+end GoldbachCircleToolkit.PartitionMergeExamples

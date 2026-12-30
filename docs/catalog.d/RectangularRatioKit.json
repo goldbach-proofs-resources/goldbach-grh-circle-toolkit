@@ -5,6 +5,8 @@
   "summary": "Bound a rectangular factorial ratio after subtracting a square-root exponential error.",
   "path": "lean/GoldbachCircleToolkit/RectangularRatioKit.lean",
   "symbols": [
+    "GoldbachCircleToolkit.RectangularRatio.factorial_lower",
+    "GoldbachCircleToolkit.RectangularRatio.absorb_error",
     "GoldbachCircleToolkit.RectangularRatio.uniform"
   ],
   "import": "GoldbachCircleToolkit.RectangularRatioKit",

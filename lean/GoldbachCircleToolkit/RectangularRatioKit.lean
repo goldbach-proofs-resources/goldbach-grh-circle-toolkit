@@ -8,7 +8,7 @@ import Mathlib
 namespace GoldbachCircleToolkit
 
 section
-namespace RectLoss
+namespace RectangularRatio
 open Finset
 
 -- The weight (q+1)^x / x! is maximal at q.
@@ -83,7 +83,7 @@ private theorem natural (b u : ℕ) (hb : 2 ≤ b) :
     _ = (b*u+b)^(b+b*(b-1)/2) * ((b*u).factorial * 1) := by rw [mul_one, pow_add]; ac_rfl
     _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hf)
 
-theorem lower (b u : ℕ) (hb : 2 ≤ b) :
+theorem factorial_lower (b u : ℕ) (hb : 2 ≤ b) :
     (b : ℝ)^(b*u) / ((↑(b*u) : ℝ) + b)^(b + b*(b-1)/2) ≤
       (Nat.factorial (b*u) : ℝ) * (∏ a ∈ Finset.range b,
         (Nat.factorial a : ℝ) / (Nat.factorial (u+a) : ℝ)) := by
@@ -96,13 +96,13 @@ theorem lower (b u : ℕ) (hb : 2 ≤ b) :
     mul_comm ((Nat.factorial (b*u) : ℝ) * _)]
   exact_mod_cast natural b u hb
 
-end RectLoss
+end RectangularRatio
 end
 
 section
-namespace RectGrowth
+namespace RectangularRatio
 
-theorem growth (b e : ℕ) (hb : 2 ≤ b) :
+theorem absorb_error (b e : ℕ) (hb : 2 ≤ b) :
     ∃ k M : ℕ, ∀ q : ℕ, M ≤ q → 0 < q →
       (1 ≤ ((b : ℝ)^q / (q:ℝ)^k)) ∧
       ((b : ℝ)^q / (q:ℝ)^k ≤
@@ -150,7 +150,7 @@ theorem growth (b e : ℕ) (hb : 2 ≤ b) :
       exact (mul_le_mul_of_nonneg_left hden (zero_le_one.trans hApos)).trans_eq
         (div_mul_cancel₀ _ hpow.ne')
 
-end RectGrowth
+end RectangularRatio
 end
 
 namespace RectangularRatio
@@ -164,13 +164,13 @@ theorem uniform (b : ℕ) (hb : 2 ≤ b) :
         ((Nat.factorial q : ℝ) *
           (∏ a ∈ Finset.range b, (Nat.factorial a : ℝ) / (Nat.factorial (u+a) : ℝ)) -
           (q:ℝ) * Real.sqrt ((b:ℝ)^q)) / (q:ℝ) := by
-  obtain ⟨k, M, hg⟩ := RectGrowth.growth b (b + b * (b - 1) / 2) hb
+  obtain ⟨k, M, hg⟩ := absorb_error b (b + b * (b - 1) / 2) hb
   refine ⟨k, M, ?_⟩
   intro u hu hM
   have hb0 : 0 < b := by omega
   obtain ⟨h, h'⟩ := hg _ hM (Nat.mul_pos hb0 hu)
   exact ⟨h, h'.trans (div_le_div_of_nonneg_right
-    (sub_le_sub (RectLoss.lower b u hb) le_rfl) (Nat.cast_nonneg _))⟩
+    (sub_le_sub (factorial_lower b u hb) le_rfl) (Nat.cast_nonneg _))⟩
 
 end RectangularRatio
 

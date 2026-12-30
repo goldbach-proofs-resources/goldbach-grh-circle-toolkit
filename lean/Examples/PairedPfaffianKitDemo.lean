@@ -13,7 +13,7 @@ theorem pfDuplicateDemo {R : Type} [CommRing R] {r : ℕ} (c : R) (hc : 2*c=1)
     by_cases hj : t = j
     · rw [hj,Equiv.swap_apply_right,he]
     rw [Equiv.swap_apply_of_ne_of_ne hi hj]
-  refine swap_zero c hc canon D ha i j hne ?_
+  refine swap_zero c hc D ha i j hne ?_
   intro x y
   rw [hs,ha,hs,← ha]
 

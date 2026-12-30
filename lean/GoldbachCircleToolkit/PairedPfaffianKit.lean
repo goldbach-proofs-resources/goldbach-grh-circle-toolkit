@@ -4,15 +4,10 @@ Main results include PairedPfaffian.pf, PairedPfaffian.canon, PairedPfaffian.ter
 Original formalization by ZanyDReam with OpenAI Codex. Apache-2.0.
 -/
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.RingTheory.Ideal.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.Order.Preorder.Finite
 
 namespace GoldbachCircleToolkit
@@ -226,7 +221,6 @@ section
 namespace PairedPfaffian
 
 theorem swap_zero {R : Type} [CommRing R] {r : ℕ} (c : R) (hc : 2*c = 1)
-    (hcan : ∀ σ : P r, ∃! τ : P r, good τ ∧ rel σ τ)
     (D : Matrix (Fin (2*r)) (Fin (2*r)) R) (halt : ∀ i j, D i j = -D j i)
     (i j : Fin (2*r)) (hij : i ≠ j)
     (he : ∀ u v, D (Equiv.swap i j u) (Equiv.swap i j v) = D u v) : pf r D = 0 := by
@@ -234,14 +228,14 @@ theorem swap_zero {R : Type} [CommRing R] {r : ℕ} (c : R) (hc : 2*c = 1)
   let s : P r := Equiv.swap i j
   let T := Finset.univ.filter (good (r := r))
   have hT (σ : P r) : σ ∈ T ↔ good σ := by simp [T]
-  let F (σ : P r) := (hcan (s*σ)).exists.choose
-  have hF (σ : P r) : good (F σ) ∧ rel (s*σ) (F σ) := (hcan (s*σ)).exists.choose_spec
+  let F (σ : P r) := (canon (s*σ)).exists.choose
+  have hF (σ : P r) : good (F σ) ∧ rel (s*σ) (F σ) := (canon (s*σ)).exists.choose_spec
   have hi (σ : P r) (_ : σ ∈ T) : F σ ∈ T := (hT _).mpr (hF σ).1
   have hf (σ : P r) (h : σ ∈ T) : F (F σ) = σ := by
     have hr := rel_left s (hF σ).2
     have hs : s*s = 1 := by ext x; simp [s]
     rw [← mul_assoc, hs, one_mul] at hr
-    exact (hcan _).unique (hF (F σ)) ⟨(hT _).mp h, rel_symm hr⟩
+    exact (canon _).unique (hF (F σ)) ⟨(hT _).mp h, rel_symm hr⟩
   have hm (σ : P r) : term D (F σ) = - term D σ := by
     rw [← term_eq D halt (hF σ).2]
     simp only [term, s, Equiv.Perm.sign_mul,Equiv.Perm.sign_swap hij, Equiv.Perm.mul_apply, he]

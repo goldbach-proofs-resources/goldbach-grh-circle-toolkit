@@ -4,10 +4,12 @@ Bound a rectangular factorial ratio after subtracting a square-root exponential 
 
 Fix a width b of at least two. The power loss and threshold are uniform in the positive multiplier u, with size q = bu.
 
+Use the factorial bound and the error estimate separately when a counting argument has a different lower-order correction.
+
 ## Usage
 
 Import `GoldbachCircleToolkit.RectangularRatioKit` and open `GoldbachCircleToolkit.RectangularRatio`.
-The [module](../../lean/GoldbachCircleToolkit/RectangularRatioKit.lean) provides `uniform`.
+The [module](../../lean/GoldbachCircleToolkit/RectangularRatioKit.lean) provides `factorial_lower`, `absorb_error`, `uniform`.
 See the [worked example](../../lean/Examples/RectangularRatioKitDemo.lean) for `positivePairDemo`.
 
 ## Attribution

@@ -4,6 +4,8 @@ Prove cancellation of a matching-sum Pfaffian under a transposition preserving t
 
 The matrix is skew-symmetric over a commutative ring with an inverse of two. Canonical pair representatives remove the need to divide by a factorial.
 
+Apply the transposition test directly to alternating matrices with repeated rows. The proof selects canonical matchings internally.
+
 ## Usage
 
 Import `GoldbachCircleToolkit.PairedPfaffianKit` and open `GoldbachCircleToolkit.PairedPfaffian`.

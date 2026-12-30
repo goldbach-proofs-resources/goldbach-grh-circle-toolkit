@@ -4,6 +4,8 @@ Compute rank growth and exchange under elementary merges of finite partitions.
 
 Rank counts vertices other than the least representatives. Adding an edge between distinct blocks raises the rank by one. Redundant edges are allowed in the prefix bound.
 
+Use the prefix rank bound to control how many connected components an ordered list of edges can merge.
+
 ## Usage
 
 Import `GoldbachCircleToolkit.PartitionMergeKit` and open `GoldbachCircleToolkit.PartitionMerge`.

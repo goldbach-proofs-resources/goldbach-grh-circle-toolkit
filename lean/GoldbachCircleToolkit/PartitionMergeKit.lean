@@ -30,9 +30,6 @@ theorem atom_le {i j : I n} {R : Rel n} : atom i j ≤ R ↔ R i j := by
 theorem atom_symm (i j : I n) : atom i j = atom j i := by
   apply le_antisymm <;> rw [atom_le] <;> exact Setoid.symm' _ (atom_here _ _)
 
-theorem bot_rel {i j : I n} : (⊥ : Rel n) i j ↔ i = j := Iff.rfl
-theorem top_rel (i j : I n) : (⊤ : Rel n) i j := trivial
-
 variable {R S : Rel n} {i j x y : I n}
 
 theorem merge_iff : (R ⊔ atom i j) x y ↔

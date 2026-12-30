@@ -1,0 +1,26 @@
+{
+  "id": "ReachDelayKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Bound the weighted second moment of directed reach delays using per-vertex miss budgets and sinks in the subgraphs missing each target. The resulting count of late targets is attained on directed cycles.",
+  "path": "lean/GoldbachCircleToolkit/ReachDelayKit.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.ReachDelayKit.Reaches",
+    "GoldbachCircleToolkit.ReachDelayKit.waiting",
+    "GoldbachCircleToolkit.ReachDelayKit.HasSinks",
+    "GoldbachCircleToolkit.ReachDelayKit.Reaches.step",
+    "GoldbachCircleToolkit.ReachDelayKit.select_sinks",
+    "GoldbachCircleToolkit.ReachDelayKit.delay_le",
+    "GoldbachCircleToolkit.ReachDelayKit.secondMoment",
+    "GoldbachCircleToolkit.ReachDelayKit.late_count",
+    "GoldbachCircleToolkit.ReachDelayKit.all_reach"
+  ],
+  "references": [
+    "lean/Examples/ReachDelayKitDemo.lean",
+    "docs/attribution.d/ReachDelayKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ReachDelayKit"
+}

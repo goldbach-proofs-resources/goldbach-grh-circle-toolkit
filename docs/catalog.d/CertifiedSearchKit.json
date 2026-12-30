@@ -1,0 +1,15 @@
+{
+  "id": "CertifiedSearchKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Exclude witnesses from depth-first hint streams or independent subtree proofs. Connect local exclusion to the original goal via explicit root coverage.",
+  "path": "lean/GoldbachCircleToolkit/CertifiedSearchKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CertifiedSearch.SearchSpec",
+    "GoldbachCircleToolkit.CertifiedSearch.run_sound",
+    "GoldbachCircleToolkit.CertifiedSearch.split_sound",
+    "GoldbachCircleToolkit.CertifiedSearch.refute_of_root"
+  ],
+  "import": "GoldbachCircleToolkit.CertifiedSearchKit",
+  "imports": []
+}

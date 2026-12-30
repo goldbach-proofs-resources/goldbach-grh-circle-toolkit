@@ -45,33 +45,21 @@ namespace QuadraticTaylor
 
 variable {B S : Type} [CommRing B] [CommRing S] {a b : B} {u v : S}
 
-def push (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) : Q a b →+* Q u v where
-  toFun x := ⟨φ x.re,φ x.im⟩
-  map_one' := QuadraticAlgebra.ext (map_one φ) (map_zero φ)
-  map_zero' := by ext <;> simp
-  map_add' x y := by ext <;> simp
-  map_mul' x y := by ext <;> simp [ha,hb]
+/-- Transport Mathlib's coefficient map along the two parameter equalities.
+The copy keeps both coordinate projections computable by reduction. -/
+def push (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) : Q a b →+* Q u v :=
+  let m : Q a b →+* Q u v := ha ▸ hb ▸ QuadraticAlgebra.mapRingHom φ a b
+  m.copy (fun x => ⟨φ x.re, φ x.im⟩) (by subst u v; rfl)
 
-theorem push_re (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : Q a b) :
+private theorem push_re (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : Q a b) :
     (push φ ha hb x).re = φ x.re := rfl
 
-theorem push_im (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : Q a b) :
+private theorem push_im (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : Q a b) :
     (push φ ha hb x).im = φ x.im := rfl
 
-theorem push_inc (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : B) :
+private theorem push_inc (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : B) :
     push φ ha hb (inc a b x) = inc u v (φ x) := by
   ext <;> simp [push_re, push_im, inc]
-
-theorem push_rt (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) :
-    push φ ha hb (rt a b) = rt u v := by
-  ext <;> simp [push_re, push_im, rt]
-
-theorem push_surj (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (hs : Function.Surjective φ) :
-    Function.Surjective (push φ ha hb) := by
-  intro y
-  obtain ⟨r,hr⟩ := hs y.re
-  obtain ⟨s,hs⟩ := hs y.im
-  exact ⟨⟨r,s⟩,QuadraticAlgebra.ext hr hs⟩
 
 theorem push_sq (φ : B →+* S) (ha : φ a = u) (hb : φ b = v)
     (h2 : ∀ x y, φ x = 0 → φ y = 0 → x*y = 0) :
@@ -120,7 +108,7 @@ variable {B S : Type} [CommRing B] [CommRing S]
 
 def defect (a b : B) (φ : B →+* S) (z : S) := z^2 - φ a - φ b * z
 
-def qeval (a b : B) (φ : B →+* S) (z : S) (h : defect a b φ z = 0) :
+private def qeval (a b : B) (φ : B →+* S) (z : S) (h : defect a b φ z = 0) :
     Q a b →+* S where
   toFun x := φ x.re + φ x.im * z
   map_one' := by
@@ -136,7 +124,7 @@ def qeval (a b : B) (φ : B →+* S) (z : S) (h : defect a b φ z = 0) :
           φ x.im * φ y.im * z^2 := by rw [hz]; ring
       _ = _ := by ring
 
-theorem qeval_apply (a b : B) (φ : B →+* S) (z : S) (h : defect a b φ z = 0)
+private theorem qeval_apply (a b : B) (φ : B →+* S) (z : S) (h : defect a b φ z = 0)
     (x : Q a b) : qeval a b φ z h x = φ x.re + φ x.im * z := rfl
 
 def evalT (a b : B) (φ : B →+* S) (z : S)
@@ -173,7 +161,7 @@ end
 section
 namespace QuadraticTaylor
 
-theorem lift_et {R A B S : Type} [CommRing R] [CommRing A] [CommRing B] [CommRing S]
+private theorem lift_et {R A B S : Type} [CommRing R] [CommRing A] [CommRing B] [CommRing S]
     (p : R →+* A) (hp : p.Etale) (π : B →+* S) (hs : Function.Surjective π)
     (h2 : ∀ x y, π x = 0 → π y = 0 → x*y = 0) (b : R →+* B) (f : A →+* S)
     (hc : ∀ r, f (p r) = π (b r)) :
@@ -204,7 +192,7 @@ theorem lift_et {R A B S : Type} [CommRing R] [CommRing A] [CommRing B] [CommRin
     exact (hg' a).trans (he a).symm
   exact congrArg AlgHom.toRingHom h
 
-theorem et_of_lift {R A : Type} [CommRing R] [CommRing A]
+private theorem et_of_lift {R A : Type} [CommRing R] [CommRing A]
     (p : R →+* A) (hf : p.FinitePresentation)
     (h : ∀ (B S : Type) [CommRing B] [CommRing S] (π : B →+* S),
       Function.Surjective π → (∀ x y, π x = 0 → π y = 0 → x*y = 0) →
@@ -268,7 +256,7 @@ theorem taylor (p : Polynomial R →+* A) (hp : p.Etale) (ρ : R →+* B)
     change x.re = 0 at hx
     change y.re = 0 at hy
     ext <;> simp [hx,hy]
-  refine lift_p p hp (trunc a b) (push_surj (line B) _ _ hs) (push_sq (line B) _ _ h2)
+  refine lift_p p hp (trunc a b) (QuadraticAlgebra.mapRingHom_surjective (line B) (⟨a,1⟩ : Dual B) (⟨b,0⟩ : Dual B) hs) (push_sq (line B) _ _ h2)
     ((ct a b).comp ρ) (gen a b) F ?_ ?_
   · intro r
     rw [hc]
@@ -302,21 +290,18 @@ theorem taylor_push {base : R →+* A} {γ : A} {ρ : R →+* B}
   · intro r
     simp only [RingHom.comp_apply, h.1, pushT, ct, push_inc]
   · rw [RingHom.comp_apply, h.2.1]
-    exact push_rt _ _ _
+    let ψ := push φ (a := 0) (b := 0) (map_zero φ) (map_zero φ)
+    exact QuadraticAlgebra.ext (map_zero ψ) (map_one ψ)
   · intro x
     rw [RingHom.comp_apply, RingHom.comp_apply, ← h.2.2 x]
     rfl
-
-theorem norm_push (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) (x : Q a b) :
-    QuadraticAlgebra.norm (push φ ha hb x) = φ (QuadraticAlgebra.norm x) := by
-  simp only [QuadraticAlgebra.norm_def, push_re, push_im, map_sub, map_add, map_mul, ha, hb]
 
 theorem sol_push {base : R →+* A} {γ G : A} {e : R →+* T} {t : T}
     {α : T →+* B} {F : A →+* Q a b}
     (h : Sol base γ G e t α a b F) (φ : B →+* S) (ha : φ a = u) (hb : φ b = v) :
     Sol base γ G e t (φ.comp α) u v ((push φ ha hb).comp F) := by
   exact ⟨fun r => by rw [RingHom.comp_apply, h.1, push_inc, RingHom.comp_apply],
-    by rw [RingHom.comp_apply, h.2.1, push_rt],
+    by rw [RingHom.comp_apply, h.2.1]; subst u v; exact QuadraticAlgebra.mapRingHom_omega φ a b,
     by rw [RingHom.comp_apply, h.2.2, push_inc, RingHom.comp_apply]⟩
 
 end QuadraticTaylor
@@ -435,7 +420,7 @@ private theorem descend (base : R →+* D) (e : R →+* T) (t : T)
   · have h := hL (F x - rt a b) (Or.inr (by simp))
     rw [map_sub, sub_eq_zero] at h
     rw [← hx,hH,h]
-    exact push_rt q rfl rfl
+    exact QuadraticAlgebra.mapRingHom_omega q a b
   · have h := hL (F y - inc a b (α t)) (Or.inr (by simp))
     rw [map_sub, sub_eq_zero] at h
     rw [← hy,hH,h]
@@ -451,7 +436,8 @@ private theorem descend (base : R →+* D) (e : R →+* T) (t : T)
       rw [hv, hπ, map_zero]
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
       rcases hz with rfl | rfl
-      · rw [map_sub,hv,hx,hf.2.1,push_rt,sub_self]
+      · rw [map_sub, hv, hx, hf.2.1, sub_eq_zero]
+        ext <;> simp [rt, push_re, push_im]
       · rw [map_sub,hv,hy,hf.2.2,push_inc,hψ,sub_self]
   let φ : Y →+* S := q.liftOfSurjective hq ⟨ψ,hh⟩
   have hφ (z : B) : φ (q z) = ψ z := q.liftOfSurjective_comp_apply hq ⟨ψ,hh⟩ z
@@ -496,7 +482,7 @@ end
 section
 namespace QuadraticTaylor
 
-theorem unit_lift {C S : Type} [CommRing C] [CommRing S] (π : C →+* S)
+private theorem unit_lift {C S : Type} [CommRing C] [CommRing S] (π : C →+* S)
     (hs : Function.Surjective π) (h2 : ∀ x y, π x = 0 → π y = 0 → x*y = 0)
     (x : C) (h : IsUnit (π x)) : IsUnit x := by
   obtain ⟨z,hz⟩ := isUnit_iff_exists_inv.mp h
@@ -606,11 +592,13 @@ theorem above_exists (p : Polynomial R →+* A) (hp : p.Etale) (ρ : R →+* C) 
     (hx : f (p Polynomial.X) = rt u v)
     {a b : C} (ha : π a = u) (hb : π b = v) :
     ∃! F : A →+* Q a b, Above p ρ π f ha hb F := by
-  refine lift_p p hp (push π ha hb) (push_surj _ _ _ hs) (push_sq _ _ _ h2)
+  refine lift_p p hp (push π ha hb) (by subst u v; exact QuadraticAlgebra.mapRingHom_surjective π a b hs) (push_sq _ _ _ h2)
     ((inc a b).comp ρ) (rt a b) f ?_ ?_
   · intro r
     rw [hc, RingHom.comp_apply, push_inc]
-  · rw [hx, push_rt]
+  · rw [hx]
+    subst u v
+    exact (QuadraticAlgebra.mapRingHom_omega π a b).symm
 
 theorem above_translate (p : Polynomial R →+* A) (hp : p.Etale) (ρ : R →+* C)
     (π : C →+* S) (hs : Function.Surjective π)
@@ -640,7 +628,7 @@ theorem above_translate (p : Polynomial R →+* A) (hp : p.Etale) (ρ : R →+* 
   rw [he, RingHom.comp_apply, ← hD.2.2 G]
   exact adjust_ok π h2 a b m n (hm.trans ha.symm) (hn.trans hb.symm) (D G) z
 
-theorem linear_correction {E : Type} [CommRing E] (x h z : E) (hh : IsUnit h) :
+private theorem linear_correction {E : Type} [CommRing E] (x h z : E) (hh : IsUnit h) :
     ∃! d, x + h*d = z := by
   obtain ⟨w,rfl⟩ := hh
   refine ⟨↑w⁻¹ * (z-x), ?_, ?_⟩
@@ -682,7 +670,7 @@ theorem implicit_lift (p : Polynomial R →+* A) (hp : p.Etale) (G : A)
   rw [hred] at hjet
   have he := (taylor p hp (π.comp ρ) u v f hc hx).unique hjet hD₀
   have hu : IsUnit (slope (D G)) := by
-    apply unit_lift (push π ha hb) (push_surj _ _ _ hs) (push_sq _ _ _ h2)
+    apply unit_lift (push π ha hb) (by subst u v; exact QuadraticAlgebra.mapRingHom_surjective π a b hs) (push_sq _ _ _ h2)
     rw [← slope_push]
     change IsUnit (slope (((pushT π ha hb).comp D) G))
     rw [he]
@@ -741,7 +729,9 @@ theorem chart_et {R A : Type} [CommRing R] [CommRing A]
     exact taylor_push hD φ rfl rfl
   have hw : IsUnit (slope (d G)) := by
     unfold d
-    rw [RingHom.comp_apply, slope_push, QuadraticAlgebra.isUnit_iff_norm_isUnit, norm_push]
+    rw [RingHom.comp_apply, slope_push, QuadraticAlgebra.isUnit_iff_norm_isUnit]
+    change IsUnit (QuadraticAlgebra.norm (QuadraticAlgebra.mapRingHom φ a b (slope (D G))))
+    rw [QuadraticAlgebra.norm_mapRingHom]
     exact hn
   obtain ⟨m,n,hm,hn',L,hL,hG,uniq⟩ := implicit_lift p hp G (s.comp e) (s t) π hs h2
     f hsol.1 hsol.2.1 hsol.2.2 d hd hw

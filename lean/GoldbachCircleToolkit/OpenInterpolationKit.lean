@@ -91,15 +91,10 @@ theorem pin_eval (x : ι → K) (i : ι) (a : K) (p : MvPolynomial ι K) :
     · simp [pin,hj]
   exact DFunLike.congr_fun h p
 
-omit [CharZero K] in
 theorem patch (D : MvPolynomial ι K) (F : (ι → K) → K) (N : ℕ)
     (hs : ∀ b, eval b D ≠ 0 → ∀ i : ι,
       ∃ p : Polynomial K, p.natDegree ≤ N ∧ ∀ t : K, eval (Function.update b i t) D ≠ 0 →
         p.eval t = F (Function.update b i t))
-    (gr : ∀ b : ι → K, eval b D ≠ 0 → ∀ i : ι,
-      ∃ (a : Fin (N+1) → K) (L : Fin (N+1) → MvPolynomial ι K),
-        (∀ j, eval (Function.update b i (a j)) D ≠ 0) ∧ ∀ (p : Polynomial K),
-          p.natDegree ≤ N → ∀ x : ι → K, p.eval (x i) = ∑ j, eval x (L j) * p.eval (a j))
     (s : Finset ι) (b : ι → K) (hb : eval b D ≠ 0) :
     ∃ P Q : MvPolynomial ι K, eval b Q ≠ 0 ∧ ∀ x : ι → K,
       (∀ i ∉ s, x i = b i) → eval x Q ≠ 0 → eval x D ≠ 0 ∧ eval x P = F x := by
@@ -111,7 +106,7 @@ theorem patch (D : MvPolynomial ι K) (F : (ι → K) → K) (N : ℕ)
     subst x
     exact ⟨hb,eval_C _⟩
   | @insert i s _ ih =>
-    obtain ⟨a,L,ha,hL⟩ := gr b hb i
+    obtain ⟨a,L,ha,hL⟩ := grid D b hb i N
     choose P Q hQ hP using fun j ↦ ih _ (ha j)
     refine ⟨∑ j, L j * pin i (a j) (P j), D * ∏ j, pin i (a j) (Q j), ?_, ?_⟩
     · rw [map_mul,map_prod]

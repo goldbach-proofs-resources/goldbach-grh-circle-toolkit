@@ -1,6 +1,6 @@
 /-
 Characterize inclusion modulo the square of a finitely generated ideal by all maps carrying it into a Jacobson radical.
-Main results include IdealComparison.le_sup_mul_iff_exists, IdealComparison.map_le_of_le_sup_mul, IdealComparison.le_sup_sq_iff_map_le.
+Main results include IdealComparison.map_le_of_le_sup_mul, IdealComparison.le_sup_sq_iff_map_le.
 Original formalization by ZanyDReam with OpenAI Codex. Apache-2.0.
 -/
 import Mathlib.RingTheory.Nakayama
@@ -18,32 +18,20 @@ namespace GoldbachCircleToolkit.IdealComparison
 
 variable {R S : Type*} [CommRing R] [CommRing S] {I J L : Ideal R}
 
-/-- A single factor congruent to one modulo `L` clears all generators of `I`. -/
-theorem le_sup_mul_iff_exists (hI : I.FG) :
-    I ≤ J ⊔ L * I ↔ ∃ u : R, u - 1 ∈ L ∧ ∀ x ∈ I, u * x ∈ J := by
-  constructor
-  · intro h
-    obtain ⟨u, hu, hle⟩ := Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup
-      (I := L) (N := J) hI le_rfl h
-    exact ⟨u, hu, fun x hx => hle (Submodule.smul_mem_pointwise_smul x u I hx)⟩
-  · rintro ⟨u, hu, hm⟩ x hx
-    have hx' : u * x - (u - 1) * x ∈ J ⊔ L * I :=
-      Ideal.sub_mem _ (Submodule.mem_sup_left (hm x hx))
-        (Submodule.mem_sup_right (Ideal.mul_mem_mul hu hx))
-    simpa only [sub_mul, one_mul, sub_sub_cancel] using hx'
-
 /-- First-order containment gives actual containment after any specialization
 sending the error ideal into the Jacobson radical. -/
 theorem map_le_of_le_sup_mul (hI : I.FG) (h : I ≤ J ⊔ L * I)
     (f : R →+* S) (hf : ∀ x ∈ L, f x ∈ Ring.jacobson S) :
     I.map f ≤ J.map f := by
-  obtain ⟨u, hu, hm⟩ := (le_sup_mul_iff_exists hI).mp h
+  obtain ⟨u, hu, hle⟩ := Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup
+    (I := L) (N := J) hI le_rfl h
   have hu' : IsUnit (f u) := Ideal.isUnit_of_sub_one_mem_jacobson _ (by
     simpa only [map_sub, map_one] using hf _ hu)
   obtain ⟨v, hv⟩ := isUnit_iff_exists_inv'.mp hu'
   rw [Ideal.map_le_iff_le_comap]
   intro x hx
-  have hmem := Ideal.mul_mem_left (J.map f) v (Ideal.mem_map_of_mem f (hm x hx))
+  have hm : u * x ∈ J := hle (Submodule.smul_mem_pointwise_smul x u I hx)
+  have hmem := Ideal.mul_mem_left (J.map f) v (Ideal.mem_map_of_mem f hm)
   rw [map_mul, ← mul_assoc, hv, one_mul] at hmem
   exact hmem
 

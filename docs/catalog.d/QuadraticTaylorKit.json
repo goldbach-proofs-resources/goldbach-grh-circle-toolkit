@@ -5,6 +5,7 @@
   "summary": "Construct an étale parameter chart for a quadratic algebra by square-zero Taylor lifting.",
   "path": "lean/GoldbachCircleToolkit/QuadraticTaylorKit.lean",
   "symbols": [
+    "GoldbachCircleToolkit.QuadraticTaylor.push",
     "GoldbachCircleToolkit.QuadraticTaylor.taylor",
     "GoldbachCircleToolkit.QuadraticTaylor.represent",
     "GoldbachCircleToolkit.QuadraticTaylor.implicit_lift",

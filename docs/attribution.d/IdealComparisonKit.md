@@ -4,10 +4,12 @@ Characterize inclusion modulo the square of a finitely generated ideal by all ma
 
 Finite generation is imposed on the ideal being compared. The target rings vary, so the test also detects the original inclusion modulo the square.
 
+Apply Mathlib’s Nakayama multiplier directly when comparing two systems of generators after specialization.
+
 ## Usage
 
 Import `GoldbachCircleToolkit.IdealComparisonKit` and open `GoldbachCircleToolkit.IdealComparison`.
-The [module](../../lean/GoldbachCircleToolkit/IdealComparisonKit.lean) provides `le_sup_mul_iff_exists`, `map_le_of_le_sup_mul`, `le_sup_sq_iff_map_le`.
+The [module](../../lean/GoldbachCircleToolkit/IdealComparisonKit.lean) provides `map_le_of_le_sup_mul`, `le_sup_sq_iff_map_le`.
 See the [worked example](../../lean/Examples/IdealComparisonKitDemo.lean) for `generatorsModuloSquareDemo`.
 
 ## Attribution

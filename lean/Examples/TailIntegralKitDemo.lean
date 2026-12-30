@@ -3,7 +3,8 @@ import GoldbachCircleToolkit.TailIntegralKit
 
 /-! # Removing a constant background from a test function -/
 
-namespace GoldbachCircleToolkit.TailIntegral
+namespace GoldbachCircleToolkit.TailIntegralExamples
+open TailIntegral
 open MeasureTheory HaarDilation
 
 /-- A constant background contributes zero at every admissible scale.
@@ -23,4 +24,4 @@ theorem constantBackgroundDemo {K : Type*} [Field K] [ValuativeRel K] [Topologic
     hz, zero_add, regularized_shift μ hγ ha hn (tail_compact hl hc),
     regularized_compact μ ha hn hl hc]
 
-end GoldbachCircleToolkit.TailIntegral
+end GoldbachCircleToolkit.TailIntegralExamples

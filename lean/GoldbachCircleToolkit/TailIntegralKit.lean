@@ -153,7 +153,7 @@ theorem regularized_smul (c : ℂ) :
 variable [μ.Regular]
 
 /-- The complex scalar form of substitution in a Haar integral. -/
-theorem integral_dilate (hb : b ≠ 0) (F : K → ℂ) :
+private theorem integral_dilate (hb : b ≠ 0) (F : K → ℂ) :
     (∫ x, F (b*x) ∂μ) = ((modulus K b : ℝ) : ℂ)⁻¹ * ∫ x, F x ∂μ := by
   rw [integral_mul_left μ hb, NNReal.smul_def, NNReal.coe_inv, Complex.real_smul, Complex.ofReal_inv]
 

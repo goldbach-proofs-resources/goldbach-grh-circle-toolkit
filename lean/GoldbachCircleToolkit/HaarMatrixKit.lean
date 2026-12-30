@@ -113,7 +113,7 @@ private lemma diagonal_char (w : ι → K) (hd : (diagonal w).det ≠ 0)
   rw [Measure.pi_pi, Measure.pi_pi, prod_scale w, ← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro i _
-  rw [modulus_eq (hw i)]
+  rw [modulus_eq (hw i), character_mulLeft]
   exact (addEquivAddHaarChar_smul_preimage μ (X := U) (f i)).symm
 
 /-- An invertible matrix acting on column vectors as a continuous additive equivalence. -/

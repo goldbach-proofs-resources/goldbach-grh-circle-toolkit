@@ -2,17 +2,18 @@
   "id": "HaarDilationKit",
   "kind": "lean",
   "stage": "harmonic",
-  "summary": "Compute volume ratios and integral change of variables for additive automorphisms and nonzero field dilations.",
+  "summary": "Extend the distributive Haar character by zero and change variables in vector-valued integrals.",
   "path": "lean/GoldbachCircleToolkit/HaarDilationKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.HaarDilation.modulus",
     "GoldbachCircleToolkit.HaarDilation.modulus_eq",
-    "GoldbachCircleToolkit.HaarDilation.volume_ratio",
+    "GoldbachCircleToolkit.HaarDilation.character_mulLeft",
     "GoldbachCircleToolkit.HaarDilation.integral_equiv",
     "GoldbachCircleToolkit.HaarDilation.integral_mul_left"
   ],
   "import": "GoldbachCircleToolkit.HaarDilationKit",
   "imports": [
+    "Mathlib.MeasureTheory.Measure.Haar.DistribChar",
     "Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar",
     "Mathlib.MeasureTheory.Integral.Bochner.Basic",
     "Mathlib.Topology.Algebra.Ring.Basic"

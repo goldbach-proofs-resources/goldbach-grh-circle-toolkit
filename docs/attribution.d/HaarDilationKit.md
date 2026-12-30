@@ -1,13 +1,13 @@
 # HaarDilationKit
 
-Compute volume ratios and integral change of variables for additive automorphisms and nonzero field dilations.
+Extend the distributive Haar character by zero and change variables in vector-valued integrals.
 
-For a regular additive Haar measure the integral multiplier is the reciprocal volume factor. The volume comparison requires a test set of positive finite measure.
+Use this for changes of variables in local zeta integrals. For volume ratios use Mathlib’s `MeasureTheory.distribHaarChar_eq_div` on a set of positive finite measure. The integral uses the reciprocal multiplier.
 
 ## Usage
 
 Import `GoldbachCircleToolkit.HaarDilationKit` and open `GoldbachCircleToolkit.HaarDilation`.
-The [module](../../lean/GoldbachCircleToolkit/HaarDilationKit.lean) provides `modulus`, `modulus_eq`, `volume_ratio`, `integral_equiv`, `integral_mul_left`.
+The [module](../../lean/GoldbachCircleToolkit/HaarDilationKit.lean) provides `modulus`, `modulus_eq`, `character_mulLeft`, `integral_equiv`, `integral_mul_left`.
 See the [worked example](../../lean/Examples/HaarDilationKitDemo.lean) for `affinePowerDemo`.
 
 ## Attribution

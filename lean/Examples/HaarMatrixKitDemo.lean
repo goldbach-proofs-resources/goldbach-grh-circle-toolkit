@@ -4,7 +4,8 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Misc
 
 /-! # An area-preserving triangular substitution -/
 
-namespace GoldbachCircleToolkit.HaarMatrix
+namespace GoldbachCircleToolkit.HaarMatrixExamples
+open HaarMatrix
 open MeasureTheory Matrix
 
 /-- A shear combined with reciprocal dilations preserves the integral for
@@ -18,4 +19,4 @@ theorem triangularSubstitutionDemo {K : Type*} [Field K] [TopologicalSpace K]
   have hd : d.det = 1 := by simp [d, det_fin_two, hb]
   rw [integral_mulVec μ d (hd.symm ▸ one_ne_zero) F, hd, map_one, inv_one, one_smul]
 
-end GoldbachCircleToolkit.HaarMatrix
+end GoldbachCircleToolkit.HaarMatrixExamples

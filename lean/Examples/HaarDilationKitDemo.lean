@@ -4,7 +4,8 @@ import Mathlib.MeasureTheory.Group.Integral
 
 /-! # Repeated dilation followed by translation -/
 
-namespace GoldbachCircleToolkit.HaarDilation
+namespace GoldbachCircleToolkit.HaarDilationExamples
+open HaarDilation
 open MeasureTheory
 open scoped NNReal
 
@@ -19,4 +20,4 @@ theorem affinePowerDemo {K E : Type*} [Field K] [TopologicalSpace K] [IsTopologi
   rw [integral_mul_left μ (pow_ne_zero n hb) (fun x => F (x + t)),
     integral_add_right_eq_self, map_pow, inv_pow]
 
-end GoldbachCircleToolkit.HaarDilation
+end GoldbachCircleToolkit.HaarDilationExamples

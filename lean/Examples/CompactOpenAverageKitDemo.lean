@@ -3,7 +3,8 @@ import GoldbachCircleToolkit.CompactOpenAverageKit
 
 /-! # Comparing test functions using translation differences -/
 
-namespace GoldbachCircleToolkit.CompactOpenAverage
+namespace GoldbachCircleToolkit.CompactOpenAverageExamples
+open CompactOpenAverage
 open MeasureTheory
 
 /-- If two test functions have equal integrals, any linear map invariant on
@@ -27,4 +28,4 @@ theorem equalImageDemo {K E : Type*} [Field K] [ValuativeRel K] [TopologicalSpac
     change (fun x => F (x+t)) - (fun x => G (x+t)) - (F-G) ∈ LinearMap.ker T
     rw [LinearMap.mem_ker, map_sub, map_sub, map_sub, ht, hu, sub_self]
 
-end GoldbachCircleToolkit.CompactOpenAverage
+end GoldbachCircleToolkit.CompactOpenAverageExamples

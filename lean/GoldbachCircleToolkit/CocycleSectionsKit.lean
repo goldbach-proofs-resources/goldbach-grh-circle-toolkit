@@ -2,8 +2,7 @@
 Identify equivariant sections on a transitive orbit with stabilizer-fixed values.
 Main results include CocycleSections.equivariantSections, CocycleSections.stabilizerFixed, CocycleSections.evaluate_bijective, CocycleSections.evaluationEquiv, CocycleSections.evaluationEquiv_symm_apply.
 Original formalization by ZanyDReam with OpenAI Codex. Apache-2.0.
--/
-/-
+
 Equivariant sections of a linear cocycle over a transitive action.
 
 Evaluation at a base point identifies sections with stabilizer-fixed

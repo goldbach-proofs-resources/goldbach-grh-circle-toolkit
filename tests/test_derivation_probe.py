@@ -511,8 +511,15 @@ USES_EXT = "import GoldbachCircleToolkit.ExtKit\n\nnamespace GoldbachCircleToolk
 
 
 def git(cwd, *args):
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
-                    *args], cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    command = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+               *args]
+    try:
+        subprocess.run(command, cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(
+            f"git {args[0]} failed in {cwd} (exit {exc.returncode}):\n"
+            f"{exc.stderr.strip() or exc.stdout.strip() or 'no output'}"
+        ) from exc
 
 
 @unittest.skipUnless(shutil.which("git"), "needs git")
@@ -521,6 +528,13 @@ class BehindMainTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # This fixture sets its own Git configuration and must ignore injected config pairs.
+        config_count = "GIT_CONFIG_COUNT"
+        if config_count in os.environ:
+            cls.addClassCleanup(os.environ.__setitem__, config_count, os.environ[config_count])
+        else:
+            cls.addClassCleanup(os.environ.pop, config_count, None)
+        os.environ[config_count] = "0"
         cls.tmp = tempfile.TemporaryDirectory()
         t = Path(cls.tmp.name)
         cls.base, cls.head, cls.out = t / "main", t / "pr", t / "probe"

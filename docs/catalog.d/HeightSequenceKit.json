@@ -1,0 +1,20 @@
+{
+  "id": "HeightSequenceKit",
+  "kind": "lean",
+  "stage": "zeta",
+  "summary": "Zero-free good heights from strip zero-count bounds and doubly divergent lower/upper height sequences from unit-interval selection.",
+  "path": "lean/GoldbachCircleToolkit/HeightSequenceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.HeightSequence.exists_goodHeight_of_stripCount",
+    "GoldbachCircleToolkit.HeightSequence.exists_height_sequences"
+  ],
+  "references": [
+    "docs/attribution.d/HeightSequenceKit.md",
+    "lean/Examples/HeightSequenceKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.HeightSequenceKit",
+  "imports": [
+    "GoldbachCircleToolkit.GoodHeightSlotKit",
+    "Mathlib"
+  ]
+}

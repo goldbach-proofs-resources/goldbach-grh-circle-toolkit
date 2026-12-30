@@ -4,10 +4,12 @@ Construct an intertwining equivalence between completely reducible representatio
 
 Use a common finite-dimensional space in characteristic zero. Equality is required on all group elements.
 
+Use the common intertwiner to compare subrepresentations before applying trace rigidity to the full representations.
+
 ## Usage
 
 Import `GoldbachCircleToolkit.TraceRigidityKit` and open `GoldbachCircleToolkit.TraceRigidity`.
-The [module](../../lean/GoldbachCircleToolkit/TraceRigidityKit.lean) provides `brauer`.
+The [module](../../lean/GoldbachCircleToolkit/TraceRigidityKit.lean) provides `stable`, `cr`, `tr`, `restrict`, `cr_sub`, `common_map`, `brauer`.
 See the [worked example](../../lean/Examples/TraceRigidityKitDemo.lean) for `kernelEqDemo`.
 
 ## Attribution

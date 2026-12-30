@@ -5,6 +5,12 @@
   "summary": "Construct an intertwining equivalence between completely reducible representations with equal traces.",
   "path": "lean/GoldbachCircleToolkit/TraceRigidityKit.lean",
   "symbols": [
+    "GoldbachCircleToolkit.TraceRigidity.stable",
+    "GoldbachCircleToolkit.TraceRigidity.cr",
+    "GoldbachCircleToolkit.TraceRigidity.tr",
+    "GoldbachCircleToolkit.TraceRigidity.restrict",
+    "GoldbachCircleToolkit.TraceRigidity.cr_sub",
+    "GoldbachCircleToolkit.TraceRigidity.common_map",
     "GoldbachCircleToolkit.TraceRigidity.brauer"
   ],
   "import": "GoldbachCircleToolkit.TraceRigidityKit",

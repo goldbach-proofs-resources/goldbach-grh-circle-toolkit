@@ -11,14 +11,18 @@ section
 namespace TraceRigidity
 variable {K V H : Type} [Field K] [AddCommGroup V] [Module K V] [Group H]
 
+/-- A subspace preserved by every element of the group. -/
 def stable (a : H →* (V ≃ₗ[K] V)) (P : Submodule K V) :=
   ∀ g : H, ∀ x ∈ P, a g x ∈ P
 
+/-- Complete reducibility expressed through stable complements. -/
 def cr (a : H →* (V ≃ₗ[K] V)) :=
   ∀ P, stable a P → ∃ Q, stable a Q ∧ IsCompl P Q
 
+/-- Trace of a linear automorphism after forgetting its inverse. -/
 noncomputable def tr [FiniteDimensional K V] (u : V ≃ₗ[K] V) := LinearMap.trace K V u.toLinearMap
 
+/-- The induced group action on a stable subspace. -/
 def restrict (a : H →* (V ≃ₗ[K] V)) (P : Submodule K V) (h : stable a P) :
     H →* (P ≃ₗ[K] P) where
   toFun g :=
@@ -196,7 +200,7 @@ theorem cr_sub (a : H →* (V ≃ₗ[K] V)) (ha : cr a)
     rw [← he]
     simpa using hz
 
-theorem tr_split [FiniteDimensional K V] (a : H →* (V ≃ₗ[K] V)) (P Q : Submodule K V)
+private theorem tr_split [FiniteDimensional K V] (a : H →* (V ≃ₗ[K] V)) (P Q : Submodule K V)
     (hp : stable a P) (hq : stable a Q) (hc : IsCompl P Q) (g : H) :
     tr (a g) = tr ((restrict a P hp) g) + tr ((restrict a Q hq) g) := by
   let e := Submodule.prodEquivOfIsCompl P Q hc
@@ -269,7 +273,7 @@ section
 namespace TraceRigidity
 
 theorem raise_rank {K V H : Type} [Field K] [AddCommGroup V] [Module K V] [Group H]
-    [FiniteDimensional K V] (a b : H →* (V ≃ₗ[K] V)) (ha : cr a) (_hb : cr b)
+    [FiniteDimensional K V] (a b : H →* (V ≃ₗ[K] V)) (ha : cr a)
     (f : V →ₗ[K] V) (hf : ∀ g x, f (a g x) = b g (f x))
     (hk : stable a (LinearMap.ker f)) (Q : Submodule K V) (hq : stable b Q)
     (hc : IsCompl (LinearMap.range f) Q) (u : (LinearMap.ker f) →ₗ[K] Q)
@@ -509,7 +513,7 @@ theorem brauer {K V H : Type} [Field K] [CharZero K] [Group H] [AddCommGroup V]
     have : Nontrivial ↥(LinearMap.ker f) := Submodule.nontrivial_iff_ne_bot.mpr h
     obtain ⟨u,hu,hu0⟩ := common_map _ _ (cr_sub a ha _ hk) (cr_sub b hb Q hq)
       (residual_trace a b ha ht f hf hk hr Q hq hc)
-    obtain ⟨f',hf',hgt⟩ := raise_rank a b ha hb f hf hk Q hq hc u hu hu0
+    obtain ⟨f',hf',hgt⟩ := raise_rank a b ha f hf hk Q hq hc u hu hu0
     exact hgt.not_ge (hmax (show finrank K (LinearMap.range f') ∈ S from ⟨f',hf',rfl⟩))
   have hfi := LinearMap.ker_eq_bot.mp hker
   exact ⟨LinearEquiv.ofBijective f ⟨hfi, LinearMap.injective_iff_surjective.mp hfi⟩,hf⟩

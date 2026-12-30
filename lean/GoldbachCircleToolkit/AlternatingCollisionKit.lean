@@ -1,6 +1,6 @@
 /-
 Build nonzero invariant tensors from compatible pairings or a determinant-one action on an exterior square.
-Main results include ExteriorInvariants.good_pair, ExteriorInvariants.good_volume, ExteriorInvariants.good_reindex, ExteriorInvariants.good_sigma, ExteriorInvariants.good_repeat.
+Main results include AlternatingCollision.good_pair, AlternatingCollision.good_volume, AlternatingCollision.good_reindex, AlternatingCollision.good_sigma, AlternatingCollision.good_repeat.
 Original formalization by ZanyDReam with OpenAI Codex. Apache-2.0.
 -/
 import Mathlib
@@ -8,7 +8,7 @@ import Mathlib
 namespace GoldbachCircleToolkit
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 abbrev W (n : ℕ) := {p : Fin n × Fin n // p.1 < p.2}
 
@@ -26,11 +26,11 @@ def Good {K G C I : Type} [Field K] [Group G] [Fintype I] [DecidableEq I]
     ∀ (g : G) (w : Pairs d c), (∑ z : Pairs d c, x z * ∏ i : I,
       (R (c i) g (w i).1 (z i).1 * R (c i) g (w i).2 (z i).2)) = x w
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 private def pairEquiv (n : ℕ) : ((W n ⊕ W n) ⊕ Fin n) ≃ Fin n × Fin n where
   toFun := Sum.elim (Sum.elim (fun p => p.val) (fun p => p.val.swap)) (fun i => (i, i))
@@ -88,14 +88,14 @@ theorem wedge_one (K : Type) [Field K] (n : ℕ) :
     have hne' : i.val.1 ≠ j.val.2 ∨ i.val.2 ≠ j.val.1 := by omega
     rcases hne with h₁|h₁ <;> rcases hne' with h₂|h₂ <;> simp [h,h₁,h₂]
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 open Matrix in
-theorem wedge_det {K : Type} [Field K] [CharZero K] [IsAlgClosed K] {n : ℕ}
+theorem wedge_det {K : Type} [Field K] [NeZero (2 : K)] {n : ℕ}
     (A : Matrix (Fin n) (Fin n) K) (ha : A.det = 1) : (wedge A).det = 1 := by
   rcases subsingleton_or_nontrivial (Fin n) with h | h
   · let : IsEmpty (W n) := ⟨fun p => p.property.ne (Subsingleton.elim _ _)⟩
@@ -154,21 +154,17 @@ theorem wedge_det {K : Type} [Field K] [CharZero K] [IsAlgClosed K] {n : ℕ}
     simp only [map_mul] at hh
     apply mul_left_cancel₀ ht
     rw [mul_one]
-    apply mul_right_cancel₀ (hD i 2 (by norm_num))
+    apply mul_right_cancel₀ (hD i 2 (NeZero.ne _))
     rw [← hh, mul_comm]
   · intro M N hM hN
     change φ (M.val * N.val) = 1
     rw [map_mul, hM, hN, one_mul]
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
-
-theorem card_w (n : ℕ) : Fintype.card (W n) = Nat.choose n 2 := by
-  unfold W
-  rw [Fintype.card_subtype, Fintype.card_product_filter_lt, Fintype.card_fin]
+namespace AlternatingCollision
 
 theorem orbits {I : Type} [Fintype I] (σ : Equiv.Perm I)
     (hi : ∀ i, σ (σ i) = i) (hn : ∀ i, σ i ≠ i) :
@@ -200,11 +196,11 @@ theorem orbits {I : Type} [Fintype I] (σ : Equiv.Perm I)
     · exact ⟨⟨⟨i, (mem i).mpr h⟩, false⟩, rfl⟩
   exact ⟨S, Equiv.ofBijective f ⟨inj, surj⟩, fun _ => ⟨rfl, rfl⟩⟩
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 open Finset
 
 variable {K α β : Type} [Field K]
@@ -289,11 +285,11 @@ theorem good_pair {K G C : Type} [Field K] [CharZero K] [Group G]
     rw [hg g] at h
     exact h
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 theorem good_reindex {K G C I J : Type} [Field K] [Group G]
     [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
@@ -330,11 +326,11 @@ theorem good_reindex {K G C I J : Type} [Field K] [Group G]
     exact (e.prod_comp (fun j => R (c j) g (w j).1 (z j).1 *
       R (c j) g (w j).2 (z j).2)).symm
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 open Finset
 
 theorem good_sigma {K G C I : Type} [Field K] [Group G] [Fintype I] [DecidableEq I]
@@ -392,11 +388,11 @@ theorem good_sigma {K G C I : Type} [Field K] [Group G] [Fintype I] [DecidableEq
       _ = ∏ i, ∑ v, F i v := (Fintype.prod_sum F).symm
       _ = X w := prod_congr rfl (fun i _ => hfix i g (e w i))
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 theorem good_repeat {K G C I : Type} [Field K] [Group G]
     [Fintype I] [DecidableEq I] (d : C → ℕ)
@@ -409,11 +405,11 @@ theorem good_repeat {K G C I : Type} [Field K] [Group G]
   refine good_reindex d R _ e ?_
   exact good_sigma (J := fun _ : Fin k => I) d R (fun _ _ => c) (fun _ => h)
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 section
-namespace ExteriorInvariants
+namespace AlternatingCollision
 
 open Matrix
 
@@ -505,7 +501,7 @@ theorem good_volume {G C : Type} [Group G] (d : C → ℕ)
   rw [vol_one,Matrix.det_one] at h0
   exact one_ne_zero h0
 
-end ExteriorInvariants
+end AlternatingCollision
 end
 
 end GoldbachCircleToolkit

@@ -6,8 +6,8 @@ For the pairing supply a bijective matrix preserved by the two actions and dimen
 
 ## Usage
 
-Import `GoldbachCircleToolkit.AlternatingCollisionKit` and open `GoldbachCircleToolkit.ExteriorInvariants`.
-The [module](../../lean/GoldbachCircleToolkit/AlternatingCollisionKit.lean) provides `good_pair`, `good_volume`, `good_reindex`, `good_sigma`, `good_repeat`.
+Import `GoldbachCircleToolkit.AlternatingCollisionKit` and open `GoldbachCircleToolkit.AlternatingCollision`.
+The [module](../../lean/GoldbachCircleToolkit/AlternatingCollisionKit.lean) provides `wedge`, `wedge_mul`, `wedge_one`, `wedge_det`, `good_pair`, `good_volume`, `good_reindex`, `good_sigma`, `good_repeat`.
 See the [worked example](../../lean/Examples/AlternatingCollisionKitDemo.lean) for `volumeTriplesDemo`.
 
 ## Attribution

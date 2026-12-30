@@ -12,11 +12,13 @@ namespace ExactTrace
 variable {k U V W : Type} [Field k] [AddCommGroup U] [Module k U]
   [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 
+/-- An intertwiner has stable image under the target endomorphism. -/
 theorem stable (A : Module.End k U) (B : Module.End k V) (f : U →ₗ[k] V)
     (hf : f.comp A = B.comp f) : ∀ x ∈ LinearMap.range f, B x ∈ LinearMap.range f := by
   rintro _ ⟨u,rfl⟩
   exact ⟨A u, DFunLike.congr_fun hf u⟩
 
+/-- Trace of the target endomorphism restricted to the image of the intertwiner. -/
 noncomputable def rt (A : Module.End k U) (B : Module.End k V) (f : U →ₗ[k] V)
     (hf : f.comp A = B.comp f) : k :=
   LinearMap.trace k (LinearMap.range f) (B.restrict (stable A B f hf))

@@ -7,7 +7,7 @@ The iterated socle minimizes the quotient dimension. Zero layers are allowed, so
 ## Usage
 
 Import `GoldbachCircleToolkit.SocleLayersKit` and open `GoldbachCircleToolkit.SocleLayers`.
-The [module](../../lean/GoldbachCircleToolkit/SocleLayersKit.lean) provides `classify`.
+The [module](../../lean/GoldbachCircleToolkit/SocleLayersKit.lean) provides `Stable`, `Soc`, `Layer`, `Short`, `next_layer`, `advance`, `restrict_layer`, `classify`.
 See the [worked example](../../lean/Examples/SocleLayersKitDemo.lean) for `shortSupDemo`.
 
 ## Attribution

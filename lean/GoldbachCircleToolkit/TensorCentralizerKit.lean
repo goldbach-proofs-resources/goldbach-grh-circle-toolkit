@@ -23,6 +23,7 @@ namespace GoldbachCircleToolkit
 section
 namespace TensorCentralizer
 
+/-- Words indexing the standard basis of a tensor power. -/
 abbrev W (d m : ℕ) := Fin m → Fin d
 variable {K : Type} [Field K] {d f v : ℕ}
 
@@ -64,6 +65,7 @@ section
 namespace TensorCentralizer
 open MvPolynomial
 
+/-- Determinant of the generic square matrix. -/
 noncomputable def δ (K : Type) [Field K] (d : ℕ) : MvPolynomial (Fin d × Fin d) K :=
   (Matrix.of fun i j : Fin d ↦ (X (i,j) : MvPolynomial _ K)).det
 
@@ -76,7 +78,7 @@ theorem eval_δ {K : Type} [Field K] {d : ℕ} (g : Matrix (Fin d) (Fin d) K) :
   simp
 
 set_option maxHeartbeats 650000 in
-theorem density {K : Type} [Field K] [CharZero K] {d : ℕ}
+theorem density {K : Type} [Field K] [Infinite K] {d : ℕ}
     (P : MvPolynomial (Fin d × Fin d) K)
     (hp : ∀ g : Matrix (Fin d) (Fin d) K, IsUnit g →
       eval (fun z => g z.1 z.2) P = 0) : P = 0 := by

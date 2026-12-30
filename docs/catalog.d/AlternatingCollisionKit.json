@@ -5,11 +5,15 @@
   "summary": "Build nonzero invariant tensors from compatible pairings or a determinant-one action on an exterior square.",
   "path": "lean/GoldbachCircleToolkit/AlternatingCollisionKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.ExteriorInvariants.good_pair",
-    "GoldbachCircleToolkit.ExteriorInvariants.good_volume",
-    "GoldbachCircleToolkit.ExteriorInvariants.good_reindex",
-    "GoldbachCircleToolkit.ExteriorInvariants.good_sigma",
-    "GoldbachCircleToolkit.ExteriorInvariants.good_repeat"
+    "GoldbachCircleToolkit.AlternatingCollision.wedge",
+    "GoldbachCircleToolkit.AlternatingCollision.wedge_mul",
+    "GoldbachCircleToolkit.AlternatingCollision.wedge_one",
+    "GoldbachCircleToolkit.AlternatingCollision.wedge_det",
+    "GoldbachCircleToolkit.AlternatingCollision.good_pair",
+    "GoldbachCircleToolkit.AlternatingCollision.good_volume",
+    "GoldbachCircleToolkit.AlternatingCollision.good_reindex",
+    "GoldbachCircleToolkit.AlternatingCollision.good_sigma",
+    "GoldbachCircleToolkit.AlternatingCollision.good_repeat"
   ],
   "import": "GoldbachCircleToolkit.AlternatingCollisionKit",
   "imports": [

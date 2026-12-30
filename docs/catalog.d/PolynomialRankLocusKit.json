@@ -1,0 +1,23 @@
+{
+  "id": "PolynomialRankLocusKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Find a single principal open on which a finite family of rectangular matrices preserves its ranks under specialization.",
+  "path": "lean/GoldbachCircleToolkit/PolynomialRankLocusKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PolynomialRankLocus.rank_le_of_ker_le",
+    "GoldbachCircleToolkit.PolynomialRankLocus.exists_rank_locus",
+    "GoldbachCircleToolkit.PolynomialRankLocus.eventually_rank_eq_generic",
+    "GoldbachCircleToolkit.PolynomialRankLocus.eventually_rank_dominates"
+  ],
+  "references": [
+    "docs/attribution.d/PolynomialRankLocusKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.FieldTheory.RatFunc.Basic",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+  ],
+  "import": "GoldbachCircleToolkit.PolynomialRankLocusKit"
+}

@@ -70,7 +70,7 @@ private lemma shear_char (i j : ι) (hij : i ≠ j) (c : K)
   have ht := char_invol (e.trans F) hcomp
   rwa [addEquivAddHaarChar_trans, char_invol F hf, mul_one] at ht
 
-omit [T2Space K] [SecondCountableTopology K] [Fintype ι] in
+omit [T2Space K] [SecondCountableTopology K] [Fintype ι] [MeasurableSpace K] [BorelSpace K] in
 private lemma prod_scale (w : ι → K) (s : Finset ι) :
     (modulus K (∏ i ∈ s, w i) : ℝ≥0∞) = ∏ i ∈ s, (modulus K (w i) : ℝ≥0∞) := by
   induction s using Finset.induction_on with

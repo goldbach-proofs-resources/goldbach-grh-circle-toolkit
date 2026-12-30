@@ -140,7 +140,7 @@ theorem regularized_add (hγ : TailCharacter γ) (ha : a ≠ 0) (hf : HasTail γ
   filter_upwards with x
   ring
 
-omit [μ.IsAddHaarMeasure] in
+omit [μ.IsAddHaarMeasure] [BorelSpace K] in
 theorem regularized_smul (c : ℂ) :
     regularized μ γ a (fun x => c * F x) = c * regularized μ γ a F := by
   unfold regularized

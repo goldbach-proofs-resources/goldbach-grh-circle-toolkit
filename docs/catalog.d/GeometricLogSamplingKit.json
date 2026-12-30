@@ -1,0 +1,26 @@
+{
+  "id": "GeometricLogSamplingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Compare logarithmic mass on a half-open interval with counts on a scaled geometric grid. One-sided bounds use right coverage or multiplicative separation. Exact log q per cell, with at most one boundary cell lost. 对数测度、几何采样与超水平集计数。",
+  "path": "lean/GoldbachCircleToolkit/GeometricLogSamplingKit.lean",
+  "import": "GoldbachCircleToolkit.GeometricLogSamplingKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.GeometricLogSampling.logMass",
+    "GoldbachCircleToolkit.GeometricLogSampling.hits",
+    "GoldbachCircleToolkit.GeometricLogSampling.Persists",
+    "GoldbachCircleToolkit.GeometricLogSampling.grid",
+    "GoldbachCircleToolkit.GeometricLogSampling.logMass_le_hits",
+    "GoldbachCircleToolkit.GeometricLogSampling.hits_le_logMass",
+    "GoldbachCircleToolkit.GeometricLogSampling.grid_separated",
+    "GoldbachCircleToolkit.GeometricLogSampling.grid_covers",
+    "GoldbachCircleToolkit.GeometricLogSampling.geometric_compare"
+  ],
+  "references": [
+    "lean/Examples/GeometricLogSamplingKitDemo.lean",
+    "docs/attribution.d/GeometricLogSamplingKit.md"
+  ]
+}

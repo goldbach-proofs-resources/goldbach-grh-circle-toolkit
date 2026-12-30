@@ -1,0 +1,21 @@
+{
+  "id": "TailIntegralKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Regularize locally constant functions with multiplicative tails by subtracting a dilated copy.",
+  "path": "lean/GoldbachCircleToolkit/TailIntegralKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TailIntegral.HasTail",
+    "GoldbachCircleToolkit.TailIntegral.regularized",
+    "GoldbachCircleToolkit.TailIntegral.regularized_compact",
+    "GoldbachCircleToolkit.TailIntegral.regularized_scale",
+    "GoldbachCircleToolkit.TailIntegral.regularized_shift",
+    "GoldbachCircleToolkit.TailIntegral.regularized_independent"
+  ],
+  "import": "GoldbachCircleToolkit.TailIntegralKit",
+  "imports": [
+    "GoldbachCircleToolkit.HaarDilationKit",
+    "GoldbachCircleToolkit.CompactOpenAverageKit",
+    "Mathlib.Tactic.Ring"
+  ]
+}

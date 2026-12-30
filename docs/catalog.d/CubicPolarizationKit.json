@@ -1,0 +1,28 @@
+{
+  "id": "CubicPolarizationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Describe the possible cubic coefficients of arcs with given tangent and recover the symmetric sum of a triadditive map by finite differences.",
+  "path": "lean/GoldbachCircleToolkit/CubicPolarizationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubicPolarization.polarRow",
+    "GoldbachCircleToolkit.CubicPolarization.cubicValue",
+    "GoldbachCircleToolkit.CubicPolarization.arcPolynomial",
+    "GoldbachCircleToolkit.CubicPolarization.arc_coefficients",
+    "GoldbachCircleToolkit.CubicPolarization.attainable_cubic_iff",
+    "GoldbachCircleToolkit.CubicPolarization.radical_iff_fixed_cubic",
+    "GoldbachCircleToolkit.CubicPolarization.thirdDifference",
+    "GoldbachCircleToolkit.CubicPolarization.cubic_polarization",
+    "GoldbachCircleToolkit.CubicPolarization.cubic_polarization_symm_right",
+    "GoldbachCircleToolkit.CubicPolarization.cyclic_sum_eq_zero"
+  ],
+  "references": [
+    "docs/attribution.d/CubicPolarizationKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Coeff",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.Tactic.Abel"
+  ],
+  "import": "GoldbachCircleToolkit.CubicPolarizationKit"
+}

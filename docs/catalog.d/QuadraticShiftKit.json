@@ -1,0 +1,17 @@
+{
+  "id": "QuadraticShiftKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Rewrite differences of shifted quadratic norms as an affine trace and cancel the constant for equal-norm shifts.",
+  "path": "lean/GoldbachCircleToolkit/QuadraticShiftKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.QuadraticShift.norm_shift_difference",
+    "GoldbachCircleToolkit.QuadraticShift.norm_sub_sub_norm_sub"
+  ],
+  "references": [
+    "docs/attribution.d/QuadraticShiftKit.md",
+    "lean/Examples/QuadraticShiftKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.QuadraticShiftKit",
+  "imports": ["Mathlib.Algebra.QuadraticAlgebra.Basic", "Mathlib.Tactic.Ring"]
+}

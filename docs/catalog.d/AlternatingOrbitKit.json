@@ -1,0 +1,19 @@
+{
+  "id": "AlternatingOrbitKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Construct integer weights cancelling invariant functions for a finite family of commuting involutions.",
+  "path": "lean/GoldbachCircleToolkit/AlternatingOrbitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.AlternatingOrbit.difference_pairing",
+    "GoldbachCircleToolkit.AlternatingOrbit.exists_weights"
+  ],
+  "import": "GoldbachCircleToolkit.AlternatingOrbitKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+    "Mathlib.Algebra.Module.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.List.Nodup"
+  ]
+}

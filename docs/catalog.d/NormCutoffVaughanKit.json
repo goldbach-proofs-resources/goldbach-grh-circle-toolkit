@@ -1,0 +1,20 @@
+{
+  "stage": "assemble",
+  "import": "GoldbachCircleToolkit.NormCutoffVaughanKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Ring"
+  ],
+  "id": "NormCutoffVaughanKit",
+  "summary": "Vaughan decomposition in a commutative convolution ring and a product-norm cutoff for finite divisor sums.",
+  "symbols": [
+    "GoldbachCircleToolkit.NormCutoffVaughan.decomposition",
+    "GoldbachCircleToolkit.NormCutoffVaughan.short_convolution_eq_zero"
+  ],
+  "path": "lean/GoldbachCircleToolkit/NormCutoffVaughanKit.lean",
+  "references": [
+    "docs/attribution.d/NormCutoffVaughanKit.md",
+    "lean/Examples/NormCutoffVaughanKitDemo.lean"
+  ],
+  "kind": "lean"
+}

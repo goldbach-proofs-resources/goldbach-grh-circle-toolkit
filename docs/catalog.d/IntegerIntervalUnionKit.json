@@ -1,0 +1,26 @@
+{
+  "id": "IntegerIntervalUnionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Count the union of equal-width half-open integer intervals from capped adjacent gaps. Compute the exact gain when the width grows by one and show it is nonincreasing. Accept signed starts and sorted lists with repetitions.",
+  "path": "lean/GoldbachCircleToolkit/IntegerIntervalUnionKit.lean",
+  "import": "GoldbachCircleToolkit.IntegerIntervalUnionKit",
+  "imports": [
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Algebra.BigOperators.Group.List.Basic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.IntegerIntervalUnion.covered",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.gaps",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.cappedSum",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.longer",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.mem_covered",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.card_insert_least",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.card_of_pairwise",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.card_eq",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.card_succ",
+    "GoldbachCircleToolkit.IntegerIntervalUnion.marginal_antitone"
+  ]
+}

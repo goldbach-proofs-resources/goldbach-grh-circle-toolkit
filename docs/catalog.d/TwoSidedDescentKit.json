@@ -1,0 +1,20 @@
+{
+  "id": "TwoSidedDescentKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Descend functions invariant under left and right translations to a labeled quotient.",
+  "path": "lean/GoldbachCircleToolkit/TwoSidedDescentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoSidedDescent.Invariant",
+    "GoldbachCircleToolkit.TwoSidedDescent.invariant_iff",
+    "GoldbachCircleToolkit.TwoSidedDescent.unique_descent",
+    "GoldbachCircleToolkit.TwoSidedDescent.invariantSpace",
+    "GoldbachCircleToolkit.TwoSidedDescent.pullbackEquiv"
+  ],
+  "import": "GoldbachCircleToolkit.TwoSidedDescentKit",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker",
+    "Mathlib.Algebra.Module.Pi",
+    "Mathlib.Algebra.Module.Submodule.Equiv"
+  ]
+}

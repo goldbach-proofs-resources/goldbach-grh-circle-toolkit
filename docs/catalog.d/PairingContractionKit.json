@@ -1,0 +1,20 @@
+{
+  "id": "PairingContractionKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Separate two four-index arrays using local row and column probes over a commutative semiring.",
+  "path": "lean/GoldbachCircleToolkit/PairingContractionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairingContraction.retraction_of_local_pairings",
+    "GoldbachCircleToolkit.PairingContraction.retraction_of_is_unit"
+  ],
+  "references": [
+    "docs/attribution.d/PairingContractionKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Matrix.Mul",
+    "Mathlib.LinearAlgebra.Prod"
+  ],
+  "import": "GoldbachCircleToolkit.PairingContractionKit"
+}

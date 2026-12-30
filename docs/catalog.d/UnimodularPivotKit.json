@@ -1,0 +1,21 @@
+{
+  "id": "UnimodularPivotKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Replace a row of generators modulo an ideal by a weighted pivot using cross minors and a unimodular linear combination.",
+  "path": "lean/GoldbachCircleToolkit/UnimodularPivotKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.UnimodularPivot.minors_iff",
+    "GoldbachCircleToolkit.UnimodularPivot.scalar_unique",
+    "GoldbachCircleToolkit.UnimodularPivot.span_sup_eq"
+  ],
+  "references": [
+    "docs/attribution.d/UnimodularPivotKit.md"
+  ],
+  "imports": [
+    "Mathlib.RingTheory.Ideal.Span",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.UnimodularPivotKit"
+}

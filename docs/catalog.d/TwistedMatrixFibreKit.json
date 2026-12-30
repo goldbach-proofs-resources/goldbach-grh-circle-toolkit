@@ -1,0 +1,21 @@
+{
+  "id": "TwistedMatrixFibreKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Eliminate vector variables through a rectangular matrix and a coordinatewise ring automorphism, with an explicit inverse.",
+  "path": "lean/GoldbachCircleToolkit/TwistedMatrixFibreKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwistedMatrixFibre.solution_iff",
+    "GoldbachCircleToolkit.TwistedMatrixFibre.fibreEquiv",
+    "GoldbachCircleToolkit.TwistedMatrixFibre.fibre_equiv_apply",
+    "GoldbachCircleToolkit.TwistedMatrixFibre.fibre_equiv_symm_apply"
+  ],
+  "references": [
+    "docs/attribution.d/TwistedMatrixFibreKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Ring.Equiv",
+    "Mathlib.Data.Matrix.Mul"
+  ],
+  "import": "GoldbachCircleToolkit.TwistedMatrixFibreKit"
+}

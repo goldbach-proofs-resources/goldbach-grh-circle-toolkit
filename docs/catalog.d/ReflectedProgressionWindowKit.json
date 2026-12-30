@@ -1,0 +1,24 @@
+{
+  "id": "ReflectedProgressionWindowKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Reindexes clipped affine reflections as progression windows, then transfers continuous progression estimates to discrete weighted row sums with an explicit variation and rounding cost.",
+  "path": "lean/GoldbachCircleToolkit/ReflectedProgressionWindowKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.reflected_modEq_iff",
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.sum_rows_eq",
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.variation_mono_left",
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.norm_weighted_rows_le",
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.abs_progression_card_sub_length",
+    "GoldbachCircleToolkit.ReflectedProgressionWindow.norm_weighted_rows_sub_mean_le"
+  ],
+  "import": "GoldbachCircleToolkit.ReflectedProgressionWindowKit",
+  "imports": [
+    "GoldbachCircleToolkit.AbelSummationKit",
+    "GoldbachCircleToolkit.ResidueClassCountKit"
+  ],
+  "references": [
+    "lean/Examples/ReflectedProgressionWindowKitDemo.lean",
+    "docs/attribution.d/ReflectedProgressionWindowKit.md"
+  ]
+}

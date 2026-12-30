@@ -1,0 +1,25 @@
+{
+  "id": "ThreeTermSliceKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "有限交换群三项等差平均在独立商群各纤维上的偏差平方和界，含两两互素模数和指定余类的加权估计",
+  "path": "lean/GoldbachCircleToolkit/ThreeTermSliceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ThreeTermSlice.Independent",
+    "GoldbachCircleToolkit.ThreeTermSlice.average",
+    "GoldbachCircleToolkit.ThreeTermSlice.slice",
+    "GoldbachCircleToolkit.ThreeTermSlice.weighted_slice_sq_le",
+    "GoldbachCircleToolkit.ThreeTermSlice.slice_variance_le",
+    "GoldbachCircleToolkit.ThreeTermSlice.selected_slice_sq_le",
+    "GoldbachCircleToolkit.ThreeTermSlice.residues",
+    "GoldbachCircleToolkit.ThreeTermSlice.residues_independent",
+    "GoldbachCircleToolkit.ThreeTermSlice.cyclic_slice_variance_le"
+  ],
+  "references": [
+    "docs/attribution.d/ThreeTermSliceKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ThreeTermSliceKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "NormalPowerInterpolationKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Interpolate normal operator orbits on real and complex Hilbert spaces. Obtain sharp integral-power and adjustable maximum bounds from geometric support for nonnegative log-convex sequences, including zero endpoints.",
+  "path": "lean/GoldbachCircleToolkit/NormalPowerInterpolationKit.lean",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "GoldbachCircleToolkit.NormalPowerInterpolationKit.geometric_support",
+    "GoldbachCircleToolkit.NormalPowerInterpolationKit.discrete_interpolation",
+    "GoldbachCircleToolkit.NormalPowerInterpolationKit.norm_log_convex",
+    "GoldbachCircleToolkit.NormalPowerInterpolationKit.norm_pow_interpolation",
+    "GoldbachCircleToolkit.NormalPowerInterpolationKit.norm_pow_le_max"
+  ],
+  "references": [
+    "lean/Examples/NormalPowerInterpolationKitDemo.lean",
+    "docs/attribution.d/NormalPowerInterpolationKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.NormalPowerInterpolationKit"
+}

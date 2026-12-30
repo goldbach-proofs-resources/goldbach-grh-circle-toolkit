@@ -1,0 +1,20 @@
+{
+  "id": "PrimeSupportCountKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Finite counts with prescribed or restricted prime factors. Encodes cumulative exponents by a subset and bounds the tail of distinct prime divisors by a factorial moment. Includes an explicit small-order count for odd moduli.",
+  "path": "lean/GoldbachCircleToolkit/PrimeSupportCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeSupportCount.card_fixed_support_le_choose",
+    "GoldbachCircleToolkit.PrimeSupportCount.card_many_prime_divisors_le",
+    "GoldbachCircleToolkit.PrimeSupportCount.card_supported_le"
+  ],
+  "references": [
+    "docs/attribution.d/PrimeSupportCountKit.md",
+    "docs/literature/digests/erdos-1950-integers-power-prime.md"
+  ],
+  "import": "GoldbachCircleToolkit.PrimeSupportCountKit",
+  "imports": [
+    "GoldbachCircleToolkit.BrunPureSieveKit"
+  ]
+}

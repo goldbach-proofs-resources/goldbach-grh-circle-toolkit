@@ -4,7 +4,7 @@
     "Mathlib.Tactic.Ring"
   ],
   "stage": "assemble",
-  "summary": "Quadratic norm identity and a Bézout criterion for the image of projection and determinant coordinates.",
+  "summary": "A B\u00e9zout criterion for the image of quadratic projection and determinant coordinates.",
   "path": "lean/GoldbachCircleToolkit/QuadraticDeterminantCoordinatesKit.lean",
   "import": "GoldbachCircleToolkit.QuadraticDeterminantCoordinatesKit",
   "references": [
@@ -13,7 +13,6 @@
   ],
   "id": "QuadraticDeterminantCoordinatesKit",
   "symbols": [
-    "GoldbachCircleToolkit.QuadraticDeterminantCoordinates.norm_projection",
     "GoldbachCircleToolkit.QuadraticDeterminantCoordinates.lattice_iff"
   ]
 }

@@ -7,12 +7,6 @@ def projection {R : Type*} [CommRing R] (D x y a b : R) : R := x*a-D*y*b
 def determinant {R : Type*} [CommRing R] (x y a b : R) : R := x*b-y*a
 def correction {R : Type*} [CommRing R] (D x y u v : R) : R := x*v+D*y*u
 
-theorem norm_projection {R : Type*} [CommRing R] (D x y a b : R) :
-    normForm D (projection D x y a b) (determinant x y a b) =
-      normForm D x y * normForm D a b := by
-  unfold normForm projection determinant
-  ring
-
 theorem lattice_iff {R : Type*} [CommRing R] (D x y u v t d : R) (e : u*x+v*y=1) :
     normForm D x y ∣ t+correction D x y u v*d ↔ ∃ a b, projection D x y a b=t ∧ determinant x y a b=d := by
   constructor

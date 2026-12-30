@@ -1,17 +1,24 @@
 /-
-Copyright (c) 2026 tfdbwv565-hash. All rights reserved.
+Copyright (c) 2026 tfdbwv565-hash.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Two-term additive-energy slices defeat sub-polynomial bounds for the standard cubics.
 
 The module defines the fully cross-disjoint two-term slice `slice2Off` of an integral
 polynomial `P` on a finite window `s` at level `c`, and the energy hypothesis `hEnergy`:
-a power bound in the window size valid for every positive exponent. It then proves that
-`hEnergy` is false for the shifted cube families and quantitatively refutes exponents
-below two:
+a power bound uniform in windows and levels for every positive exponent.
+The hypothesis appears in upstream goldbach-proofs PR #8113, in
+`Conjectures/Goldbach/CubicEnergyNegatives.lean`.
+
+For any fixed integral polynomial of degree at most three, the pigeonhole argument
+already rules out every exponent below one. On `Icc 1 n`, there are at least
+`n(n-1)(n-2)(n-3)` cross-disjoint ordered quadruples with all entries distinct,
+and only `O_P(n^3)` possible differences. Some level therefore has size
+`Ω_P(n)`. The fixed-cubic results below are instances with explicit constructions.
+The quadratic lower bound concerns a family whose polynomial changes with the window:
 
 * the taxicab-line identity `(6s-5)^3 + (3s+2)^3 = (6s-3)^3 + (3s-6)^3 + 126` makes the
-  slice of `X^3` at level `126` grow linearly in the window size, so `not_hEnergy_X3`
+  slice of `X^3` at level `126` grow linearly in the window size, so `hEnergy`
   fails at exponent one half; the same holds for every constant shift and every translate
   of `X^3`;
 * point-symmetric cubics pair up through the centre: for odd `P` the shifted form
@@ -24,23 +31,28 @@ The concrete cross-disjoint witness for `(X-20)^3` at level zero is `((3,37),(7,
 Originally drafted for a research task of the upstream Goldbach repository (PR #8113,
 closed unmerged); this file is adapted to the toolkit's pure-Mathlib Tier-1 layout.
 -/
-import Mathlib
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 open BigOperators Finset Polynomial
 
 namespace GoldbachCircleToolkit.CubicEnergyNegatives
 
 /-- The two-term slice: ordered pairs of ordered pairs with P-sum difference c. -/
-def slice2 (P : Polynomial ℤ) (x9 : Finset ℕ) (c : ℤ) :
+def slice2 (P : Polynomial ℤ) (window : Finset ℕ) (c : ℤ) :
     Finset ((ℕ × ℕ) × (ℕ × ℕ)) :=
-  ((x9 ×ˢ x9) ×ˢ (x9 ×ˢ x9)).filter (fun q : (ℕ × ℕ) × (ℕ × ℕ) =>
+  ((window ×ˢ window) ×ˢ (window ×ˢ window)).filter (fun q : (ℕ × ℕ) × (ℕ × ℕ) =>
     P.eval (q.1.1 : ℤ) + P.eval (q.1.2 : ℤ) - P.eval (q.2.1 : ℤ)
       - P.eval (q.2.2 : ℤ) = c)
 
-/-- Two-term slice, fully cross-disjoint: the four coordinates are pairwise distinct. -/
-def slice2Off (P : Polynomial ℤ) (x9 : Finset ℕ) (c : ℤ) :
+/-- Two-term slice, fully cross-disjoint: each coordinate of the first pair differs from both coordinates of the second. -/
+def slice2Off (P : Polynomial ℤ) (window : Finset ℕ) (c : ℤ) :
     Finset ((ℕ × ℕ) × (ℕ × ℕ)) :=
-  (slice2 P x9 c).filter (fun q : (ℕ × ℕ) × (ℕ × ℕ) =>
+  (slice2 P window c).filter (fun q : (ℕ × ℕ) × (ℕ × ℕ) =>
     q.1.1 ≠ q.2.1 ∧ q.1.1 ≠ q.2.2 ∧ q.1.2 ≠ q.2.1 ∧ q.1.2 ≠ q.2.2)
 
 /-- Additive-energy hypothesis: a power bound with every positive exponent. -/
@@ -55,7 +67,7 @@ def hEnergy (P : Polynomial ℤ) : Prop :=
 
 /-- Pointwise oddness follows from the composition identity `P.comp (-X) = -P`
 (using `eval_comp` and negation-of-polynomial evaluation). -/
-lemma eval_neg_of_odd (P : Polynomial ℤ) (hP : P.comp (-Polynomial.X) = -P) (t : ℤ) :
+private lemma eval_neg_of_odd (P : Polynomial ℤ) (hP : P.comp (-Polynomial.X) = -P) (t : ℤ) :
     P.eval (-t) = -P.eval t := by
   classical
   have h1 : P.eval (-t) = P.eval ((-Polynomial.X).eval t) := by rw [eval_neg, eval_X]
@@ -165,45 +177,9 @@ private lemma coe_add_reflm (m n : ℕ) (hmn : n ≤ m - 1) :
   have h : n ≤ 2 * m := by omega
   omega
 
-/-- `Icc 1 b = range b |>.image ((·+1))`: the explicit bijection used below. -/
-lemma Icc_one_eq_image_range (b : ℕ) :
-    Finset.Icc 1 b = (Finset.range b).image (fun i => i + 1) := by
-  classical
-  ext n
-  simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨n - 1, by omega, by omega⟩
-  · rintro ⟨i, hi, rfl⟩
-    omega
-
-/-- `Icc 1 b` bijects with `range b` via `i + 1`, so its card is `b`. -/
-lemma card_Icc_one (b : ℕ) (_hb : 1 ≤ b) : (Finset.Icc 1 b).card = b := by
-  classical
-  rw [Icc_one_eq_image_range,
-    Finset.card_image_of_injective _ (fun _ _ h => Nat.succ_inj.mp h), Finset.card_range]
-
-/-- `(Icc a b).card = b - a + 1` for `a ≤ b`, via the `range`-image bijection. -/
-lemma card_Icc_le (a b : ℕ) (hab : a ≤ b) : (Icc a b).card = b - a + 1 := by
-  classical
-  obtain ⟨d, rfl⟩ : ∃ d, b = a + d := ⟨b - a, by omega⟩
-  have hI : Finset.Icc a (a + d) = (Finset.range (d + 1)).image (fun i => a + i) := by
-    classical
-    ext n
-    simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
-    constructor
-    · rintro ⟨h1, h2⟩
-      exact ⟨n - a, by omega, by omega⟩
-    · rintro ⟨i, hi, rfl⟩
-      omega
-  rw [hI, Finset.card_image_of_injective _ (fun _ _ h => by simpa using h),
-    Finset.card_range]
-  omega
-
 /-- **Main quantitative theorem.** For every odd `P`, centre `m ≥ 2`, offset `z`: the
 cross-distinct two-term slice of `Q = P(X-m)+z` at `0` on the window `Icc 1 (2m-1)` has at
-least `(m-1)(m-2)` elements. Since `|Icc 1 (2m-1)| = 2m-1`, any power bound
-`(slice2Off Q s c).card ≤ C * |s|^θ` valid on these windows forces `θ ≥ 2 - o(1)`. -/
+least `(m-1)(m-2)` elements. Since `|Icc 1 (2m-1)| = 2m-1`, a power bound uniform in the varying polynomial and window requires exponent at least two. -/
 theorem card_slice2Off_odd_shift (P : Polynomial ℤ) (hP : P.comp (-Polynomial.X) = -P)
     (m : ℕ) (hm : 2 ≤ m) (z : ℤ) :
     (m - 1) * (m - 2) ≤
@@ -211,7 +187,6 @@ theorem card_slice2Off_odd_shift (P : Polynomial ℤ) (hP : P.comp (-Polynomial.
   classical
   set D := (Icc 1 (m - 1) ×ˢ Icc 1 (m - 1)).filter
     (fun p : ℕ × ℕ => p.1 ≠ p.2) with hD
-  have h1m : 1 ≤ m - 1 := by omega
   have hcardD : D.card = (m - 1) * (m - 2) := by
     rw [hD]
     have hsub : (Icc 1 (m - 1)).image (fun n : ℕ => (n, n)) ⊆
@@ -237,7 +212,7 @@ theorem card_slice2Off_odd_shift (P : Polynomial ℤ) (hP : P.comp (-Polynomial.
       Finset.card_image_of_injective _ (fun x y h => by
         simp only [Prod.mk.injEq] at h
         exact h.left),
-      card_Icc_one (m - 1) h1m]
+      Nat.card_Icc, show m - 1 + 1 - 1 = m - 1 by omega]
     obtain ⟨k, rfl⟩ : ∃ k, m = k + 2 := ⟨m - 2, by omega⟩
     have h9 : (k + 1) * (k + 1) = (k + 1) * k + (k + 1) := by
       rw [Nat.succ_mul, Nat.mul_comm]
@@ -381,7 +356,7 @@ theorem exists_linear_violation (C : ℝ) (hC : (0 : ℝ) < C) :
       rw [h1] at hc
       exact hc
     have hsc : ((Icc 1 (2 * m - 1) : Finset ℕ).card : ℝ) = (2 : ℝ) * m - 1 := by
-      rw [card_Icc_one (2 * m - 1) (by omega)]
+      rw [Nat.card_Icc, show (2 * m - 1) + 1 - 1 = (2 * m - 1) by omega]
       exact h2
     rw [hsc]
     nlinarith
@@ -488,7 +463,7 @@ theorem slice2Off_X3_family (K : ℕ) (hK : 3 ≤ K) :
     obtain ⟨h2, _⟩ := h1
     omega
   have hcard : (Icc 3 K).card = K - 2 := by
-    rw [card_Icc_le 3 K (by omega)]
+    rw [Nat.card_Icc]
     omega
   have hle : (Finset.image g (Icc 3 K)) ⊆
       slice2Off ((Polynomial.X : Polynomial ℤ) ^ (3 : ℕ)) (Icc 1 (6 * K)) (126 : ℤ) :=
@@ -520,7 +495,7 @@ theorem not_hEnergy_X3 : ¬ hEnergy ((Polynomial.X : Polynomial ℤ) ^ (3 : ℕ)
     rw [← h1]
     exact_mod_cast h
   have hsc : ((Icc 1 (6 * K) : Finset ℕ).card : ℝ) = 6 * K := by
-    rw [card_Icc_one (6 * K) (by omega)]
+    rw [Nat.card_Icc, show (6 * K) + 1 - 1 = (6 * K) by omega]
     norm_cast
   have hsq : (6 * (K : ℝ)) ^ ((1 : ℝ) / 2) ≤ 3 * Real.sqrt K := by
     rw [← Real.sqrt_eq_rpow, Real.sqrt_mul (by positivity : (0 : ℝ) ≤ (6 : ℝ))]
@@ -643,7 +618,7 @@ theorem not_hEnergy_X3_shift (m : ℕ) (z : ℤ) :
     obtain ⟨h2, _⟩ := h1
     omega
   have hcard : (Icc 3 K).card = K - 2 := by
-    rw [card_Icc_le 3 K (by omega)]
+    rw [Nat.card_Icc]
     omega
   have hsub : Finset.image g (Icc 3 K) ⊆
       slice2Off (((Polynomial.X : Polynomial ℤ) - Polynomial.C (m : ℤ)) ^ (3 : ℕ)
@@ -665,7 +640,7 @@ theorem not_hEnergy_X3_shift (m : ℕ) (z : ℤ) :
     exact_mod_cast h2
   have hb := hbound S 126
   have hcw : (Icc 1 (6 * K)).card = 6 * K := by
-    rw [card_Icc_one (6 * K) (by omega)]
+    rw [Nat.card_Icc, show (6 * K) + 1 - 1 = (6 * K) by omega]
   have hsc1 : S.card ≤ 6 * K := by
     rw [hS]
     exact (Finset.card_image_le.trans (Nat.le_of_eq hcw))
@@ -754,7 +729,7 @@ theorem not_hEnergy_symm_cubic_uniform (a : ℤ) :
   have hq2 : (m : ℝ) * m / 2 ≤ (m : ℝ) * m - 3 * m + 2 := by nlinarith
   use m, hm2
   have hsc : ((Icc 1 (2 * m - 1) : Finset ℕ).card : ℝ) = (2 : ℝ) * (m : ℝ) - 1 := by
-    rw [card_Icc_one (2 * m - 1) (by omega)]
+    rw [Nat.card_Icc, show (2 * m - 1) + 1 - 1 = (2 * m - 1) by omega]
     rw [Nat.cast_sub (show (1 : ℕ) ≤ 2 * m by omega)]
     push_cast
     ring

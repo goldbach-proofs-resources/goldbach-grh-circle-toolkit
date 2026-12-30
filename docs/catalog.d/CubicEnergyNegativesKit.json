@@ -2,7 +2,7 @@
   "id": "CubicEnergyNegativesKit",
   "kind": "lean",
   "stage": "polynomial",
-  "summary": "Two-term additive-energy slices of shifted cubics: the taxicab-line identity forces linear slice growth at level 126, symmetric cubics carry (m-1)(m-2) cross-disjoint pairs on Icc 1 (2m-1), and the sub-polynomial hEnergy hypothesis fails for X^3, its translates and symmetric cubics.",
+  "summary": "Explicit fixed-level cubic slice families and a uniform quadratic lower bound along a varying symmetric family.",
   "path": "lean/GoldbachCircleToolkit/CubicEnergyNegativesKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.CubicEnergyNegatives.slice2",
@@ -22,6 +22,11 @@
   ],
   "import": "GoldbachCircleToolkit.CubicEnergyNegativesKit",
   "imports": [
-    "Mathlib"
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
   ]
 }

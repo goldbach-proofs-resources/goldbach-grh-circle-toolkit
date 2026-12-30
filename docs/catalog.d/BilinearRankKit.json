@@ -5,7 +5,6 @@
   "summary": "Control the rank of a bilinear form pulled back by two independent maps via the codimensions of their images.",
   "path": "lean/GoldbachCircleToolkit/BilinearRankKit.lean",
   "symbols": [
-    "GoldbachCircleToolkit.BilinearRank.rankCompAdd",
     "GoldbachCircleToolkit.BilinearRank.rankLossExact",
     "GoldbachCircleToolkit.BilinearRank.rankLoss",
     "GoldbachCircleToolkit.BilinearRank.rankUpper",

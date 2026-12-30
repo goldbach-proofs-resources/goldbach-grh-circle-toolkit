@@ -20,7 +20,7 @@ variable {K V W X Y : Type*} [Field K]
 
 /-- Composition loses exactly the dimension of the part of the first
 image killed by the second map. Only the middle space needs finite dimension. -/
-theorem rankCompAdd (f : X →ₗ[K] V) (h : V →ₗ[K] W) :
+private theorem rankCompAdd (f : X →ₗ[K] V) (h : V →ₗ[K] W) :
     finrank K (h.comp f).range + finrank K ↥(f.range ⊓ h.ker) = finrank K f.range := by
   rw [LinearMap.range_comp]
   have he := (h.comp f.range.subtype).finrank_range_add_finrank_ker

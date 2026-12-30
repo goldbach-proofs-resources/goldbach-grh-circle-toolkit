@@ -7,7 +7,8 @@ The two spaces supporting the original form are finite-dimensional over a field.
 ## Usage
 
 Import `GoldbachCircleToolkit.BilinearRankKit` and open `GoldbachCircleToolkit.BilinearRank`.
-The [module](../../lean/GoldbachCircleToolkit/BilinearRankKit.lean) provides `rankCompAdd`, `rankLossExact`, `rankLoss`, `rankUpper`, `fullRank_iff`.
+The [module](../../lean/GoldbachCircleToolkit/BilinearRankKit.lean) provides `rankLossExact`, `rankLoss`, `rankUpper`, `fullRank_iff`.
+For rank–nullity on a single subspace, see `RankDefectRecovery.restricted_rank` in [RankDefectRecoveryKit](../../lean/GoldbachCircleToolkit/RankDefectRecoveryKit.lean).
 See the [worked example](../../lean/Examples/BilinearRankKitDemo.lean) for `diagonalPullbackDemo`, `sharpLossDemo`.
 
 ## Attribution

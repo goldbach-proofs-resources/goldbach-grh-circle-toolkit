@@ -15,11 +15,12 @@ variable {K V H : Type} [Field K] [AddCommGroup V] [Module K V] [Group H]
 def stable (a : H →* (V ≃ₗ[K] V)) (P : Submodule K V) :=
   ∀ g : H, ∀ x ∈ P, a g x ∈ P
 
-/-- Complete reducibility expressed through stable complements. -/
+/-- Complete reducibility expressed through stable complements. Compare
+`IsSemisimpleModule` for the module over the group algebra. -/
 def cr (a : H →* (V ≃ₗ[K] V)) :=
   ∀ P, stable a P → ∃ Q, stable a Q ∧ IsCompl P Q
 
-/-- Trace of a linear automorphism after forgetting its inverse. -/
+/-- Apply Mathlib’s `LinearMap.trace` to the underlying linear map of an automorphism. -/
 noncomputable def tr [FiniteDimensional K V] (u : V ≃ₗ[K] V) := LinearMap.trace K V u.toLinearMap
 
 /-- The induced group action on a stable subspace. -/

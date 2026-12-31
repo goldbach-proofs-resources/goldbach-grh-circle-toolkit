@@ -162,6 +162,133 @@ theorem chebyshev_psi_sub_theta_bounds {x : ℝ} (hx : 2 ≤ x) :
           field_simp [hlog2.ne']
   exact ⟨sub_nonneg.mpr (Chebyshev.theta_le_psi x), hmain⟩
 
+private theorem chebyshev_psi_sub_theta_le_split_powers {x : ℝ} (hx : 2 ≤ x) :
+    Chebyshev.psi x - Chebyshev.theta x ≤
+      Real.log 4 * Real.sqrt x +
+        Real.log 4 * (x ^ (1 / 3 : ℝ) + x ^ (1 / 4 : ℝ) +
+          (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ)) := by
+  have hx0 : 0 < x := by linarith
+  have hx1 : 1 ≤ x := by linarith
+  have hlog : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  have hdiv : 0 ≤ Real.log x / Real.log 2 := div_nonneg hlog hlog2.le
+  set N : ℕ := ⌊Real.log x / Real.log 2⌋₊
+  have hNle : (N : ℝ) ≤ Real.log x / Real.log 2 := Nat.floor_le hdiv
+  have hdiff : Chebyshev.psi x - Chebyshev.theta x =
+      ∑ n ∈ Finset.Icc 2 N, Chebyshev.theta (x ^ ((1 : ℝ) / n)) := by
+    rw [Chebyshev.psi_eq_theta_add_sum_theta hx]
+    ring
+  have hsplit : (∑ n ∈ Finset.Icc 2 N, Chebyshev.theta (x ^ ((1 : ℝ) / n))) ≤
+      Chebyshev.theta (x ^ ((1 : ℝ) / 2)) +
+        ∑ n ∈ Finset.Icc 3 N, Chebyshev.theta (x ^ ((1 : ℝ) / n)) := by
+    let f : ℕ → ℝ := fun n => Chebyshev.theta (x ^ ((1 : ℝ) / n))
+    by_cases hN : 2 ≤ N
+    · have h2 : Finset.Icc 3 N = Finset.Ioc 2 N := Finset.Icc_succ_left_eq_Ioc 2 N
+      calc (∑ n ∈ Finset.Icc 2 N, Chebyshev.theta (x ^ ((1 : ℝ) / n)))
+          = f 2 + ∑ n ∈ Finset.Ioc 2 N, f n :=
+            (Finset.add_sum_Ioc_eq_sum_Icc (f := f) hN).symm
+        _ = Chebyshev.theta (x ^ ((1 : ℝ) / 2)) +
+              ∑ n ∈ Finset.Icc 3 N, f n := by
+            rw [h2]
+            norm_num [f]
+        _ ≤ _ := le_rfl
+    · have hempty : Finset.Icc 2 N = ∅ := Finset.Icc_eq_empty (by omega)
+      rw [hempty, Finset.sum_empty]
+      exact add_nonneg (Chebyshev.theta_nonneg _)
+        (Finset.sum_nonneg fun _ _ => Chebyshev.theta_nonneg _)
+  have hsq : Chebyshev.theta (x ^ ((1 : ℝ) / 2)) ≤ Real.log 4 * Real.sqrt x := by
+    calc Chebyshev.theta (x ^ ((1 : ℝ) / 2))
+        ≤ Real.log 4 * x ^ ((1 : ℝ) / 2) :=
+          Chebyshev.theta_le_log4_mul_x (Real.rpow_nonneg hx0.le ((1 : ℝ) / 2))
+      _ = Real.log 4 * Real.sqrt x := by rw [Real.sqrt_eq_rpow]
+  have hterm : ∀ n ∈ Finset.Icc 3 N,
+      Chebyshev.theta (x ^ ((1 : ℝ) / n)) ≤ Real.log 4 * x ^ ((1 : ℝ) / n) := by
+    intro n _
+    exact Chebyshev.theta_le_log4_mul_x (Real.rpow_nonneg hx0.le ((1 : ℝ) / n))
+  have hsum1 : (∑ n ∈ Finset.Icc 3 N, Chebyshev.theta (x ^ ((1 : ℝ) / n))) ≤
+      Real.log 4 * ∑ n ∈ Finset.Icc 3 N, x ^ ((1 : ℝ) / n) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum hterm
+  have hmon : ∀ n : ℕ, 5 ≤ n → x ^ ((1 : ℝ) / n) ≤ x ^ (1 / 5 : ℝ) := by
+    intro n hn
+    have hn5 : (5 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hnpos : (0 : ℝ) < (n : ℝ) := by linarith
+    have hexp : (1 : ℝ) / (n : ℝ) ≤ 1 / 5 := by
+      rw [div_le_div_iff₀ hnpos (by norm_num)]
+      linarith
+    exact Real.rpow_le_rpow_of_exponent_le hx1 hexp
+  have hsum2 : (∑ n ∈ Finset.Icc 3 N, x ^ ((1 : ℝ) / n)) ≤
+      x ^ (1 / 3 : ℝ) + x ^ (1 / 4 : ℝ) + (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ) := by
+    by_cases hN : 3 ≤ N
+    · let g : ℕ → ℝ := fun n => x ^ ((1 : ℝ) / n)
+      have hsplit3 : (∑ n ∈ Finset.Icc 3 N, g n) = g 3 + ∑ n ∈ Finset.Icc 4 N, g n := by
+        have h1 : (∑ n ∈ Finset.Icc 3 N, g n) = g 3 + ∑ n ∈ Finset.Ioc 3 N, g n :=
+          (Finset.add_sum_Ioc_eq_sum_Icc (f := g) hN).symm
+        rwa [← Finset.Icc_succ_left_eq_Ioc 3 N] at h1
+      have hg3 : (∑ n ∈ Finset.Icc 3 N, x ^ ((1 : ℝ) / n)) = g 3 + ∑ n ∈ Finset.Icc 4 N, g n :=
+        hsplit3
+      by_cases hN4 : 4 ≤ N
+      · have hsplit4 : (∑ n ∈ Finset.Icc 4 N, g n) = g 4 + ∑ n ∈ Finset.Icc 5 N, g n := by
+          have h1 : (∑ n ∈ Finset.Icc 4 N, g n) = g 4 + ∑ n ∈ Finset.Ioc 4 N, g n :=
+            (Finset.add_sum_Ioc_eq_sum_Icc (f := g) hN4).symm
+          rwa [← Finset.Icc_succ_left_eq_Ioc 4 N] at h1
+        rw [hg3, hsplit4]
+        dsimp only [g]
+        have htail : (∑ n ∈ Finset.Icc 5 N, x ^ ((1 : ℝ) / n)) ≤
+            ((Finset.Icc 5 N).card : ℝ) * x ^ (1 / 5 : ℝ) := by
+          calc (∑ n ∈ Finset.Icc 5 N, x ^ ((1 : ℝ) / n))
+              ≤ ∑ _n ∈ Finset.Icc 5 N, x ^ (1 / 5 : ℝ) :=
+                Finset.sum_le_sum (fun n hn => hmon n (Finset.mem_Icc.mp hn).1)
+            _ = ((Finset.Icc 5 N).card : ℝ) * x ^ (1 / 5 : ℝ) := by
+                simp [Finset.sum_const, nsmul_eq_mul]
+        have hcard : ((Finset.Icc 5 N).card : ℝ) ≤ Real.log x / Real.log 2 := by
+          rw [Nat.card_Icc]
+          have hc : ((N + 1 - 5 : ℕ) : ℝ) ≤ (N : ℝ) :=
+            by exact_mod_cast (by omega : N + 1 - 5 ≤ N)
+          linarith
+        have hmul : ((Finset.Icc 5 N).card : ℝ) * x ^ (1 / 5 : ℝ) ≤
+            (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ) :=
+          mul_le_mul_of_nonneg_right hcard (Real.rpow_nonneg hx0.le _)
+        linarith
+      · have hempty : Finset.Icc 4 N = ∅ := Finset.Icc_eq_empty (by omega)
+        rw [hg3, hempty, Finset.sum_empty]
+        dsimp only [g]
+        have h1 : 0 ≤ x ^ (1 / 4 : ℝ) := Real.rpow_nonneg hx0.le _
+        have h2 : 0 ≤ (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ) :=
+          mul_nonneg hdiv (Real.rpow_nonneg hx0.le _)
+        linarith
+    · have hempty : Finset.Icc 3 N = ∅ := Finset.Icc_eq_empty (by omega)
+      rw [hempty, Finset.sum_empty]
+      have h1 : 0 ≤ x ^ (1 / 3 : ℝ) := Real.rpow_nonneg hx0.le _
+      have h2 : 0 ≤ x ^ (1 / 4 : ℝ) := Real.rpow_nonneg hx0.le _
+      have h3 : 0 ≤ (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ) :=
+        mul_nonneg hdiv (Real.rpow_nonneg hx0.le _)
+      linarith
+  calc Chebyshev.psi x - Chebyshev.theta x
+      = ∑ n ∈ Finset.Icc 2 N, Chebyshev.theta (x ^ ((1 : ℝ) / n)) := hdiff
+    _ ≤ Chebyshev.theta (x ^ ((1 : ℝ) / 2)) +
+          ∑ n ∈ Finset.Icc 3 N, Chebyshev.theta (x ^ ((1 : ℝ) / n)) := hsplit
+    _ ≤ Real.log 4 * Real.sqrt x +
+          Real.log 4 * ∑ n ∈ Finset.Icc 3 N, x ^ ((1 : ℝ) / n) :=
+        add_le_add hsq hsum1
+    _ ≤ Real.log 4 * Real.sqrt x +
+          Real.log 4 * (x ^ (1 / 3 : ℝ) + x ^ (1 / 4 : ℝ) +
+            (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ)) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hsum2 hlog4)
+
+/-- Take the better of the existing cubic tail bound and the bound obtained by
+separating the cube and fourth powers from powers of order at least five. -/
+theorem chebyshev_psi_sub_theta_le_min {x : ℝ} (hx : 2 ≤ x) :
+    chebPsiSum x - chebThetaSum x ≤ Real.log 4 * Real.sqrt x +
+      min (2 * x ^ (1 / 3 : ℝ) * Real.log x)
+        (Real.log 4 * (x ^ (1 / 3 : ℝ) + x ^ (1 / 4 : ℝ) +
+          (Real.log x / Real.log 2) * x ^ (1 / 5 : ℝ))) := by
+  rw [add_min]
+  refine le_min (chebyshev_psi_sub_theta_bounds hx).2 ?_
+  rw [chebPsiSum_eq_chebyshev, chebThetaSum_eq_chebyshev]
+  exact chebyshev_psi_sub_theta_le_split_powers hx
+
 /-- Generic transfer from an explicit error bound on `psi(x) - x` to an explicit
 error bound on `theta(x) - x` for all `x >= 2`. -/
 theorem theta_err_le_of_psi_err {x E : ℝ} (hx : 2 ≤ x) (hpsi : |chebPsiSum x - x| ≤ E) :

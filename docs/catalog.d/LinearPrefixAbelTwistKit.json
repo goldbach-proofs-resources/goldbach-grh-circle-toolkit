@@ -1,0 +1,25 @@
+{
+  "id": "LinearPrefixAbelTwistKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Transfer length-linear complex prefix bounds to complex weights with controlled weighted forward differences, with explicit Mellin and additive phase cost 1+abs(t)+abs(theta)*X.",
+  "path": "lean/GoldbachCircleToolkit/LinearPrefixAbelTwistKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.linear_prefix_weighted",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.linear_prefix_twist",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_norm",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_step",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_weighted_step",
+    "GoldbachCircleToolkit.LinearPrefixAbelTwist.twist_eq_cpow"
+  ],
+  "references": [
+    "docs/attribution.d/LinearPrefixAbelTwistKit.md",
+    "lean/Examples/LinearPrefixAbelTwistKitDemo.lean"
+  ],
+  "imports": [
+    "GoldbachCircleToolkit.AbelSummationKit",
+    "GoldbachCircleToolkit.LocalPhaseSamplingKit"
+  ],
+  "import": "GoldbachCircleToolkit.LinearPrefixAbelTwistKit"
+}

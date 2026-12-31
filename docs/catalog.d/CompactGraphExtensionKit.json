@@ -1,0 +1,17 @@
+{
+  "id": "CompactGraphExtensionKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Extend a homomorphism uniquely along a dense homomorphism by closing its graph.",
+  "path": "lean/GoldbachCircleToolkit/CompactGraphExtensionKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CompactGraphExtension.isClosedMap_fst_on",
+    "GoldbachCircleToolkit.CompactGraphExtension.existsUnique_extension",
+    "GoldbachCircleToolkit.CompactGraphExtension.existsUnique_extension_of_finite_range"
+  ],
+  "import": "GoldbachCircleToolkit.CompactGraphExtensionKit",
+  "imports": [
+    "Mathlib.Topology.Algebra.Group.ClosedSubgroup",
+    "Mathlib.Topology.Maps.Proper.Basic"
+  ]
+}

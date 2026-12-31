@@ -1,0 +1,30 @@
+{
+  "id": "OctagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Octagonal numbers 0, 1, 8, 21, 40, ...: the additive recurrence, the identity octagonal n + 2n = 3n^2, the description n + 6 * choose n 2, strict monotonicity and the parity pattern.",
+  "path": "lean/GoldbachCircleToolkit/OctagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Octagonal.octagonal",
+    "GoldbachCircleToolkit.Octagonal.octagonal_zero",
+    "GoldbachCircleToolkit.Octagonal.octagonal_one",
+    "GoldbachCircleToolkit.Octagonal.octagonal_two",
+    "GoldbachCircleToolkit.Octagonal.octagonal_three",
+    "GoldbachCircleToolkit.Octagonal.octagonal_four",
+    "GoldbachCircleToolkit.Octagonal.octagonal_succ",
+    "GoldbachCircleToolkit.Octagonal.octagonal_add_two_mul_self",
+    "GoldbachCircleToolkit.Octagonal.octagonal_eq_add_choose",
+    "GoldbachCircleToolkit.Octagonal.octagonal_strictMono",
+    "GoldbachCircleToolkit.Octagonal.octagonal_mod_two",
+    "GoldbachCircleToolkit.Octagonal.odd_octagonal_iff",
+    "GoldbachCircleToolkit.Octagonal.even_octagonal_iff"
+  ],
+  "references": [
+    "lean/Examples/OctagonalKitDemo.lean",
+    "docs/attribution.d/OctagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OctagonalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

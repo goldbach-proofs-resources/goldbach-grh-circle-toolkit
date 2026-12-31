@@ -1,0 +1,23 @@
+{
+  "id": "WeightedRationalBandKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Converts local interval mass bounds into weighted affine and rational band bounds. Reciprocal denominators pay the interval-width term, and a bilinear theorem permits different left and right weights.",
+  "path": "lean/GoldbachCircleToolkit/WeightedRationalBandKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedRationalBand.gap_div_le",
+    "GoldbachCircleToolkit.WeightedRationalBand.affineBand",
+    "GoldbachCircleToolkit.WeightedRationalBand.sum_affineBand_le",
+    "GoldbachCircleToolkit.WeightedRationalBand.sum_ratioBand_le",
+    "GoldbachCircleToolkit.WeightedRationalBand.sum_pair_ratioBand_le"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedRationalBandKit",
+  "imports": [
+    "GoldbachCircleToolkit.PrimeProductRatioFibersKit",
+    "GoldbachCircleToolkit.SumBiUnionBoundKit"
+  ],
+  "references": [
+    "lean/Examples/WeightedRationalBandKitDemo.lean",
+    "docs/attribution.d/WeightedRationalBandKit.md"
+  ]
+}

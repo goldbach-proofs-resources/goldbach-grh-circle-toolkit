@@ -1,0 +1,15 @@
+{
+  "id": "ExactTraceKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Split a trace at the middle of an exact pair of intertwining maps and evaluate weighted diagonal traces.",
+  "path": "lean/GoldbachCircleToolkit/ExactTraceKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ExactTrace.mid",
+    "GoldbachCircleToolkit.ExactTrace.diagonal"
+  ],
+  "import": "GoldbachCircleToolkit.ExactTraceKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

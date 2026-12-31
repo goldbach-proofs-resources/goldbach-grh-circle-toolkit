@@ -1,0 +1,27 @@
+{
+  "id": "CubeSumKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Sums of the first n cubes: the recurrence, Nicomachus' identity 4*cubeSum n = (n(n+1))^2, the triangular-number-square formula, perfect-square property and strict monotonicity.",
+  "path": "lean/GoldbachCircleToolkit/CubeSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubeSum.cubeSum",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_zero",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_one",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_two",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_three",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_succ",
+    "GoldbachCircleToolkit.CubeSum.four_mul_cubeSum",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_eq_choose_sq",
+    "GoldbachCircleToolkit.CubeSum.isSquare_cubeSum",
+    "GoldbachCircleToolkit.CubeSum.cubeSum_strictMono"
+  ],
+  "references": [
+    "lean/Examples/CubeSumKitDemo.lean",
+    "docs/attribution.d/CubeSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CubeSumKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

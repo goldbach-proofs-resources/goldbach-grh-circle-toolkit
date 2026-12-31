@@ -1,0 +1,23 @@
+{
+  "id": "DegreeCharacterKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Build characters from integer degrees, control compact subgroups and eliminate finite images of divisible groups.",
+  "path": "lean/GoldbachCircleToolkit/DegreeCharacterKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DegreeCharacter.degreeCharacter",
+    "GoldbachCircleToolkit.DegreeCharacter.isOpen_ker",
+    "GoldbachCircleToolkit.DegreeCharacter.compact_le_ker_of_torsionFree",
+    "GoldbachCircleToolkit.DegreeCharacter.compact_le_ker",
+    "GoldbachCircleToolkit.DegreeCharacter.eq_one_of_finite_range_of_surjective_pow",
+    "GoldbachCircleToolkit.DegreeCharacter.torus_eq_one_of_finite_range"
+  ],
+  "import": "GoldbachCircleToolkit.DegreeCharacterKit",
+  "imports": [
+    "Mathlib.Algebra.Group.Torsion",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "Mathlib.Topology.Algebra.OpenSubgroup",
+    "Mathlib.Topology.LocallyConstant.Basic"
+  ]
+}

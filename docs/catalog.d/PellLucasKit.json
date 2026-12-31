@@ -1,0 +1,27 @@
+{
+  "id": "PellLucasKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Pell-Lucas (companion Pell) numbers 2, 2, 6, 14, 34, ...: the recurrence, the expression pellLucas n = 2 (pell (n+1) − pell n), evenness, and the norm identity pellLucas n^2 − 8 pell n^2 = 4(−1)^n over the integers.",
+  "path": "lean/GoldbachCircleToolkit/PellLucasKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PellLucas.pellLucas",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_zero",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_one",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_two",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_three",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_add_two",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_eq",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_even",
+    "GoldbachCircleToolkit.PellLucas.pellLucas_sq_sub_eight_mul_pell_sq"
+  ],
+  "references": [
+    "lean/Examples/PellLucasKitDemo.lean",
+    "docs/attribution.d/PellLucasKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PellLucasKit",
+  "imports": [
+    "GoldbachCircleToolkit.PellNumbersKit",
+    "Mathlib"
+  ]
+}

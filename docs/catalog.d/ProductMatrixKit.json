@@ -1,0 +1,19 @@
+{
+  "id": "ProductMatrixKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Compose finite coordinatewise matrix products and compute Gram matrices after reindexing.",
+  "path": "lean/GoldbachCircleToolkit/ProductMatrixKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProductMatrix.product",
+    "GoldbachCircleToolkit.ProductMatrix.product_mul",
+    "GoldbachCircleToolkit.ProductMatrix.surjective_mulVec",
+    "GoldbachCircleToolkit.ProductMatrix.bijective_mulVec",
+    "GoldbachCircleToolkit.ProductMatrix.reindexed_gram"
+  ],
+  "import": "GoldbachCircleToolkit.ProductMatrixKit",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+  ]
+}

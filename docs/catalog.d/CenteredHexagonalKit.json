@@ -1,0 +1,31 @@
+{
+  "id": "CenteredHexagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Centered hexagonal numbers 1, 7, 19, 37, 61, ...: the recurrence, the descriptions 3n(n+1)+1, 1 + 6 * choose (n+1) 2 and (n+1)^3 - n^3, strict monotonicity, oddness, and the telescoping sum identity that the first n centered hexagonal numbers sum to n^3.",
+  "path": "lean/GoldbachCircleToolkit/CenteredHexagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_zero",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_one",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_two",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_three",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_four",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_five",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_succ",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_eq_add_choose",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_eq_cube_sub_cube",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_strictMono",
+    "GoldbachCircleToolkit.CenteredHexagonal.centeredHexagonal_mod_two",
+    "GoldbachCircleToolkit.CenteredHexagonal.odd_centeredHexagonal",
+    "GoldbachCircleToolkit.CenteredHexagonal.sum_centeredHexagonal"
+  ],
+  "references": [
+    "lean/Examples/CenteredHexagonalKitDemo.lean",
+    "docs/attribution.d/CenteredHexagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredHexagonalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

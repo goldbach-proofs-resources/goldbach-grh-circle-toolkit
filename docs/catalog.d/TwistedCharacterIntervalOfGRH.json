@@ -1,0 +1,20 @@
+{
+  "id": "TwistedCharacterIntervalOfGRH",
+  "kind": "lean",
+  "stage": "major-arcs",
+  "summary": "显式假设 GRH 时，非主狄利克雷特征的扭曲区间和满足以右端点上界 X 为参数的平方根估计。可直接传入 TwistedGRH.GRHH 的证明，无需导入 Main。",
+  "path": "lean/TwistedPrimeSumGRH/TwistedCharacterIntervalOfGRH.lean",
+  "symbols": [
+    "norm_sum_Ioc_le_of"
+  ],
+  "references": [
+    "docs/attribution.d/TwistedCharacterInterval.md"
+  ],
+  "import": "TwistedPrimeSumGRH.TwistedCharacterIntervalOfGRH",
+  "imports": [
+    "Mathlib",
+    "Conjectures.EmberEdisonNumberTheory.OeisLindelofDirichletFromGrh.Littlewood",
+    "Conjectures.EmberEdisonNumberTheory.HalfIntegerPerron.AnalyticNumberTheory.DirichletSeries.HalfIntegerPerron",
+    "Conjectures.EmberEdisonNumberTheory.HalfIntegerPerron.AnalyticNumberTheory.DirichletSeries.PerronRectangle"
+  ]
+}

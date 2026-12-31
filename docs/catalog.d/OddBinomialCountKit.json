@@ -1,0 +1,22 @@
+{
+  "id": "OddBinomialCountKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "The number of odd entries in row n of Pascal's triangle equals 2 raised to the number of 1 bits in the binary expansion of n, equivalently 2 to the sum of the base-2 digits. The proof uses the one-step Lucas congruence modulo 2 to derive the parity recurrences for rows 2n and 2n+1 and then counts the odd coefficients by splitting the parity indicator sum over even and odd indices.",
+  "path": "lean/GoldbachCircleToolkit/OddBinomialCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OddBinomialCount.oddBinomialCount",
+    "GoldbachCircleToolkit.OddBinomialCount.binaryWeight",
+    "GoldbachCircleToolkit.OddBinomialCount.oddBinomialCount_eq_two_pow_binaryWeight",
+    "GoldbachCircleToolkit.OddBinomialCount.binaryWeight_eq_digits_sum",
+    "GoldbachCircleToolkit.OddBinomialCount.oddBinomialCount_eq_two_pow_digits_sum"
+  ],
+  "references": [
+    "lean/Examples/OddBinomialCountKitDemo.lean",
+    "docs/attribution.d/OddBinomialCountKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddBinomialCountKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

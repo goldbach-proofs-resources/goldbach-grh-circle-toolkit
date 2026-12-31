@@ -1,0 +1,22 @@
+{
+  "id": "LowOrderSeriesKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Transfer sums to distinct multiplicative orders and prove log-weighted reciprocal summability for pairwise coprime moduli below an order threshold. Summable prime reciprocals give a common limit for the supported integers and their Euler product.",
+  "path": "lean/GoldbachCircleToolkit/LowOrderSeriesKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LowOrderSeries.sum_le_of_order_majorant",
+    "GoldbachCircleToolkit.LowOrderSeries.summable_log_weight_of_order_le",
+    "GoldbachCircleToolkit.LowOrderSeries.hasSum_and_hasProd_of_prime_support"
+  ],
+  "references": [
+    "docs/attribution.d/LowOrderSeriesKit.md",
+    "docs/literature/digests/kurlberg-pomerance-2005-multiplicative-orders.md"
+  ],
+  "import": "GoldbachCircleToolkit.LowOrderSeriesKit",
+  "imports": [
+    "GoldbachCircleToolkit.SmallOrderBoundsKit",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.NumberTheory.EulerProduct.Basic"
+  ]
+}

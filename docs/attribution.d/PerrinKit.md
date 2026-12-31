@@ -1,0 +1,7 @@
+# Attribution for `PerrinKit`
+
+- **Contributor and license.** `XIOQIGE`, Apache-2.0 (see [LICENSE](../../LICENSE)).
+- **Module and example.** [PerrinKit.lean](../../lean/GoldbachCircleToolkit/PerrinKit.lean) and [PerrinKitDemo.lean](../../lean/Examples/PerrinKitDemo.lean).
+- **Nature and sources (adapted or not).** This is an original formalization of elementary properties of the Perrin numbers. It defines the sequence by its recurrence, derives a seven-step identity from that recurrence, and proves the parity period and the exact parity pattern. The proofs are supplied here. No upstream module text was copied or adapted. The reference list in the module docstring points to OEIS A001608 and the standard Wikipedia summary.
+- **Model / harness.** Module, demo, catalog and attribution written with model `deepseek-flash` via DeepSeek Harness.
+- **Verification.** In the repository's pinned Lean 4.36.0 and Mathlib (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) environment, the module and demo compile with exit 0 and no warnings. `#print axioms` on all 14 public module declarations and all 4 demo theorems reports only subsets of `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, `unsafe` or `native_decide` occurs. The repository checks `main_guard`, `check_tool_catalog`, `tool_catalog --id`, `plan_fragments`, `check_links`, `audit_statements` and `check_tier1_imports` pass. The full test suite has one pre-existing macOS path-aliasing failure (`/private/var` versus `/var`) in `test_check_guards`; it is unrelated to this module.

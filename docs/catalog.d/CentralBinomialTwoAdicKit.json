@@ -1,0 +1,21 @@
+{
+  "id": "CentralBinomialTwoAdicKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "The exact 2-adic valuation of central binomial coefficients and Catalan numbers: (centralBinom n).factorization 2 equals the binary digit sum of n, so 2 to that digit sum is the exact power of two dividing centralBinom n; for Catalan numbers, (catalan n).factorization 2 = digit sum of n minus (n+1).factorization 2.",
+  "path": "lean/GoldbachCircleToolkit/CentralBinomialTwoAdicKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CentralBinomialTwoAdic.factorization_centralBinom_two",
+    "GoldbachCircleToolkit.CentralBinomialTwoAdic.two_pow_digits_sum_dvd_centralBinom",
+    "GoldbachCircleToolkit.CentralBinomialTwoAdic.not_two_pow_digits_sum_succ_dvd_centralBinom",
+    "GoldbachCircleToolkit.CentralBinomialTwoAdic.factorization_catalan_two"
+  ],
+  "references": [
+    "lean/Examples/CentralBinomialTwoAdicKitDemo.lean",
+    "docs/attribution.d/CentralBinomialTwoAdicKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CentralBinomialTwoAdicKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

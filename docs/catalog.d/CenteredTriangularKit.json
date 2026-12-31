@@ -1,0 +1,30 @@
+{
+  "id": "CenteredTriangularKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Centered triangular numbers 1, 4, 10, 19, 31, ...: the layer recurrence, the binomial-coefficient identity 1 + 3 * choose (n+1) 2, the description 2c(n) = 3n^2 + 3n + 2, strict monotonicity and the parity pattern (odd exactly at residues 0 and 3 modulo 4).",
+  "path": "lean/GoldbachCircleToolkit/CenteredTriangularKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_zero",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_one",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_two",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_three",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_four",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_succ",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_eq_add_choose",
+    "GoldbachCircleToolkit.CenteredTriangular.two_mul_centeredTriangular",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_strictMono",
+    "GoldbachCircleToolkit.CenteredTriangular.centeredTriangular_mod_two",
+    "GoldbachCircleToolkit.CenteredTriangular.odd_centeredTriangular_iff",
+    "GoldbachCircleToolkit.CenteredTriangular.even_centeredTriangular_iff"
+  ],
+  "references": [
+    "lean/Examples/CenteredTriangularKitDemo.lean",
+    "docs/attribution.d/CenteredTriangularKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredTriangularKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

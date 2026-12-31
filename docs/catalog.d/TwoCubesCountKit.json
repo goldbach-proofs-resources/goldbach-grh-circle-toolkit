@@ -1,0 +1,20 @@
+{
+  "id": "TwoCubesCountKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Counts ordered positive two-cube representations by twice the divisor count.",
+  "path": "lean/GoldbachCircleToolkit/TwoCubesCountKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.TwoCubesCountKit.solPairs",
+    "GoldbachCircleToolkit.TwoCubesCountKit.rep2_cubes_le_twoTau"
+  ],
+  "references": [
+    "docs/attribution.d/TwoCubesCountKit.md",
+    "lean/Examples/TwoCubesCountKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.TwoCubesCountKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.CubicPairSumFiberKit"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "GradedRankKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Sum prescribed quotient dimensions along a finite filtration of a coordinate space.",
+  "path": "lean/GoldbachCircleToolkit/GradedRankKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.GradedRank.filtration"
+  ],
+  "import": "GoldbachCircleToolkit.GradedRankKit",
+  "imports": [
+    "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Intervals"
+  ]
+}

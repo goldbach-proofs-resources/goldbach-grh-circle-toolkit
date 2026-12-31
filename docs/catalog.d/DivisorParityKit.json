@@ -1,0 +1,20 @@
+{
+  "id": "DivisorParityKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Parity of the sum-of-divisors function: for a positive integer n, its sum of divisors is odd iff every odd prime occurs with an even exponent, equivalently iff n is a perfect square or twice a perfect square. The proof reads the sum of divisors off the prime factorization and analyzes the parity of the geometric sums. The companion odd-divisor-count criterion is already provided by DivisorsOddCountKit.",
+  "path": "lean/GoldbachCircleToolkit/DivisorParityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorParity.odd_sigma_one_iff_factorization",
+    "GoldbachCircleToolkit.DivisorParity.odd_sigma_one_iff",
+    "GoldbachCircleToolkit.DivisorParity.odd_sum_divisors_iff"
+  ],
+  "references": [
+    "lean/Examples/DivisorParityKitDemo.lean",
+    "docs/attribution.d/DivisorParityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorParityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

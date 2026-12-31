@@ -1,0 +1,15 @@
+{
+  "id": "CharThreeJacobianKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Prove algebraic independence from evaluated derivations in characteristic three and detect linear independence by a minor.",
+  "path": "lean/GoldbachCircleToolkit/CharThreeJacobianKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DerivationRank.indep",
+    "GoldbachCircleToolkit.DerivationRank.minor"
+  ],
+  "import": "GoldbachCircleToolkit.CharThreeJacobianKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

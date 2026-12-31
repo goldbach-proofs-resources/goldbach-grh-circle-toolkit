@@ -1,0 +1,26 @@
+{
+  "id": "SquareSumKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Sums of the first n squares (square pyramidal numbers): the recurrence, the closed form 6*squareSum n = n(n+1)(2n+1), strict monotonicity, and the first values.",
+  "path": "lean/GoldbachCircleToolkit/SquareSumKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquareSum.squareSum",
+    "GoldbachCircleToolkit.SquareSum.squareSum_zero",
+    "GoldbachCircleToolkit.SquareSum.squareSum_one",
+    "GoldbachCircleToolkit.SquareSum.squareSum_two",
+    "GoldbachCircleToolkit.SquareSum.squareSum_three",
+    "GoldbachCircleToolkit.SquareSum.squareSum_succ",
+    "GoldbachCircleToolkit.SquareSum.six_mul_squareSum",
+    "GoldbachCircleToolkit.SquareSum.squareSum_strictMono",
+    "GoldbachCircleToolkit.SquareSum.squareSum_four"
+  ],
+  "references": [
+    "lean/Examples/SquareSumKitDemo.lean",
+    "docs/attribution.d/SquareSumKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SquareSumKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "PairedTensorSpanKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Test membership of a simple tensor in the span of blocks indexed by independent left vectors.",
+  "path": "lean/GoldbachCircleToolkit/PairedTensorSpanKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PairedTensorSpan.blockSpan",
+    "GoldbachCircleToolkit.PairedTensorSpan.tmul_sum_mem_block_span_iff",
+    "GoldbachCircleToolkit.PairedTensorSpan.tmul_mem_block_span_iff",
+    "GoldbachCircleToolkit.PairedTensorSpan.tmul_mem_paired_span_iff",
+    "GoldbachCircleToolkit.PairedTensorSpan.exists_unique_block"
+  ],
+  "references": [
+    "docs/attribution.d/PairedTensorSpanKit.md"
+  ],
+  "imports": [
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.TensorProduct.Associator"
+  ],
+  "import": "GoldbachCircleToolkit.PairedTensorSpanKit"
+}

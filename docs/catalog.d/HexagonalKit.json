@@ -1,0 +1,30 @@
+{
+  "id": "HexagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Hexagonal numbers 0, 1, 6, 15, 28, ...: the additive recurrence, the identity hexagonal n + n = 2n^2, the binomial-coefficient description Nat.choose (2n) 2, strict monotonicity and the parity pattern.",
+  "path": "lean/GoldbachCircleToolkit/HexagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Hexagonal.hexagonal",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_zero",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_one",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_two",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_three",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_four",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_succ",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_add_self",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_eq_choose",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_strictMono",
+    "GoldbachCircleToolkit.Hexagonal.hexagonal_mod_two",
+    "GoldbachCircleToolkit.Hexagonal.odd_hexagonal_iff",
+    "GoldbachCircleToolkit.Hexagonal.even_hexagonal_iff"
+  ],
+  "references": [
+    "lean/Examples/HexagonalKitDemo.lean",
+    "docs/attribution.d/HexagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.HexagonalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

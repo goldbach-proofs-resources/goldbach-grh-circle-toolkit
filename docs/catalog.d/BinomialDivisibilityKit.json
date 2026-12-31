@@ -1,0 +1,21 @@
+{
+  "id": "BinomialDivisibilityKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Divisibility properties of binomial coefficients: for n ≠ 0, the integer n / gcd(n,k) divides C(n,k), and for k ≠ 0 the integer k / gcd(n,k) divides C(n-1,k-1). When gcd(n,k) = 1 these specialize to n dividing C(n,k) and k dividing C(n-1,k-1). The proofs combine the identity n * C(n-1,k-1) = k * C(n,k) with cancellation of the gcd and Euclid's lemma.",
+  "path": "lean/GoldbachCircleToolkit/BinomialDivisibilityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.BinomialDivisibility.div_gcd_dvd_choose",
+    "GoldbachCircleToolkit.BinomialDivisibility.div_gcd_dvd_choose_pred",
+    "GoldbachCircleToolkit.BinomialDivisibility.dvd_choose_of_coprime",
+    "GoldbachCircleToolkit.BinomialDivisibility.dvd_choose_pred_of_coprime"
+  ],
+  "references": [
+    "lean/Examples/BinomialDivisibilityKitDemo.lean",
+    "docs/attribution.d/BinomialDivisibilityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.BinomialDivisibilityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "EichlerTransvectionKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Eichler transvections over commutative rings, with an explicit inverse, parameter addition and invariance under shifts along an isotropic axis. 交换环上的二次型等距变换与保轴性质。",
+  "path": "lean/GoldbachCircleToolkit/EichlerTransvectionKit.lean",
+  "import": "GoldbachCircleToolkit.EichlerTransvectionKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.Eichler.transvection",
+    "GoldbachCircleToolkit.Eichler.transvection_apply",
+    "GoldbachCircleToolkit.Eichler.preserves",
+    "GoldbachCircleToolkit.Eichler.compose",
+    "GoldbachCircleToolkit.Eichler.isometry",
+    "GoldbachCircleToolkit.Eichler.add_axis"
+  ],
+  "references": [
+    "lean/Examples/EichlerTransvectionKitDemo.lean",
+    "docs/attribution.d/EichlerTransvectionKit.md"
+  ]
+}

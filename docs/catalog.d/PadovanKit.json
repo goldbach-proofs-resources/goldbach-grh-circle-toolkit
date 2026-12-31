@@ -1,0 +1,27 @@
+{
+  "id": "PadovanKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Padovan numbers 1, 1, 1, 2, 2, 3, 4, 5, ...: the recurrence, the seven-step identity padovan(n+7) = padovan n + 2 padovan(n+1) + 2 padovan(n+2), the parity period seven, the exact parity pattern (even at residues 3, 4, 6 modulo 7), and even/odd characterizations.",
+  "path": "lean/GoldbachCircleToolkit/PadovanKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Padovan.padovan",
+    "GoldbachCircleToolkit.Padovan.padovan_zero",
+    "GoldbachCircleToolkit.Padovan.padovan_one",
+    "GoldbachCircleToolkit.Padovan.padovan_two",
+    "GoldbachCircleToolkit.Padovan.padovan_add_three",
+    "GoldbachCircleToolkit.Padovan.padovan_add_seven",
+    "GoldbachCircleToolkit.Padovan.padovan_mod_two_period_seven",
+    "GoldbachCircleToolkit.Padovan.padovan_mod_two",
+    "GoldbachCircleToolkit.Padovan.even_padovan_iff",
+    "GoldbachCircleToolkit.Padovan.odd_padovan_iff"
+  ],
+  "references": [
+    "lean/Examples/PadovanKitDemo.lean",
+    "docs/attribution.d/PadovanKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PadovanKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

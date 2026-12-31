@@ -1,0 +1,28 @@
+{
+  "id": "JacobsthalKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Jacobsthal numbers 0, 1, 1, 3, 5, 11, ...: the recurrence, the consecutive-sum identity jacobsthal n + jacobsthal (n+1) = 2^n, the parity pattern (odd exactly at positive indices), and even/odd characterizations.",
+  "path": "lean/GoldbachCircleToolkit/JacobsthalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_zero",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_one",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_two",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_three",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_add_two",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_add_succ",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_mod_two_succ",
+    "GoldbachCircleToolkit.Jacobsthal.jacobsthal_mod_two",
+    "GoldbachCircleToolkit.Jacobsthal.even_jacobsthal_iff",
+    "GoldbachCircleToolkit.Jacobsthal.odd_jacobsthal_iff"
+  ],
+  "references": [
+    "lean/Examples/JacobsthalKitDemo.lean",
+    "docs/attribution.d/JacobsthalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.JacobsthalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

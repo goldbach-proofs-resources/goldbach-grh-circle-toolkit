@@ -1,0 +1,24 @@
+{
+  "id": "PowersetWeightProjectionKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Nonnegative product-weighted subset sums under coordinate deletion.",
+  "path": "lean/GoldbachCircleToolkit/PowersetWeightProjectionKit.lean",
+  "import": "GoldbachCircleToolkit.PowersetWeightProjectionKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.PowersetWeightProjection.weight",
+    "GoldbachCircleToolkit.PowersetWeightProjection.weightSum",
+    "GoldbachCircleToolkit.PowersetWeightProjection.deleted_mass_mul_weightSum_le",
+    "GoldbachCircleToolkit.PowersetWeightProjection.weightSum_delete_le_div"
+  ],
+  "references": [
+    "docs/attribution.d/PowersetWeightProjectionKit.md",
+    "lean/Examples/PowersetWeightProjectionKitDemo.lean"
+  ]
+}

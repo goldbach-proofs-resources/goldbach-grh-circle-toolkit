@@ -1,0 +1,22 @@
+{
+  "id": "PythagoreanDivisibilityKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Divisibility properties of integer Pythagorean triples: 12 divides the product of the two legs, hence 3 and 4 do; the area x*y/2 is divisible by 6; and x*y*z is divisible by 5. The leg-product results follow from Mathlib's PythagoreanTriple.classification and finite ZMod 2/3 checks, while the factor 5 follows from a finite ZMod 5 check of the defining equation.",
+  "path": "lean/GoldbachCircleToolkit/PythagoreanDivisibilityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PythagoreanDivisibility.twelve_dvd_mul",
+    "GoldbachCircleToolkit.PythagoreanDivisibility.three_dvd_mul",
+    "GoldbachCircleToolkit.PythagoreanDivisibility.four_dvd_mul",
+    "GoldbachCircleToolkit.PythagoreanDivisibility.six_dvd_area",
+    "GoldbachCircleToolkit.PythagoreanDivisibility.five_dvd_prod"
+  ],
+  "references": [
+    "lean/Examples/PythagoreanDivisibilityKitDemo.lean",
+    "docs/attribution.d/PythagoreanDivisibilityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PythagoreanDivisibilityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

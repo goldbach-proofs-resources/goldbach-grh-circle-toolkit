@@ -1,0 +1,28 @@
+{
+  "id": "LucasNumbersKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Lucas numbers L_0 = 2, L_1 = 1, L_{n+2} = L_{n+1} + L_n, with their Fibonacci identities: L_n + F_n = 2 F_{n+1}, the closed form L_n = 2 F_{n+1} - F_n, L_n F_n = F_{2n}, sums of terms and squares, and the norm identity L_n^2 - 5 F_n^2 = 4 (-1)^n.",
+  "path": "lean/GoldbachCircleToolkit/LucasNumbersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.LucasNumbers.lucas",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_zero",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_one",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_add_two",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_pos",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_add_fib",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_eq_two_mul_fib_succ_sub_fib",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_mul_fib",
+    "GoldbachCircleToolkit.LucasNumbers.sum_lucas_range",
+    "GoldbachCircleToolkit.LucasNumbers.sum_lucas_sq",
+    "GoldbachCircleToolkit.LucasNumbers.lucas_sq_sub_five_mul_fib_sq"
+  ],
+  "references": [
+    "lean/Examples/LucasNumbersKitDemo.lean",
+    "docs/attribution.d/LucasNumbersKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LucasNumbersKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

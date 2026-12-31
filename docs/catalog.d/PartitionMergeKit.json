@@ -1,0 +1,22 @@
+{
+  "id": "PartitionMergeKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Compute rank growth and exchange under elementary merges of finite partitions.",
+  "path": "lean/GoldbachCircleToolkit/PartitionMergeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PartitionMerge.merge_iff",
+    "GoldbachCircleToolkit.PartitionMerge.merge_exchange",
+    "GoldbachCircleToolkit.PartitionMerge.rk_merge",
+    "GoldbachCircleToolkit.PartitionMerge.rk_strict",
+    "GoldbachCircleToolkit.PartitionMerge.merge_of_lt",
+    "GoldbachCircleToolkit.PartitionMerge.rk_conn"
+  ],
+  "import": "GoldbachCircleToolkit.PartitionMergeKit",
+  "imports": [
+    "Mathlib.Order.Setoid.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fin.Tuple.Basic"
+  ]
+}

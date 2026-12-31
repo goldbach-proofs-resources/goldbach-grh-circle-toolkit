@@ -1,0 +1,15 @@
+{
+  "id": "SymmetricLiftKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Factor a symmetric array with vanishing two-by-two minors over an injective ring extension.",
+  "path": "lean/GoldbachCircleToolkit/SymmetricLiftKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SymmetricLift.liftRows",
+    "GoldbachCircleToolkit.SymmetricLift.exchange"
+  ],
+  "import": "GoldbachCircleToolkit.SymmetricLiftKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

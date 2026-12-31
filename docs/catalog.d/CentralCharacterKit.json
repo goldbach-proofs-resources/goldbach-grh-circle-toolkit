@@ -1,0 +1,21 @@
+{
+  "id": "CentralCharacterKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Construct a central character on a simple module under a strict rank bound and detect a nonzero specialization.",
+  "path": "lean/GoldbachCircleToolkit/CentralCharacterKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CentralCharacter.scalar_surjective",
+    "GoldbachCircleToolkit.CentralCharacter.scalar_center",
+    "GoldbachCircleToolkit.CentralCharacter.exists_character",
+    "GoldbachCircleToolkit.CentralCharacter.nonzero_specialization"
+  ],
+  "import": "GoldbachCircleToolkit.CentralCharacterKit",
+  "imports": [
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.RingTheory.Algebraic.LinearIndependent",
+    "Mathlib.RingTheory.SimpleModule.Basic",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations"
+  ]
+}

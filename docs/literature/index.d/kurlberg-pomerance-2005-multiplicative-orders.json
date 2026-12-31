@@ -29,25 +29,30 @@
     "constants_effective": true,
     "related_barriers": [],
     "related_toolkit_modules": [
-      "SmallOrderBoundsKit"
+      "SmallOrderBoundsKit",
+      "LowOrderSeriesKit",
+      "PrimeSupportDensityKit"
     ]
   },
-  "one_line_takeaway": "从各素数幂上的局部阶约束整体乘法阶，再用互异的阶控制任意一批模数的最小公倍数。",
+  "one_line_takeaway": "由局部乘法阶约束整体阶，按阶分组求和，再把小阶素数的计数上界传递到只含这些素因子的正整数。",
   "key_results": [
     "第 4–5 页引理 5 的互素情形。对每个整除 n 的素数 p，从 p 的精确幂中任选一个因数 mₚ。以 a 为底，λ(n) 乘各 mₚ 上的阶之积整除 φ(n) 乘 n 上的阶。",
-    "第 5 页引理 6 证明的有限步骤。互素底数 a 大于一时，一组模数最小公倍数的对数不超过不同阶之和乘 log a。模数之间可以有公因子。"
+    "第 5 页引理 6 证明的有限步骤。互素底数 a 大于一时，一组模数最小公倍数的对数不超过不同阶之和乘 log a。模数之间可以有公因子。",
+    "第 5 页引理 6 的加权推广。若 m > 1 两两互素且与固定底数 a > 1 互素，rₘ²(log m)ᵛ ≤ m，则对任意实数 u < v，(log m)ᵘ/m 在这组模数上可和。",
+    "第 5 页式 (2)。给定倒数和收敛的素数集合 P，只含这些素因子的正整数的倒数和与对应欧拉乘积收敛到同一实数。示例取引理 6 中的小阶素数，并给出显式的素数计数界。",
+    "引理 6 式 (3) 的显式有限版本。若 P 中不超过 y 的素数个数乘 (log y)³ 至多为 A y，则对于由 P 支持且不超过 X 的正整数集 S，|S|(log X)³ ≤ (11 + 1248 A H²)X，其中 H 为 S 中所有数的正因子并集的倒数和。小阶素数的例子中 H 可统一放大到式 (2) 的级数和。"
   ],
   "digest_path": "docs/literature/digests/kurlberg-pomerance-2005-multiplicative-orders.md",
   "audit": {
     "status": "PARTIAL_TOOL_ONLY",
     "provenance_tier": "PEER_REVIEWED_CLASSIC",
     "unrefereed": false,
-    "audited_at": "2026-12-28",
+    "audited_at": "2026-12-30",
     "auditor": "OpenAI GPT-6 / Codex，核对 arXiv v2 及期刊书目、独立 Lean 证明和小模数样本，尚无人工复核。",
-    "summary": "在与底数互素的模数上验证引理 5 的整除加强版，以及引理 6 中把低阶模数嵌入有限乘积的论证。只对有限结论给出显式常数。",
+    "summary": "核查引理 5 的整除加强版、引理 6 的低阶素数计数与加权可和性、式 (2) 的级数与欧拉乘积，以及式 (3) 的显式计数界。式 (3) 改用对数三次矩证明。",
     "caveats": [
-      "采用通常的乘法阶。原文 ord* 先去除模数中与底数共享素因子的部分。",
-      "未验证引理 6 全部渐近估计、定理 1 或定理 11 的密度结论，也未使用任何条件性结果。"
+      "有限乘法阶工具采用通常阶。引理 6 的素数示例把整除底数的有限多个素数单独纳入，未引入一般的修正阶函数。",
+      "未形式化原证明中式 (4) 的分层归纳或定理 1、11 的密度结论。小阶素数生成的整数集与模数本身阶较小的集合一般互不包含。"
     ],
     "checklist": {
       "quantifiers_uniformity": "PASS",
@@ -97,7 +102,7 @@
       }
     ],
     "superseded_by": [],
-    "last_checked_at": "2026-12-28",
+    "last_checked_at": "2026-12-30",
     "watch_for_updates": false,
     "update_cadence": "static"
   },

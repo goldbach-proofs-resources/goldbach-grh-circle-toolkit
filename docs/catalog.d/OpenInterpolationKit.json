@@ -1,0 +1,19 @@
+{
+  "id": "OpenInterpolationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Interpolate polynomial slices away from a hypersurface and glue polynomial representatives on a principal open set.",
+  "path": "lean/GoldbachCircleToolkit/OpenInterpolationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.OpenInterpolation.grid",
+    "GoldbachCircleToolkit.OpenInterpolation.patch",
+    "GoldbachCircleToolkit.OpenInterpolation.glue"
+  ],
+  "import": "GoldbachCircleToolkit.OpenInterpolationKit",
+  "imports": [
+    "Mathlib.Algebra.CharZero.Infinite",
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Algebra.MvPolynomial.Funext"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ErdosSzekeresKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "The finite Erdős–Szekeres theorem: every sequence of r*s+1 pairwise distinct natural numbers has a strictly increasing subsequence of length r+1 or a strictly decreasing subsequence of length s+1, with subsequences given as lists of strictly increasing indices. The proof labels each position by the lengths of its longest increasing and decreasing subsequences ending there, shows these rank pairs are injective, and counts the possible pairs. Includes the square case n^2+1 positions and length n+1.",
+  "path": "lean/GoldbachCircleToolkit/ErdosSzekeresKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ErdosSzekeres.IsIncreasingSubsequence",
+    "GoldbachCircleToolkit.ErdosSzekeres.IsDecreasingSubsequence",
+    "GoldbachCircleToolkit.ErdosSzekeres.erdos_szekeres",
+    "GoldbachCircleToolkit.ErdosSzekeres.erdos_szekeres_square"
+  ],
+  "references": [
+    "lean/Examples/ErdosSzekeresKitDemo.lean",
+    "docs/attribution.d/ErdosSzekeresKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ErdosSzekeresKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

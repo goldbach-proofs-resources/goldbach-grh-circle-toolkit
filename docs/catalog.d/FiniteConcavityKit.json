@@ -1,0 +1,20 @@
+{
+  "id": "FiniteConcavityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Simultaneous feasibility of finitely many continuous scores on a compact set via strictly positive weights. Entropy of finite mixtures with arbitrary nonnegative masses. 有限多个目标的共同可行性与有限测度的熵凹性。",
+  "path": "lean/GoldbachCircleToolkit/FiniteConcavityKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteConcavityKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteConcavity.simultaneous_nonneg",
+    "GoldbachCircleToolkit.FiniteConcavity.massEntropy",
+    "GoldbachCircleToolkit.FiniteConcavity.massEntropy_mixture"
+  ],
+  "references": [
+    "lean/Examples/FiniteConcavityKitDemo.lean",
+    "docs/attribution.d/FiniteConcavityKit.md"
+  ]
+}

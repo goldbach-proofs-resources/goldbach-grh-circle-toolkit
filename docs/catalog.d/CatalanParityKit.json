@@ -1,0 +1,25 @@
+{
+  "id": "CatalanParityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Parity of the Catalan numbers: the paired convolution identities catalan(2m) = 2∑_{i<m} C_i C_{2m−1−i} (m ≥ 1) and catalan(2m+1) = 2∑_{i<m} C_i C_{2m−i} + C_m²; evenness at positive even indices; parity preservation by n ↦ 2n+1; and the characterization that catalan n is odd exactly when n+1 is a power of two, equivalently n = 2^k−1.",
+  "path": "lean/GoldbachCircleToolkit/CatalanParityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CatalanParity.catalan_succ_range",
+    "GoldbachCircleToolkit.CatalanParity.catalan_two_mul",
+    "GoldbachCircleToolkit.CatalanParity.catalan_two_mul_add_one",
+    "GoldbachCircleToolkit.CatalanParity.even_catalan_two_mul",
+    "GoldbachCircleToolkit.CatalanParity.odd_catalan_two_mul_add_one_iff",
+    "GoldbachCircleToolkit.CatalanParity.odd_catalan_iff",
+    "GoldbachCircleToolkit.CatalanParity.even_catalan_iff",
+    "GoldbachCircleToolkit.CatalanParity.odd_catalan_iff_eq_pow_two_sub_one"
+  ],
+  "references": [
+    "lean/Examples/CatalanParityKitDemo.lean",
+    "docs/attribution.d/CatalanParityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CatalanParityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

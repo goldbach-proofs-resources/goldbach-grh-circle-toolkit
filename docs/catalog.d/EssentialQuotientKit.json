@@ -1,0 +1,19 @@
+{
+  "id": "EssentialQuotientKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Preserve a vector in every nonzero submodule of a quotient and detect nilpotent endomorphisms there.",
+  "path": "lean/GoldbachCircleToolkit/EssentialQuotientKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EssentialQuotient.exists_essential_image",
+    "GoldbachCircleToolkit.EssentialQuotient.nilpotent_of_kill",
+    "GoldbachCircleToolkit.EssentialQuotient.mem_radical_annihilator",
+    "GoldbachCircleToolkit.EssentialQuotient.finite_thickening"
+  ],
+  "import": "GoldbachCircleToolkit.EssentialQuotientKit",
+  "imports": [
+    "Mathlib.RingTheory.Finiteness.NilpotentKer",
+    "Mathlib.RingTheory.Jacobson.Ring",
+    "Mathlib.LinearAlgebra.Dimension.Constructions"
+  ]
+}

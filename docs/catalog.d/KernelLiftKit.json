@@ -1,0 +1,20 @@
+{
+  "id": "KernelLiftKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Characterize the lifts giving product coordinates on the kernel of a composite linear map.",
+  "path": "lean/GoldbachCircleToolkit/KernelLiftKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.KernelLift.kernelEquiv",
+    "GoldbachCircleToolkit.KernelLift.kernel_equiv_apply",
+    "GoldbachCircleToolkit.KernelLift.kernel_equiv_symm_coordinates",
+    "GoldbachCircleToolkit.KernelLift.exists_kernel_equiv_iff"
+  ],
+  "references": [
+    "docs/attribution.d/KernelLiftKit.md"
+  ],
+  "imports": [
+    "Mathlib.LinearAlgebra.Prod"
+  ],
+  "import": "GoldbachCircleToolkit.KernelLiftKit"
+}

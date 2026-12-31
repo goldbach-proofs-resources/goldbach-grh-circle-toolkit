@@ -1,0 +1,18 @@
+{
+  "id": "TwistedCharacterInterval",
+  "kind": "lean",
+  "stage": "major-arcs",
+  "summary": "在 GRH 下，给出任意非主狄利克雷特征在 (L,R] 上乘以 k^(-iu) 后的区间和界。GRH 由 Main 中的 LFunction_ne_zero_of_half_lt_re 提供。常数只依赖 ε，平方根取右端点上界 X。",
+  "path": "lean/TwistedPrimeSumGRH/TwistedCharacterInterval.lean",
+  "symbols": [
+    "norm_sum_Ioc_le"
+  ],
+  "references": [
+    "docs/attribution.d/TwistedCharacterInterval.md"
+  ],
+  "import": "TwistedPrimeSumGRH.TwistedCharacterInterval",
+  "imports": [
+    "Main",
+    "TwistedPrimeSumGRH.TwistedCharacterIntervalOfGRH"
+  ]
+}

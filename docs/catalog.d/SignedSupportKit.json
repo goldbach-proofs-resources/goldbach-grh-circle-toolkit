@@ -1,0 +1,29 @@
+{
+  "id": "SignedSupportKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Characterize minimal additive dependence by forced supports of signed sums. Count full-support values via doubling and rule out injective support assignments for uniform dependence, with a seven-integer example.",
+  "path": "lean/GoldbachCircleToolkit/SignedSupportKit.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.SignedSupportKit.Supports",
+    "GoldbachCircleToolkit.SignedSupportKit.dissociated_iff_count",
+    "GoldbachCircleToolkit.SignedSupportKit.Supports.dependent",
+    "GoldbachCircleToolkit.SignedSupportKit.dependent_iff",
+    "GoldbachCircleToolkit.SignedSupportKit.minimal_iff",
+    "GoldbachCircleToolkit.SignedSupportKit.supports_iff",
+    "GoldbachCircleToolkit.SignedSupportKit.values",
+    "GoldbachCircleToolkit.SignedSupportKit.mem_values",
+    "GoldbachCircleToolkit.SignedSupportKit.card_values",
+    "GoldbachCircleToolkit.SignedSupportKit.card_values_of_dissociated",
+    "GoldbachCircleToolkit.SignedSupportKit.forced",
+    "GoldbachCircleToolkit.SignedSupportKit.no_injection"
+  ],
+  "references": [
+    "lean/Examples/SignedSupportKitDemo.lean",
+    "docs/attribution.d/SignedSupportKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SignedSupportKit"
+}

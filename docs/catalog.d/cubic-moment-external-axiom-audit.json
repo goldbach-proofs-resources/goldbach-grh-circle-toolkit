@@ -1,0 +1,10 @@
+{
+  "id": "cubic-moment-external-axiom-audit",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "verify the external cubic moment Lean snapshot",
+  "path": "docs/audits/cubic-moment-external-axiom-audit.md",
+  "references": [
+    "docs/attribution.d/cubic-moment-external-axiom-audit.md"
+  ]
+}

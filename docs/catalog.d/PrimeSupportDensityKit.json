@@ -1,0 +1,25 @@
+{
+  "id": "PrimeSupportDensityKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Transfer an X / (log X)^3 upper bound on a prime set to the integers it supports via a cubic logarithmic moment. Explicit finite constants and a reciprocal sum over the union of divisor sets. Includes a restricted-divisor example.",
+  "path": "lean/GoldbachCircleToolkit/PrimeSupportDensityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PrimeSupportDensity.sqrt_mul_log_cube_le",
+    "GoldbachCircleToolkit.PrimeSupportDensity.sum_log_cube_le_of_prime_count",
+    "GoldbachCircleToolkit.PrimeSupportDensity.card_mul_log_cube_le_of_prime_count"
+  ],
+  "references": [
+    "docs/attribution.d/PrimeSupportDensityKit.md",
+    "docs/literature/digests/kurlberg-pomerance-2005-multiplicative-orders.md"
+  ],
+  "import": "GoldbachCircleToolkit.PrimeSupportDensityKit",
+  "imports": [
+    "Mathlib.Analysis.MeanInequalities",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Data.Nat.Factorization.Basic",
+    "Mathlib.Algebra.Order.Floor.Semifield"
+  ]
+}

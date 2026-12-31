@@ -1,0 +1,27 @@
+{
+  "id": "PellNumbersKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Pell numbers defined by pell 0 = 0, pell 1 = 1 and pell (n+2) = 2 pell (n+1) + pell n: parity matches the index, the Cassini-type identity (pell (n+1))^2 − pell n * pell (n+2) = (−1)^n, and consecutive Pell numbers are coprime.",
+  "path": "lean/GoldbachCircleToolkit/PellNumbersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PellNumbers.pell",
+    "GoldbachCircleToolkit.PellNumbers.pell_zero",
+    "GoldbachCircleToolkit.PellNumbers.pell_one",
+    "GoldbachCircleToolkit.PellNumbers.pell_add_two",
+    "GoldbachCircleToolkit.PellNumbers.pell_two",
+    "GoldbachCircleToolkit.PellNumbers.pell_mod_two",
+    "GoldbachCircleToolkit.PellNumbers.even_pell_iff",
+    "GoldbachCircleToolkit.PellNumbers.odd_pell_iff",
+    "GoldbachCircleToolkit.PellNumbers.pell_cassini",
+    "GoldbachCircleToolkit.PellNumbers.coprime_pell_succ"
+  ],
+  "references": [
+    "lean/Examples/PellNumbersKitDemo.lean",
+    "docs/attribution.d/PellNumbersKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PellNumbersKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

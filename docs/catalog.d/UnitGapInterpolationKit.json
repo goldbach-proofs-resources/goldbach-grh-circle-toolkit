@@ -1,0 +1,17 @@
+{
+  "id": "UnitGapInterpolationKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Interpolate arbitrary tables over a commutative ring exactly when all pairwise node differences are units.",
+  "path": "lean/GoldbachCircleToolkit/UnitGapInterpolationKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.UnitGapInterpolation.interpolate",
+    "GoldbachCircleToolkit.UnitGapInterpolation.surjective_eval_iff",
+    "GoldbachCircleToolkit.UnitGapInterpolation.eq_on_nodes_iff_dvd"
+  ],
+  "import": "GoldbachCircleToolkit.UnitGapInterpolationKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.RingDivision",
+    "Mathlib.RingTheory.Coprime.Lemmas"
+  ]
+}

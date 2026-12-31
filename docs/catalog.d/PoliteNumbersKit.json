@@ -1,0 +1,22 @@
+{
+  "id": "PoliteNumbersKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Polite numbers (sums of at least two consecutive positive integers): a positive integer is polite exactly when it is not a power of two, equivalently exactly when it has an odd divisor greater than one. Includes the forward factor/coprimality argument, the constructive converse and concrete examples 3, 5, 6 versus 4.",
+  "path": "lean/GoldbachCircleToolkit/PoliteNumbersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PoliteNumbers.IsPolite",
+    "GoldbachCircleToolkit.PoliteNumbers.isPolite_iff",
+    "GoldbachCircleToolkit.PoliteNumbers.not_isPolite_pow_two",
+    "GoldbachCircleToolkit.PoliteNumbers.isPolite_of_not_pow_two",
+    "GoldbachCircleToolkit.PoliteNumbers.isPolite_iff_exists_odd_dvd"
+  ],
+  "references": [
+    "lean/Examples/PoliteNumbersKitDemo.lean",
+    "docs/attribution.d/PoliteNumbersKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PoliteNumbersKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

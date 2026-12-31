@@ -1,0 +1,17 @@
+{
+  "id": "SplitKernelProductKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Test a pair of homomorphisms for bijectivity by restricting the second to the kernel of the first.",
+  "path": "lean/GoldbachCircleToolkit/SplitKernelProductKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SplitKernelProduct.bijective_pair_iff",
+    "GoldbachCircleToolkit.SplitKernelProduct.splitEquiv",
+    "GoldbachCircleToolkit.SplitKernelProduct.unique_lift"
+  ],
+  "import": "GoldbachCircleToolkit.SplitKernelProductKit",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker",
+    "Mathlib.Algebra.Group.Prod"
+  ]
+}

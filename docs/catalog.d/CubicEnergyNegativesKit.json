@@ -1,0 +1,32 @@
+{
+  "id": "CubicEnergyNegativesKit",
+  "kind": "lean",
+  "stage": "polynomial",
+  "summary": "Explicit fixed-level cubic slice families and a uniform quadratic lower bound along a varying symmetric family.",
+  "path": "lean/GoldbachCircleToolkit/CubicEnergyNegativesKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CubicEnergyNegatives.slice2",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.slice2Off",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.hEnergy",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.card_slice2Off_odd_shift",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.linear_family_c126",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.slice2Off_X3_family",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.not_hEnergy_X3",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.not_hEnergy_X3_shift",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.not_hEnergy_symm_cubic_uniform",
+    "GoldbachCircleToolkit.CubicEnergyNegatives.symm_cubic_not_hEnergy_template"
+  ],
+  "references": [
+    "docs/attribution.d/CubicEnergyNegativesKit.md",
+    "lean/Examples/CubicEnergyNegativesKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.CubicEnergyNegativesKit",
+  "imports": [
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ]
+}

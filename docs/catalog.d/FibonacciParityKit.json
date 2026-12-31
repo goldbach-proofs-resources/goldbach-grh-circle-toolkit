@@ -1,0 +1,22 @@
+{
+  "id": "FibonacciParityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Parity of the Fibonacci numbers: fib(n+3) = fib(n) + 2 fib(n+1), so parity has period three; fib n % 2 is 0, 1, 1 according to n % 3; equivalently fib n is even exactly when 3 divides n and odd exactly when 3 does not divide n.",
+  "path": "lean/GoldbachCircleToolkit/FibonacciParityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FibonacciParity.fib_add_three",
+    "GoldbachCircleToolkit.FibonacciParity.fib_mod_two_period_three",
+    "GoldbachCircleToolkit.FibonacciParity.fib_mod_two",
+    "GoldbachCircleToolkit.FibonacciParity.even_fib_iff",
+    "GoldbachCircleToolkit.FibonacciParity.odd_fib_iff"
+  ],
+  "references": [
+    "lean/Examples/FibonacciParityKitDemo.lean",
+    "docs/attribution.d/FibonacciParityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.FibonacciParityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

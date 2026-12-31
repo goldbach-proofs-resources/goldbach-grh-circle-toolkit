@@ -1,0 +1,10 @@
+{
+  "id": "x2ext-discrepancy-endpoints",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "identify the x2ext discrepancy endpoint gap",
+  "path": "docs/audits/x2ext-discrepancy-endpoints.md",
+  "references": [
+    "docs/attribution.d/x2ext-discrepancy-endpoints.md"
+  ]
+}

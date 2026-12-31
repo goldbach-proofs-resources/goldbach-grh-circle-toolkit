@@ -1,0 +1,26 @@
+{
+  "id": "ThueMorseKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "The Thue–Morse sequence, defined as the parity of the number of 1 bits in n's binary expansion: the recurrences t(2n)=t(n) and t(2n+1)=1−t(n), equality with the parity of the sum of the base-two digits, the pair sum t(2n)+t(2n+1)=1, the summatory formula that the first 2m terms contain exactly m ones (hence 2^(k−1) ones among the first 2^k terms for k ≥ 1), and t(2^k)=1.",
+  "path": "lean/GoldbachCircleToolkit/ThueMorseKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ThueMorse.thueMorse",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_zero",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_two_mul",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_two_mul_add_one",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_eq_digits_sum",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_two_mul_add_pair",
+    "GoldbachCircleToolkit.ThueMorse.sum_range_two_mul_thueMorse",
+    "GoldbachCircleToolkit.ThueMorse.thueMorse_pow_two",
+    "GoldbachCircleToolkit.ThueMorse.sum_range_pow_two_thueMorse"
+  ],
+  "references": [
+    "lean/Examples/ThueMorseKitDemo.lean",
+    "docs/attribution.d/ThueMorseKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ThueMorseKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

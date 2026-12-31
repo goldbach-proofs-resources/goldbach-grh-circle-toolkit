@@ -1,0 +1,24 @@
+{
+  "id": "EquivariantParityKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Split the even part of a graded complex into the kernel of a coefficient operator and the odd part, compatibly with symmetries.",
+  "path": "lean/GoldbachCircleToolkit/EquivariantParityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EquivariantParity.bijOn_split",
+    "GoldbachCircleToolkit.EquivariantParity.split_act",
+    "GoldbachCircleToolkit.EquivariantParity.splitMap",
+    "GoldbachCircleToolkit.EquivariantParity.piece",
+    "GoldbachCircleToolkit.EquivariantParity.act",
+    "GoldbachCircleToolkit.EquivariantParity.Total",
+    "GoldbachCircleToolkit.EquivariantParity.Eval"
+  ],
+  "references": [
+    "docs/attribution.d/EquivariantParityKit.md"
+  ],
+  "imports": [
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.Projection"
+  ],
+  "import": "GoldbachCircleToolkit.EquivariantParityKit"
+}

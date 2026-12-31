@@ -1,0 +1,20 @@
+{
+  "id": "AffineTwoSquaresAvoidanceKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Find a subprogression where finitely many positive-slope affine forms all avoid sums of two squares. The initial residue class is prescribed. 同时避开两平方和的算术级数与连续空档。",
+  "path": "lean/GoldbachCircleToolkit/AffineTwoSquaresAvoidanceKit.lean",
+  "import": "GoldbachCircleToolkit.AffineTwoSquaresAvoidanceKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.AffineTwoSquares.sum_ne_prime_residue",
+    "GoldbachCircleToolkit.AffineTwoSquares.affine_exclusion",
+    "GoldbachCircleToolkit.AffineTwoSquares.exists_avoiding_subprogression"
+  ],
+  "references": [
+    "lean/Examples/AffineTwoSquaresAvoidanceKitDemo.lean",
+    "docs/attribution.d/AffineTwoSquaresAvoidanceKit.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "x2ext_segmented_verify",
+  "kind": "experiment",
+  "stage": "explicit-bounds",
+  "summary": "Segmentation and resumable fixed-point enclosures for both sides of Chebyshev jumps in reduced classes.",
+  "path": "research_handoff/tools/x2ext_segmented_verify.py",
+  "references": [
+    "docs/attribution.d/x2ext_segmented_verify.md"
+  ],
+  "argv": [
+    "python",
+    "research_handoff/tools/x2ext_segmented_verify.py",
+    "--limit",
+    "10000"
+  ]
+}

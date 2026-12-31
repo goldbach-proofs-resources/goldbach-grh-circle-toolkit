@@ -1,0 +1,23 @@
+{
+  "id": "DerangementParityKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Parity and mod-four pattern of derangement numbers: numDerangements n is odd exactly when n is even and even exactly when n is odd; modulo four the value is 1 for even indices, 0 when n ≡ 1 (mod 4), and 2 when n ≡ 3 (mod 4), with a unified conditional formula and three explicit corollaries.",
+  "path": "lean/GoldbachCircleToolkit/DerangementParityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DerangementParity.odd_numDerangements_iff",
+    "GoldbachCircleToolkit.DerangementParity.even_numDerangements_iff",
+    "GoldbachCircleToolkit.DerangementParity.numDerangements_mod_four",
+    "GoldbachCircleToolkit.DerangementParity.numDerangements_mod_four_of_even",
+    "GoldbachCircleToolkit.DerangementParity.numDerangements_mod_four_of_odd_mod_four_one",
+    "GoldbachCircleToolkit.DerangementParity.numDerangements_mod_four_of_odd_mod_four_three"
+  ],
+  "references": [
+    "lean/Examples/DerangementParityKitDemo.lean",
+    "docs/attribution.d/DerangementParityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DerangementParityKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "RamseyThreeThreeKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Ramsey's theorem for triangles: every symmetric red/blue coloring of the edges of K6 has a monochromatic triangle, while the 5-cycle coloring (red on the cycle, blue on the diagonals) has none, so R(3,3) = 6. The K6 proof uses the pigeonhole principle on the five edges at a vertex and a case analysis on three equally colored neighbors.",
+  "path": "lean/GoldbachCircleToolkit/RamseyThreeThreeKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RamseyThreeThree.Coloring",
+    "GoldbachCircleToolkit.RamseyThreeThree.SymmetricColoring",
+    "GoldbachCircleToolkit.RamseyThreeThree.HasMonoTriangle",
+    "GoldbachCircleToolkit.RamseyThreeThree.exists_mono_triangle_six",
+    "GoldbachCircleToolkit.RamseyThreeThree.fiveCycleColoring",
+    "GoldbachCircleToolkit.RamseyThreeThree.fiveCycleColoring_symmetric",
+    "GoldbachCircleToolkit.RamseyThreeThree.fiveCycleColoring_no_mono",
+    "GoldbachCircleToolkit.RamseyThreeThree.ramsey_three_three"
+  ],
+  "references": [
+    "lean/Examples/RamseyThreeThreeKitDemo.lean",
+    "docs/attribution.d/RamseyThreeThreeKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.RamseyThreeThreeKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

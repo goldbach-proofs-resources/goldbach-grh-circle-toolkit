@@ -1,0 +1,28 @@
+{
+  "id": "ResidueBudgetKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Conductor bounds for additive submonoids of the natural numbers. Full residue coverage below a cap characterizes the corresponding tail bound for any positive period. For a prime period, Cauchy–Davenport combines lists of representatives with separate cost bounds to certify a Frobenius upper bound.",
+  "path": "lean/GoldbachCircleToolkit/ResidueBudgetKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ResidueBudgetKit.residues",
+    "GoldbachCircleToolkit.ResidueBudgetKit.mem_residues",
+    "GoldbachCircleToolkit.ResidueBudgetKit.zero_mem_residues",
+    "GoldbachCircleToolkit.ResidueBudgetKit.mem_of_residue",
+    "GoldbachCircleToolkit.ResidueBudgetKit.residues_eq_univ_iff",
+    "GoldbachCircleToolkit.ResidueBudgetKit.add_residues_subset",
+    "GoldbachCircleToolkit.ResidueBudgetKit.card_residues_sum_ge",
+    "GoldbachCircleToolkit.ResidueBudgetKit.mem_of_residue_counts",
+    "GoldbachCircleToolkit.ResidueBudgetKit.mem_of_lists",
+    "GoldbachCircleToolkit.ResidueBudgetKit.mem_of_repeated_list",
+    "GoldbachCircleToolkit.ResidueBudgetKit.frobenius_add_le"
+  ],
+  "references": [
+    "lean/Examples/ResidueBudgetKitDemo.lean",
+    "docs/attribution.d/ResidueBudgetKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.ResidueBudgetKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

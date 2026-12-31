@@ -1,0 +1,18 @@
+{
+  "id": "AnchoredGridKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "One-sided bound propagation on a grid anchored at the left endpoint.",
+  "path": "lean/GoldbachCircleToolkit/AnchoredGridKit.lean",
+  "import": "GoldbachCircleToolkit.AnchoredGridKit",
+  "imports": [
+    "Mathlib.Tactic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.AnchoredGrid.upper_bound"
+  ],
+  "references": [
+    "docs/attribution.d/AnchoredGridKit.md",
+    "lean/Examples/AnchoredGridKitDemo.lean"
+  ]
+}

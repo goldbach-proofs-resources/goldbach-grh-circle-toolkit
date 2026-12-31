@@ -17,6 +17,44 @@ noncomputable section
 def oddPrimeCorrection (N : ℕ) : ℝ :=
   ∏ p ∈ N.primeFactors.filter (2 < ·), (1 + 1 / ((p : ℝ) - 2))
 
+/-- The correction is at least one, including when the odd prime support is empty. -/
+theorem one_le_oddPrimeCorrection (n : ℕ) : 1 ≤ oddPrimeCorrection n := by
+  unfold oddPrimeCorrection
+  apply Finset.one_le_prod₀
+  intro p hp
+  have hp' : 2 < p := (Finset.mem_filter.mp hp).2
+  have hp'' : (2 : ℝ) < p := by exact_mod_cast hp'
+  have h : 0 ≤ 1 / ((p : ℝ) - 2) := by positivity
+  linarith
+
+/-- Along divisibility, the correction changes by the product over newly occurring odd primes. -/
+theorem oddPrimeCorrection_eq_mul_new_factors {m n : ℕ} (hmn : m ∣ n) (hn : n ≠ 0) :
+    oddPrimeCorrection n = oddPrimeCorrection m *
+      ∏ p ∈ (n.primeFactors.filter (2 < ·)) \ (m.primeFactors.filter (2 < ·)),
+        (1 + 1 / ((p : ℝ) - 2)) := by
+  have h : m.primeFactors.filter (2 < ·) ⊆ n.primeFactors.filter (2 < ·) :=
+    Finset.filter_subset_filter _ (Nat.primeFactors_mono hmn hn)
+  unfold oddPrimeCorrection
+  rw [mul_comm]
+  exact (Finset.prod_sdiff h).symm
+
+/-- The correction is monotone under divisibility with nonzero target. -/
+theorem oddPrimeCorrection_le_of_dvd {m n : ℕ} (hmn : m ∣ n) (hn : n ≠ 0) :
+    oddPrimeCorrection m ≤ oddPrimeCorrection n := by
+  have h : m.primeFactors.filter (2 < ·) ⊆ n.primeFactors.filter (2 < ·) :=
+    Finset.filter_subset_filter _ (Nat.primeFactors_mono hmn hn)
+  unfold oddPrimeCorrection
+  apply Finset.prod_le_prod_of_subset_of_one_le₀ h
+  · intro p hp
+    have hp' : 2 < p := (Finset.mem_filter.mp hp).2
+    have hp'' : (2 : ℝ) < p := by exact_mod_cast hp'
+    positivity
+  · intro p hp _
+    have hp' : 2 < p := (Finset.mem_filter.mp hp).2
+    have hp'' : (2 : ℝ) < p := by exact_mod_cast hp'
+    have h : 0 ≤ 1 / ((p : ℝ) - 2) := by positivity
+    linarith
+
 /-- Bounding by cardinality alone requires neither primality nor pairwise coprimality. -/
 theorem product_sq_le_four_card_add_one (s : Finset ℕ) (hs : ∀ p ∈ s, Odd p ∧ 3 ≤ p) :
     (∏ p ∈ s, (1 + 1 / ((p : ℝ) - 2))) ^ 2 ≤ 4 * (s.card : ℝ) + 1 := by

@@ -1,0 +1,31 @@
+{
+  "id": "PerrinKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Perrin numbers 3, 0, 2, 3, 2, 5, 5, 7, 10, ...: the recurrence, a seven-step identity, parity period seven, and the exact parity pattern (even exactly for indices 1, 2 or 4 modulo 7).",
+  "path": "lean/GoldbachCircleToolkit/PerrinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Perrin.perrin",
+    "GoldbachCircleToolkit.Perrin.perrin_zero",
+    "GoldbachCircleToolkit.Perrin.perrin_one",
+    "GoldbachCircleToolkit.Perrin.perrin_two",
+    "GoldbachCircleToolkit.Perrin.perrin_three",
+    "GoldbachCircleToolkit.Perrin.perrin_four",
+    "GoldbachCircleToolkit.Perrin.perrin_five",
+    "GoldbachCircleToolkit.Perrin.perrin_six",
+    "GoldbachCircleToolkit.Perrin.perrin_add_three",
+    "GoldbachCircleToolkit.Perrin.perrin_add_seven",
+    "GoldbachCircleToolkit.Perrin.perrin_mod_two_period_seven",
+    "GoldbachCircleToolkit.Perrin.perrin_mod_two",
+    "GoldbachCircleToolkit.Perrin.even_perrin_iff",
+    "GoldbachCircleToolkit.Perrin.odd_perrin_iff"
+  ],
+  "references": [
+    "lean/Examples/PerrinKitDemo.lean",
+    "docs/attribution.d/PerrinKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PerrinKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

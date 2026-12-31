@@ -1,0 +1,7 @@
+# Attribution for `SquareSumKit`
+
+- **Contributor and license.** `XIOQIGE`, Apache-2.0 (see [LICENSE](../../LICENSE)).
+- **Module and example.** [SquareSumKit.lean](../../lean/GoldbachCircleToolkit/SquareSumKit.lean) and [SquareSumKitDemo.lean](../../lean/Examples/SquareSumKitDemo.lean).
+- **Nature and sources (adapted or not).** This is an original formalization of elementary properties of sums of squares. It defines the sequence, proves the recurrence and closed form by induction, records the first values, and proves strict monotonicity. The proofs are supplied here. No upstream module text was copied or adapted. The module docstring cites OEIS A000330 and the standard Wikipedia article as background references.
+- **Model / harness.** Module, demo, catalog and attribution written with model `deepseek-flash` via DeepSeek Harness.
+- **Verification.** In the repository's pinned Lean 4.36.0 and Mathlib (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) environment, the module and demo compile with exit 0 and no warnings. `#print axioms` on all 9 public module declarations and all 4 demo theorems reports only subsets of `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, `unsafe` or `native_decide` occurs. The repository checks `main_guard`, `check_tool_catalog`, `tool_catalog --id`, `plan_fragments`, `check_links`, `audit_statements` and `check_tier1_imports` pass. The full test suite has one pre-existing macOS path-aliasing failure (`/private/var` versus `/var`) in `test_check_guards`; it is unrelated to this module.

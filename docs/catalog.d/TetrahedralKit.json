@@ -1,0 +1,36 @@
+{
+  "id": "TetrahedralKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Triangular and tetrahedral numbers: recurrences, closed forms, sum and monotonicity identities, and the parity patterns (triangular numbers odd for indices 1 or 2 mod 4; tetrahedral numbers odd exactly for indices 1 mod 4).",
+  "path": "lean/GoldbachCircleToolkit/TetrahedralKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_zero",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_one",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_two",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_three",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_succ",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_eq_sum_range",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_mul_six",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_strictMono",
+    "GoldbachCircleToolkit.Tetrahedral.tetrahedral_mod_two",
+    "GoldbachCircleToolkit.Tetrahedral.even_tetrahedral_iff",
+    "GoldbachCircleToolkit.Tetrahedral.odd_tetrahedral_iff",
+    "GoldbachCircleToolkit.Tetrahedral.triangular",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_zero",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_one",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_two",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_succ",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_mul_two",
+    "GoldbachCircleToolkit.Tetrahedral.triangular_mod_two"
+  ],
+  "references": [
+    "lean/Examples/TetrahedralKitDemo.lean",
+    "docs/attribution.d/TetrahedralKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.TetrahedralKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

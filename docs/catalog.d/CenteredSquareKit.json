@@ -1,0 +1,30 @@
+{
+  "id": "CenteredSquareKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Centered square numbers 1, 5, 13, 25, ...: sums of two consecutive squares, the triangular-number relation, recurrence, monotonicity, congruence modulo four, oddness, and a closed formula for three times the sum of the first n terms.",
+  "path": "lean/GoldbachCircleToolkit/CenteredSquareKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_zero",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_one",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_two",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_three",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_eq_sum_squares",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_eq_one_add_four_mul_choose",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_succ",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_strictMono",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_mod_four",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_odd",
+    "GoldbachCircleToolkit.CenteredSquare.centeredSquare_mod_two",
+    "GoldbachCircleToolkit.CenteredSquare.three_mul_sum_range_centeredSquare"
+  ],
+  "references": [
+    "lean/Examples/CenteredSquareKitDemo.lean",
+    "docs/attribution.d/CenteredSquareKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredSquareKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

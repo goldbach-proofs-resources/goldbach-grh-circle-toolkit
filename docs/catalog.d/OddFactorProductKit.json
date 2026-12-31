@@ -2,12 +2,15 @@
   "id": "OddFactorProductKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Squared odd local-factor product bounded by four times the set cardinality plus one, with a logarithmic envelope for odd prime divisors.",
+  "summary": "Squared odd local-factor product bounded by four times the set cardinality plus one, with a logarithmic envelope for odd prime divisors. The exact product of new factors controls the change along divisibility.",
   "path": "lean/GoldbachCircleToolkit/OddFactorProductKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.OddFactorProduct.oddPrimeCorrection",
     "GoldbachCircleToolkit.OddFactorProduct.product_sq_le_four_card_add_one",
-    "GoldbachCircleToolkit.OddFactorProduct.odd_prime_divisor_product_sq_le"
+    "GoldbachCircleToolkit.OddFactorProduct.odd_prime_divisor_product_sq_le",
+    "GoldbachCircleToolkit.OddFactorProduct.one_le_oddPrimeCorrection",
+    "GoldbachCircleToolkit.OddFactorProduct.oddPrimeCorrection_eq_mul_new_factors",
+    "GoldbachCircleToolkit.OddFactorProduct.oddPrimeCorrection_le_of_dvd"
   ],
   "references": [
     "docs/attribution.d/OddFactorProductKit.md",

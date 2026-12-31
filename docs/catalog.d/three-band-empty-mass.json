@@ -1,0 +1,10 @@
+{
+  "id": "three-band-empty-mass",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "A finite three-band probability model preserving containment tests that miss a band.",
+  "path": "docs/audits/three-band-empty-mass.md",
+  "references": [
+    "docs/attribution.d/three-band-empty-mass.md"
+  ]
+}

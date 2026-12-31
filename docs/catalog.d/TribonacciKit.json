@@ -1,0 +1,28 @@
+{
+  "id": "TribonacciKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Tribonacci numbers (0, 0, 1, 1, 2, 4, 7, ...): recurrence, the four-step identity tribonacci(n+4) = 2 tribonacci(n+2) + 2 tribonacci(n+1) + tribonacci n, the resulting mod-two period four, the exact parity pattern 0, 0, 1, 1 according to n mod 4, and even/odd characterizations.",
+  "path": "lean/GoldbachCircleToolkit/TribonacciKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Tribonacci.tribonacci",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_zero",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_one",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_two",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_three",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_add_three",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_add_four",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_mod_two_period_four",
+    "GoldbachCircleToolkit.Tribonacci.tribonacci_mod_two",
+    "GoldbachCircleToolkit.Tribonacci.even_tribonacci_iff",
+    "GoldbachCircleToolkit.Tribonacci.odd_tribonacci_iff"
+  ],
+  "references": [
+    "lean/Examples/TribonacciKitDemo.lean",
+    "docs/attribution.d/TribonacciKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.TribonacciKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

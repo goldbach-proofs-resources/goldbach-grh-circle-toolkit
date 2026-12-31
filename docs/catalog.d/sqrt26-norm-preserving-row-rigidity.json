@@ -1,0 +1,10 @@
+{
+  "id": "sqrt26-norm-preserving-row-rigidity",
+  "kind": "document",
+  "stage": "research-audit",
+  "summary": "Quantitative rigidity of fixed prime norm representatives in a bounded square-root-26 region.",
+  "path": "docs/audits/sqrt26-norm-preserving-row-rigidity.md",
+  "references": [
+    "docs/attribution.d/sqrt26-norm-preserving-row-rigidity.md"
+  ]
+}

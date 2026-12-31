@@ -13,6 +13,10 @@
   ],
   "import": "GoldbachCircleToolkit.MonicQuadraticSpacingKit",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
   ]
 }

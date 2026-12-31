@@ -1,0 +1,26 @@
+{
+  "id": "RepunitKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Base-ten repunit numbers: the recurrence repunit(n+1) = 10 repunit(n) + 1, the closed form 9 repunit(n) = 10^n − 1, strict monotonicity, parity (odd exactly for positive length), and the divisibility criterion repunit(m) ∣ repunit(n) ↔ m ∣ n.",
+  "path": "lean/GoldbachCircleToolkit/RepunitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Repunit.repunit",
+    "GoldbachCircleToolkit.Repunit.repunit_zero",
+    "GoldbachCircleToolkit.Repunit.repunit_one",
+    "GoldbachCircleToolkit.Repunit.repunit_two",
+    "GoldbachCircleToolkit.Repunit.repunit_mul_nine",
+    "GoldbachCircleToolkit.Repunit.repunit_succ",
+    "GoldbachCircleToolkit.Repunit.repunit_strictMono",
+    "GoldbachCircleToolkit.Repunit.repunit_dvd_iff",
+    "GoldbachCircleToolkit.Repunit.repunit_mod_two"
+  ],
+  "references": [
+    "lean/Examples/RepunitKitDemo.lean",
+    "docs/attribution.d/RepunitKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.RepunitKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

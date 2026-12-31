@@ -1,0 +1,20 @@
+{
+  "id": "LogPartialFractionsKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Definite partial-fraction integral for two separated linear poles on a compact interior interval.",
+  "path": "lean/GoldbachCircleToolkit/LogPartialFractionsKit.lean",
+  "import": "GoldbachCircleToolkit.LogPartialFractionsKit",
+  "imports": [
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Tactic"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.LogPartialFractions.integral_inv_mul_sub"
+  ],
+  "references": [
+    "docs/attribution.d/LogPartialFractionsKit.md",
+    "lean/Examples/LogPartialFractionsKitDemo.lean"
+  ]
+}

@@ -18,4 +18,8 @@ theorem nonCoprimeProductDemo : (∏ p ∈ ({3, 9} : Finset ℕ), (1 + 1 / ((p :
 theorem correctionAtOneDemo : (oddPrimeCorrection 1) ^ 2 ≤ 1 := by
   simpa using odd_prime_divisor_product_sq_le (N := 1) (by decide)
 
+-- A larger multiple can only increase the correction, with 0 excluded as target.
+theorem divisorCorrectionDemo : oddPrimeCorrection 15 ≤ oddPrimeCorrection 90 :=
+  oddPrimeCorrection_le_of_dvd (by decide) (by decide)
+
 end GoldbachCircleToolkitExamples.OddFactorProduct

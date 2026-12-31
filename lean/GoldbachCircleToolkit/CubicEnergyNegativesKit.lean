@@ -686,8 +686,9 @@ theorem not_hEnergy_X3_shift (m : ℕ) (z : ℤ) :
 `(slice2Off Q_m (Icc 1 (2m-1)) 0).card ≤ C * |Icc 1 (2m-1)|` uniformly in `m`, where
 `Q_m(X) = (X-m)^3 + a(X-m) + a`. Combined with `card_slice2Off_odd_shift` (the count is
 `(m-1)(m-2) = Θ(|s|^2)`), the best universal exponent along the family satisfies
-`θ ≥ 2 - o(1)`. A fixed-`P` violation for `a ≠ 0` at any exponent would need an unbounded
-equal 4-term sum family; this regime is left open. -/
+`θ ≥ 2 - o(1)`. For a fixed cubic, pigeonholing across all levels rules out every exponent below
+one, including when `a ≠ 0`. This theorem does not address exponent one for a
+fixed polynomial. -/
 theorem not_hEnergy_symm_cubic_uniform (a : ℤ) :
     ∀ (C : ℝ), 0 < C → ∃ (m : ℕ), 2 ≤ m ∧
       C * ((Icc 1 (2 * m - 1) : Finset ℕ).card : ℝ) <

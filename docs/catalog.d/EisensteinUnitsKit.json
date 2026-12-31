@@ -1,0 +1,23 @@
+{
+  "id": "EisensteinUnitsKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Classifies the six Eisenstein units, identifies prime-norm elements as prime, and verifies ramification of three.",
+  "path": "lean/GoldbachCircleToolkit/EisensteinUnitsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.EisensteinUnitsKit.unitGroupFinset",
+    "GoldbachCircleToolkit.EisensteinUnitsKit.normSet_one_eq_unitGroupFinset",
+    "GoldbachCircleToolkit.EisensteinUnitsKit.mem_unitGroupFinset_iff",
+    "GoldbachCircleToolkit.EisensteinUnitsKit.normSet_one_card_eq_six",
+    "GoldbachCircleToolkit.EisensteinUnitsKit.prime_of_normN_prime",
+    "GoldbachCircleToolkit.EisensteinUnitsKit.prime_three_ramifies"
+  ],
+  "references": [
+    "docs/attribution.d/EisensteinUnitsKit.md",
+    "lean/Examples/EisensteinUnitsKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.EisensteinUnitsKit",
+  "imports": [
+    "GoldbachCircleToolkit.PolynomialEnergyKit"
+  ]
+}

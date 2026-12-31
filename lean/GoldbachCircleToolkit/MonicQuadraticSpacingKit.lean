@@ -3,7 +3,11 @@
 For a related Vandermonde argument for square congruences, see Theorem 10
 in Cilleruelo and Granville, Lattice points on circles, squares in arithmetic
 progressions and sumsets of squares (arXiv:math/0608109). -/
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 namespace GoldbachCircleToolkit.MonicQuadraticSpacing
 

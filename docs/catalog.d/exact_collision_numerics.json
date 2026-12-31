@@ -1,0 +1,20 @@
+{
+  "id": "exact_collision_numerics",
+  "kind": "experiment",
+  "stage": "algebra",
+  "summary": "Enumerate exact finite-window collisions of power sums of ordered triples, disjoint-coordinate pairs, square-defect bands, and joint power/square fibers.",
+  "path": "research_handoff/tools/exact_collision_numerics.py",
+  "argv": [
+    "python",
+    "research_handoff/tools/exact_collision_numerics.py",
+    "--M",
+    "32",
+    "--power",
+    "4"
+  ],
+  "requires": "Python 3.10+ standard library",
+  "output": "JSON with exact counts. Defect bands count unordered pairs of ordered triples; other collision totals count ordered pairs.",
+  "references": [
+    "docs/attribution.d/exact_collision_numerics.md"
+  ]
+}

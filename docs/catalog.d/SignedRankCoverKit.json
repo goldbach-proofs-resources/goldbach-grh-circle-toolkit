@@ -1,0 +1,30 @@
+{
+  "id": "SignedRankCoverKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Mean signed rank bounds every matching and pays for a common vertex cover via fractional projection weights for symmetric contractions in a finite-dimensional real inner product space.",
+  "path": "lean/GoldbachCircleToolkit/SignedRankCoverKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SignedRankCover.projection_pair",
+    "GoldbachCircleToolkit.SignedRankCover.sum_projection_sq",
+    "GoldbachCircleToolkit.SignedRankCover.weight",
+    "GoldbachCircleToolkit.SignedRankCover.weight_mem_unitInterval",
+    "GoldbachCircleToolkit.SignedRankCover.sum_weight",
+    "GoldbachCircleToolkit.SignedRankCover.edge_weight_of_perm",
+    "GoldbachCircleToolkit.SignedRankCover.signedSum",
+    "GoldbachCircleToolkit.SignedRankCover.edge_weight",
+    "GoldbachCircleToolkit.SignedRankCover.matching_le_mean_rank",
+    "GoldbachCircleToolkit.SignedRankCover.exists_cover"
+  ],
+  "references": [
+    "docs/attribution.d/SignedRankCoverKit.md",
+    "lean/Examples/SignedRankCoverKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.SignedRankCoverKit",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Expect",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Symmetric",
+    "GoldbachCircleToolkit.TwoSidedSpectralCoverKit"
+  ]
+}

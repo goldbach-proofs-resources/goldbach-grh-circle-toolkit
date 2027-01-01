@@ -1,0 +1,45 @@
+{
+  "id": "ShortFractionFourthMomentKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Weighted fourth moments of finite Fourier sums on ZMod, with an average over moduli for short fractions h/p with prime p. Count exact pair sums separately from nonzero differences and allow arbitrary samples and modulus-dependent weights.",
+  "path": "lean/GoldbachCircleToolkit/ShortFractionFourthMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.Quad",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.quads",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.row",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.pairSum",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.collision",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.coefficient",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.fourth_eval",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.fourth_complete",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.fourth_subset",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.FractionIndex",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.num",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.den",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.diff",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.Short",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.rational_cases",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.diagonal_bound",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.freq",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.valid",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.hits",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.hits_average",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.mean_fourth_complete",
+    "GoldbachCircleToolkit.ShortFractionFourthMomentKit.mean_fourth"
+  ],
+  "references": [
+    "lean/Examples/ShortFractionFourthMomentKitDemo.lean",
+    "docs/attribution.d/ShortFractionFourthMomentKit.md"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Order.Chebyshev",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+    "Mathlib.NumberTheory.Divisors",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "import": "GoldbachCircleToolkit.ShortFractionFourthMomentKit"
+}

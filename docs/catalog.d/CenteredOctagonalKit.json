@@ -1,0 +1,29 @@
+{
+  "id": "CenteredOctagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Centered octagonal numbers 1, 9, 25, 49, 81, ...: the layer recurrence, the descriptions 1 + 8 * choose (n+1) 2 and (2n+1)^2, strict monotonicity, and the sum identity 3 * (sum of first n terms) + n = 4n^3.",
+  "path": "lean/GoldbachCircleToolkit/CenteredOctagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_zero",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_one",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_two",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_three",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_four",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_five",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_succ",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_eq_add_choose",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_eq_odd_square",
+    "GoldbachCircleToolkit.CenteredOctagonal.centeredOctagonal_strictMono",
+    "GoldbachCircleToolkit.CenteredOctagonal.sum_centeredOctagonal"
+  ],
+  "references": [
+    "lean/Examples/CenteredOctagonalKitDemo.lean",
+    "docs/attribution.d/CenteredOctagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredOctagonalKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

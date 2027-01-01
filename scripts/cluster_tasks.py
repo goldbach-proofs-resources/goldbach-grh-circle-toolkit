@@ -75,10 +75,11 @@ def mask_statement(text: str) -> str:
         return ""
     head = "→".join(segments[:-1])
     tail = segments[-1]
-    # Preserve quantifier ranges, powers and modular constraints verbatim.
+    # _split_arrows normalizes -> to →. An arrow left in the tail
+    # can still guard a conclusion inside parentheses, so keep its literals.
     # Only mask a simple conclusion, after any leading binders.
     prefix, comma, conclusion = tail.rpartition(",")
-    if not any(mark in tail for mark in ("^", "%", "≡", "∣", "∃", "∈", "mod", "MOD")):
+    if not any(mark in tail for mark in ("→", "^", "%", "≡", "∣", "∃", "∈", "mod", "MOD")):
         tail = prefix + comma + RE_NUM.sub("#", conclusion)
     return RE_WS.sub("", _canonical_vars(head + "⊢" + tail))
 

@@ -61,6 +61,21 @@ class MaskStatementTest(unittest.TestCase):
     def test_nested_ascii_arrow_and_biconditional_are_not_boundaries(self):
         self.assertEqual(ct._split_arrows("(P -> Q) -> R <-> S"), ["(P → Q)", "R <-> S"])
 
+    def test_parenthesized_implication_preserves_guard(self):
+        for arrow in ("→", "->"):
+            with self.subTest(arrow=arrow):
+                a = f"∀ n : ℕ, (n ≤ 10 {arrow} n ≤ 100)"
+                b = f"∀ n : ℕ, (n ≤ 200 {arrow} n ≤ 100)"
+                self.assertNotEqual(ct.mask_statement(a), ct.mask_statement(b))
+
+    def test_nested_guard_after_top_level_arrow(self):
+        a = "∀ n : ℕ, 0 < n → (n ≤ 10 -> n ≤ 100)"
+        b = "∀ n : ℕ, 0 < n → (n ≤ 20 -> n ≤ 100)"
+        self.assertNotEqual(ct.mask_statement(a), ct.mask_statement(b))
+        # A simple parenthesized bound can still be masked.
+        self.assertEqual(ct.mask_statement("∀ n, 0 < n → (n ≤ 10)"),
+                         ct.mask_statement("∀ n, 0 < n → (n ≤ 20)"))
+
     def test_guard_ranges_are_not_masked(self):
         """Two different ranges are two different statements, exponents or not.
 

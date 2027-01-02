@@ -1,0 +1,24 @@
+{
+  "id": "FiniteJumpChainRuleKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Derive the weak directional derivative of any real transform of a finite-valued complex field from coordinate jump identities and half-ball traces, using symmetric mollification and finite interpolation.",
+  "path": "lean/GoldbachCircleToolkit/FiniteJumpChainRuleKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteJump.Context.chain_rule",
+    "GoldbachCircleToolkit.FiniteJump.Context.Rule",
+    "GoldbachCircleToolkit.FiniteJump.Context.Rule.prod",
+    "GoldbachCircleToolkit.FiniteJump.Simple.tendsto_avg",
+    "GoldbachCircleToolkit.FiniteJump.Trace",
+    "GoldbachCircleToolkit.FiniteJump.Context",
+    "GoldbachCircleToolkit.FiniteJump.Simple"
+  ],
+  "references": [
+    "docs/attribution.d/FiniteJumpChainRuleKit.md",
+    "lean/Examples/FiniteJumpChainRuleKitDemo.lean"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.FiniteJumpChainRuleKit"
+}

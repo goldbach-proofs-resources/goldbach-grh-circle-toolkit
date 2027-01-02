@@ -1,0 +1,23 @@
+{
+  "id": "OddPerfectUpwardOrderCoreKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unconditional upward-order core (order-balance graph, local-balance negative controls, 30-row exclusion certificate, S={3,5} packing finite bound) plus EffectiveAbc-conditional order-3 deep prime-drop barrier for odd perfect numbers.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectUpwardOrderCoreKit.lean",
+  "import": "GoldbachCircleToolkit.OddPerfectUpwardOrderCoreKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.CyclotomicFactorKit"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectUpwardOrderCoreKitDemo.lean",
+    "docs/attribution.d/OddPerfectUpwardOrderCoreKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.LocalBalance.complete_avoiding",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.LocalBalance.row_cut",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.LocalBalance.exclude_witnesses",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.MD.bound_three_five",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Abc.deep_prime_drop"
+  ]
+}

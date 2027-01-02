@@ -1,0 +1,23 @@
+{
+  "id": "OddPerfectQuinticCutKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unconditional order-5 upward-order layer, weighted cut, matching, prefix bound, scale, chain, and signed-sweep weighted-chain framework for odd perfect number factor graphs.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectQuinticCutKit.lean",
+  "import": "GoldbachCircleToolkit.OddPerfectQuinticCutKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectQuinticCutKitDemo.lean",
+    "docs/attribution.d/OddPerfectQuinticCutKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.Layer.layer_bound",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.Layer.weighted_cut",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.Layer.prefix_bound",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.signed_sweep",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.Chain.weighted_step",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Quintic.Chain.weighted_total"
+  ]
+}

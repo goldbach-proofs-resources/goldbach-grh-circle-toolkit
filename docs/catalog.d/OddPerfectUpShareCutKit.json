@@ -1,0 +1,26 @@
+{
+  "id": "OddPerfectUpShareCutKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Unconditional all-exponent-2 cycle peak external-input and spacing bifurcation, band-count bound, arbitrary-order global weighted cut, and five-row exclusion certificate, plus EffectiveAbc-conditional weight bounds (UpShareWeight) for odd perfect numbers.",
+  "path": "lean/GoldbachCircleToolkit/OddPerfectUpShareCutKit.lean",
+  "import": "GoldbachCircleToolkit.OddPerfectUpShareCutKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrderCoreKit",
+    "GoldbachCircleToolkit.OddPerfectFamily385Kit"
+  ],
+  "references": [
+    "lean/Examples/OddPerfectUpShareCutKitDemo.lean",
+    "docs/attribution.d/OddPerfectUpShareCutKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.five_rows_impossible",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.weighted_cut",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.target_pay",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.peak_alternative",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.marked_cut",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.peak_cases",
+    "GoldbachCircleToolkit.OddPerfectUpwardOrder.UpwardOrder.Family385.band_bound"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "CenteredIntegralDecayKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Integrate inverse-square tails against centered interval mass bounds. The geometric partition keeps the inner boundary term and gives the factor 2 − 1/P for any real P ≥ 1.",
+  "path": "lean/GoldbachCircleToolkit/CenteredIntegralDecayKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredIntegral.inverse_square_bound",
+    "GoldbachCircleToolkit.CenteredIntegral.geometric",
+    "GoldbachCircleToolkit.CenteredIntegral.extend",
+    "GoldbachCircleToolkit.CenteredIntegral.bound",
+    "GoldbachCircleToolkit.CenteredIntegral.band"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredIntegralDecayKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/CenteredIntegralDecayKitDemo.lean",
+    "docs/attribution.d/CenteredIntegralDecayKit.md"
+  ]
+}

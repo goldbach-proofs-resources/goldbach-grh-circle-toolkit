@@ -1,0 +1,19 @@
+{
+  "id": "DyadicCharacterSplitKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Splits weighted progression sums using the explicit quadratic characters modulo four and eight.",
+  "path": "lean/GoldbachCircleToolkit/DyadicCharacterSplitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DyadicCharacterSplit.parity_split",
+    "GoldbachCircleToolkit.DyadicCharacterSplit.eight_split"
+  ],
+  "references": [
+    "docs/attribution.d/DyadicCharacterSplitKit.md",
+    "lean/Examples/DyadicCharacterSplitKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.DyadicCharacterSplitKit",
+  "imports": [
+    "Mathlib"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "HeckePolePrimeKit",
+  "kind": "lean",
+  "stage": "residue",
+  "summary": "Pure-Mathlib power-series mod-4 reductions, odd-exponent-11 prime square injectivity, signed prime-pool sampling, frame energy, and bit-budget toolkit.",
+  "path": "lean/GoldbachCircleToolkit/HeckePolePrimeKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePolePrimeKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.HeckePoleBaseKit",
+    "GoldbachCircleToolkit.HeckePoleRepairRadialKit",
+    "GoldbachCircleToolkit.HeckePoleScanKit"
+  ],
+  "references": [
+    "lean/Examples/HeckePolePrimeKitDemo.lean",
+    "docs/attribution.d/HeckePolePrimeKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Jacobi.fourth_mod_two",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Jacobi.eighth_mod_four",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Jacobi.square_obstruction",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Jacobi.prime_square_injective",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.Jacobi.progression_injective"
+  ]
+}

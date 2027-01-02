@@ -1,0 +1,24 @@
+{
+  "id": "HeckePoleBaseKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib base for Ramanujan Δ Hecke-shadow reductions: unconditional Vaaler Chebyshev trace sums, Mahler-measure separation and Hahn-Banach repair, plus conditional reductions parameterized by explicit typeclass inputs (known Deligne/PNT-in-AP classes and open TH-8004 inputs ProgressionMomentsData / HeckeUniformShadowData).",
+  "path": "lean/GoldbachCircleToolkit/HeckePoleBaseKit.lean",
+  "import": "GoldbachCircleToolkit.HeckePoleBaseKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/HeckePoleBaseKitDemo.lean",
+    "docs/attribution.d/HeckePoleBaseKit.md"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.HeckePoleLong.Vaaler.U_sin",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeSparseMoments.power_bound",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.coeffTau_one",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.repair",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.away",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.trace_rec",
+    "GoldbachCircleToolkit.HeckePoleLong.HeckeShadow.trace_prime_power"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "pcc_xray",
+  "kind": "experiment",
+  "stage": "zeta",
+  "summary": "Five-second arithmetic X-ray CLI implementing quantitative falsification tests for the PCC Seven-Litmus Gate v3.0 (Beurling/semiprime/real-prime kernel scan, unimodular a_p->1 bomb, H_1=H_infty dyadic compression, four-block reflection conflict, major-arc leakage, lattice-zero harmonics, black-box audit).",
+  "path": "research_handoff/pcc-seven-litmus-gate/pcc_xray.py",
+  "argv": [
+    "python",
+    "research_handoff/pcc-seven-litmus-gate/pcc_xray.py",
+    "demo"
+  ],
+  "requires": "Python 3.10+ and NumPy",
+  "output": "Plain-text quantitative X-ray benchmark across all 7 screening gates; exit code 0 on completion.",
+  "references": [
+    "research_handoff/pcc-seven-litmus-gate/README.md",
+    "research_handoff/pcc-seven-litmus-gate/SEVEN_LITMUS_GATE.md",
+    "docs/research/PCC_PARITY_WALL_AND_SEVEN_LITMUS_GATE.md",
+    "docs/attribution.d/pcc_xray.md"
+  ]
+}

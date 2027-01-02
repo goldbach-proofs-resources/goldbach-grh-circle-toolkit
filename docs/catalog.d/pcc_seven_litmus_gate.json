@@ -1,0 +1,13 @@
+{
+  "id": "pcc_seven_litmus_gate",
+  "kind": "document",
+  "stage": "zeta",
+  "summary": "Ordinary zeta-RH pair correlation structural obstruction map (H_1=H_infty holomorphic compression, four-block <=1.03 parity baseline, d_* smooth reflection conflict, unimodular a_p->1 bomb) and Seven-Litmus fast-screening gate v3.0.",
+  "path": "docs/research/PCC_PARITY_WALL_AND_SEVEN_LITMUS_GATE.md",
+  "references": [
+    "docs/attribution.d/pcc_seven_litmus_gate.md",
+    "research_handoff/pcc-seven-litmus-gate/README.md",
+    "research_handoff/pcc-seven-litmus-gate/SEVEN_LITMUS_GATE.md",
+    "research_handoff/pcc-seven-litmus-gate/SHARE_BRIEF.md"
+  ]
+}

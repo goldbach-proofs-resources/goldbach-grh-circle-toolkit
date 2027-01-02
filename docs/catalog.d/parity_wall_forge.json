@@ -1,0 +1,23 @@
+{
+  "id": "parity_wall_forge",
+  "kind": "cli",
+  "stage": "verify",
+  "layer": "L2_NUMBER_THEORY_CIRCLE_SIEVE",
+  "family": "parity-wall",
+  "summary": "Pure-stdlib double-blind parity-wall diagnostic forge for GUE Rank-3 bispectrum vs half-integer 0-1 conservation, real-prime shifted triple correlations, SL_3 Sym^2(Delta) cubic determinants, Cholesky Szego Toeplitz entropy, Tao prime-dilation M2 invariance, and dyadic rough-integer anti-cheat controls.",
+  "path": "scripts/parity_wall_forge.py",
+  "argv": [
+    "python",
+    "scripts/parity_wall_forge.py",
+    "all",
+    "--json"
+  ],
+  "requires": "Python 3.10+ standard library (zero third-party dependencies)",
+  "output": "JSON or human-readable diagnostic tables for all six non-2nd-order parity-wall modules.",
+  "references": [
+    "docs/research/RANK3_BISPECTRUM_AND_SZEGO_PARITY_BENCHMARK.md",
+    "docs/attribution.d/parity_wall_forge.md",
+    "docs/research/PARITY_BARRIERS_AND_2026_ROUTES.md",
+    "tests/test_parity_wall_forge.py"
+  ]
+}

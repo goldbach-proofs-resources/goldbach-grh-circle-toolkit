@@ -1,0 +1,49 @@
+{
+  "id": "ProductWordsKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Products with inserted constants that are invariant under every rearrangement of a list in any group, with equal variable counts, and rational free lifting of balanced integer vectors: simultaneously cancelling words give a finite-index sublattice of the margin kernel with the same real span.",
+  "path": "lean/GoldbachCircleToolkit/ProductWordsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ProductWords.equalizeCount",
+    "GoldbachCircleToolkit.ProductWords.equalize",
+    "GoldbachCircleToolkit.ProductWords.regularAll",
+    "GoldbachCircleToolkit.ProductWords.Tm",
+    "GoldbachCircleToolkit.ProductWords.ab",
+    "GoldbachCircleToolkit.ProductWords.Cancels",
+    "GoldbachCircleToolkit.ProductWords.Kmod",
+    "GoldbachCircleToolkit.ProductWords.Omod",
+    "GoldbachCircleToolkit.ProductWords.Omod_le_Kmod",
+    "GoldbachCircleToolkit.ProductWords.multiple_of_balanced",
+    "GoldbachCircleToolkit.ProductWords.finite_Kmod_quot_Omod",
+    "GoldbachCircleToolkit.ProductWords.span_realO_eq_KR",
+    "GoldbachCircleToolkit.ProductWords.productWords_section1",
+    "GoldbachCircleToolkit.ProductWords.liftBalanced",
+    "GoldbachCircleToolkit.ProductWords.liftMatched",
+    "GoldbachCircleToolkit.ProductWords.signedList"
+  ],
+  "references": [
+    "docs/attribution.d/ProductWordsKit.md",
+    "lean/Examples/ProductWordsKitDemo.lean"
+  ],
+  "import": "GoldbachCircleToolkit.ProductWordsKit",
+  "imports": [
+    "Mathlib.GroupTheory.FreeGroup.Basic",
+    "Mathlib.GroupTheory.Perm.Finite",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Data.Fintype.Pigeonhole",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Algebra.Group.TypeTags.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.GroupTheory.FiniteAbelian.Basic",
+    "Mathlib.LinearAlgebra.Dimension.Free",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "SynchronizedGramWeightsKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Halved Gram products give weights in [0, 1] with mass at least 2^-m. Partitions of unity keep a 1/q share of positive semidefinite mass. Completely positive weights, including halved products of nonnegative features or of signed tests in [-1, 1], keep half their mass off any triangle-free relation (weighted Mantel), and a certified 5-point example shows positive semidefiniteness is not enough. Also parity spans over ZMod 2 and coherent-list and frame counts.",
+  "path": "lean/GoldbachCircleToolkit/SynchronizedGramWeightsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SynchronizedGramWeights.halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.halfWeight_mem_Icc",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.quadNonneg_mul_halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_mul_halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.card_sq_le_mass_halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.sq_entry_le",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.comp_le_of_dominated",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_card_mul_parts",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_card_mul_monochromatic",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_two_mul_uncut",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.sq_le_diag_of_sub_rankOne",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.sq_sum_le_mass_on",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.triangle_mass",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.weighted_mantel",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.CompletelyPositive",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.BoundedProfile",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_half_one_add_gram",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_halfWeight_of_bounded_profiles",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_two_mul_off_of_completelyPositive",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.cycleWeight_counterexample",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.heavy_points_span",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.exists_exact_sum",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.coherent_list_card_abs",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.frame_count",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.frame_count_subspace"
+  ],
+  "references": [
+    "lean/Examples/SynchronizedGramWeightsKitDemo.lean",
+    "docs/attribution.d/SynchronizedGramWeightsKit.md",
+    "docs/catalog.d/SynchronizedGramKit.json"
+  ],
+  "import": "GoldbachCircleToolkit.SynchronizedGramWeightsKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.SynchronizedGramKit",
+    "GoldbachCircleToolkit.WeightedScoreCoverKit"
+  ]
+}

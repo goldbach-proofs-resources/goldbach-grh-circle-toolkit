@@ -1,0 +1,20 @@
+{
+  "id": "ReciprocalRelativeWindowKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Bounds reciprocal mass in clipped relative-width windows and in finite pair sums with row-dependent centers and arbitrary joint filters.",
+  "path": "lean/GoldbachCircleToolkit/ReciprocalRelativeWindowKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.ReciprocalRelativeWindow.window",
+    "GoldbachCircleToolkit.ReciprocalRelativeWindow.sum_inv_window_le",
+    "GoldbachCircleToolkit.ReciprocalRelativeWindow.sum_inv_pair_le"
+  ],
+  "import": "GoldbachCircleToolkit.ReciprocalRelativeWindowKit",
+  "imports": [
+    "Mathlib"
+  ],
+  "references": [
+    "lean/Examples/ReciprocalRelativeWindowKitDemo.lean",
+    "docs/attribution.d/ReciprocalRelativeWindowKit.md"
+  ]
+}

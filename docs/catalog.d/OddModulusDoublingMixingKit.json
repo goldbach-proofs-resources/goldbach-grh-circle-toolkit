@@ -1,0 +1,33 @@
+{
+  "id": "OddModulusDoublingMixingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Unconditional odd-modulus ZMod M Fourier identity for doubling-invariant sets, log-gap spectral isoperimetry, composite divisor-stratum Gaussian-tail arc mixing, and reciprocal-polynomial factor degree bounds.",
+  "path": "lean/GoldbachCircleToolkit/OddModulusDoublingMixingKit.lean",
+  "symbols": [
+    "doublingInvariant",
+    "shiftArc",
+    "stepBoundary",
+    "zmodDFT",
+    "dyadicMultiplier",
+    "doubling_invariant_dyadic_fourier_identity",
+    "doubling_invariant_arc_le_log_gap",
+    "doubling_invariant_boundary_ge",
+    "threshold_mixing_of_doubling_invariant",
+    "odd_mod_doubling_mixing_composite",
+    "odd_prime_doubling_mixing_gaussian",
+    "odd_prime_small_doubling_arc_le",
+    "reciprocal_polynomial_factor_degree_le"
+  ],
+  "references": [
+    "docs/attribution.d/OddModulusDoublingMixingKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.OddModulusDoublingMixingKit",
+  "imports": [
+    "GoldbachCircleToolkit.ContinuousParsevalTrigKit",
+    "GoldbachCircleToolkit.DyadicExpSumOrbitCountingKit",
+    "GoldbachCircleToolkit.DyadicAlmostInvariantSpectralKit",
+    "GoldbachCircleToolkit.DyadicTotientMomentKit",
+    "Mathlib"
+  ]
+}

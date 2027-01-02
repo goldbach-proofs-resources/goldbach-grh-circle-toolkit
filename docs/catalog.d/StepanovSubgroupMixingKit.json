@@ -1,0 +1,37 @@
+{
+  "id": "StepanovSubgroupMixingKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Pure-Mathlib polynomial Wronskian nonvanishing in characteristic p, Heath-Brown-Konyagin / Stepanov subgroup shift-intersection and additive-energy bounds, sub-square-root subgroup DFT fourth moments, and prime-density-1 polynomial doubling spectral gap.",
+  "path": "lean/GoldbachCircleToolkit/StepanovSubgroupMixingKit.lean",
+  "symbols": [
+    "wronskian",
+    "wronskian_ne_zero_of_linearIndependent",
+    "hbkPoly_ne_zero",
+    "stepanov_subgroup_shift_bound",
+    "subgroup_additiveEnergy_le",
+    "subgroup_sumset_growth",
+    "subgroup_dft_fourth_moment_stepanov",
+    "odd_prime_dyadicMultiplier_stepanov",
+    "odd_prime_doubling_mixing_stepanov",
+    "small_order_primes_density_zero_bound",
+    "almost_all_primes_doubling_spectral_gap"
+  ],
+  "references": [
+    "docs/attribution.d/StepanovSubgroupMixingKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.StepanovSubgroupMixingKit",
+  "imports": [
+    "GoldbachCircleToolkit.OddModulusDoublingMixingKit",
+    "Mathlib.Algebra.Polynomial.Derivative",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Div",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Combinatorics.Additive.Energy",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.LinearAlgebra.Dimension.Finrank",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.RingTheory.Coprime.Basic"
+  ]
+}

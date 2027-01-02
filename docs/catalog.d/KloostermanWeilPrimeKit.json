@@ -1,0 +1,24 @@
+{
+  "id": "KloostermanWeilPrimeKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Unconditional pure-Mathlib proof of the prime-modulus Kloosterman Weil bound |S(a, b; p)| <= 2 * sqrt(p) via Hasse derivatives, Stepanov Artin-Schreier trace-fiber auxiliary polynomials over F_{p^{2m}}, and Carlitz degree-2 L-function logarithmic differentiation.",
+  "path": "lean/GoldbachCircleToolkit/KloostermanWeilPrimeKit.lean",
+  "symbols": [
+    "X_sub_C_pow_dvd_of_hasseDeriv_eval_zero",
+    "hasseDeriv_pow_char_pow_eq_zero",
+    "stepanov_trace_fiber_card_le",
+    "norm_kloostermanSumField_even_le",
+    "carlitz_irred_sum_eq_neg_pow_add",
+    "kloostermanSumField_eq_irred_sum",
+    "kloostermanSum_weil_bound_prime"
+  ],
+  "references": [
+    "docs/attribution.d/KloostermanWeilPrimeKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.KloostermanWeilPrimeKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.KloostermanDispersionKit"
+  ]
+}

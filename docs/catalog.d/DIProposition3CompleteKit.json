@@ -1,0 +1,27 @@
+{
+  "id": "DIProposition3CompleteKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Complete unconditional prime-power restricted Kloosterman Weil bounds (closing all 8 branches of DIWeilBranchKit including p = 2), Deshouillers-Iwaniec (1982) Lemma 2.6 / (2.18), and all three estimates (1.25), (1.26), and (1.27) of DI Proposition 3.",
+  "path": "lean/GoldbachCircleToolkit/DIProposition3CompleteKit.lean",
+  "symbols": [
+    "norm_modBRestrictedSum_le",
+    "norm_restrictedKloosterman_le_cuspWeilMajorant",
+    "norm_localCuspSum_le_cuspWeilMajorant_primePow",
+    "di_lemma_2_6_cuspKloostermanSum_weil_bound",
+    "di_proposition3_estimate_125_divisor",
+    "di_proposition3_estimate_125_rpow",
+    "di_proposition3_complete"
+  ],
+  "references": [
+    "docs/attribution.d/DIProposition3CompleteKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DIProposition3CompleteKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.KloostermanWeilPrimeKit",
+    "GoldbachCircleToolkit.DICuspStationaryPhaseKit",
+    "GoldbachCircleToolkit.DIProposition3Estimate127Kit",
+    "GoldbachCircleToolkit.ArithmeticDivisorConstantsKit"
+  ]
+}

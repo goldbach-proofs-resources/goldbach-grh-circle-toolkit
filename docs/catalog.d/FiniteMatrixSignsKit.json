@@ -2,7 +2,7 @@
   "id": "FiniteMatrixSignsKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Choose one real sign per column to bound all row sums of a finite matrix at once. A hyperbolic cosine potential gives a bound in terms of each real row's sum of squares. For complex rows with Euclidean norm at most σᵢ, the same signs bound each sum by 2σᵢ(log(4m) + 1), where m is the number of rows.",
+  "summary": "Choose one real sign per column to bound all row sums of a finite matrix at once. A hyperbolic cosine potential gives a bound in terms of each real row's sum of squares. For complex rows with Euclidean norm at most σᵢ, the same signs bound each sum by 2σᵢ(log(4m) + 1), where m is the number of rows; optimizing a common scale improves this to 2σᵢ√(2 log(4m)).",
   "path": "lean/GoldbachCircleToolkit/FiniteMatrixSignsKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.FiniteMatrixSigns.IsSignVector",
@@ -12,7 +12,9 @@
     "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_potential_le_card",
     "GoldbachCircleToolkit.FiniteMatrixSigns.abs_le_of_cosh_mul_exp_le",
     "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_real",
-    "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_complex"
+    "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_complex",
+    "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_real_scaled",
+    "GoldbachCircleToolkit.FiniteMatrixSigns.exists_signs_complex_sqrt"
   ],
   "references": [
     "docs/attribution.d/FiniteMatrixSignsKit.md",

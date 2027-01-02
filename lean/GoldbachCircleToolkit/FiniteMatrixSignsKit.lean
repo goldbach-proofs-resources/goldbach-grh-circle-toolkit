@@ -174,6 +174,90 @@ theorem exists_signs_complex (I : Finset ι) (J : Finset κ) (f : ι → κ → 
     Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero]
   linarith only [hre, him]
 
+/-- The real result for the rescaled matrix `c • f`, divided by `c`.
+One scale `c > 0` serves every row. -/
+theorem exists_signs_real_scaled (I : Finset ι) (J : Finset κ) (f : ι → κ → ℝ)
+    {c : ℝ} (hc : 0 < c) :
+    ∃ v : κ → ℝ, IsSignVector v ∧ ∀ i ∈ I,
+      |∑ j ∈ J, v j * f i j| ≤
+        Real.log (2 * I.card) / c + c * (∑ j ∈ J, f i j ^ 2) / 2 := by
+  obtain ⟨v, hv, h⟩ := exists_signs_real I J (fun i j => c * f i j)
+  refine ⟨v, hv, fun i hi => ?_⟩
+  have hi' := h i hi
+  have hs : (∑ j ∈ J, v j * (c * f i j)) = c * ∑ j ∈ J, v j * f i j := by
+    rw [Finset.mul_sum]
+    exact sum_congr rfl fun j _ => by ring
+  have hq : (∑ j ∈ J, (c * f i j) ^ 2) = c ^ 2 * ∑ j ∈ J, f i j ^ 2 := by
+    rw [Finset.mul_sum]
+    exact sum_congr rfl fun j _ => by ring
+  rw [hs, hq, abs_mul, abs_of_pos hc] at hi'
+  rw [div_add' _ _ _ hc.ne', le_div_iff₀ hc]
+  nlinarith only [hi']
+
+/-- With the optimal common scale, the complex bound improves from
+`2 σ (log (4 m) + 1)` to `2 σ √(2 log (4 m))`, where `m` is the number of rows. -/
+theorem exists_signs_complex_sqrt (I : Finset ι) (J : Finset κ) (f : ι → κ → ℂ)
+    (σ : ι → ℝ) (hpos : ∀ i ∈ I, 0 < σ i)
+    (hvar : ∀ i ∈ I, (∑ j ∈ J, ‖f i j‖ ^ 2) ≤ (σ i) ^ 2) :
+    ∃ v : κ → ℝ, IsSignVector v ∧ ∀ i ∈ I, ‖∑ j ∈ J, (v j : ℂ) * f i j‖ ≤
+      2 * σ i * Real.sqrt (2 * Real.log (4 * I.card)) := by
+  classical
+  rcases I.eq_empty_or_nonempty with hI | hI
+  · exact ⟨fun _ => 1, fun _ => Or.inl rfl, by simp [hI]⟩
+  set L := Real.log (4 * (I.card : ℝ)) with hL
+  have hm : (1 : ℝ) ≤ I.card := by exact_mod_cast card_pos.mpr hI
+  have hLpos : 0 < L := Real.log_pos (by linarith only [hm])
+  set c := Real.sqrt (2 * L) with hcdef
+  have hc : 0 < c := Real.sqrt_pos.mpr (by linarith only [hLpos])
+  have hcsq : c ^ 2 = 2 * L := Real.sq_sqrt (by linarith only [hLpos])
+  let g (b : Bool) (z : ℂ) : ℝ := if b then z.re else z.im
+  let r (p : ι × Bool) (j : κ) := g p.2 (f p.1 j) / σ p.1
+  obtain ⟨v, hv, hv'⟩ := exists_signs_real_scaled (I ×ˢ (univ : Finset Bool)) J r hc
+  refine ⟨v, hv, ?_⟩
+  intro i hi
+  have hs := hpos i hi
+  have hb (b : Bool) : |∑ j ∈ J, v j * g b (f i j)| ≤ σ i * c := by
+    have ht := hv' (i, b) (mem_product.mpr ⟨hi, mem_univ _⟩)
+    have hbound : (∑ j ∈ J, r (i, b) j ^ 2) ≤ 1 := by
+      calc
+        _ ≤ ∑ j ∈ J, ‖f i j‖ ^ 2 / (σ i) ^ 2 := by
+          apply sum_le_sum
+          intro j _
+          change (g b (f i j) / σ i) ^ 2 ≤ _
+          rw [div_pow]
+          apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+          have hgr : |g b (f i j)| ≤ ‖f i j‖ := by
+            cases b
+            · exact Complex.abs_im_le_norm _
+            · exact Complex.abs_re_le_norm _
+          simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hgr 2
+        _ ≤ 1 := by
+          rw [← sum_div, div_le_one (sq_pos_of_pos hs)]
+          exact hvar i hi
+    have hcard : 2 * ((I ×ˢ (univ : Finset Bool)).card : ℝ) = 4 * (I.card : ℝ) := by
+      simp only [card_product, card_univ, Fintype.card_bool]
+      push_cast
+      ring
+    rw [hcard, ← hL] at ht
+    have hLc : L / c = c / 2 := by
+      rw [div_eq_div_iff hc.ne' two_ne_zero]
+      nlinarith only [hcsq]
+    have ht' : |∑ j ∈ J, v j * r (i, b) j| ≤ c := by
+      refine ht.trans ?_
+      rw [hLc]
+      nlinarith only [hbound, hc]
+    change |∑ j ∈ J, v j * (g b (f i j) / σ i)| ≤ _ at ht'
+    simp_rw [← mul_div_assoc, ← sum_div, abs_div, abs_of_pos hs] at ht'
+    rw [mul_comm (σ i)]
+    exact (div_le_iff₀ hs).mp ht'
+  have hre := hb true
+  have him := hb false
+  simp only [g, ite_true, Bool.false_eq_true, ite_false] at hre him
+  apply (Complex.norm_le_abs_re_add_abs_im _).trans
+  simp only [Complex.re_sum, Complex.im_sum, Complex.mul_re, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero]
+  linarith only [hre, him]
+
 end
 
 end GoldbachCircleToolkit.FiniteMatrixSigns

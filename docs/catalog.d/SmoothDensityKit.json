@@ -1,0 +1,35 @@
+{
+  "id": "SmoothDensityKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Get a uniform lower bound on the number of s-smooth integers up to X for X ≤ s^r, using the divisor sum of the von Mangoldt function and induction on the cutoff.",
+  "path": "lean/GoldbachCircleToolkit/SmoothDensityKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SmoothDensity.growthBand",
+    "GoldbachCircleToolkit.SmoothDensity.growth_divisor_sum",
+    "GoldbachCircleToolkit.SmoothDensity.growth_upper",
+    "GoldbachCircleToolkit.SmoothDensity.growth_log_half",
+    "GoldbachCircleToolkit.SmoothDensity.growth_lower",
+    "GoldbachCircleToolkit.SmoothDensity.growth_small",
+    "GoldbachCircleToolkit.SmoothDensity.growth_weight",
+    "GoldbachCircleToolkit.SmoothDensity.smoothUpTo",
+    "GoldbachCircleToolkit.SmoothDensity.smoothUpTo_card_of_le",
+    "GoldbachCircleToolkit.SmoothDensity.smoothUpTo_mul_card",
+    "GoldbachCircleToolkit.SmoothDensity.smooth_growth",
+    "GoldbachCircleToolkit.SmoothDensity.growth_step",
+    "GoldbachCircleToolkit.SmoothDensity.smooth_induction",
+    "GoldbachCircleToolkit.SmoothDensity.smooth_density"
+  ],
+  "references": [
+    "lean/Examples/SmoothDensityKitDemo.lean",
+    "docs/attribution.d/SmoothDensityKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SmoothDensityKit",
+  "imports": [
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ]
+}

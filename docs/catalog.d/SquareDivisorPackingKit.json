@@ -1,0 +1,19 @@
+{
+  "id": "SquareDivisorPackingKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Bound the number of positive integers up to N divisible by some square q * q with q > z ≥ 1. An injection into disjoint intervals gives the bound N / z for any family of distinct values.",
+  "path": "lean/GoldbachCircleToolkit/SquareDivisorPackingKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.SquareDivisorPacking.square_slot",
+    "GoldbachCircleToolkit.SquareDivisorPacking.square_packing"
+  ],
+  "references": [
+    "lean/Examples/SquareDivisorPackingKitDemo.lean",
+    "docs/attribution.d/SquareDivisorPackingKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.SquareDivisorPackingKit",
+  "imports": [
+    "Mathlib.Order.Interval.Finset.Nat"
+  ]
+}

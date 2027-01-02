@@ -4,6 +4,9 @@ on:
   pull_request:
     branches:
       - main
+  merge_group:
+    types: [checks_requested]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,17 +26,34 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: pr-tree
-          fetch-depth: 2
+          # A group can contain multiple queued commits between its base and head.
+          fetch-depth: ${{ github.event_name == 'merge_group' && '0' || '2' }}
           persist-credentials: false
 
-      - name: Resolve exact base parent commit for post-merge delta
+      - name: Resolve exact base and candidate for post-merge delta
         id: resolve_refs
+        env:
+          GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha || 'main' }}
         run: |
-          if git -C pr-tree rev-parse --verify HEAD^2 >/dev/null 2>&1; then
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            # HEAD^1 can already include earlier PRs. Check the entire group from
+            # the event's immutable base, never a moving branch or the last pair.
+            if [[ ! "$GROUP_BASE" =~ ^[0-9a-f]{40}$ || ! "$GROUP_HEAD" =~ ^[0-9a-f]{40}$ ||
+                  "$GROUP_BASE" == "$GROUP_HEAD" || "$GROUP_HEAD" != "$GITHUB_SHA" ||
+                  "$GROUP_HEAD" != "$(git -C pr-tree rev-parse HEAD)" ]] ||
+               ! git -C pr-tree merge-base --is-ancestor "$GROUP_BASE" "$GROUP_HEAD"; then
+              echo "FATAL: missing or inconsistent merge group commits" >&2
+              exit 1
+            fi
+            BASE_REF="$GROUP_BASE"
+            HEAD_REF="$GROUP_HEAD"
+          elif git -C pr-tree rev-parse --verify HEAD^2 >/dev/null 2>&1; then
             BASE_REF=$(git -C pr-tree rev-parse HEAD^1)
             HEAD_REF=$(git -C pr-tree rev-parse HEAD^2)
           else
-            BASE_REF="${{ github.event.pull_request.base.sha || 'main' }}"
+            BASE_REF="$PR_BASE"
             HEAD_REF=$(git -C pr-tree rev-parse HEAD)
           fi
           echo "base_ref=$BASE_REF" >> "$GITHUB_OUTPUT"
@@ -46,9 +66,15 @@ jobs:
           path: trusted-base
           persist-credentials: false
 
-      - name: Detect whether candidate PR modifies verified Lean sources
+      - name: Detect whether candidate tree modifies verified Lean sources
         id: detect_lean
+        env:
+          BASE_SHA: ${{ steps.resolve_refs.outputs.base_ref }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == merge_group && "$(git -C trusted-base rev-parse HEAD)" != "$BASE_SHA" ]]; then
+            echo "FATAL: trusted checkout does not match the merge group base" >&2
+            exit 1
+          fi
           python3 - <<'PY'
           import os, sys
           from pathlib import Path
@@ -110,7 +136,9 @@ jobs:
             exit 1
           fi
           EXTRA_ARGS=()
-          if [ -n "$PR_NUM" ]; then
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            EXTRA_ARGS+=(--merge-group)
+          elif [ -n "$PR_NUM" ]; then
             EXTRA_ARGS+=(--pr-number "$PR_NUM")
           fi
           if [ -n "$BASE_SHA" ]; then

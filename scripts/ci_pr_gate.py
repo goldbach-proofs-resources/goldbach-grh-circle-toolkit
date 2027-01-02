@@ -65,6 +65,7 @@ import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -2098,12 +2099,17 @@ def _gh_json_with_retry(cmd: list[str], retries: int = 3) -> Any:
     for attempt in range(retries):
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode == 0:
-            return json.loads(res.stdout)
-        last_err = (res.stderr or res.stdout).strip()
-        if any(code in last_err for code in ("502", "503", "504")) and attempt + 1 < retries:
+            try:
+                return json.loads(res.stdout)
+            except json.JSONDecodeError as exc:
+                last_err = f"invalid JSON from gh: {exc}"
+        else:
+            last_err = (res.stderr or res.stdout).strip()
+            # gh can itself fail to decode a truncated GraphQL response.
+            if not any(msg in last_err for msg in ("502", "503", "504", "unexpected end of JSON input")):
+                break
+        if attempt + 1 < retries:
             time.sleep(1.5 * (attempt + 1))
-            continue
-        break
     raise RuntimeError(f"gh command failed: {last_err}")
 
 
@@ -2240,6 +2246,109 @@ def evaluate_github_pr(
             subprocess.run(["git", "-C", str(repo_root), "worktree", "remove", "--force", str(pr_wt)], capture_output=True)
 
 
+REQUIRED_QUEUE_CHECKS = {"main-guard": "Main Branch Guard", "pr-auto-gate": "Deterministic PR Auto-Gate"}
+
+
+def _queue_time(raw: Any) -> datetime | None:
+    try:
+        stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except (ValueError, AttributeError, TypeError):
+        return None
+    return stamp if stamp.tzinfo else None
+
+
+def _matches_group(base: Path, candidate: Path, base_sha: str, head_sha: str) -> bool:
+    """Bind a local group receipt to two clean checkouts and the full candidate prefix."""
+    for path, expected in ((base, base_sha), (candidate, head_sha)):
+        if not (path / ".git").exists():
+            return False
+        git = ["git", "-C", str(path)]
+        head = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
+        if head.returncode or head.stdout.strip() != expected:
+            return False
+        status = subprocess.run(git + ["status", "--porcelain"], capture_output=True)
+        if status.returncode or status.stdout:
+            return False
+    return subprocess.run(["git", "-C", str(candidate), "merge-base", "--is-ancestor",
+                           base_sha, head_sha], capture_output=True).returncode == 0
+
+
+def review_stage(pr: dict[str, Any], now: datetime) -> dict[str, Any]:
+    """Read-only routing for a single gh snapshot. Never grants merge permission."""
+    checks = pr.get("statusCheckRollup") or []
+    required = [c for c in checks if c.get("name") in REQUIRED_QUEUE_CHECKS]
+    exact = (len(required) == len(REQUIRED_QUEUE_CHECKS)
+             and {c["name"] for c in required} == set(REQUIRED_QUEUE_CHECKS)
+             and all(c.get("workflowName") == REQUIRED_QUEUE_CHECKS[c["name"]] for c in required))
+    green = exact and all(c.get("status") == "COMPLETED" and c.get("conclusion") == "SUCCESS"
+                          for c in required)
+    failed = any(c.get("status") == "COMPLETED" and c.get("conclusion") in
+                 ("FAILURE", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE")
+                 for c in required)
+    decision = pr.get("reviewDecision")
+    state = pr.get("mergeStateStatus")
+    if pr.get("isDraft"):
+        action = "DRAFT"
+    elif decision == "CHANGES_REQUESTED":
+        action = "AUTHOR_CHANGES"
+    elif pr.get("mergeable") == "CONFLICTING" or state == "DIRTY":
+        action = "RESOLVE_CONFLICT"
+    elif (not pr.get("headRefOid") or not pr.get("baseRefOid") or pr.get("baseRefName") != "main"
+          or pr.get("mergeable") != "MERGEABLE" or state not in ("CLEAN", "BLOCKED", "BEHIND", "UNSTABLE")):
+        action = "REFRESH"
+    elif failed:
+        action = "FIX_CHECKS"
+    elif not green:
+        action = "WAIT_CHECKS"
+    elif decision == "REVIEW_REQUIRED":
+        # A stale base need not postpone the mathematical review. Re-check after sync.
+        action = "REVIEW_NOW"
+    elif decision != "APPROVED":
+        action = "REFRESH"
+    elif state == "BEHIND":
+        action = "SYNC_AND_RECHECK"
+    elif state == "CLEAN":
+        action = "VERIFY_FOR_QUEUE"
+    else:
+        action = "CHECK_PROTECTION"
+
+    stamps = [_queue_time(c.get("completedAt")) for c in required]
+    last = max(stamps) if green and all(stamps) else None
+    return {
+        "next_action": action,
+        "behind": state == "BEHIND",
+        "required_checks_green": green,
+        "checks_completed_at": last.isoformat() if last else None,
+        "seconds_since_checks": int((now - last).total_seconds()) if last and now >= last else None,
+    }
+
+
+def review_overview(prs: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
+    """Order the actionable review backlog by the age of the checks, without fetching PR code."""
+    rows = [{
+        "number": pr["number"], "title": pr["title"], "head_sha": pr.get("headRefOid"),
+        "base_sha": pr.get("baseRefOid"), **review_stage(pr, now),
+    } for pr in prs]
+    priority = {"REVIEW_NOW": 0, "SYNC_AND_RECHECK": 1, "VERIFY_FOR_QUEUE": 2, "DRAFT": 4}
+    rows.sort(key=lambda row: (priority.get(row["next_action"], 3),
+                               row["seconds_since_checks"] is None,
+                               -(row["seconds_since_checks"] or 0), row["number"]))
+    return {"schema": "goldbach_review_overview.v1", "observed_at": now.isoformat(),
+            "counts": dict(Counter(row["next_action"] for row in rows)), "prs": rows}
+
+
+def _list_queue_prs(repo_slug: str | None, limit: int) -> list[dict[str, Any]]:
+    cmd = [
+        "gh", "pr", "list", "--base", "main", "--state", "open", "--limit", str(limit),
+        "--json", "number,title,author,headRefOid,baseRefOid,baseRefName,isDraft,mergeable,"
+                  "mergeStateStatus,reviewDecision,statusCheckRollup",
+    ]
+    if repo_slug:
+        cmd.extend(["-R", repo_slug])
+    return _gh_json_with_retry(cmd)
+
+
 def scan_open_pr_queue(
     repo_root: Path,
     *,
@@ -2252,15 +2361,8 @@ def scan_open_pr_queue(
     Deliberately omits the heavy GraphQL `files` field from `gh pr list` to avoid
     GitHub `HTTP 502` timeouts on large PRs, computing exact paths locally via `git`.
     """
-    gh_cmd = [
-        "gh", "pr", "list",
-        "--state", "open",
-        "--limit", str(limit),
-        "--json", "number,title,author,headRefOid,baseRefName,isDraft,mergeable,reviewDecision,statusCheckRollup",
-    ]
-    if repo_slug:
-        gh_cmd.extend(["-R", repo_slug])
-    prs = _gh_json_with_retry(gh_cmd)
+    prs = _list_queue_prs(repo_slug, limit)
+    now = datetime.now(timezone.utc)
 
     subprocess.run(["git", "-C", str(repo_root), "fetch", "--quiet", remote, "main"], check=True)
     base_sha = subprocess.check_output(
@@ -2282,8 +2384,10 @@ def scan_open_pr_queue(
         try:
             for pr in prs:
                 num = int(pr["number"])
+                stage = review_stage(pr, now)
                 if pr.get("isDraft"):
                     items.append({
+                        **stage,
                         "number": num,
                         "title": pr["title"],
                         "author": (pr.get("author") or {}).get("login", ""),
@@ -2298,6 +2402,9 @@ def scan_open_pr_queue(
                     capture_output=True,
                 )
                 if f_res.returncode != 0:
+                    items.append({**stage, "number": num, "title": pr["title"], "author": "",
+                                  "bucket": "FETCH_FAILED", "lane": None, "next_action": "REFRESH",
+                                  "weak_model_can_approve_and_merge": False})
                     continue
                 head_sha = subprocess.check_output(
                     ["git", "-C", str(repo_root), "rev-parse", "FETCH_HEAD"],
@@ -2305,6 +2412,17 @@ def scan_open_pr_queue(
                     encoding="utf-8",
                     errors="replace",
                 ).strip()
+                if head_sha != pr.get("headRefOid"):
+                    items.append({**stage, "number": num, "title": pr["title"], "author": "",
+                                  "bucket": "STALE_SNAPSHOT", "lane": None, "next_action": "REFRESH",
+                                  "required_checks_green": False, "seconds_since_checks": None,
+                                  "checks_completed_at": None,
+                                  "weak_model_can_approve_and_merge": False})
+                    continue
+                # A behind PR normally reports the base of its previous checks.
+                # Keep it reviewable and re-evaluate against the freshly fetched main.
+                if pr.get("baseRefOid") != base_sha and not stage["behind"]:
+                    stage["next_action"] = "REFRESH"
                 eff_base_sha, checkout_pr_sha, _ = _Synthesize_pr_checkout_commit(repo_root, base_sha, head_sha)
                 pr_wt = Path(td) / f"pr-{num}"
                 alt_base_wt: Path | None = None
@@ -2336,22 +2454,19 @@ def scan_open_pr_queue(
                         subprocess.run(["git", "-C", str(repo_root), "worktree", "remove", "--force", str(alt_base_wt)], capture_output=True)
 
                 checks = pr.get("statusCheckRollup") or []
-                ci_all_green = bool(checks) and all(
+                ci_all_green = (pr.get("baseRefOid") == base_sha and not stage["behind"]
+                                and stage["required_checks_green"]) and all(
                     (c.get("conclusion") in ("SUCCESS", "NEUTRAL", "SKIPPED")) for c in checks
                 )
-                lean_ci_green = any(
-                    c.get("name") == "lean-kernel-gate" and c.get("conclusion") in ("SUCCESS", "SKIPPED")
-                    for c in checks
-                )
-
                 decision = rep["final_decision"]
-                weak_ok = rep["weak_model_can_approve_and_merge"]
-                if decision == VERDICT_PENDING_LEAN and lean_ci_green:
-                    decision = VERDICT_READY
-                    weak_ok = True
+                if decision == VERDICT_BLOCKED:
+                    stage["next_action"] = "FIX_LOCAL_GATES"
+                elif decision == VERDICT_ESCALATE and stage["next_action"] in ("REVIEW_NOW", "VERIFY_FOR_QUEUE"):
+                    stage["next_action"] = "OWNER_REVIEW"
 
                 items.append(
                     {
+                        **stage,
                         "number": num,
                         "title": pr["title"],
                         "author": (pr.get("author") or {}).get("login", ""),
@@ -2360,7 +2475,8 @@ def scan_open_pr_queue(
                         "bucket": decision,
                         "ci_all_green": ci_all_green,
                         "review_decision": pr.get("reviewDecision"),
-                        "weak_model_can_approve_and_merge": weak_ok and ci_all_green,
+                        # The queue skips tests and does not audit a remote receipt.
+                        "weak_model_can_approve_and_merge": False,
                         "problems_count": len(rep["problems"]),
                         "warnings_count": len(rep["warnings"]),
                     }
@@ -2428,6 +2544,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--sandbox", default="auto", choices=("auto", "macos", "bwrap", "isolated", "local-scrubbed"))
     p_eval.add_argument("--skip-tests", action="store_true", help="Skip unittest execution (static + math audit only)")
     p_eval.add_argument("--pr-number", type=int, default=None, help="Optional PR number label in --base-root/--pr-root mode")
+    p_eval.add_argument("--merge-group", action="store_true", help="Check a cumulative candidate, never approve a PR")
     p_eval.add_argument("--base-sha", default=None, help="Optional base commit SHA for G6 merge check")
     p_eval.add_argument("--pr-sha", default=None, help="Optional PR head commit SHA for G6 merge check")
     p_eval.add_argument("--git-dir", type=Path, default=None, help="Optional git repo dir for G6 merge check")
@@ -2444,6 +2561,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_queue.add_argument("--remote", default="origin")
     p_queue.add_argument("--repo-slug", default=None)
     p_queue.add_argument("--limit", type=int, default=30)
+    p_queue.add_argument("--overview", action="store_true",
+                         help="Read review stages from GitHub without fetching or evaluating any PR trees")
     p_queue.add_argument("--json", action="store_true", help="Print JSON output")
 
     return ap
@@ -2463,6 +2582,14 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "evaluate":
+        if args.merge_group and (
+            args.pr is not None or args.pr_number is not None or args.skip_tests
+            or not all(re.fullmatch(r"[0-9a-f]{40}", x or "") for x in (args.base_sha, args.pr_sha))
+            or args.base_sha == args.pr_sha
+        ):
+            print("ERROR: --merge-group requires distinct full base and candidate SHAs, "
+                  "all tests and no PR number", file=sys.stderr)
+            return 2
         if args.pr is not None:
             report = evaluate_github_pr(
                 args.repo_root.resolve(),
@@ -2478,6 +2605,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.base_root is None or args.pr_root is None:
                 print("ERROR: evaluate requires either --pr <N> or both --base-root and --pr-root", file=sys.stderr)
                 return 2
+            if args.merge_group and not _matches_group(args.base_root, args.pr_root, args.base_sha, args.pr_sha):
+                print("ERROR: merge group requires clean, matching base and descendant checkouts", file=sys.stderr)
+                return 2
             report = evaluate_pr_trees(
                 args.base_root,
                 args.pr_root,
@@ -2488,9 +2618,30 @@ def main(argv: list[str] | None = None) -> int:
                 pr_number=args.pr_number,
                 base_sha=args.base_sha,
                 pr_sha=args.pr_sha,
-                repo_git_dir=args.git_dir,
+                repo_git_dir=args.pr_root if args.merge_group else args.git_dir,
             )
 
+        if args.merge_group:
+            report["merge_group_head_sha"] = args.pr_sha
+            report["weak_model_can_approve_and_merge"] = False
+            g6 = report["gates"]["G6_MERGE_CLEAN"]
+            if g6["status"] not in ("PASS", "FAIL"):
+                g6["status"] = "FAIL"
+                issue = "Could not verify the merge group tree against its base"
+                g6["problems"].append(issue)
+                report["problems"].append(issue)
+                report["failed_gates"].append("G6_MERGE_CLEAN")
+                report["final_decision"] = VERDICT_BLOCKED
+                report["required_operator_action"] = "Block this group until merge-tree succeeds."
+            elif (report["gates"]["G5_LEAN_KERNEL_REPLAY"]["status"] == "SKIPPED"
+                  and report["final_decision"] != VERDICT_BLOCKED):
+                report["final_decision"] = VERDICT_PENDING_LEAN
+                report["required_operator_action"] = "Run the required group verification with a Lean project."
+            elif report["final_decision"] == VERDICT_READY:
+                report["final_decision"] = "MERGE_GROUP_CHECKS_PASSED"
+                report["required_operator_action"] = (
+                    "Group verification only. Each PR still requires applicable approvals and branch protection."
+                )
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
             args.json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2500,11 +2651,24 @@ def main(argv: list[str] | None = None) -> int:
             args.md_out.write_text(md_text, encoding="utf-8", newline="\n")
 
         print(md_text, end="")
-        if args.fail_on_blocked and report["final_decision"] in (VERDICT_BLOCKED, VERDICT_PENDING_LEAN):
+        if (args.fail_on_blocked or args.merge_group) and report["final_decision"] in (VERDICT_BLOCKED, VERDICT_PENDING_LEAN):
             return 1
         return 0
 
     if args.command == "queue":
+        if args.overview:
+            prs = _list_queue_prs(args.repo_slug, args.limit)
+            overview = review_overview(prs, datetime.now(timezone.utc))
+            if args.json:
+                print(json.dumps(overview, indent=2, ensure_ascii=False))
+                return 0
+            print("Review overview (metadata only, no merge authorization)")
+            for row in overview["prs"]:
+                seconds = row["seconds_since_checks"]
+                elapsed = f"{seconds // 60}m" if seconds is not None else "-"
+                print(f"  #{row['number']:<4} {row['next_action']:<20} since checks={elapsed:<8} "
+                      f"behind={str(row['behind']):<5} {row['title']}")
+            return 0
         q = scan_open_pr_queue(
             args.repo_root.resolve(),
             remote=args.remote,
@@ -2515,11 +2679,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(q, indent=2, ensure_ascii=False))
             return 0
         print(f"# Open PR Deterministic Queue (base `{q['base_sha']}`, total={q['total_open_prs']})")
-        print(f"Conflict-free merge batch: {q['conflict_free_merge_batch']}\n")
+        print(f"Text-conflict simulation only: {q['conflict_free_merge_batch']}\n")
         for item in q["prs"]:
-            flag = "AUTO-CONFIRM-OK" if item["weak_model_can_approve_and_merge"] else "HOLD/REVIEW"
             print(
-                f"  #{item['number']:<4d} [{item['bucket']:<26s}] [{flag:<15s}] "
+                f"  #{item['number']:<4d} [{item['bucket']:<26s}] [{item['next_action']:<20s}] "
                 f"lane={str(item['lane']):<16s} @{item['author']}: {item['title']}"
             )
         return 0

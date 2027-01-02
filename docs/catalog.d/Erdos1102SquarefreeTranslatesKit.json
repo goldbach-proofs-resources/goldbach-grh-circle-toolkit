@@ -1,0 +1,32 @@
+{
+  "id": "Erdos1102SquarefreeTranslatesKit",
+  "kind": "lean",
+  "stage": "sieve-linnik",
+  "summary": "Pure-Mathlib zero-PNT formalization of Erdos Problem 1102 squarefree-translate thresholds and admissible set bounds: exact exp(Theta(sqrt j)) Property-Q threshold (Theorems Q* and Q-dagger), Rosser-parity Theorem A+ upper bound O(x^(2/3)/(log x)^(4/3)), and Proposition A' lower bound.",
+  "path": "lean/GoldbachCircleToolkit/Erdos1102SquarefreeTranslatesKit.lean",
+  "symbols": [
+    "IsAdmissible",
+    "HasPropertyQ",
+    "admissibleMaxCard",
+    "isAdmissible_of_hasPropertyQ",
+    "erdos1102_theorem_Q_star",
+    "erdos1102_theorem_Q_star_seq",
+    "erdos1102_theorem_Q_dagger",
+    "erdos1102_propertyQ_threshold",
+    "erdos1102_theorem_A_plus",
+    "erdos1102_proposition_A",
+    "erdos1102_proposition_A_prime_excess_over_squarefree",
+    "erdos1102_proposition_A_prime_of_sf_error"
+  ],
+  "references": [
+    "docs/attribution.d/Erdos1102SquarefreeTranslatesKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.Erdos1102SquarefreeTranslatesKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.BrunPureSieveKit",
+    "GoldbachCircleToolkit.ChebyshevThetaKit",
+    "GoldbachCircleToolkit.MertensElementaryKit",
+    "GoldbachCircleToolkit.SquarefreeMobiusSieveKit"
+  ]
+}

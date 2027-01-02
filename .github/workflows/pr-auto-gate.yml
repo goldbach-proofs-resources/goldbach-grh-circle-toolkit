@@ -77,15 +77,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lean-mathlib-env"
           cp "$SRC_ENV/lean-toolchain" "$SRC_ENV/lakefile.toml" "$SRC_ENV/lake-manifest.json" "$RUNNER_TEMP/lean-mathlib-env/"
 
-      - name: Restore cached elan toolchain and Mathlib .olean artifacts
-        if: steps.detect_lean.outputs.touches_lean == 'true'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: |
-            ~/.elan
-            ${{ runner.temp }}/lean-mathlib-env/.lake
-          key: lean-mathlib-v4.36.0-${{ runner.os }}-${{ hashFiles('trusted-base/.github/ci-lean-env/lean-toolchain', 'trusted-base/.github/ci-lean-env/lakefile.toml', 'trusted-base/.github/ci-lean-env/lake-manifest.json') }}
-
+      # PR merge-ref caches cannot serve other PRs. Fetch the locked Mathlib
+      # artifacts directly and avoid archiving the toolchain after verification.
       - name: Install elan & hydrate pinned Mathlib .olean cache
         if: steps.detect_lean.outputs.touches_lean == 'true'
         run: |

@@ -1,0 +1,28 @@
+{
+  "id": "DirichletPolynomialBoundKit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Elementary polynomial growth bounds and real-axis sign facts for Dirichlet L-functions and the zeta function, from partial-sum cancellation and Abel summation only: small-power growth of χ.LFunction and its derivative on Re s ≥ 1 - ε, a uniform quadratic bound with the principal pole multiplied away on Re s ≥ 1/8, the pole-removed zeta function bounded by 17 on the disc about 2, negative real part of ζ to the left of 1, and positivity at β for a real quadratic character with no real zero on [β, 1].",
+  "path": "lean/GoldbachCircleToolkit/DirichletPolynomialBoundKit.lean",
+  "import": "GoldbachCircleToolkit.DirichletPolynomialBoundKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.RegularizedLSeriesMellinKit",
+    "GoldbachCircleToolkit.LFunctionConjKit",
+    "GoldbachCircleToolkit.DirichletCharacterArithmeticKit"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.DirichletPolynomialBound.LFunction_norm_small_power",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.LFunction_deriv_norm_small_power",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.norm_regularizedLFunction_le",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.riemannZeta_sub_pole_norm_le_seventeen",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.riemannZeta_re_le_of_lt_one",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.zeta_re_neg_near_one",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.riemannZeta_re_neg_of_two_third_le",
+    "GoldbachCircleToolkit.DirichletPolynomialBound.quadratic_LFunction_re_pos_of_no_root"
+  ],
+  "references": [
+    "lean/Examples/DirichletPolynomialBoundKitDemo.lean",
+    "docs/attribution.d/DirichletPolynomialBoundKit.md"
+  ]
+}

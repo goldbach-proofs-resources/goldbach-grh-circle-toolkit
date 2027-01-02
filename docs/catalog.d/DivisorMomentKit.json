@@ -1,0 +1,21 @@
+{
+  "id": "DivisorMomentKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Bound reciprocal moments of the divisor count for all natural orders by iterating a finite convolution inequality. Includes a tail estimate for integers with many divisors.",
+  "path": "lean/GoldbachCircleToolkit/DivisorMomentKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.DivisorMoment.moment_succ_le_sq",
+    "GoldbachCircleToolkit.DivisorMoment.moment_le"
+  ],
+  "references": [
+    "lean/Examples/DivisorMomentKitDemo.lean",
+    "docs/attribution.d/DivisorMomentKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DivisorMomentKit",
+  "imports": [
+    "Mathlib.Data.Finset.NatDivisors",
+    "Mathlib.Data.Finset.Sigma",
+    "Mathlib.NumberTheory.Harmonic.Bounds"
+  ]
+}

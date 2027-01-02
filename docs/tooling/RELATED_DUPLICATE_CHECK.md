@@ -27,7 +27,11 @@ This check runs `related` on every pull request and adds a signal for the shape 
 
    The three cheap attempts of every pair run before any `exact?`. Each block ends with `#print "related-check k"`, so when the time runs out, the blocks Lean finished still count, and a block without its marker never counts.
 
-   Base modules a pair needs that G5 did not compile are compiled first, within 300 seconds in total. The confirmation file has its own 300-second limit. Both limits shrink to what is left of G5's first 15 minutes, and with less than a minute left the step is skipped. The job times out at 25 minutes. A proof adds a warning `[LEAN_CONFIRMED_RESTATEMENT] `new` follows from `old` by `simpa`` and fills the table's Lean column.
+   G5 first completes the required compilation, axiom audit and kernel replay. The advisory check reuses those outputs and builds missing dependencies of the old theorems. At most two Lean processes build independent modules at once. Shared dependencies build once. A failed dependency excludes affected pairs and leaves a note. The remaining pairs keep their input order in a single confirmation file.
+
+   The extra modules share a 300-second wall-clock budget. The confirmation file has its own 300-second limit. Both limits shrink to what is left of G5's first 15 minutes, and with less than a minute left the step is skipped. The job times out at 25 minutes. A successful attempt adds a `[LEAN_CONFIRMED_RESTATEMENT]` warning and fills the table's Lean column.
+
+   On memory-constrained machines set `GOLDBACH_RELATED_JOBS=1` before running the gate to serialize the extra builds. This setting leaves the required checks, per-attempt heartbeats and confirmation file unchanged. See the [scheduler tests and attribution](../attribution.d/RelatedBuilds.md).
 3. **Nothing blocks.** The check never adds a problem: an error, a timeout or a module that fails to compile becomes a note. `FINAL_DECISION` does not change.
 
 ## The score
